@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Logo Loom • Spindle Studio</title>
+<style>
+@font-face {
+  font-family: DM;
+  src: url('../assets/dm.woff2') format('woff2');
+  font-display: swap;
+}
+* {
+  box-sizing: border-box;
+}
+:root {
+  --base: #faf7ef;
+  --ink: #211b24;
+  --accent: #5c32d5;
+}
+body {
+  font:
+    500 clamp(14px, 1.23vw, 22px)/1.4 DM,
+    Arial,
+    sans-serif;
+  color: var(--ink);
+  background: var(--base);
+  margin: 0;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+button:focus-visible,
+input:focus-visible,
+svg:focus-visible {
+  outline: 3px solid #218ff4;
+  outline-offset: 4px;
+}
+svg {
+  display: block;
+}
+main {
+  min-height: max(100svh, 52vw);
+  display: grid;
+  grid-template-columns: 28.5% 46% 25.5%;
+  grid-template-rows: auto 1fr;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2.8vw 4vw;
+  grid-column: 1/-1;
+  z-index: 2;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.27em;
+  font-weight: 950;
+  font-size: 2.18em;
+  line-height: 1;
+  letter-spacing: -0.075em;
+}
+.brand svg {
+  width: 1.18em;
+}
+.brand sup {
+  font:
+    600 0.35em/1 DM,
+    sans-serif;
+  align-self: flex-start;
+  margin-top: 0.4em;
+}
+#save {
+  background: var(--ink);
+  color: white;
+  padding: 0.91em 1.32em;
+  gap: 0.62em;
+  border-radius: 3em;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+#save:hover {
+  background: var(--accent);
+}
+#save svg {
+  width: 1.3em;
+  height: 1.3em;
+}
+.copy {
+  padding-left: 4vw;
+  padding-bottom: 3.8vw;
+  z-index: 1;
+}
+h1 {
+  font-size: 6.25vw;
+  font-weight: 850;
+  line-height: 0.945;
+  letter-spacing: -0.09em;
+  margin: 0 0 0.38em;
+}
+p {
+  width: 17em;
+  max-width: 98%;
+  font-size: 1.09em;
+  line-height: 1.47;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+.seeds {
+  display: flex;
+  align-items: center;
+  gap: 0.65em;
+  margin-top: 2.4em;
+}
+.seeds button {
+  width: 3.38em;
+  height: 3.38em;
+  border: 1.5px solid #d3cfc7;
+  background: #fffdf5;
+  border-radius: 0.75em;
+}
+.seeds svg {
+  width: 69%;
+}
+.seeds button[aria-pressed='true'],
+.seeds button:hover {
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+.seeds button[aria-pressed='true'] {
+  color: var(--accent);
+}
+.palette {
+  display: flex;
+  gap: 1em;
+  margin: 0.9em 0.3em;
+}
+.palette button {
+  background: var(--color);
+  border-radius: 100%;
+  width: 1.55em;
+  height: 1.55em;
+  position: relative;
+}
+.palette button:after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+}
+.palette button[aria-pressed='true'] {
+  box-shadow:
+    0 0 0 3px var(--base),
+    0 0 0 4.5px var(--ink);
+}
+.sheet {
+  align-self: center;
+  position: relative;
+  margin-bottom: 2vw;
+}
+#draw {
+  width: 100%;
+  height: auto;
+  touch-action: none;
+  color: var(--accent);
+  cursor: crosshair;
+  overflow: visible;
+}
+#draw:focus-visible {
+  outline-offset: -2.2vw;
+  border-radius: 100%;
+}
+#markLine {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 19;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 1.4em;
+  justify-content: center;
+  margin: 1vw auto 0;
+  min-height: 42px;
+  font-size: 1em;
+}
+.count {
+  display: flex;
+  align-items: center;
+  gap: 0.85em;
+}
+.count button,
+#reset {
+  width: 2.5em;
+  height: 2.5em;
+  background: transparent;
+  border: 1.5px solid #c9c4ba;
+  border-radius: 100%;
+}
+.count button:hover,
+#reset:hover {
+  background: #fff;
+}
+.count output {
+  font-weight: 670;
+  min-width: 5em;
+  letter-spacing: -0.025em;
+  text-align: center;
+}
+.count svg,
+#reset svg {
+  width: 1.16em;
+}
+.count button:disabled {
+  opacity: 0.4;
+  cursor: auto;
+}
+#reset {
+  border: 0;
+}
+.bar {
+  height: 1.5em;
+  width: 1px;
+  background: #d6d3cb;
+}
+.mockups {
+  width: 105%;
+  margin: -2vw 0 0 -5%;
+  pointer-events: none;
+  overflow: visible;
+}
+@media (max-width: 950px) {
+  .seeds {
+    gap: 0.47em;
+  }
+  .seeds button {
+    width: 3em;
+    height: 3em;
+  }
+  .palette {
+    gap: 0.8em;
+  }
+  h1 {
+    font-size: 6vw;
+  }
+}
+@media (max-width: 800px) {
+  main {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 100svh;
+    overflow: hidden;
+  }
+  header {
+    padding: 20px 5%;
+    width: 100%;
+  }
+  .brand {
+    font-size: 1.7em;
+  }
+  #save {
+    font-size: 0.92em;
+  }
+  .copy {
+    display: contents;
+  }
+  h1 {
+    font-size: clamp(34px, 8.8vw, 58px);
+    margin: 10px auto 7px;
+    text-align: center;
+    letter-spacing: -0.075em;
+  }
+  h1 br {
+    display: none;
+  }
+  p {
+    font-size: 14px;
+    text-align: center;
+    width: 22em;
+    max-width: 90%;
+    margin: 0 auto;
+  }
+  .sheet {
+    width: min(86%, 420px);
+    margin: 5px auto 0;
+  }
+  .toolbar {
+    margin: 0 auto;
+    gap: 1em;
+  }
+  .seeds {
+    order: 3;
+    margin: 0.75em auto;
+    gap: 0.65em;
+  }
+  .palette {
+    order: 4;
+    margin: 0 auto;
+    gap: 1.4em;
+  }
+  .mockups {
+    order: 5;
+    width: min(87%, 520px);
+    margin: 10px auto 14px;
+    aspect-ratio: 3.25;
+    overflow: visible;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="brand"><svg viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><ellipse cx="21" cy="21" rx="7" ry="19"/><ellipse cx="21" cy="21" rx="7" ry="19" transform="rotate(60 21 21)"/><ellipse cx="21" cy="21" rx="7" ry="19" transform="rotate(120 21 21)"/></svg>Spindle<sup>®</sup></div>
+ <button id="save"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M4 14v6h16v-6"/></svg>Export SVG</button>
+</header>
+<section class="copy">
+ <h1>Make <br>your <br>mark.</h1>
+ <p>Draw one stroke on the grid or pick a shape. See it spin into a brand of your own.</p>
+ <div class="seeds" role="group" aria-label="Choose a starting shape"></div>
+ <div class="palette" role="group" aria-label="Choose ink"></div>
+</section>
+<section class="sheet" aria-label="Logo drawing studio">
+ <svg id="draw" viewBox="-250 -250 500 500" aria-label="Draw a stroke to repeat it around the center. Use the preset shapes and repeat controls for keyboard input.">
+  <defs><path id="markLine"/></defs>
+  <g id="guides" fill="none" stroke="#c8c2b9" stroke-width=".8"></g>
+  <g id="mark"></g>
+  <circle r="2.5" fill="currentColor" id="center"/>
+ </svg>
+ <div class="toolbar">
+  <div class="count"><button id="minus" aria-label="Fewer repeats"><svg viewBox="0 0 20 20"><path d="M3 10h14" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+  <output aria-live="polite"></output>
+  <button id="plus" aria-label="More repeats"><svg viewBox="0 0 20 20"><path d="M3 10h14M10 3v14" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div>
+  <span class="bar"></span>
+  <button id="reset" title="Reset mark" aria-label="Reset mark"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8a7.4 7.4 0 1 1 .5 5M3 2v6h6"/></svg></button>
+ </div>
+</section>
+<svg class="mockups" viewBox="0 0 340 620" aria-label="Your mark on a business card, app icon and tote bag">
+<defs>
+ <linearGradient id="cloth" x2="1" y2=".4"><stop stop-color="#b8a47f"/><stop offset=".065" stop-color="#f9eacc"/><stop offset=".16" stop-color="#e1caa1"/><stop offset=".32" stop-color="#f3dcb9"/><stop offset=".75" stop-color="#eedaba"/><stop offset=".94" stop-color="#cfb995"/><stop offset="1" stop-color="#f4e3c7"/></linearGradient>
+ <linearGradient id="shine" x2=".4" y2="1"><stop stop-color="#fff" stop-opacity=".33"/><stop offset=".56" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#291744" stop-opacity=".24"/></linearGradient>
+ <filter id="drop" x="-50%" y="-50%" width="210%" height="230%"><feDropShadow dx="5" dy="10" stdDeviation="9" flood-color="#37261b" flood-opacity=".27"/></filter>
+ <filter id="fiber"><feTurbulence type="fractalNoise" baseFrequency=".77" numOctaves="3"/></filter>
+</defs>
+<g id="card" transform="translate(47 47) rotate(-12)" filter="url(#drop)">
+ <rect y="10" width="240" height="135" rx="2" fill="#d7b799"/>
+ <rect width="240" height="135" rx="2" fill="#ffc6a1"/>
+ <rect width="240" height="135" fill="url(#shine)"/>
+ <use href="#mark" style="color:var(--accent)" transform="translate(120 66) scale(.214)"/>
+ <g fill="#3e2331" font-family="DM,Arial" font-weight="700" font-size="9"><text x="12" y="122">Spindle®</text><text x="228" y="122" text-anchor="end">Studio</text></g>
+</g>
+<g id="icon" transform="translate(100 181) rotate(12)" filter="url(#drop)">
+ <rect y="6" width="138" height="138" rx="35" fill="#45324a"/>
+ <rect width="138" height="138" rx="35" style="fill:var(--accent)"/>
+ <rect width="138" height="138" rx="35" fill="url(#shine)" stroke="#ffffff60" stroke-width="3"/>
+ <use href="#mark" color="#fffbe9" transform="translate(69 69) scale(.25)"/>
+</g>
+<g id="bag" transform="translate(62 438) rotate(-8)" filter="url(#drop)">
+ <path d="M64 22C44-101 140-98 136 24" fill="none" stroke="#c2aa84" stroke-width="11"/>
+ <path d="M57 22C39-100 132-97 128 25" fill="none" stroke="#ead8ad" stroke-width="12"/>
+ <path d="M0 0Q91 7 186 0L180 116 187 153 172 183Q94 175 15 186L4 167 8 121Z" fill="url(#cloth)"/>
+ <path d="M3 9Q84 16 182 9M11 166L41 153 24 159 34 53M170 61Q148 149 175 174M147 174L100 163" fill="none" stroke="#b0956a" stroke-width="2" opacity=".47"/>
+ <path d="M50 21C26-119 133-107 125 19" fill="none" stroke="url(#cloth)" stroke-width="13"/>
+ <path d="M44 4l12 16M56 4 44 20m74-15 14 14m0-14-14 14" fill="none" stroke="#c4a46f" stroke-dasharray="1 1"/>
+ <use href="#mark" style="color:var(--accent)" transform="translate(93 93) scale(.25)"/>
+ <rect width="160" height="150" x="13" y="16" filter="url(#fiber)" opacity=".14" style="mix-blend-mode:multiply"/>
+</g>
+</svg>
+</main>
+<script>
+const $ = (s) => document.querySelector(s)
+const each = (n, fn) => Array.from({ length: n }, (_, i) => fn(i)).join('')
+const shapes = [
+  ['Ribbon', 'M -13 -38 C 143 -186 40 -250 -19 -153 Q -53 -95 11 -40'],
+  ['Bolt', 'M -8 -26 L 65 -102 -28 -124 25 -193'],
+  ['Orbit', 'M 0 -30 Q -152 -156 0 -195 Q 97 -160 34 -103'],
+  ['Spike', 'M 0 -38 V -186 L 60 -84'],
+]
+const inks = [
+  ['Violet', '#5c32d5'],
+  ['Tangerine', '#eb4828'],
+  ['Forest', '#197057'],
+  ['Ink', '#211b24'],
+]
+let chosen = 0,
+  ink = 0,
+  n = 8,
+  path = shapes[0][1],
+  drawing = null
+const stroke = (id, count) =>
+  each(count, (i) => '<use href="#' + id + '" transform="rotate(' + (360 * i) / count + ')"/>')
+const guide = () =>
+  each(5, (i) => '<circle r="' + (45 + i * 46) + '"/>') +
+  each(
+    n * 2,
+    (i) =>
+      '<path transform="rotate(' +
+      (180 * i) / n +
+      ')" stroke-dasharray="' +
+      (i % 2 ? '3 5' : '0') +
+      '" d="M0 0V-230"/>',
+  ) +
+  each(
+    120,
+    (i) =>
+      '<path transform="rotate(' + 3 * i + ')" d="M0 -237v' + (i % 10 ? '3' : '8') + '" stroke="#6e6762"/>',
+  )
+function render() {
+  $('#markLine').setAttribute('d', path)
+  $('#mark').innerHTML = stroke('markLine', n)
+  $('#guides').innerHTML = guide()
+  $('output').textContent = n + ' repeats'
+  $('#minus').disabled = n === 3
+  $('#plus').disabled = n === 16
+  document.documentElement.style.setProperty('--accent', inks[ink][1])
+  document.querySelectorAll('.seeds button').forEach((b, i) => b.setAttribute('aria-pressed', i === chosen))
+  document.querySelectorAll('.palette button').forEach((b, i) => b.setAttribute('aria-pressed', i === ink))
+}
+shapes.forEach(([name, d], i) => {
+  const b = document.createElement('button')
+  b.setAttribute('aria-label', name)
+  b.innerHTML =
+    '<svg viewBox="-245 -245 490 490"><defs><path id="seed' +
+    i +
+    '" d="' +
+    d +
+    '" fill="none" stroke="currentColor" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"/></defs>' +
+    stroke('seed' + i, 6) +
+    '</svg>'
+  b.onclick = () => {
+    chosen = i
+    path = d
+    render()
+  }
+  $('.seeds').append(b)
+})
+inks.forEach(([name, color], i) => {
+  const btn = document.createElement('button')
+  btn.setAttribute('aria-label', name + ' ink')
+  btn.style.setProperty('--color', color)
+  btn.onclick = () => {
+    ink = i
+    render()
+  }
+  $('.palette').append(btn)
+})
+$('#minus').onclick = () => {
+  n--
+  render()
+}
+$('#plus').onclick = () => {
+  n++
+  render()
+}
+$('#reset').onclick = () => {
+  n = 8
+  ink = chosen = 0
+  path = shapes[0][1]
+  render()
+}
+const grid = $('#draw')
+function point(e) {
+  const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(grid.getScreenCTM().inverse())
+  const k = Math.max(1, Math.hypot(p.x, p.y) / 217)
+  return [Math.round(p.x / k), Math.round(p.y / k)]
+}
+grid.onpointerdown = (e) => {
+  if (drawing !== null || e.button !== 0) return
+  drawing = e.pointerId
+  grid.setPointerCapture(drawing)
+  const [x, y] = point(e)
+  path = 'M' + x + ' ' + y + 'l.1 0'
+  chosen = -1
+  render()
+}
+grid.onpointermove = (e) => {
+  if (drawing !== e.pointerId) return
+  const [x, y] = point(e)
+  const segment = 'L' + x + ' ' + y
+  if (!path.endsWith(segment) && path.length < 20000) path += segment
+  $('#markLine').setAttribute('d', path)
+}
+grid.onlostpointercapture = (e) => {
+  if (drawing === e.pointerId) drawing = null
+}
+$('#save').onclick = () => {
+  const data =
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-240 -240 480 480" width="480" height="480"><defs><path fill="none" id="strand" stroke="' +
+    inks[ink][1] +
+    '" stroke-width="19" stroke-linecap="round" stroke-linejoin="round" d="' +
+    path +
+    '"/></defs>' +
+    stroke('strand', n) +
+    '</svg>'
+  const a = document.createElement('a')
+  a.href = URL.createObjectURL(new Blob([data], { type: 'image/svg+xml' }))
+  a.download = 'spindle.svg'
+  a.click()
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000)
+}
+const narrow = matchMedia('(max-width:800px)')
+const mockups = ['card', 'icon', 'bag'].map((id) => $('#' + id))
+const initial = mockups.map((g) => g.getAttribute('transform'))
+function layout() {
+  const compact = narrow.matches
+  $('.mockups').setAttribute('viewBox', compact ? '0 0 710 220' : '0 0 340 620')
+  mockups.forEach((g, i) =>
+    g.setAttribute(
+      'transform',
+      compact
+        ? [
+            'translate(11 61) rotate(-8)',
+            'translate(301 18) rotate(9)',
+            'translate(495 64) scale(.87) rotate(-5)',
+          ][i]
+        : initial[i],
+    ),
+  )
+}
+narrow.addEventListener('change', layout)
+layout()
+render()
+</script>
+</body>
+</html>

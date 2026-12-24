@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swing Tags pricing section for Spoke &amp; Chain</title>
+<meta name="description" content="Bike repair services hang as kraft swing tags on a pegboard rail; turn a tag over for turnaround time and booking.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · pricing · custom · component scope · signature: three kraft swing tags hang on strings from a pegboard rail at different drops, sway when you reach for them and turn over to show turnaround and the booking deposit */
+/* Hallmark · pre-emit critique: P4 H4 E5 S5 R4 V5 · weakest: R, three tags side by side could slide back into a three-card row; uneven string drops, per-tag tilt and the red stamp on one tag keep them reading as objects on a wall */
+:root {
+  --sw-wall: oklch(42% 0.1 252);
+  --sw-wall-ink: oklch(97% 0.01 240);
+  --sw-wall-muted: oklch(87% 0.035 245);
+  --sw-board: oklch(60% 0.07 250);
+  --sw-board-hole: oklch(30% 0.06 252);
+  --sw-board-edge: oklch(34% 0.07 252);
+  --sw-peg: oklch(86% 0.01 250);
+  --sw-string: oklch(15% 0.01 250);
+  --sw-kraft: oklch(80% 0.062 72);
+  --sw-kraft-deep: oklch(72% 0.07 68);
+  --sw-kraft-fibre: oklch(76% 0.065 70);
+  --sw-ink: oklch(22% 0.02 60);
+  --sw-ink-soft: oklch(33% 0.03 60);
+  --sw-stamp: oklch(40% 0.16 28);
+  --sw-focus: oklch(92% 0.14 95);
+  --sw-font: "Bitter", "Rockwell", Georgia, serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--sw-wall);
+  color: var(--sw-wall-ink);
+  font-family: var(--sw-font);
+  -webkit-font-smoothing: antialiased;
+}
+
+.sw {
+  padding: 64px 16px 80px;
+  font-family: var(--sw-font);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--sw-wall-ink);
+}
+.sw *, .sw *::before, .sw *::after { box-sizing: border-box; }
+.sw :where(h2, h3, p, ul) { margin: 0; }
+.sw ul { padding: 0; list-style: none; }
+.sw h2, .sw h3 { text-wrap: balance; }
+.sw :where(a) { color: inherit; }
+.sw :focus-visible { outline: 3px solid var(--sw-ink); outline-offset: 3px; }
+.sw .sw-head :focus-visible { outline-color: var(--sw-focus); }
+
+.sw-wrap { max-width: 1200px; margin-inline: auto; }
+
+.sw-head { display: grid; gap: 12px; max-width: 620px; margin-bottom: 40px; }
+.sw-title {
+  font-weight: 800;
+  font-size: clamp(2.25rem, 3.4vw + 1rem, 3.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+.sw-intro { font-size: 1.125rem; color: var(--sw-wall-muted); max-width: 50ch; }
+.sw-sample { font-size: 0.875rem; color: var(--sw-wall-muted); }
+
+/* The rack: a strip of pegboard with one peg per tag */
+.sw-rack {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 24px;
+  padding-top: 32px;
+}
+.sw-rack::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -16px;
+  right: -16px;
+  height: 32px;
+  border-radius: 4px;
+  background:
+    radial-gradient(circle at 12px 16px, var(--sw-board-hole) 0 3px, transparent 3.5px) 0 0 / 24px 32px,
+    var(--sw-board);
+  box-shadow: inset 0 -3px 0 var(--sw-board-edge);
+}
+
+.sw-item {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+  padding-top: var(--sw-drop, 32px);
+}
+.sw-item:nth-child(1) { --sw-drop: 24px; --sw-tilt: -2.5deg; }
+.sw-item:nth-child(2) { --sw-drop: 64px; --sw-tilt: 1.5deg; }
+.sw-item:nth-child(3) { --sw-drop: 40px; --sw-tilt: -1deg; }
+
+/* Peg sits on the rail and does not move */
+.sw-peg {
+  position: absolute;
+  top: -24px;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+  border-radius: 50%;
+  background: var(--sw-peg);
+  box-shadow: 0 2px 0 var(--sw-board-edge);
+  z-index: 2;
+}
+
+/* The swinging part: string and tag rotate together about the peg */
+.sw-swing {
+  position: relative;
+  width: min(100%, 300px);
+  margin-top: calc(-1 * var(--sw-drop, 32px) - 16px);
+  padding-top: calc(var(--sw-drop, 32px) + 16px);
+  transform-origin: 50% 0;
+  transform: rotate(var(--sw-tilt, 0deg));
+  transition: transform 500ms cubic-bezier(0.3, 1.4, 0.5, 1);
+  perspective: 1200px;
+}
+.sw-swing::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 2px;
+  height: calc(var(--sw-drop, 32px) + 46px);
+  margin-left: -1px;
+  background: var(--sw-string);
+  z-index: 1;
+}
+.sw-item:hover .sw-swing,
+.sw-item:focus-within .sw-swing { animation: sw-sway 1300ms cubic-bezier(0.25, 0.8, 0.4, 1); }
+@keyframes sw-sway {
+  0% { transform: rotate(var(--sw-tilt, 0deg)); }
+  22% { transform: rotate(calc(var(--sw-tilt, 0deg) + 4deg)); }
+  48% { transform: rotate(calc(var(--sw-tilt, 0deg) - 3deg)); }
+  72% { transform: rotate(calc(var(--sw-tilt, 0deg) + 1.5deg)); }
+  100% { transform: rotate(var(--sw-tilt, 0deg)); }
+}
+.sw-item.is-flipped .sw-swing { transform: rotate(0deg); animation: none; }
+
+/* The tag and its two faces */
+.sw-card { display: grid; }
+.sw-face {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 16px;
+  padding: 56px 24px 24px;
+  border-radius: 28px 28px 6px 6px;
+  color: var(--sw-ink);
+  background:
+    repeating-linear-gradient(97deg, transparent 0 11px, var(--sw-kraft-fibre) 11px 12px),
+    var(--sw-kraft);
+  box-shadow: inset 0 0 0 1px var(--sw-kraft-deep), 0 16px 24px -16px var(--sw-string);
+}
+/* Punched hole with a reinforcement ring */
+.sw-face::before {
+  content: "";
+  position: absolute;
+  top: 20px;
+  left: 0;
+  right: 0;
+  width: 20px;
+  height: 20px;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: var(--sw-wall);
+  box-shadow: 0 0 0 4px var(--sw-kraft-deep);
+}
+
+.sw-name { font-weight: 700; font-size: 1.375rem; line-height: 1.2; }
+.sw-price { font-variant-numeric: tabular-nums; font-weight: 800; font-size: 3.5rem; line-height: 1; letter-spacing: -0.02em; }
+.sw-list { display: grid; gap: 8px; padding-top: 16px; border-top: 2px dashed var(--sw-kraft-deep); }
+.sw-list li { padding-left: 20px; position: relative; }
+.sw-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.65em;
+  width: 8px;
+  height: 2px;
+  background: var(--sw-ink);
+}
+
+.sw-stamp {
+  position: absolute;
+  top: 88px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  padding: 8px;
+  border: 3px double var(--sw-stamp);
+  border-radius: 50%;
+  color: var(--sw-stamp);
+  font-weight: 700;
+  font-size: 0.75rem;
+  line-height: 1.15;
+  text-align: center;
+  transform: rotate(-12deg);
+}
+
+.sw-back-name { font-weight: 700; font-size: 1.125rem; }
+.sw-turnaround { font-weight: 800; font-size: 2rem; line-height: 1.1; text-wrap: balance; }
+.sw-pay { color: var(--sw-ink-soft); }
+.sw-pay strong { color: var(--sw-ink); font-weight: 700; }
+
+.sw-btn,
+.sw-flip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: start;
+  min-height: 48px;
+  padding: 0 20px;
+  border: 2px solid var(--sw-ink);
+  border-radius: 6px;
+  font: 700 1rem/1 var(--sw-font);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 120ms ease;
+}
+.sw-btn { background: var(--sw-ink); color: var(--sw-kraft); }
+.sw-btn:hover { background: var(--sw-ink-soft); border-color: var(--sw-ink-soft); }
+.sw-flip { background: transparent; color: var(--sw-ink); }
+.sw-flip:hover { background: var(--sw-kraft-deep); }
+.sw-btn:active, .sw-flip:active { transform: translateY(1px); }
+
+.sw-turn {
+  justify-self: start;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--sw-ink);
+  font: 500 1rem/1.2 var(--sw-font);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.sw-turn:hover { text-decoration-thickness: 2px; }
+.sw-flip:disabled, .sw-turn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Turning controls need the script */
+.sw-flip, .sw-turn { display: none; }
+.sw[data-js] .sw-flip { display: inline-flex; }
+.sw[data-js] .sw-turn { display: inline-block; }
+
+/* Without the script the back of each tag reads underneath the front */
+.sw:not([data-js]) .sw-back { border-radius: 6px; padding-top: 24px; margin-top: -4px; }
+.sw:not([data-js]) .sw-back::before { display: none; }
+
+/* With the script the faces stack and the tag turns over */
+.sw[data-js] .sw-card {
+  transform-style: preserve-3d;
+  transition: transform 640ms cubic-bezier(0.45, 0.1, 0.2, 1);
+}
+.sw[data-js] .sw-face { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.sw[data-js] .sw-back { transform: rotateY(180deg); }
+.sw[data-js] .is-flipped .sw-card { transform: rotateY(180deg); }
+.sw[data-js] .sw-item:not(.is-flipped) .sw-back,
+.sw[data-js] .is-flipped .sw-front { pointer-events: none; }
+
+.sw-sr {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+@media (max-width: 839px) {
+  .sw-rack { grid-template-columns: minmax(0, 1fr); gap: 48px; padding-top: 0; }
+  .sw-rack::before { display: none; }
+  .sw-item { padding-top: calc(32px + var(--sw-drop, 32px)); }
+  .sw-item::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 32px;
+    border-radius: 4px;
+    background:
+      radial-gradient(circle at 12px 16px, var(--sw-board-hole) 0 3px, transparent 3.5px) 0 0 / 24px 32px,
+      var(--sw-board);
+    box-shadow: inset 0 -3px 0 var(--sw-board-edge);
+  }
+  .sw-item:nth-child(n) { --sw-drop: 32px; }
+  .sw-peg { top: 8px; }
+}
+@media (max-width: 479px) {
+  .sw { padding: 40px 16px 56px; }
+  .sw-price { font-size: 3rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sw-item:hover .sw-swing, .sw-item:focus-within .sw-swing { animation: none; }
+  .sw-swing, .sw-btn, .sw-flip { transition: none; }
+  .sw-btn:active, .sw-flip:active { transform: none; }
+  .sw[data-js] .sw-card, .sw[data-js] .is-flipped .sw-card { transform: none; transition: none; }
+  .sw[data-js] .sw-back { transform: none; opacity: 0; }
+  .sw[data-js] .sw-face { transition: opacity 160ms linear; }
+  .sw[data-js] .is-flipped .sw-front { opacity: 0; }
+  .sw[data-js] .is-flipped .sw-back { opacity: 1; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="sw" aria-labelledby="sw-title">
+    <div class="sw-wrap">
+      <div class="sw-head">
+        <h2 class="sw-title" id="sw-title">Pick a tag, we fix the bike</h2>
+        <p class="sw-intro">Three services, priced before anyone picks up a spanner. Turn a tag over for the turnaround and booking.</p>
+        <p class="sw-sample">Sample prices in US dollars. Parts are extra and quoted first.</p>
+      </div>
+
+      <ul class="sw-rack">
+        <li class="sw-item" data-sw="quick">
+          <span class="sw-peg" aria-hidden="true"></span>
+          <div class="sw-swing">
+            <div class="sw-card">
+              <div class="sw-face sw-front">
+                <h3 class="sw-name">Quick check</h3>
+                <p class="sw-price" data-sw-price>$35</p>
+                <ul class="sw-list">
+                  <li>Tyres pumped and checked</li>
+                  <li>Brakes adjusted</li>
+                  <li>Gears indexed</li>
+                </ul>
+                <button class="sw-flip" type="button" aria-controls="sw-back-quick" aria-expanded="false">Turn over<span class="sw-sr"> the Quick check tag</span></button>
+              </div>
+              <div class="sw-face sw-back" id="sw-back-quick">
+                <p class="sw-back-name">Quick check</p>
+                <p class="sw-turnaround" data-sw-time>Same day if in by 10am</p>
+                <p class="sw-pay" data-sw-pay>Pay <strong>$7</strong> to book and <strong>$28</strong> at pick-up.</p>
+                <a class="sw-btn" href="#book-quick">Book this service</a>
+                <button class="sw-turn" type="button">Turn the tag back</button>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li class="sw-item" data-sw="full">
+          <span class="sw-peg" aria-hidden="true"></span>
+          <div class="sw-swing">
+            <div class="sw-card">
+              <div class="sw-face sw-front">
+                <h3 class="sw-name">Full service</h3>
+                <p class="sw-stamp">Best if you ride most weeks</p>
+                <p class="sw-price" data-sw-price>$95</p>
+                <ul class="sw-list">
+                  <li>All of the quick check</li>
+                  <li>Drivetrain cleaned and oiled</li>
+                  <li>Wheels trued</li>
+                </ul>
+                <button class="sw-flip" type="button" aria-controls="sw-back-full" aria-expanded="false">Turn over<span class="sw-sr"> the Full service tag</span></button>
+              </div>
+              <div class="sw-face sw-back" id="sw-back-full">
+                <p class="sw-back-name">Full service</p>
+                <p class="sw-turnaround" data-sw-time>Ready in 2 working days</p>
+                <p class="sw-pay" data-sw-pay>Pay <strong>$19</strong> to book and <strong>$76</strong> at pick-up.</p>
+                <a class="sw-btn" href="#book-full">Book this service</a>
+                <button class="sw-turn" type="button">Turn the tag back</button>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li class="sw-item" data-sw="overhaul">
+          <span class="sw-peg" aria-hidden="true"></span>
+          <div class="sw-swing">
+            <div class="sw-card">
+              <div class="sw-face sw-front">
+                <h3 class="sw-name">Overhaul</h3>
+                <p class="sw-price" data-sw-price>$210</p>
+                <ul class="sw-list">
+                  <li>All of the full service</li>
+                  <li>Stripped and regreased</li>
+                  <li>Cables and bearings renewed</li>
+                </ul>
+                <button class="sw-flip" type="button" aria-controls="sw-back-overhaul" aria-expanded="false">Turn over<span class="sw-sr"> the Overhaul tag</span></button>
+              </div>
+              <div class="sw-face sw-back" id="sw-back-overhaul">
+                <p class="sw-back-name">Overhaul</p>
+                <p class="sw-turnaround" data-sw-time>Ready in 5 working days</p>
+                <p class="sw-pay" data-sw-pay>Pay <strong>$42</strong> to book and <strong>$168</strong> at pick-up.</p>
+                <a class="sw-btn" href="#book-overhaul">Book this service</a>
+                <button class="sw-turn" type="button">Turn the tag back</button>
+              </div>
+            </div>
+          </div>
+        </li>
+      </ul>
+      <p class="sw-sr" aria-live="polite" data-sw-live></p>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const root = document.querySelector('.sw');
+  if (!root) return;
+  root.setAttribute('data-js', '');
+
+  // Pricing data and arithmetic. Every derived figure is computed from these sample numbers.
+  const DEPOSIT_RATE = 0.2;
+  const SERVICES = {
+    quick: { name: 'Quick check', price: 35, time: 'Same day if in by 10am' },
+    full: { name: 'Full service', price: 95, time: 'Ready in 2 working days' },
+    overhaul: { name: 'Overhaul', price: 210, time: 'Ready in 5 working days' },
+  };
+  const money = (n) => new Intl.NumberFormat('en-US', {
+    style: 'currency', currency: 'USD',
+    minimumFractionDigits: Number.isInteger(n) ? 0 : 2,
+    maximumFractionDigits: 2,
+  }).format(n);
+  // Deposit rounds to whole dollars; the balance is whatever is left, so the two always add up.
+  const split = (price) => {
+    const deposit = Math.round(price * DEPOSIT_RATE);
+    return { deposit, balance: price - deposit };
+  };
+  // End of pricing arithmetic
+
+  const live = root.querySelector('[data-sw-live]');
+  let timer = 0;
+  const announce = (text) => {
+    window.clearTimeout(timer);
+    timer = window.setTimeout(() => { live.textContent = text; }, 300);
+  };
+
+  const items = [...root.querySelectorAll('.sw-item')];
+  const state = items.map((item) => {
+    const key = item.getAttribute('data-sw');
+    const s = SERVICES[key];
+    const parts = split(s.price);
+    item.querySelector('[data-sw-price]').textContent = money(s.price);
+    item.querySelector('[data-sw-time]').textContent = s.time;
+    const pay = item.querySelector('[data-sw-pay]');
+    pay.textContent = '';
+    const a = document.createElement('strong');
+    a.textContent = money(parts.deposit);
+    const b = document.createElement('strong');
+    b.textContent = money(parts.balance);
+    pay.append('Pay ', a, ' to book and ', b, ' at pick-up.');
+
+    const front = item.querySelector('.sw-front');
+    const back = item.querySelector('.sw-back');
+    const flip = item.querySelector('.sw-flip');
+    const turn = item.querySelector('.sw-turn');
+    const book = item.querySelector('.sw-btn');
+    back.inert = true;
+    return { item, key, s, parts, front, back, flip, turn, book };
+  });
+
+  const setFlipped = (t, on, focus) => {
+    t.item.classList.toggle('is-flipped', on);
+    t.flip.setAttribute('aria-expanded', on ? 'true' : 'false');
+    t.front.inert = on;
+    t.back.inert = !on;
+    if (!focus) return;
+    if (on) t.book.focus({ preventScroll: true });
+    else t.flip.focus({ preventScroll: true });
+  };
+
+  state.forEach((t) => {
+    t.flip.addEventListener('click', () => {
+      state.forEach((o) => { if (o !== t && o.item.classList.contains('is-flipped')) setFlipped(o, false, false); });
+      setFlipped(t, true, true);
+      announce(t.s.name + ', ' + money(t.s.price) + '. ' + t.s.time + '. Pay ' + money(t.parts.deposit) + ' to book and ' + money(t.parts.balance) + ' at pick-up.');
+    });
+    t.turn.addEventListener('click', () => {
+      setFlipped(t, false, true);
+      announce(t.s.name + ' turned back.');
+    });
+    t.back.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { e.preventDefault(); setFlipped(t, false, true); }
+    });
+  });
+})();
+</script>
+</body>
+</html>

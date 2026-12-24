@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swap Word hero for Rosterly</title>
+<meta name="description" content="One word of a giant headline changes with your choice, and so do the photograph and the people shown.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;600;900&amp;display=swap" rel="stylesheet">
+<style>
+/* Hallmark · hero · custom · component scope · signature: the headline finishes itself with the job you came to fill */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V4 · weakest: V, swapping words are often automatic and empty; this one waits for the visitor and brings real rows with it */
+/* Hallmark · waive 26b · Meet the chefs · every trade in the sample has people, so the button always leads somewhere */
+:root {
+  --sw-bg: oklch(17% 0.01 60);
+  --sw-ink: oklch(98.5% 0.005 80);
+  --sw-dark: oklch(20% 0.012 60);
+  --sw-soft: oklch(44% 0.012 60);
+  --sw-line: oklch(89% 0.006 80);
+  --sw-focus: var(--sw-ink);
+  --sw-font: "Gabarito", "Segoe UI", system-ui, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body { background: var(--sw-bg); color: var(--sw-ink); font-family: var(--sw-font); -webkit-font-smoothing: antialiased; }
+
+.sw { box-sizing: border-box; min-height: 100svh; background: var(--sw-bg); color: var(--sw-ink); font-family: var(--sw-font); font-size: 1.0625rem; line-height: 1.45; }
+.sw *, .sw *::before, .sw *::after { box-sizing: border-box; }
+.sw :where(h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote, fieldset, legend, pre) { margin: 0; padding: 0; border: 0; min-width: 0; }
+.sw :where(h1, h2, h3) { text-wrap: balance; }
+.sw :where(p, li) { text-wrap: pretty; }
+.sw [hidden] { display: none; }
+.sw :focus-visible { outline: 3px solid var(--sw-focus); outline-offset: 3px; }
+
+.sw { --sw-side: max(40px, calc((100% - 1400px) / 2)); position: relative; isolation: isolate; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; padding: 24px var(--sw-side) 0; font-size: 1.125rem; font-weight: 500; }
+.sw-photos { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+.sw-photos img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.5s ease-out; }
+.sw-photos img[data-on] { opacity: 1; }
+.sw-photos::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to right, oklch(from var(--sw-bg) l c h / 0.86), oklch(from var(--sw-bg) l c h / 0.5) 48%, oklch(from var(--sw-bg) l c h / 0.12) 78%), linear-gradient(to top, oklch(from var(--sw-bg) l c h / 0.92), oklch(from var(--sw-bg) l c h / 0.1) 34%, oklch(from var(--sw-bg) l c h / 0) 80%, oklch(from var(--sw-bg) l c h / 0.72)); }
+.sw-top { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.sw-brand { color: inherit; font-size: 1.5rem; font-weight: 600; letter-spacing: -0.04em; text-decoration: none; }
+.sw-link { padding-block: 12px; color: inherit; font-weight: 600; text-underline-offset: 4px; }
+.sw-link:hover { text-decoration-thickness: 2px; }
+
+.sw-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 380px); gap: 48px; align-items: end; padding-block: 24px 40px; }
+.sw-title { font-size: clamp(4rem, 1rem + 9.4vw, 10rem); font-weight: 600; line-height: 0.92; letter-spacing: -0.05em; }
+.sw-title > span { display: block; white-space: nowrap; }
+.sw-word { position: relative; margin-inline: -0.1em; padding: 0.06em 0.1em 0.2em; margin-block: -0.06em -0.2em; clip-path: inset(0 0 0.02em); }
+.sw-word b { display: inline-block; font-weight: inherit; }
+.sw-word b[data-old] { position: absolute; left: 0.1em; top: 0.06em; }
+
+.sw-more { --sw-focus: var(--sw-dark); padding: 24px; border-radius: 20px; background: var(--sw-ink); color: var(--sw-dark); }
+.sw-lede { font-size: 1.375rem; font-weight: 600; line-height: 1.25; letter-spacing: -0.02em; }
+.sw-people { margin-top: 16px; list-style: none; }
+.sw-people li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 16px; padding-block: 12px; border-top: 1px solid var(--sw-line); line-height: 1.35; }
+.sw-people b { font-size: 1.1875rem; font-weight: 600; letter-spacing: -0.01em; }
+.sw-people span { color: var(--sw-soft); font-size: 1.0625rem; }
+.sw-people span:last-child { grid-column: 1 / -1; }
+.sw-go { display: grid; place-items: center; min-height: 56px; margin-top: 8px; padding: 0 24px; border-radius: 12px; background: var(--sw-dark); color: var(--sw-ink); font-size: 1.1875rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.sw-go:hover { background: var(--sw-soft); }
+.sw-go:active { transform: scale(0.985); }
+
+.sw-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px 32px; border-top: 1px solid oklch(from var(--sw-ink) l c h / 0.4); }
+.sw-roles { display: flex; flex-wrap: wrap; gap: 0 36px; }
+.sw-role { position: relative; }
+.sw-role input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.sw-role span { display: grid; align-items: center; min-height: 72px; font-size: 1.5rem; font-weight: 500; letter-spacing: -0.02em; }
+.sw-role input:hover + span { box-shadow: inset 0 3px 0 oklch(from var(--sw-ink) l c h / 0.5); }
+.sw-role input:checked + span { box-shadow: inset 0 5px 0 var(--sw-ink); }
+.sw-role input:focus-visible + span { outline: 3px solid var(--sw-ink); outline-offset: 2px; }
+.sw:not([data-js]) .sw-roles { display: none; }
+.sw-note { max-width: 34em; padding-block: 16px; font-size: 0.9375rem; line-height: 1.4; text-align: right; }
+.sw-note a { color: inherit; }
+.sw-hear { position: absolute; top: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 999px) {
+  .sw { --sw-side: 20px; padding-top: 12px; padding-bottom: 20px; grid-template-rows: none; align-content: start; }
+  .sw-photos::after { background: linear-gradient(to bottom, oklch(from var(--sw-bg) l c h / 0.76), oklch(from var(--sw-bg) l c h / 0.68) 40%, oklch(from var(--sw-bg) l c h / 0.86)); }
+  .sw-body { display: contents; }
+  .sw-top { order: 0; }
+  .sw-title { padding-top: 40px; font-size: clamp(3.25rem, 19vw, 10rem); order: 1; }
+  .sw-foot { order: 2; display: contents; }
+  .sw-roles { order: 2; gap: 0 20px; margin-top: 24px; }
+  .sw-role span { min-height: 52px; font-size: 1.25rem; }
+  .sw-more { order: 3; margin-top: 16px; padding: 20px; }
+  .sw-note { order: 4; padding-block: 16px 0; text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sw-photos img { transition: none; }
+  .sw-go:active { transform: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="sw" aria-labelledby="sw-title">
+    <div class="sw-photos" data-photos><img src="https://images.unsplash.com/photo-1577106263724-2c8e03bfe9cf?w=2200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Chef in a black apron placing greens on plates in a dark kitchen" style="object-position:60% 55%" data-on></div>
+    <div class="sw-top">
+      <a class="sw-brand" href="#">Rosterly</a>
+      <a class="sw-link" href="#">Look for work</a>
+    </div>
+    <div class="sw-body">
+      <h1 class="sw-title" id="sw-title"><span>Hire a</span> <span class="sw-word" data-word><b>chef</b></span> <span>by Friday.</span></h1>
+      <div class="sw-more">
+        <p class="sw-lede">Skilled people near you, free this week.</p>
+        <ul class="sw-people" data-people>
+          <li><b>Odile</b><span>From Tuesday</span><span>Small plates and pastry</span></li>
+          <li><b>Kwame</b><span>From Wednesday</span><span>Weddings of any size</span></li>
+          <li><b>Rosa</b><span>From Thursday</span><span>Breakfast and brunch</span></li>
+        </ul>
+        <a class="sw-go" href="#" data-primary>Meet the chefs</a>
+      </div>
+    </div>
+    <div class="sw-foot">
+      <div class="sw-roles" role="radiogroup" aria-label="Who do you need?" data-roles></div>
+      <p class="sw-note">Sample people and dates. Photos on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a> by <a href="https://unsplash.com/@sebastiancoman?utm_source=component_library&amp;utm_medium=referral">Sebastian Coman Photography</a>, <a href="https://unsplash.com/@ewitsoe?utm_source=component_library&amp;utm_medium=referral">Erik Witsoe</a>, <a href="https://unsplash.com/@oksdesign?utm_source=component_library&amp;utm_medium=referral">Oxana Melis</a>, <a href="https://unsplash.com/@benjawede?utm_source=component_library&amp;utm_medium=referral">Benjamin Wedemeyer</a> and <a href="https://unsplash.com/@whitfieldjordan?utm_source=component_library&amp;utm_medium=referral">Jordan Whitfield</a>.</p>
+    </div>
+    <p class="sw-hear" role="status" data-hear></p>
+  </section>
+</main>
+<script>
+(() => {
+  const root = document.querySelector('.sw');
+  const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
+  root.dataset.js = '';
+
+  // Edit these to change the trades. Each needs a photo in PHOTOS, in the same order.
+  const ROLES = {
+    chef: [['Odile', 'Small plates and pastry', 'Tuesday'], ['Kwame', 'Weddings of any size', 'Wednesday'], ['Rosa', 'Breakfast and brunch', 'Thursday']],
+    driver: [['Tomas', 'Vans and early starts', 'Tuesday'], ['Bea', 'Chilled deliveries', 'Tuesday'], ['Idris', 'Long distance', 'Thursday']],
+    florist: [['Maeve', 'Large installations', 'Wednesday'], ['Jun', 'Table flowers', 'Wednesday'], ['Clara', 'Funerals and churches', 'Friday']],
+    welder: [['Petra', 'Gates and railings', 'Tuesday'], ['Sol', 'Repairs on site', 'Wednesday'], ['Anders', 'Thin steel', 'Thursday']],
+    pianist: [['Nadia', 'Weddings and dinners', 'Tuesday'], ['Luc', 'Jazz standards', 'Wednesday'], ['Efe', 'Choirs and rehearsals', 'Friday']],
+  };
+  // The first photo is already on the page. The others load once it has.
+  const PHOTOS = [
+    `<img src="https://images.unsplash.com/photo-1524114051012-0a2aa8dae4e1?w=2200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Driver with both hands on the wheel, green forest passing outside" style="object-position:55% 55%" aria-hidden="true">`,
+    `<img src="https://images.unsplash.com/photo-1642751652611-bb9a7cad58a3?w=2200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Florist in black arranging roses and hydrangeas against a dark background" style="object-position:55% 50%" aria-hidden="true">`,
+    `<img src="https://images.unsplash.com/photo-1609348632802-b952f368fc3a?w=2200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Crouching welder with bright sparks in a dark, warm orange interior" style="object-position:60% 50%" aria-hidden="true">`,
+    `<img src="https://images.unsplash.com/photo-1552422535-c45813c61732?w=2200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Hands playing an old wooden piano, seen over the shoulder" style="object-position:60% 50%" aria-hidden="true">`,
+  ];
+  const photos = $('[data-photos]');
+  const load = () => { if (photos.children.length === 1) photos.insertAdjacentHTML('beforeend', PHOTOS.join('')); };
+  if (document.readyState === 'complete') load(); else addEventListener('load', load, { once: true });
+  const word = $('[data-word]'), people = $('[data-people]'), go = $('[data-primary]');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const make = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });
+
+  function pick(role) {
+    const shown = Object.keys(ROLES).indexOf(role);
+    load();
+    [...photos.children].forEach((img, i) => { img.toggleAttribute('data-on', i === shown); img.setAttribute('aria-hidden', i !== shown); });
+    people.replaceChildren(...ROLES[role].map(([name, about, day]) => {
+      const li = document.createElement('li');
+      li.append(make('b', name), make('span', `From ${day}`), make('span', about));
+      return li;
+    }));
+    go.textContent = `Meet the ${role}s`;
+    $('[data-hear]').textContent = `Hire a ${role} by Friday.`;
+    word.querySelectorAll('[data-old]').forEach((b) => b.remove());
+    const old = word.querySelector('b'), next = make('b', role);
+    word.append(next);
+    if (still.matches) { old.remove(); return; }
+    old.dataset.old = '';
+    old.setAttribute('aria-hidden', 'true');
+    const ease = { duration: 340, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)', fill: 'both' };
+    old.animate([{ transform: 'none' }, { transform: 'translateY(-120%)' }], ease).onfinish = () => old.remove();
+    next.animate([{ transform: 'translateY(120%)' }, { transform: 'none' }], ease);
+  }
+
+  $('[data-roles]').replaceChildren(...Object.keys(ROLES).map((role, i) => {
+    const tag = document.createElement('label'), input = document.createElement('input');
+    tag.className = 'sw-role';
+    Object.assign(input, { type: 'radio', name: 'sw-role', value: role, checked: !i });
+    input.addEventListener('change', () => pick(role));
+    tag.append(input, make('span', role[0].toUpperCase() + role.slice(1)));
+    return tag;
+  }));
+
+  // Photos that drop on a shaky connection get two more tries.
+  const again = (img) => {
+    const n = Number(img.dataset.tries || 0);
+    if (n > 1) return;
+    img.dataset.tries = n + 1;
+    setTimeout(() => { img.src = img.src; }, 600 * (n + 1));
+  };
+  root.addEventListener('error', (e) => { if (e.target.tagName === 'IMG') again(e.target); }, true);
+  root.querySelectorAll('img').forEach((img) => { if (img.complete && !img.naturalWidth && img.src) again(img); });
+})();
+</script>
+</body>
+</html>

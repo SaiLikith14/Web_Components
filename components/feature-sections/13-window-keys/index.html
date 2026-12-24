@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Window Keys features for Tack</title>
+<meta name="description" content="Four giant keys. Press one, or the same key on your keyboard, and three windows rearrange.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sometype+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+/* Hallmark · features · custom · component scope · signature: keys drawn as big as windows, that work from the real keyboard */
+/* Hallmark · pre-emit critique: P5 H4 E5 S5 R5 V5 · weakest: H, panels and keys could fight; the panels are grey and only the chosen one is orange */
+:root {
+  --wk-bg: oklch(90% 0.006 80);
+  --wk-ink: oklch(17% 0.005 80);
+  --wk-pane: oklch(82% 0.007 80);
+  --wk-hot: oklch(71% 0.19 45);
+  --wk-over: oklch(32% 0.006 80);
+  --wk-focus: var(--wk-ink);
+  --wk-font: "Sometype Mono", ui-monospace, "Consolas", monospace;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body { background: var(--wk-bg); color: var(--wk-ink); font-family: var(--wk-font); -webkit-font-smoothing: antialiased; }
+
+.wk { box-sizing: border-box; min-height: min(100svh, 900px); background: var(--wk-bg); color: var(--wk-ink); font-family: var(--wk-font); font-size: 1.0625rem; line-height: 1.45; }
+.wk *, .wk *::before, .wk *::after { box-sizing: border-box; }
+.wk :where(h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote, fieldset, legend, pre) { margin: 0; padding: 0; border: 0; min-width: 0; }
+.wk :where(h1, h2, h3) { text-wrap: balance; }
+.wk :where(p, li) { text-wrap: pretty; }
+.wk [hidden] { display: none; }
+.wk :focus-visible { outline: 3px solid var(--wk-focus); outline-offset: 3px; }
+.wk :is(button, summary):active { translate: 0 1px; }
+.wk button:disabled { cursor: default; translate: none; }
+
+.wk { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(260px, 1fr) auto; gap: 24px; padding: 32px max(24px, calc((100vi - 1720px) / 2)) 24px; font-size: 1rem; }
+.wk-top { display: flex; align-items: end; justify-content: space-between; gap: 16px 48px; }
+.wk-title { flex: none; max-width: none; font-size: clamp(2.25rem, 0.8rem + 3vw, 4.25rem); font-weight: 700; line-height: 0.98; letter-spacing: -0.065em; overflow-wrap: break-word; }
+.wk-title span { display: block; }
+.wk-top p { max-width: 32em; line-height: 1.5; }
+
+.wk-desk { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: repeat(6, minmax(0, 1fr)); gap: 8px; min-height: 0; contain: size; }
+.wk-pane { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; min-width: 0; min-height: 0; padding: 16px 20px; overflow: hidden; border: 0; background: var(--wk-pane); color: inherit; font: 400 1rem/1.45 var(--wk-font); text-align: left; cursor: pointer; }
+.wk-pane b { flex: none; font-size: 1.25rem; font-weight: 700; letter-spacing: -0.04em; }
+.wk-pane span { display: block; }
+.wk-pane:hover b { text-decoration: underline; text-underline-offset: 4px; }
+.wk-pane[aria-pressed="true"] { background: var(--wk-hot); }
+.wk-pane:focus-visible { outline-offset: -6px; }
+.wk .wk-pane:active { translate: none; }
+/* Slots: --s is the place of a panel, 1 to 3 */
+[data-plan="1"] .wk-pane { grid-row: 1 / -1; grid-column: calc(var(--s) * 2 - 1) / span 2; }
+[data-plan="2"] .wk-pane { grid-row: calc(var(--r) * 3 - 2) / span 3; grid-column: 5 / span 2; }
+[data-plan="2"] .wk-pane[aria-pressed="true"] { grid-row: 1 / -1; grid-column: 1 / span 4; }
+[data-plan="3"] .wk-pane { grid-row: calc(var(--s) * 2 - 1) / span 2; grid-column: 1 / -1; }
+[data-plan="3"] .wk-pane { gap: 0; padding-block: 12px; }
+[data-plan="4"] .wk-pane { display: none; }
+[data-plan="4"] .wk-pane[aria-pressed="true"] { display: flex; grid-area: 1 / 1 / -1 / -1; }
+
+.wk-keys { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.wk-key { display: flex; align-items: flex-end; justify-content: space-between; min-height: clamp(110px, 19vh, 168px); padding: 16px 20px; border: 0; border-radius: 12px; background: var(--wk-ink); color: var(--wk-bg); font: 500 1.0625rem/1.2 var(--wk-font); text-align: left; cursor: pointer; }
+.wk-key kbd { align-self: flex-start; font: 700 clamp(3.5rem, 1.6rem + 3.4vw, 5.5rem)/0.8 var(--wk-font); letter-spacing: -0.06em; }
+.wk-key:hover { background: var(--wk-over); }
+.wk-key[aria-pressed="true"] { background: var(--wk-hot); color: var(--wk-ink); }
+.wk-quiet { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 1099px) { .wk-top { flex-direction: column; align-items: flex-start; } .wk-title { flex: 0 1 auto; } }
+@media (max-width: 799px) {
+  .wk { grid-template-rows: auto auto auto; gap: 20px; padding: 32px 16px 16px; }
+  .wk-title { font-size: clamp(2.25rem, 10.4vw, 4rem); }
+  .wk-desk { height: 440px; }
+  .wk-pane { padding: 12px; font-size: 0.875rem; }
+  .wk-pane b { font-size: 1rem; }
+  .wk-keys { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wk-key { min-height: 96px; padding: 12px 16px; font-size: 0.9375rem; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="wk" aria-labelledby="wk-title">
+    <div class="wk-top">
+      <h2 class="wk-title" id="wk-title"><span>One key.</span> <span>Everything in its place.</span></h2>
+      <p>Press 1 to 4 on your keyboard, or on the keys below. Click a window to choose it, then move it with the left and right arrows.</p>
+    </div>
+    <div class="wk-desk" data-plan="1" data-desk>
+      <button class="wk-pane" type="button" aria-pressed="true" style="--s:1;--r:1"><b>Notes</b><span>Tack, version two</span><span>Remember where windows were.</span><span>Ask before moving a video.</span></button>
+      <button class="wk-pane" type="button" aria-pressed="false" style="--s:2;--r:1"><b>Mail</b><span>Hana: Can it be Friday?</span><span>Milo: Signed, thank you.</span><span>Library: Your book is ready.</span></button>
+      <button class="wk-pane" type="button" aria-pressed="false" style="--s:3;--r:2"><b>Timer</b><span>18 minutes left</span><span>Then a short walk.</span></button>
+    </div>
+    <div class="wk-keys" role="group" aria-label="Arrangements">
+      <button class="wk-key" type="button" data-key="1" aria-pressed="true"><span>Side by side</span><kbd>1</kbd></button>
+      <button class="wk-key" type="button" data-key="2" aria-pressed="false"><span>One big</span><kbd>2</kbd></button>
+      <button class="wk-key" type="button" data-key="3" aria-pressed="false"><span>Stacked</span><kbd>3</kbd></button>
+      <button class="wk-key" type="button" data-key="4" aria-pressed="false"><span>Only this</span><kbd>4</kbd></button>
+    </div>
+    <p class="wk-quiet" role="status" data-told></p>
+  </section>
+</main>
+<script>
+(() => {
+  const root = document.querySelector('.wk');
+  const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
+  root.dataset.js = '';
+
+  const desk = $('[data-desk]'), panes = $$('.wk-pane'), keys = $$('.wk-key'), calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const slot = (p) => Number(p.style.getPropertyValue('--s')), chosen = () => panes.find((p) => p.getAttribute('aria-pressed') === 'true');
+  const name = (p) => p.querySelector('b').textContent;
+  root.tabIndex = -1; // a click anywhere in the section turns its keys on
+  root.style.outline = 'none';
+
+  // Run a change, then slide every panel from where it was to where it is.
+  function glide(change, words) {
+    const was = new Map(panes.map((p) => [p, p.getBoundingClientRect()]));
+    change();
+    const rest = panes.filter((p) => p !== chosen()).sort((a, b) => slot(a) - slot(b));
+    rest.forEach((p, i) => p.style.setProperty('--r', i + 1));
+    $('[data-told]').textContent = words();
+    if (calm.matches) return;
+    for (const p of panes) {
+      const a = was.get(p), b = p.getBoundingClientRect();
+      if (!b.width) continue;
+      p.animate(a.width ? { transform: [`translate(${a.left - b.left}px, ${a.top - b.top}px)`, 'none'] } : { opacity: [0, 1] }, { duration: 220, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
+    }
+  }
+  function plan(k) {
+    glide(() => {
+      desk.dataset.plan = k;
+      keys.forEach((b) => b.setAttribute('aria-pressed', b.dataset.key === k));
+    }, () => `${keys[k - 1].querySelector('span').textContent}. ${name(chosen())} is chosen.`);
+  }
+  const choose = (p) => glide(() => panes.forEach((x) => x.setAttribute('aria-pressed', x === p)), () => `${name(p)} is chosen.`);
+  function shift(step) {
+    const p = chosen(), other = panes.find((x) => slot(x) === slot(p) + step);
+    if (!other) return;
+    glide(() => { const s = slot(p); p.style.setProperty('--s', slot(other)); other.style.setProperty('--s', s); }, () => `${name(p)} is in place ${slot(p)}.`);
+  }
+  keys.forEach((b) => b.addEventListener('click', () => plan(b.dataset.key)));
+  panes.forEach((p) => p.addEventListener('click', () => choose(p)));
+  root.addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (/^[1-4]$/.test(e.key)) plan(e.key);
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); shift(e.key === 'ArrowLeft' ? -1 : 1); }
+  });
+})();
+</script>
+</body>
+</html>

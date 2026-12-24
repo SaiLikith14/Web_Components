@@ -1,0 +1,103 @@
+=== meta
+{ dir: 'cards/12-masonry-wall', p: 'mw', title: 'Masonry Wall', brand: 'Elsewhere Prints', style: 'Filtered photo wall', diff: 'medium', genre: 'editorial',
+  summary: 'A wall of fourteen landscape photos in mixed heights that closes its gaps when you filter it.',
+  interaction: 'Choose sea, desert, forest or city, and the remaining photos slide into their new places.',
+  fonts: ['Epilogue:wght@400;500;700'],
+  sig: 'the filter words are the headline, so choosing one rewrites the sentence at the top',
+  crit: 'P5 H5 E5 S5 R5 V4 · weakest: H, a photo wall has no single hero; the headline is set large enough to lead',
+  live: 'Take me to · every filter always has photos in it, so none is ever switched off',
+  doc: {
+    what: 'Build a wall of photos for Elsewhere Prints, a fictional print shop. Fourteen landscapes in their own proportions fill the columns without gaps. A filter at the top keeps one kind of place, and the photos left over slide together to close the wall.',
+    comp: 'The headline is a sentence with the filter inside it: "Take me to", followed by five large words to choose from. The wall has four columns on wide screens, three on small laptops and two on phones, with gaps of 16px. Each photo has a caption line with the name of the place on the left. The credit for the photographer stands in the same line.',
+    art: 'A pale blue-grey field with ink blue text. The chosen word is solid ink, and the others are a lighter ink that still reads well. Set everything in Epilogue, 500 for the headline with tight spacing. Photos have square corners and no borders. The photos bring all the other colour.',
+    inter: 'The wall is laid out with CSS columns. When the filter changes, note where every photo is, hide the ones that do not match, and move the rest from their old place to the new one with `transform` in just under half a second. Photos that come back fade in and grow slightly. The number of photos is announced.',
+    acc: 'The filter is a radio group, so the arrow keys work, and the words are its labels. Hidden photos leave the tab order and the reading order. Every photo has useful alt text. Reduced motion changes the wall at once. With scripting off, the whole wall is shown and the filter is hidden.',
+    content: 'Headline: "Take me to the sea, desert, forest or city." Fourteen photos in four groups with short, general captions, never a made-up location. Link every photographer beside their own photo.',
+    accept: ['No gaps are left in the columns after filtering.', 'Fast changes never leave a photo in the wrong place.', 'Captions stay with their photos during the move.', 'The filter fits in the headline at 320px.', 'Every photographer is credited.'] } }
+=== css
+:root {
+  --mw-bg: oklch(93% 0.012 235);
+  --mw-ink: oklch(23% 0.05 250);
+  --mw-soft: oklch(50% 0.035 245);
+  --mw-wait: oklch(78% 0.02 240);
+  --mw-focus: var(--mw-ink);
+  --mw-font: "Epilogue", "Segoe UI", system-ui, sans-serif;
+}
+
+.mw { padding: 56px max(24px, calc((100% - 1560px) / 2)) 32px; }
+.mw-title, .mw-filter { font-size: clamp(2.25rem, 0.8rem + 2.7vw, 4.25rem); font-weight: 500; line-height: 1.02; letter-spacing: -0.06em; }
+.mw-filter { display: flex; flex-wrap: wrap; gap: 0 0.42em; }
+.mw-word { position: relative; }
+.mw-word input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.mw-word span { display: block; min-height: 44px; padding-top: 0.12em; color: var(--mw-soft); }
+.mw-word input:hover + span { color: var(--mw-ink); }
+.mw-word input:checked + span { color: var(--mw-ink); text-decoration: underline; text-decoration-thickness: 0.07em; text-underline-offset: 0.12em; }
+.mw-word input:focus-visible + span { outline: 3px solid var(--mw-ink); outline-offset: 2px; }
+.mw:not([data-js]) .mw-filter { display: none; }
+
+.mw-wall { columns: 4; column-gap: 16px; margin-top: 40px; list-style: none; }
+.mw-wall[data-few] { columns: 3; }
+.mw-item { break-inside: avoid; padding-bottom: 24px; }
+.mw-item img { display: block; width: 100%; aspect-ratio: var(--r); background: var(--mw-wait); object-fit: cover; }
+.mw-item p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; margin-top: 8px; font-size: 0.9375rem; line-height: 1.4; }
+.mw-item b { font-weight: 500; }
+.mw-item a { color: var(--mw-soft); text-decoration: none; }
+.mw-item a:hover { color: var(--mw-ink); text-decoration: underline; text-underline-offset: 3px; }
+.mw-credit { margin-top: 8px; color: var(--mw-soft); font-size: 0.9375rem; }
+.mw-credit a { color: inherit; text-underline-offset: 3px; }
+
+@media (max-width: 1099px) {
+  .mw-wall { columns: 3; }
+}
+@media (max-width: 699px) {
+  .mw { padding: 32px 12px 24px; }
+  .mw-title, .mw-filter { font-size: clamp(1.75rem, 9.6vw, 3.5rem); }
+  .mw-wall, .mw-wall[data-few] { columns: 2; column-gap: 8px; margin-top: 24px; }
+  .mw-item { padding-bottom: 16px; }
+}
+=== html
+<section class="mw" aria-labelledby="mw-title">
+  <h2 class="mw-title" id="mw-title">Take me to</h2>
+  <div class="mw-filter" role="radiogroup" aria-labelledby="mw-title">
+    <label class="mw-word"><input type="radio" name="mw-kind" value="all" checked><span>anywhere</span></label>
+    <label class="mw-word"><input type="radio" name="mw-kind" value="sea"><span>the sea</span></label>
+    <label class="mw-word"><input type="radio" name="mw-kind" value="desert"><span>the desert</span></label>
+    <label class="mw-word"><input type="radio" name="mw-kind" value="forest"><span>the forest</span></label>
+    <label class="mw-word"><input type="radio" name="mw-kind" value="city"><span>the city</span></label>
+  </div>
+  <ul class="mw-wall" data-wall>
+    <li class="mw-item" data-kind="sea" style="--r:3/4">{{img:12-places:1:800}}<p><b>Two kinds of blue</b>{{by:12-places:1}}</p></li>
+    <li class="mw-item" data-kind="desert" style="--r:3/2">{{img:12-places:5:800}}<p><b>The ridge</b>{{by:12-places:5}}</p></li>
+    <li class="mw-item" data-kind="forest" style="--r:3/4">{{img:12-places:9:800}}<p><b>Bare trunks</b>{{by:12-places:9}}</p></li>
+    <li class="mw-item" data-kind="city" style="--r:3/2">{{img:12-places:11:800}}<p><b>Blue hour</b>{{by:12-places:11}}</p></li>
+    <li class="mw-item" data-kind="forest" style="--r:2/3">{{img:12-places:8:800}}<p><b>Morning, through trees</b>{{by:12-places:8}}</p></li>
+    <li class="mw-item" data-kind="sea" style="--r:4/5">{{img:12-places:3:800}}<p><b>Evening swell</b>{{by:12-places:3}}</p></li>
+    <li class="mw-item" data-kind="desert" style="--r:3/2">{{img:12-places:4:800}}<p><b>Clear sky</b>{{by:12-places:4}}</p></li>
+    <li class="mw-item" data-kind="sea" style="--r:2/3">{{img:12-places:0:800}}<p><b>White water</b>{{by:12-places:0}}</p></li>
+    <li class="mw-item" data-kind="city" style="--r:3/2">{{img:12-places:12:800}}<p><b>Towers, twice</b>{{by:12-places:12}}</p></li>
+    <li class="mw-item" data-kind="forest" style="--r:4/5">{{img:12-places:7:800}}<p><b>First light</b>{{by:12-places:7}}</p></li>
+    <li class="mw-item" data-kind="desert" style="--r:3/2">{{img:12-places:6:800}}<p><b>Peach sky</b>{{by:12-places:6}}</p></li>
+    <li class="mw-item" data-kind="sea" style="--r:3/4">{{img:12-places:2:800}}<p><b>One wave</b>{{by:12-places:2}}</p></li>
+    <li class="mw-item" data-kind="city" style="--r:3/2">{{img:12-places:13:800}}<p><b>Across the water</b>{{by:12-places:13}}</p></li>
+    <li class="mw-item" data-kind="forest" style="--r:3/4">{{img:12-places:10:800}}<p><b>Low fog</b>{{by:12-places:10}}</p></li>
+  </ul>
+  <p class="mw-credit"><span role="status" data-count>14 photos</span>, all from {{unsplash}}.</p>
+</section>
+=== js
+const items = $$('.mw-item');
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+
+function filter(kind) {
+  const old = new Map(items.filter((li) => !li.hidden).map((li) => [li, li.getBoundingClientRect()]));
+  items.forEach((li) => { li.getAnimations().forEach((a) => a.cancel()); li.hidden = kind !== 'all' && li.dataset.kind !== kind; });
+  const shown = items.filter((li) => !li.hidden);
+  $('[data-wall]').toggleAttribute('data-few', shown.length < 4);
+  $('[data-count]').textContent = `${shown.length} photos`;
+  if (still.matches) return;
+  shown.forEach((li) => {
+    const from = old.get(li), to = li.getBoundingClientRect();
+    const start = from ? { transform: `translate(${from.left - to.left}px, ${from.top - to.top}px)` } : { opacity: 0, transform: 'scale(0.94)' };
+    li.animate([start, { opacity: 1, transform: 'none' }], { duration: 460, easing: 'cubic-bezier(0.25, 0.75, 0.15, 1)' });
+  });
+}
+$$('[name="mw-kind"]').forEach((r) => r.addEventListener('change', () => filter(r.value)));

@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configurator pricing for Fern</title>
+<meta name="description" content="A product configurator for an e-reader: pick a finish that recolours the CSS-drawn device, storage and a protection plan, and see the total and a 12-month 0% figure.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · pricing · custom · component scope · signature: a CSS-drawn e-reader on a soft grey stage that crossfades into the chosen finish while the total and an exact 12-month 0% figure follow every tile you pick */
+/* Hallmark · pre-emit critique: P4 H5 E4 S4 R5 V4 · weakest: S, product configurators share a familiar shape; the drawn device with its e-ink page, the embossed leaf and the finish crossfade give Fern its own face */
+:root {
+  --cf-white: oklch(99.6% 0 0);
+  --cf-soft: oklch(97% 0.004 150);
+  --cf-stage: oklch(94.5% 0.006 150);
+  --cf-ink: oklch(21% 0.012 150);
+  --cf-muted: oklch(45% 0.012 150);
+  --cf-rule: oklch(88% 0.006 150);
+  --cf-fern: oklch(47% 0.12 150);
+  --cf-fern-deep: oklch(40% 0.11 150);
+  --cf-fern-wash: oklch(95.5% 0.025 150);
+  --cf-on-fern: oklch(99% 0.005 150);
+  --cf-sage: oklch(73% 0.05 145);
+  --cf-charcoal: oklch(32% 0.008 250);
+  --cf-sand: oklch(85% 0.04 80);
+  --cf-eink: oklch(93.5% 0.005 95);
+  --cf-eink-ink: oklch(55% 0.005 95);
+  --cf-emboss-dark: oklch(28% 0.02 150 / 0.4);
+  --cf-emboss-light: oklch(96% 0 0 / 0.45);
+  --cf-sheen: oklch(100% 0 0 / 0.35);
+  --cf-edge: oklch(0% 0 0 / 0.12);
+  --cf-shadow: oklch(21% 0.012 150 / 0.22);
+  --cf-font: "Manrope", "Segoe UI", system-ui, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--cf-white);
+  color: var(--cf-ink);
+  font-family: var(--cf-font);
+  -webkit-font-smoothing: antialiased;
+}
+main { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+
+/* Section */
+.cf {
+  padding: 56px 16px;
+  background: var(--cf-white);
+  color: var(--cf-ink);
+  font-family: var(--cf-font);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.cf *, .cf *::before, .cf *::after { box-sizing: border-box; }
+.cf :where(h2, p, fieldset) { margin: 0; }
+.cf :where(a) { color: inherit; }
+.cf h2 { text-wrap: balance; }
+.cf :focus-visible { outline: 2px solid var(--cf-fern); outline-offset: 3px; }
+
+.cf-wrap {
+  max-width: 1200px;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 40px 64px;
+}
+
+/* Stage and the drawn device */
+.cf-stage {
+  position: sticky;
+  top: 24px;
+  display: grid;
+  place-items: center;
+  min-height: 640px;
+  padding: 48px 32px;
+  border-radius: 32px;
+  background: var(--cf-stage);
+}
+.cf-device {
+  position: relative;
+  width: min(340px, 100%);
+  aspect-ratio: 3 / 4.25;
+  padding: 24px 24px 72px;
+  border-radius: 32px;
+  box-shadow: 0 40px 60px -32px var(--cf-shadow), 0 8px 16px -8px var(--cf-shadow);
+}
+.cf-body {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 2px 0 var(--cf-sheen), inset 0 -3px 0 var(--cf-edge);
+  transition: opacity 380ms ease;
+}
+.cf-body-sage { background: var(--cf-sage); }
+.cf-body-charcoal { background: var(--cf-charcoal); opacity: 0; }
+.cf-body-sand { background: var(--cf-sand); opacity: 0; }
+.cf:has(input[name="cf-finish"][value="charcoal"]:checked) .cf-body-charcoal,
+.cf:has(input[name="cf-finish"][value="sand"]:checked) .cf-body-sand { opacity: 1; }
+
+.cf-screen {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 28px 24px 20px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--cf-eink);
+  box-shadow: inset 0 0 0 1px var(--cf-edge);
+}
+.cf-screen i { display: block; height: 6px; border-radius: 3px; background: var(--cf-eink-ink); opacity: 0.55; }
+.cf-screen .cf-h { width: 46%; height: 10px; margin-bottom: 8px; opacity: 0.85; }
+.cf-screen .cf-gap { height: 0; margin-top: 4px; }
+.cf-screen .cf-page { width: 14%; height: 4px; margin: auto auto 0; opacity: 0.4; }
+.cf-leaf {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  width: 24px;
+  height: 24px;
+  margin-left: -12px;
+  color: var(--cf-emboss-dark);
+}
+.cf:has(input[name="cf-finish"][value="charcoal"]:checked) .cf-leaf { color: var(--cf-emboss-light); }
+
+/* Choices */
+.cf-panel { display: grid; gap: 28px; min-width: 0; }
+.cf-head { display: grid; gap: 16px; }
+.cf-title {
+  font-size: clamp(2.25rem, 4.2vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.cf-lede { color: var(--cf-muted); font-size: 1.0625rem; max-width: 42ch; }
+
+.cf-group { display: grid; gap: 12px; min-width: 0; padding: 0; border: 0; }
+.cf-legend { padding: 0; font-size: 1.0625rem; font-weight: 700; }
+.cf-legend span { color: var(--cf-muted); font-weight: 500; }
+.cf-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.cf-tile { position: relative; display: block; cursor: pointer; }
+.cf-tile input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.cf-face {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0;
+  min-height: 72px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: var(--cf-soft);
+  box-shadow: inset 0 0 0 1px var(--cf-rule);
+  transition: box-shadow 140ms ease;
+}
+.cf-face-row { flex-direction: row; align-items: center; justify-content: flex-start; gap: 12px; }
+.cf-tname { font-weight: 700; white-space: nowrap; }
+.cf-tprice { color: var(--cf-muted); font-size: 0.9375rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cf-tile:hover .cf-face { box-shadow: inset 0 0 0 1px var(--cf-muted); }
+.cf-tile input:checked + .cf-face { background: var(--cf-fern-wash); box-shadow: inset 0 0 0 2px var(--cf-fern); }
+.cf-tile input:checked + .cf-face .cf-tprice { color: var(--cf-fern-deep); }
+.cf-tile input:focus-visible + .cf-face { outline: 2px solid var(--cf-fern); outline-offset: 3px; }
+.cf-tile input:disabled + .cf-face { opacity: 0.5; cursor: not-allowed; }
+
+.cf-swatch {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px var(--cf-edge);
+}
+.cf-swatch-sage { background: var(--cf-sage); }
+.cf-swatch-charcoal { background: var(--cf-charcoal); }
+.cf-swatch-sand { background: var(--cf-sand); }
+.cf-note { color: var(--cf-muted); font-size: 0.9375rem; }
+
+/* Summary: a plain block on desktop, a sticky bar on phones */
+.cf-config { padding-top: 20px; border-top: 1px solid var(--cf-rule); color: var(--cf-muted); }
+.cf-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "total cta" "monthly cta";
+  align-items: center;
+  gap: 0 24px;
+}
+.cf-total { grid-area: total; display: flex; align-items: baseline; gap: 12px; }
+.cf-total-label { color: var(--cf-muted); font-weight: 600; }
+.cf-total strong { font-size: clamp(2rem, 3.4vw, 2.75rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.cf-monthly { grid-area: monthly; color: var(--cf-muted); font-size: 0.9375rem; }
+.cf-monthly strong { color: var(--cf-ink); font-weight: 700; }
+.cf-cta {
+  grid-area: cta;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 32px;
+  border-radius: 999px;
+  background: var(--cf-fern);
+  color: var(--cf-on-fern);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.cf-cta:hover { background: var(--cf-fern-deep); }
+.cf-cta:active { transform: scale(0.98); }
+.cf-sample { color: var(--cf-muted); font-size: 0.875rem; }
+
+.cf-sr {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+@media (max-width: 899px) {
+  .cf-wrap { grid-template-columns: minmax(0, 1fr); }
+  .cf-stage { position: relative; top: 0; min-height: 0; padding: 40px 24px; }
+  .cf-device { width: min(260px, 70%); padding: 16px 16px 56px; border-radius: 24px; }
+  .cf-screen { gap: 8px; padding: 20px 16px 16px; }
+  .cf-leaf { bottom: 16px; }
+  .cf-bar {
+    position: sticky;
+    bottom: 0;
+    z-index: 3;
+    margin-inline: -16px;
+    padding: 12px 16px;
+    border-top: 1px solid var(--cf-rule);
+    background: var(--cf-white);
+    box-shadow: 0 -12px 24px -16px var(--cf-shadow);
+  }
+}
+@media (max-width: 479px) {
+  .cf { padding: 40px 16px; }
+  .cf-panel { gap: 24px; }
+  .cf-face { min-height: 64px; padding: 12px; }
+  .cf-face-row { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .cf-tprice { font-size: 0.875rem; }
+  .cf-total strong { font-size: 1.75rem; }
+  .cf-total-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .cf-cta { padding: 0 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cf-body, .cf-face { transition: none; }
+  .cf-cta:active { transform: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="cf" aria-labelledby="cf-title">
+    <div class="cf-wrap">
+      <div class="cf-stage" aria-hidden="true">
+        <div class="cf-device">
+          <span class="cf-body cf-body-sage"></span>
+          <span class="cf-body cf-body-charcoal"></span>
+          <span class="cf-body cf-body-sand"></span>
+          <div class="cf-screen">
+            <i class="cf-h"></i>
+            <i></i><i style="width: 94%"></i><i style="width: 98%"></i><i style="width: 88%"></i><i style="width: 62%"></i>
+            <i class="cf-gap"></i>
+            <i></i><i style="width: 91%"></i><i style="width: 96%"></i><i style="width: 84%"></i><i style="width: 97%"></i><i style="width: 40%"></i>
+            <i class="cf-page"></i>
+          </div>
+          <svg class="cf-leaf" viewBox="0 0 24 24" focusable="false"><path d="M5 19C5 11 10 5 19 5c0 9-6 14-14 14Zm0 0 8-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+
+      <div class="cf-panel">
+        <div class="cf-head">
+          <h2 class="cf-title" id="cf-title">Make your Fern</h2>
+          <p class="cf-lede">A paper-like screen that is easy on the eyes for hours. Choose a finish, how much to store and how it is covered.</p>
+        </div>
+
+        <fieldset class="cf-group">
+          <legend class="cf-legend">Finish</legend>
+          <div class="cf-tiles">
+            <label class="cf-tile"><input type="radio" name="cf-finish" value="sage" checked><span class="cf-face cf-face-row"><span class="cf-swatch cf-swatch-sage" aria-hidden="true"></span><span class="cf-tname">Sage</span></span></label>
+            <label class="cf-tile"><input type="radio" name="cf-finish" value="charcoal"><span class="cf-face cf-face-row"><span class="cf-swatch cf-swatch-charcoal" aria-hidden="true"></span><span class="cf-tname">Charcoal</span></span></label>
+            <label class="cf-tile"><input type="radio" name="cf-finish" value="sand"><span class="cf-face cf-face-row"><span class="cf-swatch cf-swatch-sand" aria-hidden="true"></span><span class="cf-tname">Sand</span></span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="cf-group">
+          <legend class="cf-legend">Storage</legend>
+          <div class="cf-tiles">
+            <label class="cf-tile"><input type="radio" name="cf-storage" value="16"><span class="cf-face"><span class="cf-tname">16 GB</span><span class="cf-tprice" data-cf-price="storage-16">$144</span></span></label>
+            <label class="cf-tile"><input type="radio" name="cf-storage" value="32" checked><span class="cf-face"><span class="cf-tname">32 GB</span><span class="cf-tprice" data-cf-price="storage-32">$168</span></span></label>
+            <label class="cf-tile"><input type="radio" name="cf-storage" value="64"><span class="cf-face"><span class="cf-tname">64 GB</span><span class="cf-tprice" data-cf-price="storage-64">$192</span></span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="cf-group">
+          <legend class="cf-legend">Protection <span>with Fern Care</span></legend>
+          <div class="cf-tiles">
+            <label class="cf-tile"><input type="radio" name="cf-care" value="none" checked><span class="cf-face"><span class="cf-tname">No plan</span><span class="cf-tprice" data-cf-price="care-none">$0</span></span></label>
+            <label class="cf-tile"><input type="radio" name="cf-care" value="two"><span class="cf-face"><span class="cf-tname">2 years</span><span class="cf-tprice" data-cf-price="care-two">+$24</span></span></label>
+            <label class="cf-tile"><input type="radio" name="cf-care" value="three"><span class="cf-face"><span class="cf-tname">3 years</span><span class="cf-tprice" data-cf-price="care-three">+$36</span></span></label>
+          </div>
+          <p class="cf-note">Covers drops, spills and a cracked screen. Sample terms.</p>
+        </fieldset>
+
+        <p class="cf-config" data-cf-config>Total for Fern in Sage with 32 GB and no protection plan.</p>
+        <div class="cf-bar">
+          <p class="cf-total"><span class="cf-total-label">Total</span><strong data-cf-total>$168</strong></p>
+          <p class="cf-monthly" data-cf-monthly>or <strong>$14.00 a month</strong> for 12 months at 0%</p>
+          <a class="cf-cta" href="#bag">Add to bag</a>
+        </div>
+        <p class="cf-sample">Sample prices in US dollars. The 12-month 0% plan is a sample of instalment terms.</p>
+      </div>
+    </div>
+    <p class="cf-sr" aria-live="polite" data-cf-live></p>
+  </section>
+</main>
+
+<script>
+(() => {
+  const root = document.querySelector('.cf');
+  if (!root) return;
+
+  // <calc> Sample prices in whole cents. Twelve equal payments where the total allows; otherwise the last one absorbs the rounding.
+  const FINISHES = { sage: 'Sage', charcoal: 'Charcoal', sand: 'Sand' };
+  const STORAGE = { 16: 14400, 32: 16800, 64: 19200 };
+  const CARE = {
+    none: { cents: 0, words: 'no protection plan' },
+    two: { cents: 2400, words: 'Fern Care for 2 years' },
+    three: { cents: 3600, words: 'Fern Care for 3 years' },
+  };
+  const MONTHS = 12;
+  const price = (c) => {
+    const total = STORAGE[c.storage] + CARE[c.care].cents;
+    const monthly = Math.ceil(total / MONTHS);
+    const last = total - monthly * (MONTHS - 1);
+    return { total, monthly, last, even: last === monthly };
+  };
+  // </calc>
+
+  root.setAttribute('data-js', '');
+
+  const usdWhole = (cents) => new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'USD',
+    minimumFractionDigits: cents % 100 === 0 ? 0 : 2,
+    maximumFractionDigits: 2,
+  }).format(cents / 100);
+  const usdCents = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+  const usd2 = (cents) => usdCents.format(cents / 100);
+  const q = (sel) => root.querySelector(sel);
+  const live = q('[data-cf-live]');
+
+  // Tile prices come from the same data as the total
+  Object.keys(STORAGE).forEach((k) => { q('[data-cf-price="storage-' + k + '"]').textContent = usdWhole(STORAGE[k]); });
+  Object.keys(CARE).forEach((k) => {
+    q('[data-cf-price="care-' + k + '"]').textContent = CARE[k].cents ? '+' + usdWhole(CARE[k].cents) : usdWhole(0);
+  });
+
+  const read = () => ({
+    finish: q('input[name="cf-finish"]:checked').value,
+    storage: q('input[name="cf-storage"]:checked').value,
+    care: q('input[name="cf-care"]:checked').value,
+  });
+
+  let liveTimer = 0;
+  const render = (speak) => {
+    const c = read();
+    const p = price(c);
+    q('[data-cf-config]').textContent = 'Total for Fern in ' + FINISHES[c.finish] + ' with ' + c.storage + ' GB and ' + CARE[c.care].words + '.';
+    q('[data-cf-total]').textContent = usdWhole(p.total);
+    const monthly = q('[data-cf-monthly]');
+    monthly.textContent = '';
+    const strong = document.createElement('strong');
+    strong.textContent = usd2(p.monthly) + ' a month';
+    if (p.even) {
+      monthly.append('or ', strong, ' for ' + MONTHS + ' months at 0%');
+    } else {
+      monthly.append('or ', strong, ' at 0%, with a final ' + usd2(p.last));
+    }
+    if (speak) {
+      window.clearTimeout(liveTimer);
+      liveTimer = window.setTimeout(() => {
+        live.textContent = FINISHES[c.finish] + ', ' + c.storage + ' GB, ' + CARE[c.care].words + '. Total ' + usdWhole(p.total) + ', or ' + usd2(p.monthly) + ' a month for ' + MONTHS + ' months.';
+      }, 300);
+    }
+  };
+
+  root.querySelectorAll('input[name="cf-finish"], input[name="cf-storage"], input[name="cf-care"]').forEach((el) => {
+    el.addEventListener('change', () => render(true));
+  });
+  render(false);
+})();
+</script>
+</body>
+</html>

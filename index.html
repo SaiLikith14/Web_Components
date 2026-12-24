@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sections library</title>
+  <meta name="description" content="Website sections ready for your AI agent. Preview, copy the code or copy the prompt.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="viewer.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the sections</a>
+
+  <header class="bar">
+    <a class="wordmark" href="#">Sections</a>
+    <a class="back" id="back" href="#" hidden>All sections</a>
+    <label class="picker" id="picker-wrap" hidden>
+      <span class="visually-hidden">Choose a section</span>
+      <select id="picker"></select>
+    </label>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- Front page -->
+    <div class="home" id="home">
+      <div class="intro" id="intro">
+        <h1>Website sections, ready for your AI agent</h1>
+        <p>Pick one you like. Copy the code, or the prompt that rebuilds it.</p>
+      </div>
+      <div class="filters">
+        <nav class="chips" id="chips" aria-label="Categories"></nav>
+        <label class="find">
+          <span class="visually-hidden">Search sections</span>
+          <input id="find" type="search" placeholder="Search" autocomplete="off">
+        </label>
+      </div>
+      <div id="wall"></div>
+      <noscript><p class="note">The library needs JavaScript. Each section also opens on its own from its folder.</p></noscript>
+    </div>
+
+    <!-- One section -->
+    <div class="shell" id="detail" hidden>
+      <nav class="rail" aria-label="Sections">
+        <label class="search">
+          <span class="visually-hidden">Filter sections</span>
+          <input id="filter" type="search" placeholder="Filter by name or style" autocomplete="off">
+        </label>
+        <div id="rail-list"></div>
+      </nav>
+
+      <div class="main">
+        <div class="head">
+          <div class="titles">
+            <h1 id="title" tabindex="-1"></h1>
+            <p id="summary" class="summary"></p>
+            <p id="facts" class="facts"></p>
+          </div>
+          <div class="actions">
+            <button class="btn primary" id="copy-prompt" type="button">Copy prompt</button>
+            <button class="btn" id="copy-code" type="button">Copy code</button>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="tabs" role="tablist" aria-label="View">
+            <button role="tab" id="tab-preview" aria-selected="true" aria-controls="panel-preview" data-tab="preview">Preview</button>
+            <button role="tab" id="tab-code" aria-selected="false" aria-controls="panel-code" data-tab="code" tabindex="-1">Code</button>
+            <button role="tab" id="tab-prompt" aria-selected="false" aria-controls="panel-prompt" data-tab="prompt" tabindex="-1">Prompt</button>
+          </div>
+          <div class="devices" role="group" aria-label="Device size">
+            <button type="button" data-device="desktop" aria-pressed="true">Desktop</button>
+            <button type="button" data-device="tablet" aria-pressed="false">Tablet</button>
+            <button type="button" data-device="mobile" aria-pressed="false">Mobile</button>
+          </div>
+          <label class="theme">
+            <span>Theme</span>
+            <select id="theme"><option value="">Original</option></select>
+          </label>
+          <div class="tools">
+            <button class="btn quiet" id="fullscreen" type="button">Fullscreen</button>
+            <a class="btn quiet" id="open-tab" href="#" target="_blank" rel="noopener">Open in new tab</a>
+            <button class="btn quiet" id="reload" type="button">Reload</button>
+          </div>
+        </div>
+
+        <section class="panel" id="panel-preview" role="tabpanel" aria-labelledby="tab-preview">
+          <div class="stage" id="stage" tabindex="-1">
+            <div class="frame" id="frame-wrap">
+              <iframe id="frame" title="Section preview"></iframe>
+            </div>
+            <p class="size" id="size"></p>
+          </div>
+        </section>
+        <section class="panel" id="panel-code" role="tabpanel" aria-labelledby="tab-code" hidden>
+          <pre class="source" tabindex="0" aria-label="Code"><code id="code"></code></pre>
+        </section>
+        <section class="panel" id="panel-prompt" role="tabpanel" aria-labelledby="tab-prompt" hidden>
+          <pre class="source prose" tabindex="0" aria-label="Prompt"><code id="prompt"></code></pre>
+        </section>
+
+        <p class="keys">Keyboard: <kbd>[</kbd> and <kbd>]</kbd> move between sections, <kbd>F</kbd> opens fullscreen.</p>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="library.js"></script>
+  <script src="themes.js"></script>
+  <script src="viewer.js"></script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code Hero hero for Pigeon</title>
+<meta name="description" content="A developer hero where you edit a real request in place and the reply beside it changes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700;800&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+/* Hallmark · hero · custom · component scope · signature: the values inside the code sample are live controls, so the first request is made before signing up */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R4 V5 · weakest: R, code gets tight on phones; the lines are kept short and the request and reply stack */
+/* Hallmark · waive 26b · Weight in grams · both controls always accept input, and a wrong weight is answered inside the reply */
+:root {
+  --ch-bg: oklch(80% 0.135 355);
+  --ch-ink: oklch(13% 0.01 355);
+  --ch-soft: oklch(28% 0.05 355);
+  --ch-black: oklch(13% 0.01 355);
+  --ch-white: oklch(97% 0.008 355);
+  --ch-dim: oklch(74% 0.03 355);
+  --ch-rule: oklch(32% 0.015 355);
+  --ch-pink: oklch(84% 0.11 355);
+  --ch-focus: var(--ch-ink);
+  --ch-font: "Geist", "Segoe UI", system-ui, sans-serif;
+  --ch-mono: "Geist Mono", ui-monospace, Consolas, monospace;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body { background: var(--ch-bg); color: var(--ch-ink); font-family: var(--ch-font); -webkit-font-smoothing: antialiased; }
+
+.ch { box-sizing: border-box; min-height: 100svh; background: var(--ch-bg); color: var(--ch-ink); font-family: var(--ch-font); font-size: 1.0625rem; line-height: 1.45; }
+.ch *, .ch *::before, .ch *::after { box-sizing: border-box; }
+.ch :where(h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote, fieldset, legend, pre) { margin: 0; padding: 0; border: 0; min-width: 0; }
+.ch :where(h1, h2, h3) { text-wrap: balance; }
+.ch :where(p, li) { text-wrap: pretty; }
+.ch [hidden] { display: none; }
+.ch :focus-visible { outline: 3px solid var(--ch-focus); outline-offset: 3px; }
+
+.ch { --ch-side: max(40px, calc((100% - 1320px) / 2)); display: grid; grid-template-rows: auto minmax(0, 1fr) auto; padding-top: 24px; }
+.ch-top { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-inline: var(--ch-side); }
+.ch-brand { color: inherit; font-size: 1.375rem; font-weight: 800; letter-spacing: -0.045em; text-decoration: none; }
+.ch-link { padding-block: 12px; color: inherit; font-weight: 500; text-underline-offset: 4px; }
+.ch-link:hover { text-decoration-thickness: 2px; }
+
+.ch-say { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 32px 64px; align-items: end; align-self: end; padding: 32px var(--ch-side) 40px; }
+.ch-title { max-width: 9.5em; font-size: clamp(3rem, 0.8rem + 7.4vw, 7.5rem); font-weight: 800; line-height: 0.88; letter-spacing: -0.065em; overflow-wrap: break-word; text-wrap: balance; }
+.ch-lede { color: var(--ch-soft); font-size: 1.25rem; font-weight: 500; line-height: 1.35; }
+.ch-go { display: inline-grid; place-items: center; min-height: 56px; margin-top: 20px; padding: 0 28px; border-radius: 6px; background: var(--ch-ink); color: var(--ch-white); font-size: 1.125rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.ch-go:hover { background: var(--ch-soft); }
+.ch-go:active { transform: translateY(1px); }
+
+.ch-code { --ch-focus: var(--ch-pink); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding-inline: var(--ch-side); background: var(--ch-black); color: var(--ch-white); }
+.ch-half { min-width: 0; padding-block: 20px 28px; }
+.ch-half + .ch-half { padding-left: 40px; border-left: 1px solid var(--ch-rule); }
+.ch-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; margin-bottom: 12px; color: var(--ch-dim); }
+.ch-langs { display: flex; gap: 20px; }
+.ch-lang { position: relative; }
+.ch-lang input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.ch-lang span { display: grid; align-items: center; min-height: 44px; font-weight: 500; }
+.ch-lang input:hover + span { color: var(--ch-white); }
+.ch-lang input:checked + span { color: var(--ch-white); box-shadow: inset 0 -2px 0 var(--ch-pink); }
+.ch-lang input:focus-visible + span { outline: 3px solid var(--ch-pink); outline-offset: 3px; }
+.ch pre { min-height: 13.8em; overflow-x: auto; font: 400 1rem/1.72 var(--ch-mono); font-variant-ligatures: none; tab-size: 2; }
+.ch pre i { color: var(--ch-pink); font-style: normal; }
+.ch pre :is(select, input) { height: 28px; margin: 0; padding: 0 4px; border: 0; border-radius: 4px; background: var(--ch-pink); color: var(--ch-black); font: 500 1rem/1 var(--ch-mono); cursor: pointer; }
+.ch pre input { width: 5.4em; cursor: text; }
+.ch-note { color: var(--ch-dim); font-size: 0.9375rem; }
+.ch-hear { position: absolute; top: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ch:not([data-js]) .ch-langs { display: none; }
+
+@media (max-height: 859px) and (min-width: 900px) {
+  .ch-title { font-size: clamp(3rem, 0.8rem + 6.2vw, 6.5rem); }
+  .ch pre { font-size: 0.9375rem; line-height: 1.65; }
+}
+@media (max-width: 899px) {
+  .ch { --ch-side: 20px; padding-top: 12px; }
+  .ch-say { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-block: 40px 32px; }
+  .ch-title { font-size: clamp(2.75rem, 15.5vw, 6.5rem); }
+  .ch-go { width: 100%; }
+  .ch-code { grid-template-columns: minmax(0, 1fr); }
+  .ch-half { padding-block: 12px 20px; }
+  .ch-half + .ch-half { padding: 8px 0 24px; border: 0; border-top: 1px solid var(--ch-rule); }
+}
+@media (max-width: 479px) {
+  .ch pre { font-size: 0.8125rem; }
+  .ch pre :is(select, input) { height: 44px; margin-block: 2px; font-size: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ch-go:active { transform: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="ch" aria-labelledby="ch-title">
+    <div class="ch-top">
+      <a class="ch-brand" href="#">Pigeon</a>
+      <a class="ch-link" href="#">Read the docs</a>
+    </div>
+    <div class="ch-say">
+      <h1 class="ch-title" id="ch-title">Ship anything with one request.</h1>
+      <div>
+        <p class="ch-lede">Send a weight and a country. Get back prices and days.</p>
+        <a class="ch-go" href="#" data-primary>Get an API key</a>
+      </div>
+    </div>
+    <div class="ch-code">
+      <div class="ch-half">
+        <div class="ch-bar">
+          <div class="ch-langs" role="radiogroup" aria-label="Language">
+            <label class="ch-lang"><input type="radio" name="ch-lang" value="curl" checked><span>cURL</span></label>
+            <label class="ch-lang"><input type="radio" name="ch-lang" value="js"><span>JavaScript</span></label>
+            <label class="ch-lang"><input type="radio" name="ch-lang" value="py"><span>Python</span></label>
+          </div>
+        </div>
+        <pre tabindex="0" aria-label="Request" data-request>curl api.pigeon.example/v1/rates \
+    -u $PIGEON_KEY: \
+    -d <i>to</i>=JP \
+    -d <i>grams</i>=1200</pre>
+      </div>
+      <div class="ch-half">
+        <div class="ch-bar"><p data-code>200 OK</p><p class="ch-note">Sample rates</p></div>
+        <pre tabindex="0" aria-label="Reply" data-reply>{
+    <i>"to"</i>: "JP",
+    <i>"grams"</i>: 1200,
+    <i>"rates"</i>: {
+      <i>"sea"</i>: { <i>"days"</i>: 24, <i>"usd"</i>: 13.60 },
+      <i>"air"</i>: { <i>"days"</i>: 7, <i>"usd"</i>: 21.76 },
+      <i>"express"</i>: { <i>"days"</i>: 2, <i>"usd"</i>: 38.08 }
+    }
+  }</pre>
+      </div>
+    </div>
+    <p class="ch-hear" role="status" data-hear></p>
+  </section>
+</main>
+<script>
+(() => {
+  const root = document.querySelector('.ch');
+  const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
+  root.dataset.js = '';
+
+  // Edit these to change the sample. `base` and `per` (per 100 g) are in US dollars.
+  const PLACES = {
+    JP: { name: 'Japan', base: 7.6, per: 0.5, days: [24, 7, 2] },
+    GB: { name: 'United Kingdom', base: 6.2, per: 0.4, days: [14, 5, 2] },
+    BR: { name: 'Brazil', base: 8.4, per: 0.55, days: [21, 8, 3] },
+    US: { name: 'United States', base: 4.1, per: 0.3, days: [6, 3, 1] },
+  };
+  const WAYS = [['sea', 1], ['air', 1.6], ['express', 2.8]];
+  // `{to}` and `{grams}` are where the live controls go.
+  const CODE = {
+    curl: 'curl api.pigeon.example/v1/rates \\\n  -u $PIGEON_KEY: \\\n  -d <i>to</i>={to} \\\n  -d <i>grams</i>={grams}',
+    js: 'const rates = await pigeon.rates({\n  <i>to</i>: {to},\n  <i>grams</i>: {grams},\n});\n\nconsole.log(rates);',
+    py: 'rates = pigeon.rates(\n  <i>to</i>={to},\n  <i>grams</i>={grams},\n)\n\nprint(rates)',
+  };
+  const request = $('[data-request]'), reply = $('[data-reply]'), hear = $('[data-hear]');
+  let timer;
+
+  const to = document.createElement('select');
+  to.setAttribute('aria-label', 'Country');
+  Object.keys(PLACES).forEach((k) => to.append(new Option(`"${k}"`, k)));
+  const grams = Object.assign(document.createElement('input'), { type: 'number', min: 1, max: 20000, step: 100, value: 1200 });
+  grams.setAttribute('aria-label', 'Weight in grams');
+
+  function write(lang) {
+    request.innerHTML = CODE[lang].replace(/\{(to|grams)\}/g, '<b data-slot="$1"></b>');
+    request.querySelector('[data-slot="to"]').replaceWith(to);
+    request.querySelector('[data-slot="grams"]').replaceWith(grams);
+  }
+  function answer() {
+    const g = Number(grams.value), place = PLACES[to.value];
+    const good = Number.isInteger(g) && g >= 1 && g <= 20000;
+    let spoken = 'Error 422. Weight must be 1 to 20,000 grams.';
+    if (good) {
+      const rates = WAYS.map(([by, times], i) => ({ by, days: place.days[i], usd: ((place.base + (g / 100) * place.per) * times).toFixed(2) }));
+      const rows = rates.map((r) => `    <i>"${r.by}"</i>: { <i>"days"</i>: ${r.days}, <i>"usd"</i>: ${r.usd} }`).join(',\n');
+      reply.innerHTML = `{\n  <i>"to"</i>: "${to.value}",\n  <i>"grams"</i>: ${g},\n  <i>"rates"</i>: {\n${rows}\n  }\n}`;
+      spoken = `${place.name}, ${g} grams: ` + rates.map((r) => `${r.by} $${r.usd}`).join(', ');
+    } else {
+      reply.innerHTML = '{\n  <i>"error"</i>: "bad_weight",\n  <i>"message"</i>: "Send 1 to 20000 grams."\n}';
+    }
+    $('[data-code]').textContent = good ? '200 OK' : '422 Not accepted';
+    clearTimeout(timer);
+    timer = setTimeout(() => { hear.textContent = spoken; }, 500);
+  }
+
+  $$('[name="ch-lang"]').forEach((r) => r.addEventListener('change', () => write(r.value)));
+  to.addEventListener('change', answer);
+  grams.addEventListener('input', answer);
+  write($('[name="ch-lang"]:checked').value);
+  answer();
+})();
+</script>
+</body>
+</html>

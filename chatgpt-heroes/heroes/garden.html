@@ -1,0 +1,776 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Mechanical Garden • Moss &amp; Co.</title>
+<style>
+@font-face {
+  font-family: DM;
+  src: url('../assets/dm.woff2') format('woff2');
+  font-display: swap;
+}
+* {
+  box-sizing: border-box;
+}
+:root {
+  --ink: #153f35;
+  --apricot: #ffac78;
+  --cream: #fff3cd;
+  --sand: #f8dba0;
+}
+body {
+  margin: 0;
+  font:
+    500 clamp(14px, 1.28vw, 21px)/1.4 DM,
+    Arial,
+    sans-serif;
+  color: var(--cream);
+  background: #133b33;
+}
+main {
+  min-height: max(100svh, 58vw);
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 72% 50%, #457a58 0%, #295746 31%, transparent 58%),
+    linear-gradient(145deg, #123734, #1c473c 63%, #193731);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 41% 59%;
+  align-items: center;
+}
+button,
+input {
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #ffec8e;
+  outline-offset: 4px;
+}
+svg {
+  display: block;
+}
+header {
+  position: absolute;
+  left: 5vw;
+  right: 5vw;
+  top: 4.8vh;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 2;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.28em;
+  font:
+    700 1.6em Georgia,
+    serif;
+  letter-spacing: -0.055em;
+}
+.brand svg {
+  width: 1.48em;
+}
+#reset {
+  gap: 0.5em;
+  font-size: 0.92em;
+}
+#reset svg {
+  width: 1.35em;
+}
+#reset:hover {
+  color: #ffbc75;
+}
+.copy {
+  position: relative;
+  padding: 10vw 0 5vw 5vw;
+}
+h1 {
+  font:
+    bold 7.3vw/0.91 Georgia,
+    serif;
+  letter-spacing: -0.075em;
+  margin: 0;
+  color: var(--cream);
+}
+p {
+  font-size: 1.05em;
+  line-height: 1.5;
+  letter-spacing: -0.015em;
+  margin: 1.35em 0;
+  max-width: 21em;
+  color: #e3e5c9;
+}
+.plants {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  margin: 1.6em 0 1.35em;
+}
+.plants button {
+  padding: 0.5em 0.9em 0.5em 0.6em;
+  border: 1px solid #fff2c765;
+  border-radius: 5em;
+  font-weight: 650;
+  gap: 0.45em;
+  font-size: 0.92em;
+}
+.plants svg {
+  width: 1.7em;
+  height: 1.7em;
+}
+.plants button[aria-pressed='true'] {
+  background: var(--cream);
+  color: var(--ink);
+}
+.plants button:hover {
+  border-color: var(--cream);
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 1.6em;
+}
+#advance,
+#download {
+  font-weight: 750;
+  font-size: 0.99em;
+  gap: 0.6em;
+}
+#advance {
+  background: var(--apricot);
+  border-radius: 2.5em;
+  padding: 0.95em 1.55em;
+  color: #143c32;
+  box-shadow: inset 0 -3px #a4422c50;
+}
+#advance:hover {
+  background: #ffc194;
+}
+#download:hover {
+  text-decoration: underline;
+}
+.actions svg {
+  width: 1.25em;
+}
+.note {
+  padding-left: 1em;
+  border-left: 2px solid #fbc78d;
+  font-size: 0.95em;
+  margin-top: 2.1em;
+  min-height: 4.1em;
+  max-width: 24em;
+  line-height: 1.4;
+}
+.note strong {
+  display: block;
+  color: #ffd39a;
+  margin-bottom: 0.2em;
+}
+.world {
+  position: relative;
+  width: min(58vw, 98svh);
+  min-width: 55vw;
+  aspect-ratio: 1;
+  justify-self: center;
+  align-self: center;
+  margin: auto;
+}
+#jar {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+#growth {
+  transition: transform 0.7s ease-out;
+}
+#rainfall line {
+  animation: rain 1.8s linear infinite;
+}
+@keyframes rain {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  20% {
+    opacity: 0.65;
+  }
+  80% {
+    opacity: 0.48;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(66px);
+  }
+}
+.console {
+  position: absolute;
+  width: 66.8%;
+  left: 16.6%;
+  top: 83.4%;
+  display: flex;
+  gap: 10%;
+  justify-content: center;
+  align-items: center;
+  font-size: clamp(12px, 1.09vw, 19px);
+  font-weight: 700;
+  color: #fff1bc;
+}
+.lever {
+  display: flex;
+  gap: 0.7em;
+  align-items: center;
+  width: 41%;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.lever span {
+  display: flex;
+  gap: 0.35em;
+  align-items: center;
+}
+.lever svg {
+  width: 1.35em;
+  height: 1.35em;
+}
+.lever output {
+  font-variant-numeric: tabular-nums;
+}
+.lever input {
+  margin: 0;
+  width: 100%;
+  appearance: none;
+  border: 1px solid #e2c37a66;
+  border-radius: 6px;
+  height: 10px;
+  background: linear-gradient(#291709, #3f2c15);
+  box-shadow:
+    0 1px #b4965a50,
+    inset 0 2px 3px #050400;
+  cursor: ew-resize;
+}
+.lever input::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 24px;
+  background: linear-gradient(90deg, #a76c30, #ffda82 22%, #ffe8ac 37%, #a96d2e 72%, #ebbd6c);
+  box-shadow:
+    inset 0 2px #ffdf9288,
+    0 4px 4px #24170988;
+  border-radius: 5px;
+  border: 1px solid #5c3414;
+}
+.lever input::-moz-range-thumb {
+  width: 20px;
+  height: 24px;
+  background: linear-gradient(90deg, #a76c30, #ffda82 22%, #ffe8ac 37%, #a96d2e 72%, #ebbd6c);
+  border-radius: 5px;
+  border: 1px solid #5c3414;
+}
+.texture {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.115;
+  mix-blend-mode: soft-light;
+}
+@media (max-width: 1020px) {
+  .copy {
+    padding-left: 4vw;
+  }
+  .plants {
+    gap: 0.44em;
+  }
+  .plants button {
+    font-size: 0.85em;
+  }
+  .console {
+    top: 82.7%;
+  }
+  .actions {
+    gap: 1em;
+  }
+}
+@media (max-width: 820px) {
+  main {
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+    justify-content: space-between;
+    padding: 20px 0;
+    background: radial-gradient(ellipse at 50% 68%, #457a58, #123734 64%);
+  }
+  header {
+    position: relative;
+    inset: auto;
+    width: 89%;
+  }
+  .brand {
+    font-size: 1.42em;
+  }
+  .copy {
+    display: contents;
+  }
+  h1 {
+    font-size: clamp(33px, 8.6vw, 57px);
+    text-align: center;
+    margin: 24px auto 3px;
+    line-height: 1.08;
+  }
+  h1 br {
+    display: none;
+  }
+  p {
+    text-align: center;
+    font-size: 14px;
+    max-width: min(88%, 26em);
+    margin: 0.4em auto 0.7em;
+  }
+  .plants {
+    margin: 0.5em auto 0.1em;
+    gap: 0.5em;
+  }
+  .plants button {
+    font-size: 13px;
+    padding: 0.48em 0.83em 0.48em 0.63em;
+    gap: 0.35em;
+  }
+  .actions {
+    order: 4;
+    gap: 1.5em;
+    margin: 1.1em auto 0.6em;
+  }
+  .note {
+    order: 3;
+    min-height: 4.4em;
+    margin: 0.2em auto 0;
+    width: 85%;
+    max-width: 25em;
+    text-align: center;
+    border: 0;
+    padding: 0;
+  }
+  .world {
+    width: min(100%, 500px);
+    margin: 0 auto;
+    align-self: center;
+  }
+  .console {
+    top: 82.4%;
+    width: 70%;
+    left: 15%;
+    font-size: 12px;
+    gap: 7%;
+  }
+  .lever {
+    gap: 0.62em;
+    width: 42%;
+  }
+  .lever input {
+    height: 8px;
+  }
+  .lever input::-webkit-slider-thumb {
+    height: 22px;
+    width: 18px;
+  }
+}
+@media (max-width: 365px) {
+  .console {
+    top: 82%;
+    font-size: 11px;
+  }
+  .lever {
+    gap: 0.4em;
+  }
+  .plants button {
+    font-size: 12px;
+  }
+  .actions {
+    gap: 1em;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="brand"><svg viewBox="0 0 50 43" fill="#bcd877" aria-hidden="true"><path d="M24 30Q-6 31 2 3 19 2 24 30M26 25Q22-2 48 4 48 24 26 25"/><path d="M24 40Q24 17 38 11M24 39Q26 26 11 14" fill="none" stroke="#c9df89" stroke-width="4" stroke-linecap="round"/></svg>Moss &amp; Co.</div>
+ <button id="reset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 10a9 9 0 1 1 1 7M3 3v8h8"/></svg>Start over</button>
+</header>
+<section class="copy">
+ <h1>Grow a <br>little wild.</h1>
+ <p>Choose your plant, set the rain and sunlight, then see what a week can do.</p>
+ <div class="plants" role="group" aria-label="Plant variety"></div>
+ <div class="actions">
+  <button id="advance">Next week<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></button>
+  <button id="download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v6h16v-6"/></svg>Care card</button>
+ </div>
+ <div class="note" aria-live="polite"><strong id="week"></strong><span id="report"></span></div>
+</section>
+<section class="world" aria-label="Glass terrarium">
+<svg id="jar" viewBox="0 0 760 760" aria-hidden="true">
+<defs>
+ <linearGradient id="brass"><stop stop-color="#794424"/><stop offset=".1" stop-color="#edac55"/><stop offset=".21" stop-color="#ffdb88"/><stop offset=".46" stop-color="#bc7732"/><stop offset=".76" stop-color="#f2c574"/><stop offset=".9" stop-color="#b08033"/><stop offset="1" stop-color="#713a18"/></linearGradient>
+ <linearGradient id="rim" x2="0" y2="1"><stop stop-color="#ffde87"/><stop offset=".32" stop-color="#af6525"/><stop offset=".5" stop-color="#ffdd89"/><stop offset="1" stop-color="#663519"/></linearGradient>
+ <linearGradient id="dome" x2="1" y2=".27"><stop stop-color="#deffce" stop-opacity=".7"/><stop offset=".08" stop-color="#76be94" stop-opacity=".56"/><stop offset=".52" stop-color="#d9ec9c" stop-opacity=".39"/><stop offset=".92" stop-color="#7bb98b" stop-opacity=".28"/><stop offset="1" stop-color="#e0ffc5" stop-opacity=".74"/></linearGradient>
+ <linearGradient id="wood" x2="0" y2="1"><stop stop-color="#76442d"/><stop offset="1" stop-color="#3f201e"/></linearGradient>
+ <linearGradient id="panel" x2="0" y2="1"><stop stop-color="#604225"/><stop offset=".37" stop-color="#422e18"/><stop offset="1" stop-color="#231e10"/></linearGradient>
+ <radialGradient id="halo"><stop stop-color="#ffe274" stop-opacity=".85"/><stop offset="1" stop-color="#fee887" stop-opacity="0"/></radialGradient>
+ <filter id="shade" x="-50%" y="-50%" width="200%" height="210%"><feDropShadow dx="3" dy="6" stdDeviation="4" flood-color="#12221a" flood-opacity=".40"/></filter>
+ <path id="bell" d="M127 553V337a253 248 0 0 1 506 0V553Q636 581 380 581T127 553"/>
+ <clipPath id="inside"><use href="#bell"/></clipPath>
+</defs>
+<ellipse cx="382" cy="715" rx="326" ry="28" fill="#0e221d" opacity=".36"/>
+<g id="stars"></g>
+<circle cx="380" cy="67" r="31" fill="none" stroke="url(#brass)" stroke-width="10"/>
+<rect x="346" y="86" width="68" height="16" rx="7" fill="url(#brass)"/>
+<use href="#bell" fill="url(#dome)" stroke="#d2f6cf" stroke-width="3"/>
+<g clip-path="url(#inside)">
+ <g id="sun"><circle cx="472" cy="216" r="178" fill="url(#halo)"/><circle cx="472" cy="216" r="52" fill="#ffef97"/></g>
+ <g id="rainfall" stroke="#e1fff5" stroke-width="3" stroke-linecap="round"></g>
+ <g id="back"></g>
+ <g id="growth"></g>
+ <path d="M94 468Q218 429 373 480T680 437L664 607H99Z" fill="url(#wood)"/>
+ <path d="M94 468Q218 429 373 480T680 437" stroke="#8da94c" stroke-width="22" fill="none"/>
+ <path d="M94 473Q218 434 373 485T680 442" stroke="#688c3a" stroke-width="10" fill="none"/>
+ <g id="roots"></g>
+ <g id="front"></g>
+</g>
+<use href="#bell" fill="none" stroke="#e3ffe3" stroke-width="2" opacity=".45"/>
+<path d="M163 281Q181 180 296 132" stroke="#edffe0" stroke-width="14" stroke-linecap="round" fill="none" opacity=".49"/>
+<path d="M601 349V505M162 310V348" stroke="#fff8ca" stroke-width="10" stroke-linecap="round" fill="none" opacity=".26"/>
+<rect x="105" y="562" width="550" height="39" rx="18" fill="url(#rim)"/>
+<rect x="118" y="586" width="524" height="122" rx="17" fill="url(#brass)"/>
+<rect x="127" y="596" width="506" height="104" rx="9" fill="url(#panel)" stroke="#fbcd6d" stroke-width="2"/>
+<path d="M130 613H630M380 614V699" stroke="#92733c" stroke-width="2"/>
+<g id="plate"></g>
+<rect x="100" y="703" width="560" height="18" rx="8" fill="url(#rim)"/>
+</svg>
+<div class="console">
+ <label class="lever"><span><svg viewBox="0 0 24 24" fill="#a0daf7" aria-hidden="true"><path d="M12 1Q3 11 5 17a7.4 7.4 0 0 0 14 0Q21 11 12 1"/></svg>Rain</span><output id="rainVal"></output><input type="range" id="rain" min="0" max="100" step="5" value="60" aria-label="Rain"></label>
+ <label class="lever"><span><svg viewBox="0 0 24 24" fill="none" stroke="#ffd374" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="#ffd374"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>Light</span><output id="sunVal"></output><input type="range" id="light" min="0" max="100" step="5" value="55" aria-label="Light"></label>
+</div>
+</section>
+<svg class="texture" aria-hidden="true"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".63" numOctaves="2"/></filter><rect width="100%" height="100%" filter="url(#grain)"/></svg>
+</main>
+<script>
+const $ = (s) => document.querySelector(s)
+const plantList = [
+  {
+    name: 'Poppy',
+    rain: 50,
+    light: 75,
+    tip: 'A sunny spot and light showers bring out the petals.',
+    art: '<path d="M12 23V10" stroke="#719244" stroke-width="2"/><path d="M12 16Q-1 15 2 4L8 6Q13-4 17 6L22 4Q24 15 12 16" fill="#ec6843"/><circle cx="12" cy="12" r="3" fill="#783b26"/>',
+  },
+  {
+    name: 'Fern',
+    rain: 80,
+    light: 35,
+    tip: 'Keep the soil damp and give the fronds filtered light.',
+    art: '<path d="M4 22 20 3M11 14 9 6M14 10 14 3M8 18 4 12M10 17 18 18M14 13 21 13M17 8 22 8" stroke="#8bbd54" stroke-width="3" stroke-linecap="round"/>',
+  },
+  {
+    name: 'Aloe',
+    rain: 20,
+    light: 85,
+    tip: 'A dry spell and a bright window suit these thick leaves.',
+    art: '<path d="M12 22Q2 20 1 6 9 12 10 15 7 10 13 1 17 8 14 16 18 8 23 6 22 22 12 22" fill="#74afa1"/>',
+  },
+]
+const each = (n, fn) => Array.from({ length: n }, (_, i) => fn(i)).join('')
+const p = (d, c, stroke = 'none', w = 1) =>
+  '<path d="' + d + '" fill="' + c + '" stroke="' + stroke + '" stroke-width="' + w + '"/>'
+const oval = (x, y, rx, ry, c) =>
+  '<ellipse cx="' + x + '" cy="' + y + '" rx="' + rx + '" ry="' + ry + '" fill="' + c + '"/>'
+const g = (x, y, s, a, draw) =>
+  '<g transform="translate(' + x + ' ' + y + ') rotate(' + a + ') scale(' + s + ')">' + draw + '</g>'
+const spark = p('M0-16Q2 0 12 0 2 1 0 16Q-2 1-12 0-2-2 0-16', '#fce19b')
+$('#stars').innerHTML = [
+  [140, 155, 1],
+  [89, 218, 0.55],
+  [670, 250, 0.63],
+  [612, 126, 0.8],
+  [53, 426, 0.87],
+  [679, 466, 1.3],
+  [715, 401, 0.52],
+  [201, 72, 0.42],
+  [521, 59, 0.4],
+  [67, 551, 0.4],
+]
+  .map(([x, y, s]) => g(x, y, s, 0, spark))
+  .join('')
+const leaf = (x, y, r, size, color, shine) =>
+  g(
+    x,
+    y,
+    size,
+    r,
+    p('M0 0Q-47-31-8-132Q54-52 0 0', color) +
+      p('M0 0Q24-42-8-132Q54-52 0 0', shine) +
+      p('M0 0Q8-38-8-125M4-39L-19-63M3-65L19-88M1-87L-13-104', 'none', '#daedb373', 2),
+  )
+const frond = (x, y, angle, size, color) =>
+  g(
+    x,
+    y,
+    size,
+    angle,
+    p('M0 0Q15-98 0-189', 'none', '#7f963a', 5) +
+      each(9, (i) =>
+        g(
+          3 + 5 * Math.sin(i * 0.45),
+          -25 - 18 * i,
+          1 - i * 0.057,
+          0,
+          p('M0 0Q-43 4-48-38Q-14-30 0 0M0 0Q43 4 48-38Q14-30 0 0', color),
+        ),
+      ) +
+      p('M1-174Q-24-199 0-228Q20-195 1-174', color),
+  )
+const poppy = (x, y, r, s, c) =>
+  g(
+    x,
+    y,
+    s,
+    r,
+    p('M0 0Q-30-64 0-150', 'none', '#778739', 6) +
+      leaf(-9, -54, -47, 0.49, '#759c33', '#a2b94c') +
+      leaf(-9, -86, 62, 0.41, '#498454', '#689846') +
+      g(
+        0,
+        -150,
+        1,
+        0,
+        each(6, (i) => g(0, 0, 1, 60 * i, oval(0, -21, 24, 30, i % 2 ? c : '#ff8961'))) +
+          each(5, (i) => g(0, 0, 1, 72 * i, p('M0-3Q-25-25 0-37Q18-19 0-3', c))) +
+          oval(0, 0, 15, 15, '#502834') +
+          each(12, (i) => g(0, 0, 1, 30 * i, oval(0, -14, 2, 2, '#ffd86e'))) +
+          oval(0, 0, 7, 7, '#feaa42'),
+      ),
+  )
+const shroom = (x, y, s) =>
+  g(
+    x,
+    y,
+    s,
+    0,
+    p('M-13 0Q4-19-4-38H7Q17-7 11 0', '#f6d29d') +
+      p('M-33-37Q-29-75 0-76Q29-75 33-37Q6-28-33-37', '#e1653e') +
+      oval(-12, -58, 6, 7, '#ffe2a3') +
+      oval(9, -65, 5, 5, '#fff0b6') +
+      oval(18, -47, 4, 4, '#fff0b6'),
+  )
+$('#back').innerHTML =
+  '<g filter="url(#shade)">' +
+  frond(235, 444, -24, 1.06, '#266650') +
+  frond(504, 447, 29, 1.17, '#276752') +
+  each(8, (i) =>
+    leaf(
+      181 + i * 54,
+      475,
+      Math.sin(i * 2) * 28,
+      1.2 + Math.sin(i) * 0.36,
+      i % 2 ? '#4c9555' : '#467445',
+      '#6eaa60',
+    ),
+  ) +
+  each(5, (i) =>
+    leaf(240 + i * 72, 470, Math.cos(i) * 41, 1.12, i % 2 ? '#357348' : '#2b6956', '#618a46'),
+  ) +
+  '</g>'
+$('#roots').innerHTML =
+  each(25, (i) =>
+    g(
+      137 + i * 20,
+      475 + 23 * Math.sin(i * 0.21 - 2),
+      1,
+      i % 2 ? -7 : 14,
+      p('M0 0Q-10 27 0 49L-9 78M0 49L12 71M-5 32L-16 41', 'none', '#d4945d', 1.3),
+    ),
+  ) +
+  each(110, (i) =>
+    oval(
+      134 + (i % 27) * 18,
+      504 + Math.floor(i / 27) * 14 + Math.sin(i * 31) * 9,
+      1 + (i % 5),
+      1 + (i % 3),
+      i % 2 ? '#ad643e' : '#432120',
+    ),
+  )
+$('#front').innerHTML =
+  each(18, (i) =>
+    leaf(
+      149 + i * 26,
+      467 + 22 * Math.sin(i * 0.34 - 2),
+      Math.cos(i * 2.6) * 52,
+      0.36 + 0.22 * Math.cos(i),
+      i % 2 ? '#6d993e' : '#91b847',
+      '#bdcd63',
+    ),
+  ) +
+  shroom(543, 483, 0.95) +
+  shroom(571, 473, 0.57) +
+  shroom(203, 454, 0.69) +
+  each(9, (i) =>
+    g(
+      219 + i * 35,
+      459 + 18 * Math.sin(i * 0.57 - 1),
+      0.38,
+      35 * i,
+      each(6, (j) => g(0, 0, 1, j * 60, oval(0, -12, 9, 11, '#fff0b5'))) + oval(0, 0, 7, 7, '#ef9651'),
+    ),
+  )
+$('#plate').innerHTML =
+  each(32, (i) => oval(143 + i * 15.3, 604, 2, 2, '#dfa74c')) +
+  each(2, (i) => oval(140 + i * 480, 686, 4, 4, 'url(#brass)'))
+let plant = 0,
+  week = 0,
+  growth = 0.92
+const rain = $('#rain'),
+  light = $('#light')
+const buttons = plantList.map((s, i) => {
+  const b = document.createElement('button')
+  b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + s.art + '</svg>' + s.name
+  b.onclick = () => select(i)
+  $('.plants').append(b)
+  return b
+})
+function render(message) {
+  const s = plantList[plant]
+  $('#week').textContent = s.name + ' · Week ' + (week + 1)
+  $('#report').textContent = message || s.tip
+  buttons.forEach((b, i) => b.setAttribute('aria-pressed', plant === i))
+  const leaves =
+    plant === 0
+      ? poppy(-121, -29, -16, 1.03, '#ef5637') +
+        poppy(97, -17, 17, 1.19, '#fa603a') +
+        poppy(-6, -20, -3, 1.62, '#ee4e37') +
+        poppy(-53, -28, -10, 0.9, '#ffbb3b')
+      : plant === 1
+        ? each(7, (i) =>
+            frond(
+              (i - 3) * 20,
+              -18,
+              17 * (i - 3),
+              0.98 + Math.cos((i - 3) * 0.88) * 0.32,
+              i % 2 ? '#a0c355' : '#8aae46',
+            ),
+          )
+        : each(13, (i) =>
+            leaf(
+              (i - 6) * 6,
+              -14,
+              10 * (i - 6),
+              1.9 - Math.abs(i - 6) * 0.115,
+              i % 2 ? '#488e76' : '#7fae86',
+              '#b2cc96',
+            ),
+          )
+  $('#growth').innerHTML = '<g filter="url(#shade)">' + leaves + '</g>'
+  $('#growth').style.transform = 'translate(380px,486px) scale(' + growth + ')'
+}
+function climate() {
+  $('#rainVal').textContent = rain.value + '%'
+  $('#sunVal').textContent = light.value + '%'
+  $('#sun').style.opacity = light.value / 100
+  $('#rainfall').innerHTML = each(Math.round(+rain.value * 0.36), (i) => {
+    const x = 168 + ((i * 251) % 428),
+      y = 166 + ((i * 71) % 166)
+    return (
+      '<line x1="' +
+      x +
+      '" y1="' +
+      y +
+      '" x2="' +
+      (x - 3) +
+      '" y2="' +
+      (y + 10) +
+      '" style="animation-delay:-' +
+      ((0.176 * i) % 1.8) +
+      's" />'
+    )
+  })
+}
+function select(i) {
+  plant = i
+  week = 0
+  growth = 0.92
+  render()
+}
+rain.oninput = light.oninput = climate
+$('#advance').onclick = () => {
+  week++
+  const s = plantList[plant],
+    water = +rain.value - s.rain,
+    sun = +light.value - s.light
+  const happy = Math.abs(water) <= 20 && Math.abs(sun) <= 20
+  growth = Math.max(0.58, Math.min(1.1, growth + (happy ? 0.09 : -0.1)))
+  const tip =
+    Math.abs(water) > Math.abs(sun)
+      ? water > 0
+        ? 'Too wet. Ease off the rain next week.'
+        : 'Dry soil. Increase the rain next week.'
+      : sun > 0
+        ? 'The leaves are fading. Try less light.'
+        : 'The leaves need more light next week.'
+  render(
+    happy
+      ? growth >= 1.1
+        ? 'Fully grown. Keep these settings to maintain the garden.'
+        : 'New growth! Keep the rain and light just where they are.'
+      : tip,
+  )
+}
+$('#reset').onclick = () => {
+  rain.value = 60
+  light.value = 55
+  climate()
+  select(0)
+}
+$('#download').onclick = () => {
+  const s = plantList[plant]
+  const card = [
+    'Moss & Co. • ' + s.name + ' care card',
+    s.tip,
+    '',
+    'Week ' + (week + 1),
+    'Your rain ' + rain.value + '%',
+    'Your light ' + light.value + '%',
+    'Garden targets: ' + s.rain + '% rain, ' + s.light + '% light.',
+    $('#report').textContent,
+    '',
+    'Illustrative garden simulation.',
+  ].join('\n')
+  const a = document.createElement('a')
+  a.href = URL.createObjectURL(new Blob([card], { type: 'text/plain;charset=utf-8' }))
+  a.download = s.name.toLowerCase() + '-care.txt'
+  a.click()
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000)
+}
+climate()
+select(0)
+</script>
+</body>
+</html>

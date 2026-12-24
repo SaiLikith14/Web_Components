@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ostinato footer: Keyboard Keys</title>
+<meta name="description" content="A footer for a community music school where the links are piano keys: pages on the ivories, socials on the black keys, with an optional note per key.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · footer · custom · component scope · signature: one octave of piano keys as the site map, ivories for pages and black keys for socials, each pressing down and, with sound on, playing its note */
+/* Hallmark · pre-emit critique: P5 H4 E5 S5 R4 V4 · weakest: H, the black key labels crowded at tablet, so they run sideways up the key like tape on a practice piano */
+:root {
+  --kk-plum: oklch(0.26 0.07 332);
+  --kk-plum-deep: oklch(0.19 0.055 332);
+  --kk-felt: oklch(0.46 0.14 18);
+  --kk-ivory: oklch(0.96 0.022 88);
+  --kk-ivory-lip: oklch(0.8 0.03 80);
+  --kk-ivory-press: oklch(0.88 0.035 84);
+  --kk-ebony: oklch(0.2 0.012 320);
+  --kk-ebony-top: oklch(0.27 0.014 320);
+  --kk-ebony-lip: oklch(0.1 0.01 320);
+  --kk-ebony-press: oklch(0.34 0.03 325);
+  --kk-ink: oklch(0.22 0.03 325);
+  --kk-ink-soft: oklch(0.42 0.03 325);
+  --kk-text: oklch(0.95 0.02 88);
+  --kk-text-soft: oklch(0.84 0.03 335);
+  --kk-font: "Outfit", system-ui, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--kk-plum);
+  color: var(--kk-text);
+  font-family: var(--kk-font);
+}
+.demo-page {
+  padding: 48px 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+  color: var(--kk-text-soft);
+}
+.demo-page p { margin: 0; font-size: 1.375rem; line-height: 1.4; text-wrap: balance; }
+
+.kk {
+  margin-top: auto;
+  background: var(--kk-plum);
+  color: var(--kk-text);
+  font-family: var(--kk-font);
+  padding: 48px 16px 24px;
+}
+.kk *, .kk *::before, .kk *::after { box-sizing: border-box; }
+.kk__wrap { max-width: 1200px; margin: 0 auto; }
+
+.kk__top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  align-items: end;
+  margin-bottom: 32px;
+}
+.kk__mark {
+  margin: 0;
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+.kk__tag {
+  margin: 8px 0 0;
+  font-size: 1.0625rem;
+  line-height: 1.45;
+  color: var(--kk-text-soft);
+  max-width: 32ch;
+}
+.kk__addr {
+  font-style: normal;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--kk-text-soft);
+}
+.kk__addr p { margin: 0; }
+.kk__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.kk__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: 999px;
+  border: 2px solid var(--kk-ivory);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 120ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.kk__btn--primary { background: var(--kk-ivory); color: var(--kk-ink); }
+.kk__btn--toggle { background: transparent; color: var(--kk-text); }
+.kk__btn--toggle[aria-pressed="true"] { background: var(--kk-felt); border-color: var(--kk-felt); }
+.kk__btn:hover { transform: translateY(-2px); }
+.kk__btn:active { transform: translateY(1px); }
+.kk__btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+.kk__btn:focus-visible {
+  outline: 3px solid var(--kk-ivory);
+  outline-offset: 3px;
+}
+.kk__btn svg { width: 20px; height: 20px; flex: none; }
+.kk__wave { display: none; }
+.kk__btn[aria-pressed="true"] .kk__wave { display: inline; }
+.kk__btn[aria-pressed="true"] .kk__mute { display: none; }
+
+/* The keyboard */
+.kk__keyboard {
+  position: relative;
+  height: 280px;
+  padding: 12px 8px 8px;
+  border-radius: 12px;
+  background: var(--kk-plum-deep);
+}
+.kk__felt {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  top: 4px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--kk-felt);
+}
+.kk__keyboard ul { list-style: none; margin: 0; padding: 0; }
+.kk__whites,
+.kk__whites ul { height: 100%; }
+.kk__whites ul {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+.kk__blacks {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  top: 12px;
+  height: 55%;
+  pointer-events: none;
+}
+.kk__blacks ul { position: relative; height: 100%; }
+
+.kk__slot { position: relative; height: 100%; }
+.kk__slot::before {
+  content: "";
+  position: absolute;
+  inset: 8px 0 0;
+  border-radius: 0 0 8px 8px;
+}
+.kk__slot--white::before { background: var(--kk-ivory-lip); }
+.kk__slot--black {
+  position: absolute;
+  top: 0;
+  width: calc((100% - 24px) / 7 * 0.6);
+  left: calc(var(--kk-at) * ((100% - 24px) / 7 + 4px) - 2px - (100% - 24px) / 7 * 0.3);
+  pointer-events: auto;
+}
+.kk__slot--black::before { background: var(--kk-ebony-lip); border-radius: 0 0 6px 6px; }
+.kk__blacks li:nth-child(1) { --kk-at: 1; }
+.kk__blacks li:nth-child(2) { --kk-at: 2; }
+.kk__blacks li:nth-child(3) { --kk-at: 4; }
+.kk__blacks li:nth-child(4) { --kk-at: 5; }
+.kk__blacks li:nth-child(5) { --kk-at: 6; }
+
+.kk__key {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  height: calc(100% - 8px);
+  padding: 0 4px 16px;
+  text-decoration: none;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 90ms cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+.kk__key--white {
+  background: var(--kk-ivory);
+  color: var(--kk-ink);
+  border-radius: 0 0 8px 8px;
+}
+.kk__key--black {
+  background: linear-gradient(var(--kk-ebony-top), var(--kk-ebony) 30%);
+  color: var(--kk-text);
+  border-radius: 0 0 6px 6px;
+  padding-bottom: 12px;
+}
+.kk__label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+.kk__key--black .kk__label { font-size: 0.8125rem; }
+.kk__hint {
+  display: none;
+  font-family: var(--kk-font);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--kk-ink-soft);
+}
+.kk__key--black .kk__hint { color: var(--kk-text-soft); }
+.kk.is-sound .kk__hint { display: block; }
+
+/* Pressed: the face drops onto its lip */
+.kk__key:focus-visible,
+.kk__key:active,
+.kk__key.is-down { transform: translateY(6px); }
+/* Hover presses only where hover is real, so a tapped key does not stay down on touch screens */
+@media (hover: hover) {
+  .kk__key:hover { transform: translateY(6px); }
+}
+.kk__key--white:focus-visible {
+  outline: 3px solid var(--kk-plum);
+  outline-offset: -7px;
+}
+.kk__key--black:focus-visible {
+  outline: 3px solid var(--kk-ivory);
+  outline-offset: -6px;
+}
+
+.kk__base {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  font-size: 0.9375rem;
+  color: var(--kk-text-soft);
+}
+.kk__base p { margin: 0; }
+
+@media (min-width: 768px) {
+  .kk { padding: 64px 32px 32px; }
+  .kk__top {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto;
+    gap: 32px;
+    margin-bottom: 40px;
+  }
+  .kk__actions { flex-direction: column; align-items: stretch; }
+  .kk__keyboard { height: 280px; padding: 16px 8px 8px; }
+  .kk__felt { top: 6px; }
+  .kk__blacks { top: 16px; height: 60%; }
+  .kk__label { font-size: 0.9375rem; }
+  .kk__key--white .kk__label { writing-mode: horizontal-tb; transform: none; }
+  .kk__key { padding-bottom: 20px; }
+}
+
+@media (min-width: 1100px) {
+  .kk { padding: 80px 48px 32px; }
+  .kk__top { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto; }
+  .kk__actions { flex-direction: row; }
+  .kk__keyboard { height: 300px; }
+  .kk__label { font-size: 1.0625rem; }
+  .kk__key--black .kk__label { font-size: 0.875rem; writing-mode: horizontal-tb; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kk__btn,
+  .kk__key { transition: none; }
+  .kk__btn:hover,
+  .kk__btn:active,
+  .kk__key:hover,
+  .kk__key:focus-visible,
+  .kk__key:active,
+  .kk__key.is-down { transform: none; }
+  .kk__key--white:hover,
+  .kk__key--white:focus-visible,
+  .kk__key--white:active,
+  .kk__key--white.is-down { background: var(--kk-ivory-press); }
+  .kk__key--black:hover,
+  .kk__key--black:focus-visible,
+  .kk__key--black:active,
+  .kk__key--black.is-down { background: var(--kk-ebony-press); }
+}
+</style>
+</head>
+<body>
+<!-- sample page: start. It stands in for your own page; delete it, and the .demo-page rules in the CSS. -->
+<main class="demo-page">
+  <p>Lessons start again in January. Any age, any level, one piano each.</p>
+</main>
+<!-- sample page: end -->
+
+<footer class="kk">
+  <div class="kk__wrap">
+    <div class="kk__top">
+      <div>
+        <p class="kk__mark">Ostinato</p>
+        <p class="kk__tag">A community music school for every age and every ear.</p>
+      </div>
+      <address class="kk__addr">
+        <p>The Old Chapel, 14 Quarry Road</p>
+        <p>Bristol BS5 6QT</p>
+      </address>
+      <div class="kk__actions">
+        <a class="kk__btn kk__btn--primary" href="#trial">Book a trial lesson</a>
+        <button class="kk__btn kk__btn--toggle" type="button" aria-pressed="false" data-kk-sound>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path class="kk__mute" d="M17 9l5 6M22 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="kk__wave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          Sound on
+        </button>
+      </div>
+    </div>
+
+    <div class="kk__keyboard">
+      <span class="kk__felt" aria-hidden="true"></span>
+      <nav class="kk__whites" aria-label="Ostinato">
+        <ul>
+          <li class="kk__slot kk__slot--white"><a class="kk__key kk__key--white" href="#lessons" data-kk-note="261.63" data-kk-key="a"><kbd class="kk__hint" aria-hidden="true">A</kbd><span class="kk__label">Lessons</span></a></li>
+          <li class="kk__slot kk__slot--white"><a class="kk__key kk__key--white" href="#teachers" data-kk-note="293.66" data-kk-key="s"><kbd class="kk__hint" aria-hidden="true">S</kbd><span class="kk__label">Teachers</span></a></li>
+          <li class="kk__slot kk__slot--white"><a class="kk__key kk__key--white" href="#timetable" data-kk-note="329.63" data-kk-key="d"><kbd class="kk__hint" aria-hidden="true">D</kbd><span class="kk__label">Timetable</span></a></li>
+          <li class="kk__slot kk__slot--white"><a class="kk__key kk__key--white" href="#fees" data-kk-note="349.23" data-kk-key="f"><kbd class="kk__hint" aria-hidden="true">F</kbd><span class="kk__label">Fees</span></a></li>
+          <li class="kk__slot kk__slot--white"><a class="kk__key kk__key--white" href="#concerts" data-kk-note="392.00" data-kk-key="g"><kbd class="kk__hint" aria-hidden="true">G</kbd><span class="kk__label">Concerts</span></a></li>
+          <li class="kk__slot kk__slot--white"><a class="kk__key kk__key--white" href="#visit" data-kk-note="440.00" data-kk-key="h"><kbd class="kk__hint" aria-hidden="true">H</kbd><span class="kk__label">Visit</span></a></li>
+          <li class="kk__slot kk__slot--white"><a class="kk__key kk__key--white" href="#contact" data-kk-note="493.88" data-kk-key="j"><kbd class="kk__hint" aria-hidden="true">J</kbd><span class="kk__label">Contact</span></a></li>
+        </ul>
+      </nav>
+      <nav class="kk__blacks" aria-label="Social">
+        <ul>
+          <li class="kk__slot kk__slot--black"><a class="kk__key kk__key--black" href="#instagram" data-kk-note="277.18" data-kk-key="w"><kbd class="kk__hint" aria-hidden="true">W</kbd><span class="kk__label">Instagram</span></a></li>
+          <li class="kk__slot kk__slot--black"><a class="kk__key kk__key--black" href="#youtube" data-kk-note="311.13" data-kk-key="e"><kbd class="kk__hint" aria-hidden="true">E</kbd><span class="kk__label">YouTube</span></a></li>
+          <li class="kk__slot kk__slot--black"><a class="kk__key kk__key--black" href="#soundcloud" data-kk-note="369.99" data-kk-key="t"><kbd class="kk__hint" aria-hidden="true">T</kbd><span class="kk__label">SoundCloud</span></a></li>
+          <li class="kk__slot kk__slot--black"><a class="kk__key kk__key--black" href="#facebook" data-kk-note="415.30" data-kk-key="y"><kbd class="kk__hint" aria-hidden="true">Y</kbd><span class="kk__label">Facebook</span></a></li>
+          <li class="kk__slot kk__slot--black"><a class="kk__key kk__key--black" href="#bandcamp" data-kk-note="466.16" data-kk-key="u"><kbd class="kk__hint" aria-hidden="true">U</kbd><span class="kk__label">Bandcamp</span></a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="kk__base">
+      <p>&copy; 2026 Ostinato Music School</p>
+      <p class="kk__status" aria-live="polite" data-kk-status>Sound stays off until you turn it on.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.querySelector('.kk');
+  if (!root) return;
+  var keys = Array.prototype.slice.call(root.querySelectorAll('[data-kk-note]'));
+  var toggle = root.querySelector('[data-kk-sound]');
+  var status = root.querySelector('[data-kk-status]');
+  var byLetter = {};
+  var ctx = null;
+  var soundOn = false;
+  var fromShortcut = false;
+
+  keys.forEach(function (key) { byLetter[key.getAttribute('data-kk-key')] = key; });
+
+  function play(key) {
+    if (!soundOn || !ctx) return;
+    var stamp = Date.now();
+    if (stamp - Number(key.getAttribute('data-kk-last') || 0) < 140) return;
+    key.setAttribute('data-kk-last', String(stamp));
+    var freq = parseFloat(key.getAttribute('data-kk-note'));
+    var now = ctx.currentTime;
+    var amp = ctx.createGain();
+    amp.gain.setValueAtTime(0.0001, now);
+    amp.gain.exponentialRampToValueAtTime(0.2, now + 0.012);
+    amp.gain.exponentialRampToValueAtTime(0.0001, now + 0.9);
+    var body = ctx.createOscillator();
+    body.type = 'triangle';
+    body.frequency.value = freq;
+    var shine = ctx.createOscillator();
+    shine.type = 'sine';
+    shine.frequency.value = freq * 2;
+    var shineAmp = ctx.createGain();
+    shineAmp.gain.value = 0.25;
+    body.connect(amp);
+    shine.connect(shineAmp);
+    shineAmp.connect(amp);
+    amp.connect(ctx.destination);
+    body.start(now);
+    shine.start(now);
+    body.stop(now + 1);
+    shine.stop(now + 1);
+  }
+
+  function flash(key) {
+    key.classList.add('is-down');
+    window.setTimeout(function () { key.classList.remove('is-down'); }, 160);
+  }
+
+  toggle.addEventListener('click', function () {
+    var next = !soundOn;
+    if (next) {
+      var AudioCtor = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtor) {
+        status.textContent = 'Sound is not available in this browser.';
+        toggle.disabled = true;
+        return;
+      }
+      if (!ctx) ctx = new AudioCtor();
+      if (ctx.state === 'suspended') ctx.resume();
+    } else if (ctx) {
+      ctx.suspend();
+    }
+    soundOn = next;
+    toggle.setAttribute('aria-pressed', String(soundOn));
+    root.classList.toggle('is-sound', soundOn);
+    status.textContent = soundOn
+      ? 'Sound on. Keys A to J, and W, E, T, Y, U, play the notes.'
+      : 'Sound off.';
+  });
+
+  keys.forEach(function (key) {
+    key.addEventListener('pointerenter', function (event) {
+      if (event.pointerType === 'mouse') play(key);
+    });
+    key.addEventListener('pointerdown', function (event) {
+      if (event.pointerType !== 'mouse') {
+        key.classList.add('is-down');
+        play(key);
+      }
+    });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (type) {
+      key.addEventListener(type, function () { key.classList.remove('is-down'); });
+    });
+    key.addEventListener('focus', function () {
+      if (fromShortcut) return;
+      var keyboardFocus = true;
+      try { keyboardFocus = key.matches(':focus-visible'); } catch (err) { keyboardFocus = true; }
+      if (keyboardFocus) play(key);
+    });
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (!soundOn || event.ctrlKey || event.metaKey || event.altKey || event.repeat) return;
+    var target = event.target;
+    if (target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName))) return;
+    var key = byLetter[String(event.key).toLowerCase()];
+    if (!key) return;
+    event.preventDefault();
+    fromShortcut = true;
+    key.focus();
+    fromShortcut = false;
+    flash(key);
+    play(key);
+  });
+})();
+</script>
+</body>
+</html>

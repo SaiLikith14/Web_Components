@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phone First hero for Tend</title>
+<meta name="description" content="A habit app you can use in the hero, standing between the two halves of its own headline.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+/* Hallmark · hero · custom · component scope · signature: the headline makes room for the app, so the product stands in the middle of its own sentence */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R4 V5 · weakest: R, a split headline has to come back together on phones; it becomes one block above the app */
+/* Hallmark · waive 26b · Get it for iPhone · habits can always be ticked or unticked, and adding stops politely at six with a message */
+/* Hallmark · dismissed 70 · the words All done today only count ticked boxes on this page, nothing claims to have been sent */
+:root {
+  --pf-bg: oklch(20% 0.014 130);
+  --pf-ink: oklch(98.5% 0.006 100);
+  --pf-dark: oklch(23% 0.016 130);
+  --pf-soft: oklch(45% 0.014 130);
+  --pf-white: oklch(99.5% 0.003 100);
+  --pf-line: oklch(88% 0.008 110);
+  --pf-pale: oklch(95.5% 0.008 110);
+  --pf-green: oklch(41% 0.07 155);
+  --pf-focus: var(--pf-ink);
+  --pf-font: "Lexend", "Segoe UI", system-ui, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body { background: var(--pf-bg); color: var(--pf-ink); font-family: var(--pf-font); -webkit-font-smoothing: antialiased; }
+
+.pf { box-sizing: border-box; min-height: 100svh; background: var(--pf-bg); color: var(--pf-ink); font-family: var(--pf-font); font-size: 1.0625rem; line-height: 1.45; }
+.pf *, .pf *::before, .pf *::after { box-sizing: border-box; }
+.pf :where(h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote, fieldset, legend, pre) { margin: 0; padding: 0; border: 0; min-width: 0; }
+.pf :where(h1, h2, h3) { text-wrap: balance; }
+.pf :where(p, li) { text-wrap: pretty; }
+.pf [hidden] { display: none; }
+.pf :focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 3px; }
+
+.pf { --pf-side: max(40px, calc((100% - 1560px) / 2)); position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr) 380px minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; gap: 0 32px; height: 100svh; min-height: 680px; padding: 20px var(--pf-side) 0; overflow: clip; }
+.pf-photo { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+.pf-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pf-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, oklch(from var(--pf-bg) l c h / 0.62), oklch(from var(--pf-bg) l c h / 0.36) 55%, oklch(from var(--pf-bg) l c h / 0.82)); }
+.pf-top { display: contents; }
+.pf-top > * { grid-row: 1; align-self: start; }
+.pf-brand { grid-column: 1; justify-self: start; color: inherit; font-size: 1.625rem; font-weight: 700; letter-spacing: -0.05em; text-decoration: none; }
+.pf-link { grid-column: 3; justify-self: end; padding-block: 12px; color: inherit; font-weight: 500; text-underline-offset: 4px; }
+.pf-link:hover { text-decoration-thickness: 2px; }
+
+.pf-title { display: contents; font-size: clamp(3rem, 0.2rem + 6vw, 6.75rem); font-weight: 500; line-height: 0.98; letter-spacing: -0.06em; }
+.pf-title span { grid-row: 2; align-self: start; max-width: 4em; margin-top: 9svh; }
+.pf-title span:first-child { grid-column: 1; }
+.pf-title span:last-child { grid-column: 3; }
+.pf-lede { grid-area: 3 / 1; align-self: end; max-width: 15em; padding-bottom: 40px; font-size: 1.1875rem; line-height: 1.4; }
+.pf-get { grid-area: 3 / 3; display: grid; justify-items: start; gap: 12px; padding-bottom: 40px; }
+.pf-go { display: grid; place-items: center; min-height: 56px; padding: 0 28px; border: 2px solid var(--pf-ink); border-radius: 28px; color: var(--pf-ink); font-size: 1.0625rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.pf-go[data-primary] { background: var(--pf-ink); color: var(--pf-dark); }
+.pf-go:hover { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; }
+.pf-go:active { transform: scale(0.985); }
+
+.pf-credit { font-size: 0.875rem; }
+.pf-credit a { color: inherit; }
+
+.pf-app { --pf-focus: var(--pf-dark); color: var(--pf-dark); grid-area: 1 / 2 / 4 / 3; align-self: end; height: calc(100svh - 60px); min-height: 620px; padding: 28px 24px 24px; border-radius: 36px 36px 0 0; background: var(--pf-white); overflow: hidden; }
+.pf-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.pf-head h2 { font-size: 1.625rem; font-weight: 600; letter-spacing: -0.045em; }
+.pf-head p { color: var(--pf-soft); }
+.pf-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; margin-top: 20px; list-style: none; }
+.pf-week li { color: var(--pf-soft); font-size: 0.9375rem; text-align: center; }
+.pf-week i { display: block; height: 72px; margin-bottom: 8px; border-radius: 10px; background: var(--pf-pale); overflow: hidden; }
+.pf-week i::after { content: ""; display: block; height: 100%; background: var(--pf-green); transform: scaleY(var(--n)); transform-origin: 0 100%; transition: transform 0.3s ease-out; }
+.pf-week li:last-child { color: var(--pf-dark); font-weight: 600; }
+
+.pf-list { display: grid; gap: 8px; margin-top: 20px; list-style: none; }
+.pf-habit { position: relative; display: block; border-radius: 16px; background: var(--pf-pale); font-size: 1.125rem; font-weight: 500; cursor: pointer; }
+.pf-habit input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.pf-habit span { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; padding: 8px 20px; border-radius: 16px; overflow-wrap: anywhere; }
+.pf-habit span + span { position: absolute; inset: 0; background: var(--pf-green); color: var(--pf-white); clip-path: inset(0 100% 0 0 round 16px); transition: clip-path 0.32s cubic-bezier(0.3, 0.7, 0.1, 1); }
+.pf-habit input:checked ~ span + span { clip-path: inset(0 round 16px); }
+.pf-habit input:focus-visible ~ span:first-of-type { outline: 3px solid var(--pf-dark); outline-offset: 2px; }
+.pf-habit svg { flex: none; width: 24px; height: 24px; }
+.pf-add { display: flex; gap: 8px; margin-top: 8px; }
+.pf-add input { flex: 1; min-width: 0; height: 52px; padding: 0 20px; border: 2px solid var(--pf-line); border-radius: 16px; background: var(--pf-white); color: var(--pf-dark); font: 400 1.0625rem/1 var(--pf-font); }
+.pf-add input::placeholder { color: var(--pf-soft); opacity: 1; }
+.pf-add button { min-height: 52px; padding: 0 20px; border: 0; border-radius: 16px; background: var(--pf-dark); color: var(--pf-white); font: 600 1.0625rem/1 var(--pf-font); cursor: pointer; }
+.pf-add button:hover { background: var(--pf-soft); }
+.pf-tip { margin-top: 12px; color: var(--pf-soft); font-size: 0.9375rem; }
+.pf:not([data-js]) .pf-add { display: none; }
+
+@media (max-width: 1099px) {
+  .pf { display: flex; flex-direction: column; height: auto; padding-inline: 32px; --pf-side: 32px; }
+  .pf-top { display: flex; justify-content: space-between; align-items: center; }
+  .pf-title { display: block; margin-top: 40px; font-size: clamp(3.25rem, 15vw, 8.5rem); }
+  .pf-title span { display: block; max-width: none; margin: 0; }
+  .pf-lede { align-self: start; padding: 20px 0 24px; }
+  .pf-get { display: flex; flex-wrap: wrap; padding-bottom: 40px; }
+  .pf-app { align-self: center; width: 100%; max-width: 480px; height: auto; min-height: 0; }
+}
+@media (max-width: 599px) {
+  .pf { padding: 12px 12px 0; }
+  .pf-top, .pf-title, .pf-lede, .pf-get { margin-inline: 8px; }
+  .pf-get { flex-direction: column; align-items: stretch; }
+  .pf-app { padding-inline: 16px; border-radius: 28px 28px 0 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pf-habit span + span, .pf-week i::after { transition: none; }
+  .pf-go:active { transform: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="pf" aria-labelledby="pf-title">
+    <div class="pf-photo"><img src="https://images.unsplash.com/photo-1591745742384-ee81ec590924?w=2200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Steaming dark green mug and books on a table by a window" style="object-position:65% 60%"></div>
+    <div class="pf-top">
+      <a class="pf-brand" href="#">Tend</a>
+      <a class="pf-link" href="#">How it works</a>
+    </div>
+    <h1 class="pf-title" id="pf-title"><span>Small habits,</span> <span>kept daily.</span></h1>
+    <p class="pf-lede">Tick it off in one tap. No streak shaming, no sad owl.</p>
+    <div class="pf-get">
+      <a class="pf-go" href="#" data-primary>Get it for iPhone</a>
+      <a class="pf-go" href="#">Get it for Android</a>
+      <p class="pf-credit">Photo on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a> by <a href="https://unsplash.com/@thomascpark?utm_source=component_library&amp;utm_medium=referral">Thomas Park</a>.</p>
+    </div>
+    <div class="pf-app">
+      <div class="pf-head"><h2>Today</h2><p role="status" data-count>2 of 4 done</p></div>
+      <ul class="pf-week" aria-label="This week" data-week></ul>
+      <ul class="pf-list" data-list>
+        <li><label class="pf-habit"><input type="checkbox" checked><span>Water the plants</span></label></li>
+        <li><label class="pf-habit"><input type="checkbox" checked><span>Read ten pages</span></label></li>
+        <li><label class="pf-habit"><input type="checkbox"><span>Walk around the block</span></label></li>
+        <li><label class="pf-habit"><input type="checkbox"><span>Phone off by ten</span></label></li>
+      </ul>
+      <form class="pf-add" data-add><input type="text" maxlength="28" placeholder="Add your own" aria-label="Add a habit" data-new><button type="submit">Add</button></form>
+      <p class="pf-tip" role="status" data-tip>Sample week. Nothing here is saved.</p>
+    </div>
+  </section>
+</main>
+<script>
+(() => {
+  const root = document.querySelector('.pf');
+  const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
+  root.dataset.js = '';
+
+  // Share of habits done on the six days before today, as a sample.
+  const PAST = [0.5, 1, 0.75, 0.25, 1, 0.75];
+  const MOST = 6;
+  const list = $('[data-list]'), week = $('[data-week]'), field = $('[data-new]'), tip = $('[data-tip]');
+  const day = new Intl.DateTimeFormat('en', { weekday: 'short' });
+
+  week.replaceChildren(...[...PAST, 0].map((share, i) => {
+    const li = document.createElement('li'), bar = document.createElement('i'), d = new Date();
+    d.setDate(d.getDate() - (6 - i));
+    bar.style.setProperty('--n', share);
+    li.append(bar, i === 6 ? 'Now' : day.format(d));
+    li.setAttribute('aria-label', `${i === 6 ? 'Today' : day.format(d)}, ${Math.round(share * 100)}%`);
+    return li;
+  }));
+
+  // The filled copy of a row sits on top and is uncovered when the habit is ticked.
+  function dress(label) {
+    const top = label.querySelector('span').cloneNode(true);
+    top.setAttribute('aria-hidden', 'true');
+    top.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg>');
+    label.append(top);
+  }
+  function count() {
+    const all = list.querySelectorAll('input'), done = list.querySelectorAll('input:checked').length;
+    $('[data-count]').textContent = done === all.length ? 'All done today' : `${done} of ${all.length} done`;
+    week.lastChild.firstChild.style.setProperty('--n', done / all.length);
+    week.lastChild.setAttribute('aria-label', `Today, ${Math.round((done / all.length) * 100)}%`);
+  }
+
+  list.addEventListener('change', count);
+  $('[data-add]').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const text = field.value.trim();
+    if (!text) { tip.textContent = 'Type a habit first.'; field.focus(); return; }
+    if (list.children.length >= MOST) { tip.textContent = 'Six is plenty. Finish one before you add another.'; return; }
+    const li = document.createElement('li'), label = document.createElement('label'), box = document.createElement('input'), words = document.createElement('span');
+    label.className = 'pf-habit';
+    box.type = 'checkbox';
+    words.textContent = text;
+    label.append(box, words);
+    li.append(label);
+    list.append(li);
+    dress(label);
+    field.value = '';
+    tip.textContent = `Added: ${text}.`;
+    count();
+  });
+  $$('.pf-habit').forEach(dress);
+  count();
+
+  // Photos that drop on a shaky connection get two more tries.
+  const again = (img) => {
+    const n = Number(img.dataset.tries || 0);
+    if (n > 1) return;
+    img.dataset.tries = n + 1;
+    setTimeout(() => { img.src = img.src; }, 600 * (n + 1));
+  };
+  root.addEventListener('error', (e) => { if (e.target.tagName === 'IMG') again(e.target); }, true);
+  root.querySelectorAll('img').forEach((img) => { if (img.complete && !img.naturalWidth && img.src) again(img); });
+})();
+</script>
+</body>
+</html>

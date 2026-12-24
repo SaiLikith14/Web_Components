@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Masonry Wall cards for Elsewhere Prints</title>
+<meta name="description" content="A wall of fourteen landscape photos in mixed heights that closes its gaps when you filter it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+/* Hallmark · cards · custom · component scope · signature: the filter words are the headline, so choosing one rewrites the sentence at the top */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V4 · weakest: H, a photo wall has no single hero; the headline is set large enough to lead */
+/* Hallmark · waive 26b · Take me to · every filter always has photos in it, so none is ever switched off */
+:root {
+  --mw-bg: oklch(93% 0.012 235);
+  --mw-ink: oklch(23% 0.05 250);
+  --mw-soft: oklch(50% 0.035 245);
+  --mw-wait: oklch(78% 0.02 240);
+  --mw-focus: var(--mw-ink);
+  --mw-font: "Epilogue", "Segoe UI", system-ui, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body { background: var(--mw-bg); color: var(--mw-ink); font-family: var(--mw-font); -webkit-font-smoothing: antialiased; }
+
+.mw { box-sizing: border-box; min-height: 100svh; background: var(--mw-bg); color: var(--mw-ink); font-family: var(--mw-font); font-size: 1.0625rem; line-height: 1.45; }
+.mw *, .mw *::before, .mw *::after { box-sizing: border-box; }
+.mw :where(h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote, fieldset, legend, pre) { margin: 0; padding: 0; border: 0; min-width: 0; }
+.mw :where(h1, h2, h3) { text-wrap: balance; }
+.mw :where(p, li) { text-wrap: pretty; }
+.mw [hidden] { display: none; }
+.mw :focus-visible { outline: 3px solid var(--mw-focus); outline-offset: 3px; }
+
+.mw { padding: 56px max(24px, calc((100% - 1560px) / 2)) 32px; }
+.mw-title, .mw-filter { font-size: clamp(2.25rem, 0.8rem + 2.7vw, 4.25rem); font-weight: 500; line-height: 1.02; letter-spacing: -0.06em; }
+.mw-filter { display: flex; flex-wrap: wrap; gap: 0 0.42em; }
+.mw-word { position: relative; }
+.mw-word input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.mw-word span { display: block; min-height: 44px; padding-top: 0.12em; color: var(--mw-soft); }
+.mw-word input:hover + span { color: var(--mw-ink); }
+.mw-word input:checked + span { color: var(--mw-ink); text-decoration: underline; text-decoration-thickness: 0.07em; text-underline-offset: 0.12em; }
+.mw-word input:focus-visible + span { outline: 3px solid var(--mw-ink); outline-offset: 2px; }
+.mw:not([data-js]) .mw-filter { display: none; }
+
+.mw-wall { columns: 4; column-gap: 16px; margin-top: 40px; list-style: none; }
+.mw-wall[data-few] { columns: 3; }
+.mw-item { break-inside: avoid; padding-bottom: 24px; }
+.mw-item img { display: block; width: 100%; aspect-ratio: var(--r); background: var(--mw-wait); object-fit: cover; }
+.mw-item p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; margin-top: 8px; font-size: 0.9375rem; line-height: 1.4; }
+.mw-item b { font-weight: 500; }
+.mw-item a { color: var(--mw-soft); text-decoration: none; }
+.mw-item a:hover { color: var(--mw-ink); text-decoration: underline; text-underline-offset: 3px; }
+.mw-credit { margin-top: 8px; color: var(--mw-soft); font-size: 0.9375rem; }
+.mw-credit a { color: inherit; text-underline-offset: 3px; }
+
+@media (max-width: 1099px) {
+  .mw-wall { columns: 3; }
+}
+@media (max-width: 699px) {
+  .mw { padding: 32px 12px 24px; }
+  .mw-title, .mw-filter { font-size: clamp(1.75rem, 9.6vw, 3.5rem); }
+  .mw-wall, .mw-wall[data-few] { columns: 2; column-gap: 8px; margin-top: 24px; }
+  .mw-item { padding-bottom: 16px; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="mw" aria-labelledby="mw-title">
+    <h2 class="mw-title" id="mw-title">Take me to</h2>
+    <div class="mw-filter" role="radiogroup" aria-labelledby="mw-title">
+      <label class="mw-word"><input type="radio" name="mw-kind" value="all" checked><span>anywhere</span></label>
+      <label class="mw-word"><input type="radio" name="mw-kind" value="sea"><span>the sea</span></label>
+      <label class="mw-word"><input type="radio" name="mw-kind" value="desert"><span>the desert</span></label>
+      <label class="mw-word"><input type="radio" name="mw-kind" value="forest"><span>the forest</span></label>
+      <label class="mw-word"><input type="radio" name="mw-kind" value="city"><span>the city</span></label>
+    </div>
+    <ul class="mw-wall" data-wall>
+      <li class="mw-item" data-kind="sea" style="--r:3/4"><img src="https://images.unsplash.com/photo-1505142468610-359e7d316be0?w=800&amp;q=80&amp;auto=format&amp;fit=crop" alt="Aerial view of a pale beach, white surf and turquoise water" style="object-position:40% 50%"><p><b>Two kinds of blue</b><a href="https://unsplash.com/@sotti?utm_source=component_library&amp;utm_medium=referral">Shifaaz shamoon</a></p></li>
+      <li class="mw-item" data-kind="desert" style="--r:3/2"><img src="https://images.unsplash.com/photo-1708748513828-2227f6d39c04?w=800&amp;q=80&amp;auto=format&amp;fit=crop" alt="Sharp ridge of a large orange dune with deep shadow" style="object-position:40% 50%"><p><b>The ridge</b><a href="https://unsplash.com/@tim_arterbury?utm_source=component_library&amp;utm_medium=referral">Tim Arterbury</a></p></li>
+      <li class="mw-item" data-kind="forest" style="--r:3/4"><img src="https://images.unsplash.com/photo-1768992363350-b1f5b6176239?w=800&amp;q=80&amp;auto=format&amp;fit=crop" alt="Tall bare trunks in a blue-grey forest with a warm leaf floor" style="object-position:50% 55%"><p><b>Bare trunks</b><a href="https://unsplash.com/@debrupas?utm_source=component_library&amp;utm_medium=referral">Pascal Debrunner</a></p></li>
+      <li class="mw-item" data-kind="city" style="--r:3/2"><img src="https://images.unsplash.com/photo-1515868769-ad822a0c67e9?w=800&amp;q=80&amp;auto=format&amp;fit=crop" alt="New York skyline at blue hour with the Empire State Building" style="object-position:60% 50%"><p><b>Blue hour</b><a href="https://unsplash.com/@jonathanroger?utm_source=component_library&amp;utm_medium=referral">Jonathan Roger</a></p></li>
+      <li class="mw-item" data-kind="forest" style="--r:2/3"><img src="https://images.unsplash.com/photo-1773869910189-71d5894f9341?w=800&amp;q=80&amp;auto=format&amp;fit=crop" alt="Sunbeams through tall conifers in mist above green ferns" style="object-position:40% 45%"><p><b>Morning, through trees</b><a href="https://unsplash.com/@markusmckay?utm_source=component_library&amp;utm_medium=referral">Markus McKay</a></p></li>
+      <li class="mw-item" data-kind="sea" style="--r:4/5"><img src="https://images.unsplash.com/photo-1761522735599-e7c23f83f765?w=800&amp;q=80&amp;auto=format&amp;fit=crop" alt="Rows of blue swell with warm evening light on the foam" style="object-position:50% 55%"><p><b>Evening swell</b><a href="https://unsplash.com/@kalaniparker?utm_source=component_library&amp;utm_medium=referral">Kellen Riggin</a></p></li>
+      <li class="mw-item" data-kind="desert" style="--r:3/2"><img src="https://images.unsplash.com/photo-1489573280374-2e193c63726c?w=800&amp;q=80&amp;auto=format&amp;fit=crop" alt="Orange sand dunes under a clear sky" style="object-position:55% 55%"><p><b>Clear sky</b><a href="https://unsplash.com/@kryszpin?utm_source=component_library&amp;utm_medium=referral">Andrzej Kryszpiniuk</a></p></li>
+      <li class="mw-item" data-kind="sea" style="--r:2/3"><img src="https://images.unsplash.com/photo-1565214975484-3cfa9e56f914?w=800&amp;q=80&amp;auto=format&amp;fit=crop" alt="Foaming wave on dark teal sea seen from above" style="object-position:50% 30%"><p><b>White water</b><a href="https://unsplash.com/@unstable_affliction?utm_source=component_library&amp;utm_medium=referral">Ivan Bandura</a></p></li>
+      <li class="mw-item" data-kind="city" style="--r:3/2"><img src="https://images.unsplash.com/photo-1759222973482-3c0d90dd8549?w=800&amp;q=80&amp;auto=format&amp;fit=crop" alt="Waterfront skyline reflected in still water at dusk" style="object-position:55% 55%"><p><b>Towers, twice</b><a href="https://unsplash.com/@cityofgoldcoast?utm_source=component_library&amp;utm_medium=referral">City of Gold Coast</a></p></li>
+      <li class="mw-item" data-kind="forest" style="--r:4/5"><img src="https://images.unsplash.com/photo-1765891597642-5351dad84d87?w=800&amp;q=80&amp;auto=format&amp;fit=crop" alt="Golden sunrise over misty pine hills and a snowy road" style="object-position:45% 50%"><p><b>First light</b><a href="https://unsplash.com/@davotibarna?utm_source=component_library&amp;utm_medium=referral">Barnabas Davoti</a></p></li>
+      <li class="mw-item" data-kind="desert" style="--r:3/2"><img src="https://images.unsplash.com/photo-1542401886-65d6c61db217?w=800&amp;q=80&amp;auto=format&amp;fit=crop" alt="Rust-coloured dunes under a soft peach sky" style="object-position:45% 65%"><p><b>Peach sky</b><a href="https://unsplash.com/@wolfgang_hasselmann?utm_source=component_library&amp;utm_medium=referral">Wolfgang Hasselmann</a></p></li>
+      <li class="mw-item" data-kind="sea" style="--r:3/4"><img src="https://images.unsplash.com/photo-1542228556-0125288e633d?w=800&amp;q=80&amp;auto=format&amp;fit=crop" alt="Breaking wave on a teal sea" style="object-position:50% 60%"><p><b>One wave</b><a href="https://unsplash.com/@nate_dumlao?utm_source=component_library&amp;utm_medium=referral">Nathan Dumlao</a></p></li>
+      <li class="mw-item" data-kind="city" style="--r:3/2"><img src="https://images.unsplash.com/photo-1564823532751-94fbd9c54053?w=800&amp;q=80&amp;auto=format&amp;fit=crop" alt="Distant waterfront skyline across calm water at dusk under a blue and pink sky" style="object-position:60% 50%"><p><b>Across the water</b><a href="https://unsplash.com/@florianwehde?utm_source=component_library&amp;utm_medium=referral">Florian Wehde</a></p></li>
+      <li class="mw-item" data-kind="forest" style="--r:3/4"><img src="https://images.unsplash.com/photo-1794179131596-c7c04194bfa9?w=800&amp;q=80&amp;auto=format&amp;fit=crop" alt="Golden autumn trees above low fog against a dark forest" style="object-position:50% 68%"><p><b>Low fog</b><a href="https://unsplash.com/@yooceii?utm_source=component_library&amp;utm_medium=referral">Chang Ye</a></p></li>
+    </ul>
+    <p class="mw-credit"><span role="status" data-count>14 photos</span>, all from <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a>.</p>
+  </section>
+</main>
+<script>
+(() => {
+  const root = document.querySelector('.mw');
+  const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
+  root.dataset.js = '';
+
+  const items = $$('.mw-item');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+
+  function filter(kind) {
+    const old = new Map(items.filter((li) => !li.hidden).map((li) => [li, li.getBoundingClientRect()]));
+    items.forEach((li) => { li.getAnimations().forEach((a) => a.cancel()); li.hidden = kind !== 'all' && li.dataset.kind !== kind; });
+    const shown = items.filter((li) => !li.hidden);
+    $('[data-wall]').toggleAttribute('data-few', shown.length < 4);
+    $('[data-count]').textContent = `${shown.length} photos`;
+    if (still.matches) return;
+    shown.forEach((li) => {
+      const from = old.get(li), to = li.getBoundingClientRect();
+      const start = from ? { transform: `translate(${from.left - to.left}px, ${from.top - to.top}px)` } : { opacity: 0, transform: 'scale(0.94)' };
+      li.animate([start, { opacity: 1, transform: 'none' }], { duration: 460, easing: 'cubic-bezier(0.25, 0.75, 0.15, 1)' });
+    });
+  }
+  $$('[name="mw-kind"]').forEach((r) => r.addEventListener('change', () => filter(r.value)));
+
+  // Photos that drop on a shaky connection get two more tries.
+  const again = (img) => {
+    const n = Number(img.dataset.tries || 0);
+    if (n > 1) return;
+    img.dataset.tries = n + 1;
+    setTimeout(() => { img.src = img.src; }, 600 * (n + 1));
+  };
+  root.addEventListener('error', (e) => { if (e.target.tagName === 'IMG') again(e.target); }, true);
+  root.querySelectorAll('img').forEach((img) => { if (img.complete && !img.naturalWidth && img.src) again(img); });
+})();
+</script>
+</body>
+</html>

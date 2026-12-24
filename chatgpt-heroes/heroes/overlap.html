@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Overlap — A world clock for teams</title>
+<style>
+@font-face {
+  font-family: DM;
+  src: url('../assets/dm.woff2') format('woff2');
+  font-weight: 100 1000;
+  font-display: swap;
+}
+* {
+  box-sizing: border-box;
+}
+:root {
+  font:
+    500 16px/1.24 DM,
+    Arial,
+    sans-serif;
+  color: #171d38;
+  background: #f4f3f9;
+  --dark: #171d38;
+  --lime: #d7fa71;
+  --accent: #5348c2;
+}
+body,
+h1,
+p {
+  margin: 0;
+}
+body {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: clamp(22px, 4vh, 65px) 5vw;
+}
+main {
+  margin: auto;
+  width: min(100%, 1420px);
+}
+header,
+.date,
+button,
+.brand,
+footer,
+.controls,
+.clock,
+.scrub,
+.choose,
+.available {
+  display: flex;
+  align-items: center;
+}
+header {
+  gap: clamp(14px, 2.1vw, 38px);
+}
+.brand {
+  margin-right: auto;
+  font-size: clamp(23px, 2.3vw, 45px);
+  font-weight: 850;
+  letter-spacing: -0.065em;
+}
+.brand svg {
+  width: 1.5em;
+  margin-right: 0.16em;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+button {
+  gap: 9px;
+  justify-content: center;
+  font-weight: 700;
+  font-size: clamp(14px, 1.1vw, 18px);
+}
+button svg,
+.date svg {
+  width: 1.2em;
+  height: 1.2em;
+}
+.date {
+  position: relative;
+  gap: 9px;
+  font-size: clamp(14px, 1.23vw, 19px);
+  font-weight: 650;
+}
+.date input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+}
+.date:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 5px;
+}
+.date input::-webkit-calendar-picker-indicator {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+.date svg:last-of-type {
+  width: 0.8em;
+}
+.calendar,
+.jump {
+  border-radius: 999px;
+  border: 1px solid #c4c3d4;
+  padding: 0.87em 1.35em;
+}
+.calendar:hover {
+  background: #fff;
+}
+.jump {
+  background: var(--dark);
+  color: white;
+  border-color: var(--dark);
+}
+.jump:hover,
+.controls button:hover {
+  background: var(--accent);
+}
+.top {
+  display: flex;
+  align-items: end;
+  gap: 20px;
+  justify-content: space-between;
+  margin-top: clamp(24px, 4.2vh, 58px);
+}
+h1 {
+  font-size: clamp(36px, min(5.6vw, 8.6vh), 100px);
+  letter-spacing: -0.065em;
+  font-weight: 660;
+  line-height: 1.05;
+}
+.choose {
+  gap: 11px;
+  margin-bottom: 0.25em;
+  color: #555c78;
+  font-size: clamp(13px, 1.18vw, 19px);
+}
+.choose svg {
+  width: 1.45em;
+}
+.ruler {
+  display: flex;
+  position: relative;
+  justify-content: space-between;
+  align-items: end;
+  margin: clamp(20px, 3.8vh, 38px) 0 10px;
+  height: 24px;
+  font-size: clamp(11px, 1.02vw, 16px);
+  font-weight: 650;
+  color: #70758c;
+  font-variant-numeric: tabular-nums;
+}
+.strip {
+  display: grid;
+  position: relative;
+  overflow: hidden;
+  border-radius: clamp(14px, 1.7vw, 32px);
+  isolation: isolate;
+  cursor: ew-resize;
+}
+.scene {
+  display: flex;
+  align-items: center;
+  height: clamp(103px, 16.1svh, 222px);
+  color: #fff;
+  position: relative;
+  padding: 0 3vw;
+  text-shadow: 0 1px 6px #0d153835;
+  isolation: isolate;
+}
+canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+}
+.scene::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #0b1c477b 0, #12224756 26%, transparent 55%);
+  z-index: -1;
+}
+.scene + .scene {
+  border-top: 2px solid #ffffffad;
+}
+.clock {
+  gap: 3vw;
+}
+.clock strong {
+  font-size: clamp(30px, min(4.7vw, 7.5svh), 85px);
+  font-weight: 530;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.065em;
+}
+.clock b {
+  display: block;
+  font-size: clamp(17px, 1.9vw, 32px);
+  font-weight: 650;
+  letter-spacing: -0.04em;
+}
+.clock small {
+  font-size: clamp(11px, 1.04vw, 17px);
+  font-weight: 560;
+}
+.track {
+  position: relative;
+  --pos: 0%;
+}
+.right .scene {
+  justify-content: flex-end;
+}
+.right .scene::after {
+  transform: scaleX(-1);
+}
+.right .clock {
+  text-align: right;
+}
+#marker {
+  position: absolute;
+  inset: 0 auto 0 var(--pos);
+  height: 100%;
+  background: #fff;
+  width: 2px;
+  z-index: 2;
+  box-shadow: 0 0 5px #28314e66;
+  pointer-events: none;
+}
+#marker::after {
+  content: '‹ ›';
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  line-height: 1;
+  font-weight: 800;
+  color: #252b43;
+  background: white;
+  border: 1px solid #282b4a14;
+  position: absolute;
+  top: 50%;
+  left: 1px;
+  transform: translate(-50%, -50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  box-shadow: 0 4px 15px #1429503f;
+  letter-spacing: -1px;
+  padding-bottom: 3px;
+}
+#time {
+  appearance: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: ew-resize;
+  opacity: 0;
+  z-index: 3;
+  touch-action: pan-y;
+}
+#time::-webkit-slider-thumb {
+  appearance: none;
+  width: 2px;
+  height: 100%;
+}
+#time::-moz-range-thumb {
+  background: none;
+  border: none;
+  width: 2px;
+  height: 100%;
+}
+.track:focus-within .strip {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+#stamp {
+  background: var(--dark);
+  color: white;
+  border-radius: 8px;
+  position: absolute;
+  left: clamp(46px, var(--pos), 100% - 46px);
+  transform: translateX(-50%);
+  top: -39px;
+  line-height: 29px;
+  padding: 0 10px;
+  font-size: 13px;
+  white-space: nowrap;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  box-shadow: 0 0 0 7px #f4f3f9;
+}
+.window {
+  position: absolute;
+  height: 100%;
+  top: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: #e2ff8020;
+  border-inline: 1px dashed #f3ffc3;
+}
+footer {
+  justify-content: space-between;
+  gap: 18px;
+  margin-top: clamp(18px, 3vh, 40px);
+}
+.controls {
+  gap: 9px;
+}
+.controls button {
+  border: 1px solid #c9cbd9;
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+}
+.controls button:hover {
+  color: white;
+}
+.controls svg {
+  width: 20px;
+  height: 20px;
+}
+.available {
+  gap: 12px;
+  margin-right: auto;
+}
+.available strong {
+  font-size: clamp(15px, 1.4vw, 23px);
+  display: block;
+  letter-spacing: -0.025em;
+}
+.available small {
+  display: block;
+  margin-top: 3px;
+  font-size: clamp(12px, 1.03vw, 16px);
+  color: #565d74;
+}
+.check {
+  background: #d7f1d5;
+  color: #2a703d;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+}
+.pending .check {
+  color: #98503b;
+  background: #ffe1cf;
+}
+@media (max-width: 780px) {
+  body {
+    padding-inline: 4vw;
+  }
+  .choose {
+    display: none;
+  }
+  .calendar span {
+    display: none;
+  }
+  .calendar {
+    padding: 10px;
+  }
+  .scene {
+    height: clamp(116px, 17svh, 190px);
+    padding-left: 4vw;
+  }
+  .clock {
+    display: block;
+  }
+  .clock strong {
+    font-size: 36px;
+  }
+  .clock b {
+    font-size: 16px;
+  }
+  .clock small {
+    font-size: 11px;
+  }
+  .ruler span:nth-child(even) {
+    display: none;
+  }
+  footer {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 16px;
+  }
+  .available {
+    grid-column: 1/-1;
+    grid-row: 1;
+  }
+  .date {
+    font-size: 13px;
+    gap: 5px;
+  }
+  .date svg:first-child {
+    display: none;
+  }
+  .scene::after {
+    background: linear-gradient(90deg, #0b173883, transparent 64%);
+  }
+  #marker::after {
+    width: 30px;
+    height: 30px;
+    font-size: 18px;
+  }
+}
+@media (max-width: 400px) {
+  header {
+    gap: 10px;
+  }
+  .brand {
+    font-size: 21px;
+  }
+  .date {
+    font-size: 12px;
+  }
+  .available small {
+    font-size: 11px;
+  }
+  .jump {
+    padding: 0.85em 1.18em;
+  }
+  h1 {
+    font-size: 9.5vw;
+  }
+}
+</style>
+</head>
+<body>
+<main>
+ <header>
+  <div class="brand"><svg viewBox="0 0 52 36" aria-hidden="true"><circle cx="18" cy="18" r="16" fill="#fa9974"/><circle cx="33" cy="18" r="16" fill="#7082f7"/><path d="M25.5 3.86a16 16 0 0 1 0 28.28 16 16 0 0 1 0-28.28" fill="#33285d"/></svg>Overlap</div>
+  <label class="date"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 2v6m8-6v6M3 11h18"/></svg><span id="day"></span><svg viewBox="0 0 12 12" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M1 4l5 5 5-5"/></svg><input id="date" type="date" min="2000-01-01" max="2099-12-31" aria-label="Meeting date in UTC"></label>
+  <button class="calendar" aria-label="Export meeting to calendar" title="Download a 30-minute calendar event"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2v14m-6-6 6 6 6-6M4 15v6h16v-6"/></svg><span>Export meeting</span></button>
+ </header>
+ <div class="top">
+  <h1>Find a time that fits.</h1>
+  <p class="choose"><svg viewBox="0 0 28 18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 4 2 9l5 5M21 4l5 5-5 5M2 9h24"/></svg>Slide to compare local times</p>
+ </div>
+ <div class="ruler" aria-hidden="true"><span>00</span><span>03</span><span>06</span><span>09</span><span>12</span><span>15</span><span>18</span><span>21</span><span>24</span></div>
+ <div class="track">
+  <div class="strip">
+   <div class="scene"><canvas></canvas><div class="clock"><strong></strong><div><b>San Francisco</b><small></small></div></div></div>
+   <div class="scene"><canvas></canvas><div class="clock"><strong></strong><div><b>New York</b><small></small></div></div></div>
+   <div class="scene"><canvas></canvas><div class="clock"><strong></strong><div><b>London</b><small></small></div></div></div>
+  </div>
+  <div id="marker"></div><output id="stamp"></output>
+  <input id="time" type="range" min="0" max="47" step="1" value="34" aria-label="Meeting time in UTC">
+ </div>
+ <footer>
+  <div class="controls">
+   <button id="back" aria-label="30 minutes earlier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="m15 5-7 7 7 7"/></svg></button>
+   <button id="next" aria-label="30 minutes later"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="m9 5 7 7-7 7"/></svg></button>
+  </div>
+  <div class="available" role="status"><span class="check"></span><div><strong></strong><small></small></div></div>
+  <button class="jump"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>Find overlap</button>
+ </footer>
+</main>
+<script>
+const $ = (s) => document.querySelector(s),
+  scenes = [...document.querySelectorAll('.scene')]
+const zones = ['America/Los_Angeles', 'America/New_York', 'Europe/London'].map(
+  (timeZone) =>
+    new Intl.DateTimeFormat('en-GB', {
+      timeZone,
+      hour: '2-digit',
+      minute: '2-digit',
+      weekday: 'short',
+      day: 'numeric',
+      month: 'short',
+      hourCycle: 'h23',
+    }),
+)
+const input = $('#time'),
+  date = $('#date'),
+  pad = (x) => String(x).padStart(2, '0')
+const today = new Date()
+today.setUTCDate(today.getUTCDate() + 1)
+while ([0, 6].includes(today.getUTCDay())) today.setUTCDate(today.getUTCDate() + 1)
+date.value = today.toISOString().slice(0, 10)
+let slots = [],
+  common = [],
+  pending = false
+const instant = (i) => new Date(date.valueAsNumber + i * 1800000)
+function makeDay() {
+  if (!date.value || !date.validity.valid) date.value = today.toISOString().slice(0, 10)
+  $('#day').textContent = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'UTC',
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+  }).format(instant(0))
+  slots = Array.from({ length: 48 }, (_, i) =>
+    zones.map((z) => {
+      const t = Object.fromEntries(z.formatToParts(instant(i)).map((p) => [p.type, p.value]))
+      const hour = Number(t.hour) + Number(t.minute) / 60
+      return {
+        hour,
+        time: t.hour + ':' + t.minute,
+        day: t.weekday + ', ' + t.month + ' ' + t.day,
+        work: hour >= 9 && hour < 18,
+      }
+    }),
+  )
+  common = slots.map((row, i) => (row.every((t) => t.work) ? i : -1)).filter((i) => i !== -1)
+  document.querySelectorAll('.window').forEach((el) => el.remove())
+  if (common.length) {
+    const band = document.createElement('div')
+    band.className = 'window'
+    band.style.left = (common[0] / 48) * 100 + '%'
+    band.style.width = (common.length / 48) * 100 + '%'
+    $('.strip').append(band)
+  }
+  update()
+}
+function draw(canvas, hour, index) {
+  const w = canvas.clientWidth,
+    h = canvas.clientHeight
+  if (!w || !h) return
+  const ratio = Math.min(2, devicePixelRatio),
+    ctx = canvas.getContext('2d')
+  canvas.width = w * ratio
+  canvas.height = h * ratio
+  const scale = h / 160,
+    W = w / scale
+  ctx.scale(ratio * scale, ratio * scale)
+  let seed = 210 + index
+  const rand = () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296
+  function rect(x, y, width, height, fill) {
+    ctx.fillStyle = fill
+    ctx.fillRect(x, y, width, height)
+  }
+  function disk(x, y, r, fill) {
+    ctx.fillStyle = fill
+    ctx.beginPath()
+    ctx.arc(x, y, r, 0, 2 * Math.PI)
+    ctx.fill()
+  }
+  function line(x1, y1, x2, y2, color, width = 1) {
+    ctx.beginPath()
+    ctx.moveTo(x1, y1)
+    ctx.lineTo(x2, y2)
+    ctx.strokeStyle = color
+    ctx.lineWidth = width
+    ctx.stroke()
+  }
+  function poly(points, color) {
+    ctx.fillStyle = color
+    ctx.beginPath()
+    for (const [x, y] of points) ctx.lineTo(x, y)
+    ctx.closePath()
+    ctx.fill()
+  }
+  const night = hour < 5.5 || hour >= 20,
+    morn = hour >= 5.5 && hour < 11,
+    eve = hour >= 16
+  const palette = night
+    ? ['#191b49', '#6360a2', '#4b4783', '#282e66', '#121e48', '#ffc881']
+    : morn
+      ? ['#fba28a', '#ffe19e', '#e99689', '#b66074', '#843f60', '#ffefaf']
+      : eve
+        ? ['#6a60bd', '#f9a3a0', '#a672af', '#644a91', '#372864', '#ffd48a']
+        : ['#5cbade', '#e4f5ed', '#74b7cf', '#3780a2', '#195078', '#c6eff8']
+  const [top, bottom, distant, mid, near, glass] = palette
+  const gradient = ctx.createLinearGradient(0, 0, 0, 132)
+  gradient.addColorStop(0, top)
+  gradient.addColorStop(1, bottom)
+  rect(0, 0, W, 160, gradient)
+  const sunX = W * (0.46 + (hour % 12) * 0.015),
+    sunY = night ? 36 : morn ? 65 : eve ? 58 : 35
+  disk(sunX, sunY, night ? 13 : 25, night ? '#ffedc0' : '#fff3bd')
+  if (night) disk(sunX + 6, sunY - 4, 12, '#343467')
+  ctx.globalAlpha = 0.45
+  for (let i = 0; i < 25; i++) {
+    const x = rand() * W,
+      y = rand() * 86,
+      len = 20 + rand() * 74
+    rect(x, y, len, 1.3, '#fffdf2')
+    rect(x + len * 0.17, y - 2, len * 0.45, 2.5, '#fffdf2')
+  }
+  ctx.globalAlpha = 1
+  for (let i = 0; i < 56; i++) {
+    const x = rand() * W,
+      y = rand() * 85
+    if (night || eve) disk(x, y, rand() * 0.8, '#ffefcc')
+  }
+  function block(x, y, width, color) {
+    rect(x, y, width, 135 - y, color)
+    rect(x, y, width * 0.17, 135 - y, '#221d5d1e')
+    for (let a = 3; a < width - 2; a += 5)
+      for (let b = y + 5; b < 133; b += 6)
+        if (rand() > 0.59) rect(x + a, b, 2.6, 2.9, rand() > 0.45 ? glass : '#ffffff46')
+  }
+  for (let i = 0; i < 2; i++) {
+    let x = -5
+    while (x < W) {
+      const width = rand() * 28 + 13,
+        height = 10 + rand() * (index === 1 ? 68 : 38) + i * 6
+      block(x, 135 - height, width + 1, i === 0 ? distant : mid)
+      if (rand() > 0.45) rect(x + width * 0.3, 132 - height, width * 0.38, 4, i === 0 ? distant : mid)
+      x += width
+    }
+  }
+  const mobile = W < 680
+  if (index === 0) {
+    const a = W * (mobile ? 0.52 : 0.53),
+      b = W * 0.88,
+      bridge = morn ? '#bc3835' : near
+    const len = b - a
+    for (let i = -1; i < 2; i++) {
+      const start = a + i * len
+      for (let j = 0; j <= 44; j++) {
+        const t = j / 44,
+          x = start + len * t,
+          y = 20 + 64 * 4 * t * (1 - t),
+          x2 = x + len / 44,
+          t2 = (j + 1) / 44
+        line(x, y, x2, 20 + 64 * 4 * t2 * (1 - t2), bridge, 2)
+        if (j % 2 === 0) line(x, y, x, 98, bridge, 0.85)
+      }
+    }
+    for (const x of [a, b]) {
+      rect(x - 12, 126, 24, 10, near)
+      for (const pos of [-8, 3]) rect(x + pos, 15, 5, 116, bridge)
+      for (const y of [21, 33, 52, 75, 102, 117]) rect(x - 8, y, 16, 4, bridge)
+      rect(x - 8, 11, 4, 6, bridge)
+      rect(x + 4, 11, 4, 6, bridge)
+    }
+    rect(0, 97, W, 7, bridge)
+    for (let i = 0; i < W; i += 12) line(i, 98, i + 6, 102, '#ffffff88', 0.7)
+  } else if (index === 1) {
+    for (let i = 0; i < 16; i++) {
+      const x = W * (0.36 + rand() * 0.63),
+        y = 40 + rand() * 60,
+        w = 12 + rand() * 23
+      block(x, y, w, near)
+      rect(x + w * 0.3, y - 5, w * 0.42, 6, near)
+    }
+    for (const [at, top] of [
+      [0.57, 7],
+      [0.87, 18],
+    ]) {
+      const x = W * at
+      block(x - 20, top + 58, 40, near)
+      block(x - 15, top + 39, 30, near)
+      block(x - 10, top + 29, 20, near)
+      rect(x - 4, top + 17, 8, 15, near)
+      line(x, top, x, top + 25, near, 2)
+      for (let i = -2; i <= 2; i++) line(x + i * 5, top + 43, x + i * 5, 119, '#a0e2ea88', 1)
+      disk(x, top, 1.5, '#fff9dc')
+    }
+  } else {
+    const x = W * (mobile ? 0.51 : 0.54),
+      y = 71,
+      r = 48
+    for (let i = 0; i < 30; i++) {
+      const t = (i * Math.PI) / 15,
+        a = x + r * Math.cos(t),
+        b = y + r * Math.sin(t)
+      line(x, y, a, b, near, 0.6)
+      line(a, b, x + r * Math.cos(t + 0.21), y + r * Math.sin(t + 0.21), near, 2)
+      disk(a, b, 2.2, near)
+    }
+    line(x, y, x - 17, 134, near, 4)
+    line(x, y, x + 17, 134, near, 4)
+    const tower = W * 0.857
+    block(tower - 14, 47, 28, near)
+    rect(tower - 17, 42, 34, 7, near)
+    poly(
+      [
+        [tower - 16, 42],
+        [tower, 12],
+        [tower + 16, 42],
+      ],
+      near,
+    )
+    line(tower, 3, tower, 14, near, 2)
+    disk(tower, 63, 10, '#ffdb87')
+    line(tower, 63, tower, 55, near, 1.5)
+    line(tower, 63, tower + 6, 65, near, 1.5)
+    for (let x = tower - 111; x < tower - 18; x += 13) {
+      rect(x, 99, 14, 36, near)
+      poly(
+        [
+          [x, 99],
+          [x + 7, 91],
+          [x + 14, 99],
+        ],
+        near,
+      )
+      rect(x + 4, 107, 4, 12, glass)
+    }
+  }
+  rect(0, 131, W, 5, near)
+  rect(0, 136, W, 24, mid)
+  for (let i = 0; i < 150; i++) {
+    const x = rand() * W,
+      y = 136 + rand() * 24,
+      l = rand() * 24
+    rect(x, y, l, 1.2, i % 4 === 0 ? '#fff3cf8a' : near + '66')
+  }
+  for (let i = 0; i < 16; i++) rect(sunX - 18 + rand() * 28, 136 + rand() * 22, rand() * 18, 1, '#fff7c9')
+}
+function update() {
+  const n = Number(input.value),
+    row = slots[n]
+  const pos = (n / 48) * 100 + '%'
+  $('.track').style.setProperty('--pos', pos)
+  $('.track').classList.toggle('right', n < 20)
+  $('#stamp').textContent = pad(Math.floor(n / 2)) + ':' + (n % 2 ? '30' : '00') + ' UTC'
+  const stamp = $('#stamp').getBoundingClientRect()
+  for (const tick of document.querySelectorAll('.ruler span')) {
+    const bounds = tick.getBoundingClientRect()
+    tick.style.visibility =
+      bounds.right < stamp.left - 8 || bounds.left > stamp.right + 8 ? 'visible' : 'hidden'
+  }
+  input.setAttribute('aria-valuetext', $('#stamp').textContent)
+  scenes.forEach((section, i) => {
+    section.querySelector('strong').textContent = row[i].time
+    section.querySelector('small').textContent = row[i].day
+  })
+  const count = row.filter((t) => t.work).length
+  $('.available').classList.toggle('pending', count !== 3)
+  $('.check').textContent = count === 3 ? '✓' : '◷'
+  $('.available strong').textContent =
+    count === 3 ? 'All three cities are in office hours' : count + ' of 3 cities in office hours'
+  $('.available small').textContent = '30-minute meeting · 09:00–18:00 local hours'
+  if (!pending)
+    requestAnimationFrame(() => {
+      pending = false
+      scenes.forEach((s, i) => draw(s.querySelector('canvas'), slots[+input.value][i].hour, i))
+    })
+  pending = true
+}
+makeDay()
+new ResizeObserver(update).observe($('.strip'))
+date.onchange = makeDay
+input.oninput = update
+$('#back').onclick = () => {
+  input.value = (Number(input.value) + 47) % 48
+  update()
+}
+$('#next').onclick = () => {
+  input.value = (Number(input.value) + 1) % 48
+  update()
+}
+$('.jump').onclick = () => {
+  input.value = common[0] ?? 0
+  update()
+  input.focus()
+}
+$('.calendar').onclick = () => {
+  const format = (d) =>
+    d
+      .toISOString()
+      .replace(/[-:]/g, '')
+      .replace(/\.\d{3}/, '')
+  const start = format(instant(+input.value)),
+    end = format(instant(+input.value + 1))
+  const data = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//Overlap//Teams//EN',
+    'BEGIN:VEVENT',
+    'UID:' + start + '@overlap.example',
+    'DTSTAMP:' + format(new Date()),
+    'DTSTART:' + start,
+    'DTEND:' + end,
+    'SUMMARY:Team meeting',
+    'END:VEVENT',
+    'END:VCALENDAR',
+    '',
+  ].join('\r\n')
+  const a = document.createElement('a')
+  a.href = URL.createObjectURL(new Blob([data], { type: 'text/calendar' }))
+  a.download = 'overlap.ics'
+  a.click()
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500)
+}
+</script>
+</body>
+</html>

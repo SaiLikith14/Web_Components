@@ -1,0 +1,165 @@
+=== meta
+{ dir: 'cta-sections/14-sign-here', p: 'sy', title: 'Sign Here', brand: 'Keep the Lido', style: 'Signature on a line', diff: 'medium', genre: 'editorial',
+  summary: 'A petition you sign by drawing on a page-wide line, or by typing your name instead.',
+  interaction: 'Draw your signature with a finger, pen or mouse, or switch to typing.',
+  fonts: ['Passion One:wght@400;700', 'Kumbh Sans:wght@400;600'],
+  sig: 'the dotted line itself, as wide as the page and ready for ink',
+  crit: 'P5 H5 E5 S5 R5 V4 · weakest: E, an empty line can look unfinished; the headline and the cross at its start tell you what it is for',
+  live: 'Shore Road pool has been shut since last September · an unsigned line gets a kind reminder about the pool petition instead of a dead button',
+  doc: {
+    what: 'Build a call to action for Keep the Lido, a fictional campaign to reopen an outdoor pool. A petition asks for a signature, so the section gives the visitor a line to sign on, across the whole page, that takes real ink from a finger, a pen or a mouse.',
+    comp: 'The headline fills the left of the top row in very heavy type, with the petition itself, two sentences, on the right. The signing area runs from edge to edge in the middle: one thick line with a cross at its start and empty space above it. Below are the printed name, the button and the small print. On phones the petition follows the headline and the signing area keeps a height of 200px.',
+    art: 'Pale pool aqua with deep navy for text and for ink. Passion One at 700 for the headline, Kumbh Sans for the rest. The line and the cross are 4px thick. The ink is 4px, round and smooth, and a little thinner when the hand moves fast. No paper texture, no pen picture, no waves.',
+    inter: 'Pressing and moving draws; every stroke is smoothed through the middle points of the movement. The drawing is kept as points, so it stays sharp and in place when the window changes size. "Start again" clears it. "Type it instead" swaps the drawing area for a text field on the same line. The button checks that there is a signature and a printed name, then thanks the visitor by name.',
+    acc: 'Typing is an equal way to sign, one press away, because drawing is impossible for some people. The canvas has a label that says how much has been drawn, and it does not trap the keyboard. Page scrolling is only held while a finger is on the line area. Errors are announced and move focus to what is missing. There is no animation.',
+    content: 'Headline: "Sign for the lido." Petition: "Shore Road pool has been shut since last September. We ask the council to open it again by next summer." Button: "Add my signature". Do not show a number of signatures unless it is real. The campaign is a sample.',
+    accept: ['Ink follows the pointer with no gap at the start of a stroke.', 'The signature survives a change of window size.', 'Typing and drawing both satisfy the check.', '"Start again" clears the line and the message.', 'The line spans the page at every width.'] } }
+=== css
+:root {
+  --sy-bg: oklch(90% 0.055 200);
+  --sy-ink: oklch(27% 0.095 258);
+  --sy-lift: oklch(38% 0.12 258);
+  --sy-pale: oklch(98% 0.012 200);
+  --sy-err: oklch(46% 0.18 27);
+  --sy-focus: var(--sy-ink);
+  --sy-font: "Kumbh Sans", "Segoe UI", sans-serif;
+  --sy-loud: "Passion One", Impact, sans-serif;
+}
+
+.sy { --side: max(40px, calc((100vi - 1560px) / 2)); display: grid; grid-template-rows: auto 1fr auto; gap: 16px; padding-block: 32px 28px; }
+.sy-top { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); align-items: end; gap: 20px 56px; padding-inline: var(--side); }
+.sy-title { font: 700 clamp(4rem, 13vw, 13rem)/0.84 var(--sy-loud); letter-spacing: -0.035em; overflow-wrap: break-word; }
+.sy-text { padding-bottom: 8px; font-size: 1.25rem; line-height: 1.4; }
+
+.sy-pad { position: relative; min-height: 200px; }
+.sy-pad::before { content: ""; position: absolute; inset: auto var(--side) 44px; height: 4px; background: var(--sy-ink); }
+.sy-cross { position: absolute; left: var(--side); bottom: 60px; width: 32px; height: 32px; fill: none; stroke: var(--sy-ink); stroke-width: 4; stroke-linecap: round; pointer-events: none; }
+.sy-pad canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+.sy-typed { position: absolute; inset: auto var(--side) 48px calc(var(--side) + 56px); height: 96px; padding: 0; border: 0; background: none; color: inherit; font: 400 clamp(3rem, 6vw, 5.5rem)/1 var(--sy-loud); }
+.sy-typed::placeholder { color: var(--sy-lift); opacity: 0.75; }
+.sy-typed:focus-visible { outline-offset: 0; }
+.sy-tools { position: absolute; right: var(--side); bottom: -8px; display: flex; gap: 24px; }
+.sy-tools button { min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: 600 1.0625rem/1 var(--sy-font); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; white-space: nowrap; cursor: pointer; }
+.sy-tools button:hover { text-decoration-thickness: 4px; }
+.sy-tools button:active { transform: translateY(1px); }
+
+.sy-form { display: grid; grid-template-columns: minmax(0, 400px) auto minmax(0, 1fr); align-items: end; gap: 8px 16px; padding-inline: var(--side); }
+.sy-form label { display: block; padding-bottom: 8px; font-weight: 600; }
+.sy-form input { width: 100%; min-height: 60px; padding: 0 16px; border: 3px solid var(--sy-ink); border-radius: 8px; background: var(--sy-pale); color: inherit; font: 400 1.125rem/1 var(--sy-font); }
+.sy-form input[aria-invalid] { border-color: var(--sy-err); }
+.sy-go { min-height: 60px; padding: 0 28px; border: 0; border-radius: 8px; background: var(--sy-ink); color: var(--sy-pale); font: 600 1.1875rem/1 var(--sy-font); white-space: nowrap; cursor: pointer; }
+.sy-go:hover { background: var(--sy-lift); }
+.sy-go:active { transform: translateY(1px); }
+.sy-say { align-self: center; padding: 28px 0 0 12px; line-height: 1.35; }
+.sy-say[data-bad] { color: var(--sy-err); font-weight: 600; }
+
+@media (max-width: 899px) {
+  .sy { --side: 20px; padding-block: 28px 24px; }
+  .sy-top { grid-template-columns: minmax(0, 1fr); }
+  .sy-title { font-size: clamp(4rem, 23vw, 10rem); }
+  .sy-text { font-size: 1.125rem; }
+  .sy-form { grid-template-columns: minmax(0, 1fr); gap: 12px; padding-top: 8px; }
+  .sy-say { padding: 0; }
+}
+=== html
+<section class="sy" aria-labelledby="sy-title">
+  <div class="sy-top">
+    <h2 class="sy-title" id="sy-title">Sign for the lido.</h2>
+    <p class="sy-text">Shore Road pool has been shut since last September. We ask the council to open it again by next summer.</p>
+  </div>
+  <div class="sy-pad" data-pad>
+    <svg class="sy-cross" viewBox="0 0 32 32" aria-hidden="true"><path d="m5 5 22 22M27 5 5 27"/></svg>
+    <canvas role="img" aria-label="Signature line, empty" data-ink></canvas>
+    <input class="sy-typed" type="text" autocomplete="off" aria-label="Type your signature" placeholder="Type here" maxlength="24" hidden data-typed>
+    <div class="sy-tools">
+      <button type="button" data-clear>Start again</button>
+      <button type="button" data-swap>Type it instead</button>
+    </div>
+  </div>
+  <form class="sy-form" novalidate data-form>
+    <div>
+      <label for="sy-name">Your name, printed</label>
+      <input id="sy-name" type="text" autocomplete="name" aria-describedby="sy-say" data-name>
+    </div>
+    <button class="sy-go" type="submit" data-primary>Add my signature</button>
+    <p class="sy-say" id="sy-say" role="status" data-say>Draw on the line above. Sample campaign.</p>
+  </form>
+</section>
+=== js
+const ink = $('[data-ink]'), typed = $('[data-typed]'), name = $('[data-name]'), say = $('[data-say]'), swap = $('[data-swap]');
+const pen = ink.getContext('2d');
+let hint = say.textContent;
+let strokes = [], live = null, w = 0, h = 0;
+
+// Points are stored from the left edge and from the line, so the ink stays put when the size changes.
+const at = (e) => { const b = ink.getBoundingClientRect(); return { x: e.clientX - b.left, y: e.clientY - b.bottom, t: e.timeStamp }; };
+function stroke(s) {
+  pen.lineCap = pen.lineJoin = 'round';
+  pen.strokeStyle = pen.fillStyle = getComputedStyle(root).color;
+  if (s.length < 2) { pen.beginPath(); pen.arc(s[0].x, s[0].y + h, 2.5, 0, 7); pen.fill(); return; }
+  let from = s[0], thick = 4;
+  for (let i = 1; i < s.length; i++) {
+    const a = s[i - 1], b = s[i], mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+    const speed = Math.hypot(b.x - a.x, b.y - a.y) / Math.max(1, b.t - a.t);
+    thick += (Math.max(2.5, 5 - speed) - thick) * 0.3;
+    pen.lineWidth = thick;
+    pen.beginPath();
+    pen.moveTo(from.x, from.y + h);
+    pen.quadraticCurveTo(a.x, a.y + h, mid.x, mid.y + h);
+    pen.stroke();
+    from = mid;
+  }
+}
+function paint() {
+  const b = ink.getBoundingClientRect(), dpr = devicePixelRatio || 1;
+  if (!b.width) return;
+  if (b.width !== w || b.height !== h || ink.width !== Math.round(b.width * dpr)) { w = b.width; h = b.height; ink.width = Math.round(w * dpr); ink.height = Math.round(h * dpr); }
+  pen.setTransform(dpr, 0, 0, dpr, 0, 0);
+  pen.clearRect(0, 0, w, h);
+  strokes.forEach(stroke);
+  ink.setAttribute('aria-label', strokes.length ? `Signature line, ${strokes.length} ${strokes.length > 1 ? 'strokes' : 'stroke'} drawn` : 'Signature line, empty');
+}
+const tell = (text, bad = false) => { say.textContent = text; say.toggleAttribute('data-bad', bad); };
+
+ink.addEventListener('pointerdown', (e) => {
+  if (e.button) return;
+  ink.setPointerCapture(e.pointerId);
+  live = [at(e)];
+  strokes.push(live);
+  tell(hint);
+  paint();
+});
+ink.addEventListener('pointermove', (e) => {
+  if (!live) return;
+  for (const p of e.getCoalescedEvents?.() || [e]) live.push(at(p));
+  paint();
+});
+const lift = () => { live = null; };
+ink.addEventListener('pointerup', lift);
+ink.addEventListener('pointercancel', lift);
+
+function clear() { strokes = []; typed.value = ''; tell(hint); paint(); }
+$('[data-clear]').addEventListener('click', clear);
+swap.addEventListener('click', () => {
+  const typing = typed.hidden;
+  hint = `${typing ? 'Type your name on' : 'Draw on'} the line above. Sample campaign.`;
+  clear();
+  typed.hidden = !typing;
+  ink.hidden = typing;
+  swap.textContent = typing ? 'Draw it instead' : 'Type it instead';
+  if (typing) typed.focus(); else paint();
+});
+$('[data-form]').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const signed = typed.hidden ? strokes.some((s) => s.length > 4) : typed.value.trim();
+  name.removeAttribute('aria-invalid');
+  if (!signed) {
+    tell(typed.hidden ? 'The line is still empty. Draw on it, or type your name instead.' : 'The line is still empty. Type your name on it.', true);
+    (typed.hidden ? swap : typed).focus();
+  } else if (!name.value.trim()) {
+    name.setAttribute('aria-invalid', 'true');
+    tell('Print your name too, so the council can read it.', true);
+    name.focus();
+  } else tell(`Thank you, ${name.value.trim().split(' ')[0]}. This is a demo, so nothing was sent.`);
+});
+new ResizeObserver(paint).observe(ink);

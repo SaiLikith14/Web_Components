@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fold-Out Map footer for Trailhead Outfitters, an outdoor gear shop</title>
+<meta name="description" content="A footer folded like a paper trail map: unfold it to see shop links, two store locations and contact details across three panels.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600&family=Zilla+Slab:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · footer · custom · component scope · genre: editorial · posture: committed · signature: a pocket trail map that unfolds panel by panel in 3D, one contour sheet and one dashed trail running across all three */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V5 · weakest: E, nested 3D folds are fragile; one shared function list per state so rotations interpolate, inert on hidden panels, and a flat unfolded sheet without the script */
+:root {
+  --fm-page: oklch(97% 0.012 135);
+  --fm-field: oklch(31% 0.055 155);
+  --fm-field-ink: oklch(95% 0.03 130);
+  --fm-field-ink-2: oklch(84% 0.035 135);
+  --fm-paper: oklch(94.5% 0.035 128);
+  --fm-paper-back: oklch(90% 0.04 130);
+  --fm-ink: oklch(30% 0.06 155);
+  --fm-ink-2: oklch(40% 0.05 155);
+  --fm-contour: oklch(80% 0.055 140);
+  --fm-trail: oklch(67% 0.17 50);
+  --fm-trail-ink: oklch(20% 0.05 155);
+  --fm-crease: oklch(30% 0.05 155 / 0.16);
+  --fm-shadow: oklch(16% 0.04 155 / 0.45);
+  --fm-font-display: "Zilla Slab", Rockwell, ui-serif, serif;
+  --fm-font-text: "Work Sans", ui-sans-serif, system-ui, sans-serif;
+  --fm-ease: cubic-bezier(0.45, 0.05, 0.25, 1);
+  --fm-ph: 340px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; overflow-x: clip; }
+body {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--fm-page);
+  color: var(--fm-ink);
+  font-family: var(--fm-font-text);
+}
+.demo-page { width: 100%; max-width: 1280px; margin: 0 auto; padding: 64px 24px; }
+.demo-page p { margin: 0; color: var(--fm-ink-2); font-size: 1.375rem; line-height: 1.4; text-wrap: balance; }
+
+/* Footer field */
+.fm {
+  margin-top: auto;
+  background: var(--fm-field);
+  color: var(--fm-field-ink);
+  font-family: var(--fm-font-text);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.fm ::selection { background: var(--fm-trail); color: var(--fm-ink); }
+.fm-inner { max-width: 1280px; margin: 0 auto; padding: 64px 16px 32px; }
+.fm-top { display: grid; gap: 24px; align-items: end; margin-bottom: 40px; }
+.fm-mark {
+  margin: 0 0 8px;
+  font-family: var(--fm-font-display);
+  font-weight: 700;
+  font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
+  line-height: 1.05;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.fm-line { margin: 0; max-width: 46ch; color: var(--fm-field-ink-2); font-size: 1.0625rem; }
+.fm-toggle {
+  justify-self: start;
+  height: 48px;
+  padding: 0 24px;
+  border: 2px solid var(--fm-trail);
+  border-radius: 4px;
+  background: var(--fm-trail);
+  color: var(--fm-trail-ink);
+  font: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 160ms ease-out, border-color 160ms ease-out;
+}
+.fm-toggle:hover { background: var(--fm-paper); border-color: var(--fm-paper); }
+.fm-toggle:active { background: var(--fm-field-ink-2); border-color: var(--fm-field-ink-2); }
+.fm-toggle:disabled { opacity: 0.5; cursor: not-allowed; }
+.fm-toggle:focus-visible { outline: 2px solid var(--fm-field-ink); outline-offset: 3px; transition: none; }
+
+/* The sheet: three panels, each nested in the one before so folds stay attached */
+.fm-desk { perspective: 2200px; perspective-origin: 50% 30%; }
+.fm-sheet {
+  position: relative;
+  height: calc(var(--fm-ph) * 3);
+  transform-style: preserve-3d;
+  transition: transform 1350ms var(--fm-ease);
+}
+.fm-p {
+  position: relative;
+  width: 100%;
+  height: var(--fm-ph);
+  transform-style: preserve-3d;
+  transform-origin: 50% 0;
+  transform: translateZ(0) rotateX(0deg);
+}
+.fm-p2, .fm-p3 { position: absolute; left: 0; top: 100%; }
+.fm-p2 { transition: transform 800ms var(--fm-ease) 0ms; }
+.fm-p3 { transition: transform 800ms var(--fm-ease) 550ms; }
+.fm-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  background: var(--fm-paper);
+  color: var(--fm-ink);
+  box-shadow: 0 12px 24px var(--fm-shadow);
+}
+.fm-back { background: var(--fm-paper-back); transform: rotateX(180deg); }
+.fm-p2 > .fm-front, .fm-p3 > .fm-front { background-image: linear-gradient(180deg, var(--fm-crease), transparent 24px); }
+.fm-terrain { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--fm-contour); pointer-events: none; }
+.fm-trail { color: var(--fm-trail); }
+.fm-body { position: relative; height: 100%; padding: 24px; display: flex; flex-direction: column; gap: 12px; }
+.fm-body h3 {
+  margin: 0;
+  font-family: var(--fm-font-display);
+  font-weight: 600;
+  font-size: 1.75rem;
+  line-height: 1.1;
+}
+.fm-links { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
+.fm-a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--fm-ink);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--fm-contour);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  white-space: nowrap;
+  transition: text-decoration-color 160ms ease-out;
+}
+.fm-a:hover { text-decoration-color: var(--fm-trail); }
+.fm-a:active { color: var(--fm-ink-2); }
+.fm-a:focus-visible { outline: 2px solid var(--fm-ink); outline-offset: 2px; border-radius: 2px; transition: none; }
+.fm-stores { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.fm-store { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 16px; }
+.fm-store h4 { margin: 0; font-family: var(--fm-font-display); font-weight: 600; font-size: 1.25rem; line-height: 1.2; }
+.fm-store address { font-style: normal; color: var(--fm-ink-2); font-size: 0.9375rem; line-height: 1.4; }
+.fm-store .fm-a { grid-row: 1 / span 2; grid-column: 2; }
+.fm-contact { display: grid; gap: 0; }
+.fm-social { display: flex; flex-wrap: wrap; gap: 0 24px; }
+
+/* The cover is the back of panel two */
+.fm-cover { display: flex; flex-direction: column; cursor: pointer; }
+.fm-band {
+  position: relative;
+  background: var(--fm-trail);
+  color: var(--fm-trail-ink);
+  padding: 24px;
+}
+.fm-cover-title {
+  margin: 0;
+  font-family: var(--fm-font-display);
+  font-weight: 700;
+  font-size: 2rem;
+  line-height: 1.05;
+}
+.fm-cover-sub { margin: 8px 0 0; font-weight: 500; }
+.fm-cover .fm-terrain { position: relative; flex: 1; height: auto; }
+
+.fm-legal {
+  margin-top: 40px;
+  padding-top: 16px;
+  border-top: 1px solid var(--fm-field-ink-2);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 24px;
+  color: var(--fm-field-ink-2);
+  font-size: 0.9375rem;
+}
+.fm-legal p { margin: 0; }
+.fm-legal ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 0 24px; }
+.fm-legal a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--fm-field-ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  white-space: nowrap;
+}
+.fm-legal a:hover { text-decoration-thickness: 2px; }
+.fm-legal a:active { color: var(--fm-field-ink-2); }
+.fm-legal a:focus-visible { outline: 2px solid var(--fm-field-ink); outline-offset: 2px; }
+
+/* Folded (only ever set by the script) */
+.fm.is-folded .fm-p2 { transform: translateZ(4px) rotateX(180deg); transition-delay: 550ms; }
+.fm.is-folded .fm-p3 { transform: translateZ(2px) rotateX(180deg); transition-delay: 0ms; }
+.fm.is-compact .fm-sheet { height: var(--fm-ph); }
+.fm.no-anim .fm-sheet, .fm.no-anim .fm-p { transition: none; }
+
+@media (min-width: 1000px) {
+  .fm { --fm-ph: 420px; }
+  .fm-inner { padding: 96px 48px 40px; }
+  .fm-top { grid-template-columns: minmax(0, 1fr) auto; margin-bottom: 56px; }
+  .fm-sheet { height: var(--fm-ph); transform: translateX(0); }
+  .fm-p { width: 100%; transform-origin: 0 50%; transform: translateZ(0) rotateY(0deg); }
+  .fm-p1 { width: calc(100% / 3); }
+  .fm-p2, .fm-p3 { left: 100%; top: 0; }
+  .fm-back { transform: rotateY(180deg); }
+  .fm-p2 > .fm-front, .fm-p3 > .fm-front { background-image: linear-gradient(90deg, var(--fm-crease), transparent 24px); }
+  .fm-body { padding: 32px; }
+  .fm-links { grid-template-columns: minmax(0, 1fr); }
+  .fm-band { padding: 32px; }
+  .fm-cover-title { font-size: 2.25rem; }
+  .fm.is-folded .fm-sheet { transform: translateX(calc(100% / 3)); }
+  .fm.is-folded .fm-p2 { transform: translateZ(4px) rotateY(-180deg); }
+  .fm.is-folded .fm-p3 { transform: translateZ(2px) rotateY(-180deg); }
+  .fm.is-compact .fm-sheet { height: var(--fm-ph); }
+}
+@media (min-width: 1000px) and (pointer: fine) {
+  .fm-a { min-height: 36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fm-sheet, .fm-p, .fm-toggle, .fm-a { transition: none; }
+}
+</style>
+</head>
+<body>
+<!-- sample page: start. It stands in for your own page; delete it, and the .demo-page rules in the CSS. -->
+<main class="demo-page">
+  <p>Boots need a week of short walks before a long one. Start now.</p>
+</main>
+<!-- sample page: end -->
+
+<footer class="fm">
+  <svg class="fm-defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+    <defs>
+      <path id="fm-contours" fill="none" stroke="currentColor" stroke-width="1.25" vector-effect="non-scaling-stroke" stroke-linejoin="round" d="M14 0L2 12L0 14M820 0L840 11L852 15L876 23L888 26L900 29M258 408L240 401L228 393L216 383L203 372L180 361L168 359L144 359L132 361L108 367L84 372L72 372L60 371L37 360L24 348L12 336L0 326M900 391L888 397L875 408M262 0L240 6L216 11L204 12L180 13L156 13L144 12L120 9L96 7L72 9L60 13L42 24L28 36L14 48L0 58M598 0L612 10L624 17L641 24L660 29L684 31L708 29L732 24L744 22L768 22L780 24L804 30L824 36L840 40L864 46L876 50L900 60M509 408L492 403L475 396L456 385L444 377L432 371L408 369L396 373L374 384L360 390L336 396L324 397L310 396L288 392L266 384L252 375L240 365L228 355L216 346L192 337L180 335L156 333L132 332L108 331L84 327L72 322L55 312L36 300L24 293L12 287L0 282M900 348L888 353L871 360L852 369L840 375L822 384L804 391L780 395L768 397L744 398L720 398L696 398L672 401L648 407L645 408M406 0L384 6L360 11L348 13L324 18L301 24L288 27L264 31L240 33L216 33L192 32L168 32L144 31L120 32L96 35L84 39L66 48L49 60L36 69L24 78L12 87L0 97M561 0L576 10L588 20L600 28L612 36L636 47L648 51L672 57L690 60L708 62L732 63L756 62L779 60L792 59L816 60L828 61L852 65L873 72L888 80L900 89M900 321L888 328L871 336L852 344L840 349L816 360L804 365L780 372L768 374L744 375L720 374L699 372L684 371L670 372L648 376L624 384L612 388L588 394L572 396L552 396L540 395L516 390L500 384L481 372L469 360L458 348L446 336L432 327L408 329L394 336L377 348L360 360L348 367L333 372L312 374L298 372L276 362L264 352L252 340L240 330L228 324L204 318L180 315L156 314L140 312L120 309L96 301L84 295L71 288L50 276L36 269L24 262L10 252L0 243M489 0L468 2L444 7L428 12L408 18L387 24L372 29L353 36L336 44L324 51L307 60L288 65L264 63L252 60L228 54L204 50L180 48L168 48L148 48L132 49L108 54L94 60L73 72L60 81L48 90L36 99L24 109L12 123L2 144L0 153M497 0L516 2L540 11L552 18L564 27L576 37L590 48L609 60L624 68L636 73L660 82L672 85L696 89L720 90L744 89L768 86L789 84L804 83L828 83L840 84L864 92L876 99L888 110L900 127M900 296L888 306L876 314L853 324L840 329L821 336L804 342L781 348L768 350L744 351L720 350L702 348L684 347L672 348L648 352L624 360L612 364L590 372L576 376L552 377L528 374L516 369L503 360L492 347L484 324L489 300L498 288L508 276L518 264L528 243L528 234L516 219L504 213L484 204L468 198L454 192L432 185L408 180L396 180L384 181L360 191L348 202L336 216L326 228L317 240L307 252L298 264L288 278L272 288L252 292L228 295L204 297L180 298L156 297L132 292L118 288L96 279L84 273L68 264L48 252L36 245L24 235L12 221L4 204L0 187M300 294L289 312L300 335L312 340L333 336L345 324L349 312L342 300L324 293L300 294M456 22L444 25L420 31L404 36L384 44L372 50L357 60L344 72L333 84L321 96L300 103L276 97L264 91L250 84L228 74L216 70L192 64L168 62L144 64L120 69L108 74L89 84L72 96L60 104L48 114L36 126L24 144L19 156L18 180L24 203L32 216L44 228L60 240L72 247L84 254L105 264L120 271L137 276L156 280L180 280L204 276L216 273L234 264L252 252L264 243L276 234L288 223L300 212L312 198L324 183L336 169L348 160L361 156L384 155L396 157L420 161L444 166L456 169L480 175L504 179L528 178L552 168L564 159L576 147L588 134L599 120L601 108L596 96L587 84L576 72L564 60L552 48L539 36L517 24L504 20L480 19L456 22M900 188L893 168L887 156L876 135L864 121L852 112L840 107L816 103L792 104L768 106L755 108L732 111L708 116L690 120L672 129L660 144L657 156L652 180L648 192L636 210L624 220L612 229L594 240L578 252L565 264L553 276L542 288L531 300L524 312L523 336L533 348L552 354L576 353L592 348L612 341L625 336L648 329L672 324L684 323L708 322L732 324L744 324L768 325L780 324L804 320L828 314L840 310L864 300L876 292L888 281L899 264L900 261M432 45L420 48L396 59L384 67L372 80L364 96L370 120L384 129L396 134L420 141L433 144L456 148L480 150L504 148L516 144L530 132L540 112L541 96L538 84L528 65L516 53L504 45L480 39L456 40L432 45M132 83L120 87L102 96L84 108L72 117L60 127L48 141L40 156L37 180L46 204L56 216L71 228L84 235L96 242L119 252L132 257L156 261L180 261L204 254L216 248L228 240L245 228L259 216L272 204L282 192L290 180L294 156L288 143L276 130L263 120L247 108L229 96L216 89L204 84L180 79L156 78L132 83M732 131L720 136L706 144L694 156L684 177L679 192L672 211L664 228L655 240L642 252L627 264L612 276L601 288L598 300L612 303L636 300L648 297L672 293L696 291L720 292L744 295L768 298L792 299L816 297L840 290L852 285L865 276L876 263L884 240L883 216L876 192L872 180L864 164L852 145L840 134L828 128L804 123L780 123L756 126L732 131M420 71L408 81L401 96L408 109L429 120L444 123L468 122L480 119L493 108L494 84L485 72L468 64L444 64L420 71M156 95L144 97L120 106L108 113L96 120L81 132L70 144L60 161L58 180L62 192L72 206L85 216L107 228L120 233L144 239L156 241L169 240L192 233L204 227L220 216L234 204L245 192L252 180L254 156L248 144L238 132L226 120L210 108L192 100L179 96L156 95M756 144L744 148L728 156L715 168L708 181L701 204L700 228L708 246L720 256L740 264L756 269L780 273L804 275L828 271L842 264L854 252L860 228L856 204L852 192L840 169L829 156L816 148L804 143L780 141L756 144M144 119L132 124L116 132L100 144L90 156L85 180L96 195L108 204L132 212L156 213L180 205L192 197L204 184L212 168L207 144L198 132L180 121L168 118L144 119M756 167L744 174L732 191L730 204L732 217L744 232L758 240L780 246L804 246L819 240L828 228L828 204L823 192L816 180L801 168L780 163L756 167"/>
+      <path id="fm-route" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="10 8" stroke-linecap="round" vector-effect="non-scaling-stroke" d="M0 330C70 318 110 352 190 330S270 250 330 262S420 300 470 268S540 196 610 214S690 140 750 150S850 196 900 140"/>
+    </defs>
+  </svg>
+
+  <div class="fm-inner">
+    <div class="fm-top">
+      <div>
+        <p class="fm-mark">Trailhead Outfitters</p>
+        <p class="fm-line">Packs, tents and boot repairs, with route advice from people who walked it last weekend.</p>
+      </div>
+      <button class="fm-toggle" type="button" aria-controls="fm-sheet" aria-expanded="true" hidden>Fold the map</button>
+    </div>
+
+    <div class="fm-desk">
+      <div class="fm-sheet" id="fm-sheet">
+        <div class="fm-p fm-p1">
+          <section class="fm-face fm-front" aria-labelledby="fm-h-shop">
+            <svg class="fm-terrain" viewBox="0 0 300 400" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#fm-contours"/><use class="fm-trail" href="#fm-route"/></svg>
+            <div class="fm-body">
+              <h3 id="fm-h-shop">Shop</h3>
+              <nav aria-label="Shop">
+                <ul class="fm-links">
+                  <li><a class="fm-a" href="#packs">Packs and bags</a></li>
+                  <li><a class="fm-a" href="#tents">Tents and shelters</a></li>
+                  <li><a class="fm-a" href="#boots">Boots and repairs</a></li>
+                  <li><a class="fm-a" href="#rentals">Rentals</a></li>
+                  <li><a class="fm-a" href="#gift-cards">Gift cards</a></li>
+                  <li><a class="fm-a" href="#routes">Route advice</a></li>
+                </ul>
+              </nav>
+            </div>
+          </section>
+
+          <div class="fm-p fm-p2">
+            <section class="fm-face fm-front" aria-labelledby="fm-h-stores">
+              <svg class="fm-terrain" viewBox="300 0 300 400" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#fm-contours"/><use class="fm-trail" href="#fm-route"/></svg>
+              <div class="fm-body">
+                <h3 id="fm-h-stores">Stores</h3>
+                <ul class="fm-stores">
+                  <li class="fm-store">
+                    <h4>Cedar Fork</h4>
+                    <address>212 Mill Road<br>Cedar Fork</address>
+                    <a class="fm-a" href="#cedar-fork" aria-label="Directions to the Cedar Fork store">Directions</a>
+                  </li>
+                  <li class="fm-store">
+                    <h4>Lantern Pass</h4>
+                    <address>8 Station Yard<br>Lantern Pass</address>
+                    <a class="fm-a" href="#lantern-pass" aria-label="Directions to the Lantern Pass store">Directions</a>
+                  </li>
+                </ul>
+              </div>
+            </section>
+            <div class="fm-face fm-back fm-cover" aria-hidden="true">
+              <div class="fm-band">
+                <p class="fm-cover-title">Trailhead Outfitters</p>
+                <p class="fm-cover-sub">Shop, stores and contact on one sheet</p>
+              </div>
+              <svg class="fm-terrain" viewBox="300 0 300 400" preserveAspectRatio="none" focusable="false"><use href="#fm-contours"/><use class="fm-trail" href="#fm-route"/></svg>
+            </div>
+
+            <div class="fm-p fm-p3">
+              <section class="fm-face fm-front" aria-labelledby="fm-h-contact">
+                <svg class="fm-terrain" viewBox="600 0 300 400" preserveAspectRatio="none" aria-hidden="true" focusable="false"><use href="#fm-contours"/><use class="fm-trail" href="#fm-route"/></svg>
+                <div class="fm-body">
+                  <h3 id="fm-h-contact">Contact</h3>
+                  <div class="fm-contact">
+                    <a class="fm-a" href="mailto:hello@trailhead.example">hello@trailhead.example</a>
+                    <a class="fm-a" href="tel:+15415550142">+1 541 555 0142</a>
+                  </div>
+                  <nav aria-label="Social">
+                    <ul class="fm-social fm-links">
+                      <li><a class="fm-a" href="#instagram">Instagram</a></li>
+                      <li><a class="fm-a" href="#strava">Strava club</a></li>
+                    </ul>
+                  </nav>
+                </div>
+              </section>
+              <div class="fm-face fm-back" aria-hidden="true">
+                <svg class="fm-terrain" viewBox="600 0 300 400" preserveAspectRatio="none" focusable="false"><use href="#fm-contours"/></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fm-legal">
+      <p>© 2026 Trailhead Outfitters</p>
+      <nav aria-label="Legal">
+        <ul>
+          <li><a href="#privacy">Privacy</a></li>
+          <li><a href="#returns">Returns</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const root = document.querySelector('.fm');
+  if (!root) return;
+  const btn = root.querySelector('.fm-toggle');
+  const fronts = Array.from(root.querySelectorAll('.fm-front'));
+  const cover = root.querySelector('.fm-cover');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const FOLD_MS = 1350;
+  let open = false;
+  let timer = 0;
+
+  const setInert = (on) => fronts.forEach((f) => { f.inert = on; });
+
+  const render = (next, animate) => {
+    open = next;
+    clearTimeout(timer);
+    btn.setAttribute('aria-expanded', String(open));
+    btn.textContent = open ? 'Fold the map' : 'Unfold the map';
+    setInert(!open);
+    const instant = !animate || reduce.matches;
+    if (open) {
+      root.classList.remove('is-compact');
+      if (instant) { root.classList.remove('is-folded'); return; }
+      // Let the sheet take its full height first, then unfold into it.
+      requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('is-folded')));
+    } else {
+      root.classList.add('is-folded');
+      if (instant) { root.classList.add('is-compact'); return; }
+      timer = setTimeout(() => { if (!open) root.classList.add('is-compact'); }, FOLD_MS);
+    }
+  };
+
+  // Start folded without animating, then allow transitions.
+  root.classList.add('no-anim');
+  btn.hidden = false;
+  render(false, false);
+  requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('no-anim')));
+
+  btn.addEventListener('click', () => render(!open, true));
+  cover.addEventListener('click', () => { if (!open) { render(true, true); btn.focus({ preventScroll: true }); } });
+})();
+</script>
+</body>
+</html>

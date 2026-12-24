@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hover Reveal Grid cards for Handmade Mondays</title>
+<meta name="description" content="Six evening classes as calm photo cards, with date, price and a booking button that slide up.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+/* Hallmark · cards · custom · component scope · signature: every photo is a close view of hands at work, and the details slide up like a drawer under a workbench */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V4 · weakest: V, hover panels are everywhere; this one never hides the name, works by touch and does something real */
+/* Hallmark · waive 26b · Hold a place · a held place can always be let go again, so the button never needs to be switched off */
+:root {
+  --hr-bg: oklch(77% 0.14 78);
+  --hr-ink: oklch(18% 0.02 60);
+  --hr-soft: oklch(31% 0.045 65);
+  --hr-dark: oklch(17% 0.015 55);
+  --hr-paper: oklch(95% 0.02 85);
+  --hr-dim: oklch(82% 0.03 80);
+  --hr-focus: var(--hr-ink);
+  --hr-font: "Zilla Slab", Rockwell, Georgia, serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body { background: var(--hr-bg); color: var(--hr-ink); font-family: var(--hr-font); -webkit-font-smoothing: antialiased; }
+
+.hr { box-sizing: border-box; min-height: 100svh; background: var(--hr-bg); color: var(--hr-ink); font-family: var(--hr-font); font-size: 1.0625rem; line-height: 1.45; }
+.hr *, .hr *::before, .hr *::after { box-sizing: border-box; }
+.hr :where(h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote, fieldset, legend, pre) { margin: 0; padding: 0; border: 0; min-width: 0; }
+.hr :where(h1, h2, h3) { text-wrap: balance; }
+.hr :where(p, li) { text-wrap: pretty; }
+.hr [hidden] { display: none; }
+.hr :focus-visible { outline: 3px solid var(--hr-focus); outline-offset: 3px; }
+
+.hr { padding: 64px max(32px, calc((100% - 1320px) / 2)) 32px; font-size: 1.125rem; }
+.hr-head { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 16px 48px; align-items: end; }
+.hr-title { max-width: 9em; font-size: clamp(2.75rem, 1rem + 5vw, 5.5rem); font-weight: 600; line-height: 0.92; letter-spacing: -0.045em; overflow-wrap: break-word; }
+.hr-lede { font-size: 1.3125rem; line-height: 1.35; }
+.hr-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 40px; list-style: none; }
+.hr-card { position: relative; aspect-ratio: 4 / 5; background: var(--hr-dark); color: var(--hr-paper); overflow: hidden; }
+.hr-card > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hr-drawer { position: absolute; inset: auto 0 0; padding: 0 20px 20px; background: var(--hr-dark); color: var(--hr-paper); }
+.hr-drawer h3 { display: flex; align-items: center; min-height: 64px; font-size: 1.625rem; font-weight: 600; line-height: 1.1; letter-spacing: -0.025em; }
+.hr-drawer dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 16px; }
+.hr-drawer dt { color: var(--hr-dim); }
+.hr-drawer dd { font-weight: 500; text-align: right; }
+.hr-book { width: 100%; min-height: 52px; margin-top: 16px; border: 0; border-radius: 0; background: var(--hr-bg); color: var(--hr-ink); font: 600 1.1875rem/1 var(--hr-font); cursor: pointer; }
+.hr-book:hover { background: var(--hr-paper); }
+.hr-book:active { transform: translateY(1px); }
+.hr-book:focus-visible { outline-color: var(--hr-paper); outline-offset: 2px; }
+.hr-book[aria-pressed="true"] { background: var(--hr-dark); color: var(--hr-paper); box-shadow: inset 0 0 0 2px var(--hr-bg); }
+.hr:not([data-js]) .hr-book { display: none; }
+.hr-credit { margin-top: 32px; color: var(--hr-soft); font-size: 0.9375rem; }
+.hr-credit a { color: inherit; text-underline-offset: 3px; }
+.hr-credit a:hover { color: var(--hr-ink); }
+
+@media (hover: hover) and (min-width: 600px) {
+  .hr[data-js] .hr-drawer { transform: translateY(calc(100% - 64px)); transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .hr[data-js] .hr-card:is(:hover, :focus-within) .hr-drawer { transform: none; }
+}
+@media (max-width: 999px) {
+  .hr-head { grid-template-columns: minmax(0, 1fr); }
+  .hr-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+@media (max-width: 599px) {
+  .hr { padding: 40px 16px 24px; }
+  .hr-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 24px; }
+  .hr-card { aspect-ratio: auto; }
+  .hr-card > img { height: auto; aspect-ratio: 5 / 4; }
+  .hr-drawer { position: static; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hr[data-js] .hr-drawer { transition: none; }
+  .hr-book:active { transform: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="hr" aria-labelledby="hr-title">
+    <div class="hr-head">
+      <h2 class="hr-title" id="hr-title">Make something on a Monday</h2>
+      <p class="hr-lede">Two hours, six people, all tools ready. You take home whatever survives.</p>
+    </div>
+    <ul class="hr-grid">
+      <li><article class="hr-card"><img src="https://images.unsplash.com/photo-1771523350533-a831d1f703a7?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="A hand shaping a wide clay bowl on a pottery wheel" style="object-position:50% 30%"><div class="hr-drawer"><h3>Throw a bowl</h3><dl><dt>When</dt><dd>4 May, 18:30</dd><dt>Price</dt><dd>$48</dd><dt>Places</dt><dd role="status" data-left>3 left</dd></dl><button class="hr-book" type="button" aria-pressed="false" aria-label="Hold a place, Throw a bowl">Hold a place</button></div></article></li>
+      <li><article class="hr-card"><img src="https://images.unsplash.com/photo-1779031242480-b3ee36ff9d02?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="Hands working a curved piece of wood with a small hand plane on a workbench" style="object-position:50% 48%"><div class="hr-drawer"><h3>Plane a curve</h3><dl><dt>When</dt><dd>11 May, 18:30</dd><dt>Price</dt><dd>$56</dd><dt>Places</dt><dd role="status" data-left>5 left</dd></dl><button class="hr-book" type="button" aria-pressed="false" aria-label="Hold a place, Plane a curve">Hold a place</button></div></article></li>
+      <li><article class="hr-card"><img src="https://images.unsplash.com/photo-1738697216304-099d329e51f6?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="Hands shaping red glass beads over a torch flame" style="object-position:55% 45%"><div class="hr-drawer"><h3>Melt glass beads</h3><dl><dt>When</dt><dd>18 May, 18:30</dd><dt>Price</dt><dd>$64</dd><dt>Places</dt><dd role="status" data-left>1 left</dd></dl><button class="hr-book" type="button" aria-pressed="false" aria-label="Hold a place, Melt glass beads">Hold a place</button></div></article></li>
+      <li><article class="hr-card"><img src="https://images.unsplash.com/photo-1599303000936-1cf21eac4456?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="Hands weaving red thread on a wooden loom" style="object-position:60% 35%" loading="lazy"><div class="hr-drawer"><h3>Weave on a loom</h3><dl><dt>When</dt><dd>25 May, 18:30</dd><dt>Price</dt><dd>$48</dd><dt>Places</dt><dd role="status" data-left>4 left</dd></dl><button class="hr-book" type="button" aria-pressed="false" aria-label="Hold a place, Weave on a loom">Hold a place</button></div></article></li>
+      <li><article class="hr-card"><img src="https://images.unsplash.com/photo-1531188929123-0cfa61e6c770?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="A hand holding a stitching punch over a piece of tan leather" style="object-position:45% 45%" loading="lazy"><div class="hr-drawer"><h3>Stitch a wallet</h3><dl><dt>When</dt><dd>1 June, 18:30</dd><dt>Price</dt><dd>$52</dd><dt>Places</dt><dd role="status" data-left>2 left</dd></dl><button class="hr-book" type="button" aria-pressed="false" aria-label="Hold a place, Stitch a wallet">Hold a place</button></div></article></li>
+      <li><article class="hr-card"><img src="https://images.unsplash.com/photo-1626252685643-8a305c55e98d?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="Tattooed hands soldering a small piece at a jeweller's bench" style="object-position:40% 50%" loading="lazy"><div class="hr-drawer"><h3>Solder a ring</h3><dl><dt>When</dt><dd>8 June, 18:30</dd><dt>Price</dt><dd>$72</dd><dt>Places</dt><dd role="status" data-left>6 left</dd></dl><button class="hr-book" type="button" aria-pressed="false" aria-label="Hold a place, Solder a ring">Hold a place</button></div></article></li>
+    </ul>
+    <p class="hr-credit">Sample classes, dates and prices. Photos on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a> by <a href="https://unsplash.com/@tuan0_12?utm_source=component_library&amp;utm_medium=referral">Tuan Nguyen</a>, <a href="https://unsplash.com/@meanduck?utm_source=component_library&amp;utm_medium=referral">Minh Đức</a>, <a href="https://unsplash.com/@yarensphotoworks?utm_source=component_library&amp;utm_medium=referral">Yaren Kılıç</a>, <a href="https://unsplash.com/@ralphlby?utm_source=component_library&amp;utm_medium=referral">Ralph Labay</a>, <a href="https://unsplash.com/@lacompagnierobinson?utm_source=component_library&amp;utm_medium=referral">La Compagnie Robinson</a> and <a href="https://unsplash.com/@somamaks?utm_source=component_library&amp;utm_medium=referral">Sofia Maksymovych</a>.</p>
+  </section>
+</main>
+<script>
+(() => {
+  const root = document.querySelector('.hr');
+  const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
+  root.dataset.js = '';
+
+  $$('.hr-card').forEach((card) => {
+    const left = card.querySelector('[data-left]'), book = card.querySelector('.hr-book'), name = card.querySelector('h3').textContent;
+    let places = parseInt(left.textContent, 10);
+    book.addEventListener('click', () => {
+      const held = book.getAttribute('aria-pressed') !== 'true';
+      places += held ? -1 : 1;
+      book.setAttribute('aria-pressed', held);
+      book.textContent = held ? 'Let it go' : 'Hold a place';
+      book.setAttribute('aria-label', `${book.textContent}, ${name}`);
+      left.textContent = places ? `${places} left` : 'You have the last one';
+    });
+  });
+
+  // Photos that drop on a shaky connection get two more tries.
+  const again = (img) => {
+    const n = Number(img.dataset.tries || 0);
+    if (n > 1) return;
+    img.dataset.tries = n + 1;
+    setTimeout(() => { img.src = img.src; }, 600 * (n + 1));
+  };
+  root.addEventListener('error', (e) => { if (e.target.tagName === 'IMG') again(e.target); }, true);
+  root.querySelectorAll('img').forEach((img) => { if (img.complete && !img.naturalWidth && img.src) again(img); });
+})();
+</script>
+</body>
+</html>

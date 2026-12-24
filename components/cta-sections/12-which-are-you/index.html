@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which Are You call to action for Cobble</title>
+<meta name="description" content="Three giant rows for one person, a team or a company, each opening to its own price and button.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+/* Hallmark · call to action · custom · component scope · signature: three answers stacked like shelves, with the open one taking the room */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: E, rows that open are familiar; giant labels and the way they share the height make it feel new */
+/* Hallmark · waive 26b · Free for ever, for one person · one row is always open with its own person or team, so there is always a button that works */
+:root {
+  --wa-bg: oklch(95% 0.028 168);
+  --wa-ink: oklch(20% 0.03 175);
+  --wa-one: oklch(87% 0.085 168);
+  --wa-two: oklch(76% 0.12 168);
+  --wa-three: oklch(33% 0.065 172);
+  --wa-lift: oklch(36% 0.05 175);
+  --wa-pale: oklch(96% 0.028 168);
+  --wa-focus: var(--wa-ink);
+  --wa-font: "Radio Canada Big", "Segoe UI", sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body { background: var(--wa-bg); color: var(--wa-ink); font-family: var(--wa-font); -webkit-font-smoothing: antialiased; }
+
+.wa { box-sizing: border-box; min-height: min(100svh, 860px); background: var(--wa-bg); color: var(--wa-ink); font-family: var(--wa-font); font-size: 1.0625rem; line-height: 1.45; }
+.wa *, .wa *::before, .wa *::after { box-sizing: border-box; }
+.wa :where(h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote, fieldset, legend, pre) { margin: 0; padding: 0; border: 0; min-width: 0; }
+.wa :where(h1, h2, h3) { text-wrap: balance; }
+.wa :where(p, li) { text-wrap: pretty; }
+.wa [hidden] { display: none; }
+.wa :focus-visible { outline: 3px solid var(--wa-focus); outline-offset: 3px; }
+
+.wa { --side: max(40px, calc((100vi - 1560px) / 2)); display: flex; flex-direction: column; }
+.wa-title { padding: 28px var(--side); font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.25rem); font-weight: 500; line-height: 1.15; letter-spacing: -0.03em; }
+.wa-row { display: flex; flex-direction: column; background: var(--c); color: var(--t, var(--wa-ink)); }
+.wa-row[data-open] { flex: 1; }
+.wa-row:nth-of-type(1) { --c: var(--wa-one); }
+.wa-row:nth-of-type(2) { --c: var(--wa-two); }
+.wa-row:nth-of-type(3) { --c: var(--wa-three); --t: var(--wa-pale); }
+.wa-head button { display: block; width: 100%; padding: 12px var(--side) 20px; border: 0; background: none; color: inherit; font: 700 clamp(3rem, 8.8vw, 8.5rem)/0.95 var(--wa-font); letter-spacing: -0.05em; word-spacing: 0.06em; text-align: left; white-space: nowrap; cursor: pointer; }
+.wa-row:not([data-open]) .wa-head button:hover { text-decoration: underline; text-decoration-thickness: 0.05em; text-underline-offset: 0.1em; text-decoration-skip-ink: none; }
+.wa-head button:active { transform: translateY(1px); }
+.wa-head button:focus-visible { outline: 4px solid currentColor; outline-offset: -8px; }
+.wa-row[data-open] .wa-head button { cursor: default; }
+
+.wa-in { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 24px 48px; margin-top: auto; padding: 4px var(--side) 32px; }
+.wa[data-ready] .wa-in { animation: wa-rise 280ms cubic-bezier(0.2, 0.8, 0.3, 1); }
+@keyframes wa-rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.wa-text { max-width: 40ch; font-size: clamp(1.1875rem, 1rem + 0.6vw, 1.5rem); line-height: 1.35; }
+.wa-price { margin-top: 12px; font-size: 1.25rem; font-weight: 700; }
+.wa-act { display: flex; flex-wrap: wrap; align-items: end; gap: 16px; }
+.wa-act label { display: grid; gap: 4px; font-weight: 500; }
+.wa-act input { width: 104px; min-height: 64px; padding: 0 16px; border: 2px solid var(--wa-ink); border-radius: 12px; background: var(--wa-pale); color: var(--wa-ink); font: 700 1.375rem/1 var(--wa-font); }
+.wa-go { min-height: 64px; padding: 0 32px; border: 0; border-radius: 12px; background: var(--wa-ink); color: var(--wa-pale); font: 700 1.25rem/1 var(--wa-font); letter-spacing: -0.02em; white-space: nowrap; cursor: pointer; }
+.wa-go:hover { background: var(--wa-lift); }
+.wa-row:nth-of-type(3) .wa-go { background: var(--wa-two); color: var(--wa-ink); }
+.wa-row:nth-of-type(3) .wa-go:hover { background: var(--wa-one); }
+.wa-row:nth-of-type(3) :focus-visible { outline-color: var(--wa-pale); }
+.wa-go:active { transform: translateY(1px); }
+.wa-done { padding: 12px var(--side); font-size: 1rem; }
+
+@media (max-width: 799px) {
+  .wa { --side: 20px; }
+  .wa-title { padding-block: 24px 20px; }
+  .wa-head button { padding-block: 12px 16px; font-size: clamp(2.25rem, 11.6vw, 6rem); }
+  .wa-in { grid-template-columns: minmax(0, 1fr); padding-bottom: 24px; }
+}
+@media (max-width: 479px) {
+  .wa-act { align-items: stretch; }
+  .wa-act, .wa-go { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wa[data-ready] .wa-in { animation: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="wa" aria-labelledby="wa-title">
+    <h2 class="wa-title" id="wa-title">How many of you are there?</h2>
+    <section class="wa-row" data-open aria-label="Just me">
+      <h3 class="wa-head"><button type="button" aria-expanded="true" aria-controls="wa-1" id="wa-h1">Just me</button></h3>
+      <div class="wa-in" id="wa-1">
+        <div>
+          <p class="wa-text">One notebook, as many pages as you like. It opens before the thought is gone.</p>
+          <p class="wa-price">Free for ever, for one person</p>
+        </div>
+        <div class="wa-act"><button class="wa-go" type="button" data-go data-primary>Start my notebook</button></div>
+      </div>
+    </section>
+    <section class="wa-row" data-open aria-label="A small team">
+      <h3 class="wa-head"><button type="button" aria-expanded="true" aria-controls="wa-2" id="wa-h2">A small team</button></h3>
+      <div class="wa-in" id="wa-2">
+        <div>
+          <p class="wa-text">Everyone writes in the same place, so nobody asks where the file is.</p>
+          <p class="wa-price" aria-live="polite" data-price>$24 a month for 6 people</p>
+        </div>
+        <div class="wa-act">
+          <label>People<input type="number" min="2" max="20" value="6" inputmode="numeric" data-people></label>
+          <button class="wa-go" type="button" data-go data-team>Set up for 6</button>
+        </div>
+      </div>
+    </section>
+    <section class="wa-row" data-open aria-label="A whole company">
+      <h3 class="wa-head"><button type="button" aria-expanded="true" aria-controls="wa-3" id="wa-h3">A whole company</button></h3>
+      <div class="wa-in" id="wa-3">
+        <div>
+          <p class="wa-text">Bring your sign-in, your rules and your old wiki. We move the pages for you.</p>
+          <p class="wa-price">Priced after one call</p>
+        </div>
+        <div class="wa-act"><button class="wa-go" type="button" data-go>Talk to a person</button></div>
+      </div>
+    </section>
+    <p class="wa-done" role="status" data-done>Cobble is a shared notebook. Sample product and prices.</p>
+  </section>
+</main>
+<script>
+(() => {
+  const root = document.querySelector('.wa');
+  const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
+  root.dataset.js = '';
+
+  const EACH = 4; // US dollars a person each month
+  const rows = $$('.wa-row'), heads = $$('.wa-head button'), people = $('[data-people]'), done = $('[data-done]');
+
+  function open(i) {
+    rows.forEach((r, j) => {
+      r.toggleAttribute('data-open', i === j);
+      heads[j].setAttribute('aria-expanded', i === j);
+      r.querySelector('.wa-in').hidden = i !== j;
+    });
+  }
+  heads.forEach((h, i) => {
+    h.addEventListener('click', () => { root.dataset.ready = ''; open(i); });
+    h.addEventListener('keydown', (e) => {
+      const by = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+      if (!by) return;
+      e.preventDefault();
+      heads[(i + by + heads.length) % heads.length].focus();
+    });
+  });
+  function price() {
+    const n = Math.max(2, Math.min(20, Math.round(Number(people.value)) || 2));
+    $('[data-price]').textContent = `$${n * EACH} a month for ${n} people`;
+    $('[data-team]').textContent = `Set up for ${n}`;
+    return n;
+  }
+  people.addEventListener('input', price);
+  people.addEventListener('change', () => { people.value = price(); });
+  $$('[data-go]').forEach((b) => b.addEventListener('click', () => { done.textContent = 'Thank you. This is a demo, so nothing was set up.'; }));
+  open(0);
+})();
+</script>
+</body>
+</html>

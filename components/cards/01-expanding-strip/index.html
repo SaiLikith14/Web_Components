@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expanding Strip cards for Harrow Wildlife</title>
+<meta name="description" content="Six tall animal portraits side by side. Choose one and it opens wide.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · cards · custom · component scope · signature: six animal faces cut to tall slivers, and the chosen one opens wide while the rest slide aside */
+/* Hallmark · pre-emit critique: P5 H4 E5 S5 R5 V4 · weakest: V, the accordion gallery is a known form; the portraits are cropped to the eyes so even a closed sliver looks back at you */
+:root {
+  --xs-night: oklch(17% 0.012 70);
+  --xs-panel: oklch(27% 0.015 70);
+  --xs-bone: oklch(95% 0.015 85);
+  --xs-muted: oklch(76% 0.02 80);
+  --xs-shade: oklch(12% 0.01 70 / 0.82);
+  --xs-clear: oklch(12% 0.01 70 / 0);
+  --xs-font: "Schibsted Grotesk", "Segoe UI", system-ui, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body { background: var(--xs-night); color: var(--xs-bone); font-family: var(--xs-font); -webkit-font-smoothing: antialiased; }
+
+.xs {
+  box-sizing: border-box;
+  display: grid;
+  align-content: center;
+  min-height: 100svh;
+  padding: 48px 32px 32px;
+  background: var(--xs-night);
+  color: var(--xs-bone);
+  font-family: var(--xs-font);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+.xs *, .xs *::before, .xs *::after { box-sizing: border-box; }
+.xs :where(h2, h3, p, ul) { margin: 0; padding: 0; }
+.xs :focus-visible { outline: 3px solid var(--xs-bone); outline-offset: 3px; }
+.xs-wrap { width: 100%; max-width: 1360px; margin-inline: auto; }
+
+.xs-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 48px; }
+.xs-title { min-width: 0; font-size: clamp(2.5rem, 1.4rem + 4vw, 5rem); font-weight: 700; line-height: 0.98; letter-spacing: -0.04em; overflow-wrap: break-word; text-wrap: balance; }
+.xs-lede { max-width: 34ch; color: var(--xs-muted); font-size: 1.125rem; }
+
+/* Without scripting: a plain wrapping row of cards. */
+.xs-stage { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px; margin-top: 32px; list-style: none; }
+.xs-card { position: relative; min-height: 420px; border-radius: 20px; background: var(--xs-panel); color: var(--xs-bone); overflow: hidden; }
+.xs-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.xs-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, var(--xs-shade), var(--xs-clear) 62%); pointer-events: none; }
+.xs-text { position: absolute; z-index: 1; left: 0; bottom: 0; padding: 32px; pointer-events: none; }
+.xs-text h3 { font-size: clamp(2rem, 1.4rem + 2vw, 3.25rem); font-weight: 700; line-height: 1; letter-spacing: -0.03em; }
+.xs-text p { max-width: 32ch; margin-top: 8px; font-size: 1.125rem; }
+.xs-tab, .xs-hit { display: none; }
+
+/* With scripting: every card is as wide as an open one, moved by transform and cut by clip-path. */
+.xs[data-js] .xs-stage { position: relative; display: block; height: clamp(400px, 60svh, 640px); }
+.xs[data-js] .xs-card { position: absolute; left: 0; top: 0; min-height: 0; border-radius: 0; will-change: transform, clip-path; }
+.xs[data-js][data-ready] .xs-card,
+.xs[data-js][data-ready] .xs-card img { transition: transform 640ms cubic-bezier(0.22, 1, 0.36, 1), clip-path 640ms cubic-bezier(0.22, 1, 0.36, 1); }
+.xs[data-js] .xs-text { opacity: 0; transform: translateY(12px); }
+.xs[data-js][data-ready] .xs-text { transition: opacity 160ms linear, transform 160ms linear; }
+.xs[data-js] .xs-card[data-open] .xs-text { opacity: 1; transform: none; }
+.xs[data-js][data-ready] .xs-card[data-open] .xs-text { transition: opacity 360ms 240ms linear, transform 480ms 240ms cubic-bezier(0.22, 1, 0.36, 1); }
+.xs[data-js] .xs-tab { position: absolute; z-index: 1; left: 0; bottom: 0; display: grid; place-items: end center; padding-bottom: 24px; background: linear-gradient(to top, var(--xs-shade), var(--xs-clear) 64%); font-size: 1.125rem; font-weight: 700; pointer-events: none; }
+.xs[data-js] .xs-tab span { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; }
+.xs[data-js][data-ready] .xs-tab { transition: opacity 240ms linear; }
+.xs[data-js] .xs-card[data-open] .xs-tab { opacity: 0; }
+.xs[data-js] .xs-hit { position: absolute; z-index: 2; left: 0; top: 0; display: block; margin: 0; padding: 0; border: 0; border-radius: 20px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.xs-hit:focus-visible { outline-offset: -8px; }
+.xs-hit:active { background: var(--xs-shade); opacity: 0.3; }
+
+.xs-credit { margin-top: 24px; color: var(--xs-muted); font-size: 0.875rem; }
+.xs-credit a { color: inherit; text-underline-offset: 3px; }
+.xs-credit a:hover { color: var(--xs-bone); }
+
+@media (max-width: 767px) {
+  .xs { padding: 40px 16px 32px; }
+  .xs[data-js] .xs-stage { height: 736px; margin-top: 24px; }
+  .xs[data-js] .xs-tab { place-items: center start; padding: 0 0 0 20px; background: linear-gradient(to right, var(--xs-shade) 12%, var(--xs-clear) 56%); }
+  .xs[data-js] .xs-tab span { writing-mode: horizontal-tb; transform: none; }
+  .xs-text { padding: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xs[data-js][data-ready] :is(.xs-card, .xs-card img, .xs-text, .xs-tab),
+  .xs[data-js][data-ready] .xs-card[data-open] .xs-text { transition: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="xs" aria-labelledby="xs-title">
+    <div class="xs-wrap">
+      <div class="xs-head">
+        <h2 class="xs-title" id="xs-title">Six faces to know</h2>
+        <p class="xs-lede">Choose an animal and it steps forward with one thing worth remembering.</p>
+      </div>
+      <ul class="xs-stage">
+        <li class="xs-card" data-focus="36" data-down="45"><img src="https://images.unsplash.com/photo-1511216113906-8f57bb83e776?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Close portrait of a male lion with a thick brown mane" style="object-position:50% 38%"><div class="xs-text"><h3>Lion</h3><p>On a still night its roar can carry for about 8 kilometres.</p></div></li>
+        <li class="xs-card" data-focus="46" data-down="42"><img src="https://images.unsplash.com/photo-1657816893091-26ef780d4951?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="White tiger half in shadow, looking to the left" style="object-position:50% 34%"><div class="xs-text"><h3>Tiger</h3><p>No two tigers have the same pattern of stripes.</p></div></li>
+        <li class="xs-card" data-focus="36" data-down="58"><img src="https://images.unsplash.com/photo-1715436706389-3074dc191d71?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Young stag with velvet antlers in warm evening light" style="object-position:50% 42%"><div class="xs-text"><h3>Deer</h3><p>A stag drops its antlers and grows a new pair every year.</p></div></li>
+        <li class="xs-card" data-focus="50" data-down="52"><img src="https://images.unsplash.com/photo-1753668043551-2b473dae2098?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Macaque glancing to one side against a dark background" style="object-position:50% 42%"><div class="xs-text"><h3>Macaque</h3><p>It can pack its cheeks with food to eat somewhere safer.</p></div></li>
+        <li class="xs-card" data-focus="62" data-down="58"><img src="https://images.unsplash.com/photo-1786058856563-37418dcc4e03?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Ibex with long ridged horns on a rocky slope" style="object-position:50% 44%"><div class="xs-text"><h3>Ibex</h3><p>Soft pads inside hard hooves let it climb near-vertical rock.</p></div></li>
+        <li class="xs-card" data-focus="46" data-down="55"><img src="https://images.unsplash.com/photo-1695561441318-ad43de2e9e75?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Black and white portrait of a shaggy Highland cow with wide horns" style="object-position:50% 50%"><div class="xs-text"><h3>Highland cow</h3><p>Two layers of hair keep the rain and wind out.</p></div></li>
+      </ul>
+      <p class="xs-credit">Photos on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a> by <a href="https://unsplash.com/@saluken?utm_source=component_library&amp;utm_medium=referral">Luke Tanis</a>, <a href="https://unsplash.com/@roaming_angel?utm_source=component_library&amp;utm_medium=referral">Angel Luciano</a>, <a href="https://unsplash.com/@blameit?utm_source=component_library&amp;utm_medium=referral">Tobias Kaiser</a>, <a href="https://unsplash.com/@jerryyeats?utm_source=component_library&amp;utm_medium=referral">Jerry Yeats</a>, <a href="https://unsplash.com/@opohmelka?utm_source=component_library&amp;utm_medium=referral">Sergio Zhukov</a> and <a href="https://unsplash.com/@therawhunter?utm_source=component_library&amp;utm_medium=referral">Massimiliano Morosinotto</a>.</p>
+    </div>
+  </section>
+</main>
+<script>
+(() => {
+  const root = document.querySelector('.xs');
+  const stage = root.querySelector('.xs-stage');
+  const cards = [...stage.querySelectorAll('.xs-card')];
+  const narrow = matchMedia('(max-width: 767px)');
+  const RADIUS = 20;
+  let open = 0, hover = 0;
+
+  const parts = cards.map((card, i) => {
+    const name = card.querySelector('h3').textContent;
+    const tab = document.createElement('div');
+    tab.className = 'xs-tab';
+    tab.setAttribute('aria-hidden', 'true');
+    tab.innerHTML = '<span></span>';
+    tab.firstChild.textContent = name;
+    const hit = document.createElement('button');
+    hit.className = 'xs-hit';
+    hit.type = 'button';
+    hit.setAttribute('aria-label', name);
+    card.append(tab, hit);
+    hit.addEventListener('click', () => show(i));
+    hit.addEventListener('pointerenter', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      clearTimeout(hover);
+      hover = setTimeout(() => show(i), 110);
+    });
+    hit.addEventListener('pointerleave', () => clearTimeout(hover));
+    hit.addEventListener('keydown', (e) => {
+      const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (!step) return;
+      e.preventDefault();
+      const next = (i + step + cards.length) % cards.length;
+      show(next);
+      parts[next].hit.focus();
+    });
+    return { card, img: card.querySelector('img'), text: card.querySelector('.xs-text'), tab, hit, focus: Number(card.dataset.focus) / 100, low: Number(card.dataset.down) / 100 };
+  });
+
+  function layout() {
+    const down = narrow.matches;
+    const W = stage.clientWidth, H = stage.clientHeight;
+    const gap = down ? 8 : 12, shut = down ? 64 : Math.min(112, W * 0.085);
+    const long = (down ? H : W) - (cards.length - 1) * (shut + gap);
+    let at = 0;
+    parts.forEach(({ card, img, text, tab, hit, focus, low }, i) => {
+      const isOpen = i === open, size = isOpen ? long : shut, cut = long - size;
+      card.style.width = (down ? W : long) + 'px';
+      card.style.height = (down ? long : H) + 'px';
+      card.style.transform = down ? `translateY(${at}px)` : `translateX(${at}px)`;
+      card.style.clipPath = down ? `inset(0 0 ${cut}px 0 round ${RADIUS}px)` : `inset(0 ${cut}px 0 0 round ${RADIUS}px)`;
+      // Slide the picture so the closed sliver shows the face, not the edge.
+      const slide = isOpen ? 0 : Math.min(cut, Math.max(0, long * (down ? low : focus) - size / 2));
+      img.style.transform = down ? `translateY(${-slide}px)` : `translateX(${-slide}px)`;
+      tab.style.width = down ? W + 'px' : shut + 'px';
+      tab.style.height = down ? shut + 'px' : H + 'px';
+      tab.style.bottom = 'auto';
+      hit.style.width = down ? W + 'px' : size + 'px';
+      hit.style.height = down ? size + 'px' : H + 'px';
+      hit.setAttribute('aria-expanded', String(isOpen));
+      text.setAttribute('aria-hidden', String(!isOpen));
+      card.toggleAttribute('data-open', isOpen);
+      at += size + gap;
+    });
+  }
+  function show(i) { if (i !== open) { open = i; layout(); } }
+
+  // Photos that drop on a shaky connection get two more tries.
+  const again = (img) => {
+    const n = Number(img.dataset.tries || 0);
+    if (n > 1) return;
+    img.dataset.tries = n + 1;
+    setTimeout(() => { img.src = img.src; }, 600 * (n + 1));
+  };
+  root.addEventListener('error', (e) => { if (e.target.tagName === 'IMG') again(e.target); }, true);
+  root.querySelectorAll('img').forEach((img) => { if (img.complete && !img.naturalWidth) again(img); });
+
+  root.dataset.js = '';
+  layout();
+  new ResizeObserver(layout).observe(stage);
+  requestAnimationFrame(() => requestAnimationFrame(() => { root.dataset.ready = ''; }));
+})();
+</script>
+</body>
+</html>

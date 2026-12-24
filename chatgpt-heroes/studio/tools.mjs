@@ -1,0 +1,38 @@
+export default [
+  [
+    'overlap',
+    'Overlap',
+    'Illustrated,Product',
+    'Scheduling',
+    'Scrub across the skylines to find a shared meeting time.',
+    'Design a time-zone planner with a dark ink header, a bright adjustable time marker and three continuous bands of illustrated city scenery. Draw the Golden Gate Bridge, a New York skyline and the London Eye with Big Ben, each with its own sky, water reflections, windows and local clock.',
+    'Scrub a UTC day in half-hour increments and update local times, dates and sky colors using each city’s IANA time zone. Find the earliest shared 30-minute slot from 9 to 6, include previous and next controls, let the user change dates, and export the chosen instant as an iCalendar file. Preserve the landmarks and controls on phones.',
+  ],
+  [
+    'redpen',
+    'Red Pencil',
+    'Editorial,Minimal',
+    'Writing',
+    'Swipe a suggestion right to accept or left to keep your wording.',
+    'Create a literary copyediting desk in pale pink with a tactile, slightly tilted off-white manuscript. Combine a bold red pencil identity, an oversized serif headline and handwritten red proofreading marks. Show a short travel story and the current suggestion in the margin.',
+    'Let the reader accept or keep individual phrases by swiping the active edit or pressing explicit buttons. Update the manuscript in place, count decisions, undo edits and reset. Reveal the final clean draft with a copy action. Stack the page above the review controls on mobile and provide a manual fallback if the clipboard is unavailable.',
+  ],
+  [
+    'terminal',
+    'Command Line',
+    'Experimental,Product',
+    'Developer tools',
+    'Run three guided commands to build and preview a sample app.',
+    'Fill the viewport with a luminous green phosphor terminal, fine scan lines and a dark rounded CRT bezel. Use an original ASCII skyline above a live prompt and a compact three-step deployment guide. Keep the typography monospaced and the glow subtle.',
+    'Simulate a deployment entirely in the browser with three fixed commands. Allow typing, Tab completion, Enter, and a one-tap command shortcut. Show friendly error feedback, build the skyline as steps complete and offer a working interactive local preview, starter download and restart action. Never execute arbitrary commands.',
+  ],
+  [
+    'receipt',
+    'Receipt Reader',
+    'Product,Editorial',
+    'Expenses',
+    'Compare the receipt and its extracted amounts, then fix the mismatch.',
+    'Design a grocery-green expense reader with a curling thermal receipt, believable product lines, torn edges and a barcode. Place it beside a clear expense editor with a prominent running total and strong white type.',
+    'Link each printed receipt row to an editable expense amount. Start with an intentionally incorrect sample value and show the remaining difference as the user corrects it. Validate values in cents, support resetting and export the current itemized ledger as CSV. Preserve the linked editing flow on phones with a compact layout.',
+  ],
+]

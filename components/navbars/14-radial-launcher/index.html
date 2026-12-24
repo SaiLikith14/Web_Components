@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Radial Launcher navbar for Kite, a children’s science museum</title>
+<meta name="description" content="A slim top bar with Tickets, plus a big round launcher in the corner that fans five link bubbles out along a quarter arc with a springy, staggered sweep.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · navbar · custom · component scope · genre: playful · nav: slim top bar with wordmark and Tickets, links live in a round corner launcher · footer: none · signature: the launcher fans five coloured bubbles out along a quarter arc, each swinging into place on a spring, one after another */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V5 · weakest: E, a fixed fan can run off small or short screens; the arc radius and bubble size step down by width and by height, and without the script the same links sit in the top bar as plain pills */
+:root {
+  --rl-paper: oklch(98% 0.014 95);
+  --rl-sun: oklch(88% 0.165 92);
+  --rl-teal: oklch(74% 0.12 190);
+  --rl-tomato: oklch(69% 0.19 33);
+  --rl-navy: oklch(26% 0.075 262);
+  --rl-navy-soft: oklch(36% 0.08 262);
+  --rl-muted: oklch(44% 0.05 262);
+  --rl-block: oklch(93% 0.025 95);
+  --rl-scrim: oklch(26% 0.075 262 / 0.3);
+  --rl-font: "Baloo 2", "Trebuchet MS", Arial, sans-serif;
+  --rl-ease-spring: linear(0, 0.085, 0.281, 0.513, 0.731, 0.906, 1.028, 1.097, 1.125, 1.122, 1.101, 1.072, 1.043, 1.019, 1.001, 0.99, 0.985, 0.986, 0.993, 1.001, 1.002, 1);
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--rl-paper);
+  color: var(--rl-navy);
+  font-family: var(--rl-font);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Navbar */
+.rl {
+  background: var(--rl-sun);
+  color: var(--rl-navy);
+  font-family: var(--rl-font);
+  border-bottom: 3px solid var(--rl-navy);
+}
+.rl *, .rl *::before, .rl *::after { box-sizing: border-box; }
+.rl :where(ul) { margin: 0; padding: 0; list-style: none; }
+.rl :where(a) { color: inherit; text-decoration: none; }
+.rl svg { flex: none; }
+
+.rl-skip {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  padding: 8px 16px;
+  border: 3px solid var(--rl-navy);
+  border-radius: 999px;
+  background: var(--rl-paper);
+  font-weight: 700;
+  white-space: nowrap;
+  transform: translateY(-200%);
+}
+.rl-skip:focus-visible { transform: none; outline: none; }
+
+.rl-bar {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: 8px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.rl-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  border-radius: 12px;
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+}
+.rl-kite { width: 40px; height: 40px; transform: rotate(-12deg); transition: transform 400ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+.rl-kite-sail { fill: var(--rl-tomato); stroke: var(--rl-navy); stroke-width: 2; stroke-linejoin: round; }
+.rl-kite-panel { fill: var(--rl-teal); }
+.rl-kite-line { fill: none; stroke: var(--rl-navy); stroke-width: 2; stroke-linecap: round; }
+.rl-kite-bow { fill: var(--rl-navy); }
+.rl-brand:hover .rl-kite, .rl-brand:focus-visible .rl-kite { transform: rotate(6deg) translateY(-2px); }
+
+.rl-tagline { display: none; margin: 0; font-size: 1.0625rem; font-weight: 600; }
+
+.rl-tickets {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 3px solid var(--rl-navy);
+  border-radius: 999px;
+  background: var(--rl-tomato);
+  box-shadow: 0 4px 0 var(--rl-navy);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  transition: transform 140ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.rl-tickets:hover { background: var(--rl-paper); }
+.rl-tickets:active { transform: translateY(3px); }
+
+.rl-brand:focus-visible,
+.rl-tickets:focus-visible { outline: 3px solid var(--rl-navy); outline-offset: 4px; }
+
+/* Links: plain pills in the bar until the script runs */
+.rl-nav { flex-basis: 100%; min-width: 0; }
+.rl-list { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 8px; }
+.rl-bubble {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px 0 12px;
+  border: 3px solid var(--rl-navy);
+  border-radius: 999px;
+  background: var(--rl-paper);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+.rl-bubble svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.rl-list li:nth-child(3n+1) .rl-bubble { background: var(--rl-teal); }
+.rl-list li:nth-child(3n+2) .rl-bubble { background: var(--rl-paper); }
+.rl-list li:nth-child(3n) .rl-bubble { background: var(--rl-tomato); }
+.rl-bubble[aria-current="page"] { box-shadow: inset 0 0 0 3px var(--rl-paper), inset 0 0 0 6px var(--rl-navy); }
+.rl-bubble:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+.rl-bubble:focus-visible { outline: 3px solid var(--rl-navy); outline-offset: 4px; }
+
+/* The launcher (only once the script runs) */
+.rl-launch {
+  display: none;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  place-content: center;
+  justify-items: center;
+  gap: 4px;
+  border: 4px solid var(--rl-navy);
+  border-radius: 50%;
+  background: var(--rl-navy);
+  color: var(--rl-sun);
+  box-shadow: 0 6px 0 var(--rl-tomato);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 160ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.rl-launch-icon { position: relative; width: 26px; height: 26px; transition: transform 360ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+.rl-launch-icon::before,
+.rl-launch-icon::after {
+  content: "";
+  position: absolute;
+  inset: calc(50% - 3px) 0;
+  border-radius: 4px;
+  background: currentColor;
+}
+.rl-launch-icon::after { transform: rotate(90deg); }
+.rl-launch:hover { transform: translateY(-2px); }
+.rl-launch:active { transform: translateY(3px); }
+.rl-launch:focus-visible { outline: 4px solid var(--rl-navy); outline-offset: 4px; }
+.rl-launch:disabled { opacity: 0.5; cursor: not-allowed; }
+.rl-launch[aria-expanded="true"] { background: var(--rl-tomato); color: var(--rl-navy); box-shadow: 0 6px 0 var(--rl-navy); }
+.rl-launch[aria-expanded="true"] .rl-launch-icon { transform: rotate(135deg); }
+
+/* Scripted: the nav becomes a fixed launcher in the corner */
+.rl[data-js] .rl-nav {
+  --rl-size: 76px;
+  --rl-r: 204px;
+  --rl-b: 80px;
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 60;
+  width: var(--rl-size);
+  height: var(--rl-size);
+  flex-basis: auto;
+}
+.rl[data-js] .rl-nav::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--rl-scrim);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 240ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.rl[data-js] .rl-nav.is-open::before { opacity: 1; pointer-events: auto; }
+.rl[data-js] .rl-launch { display: grid; }
+.rl[data-js] .rl-list { position: absolute; inset: 0; display: block; padding: 0; }
+.rl[data-js] .rl-list li {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--rl-b);
+  height: var(--rl-b);
+  margin: calc(var(--rl-b) / -2) 0 0 calc(var(--rl-b) / -2);
+  transform: rotate(0deg) translateX(-16px) rotate(0deg) scale(0.3);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    transform 240ms cubic-bezier(0.4, 0, 0.2, 1) calc((4 - var(--rl-i)) * 30ms),
+    opacity 180ms cubic-bezier(0.4, 0, 0.2, 1) calc((4 - var(--rl-i)) * 30ms),
+    visibility 0s linear calc(240ms + (4 - var(--rl-i)) * 30ms);
+}
+.rl[data-js] .rl-list li:nth-child(1) { --rl-i: 0; --rl-a: 0deg; }
+.rl[data-js] .rl-list li:nth-child(2) { --rl-i: 1; --rl-a: 22.5deg; }
+.rl[data-js] .rl-list li:nth-child(3) { --rl-i: 2; --rl-a: 45deg; }
+.rl[data-js] .rl-list li:nth-child(4) { --rl-i: 3; --rl-a: 67.5deg; }
+.rl[data-js] .rl-list li:nth-child(5) { --rl-i: 4; --rl-a: 90deg; }
+.rl[data-js] .rl-nav.is-open .rl-list li {
+  transform: rotate(var(--rl-a)) translateX(calc(var(--rl-r) * -1)) rotate(calc(var(--rl-a) * -1)) scale(1);
+  opacity: 1;
+  visibility: visible;
+  transition:
+    transform 620ms cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--rl-i) * 50ms),
+    opacity 160ms cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--rl-i) * 50ms),
+    visibility 0s linear 0s;
+  transition-timing-function: var(--rl-ease-spring), cubic-bezier(0.2, 0.7, 0.2, 1), linear;
+}
+.rl[data-js] .rl-bubble {
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  padding: 0;
+  border-width: 3px;
+  border-radius: 50%;
+  box-shadow: 0 4px 0 var(--rl-navy);
+  font-size: 0.875rem;
+  transition: transform 160ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.rl[data-js] .rl-list li:nth-child(3n+2) .rl-bubble { background: var(--rl-sun); }
+.rl[data-js] .rl-bubble[aria-current="page"] { box-shadow: 0 4px 0 var(--rl-navy), inset 0 0 0 4px var(--rl-paper), inset 0 0 0 8px var(--rl-navy); }
+.rl[data-js] .rl-bubble:hover { text-decoration: none; transform: scale(1.08); }
+.rl[data-js] .rl-bubble:focus-visible { transform: scale(1.08); }
+.rl[data-js] .rl-bubble:active { transform: scale(0.96); }
+
+@media (max-height: 540px) {
+  .rl[data-js] .rl-nav { --rl-size: 64px; --rl-r: 168px; --rl-b: 66px; }
+  .rl[data-js] .rl-bubble { font-size: 0.8125rem; }
+  .rl[data-js] .rl-bubble svg { width: 18px; height: 18px; }
+}
+@media (min-width: 640px) {
+  .rl-bar { padding: 8px 24px; }
+}
+@media (min-width: 768px) and (min-height: 541px) {
+  .rl[data-js] .rl-nav { --rl-size: 88px; --rl-r: 264px; --rl-b: 96px; right: 24px; bottom: 24px; }
+  .rl[data-js] .rl-bubble { font-size: 1rem; gap: 4px; }
+  .rl[data-js] .rl-bubble svg { width: 26px; height: 26px; }
+  .rl-launch { font-size: 1rem; }
+  .rl-launch-icon { width: 30px; height: 30px; }
+}
+@media (min-width: 960px) {
+  .rl-bar { padding: 8px 32px; }
+  .rl-tagline { display: block; }
+  .rl[data-js] .rl-bar { display: grid; grid-template-columns: 1fr auto 1fr; }
+  .rl[data-js] .rl-tickets { justify-self: end; }
+}
+@media (min-width: 1280px) and (min-height: 700px) {
+  .rl[data-js] .rl-nav { --rl-r: 284px; --rl-b: 104px; right: 32px; bottom: 32px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rl-kite, .rl-tickets, .rl-launch, .rl-launch-icon, .rl[data-js] .rl-bubble,
+  .rl[data-js] .rl-nav::before,
+  .rl[data-js] .rl-list li,
+  .rl[data-js] .rl-nav.is-open .rl-list li { transition: none; }
+  .rl-brand:hover .rl-kite, .rl-brand:focus-visible .rl-kite { transform: rotate(-12deg); }
+  .rl-launch:hover, .rl-launch:active, .rl-tickets:active,
+  .rl[data-js] .rl-bubble:hover, .rl[data-js] .rl-bubble:focus-visible, .rl[data-js] .rl-bubble:active { transform: none; }
+}
+
+/* sample page: start. It stands in for your own page; delete up to "sample page: end". */
+.demo-page { width: 100%; box-sizing: border-box; }
+.demo-page *, .demo-page *::after { box-sizing: border-box; }
+.demo-page:focus { outline: none; }
+.demo-page :where(h1, h2, p, ul, figure, table) { margin: 0; padding: 0; list-style: none; min-width: 0; }
+.demo-page :where(h1, h2) { overflow-wrap: break-word; text-wrap: balance; }
+.demo-page :where(img) { display: block; width: 100%; object-fit: cover; }
+.demo-page :where(a) { color: inherit; text-underline-offset: 4px; }
+.demo-page :where(a, button, [tabindex="0"]):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.demo-page { max-width: 1200px; margin-inline: auto; padding: 32px 16px 160px; }
+@media (min-width: 768px) { .demo-page { padding: 56px 32px 176px; } }
+.demo-make { display: grid; gap: 24px; align-items: center; }
+.demo-make h1 { font-size: clamp(3rem, 1.6rem + 5.4vw, 5.75rem); font-weight: 800; line-height: 0.9; letter-spacing: -0.035em; }
+.demo-make p { margin-top: 20px; color: var(--rl-muted); font-size: 1.375rem; line-height: 1.35; }
+.demo-make img { aspect-ratio: 4 / 3; border-radius: 32px; }
+.demo-next { display: grid; gap: 24px; margin-top: 48px; }
+.demo-next img { aspect-ratio: 16 / 10; border-radius: 24px; }
+.demo-next h2 { margin-top: 12px; font-size: 1.75rem; font-weight: 700; line-height: 1.1; }
+.demo-next p { color: var(--rl-muted); font-size: 1.1875rem; }
+@media (min-width: 768px) {
+  .demo-make { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; }
+  .demo-next { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin-top: 64px; }
+}
+.demo-credit { margin-top: 48px; font-size: 0.9375rem; line-height: 1.6; }
+/* sample page: end */
+</style>
+</head>
+<body>
+<header class="rl">
+  <a class="rl-skip" href="#main">Skip to content</a>
+  <div class="rl-bar">
+    <a class="rl-brand" href="#home">
+      <svg class="rl-kite" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+        <path class="rl-kite-sail" d="M20 3 32 15 20 28 8 15Z"/>
+        <path class="rl-kite-panel" d="M20 4.6 30.4 15H20Z"/>
+        <path class="rl-kite-line" d="M20 3v25M8 15h24M20 28c-3 2.5 3 4.5 0 7.5"/>
+        <path class="rl-kite-bow" d="M17 31.5l3 1.2-3 1.3ZM23 34.2l-3 1.2 3 1.3Z"/>
+      </svg>
+      <span>Kite</span>
+    </a>
+    <p class="rl-tagline">Hands-on science for curious kids</p>
+    <a class="rl-tickets" href="#tickets">Tickets</a>
+    <nav class="rl-nav" aria-label="Main">
+      <button class="rl-launch" type="button" aria-expanded="false" aria-controls="rl-list">
+        <span class="rl-launch-icon" aria-hidden="true"></span>
+        <span class="rl-launch-text">Menu</span>
+      </button>
+      <ul class="rl-list" id="rl-list">
+        <li><a class="rl-bubble" href="#visit"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-5.4-6.5-10.5a6.5 6.5 0 0 1 13 0C18.5 15.6 12 21 12 21Z"/><circle cx="12" cy="10.5" r="2.3"/></svg><span>Visit</span></a></li>
+        <li><a class="rl-bubble" href="#exhibits" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="1.6"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(-60 12 12)"/></svg><span>Exhibits</span></a></li>
+        <li><a class="rl-bubble" href="#workshops"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 3h6M10 3v6.2L5 18a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-8.8V3"/><path d="M7.2 15h9.6"/></svg><span>Workshops</span></a></li>
+        <li><a class="rl-bubble" href="#schools"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20.5 5 16 16 5l3.5 3.5-11 11Z"/><path d="M13.5 7.5 17 11"/></svg><span>Schools</span></a></li>
+        <li><a class="rl-bubble" href="#shop"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 8h14l-1.2 12.5H6.2Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span>Shop</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- sample page: start. Everything up to "sample page: end" stands in for your own page; delete it, and the matching block in the CSS. -->
+<main class="demo-page" id="main" tabindex="-1">
+  <div class="demo-make">
+    <div><h1>Build a kite that flies</h1><p>Two sticks, one bin bag and a windy Saturday.</p></div>
+    <img src="https://images.unsplash.com/photo-1777651004991-0a632dc09b8d?w=1400&amp;q=80&amp;auto=format&amp;fit=crop" alt="Rainbow striped kite with fringed tails flying in a clear blue sky" style="object-position: 55% 45%">
+  </div>
+  <ul class="demo-next">
+    <li><img src="https://images.unsplash.com/photo-1786693727949-b20e51db6ea3?w=1000&amp;q=80&amp;auto=format&amp;fit=crop" alt="Swirling blue, yellow and orange colours on the surface of soap film"><h2>Catch a rainbow</h2><p>Ten minutes, ages 5 and up</p></li>
+    <li><img src="https://images.unsplash.com/photo-1559253664-ca249d4608c6?w=1000&amp;q=80&amp;auto=format&amp;fit=crop" alt="Green tree frog with big red eyes climbing on an orange petal" style="object-position: 60% 35%"><h2>Look closer</h2><p>Half an hour, ages 7 and up</p></li>
+  </ul>
+  <p class="demo-credit">Sample activities. Photos on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a> by <a href="https://unsplash.com/@iridial_?utm_source=component_library&amp;utm_medium=referral">iridial</a>, <a href="https://unsplash.com/@r_ash_kh?utm_source=component_library&amp;utm_medium=referral">Arash Khorramgah</a> and <a href="https://unsplash.com/@sleblanc01?utm_source=component_library&amp;utm_medium=referral">Stephanie LeBlanc</a>.</p>
+</main>
+<!-- sample page: end -->
+
+<script>
+(() => {
+  const root = document.querySelector('.rl');
+  if (!root) return;
+  const nav = root.querySelector('.rl-nav');
+  const launch = root.querySelector('.rl-launch');
+  const label = root.querySelector('.rl-launch-text');
+  const links = Array.from(root.querySelectorAll('.rl-bubble'));
+  if (!nav || !launch || !links.length) return;
+  let isOpen = false;
+
+  root.setAttribute('data-js', '');
+
+  const open = () => {
+    isOpen = true;
+    nav.classList.add('is-open');
+    launch.setAttribute('aria-expanded', 'true');
+    label.textContent = 'Close';
+  };
+  const close = (returnFocus) => {
+    if (!isOpen) return;
+    isOpen = false;
+    nav.classList.remove('is-open');
+    launch.setAttribute('aria-expanded', 'false');
+    label.textContent = 'Menu';
+    if (returnFocus) launch.focus({ preventScroll: true });
+  };
+
+  launch.addEventListener('click', () => (isOpen ? close(true) : open()));
+
+  links.forEach((link) => link.addEventListener('click', () => close(false)));
+
+  document.addEventListener('keydown', (event) => {
+    if (!isOpen) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      close(true);
+      return;
+    }
+    // Arrow keys walk the arc as a bonus; Tab order already covers every bubble.
+    const at = links.indexOf(document.activeElement);
+    const inNav = at !== -1 || document.activeElement === launch;
+    if (!inNav) return;
+    let next = null;
+    if (event.key === 'ArrowUp' || event.key === 'ArrowRight') next = at === -1 ? 0 : (at + 1) % links.length;
+    else if (event.key === 'ArrowDown' || event.key === 'ArrowLeft') next = at === -1 ? links.length - 1 : (at - 1 + links.length) % links.length;
+    if (next === null) return;
+    event.preventDefault();
+    links[next].focus();
+  });
+
+  // A tap outside the launcher and its bubbles (the scrim counts as outside).
+  document.addEventListener('pointerdown', (event) => {
+    if (!isOpen) return;
+    if (event.target === nav || !nav.contains(event.target)) close(false);
+  });
+
+  nav.addEventListener('focusout', (event) => {
+    if (isOpen && event.relatedTarget && !nav.contains(event.relatedTarget)) close(false);
+  });
+})();
+</script>
+</body>
+</html>

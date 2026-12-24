@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Single Quote Luxury testimonials for Atelier Varenne</title>
+<meta name="description" content="A luxury testimonial section for a fictional jeweller: one quote at a time between fine champagne rules, slowly turning with a visible pause control.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · testimonials · custom · component scope · signature: a single client’s words in tall Italiana between two champagne hairlines, the lower one filling like a slow fuse until the next quote fades in */
+/* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V4 · weakest: E, a slow rotator can feel out of the reader’s hands; it holds on hover and focus, starts still under reduced motion, and keeps Pause, arrows and markers in plain view */
+:root {
+  --lx-night: oklch(15% 0.006 70);
+  --lx-ivory: oklch(94% 0.018 88);
+  --lx-champagne: oklch(83% 0.065 85);
+  --lx-muted: oklch(73% 0.02 85);
+  --lx-rule: oklch(50% 0.045 85);
+  --lx-font-display: "Italiana", "Didot", "Bodoni 72", Georgia, serif;
+  --lx-font-ui: "Jost", "Futura", "Century Gothic", system-ui, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--lx-night);
+  color: var(--lx-ivory);
+  font-family: var(--lx-font-ui);
+  -webkit-font-smoothing: antialiased;
+}
+
+.lx {
+  padding: 96px 24px 96px;
+  background: var(--lx-night);
+  color: var(--lx-ivory);
+  font-family: var(--lx-font-ui);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+.lx *, .lx *::before, .lx *::after { box-sizing: border-box; }
+.lx :where(h2) { margin: 0; text-wrap: balance; }
+.lx :where(p, blockquote, figure) { margin: 0; }
+.lx :where(button) { font: inherit; color: inherit; }
+.lx :focus-visible { outline: 1px solid var(--lx-champagne); outline-offset: 4px; }
+
+.lx-wrap {
+  max-width: 920px;
+  margin-inline: auto;
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  container-type: inline-size;
+}
+.lx-title {
+  font-family: var(--lx-font-display);
+  font-size: min(clamp(1.75rem, 1.4rem + 1.2vw, 2.5rem), 9cqi);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--lx-champagne);
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+/* Champagne rules */
+.lx-carousel { display: grid; justify-items: center; width: 100%; margin-top: 48px; }
+.lx-rule { position: relative; display: flex; align-items: center; gap: 16px; width: min(100%, 560px); }
+.lx-rule::before, .lx-rule::after { content: ""; flex: 1; height: 1px; background: var(--lx-rule); }
+.lx-gem { flex: none; width: 7px; height: 7px; border: 1px solid var(--lx-champagne); transform: rotate(45deg); }
+.lx-timer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  margin-top: -0.5px;
+  background: var(--lx-champagne);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+.lx:not([data-js]) .lx-timer { display: none; }
+
+/* Quotes */
+.lx-slides { display: grid; gap: 64px; width: 100%; padding: 48px 0; }
+.lx-slide { display: grid; justify-items: center; gap: 32px; align-content: center; }
+.lx-quote p {
+  max-width: 24ch;
+  margin-inline: auto;
+  font-family: var(--lx-font-display);
+  font-size: min(clamp(1.75rem, 1.05rem + 2.6vw, 3.375rem), 8.6cqi);
+  font-weight: 400;
+  line-height: 1.22;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+.lx-cap { display: grid; gap: 4px; font-size: 1rem; }
+.lx-name { color: var(--lx-champagne); font-weight: 500; }
+.lx-place { color: var(--lx-muted); font-weight: 300; }
+
+.lx[data-js] .lx-slides { gap: 0; }
+.lx[data-js] .lx-slide { grid-area: 1 / 1; opacity: 0; transition: opacity 700ms ease; }
+.lx[data-js] .lx-slide.is-current { opacity: 1; transition: opacity 1100ms ease 300ms; }
+
+/* Controls, only with scripting */
+.lx-controls { display: grid; justify-items: center; gap: 16px; margin-top: 32px; }
+.lx:not([data-js]) .lx-controls { display: none; }
+.lx-row { display: flex; align-items: center; gap: 8px; }
+.lx-arrow {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 48px;
+  border: 0;
+  background: transparent;
+  color: var(--lx-champagne);
+  cursor: pointer;
+}
+.lx-arrow svg { width: 36px; height: 12px; transition: transform 300ms ease; }
+.lx-arrow[data-lx-step="-1"]:hover svg { transform: translateX(-4px); }
+.lx-arrow[data-lx-step="1"]:hover svg { transform: translateX(4px); }
+.lx-arrow:active svg { transform: none; }
+.lx-marks { display: flex; }
+.lx-mark {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.lx-mark span {
+  display: block;
+  width: 24px;
+  height: 1px;
+  background: var(--lx-rule);
+  transform: scaleX(0.6);
+  transition: transform 400ms ease;
+}
+.lx-mark:hover span { background: var(--lx-muted); }
+.lx-mark[aria-current="true"] span { background: var(--lx-champagne); transform: scaleX(1); }
+.lx-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--lx-rule);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--lx-ivory);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.lx-toggle svg { width: 12px; height: 12px; }
+.lx-toggle:hover { border-color: var(--lx-champagne); color: var(--lx-champagne); }
+.lx-toggle:active { background: var(--lx-rule); }
+.lx-toggle:disabled, .lx-arrow:disabled, .lx-mark:disabled { border-color: var(--lx-rule); color: var(--lx-muted); cursor: not-allowed; }
+.lx-toggle .lx-icon-play { display: none; }
+.lx-toggle[data-state="paused"] .lx-icon-play { display: block; }
+.lx-toggle[data-state="paused"] .lx-icon-pause { display: none; }
+
+.lx-sample { max-width: 46ch; margin-top: 48px; color: var(--lx-muted); font-size: 0.875rem; font-weight: 300; }
+
+.lx-sr {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+@media (max-width: 559px) {
+  .lx { padding: 64px 16px 72px; }
+  .lx-carousel { margin-top: 32px; }
+  .lx-slides { padding: 40px 0; }
+  .lx-slide { gap: 24px; }
+  .lx-arrow { width: 48px; }
+  .lx-arrow svg { width: 28px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lx[data-js] .lx-slide, .lx[data-js] .lx-slide.is-current { transition: none; }
+  .lx-arrow svg, .lx-mark span { transition: none; }
+  .lx-arrow[data-lx-step]:hover svg { transform: none; }
+  .lx-timer { display: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="lx" aria-labelledby="lx-title">
+    <div class="lx-wrap">
+      <h2 class="lx-title" id="lx-title">Kept, worn and handed down</h2>
+
+      <div class="lx-carousel" role="region" aria-roledescription="carousel" aria-label="Client words">
+        <div class="lx-rule" aria-hidden="true"><span class="lx-gem"></span></div>
+
+        <div class="lx-slides" data-lx-slides>
+          <figure class="lx-slide" id="lx-s1" role="group" aria-roledescription="slide" aria-label="1 of 4">
+            <blockquote class="lx-quote"><p>I brought my grandmother’s ring in an envelope, the stone loose. They reset it so the old scratches still show on the band. It looks like hers, only braver.</p></blockquote>
+            <figcaption class="lx-cap"><span class="lx-name">Hélène Marchand</span><span class="lx-place">Cellist, Lyon</span></figcaption>
+          </figure>
+          <figure class="lx-slide" id="lx-s2" role="group" aria-roledescription="slide" aria-label="2 of 4">
+            <blockquote class="lx-quote"><p>We wanted wedding bands that didn’t match. Two fittings and one long conversation later, mine is hammered, his is polished, and they sit together perfectly.</p></blockquote>
+            <figcaption class="lx-cap"><span class="lx-name">Amara Diallo</span><span class="lx-place">Architect, Geneva</span></figcaption>
+          </figure>
+          <figure class="lx-slide" id="lx-s3" role="group" aria-roledescription="slide" aria-label="3 of 4">
+            <blockquote class="lx-quote"><p>The clasp on my mother’s pearls gave way the night before my opening. Someone answered at nine in the evening, and they were ready by noon.</p></blockquote>
+            <figcaption class="lx-cap"><span class="lx-name">Jun Watanabe</span><span class="lx-place">Gallery owner, Kyoto</span></figcaption>
+          </figure>
+          <figure class="lx-slide" id="lx-s4" role="group" aria-roledescription="slide" aria-label="4 of 4">
+            <blockquote class="lx-quote"><p>I asked for something I could wear in the studio. The cuff is quiet enough for clay-covered hands and still the first thing people ask about.</p></blockquote>
+            <figcaption class="lx-cap"><span class="lx-name">Sofia Brandão</span><span class="lx-place">Ceramicist, Lisbon</span></figcaption>
+          </figure>
+        </div>
+
+        <div class="lx-rule" aria-hidden="true"><span class="lx-gem"></span><span class="lx-timer" data-lx-timer></span></div>
+
+        <div class="lx-controls">
+          <div class="lx-row">
+            <button class="lx-arrow" type="button" data-lx-step="-1" aria-label="Previous quote">
+              <svg viewBox="0 0 36 12" aria-hidden="true" focusable="false"><path d="M35 6H1m5-5L1 6l5 5" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="lx-marks" role="group" aria-label="Choose a quote">
+              <button class="lx-mark" type="button" aria-controls="lx-s1" aria-label="Quote 1"><span></span></button>
+              <button class="lx-mark" type="button" aria-controls="lx-s2" aria-label="Quote 2"><span></span></button>
+              <button class="lx-mark" type="button" aria-controls="lx-s3" aria-label="Quote 3"><span></span></button>
+              <button class="lx-mark" type="button" aria-controls="lx-s4" aria-label="Quote 4"><span></span></button>
+            </div>
+            <button class="lx-arrow" type="button" data-lx-step="1" aria-label="Next quote">
+              <svg viewBox="0 0 36 12" aria-hidden="true" focusable="false"><path d="M1 6h34m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <button class="lx-toggle" type="button" data-lx-toggle data-state="playing">
+            <svg class="lx-icon-pause" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.5 1.5v9m5-9v9" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+            <svg class="lx-icon-play" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.5v9L10 6Z" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/></svg>
+            <span data-lx-toggle-label>Pause</span>
+          </button>
+        </div>
+        <p class="lx-sr" aria-live="polite" data-lx-live></p>
+      </div>
+
+      <p class="lx-sample">Sample quotes for a fictional brand.</p>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const root = document.querySelector('.lx');
+  if (!root) return;
+  const carousel = root.querySelector('.lx-carousel');
+  const slides = Array.from(root.querySelectorAll('.lx-slide'));
+  const marks = Array.from(root.querySelectorAll('.lx-mark'));
+  const timer = root.querySelector('[data-lx-timer]');
+  const toggle = root.querySelector('[data-lx-toggle]');
+  const toggleLabel = root.querySelector('[data-lx-toggle-label]');
+  const live = root.querySelector('[data-lx-live]');
+  if (!slides.length || !toggle) return;
+
+  const DURATION = 8000;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let current = 0;
+  let playing = !reduce.matches;
+  let hovered = false;
+  let focused = false;
+  let elapsed = 0;
+  let last = 0;
+
+  root.setAttribute('data-js', '');
+
+  const running = () => playing && !hovered && !focused && !document.hidden;
+
+  const show = (index, announce) => {
+    const total = slides.length;
+    current = (index + total) % total;
+    slides.forEach((slide, i) => {
+      const on = i === current;
+      slide.classList.toggle('is-current', on);
+      slide.inert = !on;
+      slide.setAttribute('aria-hidden', on ? 'false' : 'true');
+    });
+    marks.forEach((btn, i) => {
+      if (i === current) btn.setAttribute('aria-current', 'true');
+      else btn.removeAttribute('aria-current');
+    });
+    elapsed = 0;
+    timer.style.transform = 'scaleX(0)';
+    if (announce) {
+      const name = slides[current].querySelector('.lx-name');
+      live.textContent = 'Quote ' + (current + 1) + ' of ' + total + (name ? ', ' + name.textContent : '');
+    }
+  };
+
+  const setPlaying = (on) => {
+    playing = on;
+    toggle.dataset.state = on ? 'playing' : 'paused';
+    toggleLabel.textContent = on ? 'Pause' : 'Play';
+    toggle.setAttribute('aria-label', on ? 'Pause the quotes' : 'Play the quotes');
+    if (!on) {
+      elapsed = 0;
+      timer.style.transform = 'scaleX(0)';
+    }
+  };
+
+  // One slow loop drives the timer line and the auto-advance; it holds while hovered or focused.
+  const tick = (now) => {
+    const dt = last ? Math.min(now - last, 100) : 0;
+    last = now;
+    if (running()) {
+      elapsed += dt;
+      if (elapsed >= DURATION) show(current + 1, false);
+      else timer.style.transform = 'scaleX(' + (elapsed / DURATION).toFixed(4) + ')';
+    }
+    window.requestAnimationFrame(tick);
+  };
+
+  root.querySelectorAll('[data-lx-step]').forEach((btn) => {
+    btn.addEventListener('click', () => show(current + Number(btn.dataset.lxStep), true));
+  });
+  marks.forEach((btn, i) => btn.addEventListener('click', () => show(i, true)));
+  toggle.addEventListener('click', () => setPlaying(!playing));
+
+  carousel.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hovered = true; });
+  carousel.addEventListener('pointerleave', () => { hovered = false; });
+  // Focus anywhere but the Pause button holds the rotation.
+  carousel.addEventListener('focusin', (e) => { focused = e.target !== toggle; });
+  carousel.addEventListener('focusout', (e) => {
+    const next = e.relatedTarget;
+    focused = !!next && carousel.contains(next) && next !== toggle;
+  });
+
+  carousel.addEventListener('keydown', (e) => {
+    let next = null;
+    if (e.key === 'ArrowRight') next = current + 1;
+    else if (e.key === 'ArrowLeft') next = current - 1;
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = slides.length - 1;
+    if (next === null) return;
+    e.preventDefault();
+    const onMark = marks.includes(document.activeElement);
+    show(next, true);
+    if (onMark) marks[current].focus();
+  });
+
+  reduce.addEventListener('change', () => { if (reduce.matches) setPlaying(false); });
+
+  setPlaying(playing);
+  show(0, false);
+  window.requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

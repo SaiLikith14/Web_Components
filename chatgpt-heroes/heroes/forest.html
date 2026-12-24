@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>After Dark · Nightwatch</title><style>
+@font-face {
+  font-family: DM;
+  src: url('../assets/dm.woff2');
+  font-weight: 100 1000;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #021727;
+  color: #fffae4;
+  font:
+    500 16px DM,
+    Arial,
+    sans-serif;
+}
+main {
+  height: 100dvh;
+  min-height: 445px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+header,
+footer {
+  position: absolute;
+  inset: 5% 4% auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+header > *,
+footer > * {
+  pointer-events: auto;
+}
+.brand {
+  font: bold clamp(18px, 2vw, 36px) Georgia;
+  letter-spacing: -0.055em;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  text-shadow: 0 2px 8px #001422;
+}
+.brand svg {
+  width: 1.3em;
+  height: 1.3em;
+}
+button {
+  font: inherit;
+  cursor: pointer;
+  color: inherit;
+  border: 0;
+  padding: 0;
+  background: none;
+}
+button:focus-visible {
+  outline: 3px solid #ffbd57;
+  outline-offset: 4px;
+}
+.pill {
+  border-radius: 40px;
+  background: #001a2bbf;
+  border: 1px solid #b2deea70;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 18px;
+  font-size: 14px;
+  backdrop-filter: blur(15px);
+}
+.pill svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+}
+.pill:hover {
+  background: #0a3e55;
+}
+#art {
+  position: absolute;
+  inset: 0;
+  background: url('../assets/forest.webp') center/100% 100% no-repeat;
+  cursor: crosshair;
+  touch-action: manipulation;
+}
+#art:before,
+#art:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+#art:before {
+  background:
+    linear-gradient(#00132355, transparent 20%, transparent 78%, #00122291),
+    radial-gradient(ellipse 35% 35% at center, #011e34a8, transparent);
+}
+#art:after {
+  background: radial-gradient(
+    circle clamp(80px, 11vw, 230px) at var(--x, 42%) var(--y, 77%),
+    #ffdf9d23 0%,
+    #ffdd8d0d 75%,
+    #00182d65 100%
+  );
+  mix-blend-mode: normal;
+}
+#art.exploring:after {
+  background: radial-gradient(
+    circle clamp(90px, 12vw, 220px) at var(--x) var(--y),
+    #ffd79432 0%,
+    transparent 70%,
+    #001323be 100%
+  );
+}
+.animal {
+  position: absolute;
+  z-index: 1;
+  min-width: 46px;
+  min-height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.animal span {
+  border-radius: 90px;
+  position: absolute;
+  top: -7%;
+  background: #fff9df;
+  color: #032b35;
+  padding: 7px 12px;
+  font-size: 14px;
+  opacity: 0;
+  white-space: nowrap;
+  transition: opacity 0.2s;
+  box-shadow: 0 4px 20px #001e2888;
+}
+.animal:is(:hover, :focus-visible, .found) span {
+  opacity: 1;
+}
+#owl {
+  left: 7%;
+  top: 20%;
+  width: 13%;
+  height: 25%;
+}
+#fox {
+  left: 28%;
+  top: 67%;
+  width: 26%;
+  height: 22%;
+}
+#stag {
+  left: 72%;
+  top: 30%;
+  width: 21%;
+  height: 42%;
+}
+section {
+  position: absolute;
+  pointer-events: none;
+  text-align: center;
+  top: 46%;
+  left: 47.5%;
+  transform: translate(-50%, -50%);
+  width: 55%;
+  text-shadow: 0 2px 14px #001523;
+}
+h1 {
+  font:
+    400 9.5vw/0.98 Georgia,
+    serif;
+  letter-spacing: -0.075em;
+  margin: 0.09em 0 0.17em;
+}
+section p {
+  margin: 0;
+  font-size: clamp(14px, 1.3vw, 24px);
+  text-wrap: balance;
+  color: #e5f7f2;
+}
+.stars {
+  color: #ffdb83;
+  font-size: clamp(18px, 2.5vw, 38px);
+  line-height: 1;
+}
+.stars small {
+  font-size: 0.6em;
+}
+footer {
+  top: auto;
+  bottom: 4.5%;
+}
+#message {
+  font-size: 14px;
+  padding: 10px 13px;
+  border-radius: 20px;
+  background: #001929bb;
+}
+dialog {
+  background: #06263a;
+  border: 1px solid #285164;
+  border-radius: 22px;
+  color: #fffbe1;
+  max-width: min(92vw, 460px);
+  padding: 28px;
+}
+dialog::backdrop {
+  background: #00101da3;
+  backdrop-filter: blur(5px);
+}
+h2 {
+  font: 400 38px/1 Georgia;
+  margin: 6px 0 24px;
+  letter-spacing: -0.05em;
+}
+dialog form {
+  float: right;
+}
+dialog p {
+  line-height: 1.5;
+  font-size: 15px;
+  color: #cbe4ec;
+}
+.entry {
+  border-top: 1px solid #fff3;
+  padding: 16px 0;
+}
+.entry button {
+  color: #f8de95;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.entry div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.entry p {
+  margin: 7px 0;
+}
+@media (max-aspect-ratio: 6/5) {
+  main {
+    display: grid;
+    grid-template-rows: auto 1fr auto auto;
+    align-content: center;
+    min-height: 570px;
+  }
+  header,
+  footer {
+    position: relative;
+    inset: auto;
+    padding: 24px 5%;
+    grid-row: 1;
+  }
+  section {
+    position: relative;
+    inset: auto;
+    grid-row: 2;
+    transform: none;
+    align-self: center;
+    width: 100%;
+    padding: 2vh 10% 0;
+  }
+  #art {
+    position: relative;
+    inset: auto;
+    grid-row: 3;
+    width: 100%;
+    height: min(53vh, 72vw);
+    mask-image: linear-gradient(transparent, #000 17%, #000 92%, transparent);
+  }
+  h1 {
+    font-size: min(15vw, 10vh);
+  }
+  footer {
+    grid-row: 4;
+    gap: 8px;
+  }
+  .pill {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+  #message {
+    font-size: 13px;
+    max-width: 60%;
+  }
+  .animal span {
+    font-size: 12px;
+    padding: 5px 8px;
+    top: -30%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+</style></head>
+<body><main>
+<div id="art">
+<button class="animal" id="owl" aria-label="Find the barn owl"><span>Barn owl</span></button>
+<button class="animal" id="fox" aria-label="Find the red fox"><span>Red fox</span></button>
+<button class="animal" id="stag" aria-label="Find the red deer"><span>Red deer</span></button>
+</div>
+<header><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 6q11 1 17 9Q27 7 37 6v13q-1 13-17 17Q4 32 3 19z"/><circle cx="12" cy="19" r="4"/><circle cx="28" cy="19" r="4"/><path d="m17 23 3 4 3-4"/></svg>Nightwatch</div>
+<button class="pill" id="journal"><svg viewBox="0 0 24 24"><path d="M12 6Q7 2 2 5v15q5-3 10 1 5-4 10-1V5Q17 2 12 6v15"/></svg>Field notes <span id="count">0/3</span></button></header>
+<section><div class="stars"><small>✦</small> ✧ <small>✦</small></div><h1>After Dark</h1><p id="instruction">Find the three animals hiding in the forest.</p></section>
+<footer><span id="message" role="status">Move your light to explore</span><button class="pill" id="sound" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-16v20m5-16v12m4-8v4"/></svg><span>Sound off</span></button></footer>
+</main>
+<dialog><form method="dialog"><button class="pill">Close</button></form><h2>Field notes</h2><div id="entries"></div><button class="pill" id="reset">Start over</button></dialog>
+<script>
+const $ = (s) => document.querySelector(s),
+  art = $('#art'),
+  animals = Array.from(document.querySelectorAll('.animal'))
+const data = [
+  [
+    'Barn owl',
+    'Look for a pale face in the branches on the left.',
+    'The heart-shaped face helps guide sound toward its ears.',
+  ],
+  [
+    'Red fox',
+    'Look low among the ferns.',
+    'A fox uses its bushy tail for balance and wraps it around itself for warmth.',
+  ],
+  [
+    'Red deer',
+    'Look for antlers among the pines on the right.',
+    'The stag sheds its antlers each year and grows a new pair.',
+  ],
+]
+let ctx,
+  sound = false
+function play(i) {
+  if (!sound) return
+  ctx.resume()
+  const t = ctx.currentTime
+  const pitches = [
+    [950, 1750, 0.65],
+    [610, 1280, 0.26],
+    [145, 70, 1.4],
+  ][i]
+  for (let n = 1; n <= 3; n++) {
+    const o = ctx.createOscillator(),
+      g = ctx.createGain()
+    o.type = i === 0 ? 'sawtooth' : 'triangle'
+    o.frequency.setValueAtTime(pitches[0] * n, t)
+    o.frequency.exponentialRampToValueAtTime(pitches[1] * n, t + pitches[2] * 0.65)
+    o.frequency.exponentialRampToValueAtTime(pitches[0] * 0.78 * n, t + pitches[2])
+    g.gain.setValueAtTime(0, t)
+    g.gain.linearRampToValueAtTime(0.065 / n, t + 0.06)
+    g.gain.exponentialRampToValueAtTime(0.0001, t + pitches[2])
+    o.connect(g).connect(ctx.destination)
+    o.start(t)
+    o.stop(t + pitches[2])
+  }
+}
+function light(x, y) {
+  art.style.setProperty('--x', x + 'px')
+  art.style.setProperty('--y', y + 'px')
+  art.classList.add('exploring')
+}
+art.onpointermove = (e) => {
+  const r = art.getBoundingClientRect()
+  light(e.clientX - r.left, e.clientY - r.top)
+}
+art.onpointerleave = () => art.classList.remove('exploring')
+function find(i) {
+  const el = animals[i]
+  el.classList.add('found')
+  el.querySelector('span').textContent = '✓ ' + data[i][0]
+  light(el.offsetLeft + el.offsetWidth / 2, el.offsetTop + el.offsetHeight / 2)
+  const count = animals.filter((a) => a.classList.contains('found')).length
+  $('#count').textContent = count + '/3'
+  $('#message').textContent =
+    count === 3 ? 'All three found! Open field notes.' : data[i][0] + ' added to field notes'
+  if (count === 3) $('#instruction').textContent = 'Three sightings. A night well spent.'
+  play(i)
+}
+animals.forEach((el, i) => (el.onclick = () => find(i)))
+$('#sound').onclick = () => {
+  sound = !sound
+  if (sound) {
+    ctx ??= new AudioContext()
+    play(0)
+  } else ctx.suspend()
+  $('#sound').setAttribute('aria-pressed', sound)
+  $('#sound span').textContent = sound ? 'Sound on' : 'Sound off'
+}
+$('#journal').onclick = () => {
+  const entries = $('#entries')
+  entries.replaceChildren()
+  data.forEach(([name, clue, note], i) => {
+    const found = animals[i].classList.contains('found')
+    const box = document.createElement('div')
+    box.className = 'entry'
+    box.innerHTML =
+      '<div><b>' +
+      (found ? name : 'Sighting ' + (i + 1)) +
+      '</b><button>' +
+      (found ? 'Spot again' : 'Show me') +
+      '</button></div><p>' +
+      (found ? note : clue) +
+      '</p>'
+    box.querySelector('button').onclick = () => {
+      $('dialog').close()
+      animals[i].focus()
+      find(i)
+    }
+    entries.append(box)
+  })
+  $('dialog').showModal()
+}
+$('#reset').onclick = () => {
+  animals.forEach((el, i) => {
+    el.classList.remove('found')
+    el.querySelector('span').textContent = data[i][0]
+  })
+  $('#message').textContent = 'Move your light to explore'
+  $('#count').textContent = '0/3'
+  $('#instruction').textContent = 'Find the three animals hiding in the forest.'
+  art.classList.remove('exploring')
+  $('dialog').close()
+}
+</script></body></html>

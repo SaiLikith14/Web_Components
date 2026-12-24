@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quote Cloud testimonials for Brightline</title>
+<meta name="description" content="A cloud of words drawn from sample quotes, sized by how many quotes use them. Pick a word to filter the quotes and see it highlighted.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · testimonials · custom · component scope · signature: a typographic cloud of the words customers keep repeating, each sized by a count the script takes from the quotes, that filters the list and marks the word in coral */
+/* Hallmark · pre-emit critique: P4 H5 E5 S4 R4 V4 · weakest: V, a white page with type only can feel thin; the cloud is set big and tight with coral counts, and a pressed word turns into a coral slab that the marks in the quotes repeat */
+/* Hallmark · waive 26b · word toggles and the Clear filter button are never disabled; Clear is removed with hidden when no word is pressed · every Brightline cloud word appears in at least one quote by construction, so no toggle ever has nothing to show */
+:root {
+  --qc-paper: oklch(99.5% 0.003 30);
+  --qc-ink: oklch(21% 0.015 30);
+  --qc-muted: oklch(45% 0.015 30);
+  --qc-rule: oklch(88% 0.01 30);
+  --qc-coral: oklch(74% 0.15 33);
+  --qc-coral-text: oklch(49% 0.16 33);
+  --qc-font: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--qc-paper);
+  color: var(--qc-ink);
+  font-family: var(--qc-font);
+  -webkit-font-smoothing: antialiased;
+}
+
+.qc {
+  padding: 80px 24px 112px;
+  background: var(--qc-paper);
+  color: var(--qc-ink);
+  font-family: var(--qc-font);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.qc *, .qc *::before, .qc *::after { box-sizing: border-box; }
+.qc :where(h2, p, ul, ol, figure, blockquote) { margin: 0; }
+.qc :where(ul, ol) { padding: 0; list-style: none; }
+.qc :where(h2) { text-wrap: balance; }
+.qc :focus-visible { outline: 3px solid var(--qc-ink); outline-offset: 3px; }
+
+.qc-wrap { max-width: 1120px; margin-inline: auto; }
+
+.qc-head {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 16px 64px;
+  align-items: end;
+  container-type: inline-size;
+}
+.qc-title {
+  font-size: min(clamp(2rem, 1.3rem + 2vw, 3rem), 9cqi);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+.qc-sample { color: var(--qc-muted); font-size: 0.9375rem; }
+.qc-sample strong { color: var(--qc-ink); font-weight: 600; }
+
+/* The cloud */
+.qc-cloud-wrap { margin-top: 48px; padding: 40px 0 32px; border-block: 1px solid var(--qc-rule); container-type: inline-size; }
+.qc-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px 24px;
+}
+.qc-word {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 4px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--qc-ink);
+  font-family: var(--qc-font);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+.qc-word[data-qc-tier="3"] { font-size: min(4.75rem, 12cqi); font-weight: 700; }
+.qc-word[data-qc-tier="2"] { font-size: min(2.75rem, 8cqi); font-weight: 600; }
+.qc-word[data-qc-tier="1"] { font-size: min(1.625rem, 6cqi); font-weight: 500; letter-spacing: -0.01em; }
+.qc-n {
+  padding-top: 0.2em;
+  color: var(--qc-coral-text);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+button.qc-word { cursor: pointer; }
+button.qc-word:hover { text-decoration: underline; text-decoration-color: var(--qc-coral); text-decoration-thickness: 4px; text-underline-offset: 0.12em; }
+button.qc-word:active { transform: translateY(1px); }
+.qc.is-filtered button.qc-word { color: var(--qc-muted); }
+.qc.is-filtered button.qc-word .qc-n { color: var(--qc-muted); }
+.qc button.qc-word[aria-pressed="true"] { background: var(--qc-coral); color: var(--qc-ink); }
+.qc button.qc-word[aria-pressed="true"] .qc-n { color: var(--qc-ink); }
+.qc-key { margin-top: 24px; color: var(--qc-muted); font-size: 0.9375rem; text-align: center; }
+
+/* Status and list */
+.qc-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-top: 32px;
+  min-height: 44px;
+}
+.qc-count { font-size: 1.0625rem; }
+.qc-count strong { font-weight: 600; }
+.qc-clear {
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--qc-ink);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--qc-ink);
+  font: 600 0.9375rem/1 var(--qc-font);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.qc-clear:hover { background: var(--qc-ink); color: var(--qc-paper); }
+.qc-clear:active { transform: translateY(1px); }
+.qc .qc-clear[hidden] { display: none; }
+
+.qc-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 64px;
+  margin-top: 24px;
+}
+.qc-item { padding: 24px 0 32px; border-top: 1px solid var(--qc-rule); }
+.qc .qc-item[hidden] { display: none; }
+.qc-item.is-match { animation: qc-in 260ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+@keyframes qc-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.qc-quote { font-size: 1.25rem; line-height: 1.45; letter-spacing: -0.01em; }
+.qc-quote mark { padding: 0 4px; margin: 0 -2px; border-radius: 4px; background: var(--qc-coral); color: var(--qc-ink); }
+.qc-by { margin-top: 16px; font-size: 0.9375rem; line-height: 1.4; }
+.qc-name { font-weight: 600; }
+.qc-role { color: var(--qc-muted); }
+
+.qc-sr {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+@media (max-width: 899px) {
+  .qc { padding: 64px 24px 88px; }
+  .qc-head { grid-template-columns: minmax(0, 1fr); }
+  .qc-title { font-size: min(clamp(2rem, 1.3rem + 2vw, 3rem), 12cqi); }
+  .qc-list { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 599px) {
+  .qc { padding: 48px 16px 72px; }
+  .qc-cloud-wrap { margin-top: 32px; padding: 24px 0; }
+  .qc-cloud { gap: 4px 8px; }
+  .qc-word { padding: 0 8px; }
+  .qc-quote { font-size: 1.125rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qc-item.is-match { animation: none; }
+  button.qc-word:active, .qc-clear:active { transform: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="qc" aria-labelledby="qc-title">
+    <div class="qc-wrap">
+      <div class="qc-head">
+        <h2 class="qc-title" id="qc-title">The words shop owners keep using about Brightline</h2>
+        <p class="qc-sample">Sample quotes for a fictional brand.</p>
+      </div>
+
+      <div class="qc-cloud-wrap">
+        <ul class="qc-cloud" aria-label="Words from the sample quotes" data-qc-cloud>
+          <li><span class="qc-word" data-qc-word="calmer" data-qc-tier="2">calmer<span class="qc-n" aria-hidden="true">2</span><span class="qc-sr">, in 2 quotes</span></span></li>
+          <li><span class="qc-word" data-qc-word="Friday" data-qc-tier="3">Friday<span class="qc-n" aria-hidden="true">3</span><span class="qc-sr">, in 3 quotes</span></span></li>
+          <li><span class="qc-word" data-qc-word="template" data-qc-tier="2">template<span class="qc-n" aria-hidden="true">2</span><span class="qc-sr">, in 2 quotes</span></span></li>
+          <li><span class="qc-word" data-qc-word="sleep" data-qc-tier="1">sleep<span class="qc-n" aria-hidden="true">1</span><span class="qc-sr">, in 1 quote</span></span></li>
+          <li><span class="qc-word" data-qc-word="phone" data-qc-tier="2">phone<span class="qc-n" aria-hidden="true">2</span><span class="qc-sr">, in 2 quotes</span></span></li>
+          <li><span class="qc-word" data-qc-word="finally" data-qc-tier="3">finally<span class="qc-n" aria-hidden="true">3</span><span class="qc-sr">, in 3 quotes</span></span></li>
+          <li><span class="qc-word" data-qc-word="spreadsheets" data-qc-tier="1">spreadsheets<span class="qc-n" aria-hidden="true">1</span><span class="qc-sr">, in 1 quote</span></span></li>
+          <li><span class="qc-word" data-qc-word="faster" data-qc-tier="2">faster<span class="qc-n" aria-hidden="true">2</span><span class="qc-sr">, in 2 quotes</span></span></li>
+          <li><span class="qc-word" data-qc-word="restock" data-qc-tier="2">restock<span class="qc-n" aria-hidden="true">2</span><span class="qc-sr">, in 2 quotes</span></span></li>
+          <li><span class="qc-word" data-qc-word="opening hours" data-qc-tier="1">opening hours<span class="qc-n" aria-hidden="true">1</span><span class="qc-sr">, in 1 quote</span></span></li>
+        </ul>
+        <p class="qc-key" data-qc-key>Each word is sized by how many of the 8 sample quotes use it.</p>
+      </div>
+
+      <div class="qc-status">
+        <p class="qc-count" role="status" aria-live="polite" data-qc-count>Showing all <strong>8</strong> sample quotes</p>
+        <button class="qc-clear" type="button" hidden>Clear filter</button>
+      </div>
+
+      <ol class="qc-list" data-qc-list>
+        <li class="qc-item">
+          <figure>
+            <blockquote class="qc-quote"><p>Our Friday send used to eat the whole afternoon. Now it goes out before the shop opens, and I’m calmer for it.</p></blockquote>
+            <figcaption class="qc-by"><span class="qc-name">Nadia Osei</span>, <span class="qc-role">owner, Thimble and Thread</span></figcaption>
+          </figure>
+        </li>
+        <li class="qc-item">
+          <figure>
+            <blockquote class="qc-quote"><p>Finally, a template that looks like our shop and not a bank statement. Customers started replying just to say so.</p></blockquote>
+            <figcaption class="qc-by"><span class="qc-name">Rafael Duarte</span>, <span class="qc-role">co-owner, Duarte Bicycle Works</span></figcaption>
+          </figure>
+        </li>
+        <li class="qc-item">
+          <figure>
+            <blockquote class="qc-quote"><p>Subject lines used to stall me for ages. The preview shows each one on a phone screen, so I decide faster and move on.</p></blockquote>
+            <figcaption class="qc-by"><span class="qc-name">Hana Kobayashi</span>, <span class="qc-role">marketing lead, Kumo Tea House</span></figcaption>
+          </figure>
+        </li>
+        <li class="qc-item">
+          <figure>
+            <blockquote class="qc-quote"><p>Sold out of seed packets by Friday lunchtime. The restock email went out from my phone while I queued at the post office.</p></blockquote>
+            <figcaption class="qc-by"><span class="qc-name">Elliot Marsh</span>, <span class="qc-role">founder, Seedling and Spade</span></figcaption>
+          </figure>
+        </li>
+        <li class="qc-item">
+          <figure>
+            <blockquote class="qc-quote"><p>Launch nights are calmer. I schedule the email before bed, so I sleep instead of hovering over the send button.</p></blockquote>
+            <figcaption class="qc-by"><span class="qc-name">Grace Adebayo</span>, <span class="qc-role">owner, Adebayo Ceramics</span></figcaption>
+          </figure>
+        </li>
+        <li class="qc-item">
+          <figure>
+            <blockquote class="qc-quote"><p>We finally stopped exporting spreadsheets. Lists update when someone buys, so the wrong people stop getting the wrong offers.</p></blockquote>
+            <figcaption class="qc-by"><span class="qc-name">Jonas Weber</span>, <span class="qc-role">operations, Weber and Kind Shoes</span></figcaption>
+          </figure>
+        </li>
+        <li class="qc-item">
+          <figure>
+            <blockquote class="qc-quote"><p>Building a template takes minutes, and editing is faster than our old tool. Even my dad changes the opening hours now.</p></blockquote>
+            <figcaption class="qc-by"><span class="qc-name">Sofia Marchetti</span>, <span class="qc-role">manager, Marchetti Deli</span></figcaption>
+          </figure>
+        </li>
+        <li class="qc-item">
+          <figure>
+            <blockquote class="qc-quote"><p>Friday newsletter, Monday restock alert, one calendar. I can finally see the whole month of emails before writing any.</p></blockquote>
+            <figcaption class="qc-by"><span class="qc-name">Bea Lindgren</span>, <span class="qc-role">owner, Lindgren Plant Shop</span></figcaption>
+          </figure>
+        </li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const root = document.querySelector('.qc');
+  if (!root) return;
+  root.setAttribute('data-js', '');
+
+  const items = Array.from(root.querySelectorAll('.qc-item'));
+  const count = root.querySelector('[data-qc-count]');
+  const clear = root.querySelector('.qc-clear');
+  const key = root.querySelector('[data-qc-key]');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const total = items.length;
+
+  // Keep each quote's original text so marks can be added and removed cleanly.
+  const quotes = items.map((li) => {
+    const p = li.querySelector('.qc-quote p');
+    return { li, p, text: p.textContent };
+  });
+  const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const pattern = (word) => new RegExp('\\b(' + escape(word).replace(/\s+/g, '\\s+') + ')\\b', 'gi');
+  const uses = (q, word) => pattern(word).test(q.text);
+
+  // Turn the static words into toggle buttons, with counts taken from the quotes.
+  const words = Array.from(root.querySelectorAll('[data-qc-word]')).map((span) => {
+    const word = span.dataset.qcWord;
+    const n = quotes.filter((q) => uses(q, word)).length;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'qc-word';
+    button.dataset.qcWord = word;
+    button.dataset.qcTier = String(Math.min(3, Math.max(1, n)));
+    button.setAttribute('aria-pressed', 'false');
+    const num = document.createElement('span');
+    num.className = 'qc-n';
+    num.setAttribute('aria-hidden', 'true');
+    num.textContent = String(n);
+    const sr = document.createElement('span');
+    sr.className = 'qc-sr';
+    sr.textContent = ', in ' + n + (n === 1 ? ' quote' : ' quotes');
+    button.append(word, num, sr);
+    span.replaceWith(button);
+    return { word, n, button };
+  });
+  key.textContent = 'Each word is sized by how many of the ' + total + ' sample quotes use it. Pick one to filter.';
+
+  const paint = (q, word) => {
+    q.p.textContent = '';
+    if (!word) { q.p.textContent = q.text; return; }
+    q.text.split(pattern(word)).forEach((part, i) => {
+      if (!part) return;
+      if (i % 2 === 1) {
+        const mark = document.createElement('mark');
+        mark.textContent = part;
+        q.p.append(mark);
+      } else {
+        q.p.append(document.createTextNode(part));
+      }
+    });
+  };
+
+  let active = null;
+  const set = (word) => {
+    active = word;
+    root.classList.toggle('is-filtered', !!word);
+    words.forEach((w) => w.button.setAttribute('aria-pressed', w.word === word ? 'true' : 'false'));
+    let shown = 0;
+    quotes.forEach((q) => {
+      const ok = !word || uses(q, word);
+      q.li.hidden = !ok;
+      q.li.classList.remove('is-match');
+      if (ok && word && !reduce.matches) {
+        q.li.getBoundingClientRect();
+        q.li.classList.add('is-match');
+      }
+      paint(q, ok ? word : null);
+      if (ok) shown += 1;
+    });
+    clear.hidden = !word;
+    count.textContent = '';
+    const strong = document.createElement('strong');
+    if (word) {
+      strong.textContent = String(shown);
+      count.append(strong, ' of ' + total + ' sample quotes use \u201c' + word + '\u201d');
+    } else {
+      strong.textContent = String(total);
+      count.append('Showing all ', strong, ' sample quotes');
+    }
+  };
+
+  words.forEach((w) => {
+    w.button.addEventListener('click', () => set(active === w.word ? null : w.word));
+  });
+  clear.addEventListener('click', () => {
+    const was = words.find((w) => w.word === active);
+    set(null);
+    if (was) was.button.focus();
+  });
+})();
+</script>
+</body>
+</html>

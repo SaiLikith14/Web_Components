@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marquee Rows cards for Second Walk</title>
+<meta name="description" content="Two rows of bright dog portraits drifting in opposite directions, with a pause button and a link for each dog.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&amp;family=Nunito+Sans:wght@400;600;800&amp;display=swap" rel="stylesheet">
+<style>
+/* Hallmark · cards · custom · component scope · signature: every portrait has its own strong backdrop, so the two rows read as one moving colour chart */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V4 · weakest: V, marquees are common; these cards are big, slow, easy to stop and each one leads somewhere */
+/* Hallmark · waive 26b · Pause · the rows can always be stopped or started, so the button is never switched off */
+:root {
+  --mr-bg: oklch(99.4% 0.005 95);
+  --mr-ink: oklch(16% 0.01 260);
+  --mr-soft: oklch(46% 0.01 260);
+  --mr-wait: oklch(88% 0.01 260);
+  --mr-focus: var(--mr-ink);
+  --mr-fat: "Bagel Fat One", "Arial Black", sans-serif;
+  --mr-font: "Nunito Sans", "Segoe UI", system-ui, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body { background: var(--mr-bg); color: var(--mr-ink); font-family: var(--mr-font); -webkit-font-smoothing: antialiased; }
+
+.mr { box-sizing: border-box; min-height: 100svh; background: var(--mr-bg); color: var(--mr-ink); font-family: var(--mr-font); font-size: 1.0625rem; line-height: 1.45; }
+.mr *, .mr *::before, .mr *::after { box-sizing: border-box; }
+.mr :where(h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote, fieldset, legend, pre) { margin: 0; padding: 0; border: 0; min-width: 0; }
+.mr :where(h1, h2, h3) { text-wrap: balance; }
+.mr :where(p, li) { text-wrap: pretty; }
+.mr [hidden] { display: none; }
+.mr :focus-visible { outline: 3px solid var(--mr-focus); outline-offset: 3px; }
+
+.mr { --mr-side: max(32px, calc((100% - 1400px) / 2)); --mr-w: clamp(190px, 28svh, 300px); display: grid; align-content: center; gap: 28px; padding-block: 32px 24px; }
+.mr-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding-inline: var(--mr-side); }
+.mr-title { font: 400 clamp(2.75rem, 1.2rem + 4.4vw, 5.25rem)/0.9 var(--mr-fat); letter-spacing: -0.03em; overflow-wrap: break-word; }
+.mr-stop { min-width: 148px; min-height: 52px; padding: 0 24px; border: 2px solid var(--mr-ink); border-radius: 26px; background: transparent; color: inherit; font: 800 1.0625rem/1 var(--mr-font); white-space: nowrap; cursor: pointer; }
+.mr-stop:hover { background: var(--mr-ink); color: var(--mr-bg); }
+.mr-stop:active { transform: scale(0.98); }
+.mr:not([data-js]) .mr-stop { display: none; }
+
+.mr-row { overflow-x: auto; scrollbar-width: none; }
+.mr-row::-webkit-scrollbar { display: none; }
+.mr-line { display: flex; width: max-content; padding-block: 4px; }
+.mr-set { display: flex; gap: 20px; padding-right: 20px; list-style: none; }
+.mr-card { display: block; width: var(--mr-w); border-radius: 20px; color: inherit; text-decoration: none; }
+.mr-card img { display: block; width: 100%; aspect-ratio: 4 / 5; border-radius: 20px; background: var(--mr-wait); object-fit: cover; }
+.mr-card p { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 8px 4px 0; }
+.mr-card b { font-size: 1.1875rem; font-weight: 800; letter-spacing: -0.02em; }
+.mr-card span { color: var(--mr-soft); }
+.mr-card:hover b { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; }
+.mr-credit { padding-inline: var(--mr-side); color: var(--mr-soft); font-size: 0.875rem; }
+.mr-credit a { color: inherit; text-underline-offset: 3px; }
+.mr-credit a:hover { color: var(--mr-ink); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .mr[data-js] .mr-row { overflow: hidden; }
+  .mr[data-js] .mr-line { animation: mr-drift 60s linear infinite; }
+  .mr[data-js] .mr-row + .mr-row .mr-line { animation-direction: reverse; animation-delay: -6s; }
+  .mr[data-js] .mr-row:is(:hover, :focus-within) .mr-line, .mr[data-stopped] .mr-line { animation-play-state: paused; }
+}
+@keyframes mr-drift { to { transform: translateX(-50%); } }
+
+@media (max-width: 599px) {
+  .mr { --mr-side: 16px; --mr-w: 190px; gap: 20px; }
+  .mr-set { gap: 12px; padding-right: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mr-stop { display: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="mr" aria-labelledby="mr-title">
+    <div class="mr-head">
+      <h2 class="mr-title" id="mr-title">Twelve good dogs</h2>
+      <button class="mr-stop" type="button" data-stop>Pause</button>
+    </div>
+    <div class="mr-row"><div class="mr-line">
+      <ul class="mr-set" aria-label="Dogs, first row">
+        <li><a class="mr-card" href="#"><img src="https://images.unsplash.com/photo-1647179924662-13b7bc73a886?w=640&amp;q=80&amp;auto=format&amp;fit=crop" alt="Smiling grey dog in a star-print shirt on a mustard yellow backdrop" style="object-position:45% 50%"><p><b>Otis</b> <span>4 years</span></p></a></li>
+        <li><a class="mr-card" href="#"><img src="https://images.unsplash.com/photo-1594592237655-9f7e51330b93?w=640&amp;q=80&amp;auto=format&amp;fit=crop" alt="Golden-red dog sitting against a bright blue backdrop" style="object-position:50% 55%"><p><b>Marmalade</b> <span>6 years</span></p></a></li>
+        <li><a class="mr-card" href="#"><img src="https://images.unsplash.com/photo-1616436348354-77e70e18226e?w=640&amp;q=80&amp;auto=format&amp;fit=crop" alt="Fluffy white dog in a party hat on a clear chair against pink" style="object-position:45% 40%"><p><b>Duchess</b> <span>2 years</span></p></a></li>
+        <li><a class="mr-card" href="#"><img src="https://images.unsplash.com/photo-1629740067905-bd3f515aa739?w=640&amp;q=80&amp;auto=format&amp;fit=crop" alt="Small shaggy tan dog sitting on a pale green backdrop" style="object-position:50% 48%"><p><b>Crouton</b> <span>1 year</span></p></a></li>
+        <li><a class="mr-card" href="#"><img src="https://images.unsplash.com/photo-1716585365681-1e491ae533a1?w=640&amp;q=80&amp;auto=format&amp;fit=crop" alt="Fawn French bulldog standing square on a red backdrop" style="object-position:50% 48%"><p><b>Benny</b> <span>3 years</span></p></a></li>
+        <li><a class="mr-card" href="#"><img src="https://images.unsplash.com/photo-1658337922280-ba1d00c741cb?w=640&amp;q=80&amp;auto=format&amp;fit=crop" alt="Black and white dog tilting its head on a yellow backdrop" style="object-position:50% 25%"><p><b>Domino</b> <span>5 years</span></p></a></li>
+      </ul>
+    </div></div>
+    <div class="mr-row"><div class="mr-line">
+      <ul class="mr-set" aria-label="Dogs, second row">
+        <li><a class="mr-card" href="#"><img src="https://images.unsplash.com/photo-1658959600607-a5290e5e0951?w=640&amp;q=80&amp;auto=format&amp;fit=crop" alt="Wiry tan terrier in profile with its tongue out on turquoise" style="object-position:40% 75%"><p><b>Rusty</b> <span>7 years</span></p></a></li>
+        <li><a class="mr-card" href="#"><img src="https://images.unsplash.com/photo-1517519014922-8fc06b814a0e?w=640&amp;q=80&amp;auto=format&amp;fit=crop" alt="Black pug in profile wearing a red beret and striped top on red" style="object-position:45% 40%"><p><b>Colette</b> <span>8 years</span></p></a></li>
+        <li><a class="mr-card" href="#"><img src="https://images.unsplash.com/photo-1535745049887-3cd1c8aef237?w=640&amp;q=80&amp;auto=format&amp;fit=crop" alt="Black and white slender dog in profile against soft pink" style="object-position:50% 40%"><p><b>Echo</b> <span>2 years</span></p></a></li>
+        <li><a class="mr-card" href="#"><img src="https://images.unsplash.com/photo-1716583731452-86cf639722f4?w=640&amp;q=80&amp;auto=format&amp;fit=crop" alt="Fawn French bulldog seen from behind, glancing up, on yellow" style="object-position:50% 55%"><p><b>Dumpling</b> <span>4 years</span></p></a></li>
+        <li><a class="mr-card" href="#"><img src="https://images.unsplash.com/photo-1580625616242-40b69c0a460f?w=640&amp;q=80&amp;auto=format&amp;fit=crop" alt="Chocolate Labrador in a plaid bandana against deep green" style="object-position:50% 55%"><p><b>Moss</b> <span>9 years</span></p></a></li>
+        <li><a class="mr-card" href="#"><img src="https://images.unsplash.com/photo-1738348927767-d47b2f428be0?w=640&amp;q=80&amp;auto=format&amp;fit=crop" alt="Black dog in profile looking up against glowing orange" style="object-position:55% 60%"><p><b>Ember</b> <span>5 years</span></p></a></li>
+      </ul>
+    </div></div>
+    <p class="mr-credit">Sample names and ages. Photos on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a> by <a href="https://unsplash.com/@ngilfanov?utm_source=component_library&amp;utm_medium=referral">Nail Gilfanov</a>, <a href="https://unsplash.com/@charlesdeluvio?utm_source=component_library&amp;utm_medium=referral">charlesdeluvio</a>, <a href="https://unsplash.com/@tugnelson?utm_source=component_library&amp;utm_medium=referral">Tony Heally</a>, <a href="https://unsplash.com/@tandemxvisuals?utm_source=component_library&amp;utm_medium=referral">Tandem X Visuals</a>, <a href="https://unsplash.com/@_karsten?utm_source=component_library&amp;utm_medium=referral">Karsten Winegeart</a>, <a href="https://unsplash.com/@riiiis?utm_source=component_library&amp;utm_medium=referral">riis riiiis</a>, <a href="https://unsplash.com/@escape_your_mind?utm_source=component_library&amp;utm_medium=referral">Michael G</a>, <a href="https://unsplash.com/@raw_negative_space?utm_source=component_library&amp;utm_medium=referral">T. Hoffmann</a>, <a href="https://unsplash.com/@mandacreatespretty?utm_source=component_library&amp;utm_medium=referral">Manda Hansen</a> and <a href="https://unsplash.com/@taylorkopel?utm_source=component_library&amp;utm_medium=referral">Taylor Kopel</a>.</p>
+  </section>
+</main>
+<script>
+(() => {
+  const root = document.querySelector('.mr');
+  const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
+  root.dataset.js = '';
+
+  const stop = $('[data-stop]');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+
+  // A second copy of each set closes the loop. It is left out when nothing moves.
+  function copies() {
+    $$('.mr-line').forEach((line) => {
+      [...line.children].slice(1).forEach((el) => el.remove());
+      if (still.matches) return;
+      const copy = line.firstElementChild.cloneNode(true);
+      copy.setAttribute('aria-hidden', 'true');
+      copy.inert = true;
+      // Wide screens can show more than one set, so each half of the loop holds two.
+      line.append(copy, copy.cloneNode(true), copy.cloneNode(true));
+    });
+  }
+  still.addEventListener('change', copies);
+  copies();
+
+  stop.addEventListener('click', () => {
+    const off = root.toggleAttribute('data-stopped');
+    stop.textContent = off ? 'Move again' : 'Pause';
+  });
+
+  // Photos that drop on a shaky connection get two more tries.
+  const again = (img) => {
+    const n = Number(img.dataset.tries || 0);
+    if (n > 1) return;
+    img.dataset.tries = n + 1;
+    setTimeout(() => { img.src = img.src; }, 600 * (n + 1));
+  };
+  root.addEventListener('error', (e) => { if (e.target.tagName === 'IMG') again(e.target); }, true);
+  root.querySelectorAll('img').forEach((img) => { if (img.complete && !img.naturalWidth && img.src) again(img); });
+})();
+</script>
+</body>
+</html>

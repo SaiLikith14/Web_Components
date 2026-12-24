@@ -1,0 +1,934 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pocket Putt! · Short Club</title>
+<style>
+@font-face {
+  font-family: DM;
+  src: url('../assets/dm.woff2') format('woff2');
+  font-weight: 100 1000;
+  font-display: swap;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font:
+    16px DM,
+    Arial,
+    sans-serif;
+  color: #0a3760;
+  background: #adf0ff;
+}
+main {
+  min-height: max(570px, 100svh);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  isolation: isolate;
+  background: linear-gradient(163deg, #54c2fc, #a2eaff 59%, #e6fffa);
+}
+header,
+.score,
+.brand,
+.score > div,
+.settings,
+.start {
+  display: flex;
+  align-items: center;
+}
+header {
+  position: absolute;
+  inset: 5.2% 5.6vw auto;
+  justify-content: space-between;
+  font-weight: 850;
+}
+.brand {
+  gap: 9px;
+  font-size: clamp(20px, 2vw, 32px);
+  letter-spacing: -0.06em;
+}
+.brand svg {
+  width: 1.65em;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button {
+  border: 0;
+  background: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #084a8e;
+  outline-offset: 5px;
+}
+.score {
+  gap: 24px;
+  font-size: 15px;
+}
+.score > div {
+  gap: 6px;
+}
+.score button {
+  background: #ffffffa6;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+.score button:hover {
+  background: #fff;
+}
+.score svg {
+  height: 17px;
+}
+#hole {
+  padding: 0 7px;
+}
+.score output {
+  font-variant-numeric: tabular-nums;
+}
+.intro {
+  margin: 5vh 0 0 6vw;
+  max-width: 33vw;
+}
+h1 {
+  font-weight: 1000;
+  font-size: min(11.2vw, 17vh);
+  line-height: 0.78;
+  letter-spacing: -0.098em;
+  transform: rotate(-7deg) skewX(-10deg);
+  margin: 0 0 0.37em;
+  color: #ffffef;
+  -webkit-text-stroke: 0.085em #103c73;
+  paint-order: stroke fill;
+  text-shadow:
+    0 0.025em #adcff1,
+    0 0.075em #15488a,
+    0 0.09em #123967,
+    0.01em 0.11em #123967,
+    0 0.16em 0.02em #0352a02b;
+}
+h1 span {
+  display: block;
+  color: #ffe678;
+  margin-left: 0.2em;
+  font-size: 1.2em;
+  text-shadow:
+    0 0.03em #f3aa34,
+    0 0.07em #15488a,
+    0 0.1em #123967,
+    0.01em 0.11em #123967,
+    0 0.17em 0.02em #0352a02b;
+}
+p {
+  font-weight: 660;
+  font-size: clamp(16px, 1.45vw, 23px);
+  line-height: 1.42;
+  max-width: 18em;
+  margin: 0 0 1.2em;
+  letter-spacing: -0.018em;
+  min-height: 2.85em;
+  text-wrap: balance;
+}
+.settings {
+  gap: 24px;
+  margin: 0 0 24px;
+  width: 95%;
+  max-width: 380px;
+}
+label {
+  font-size: 14px;
+  font-weight: 800;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  flex: 1;
+}
+label output {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+input {
+  width: 100%;
+  grid-column: 1/-1;
+  appearance: none;
+  background: transparent;
+  height: 22px;
+  margin: 0;
+}
+input::-webkit-slider-runnable-track {
+  background: linear-gradient(to right, #1468af var(--percent), #fff9 var(--percent));
+  height: 7px;
+  border-radius: 12px;
+}
+input::-webkit-slider-thumb {
+  appearance: none;
+  width: 19px;
+  height: 19px;
+  background: #fff;
+  box-shadow: 0 2px 0 #073765;
+  border: 2px solid #0f4274;
+  border-radius: 50%;
+  margin-top: -6px;
+}
+input::-moz-range-track {
+  background: #fffc;
+  height: 7px;
+  border-radius: 12px;
+}
+input::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  background: white;
+  border: 2px solid #0f4274;
+  border-radius: 100%;
+}
+.start {
+  gap: 18px;
+  border: 3px solid #103c73;
+  box-shadow:
+    0 5px 0 #103c73,
+    inset 0 4px 0 #fff5ae;
+  border-radius: 50px;
+  background: #ffdc54;
+  font-size: clamp(17px, 1.5vw, 24px);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  padding: 13px 28px;
+  min-height: 55px;
+}
+.start:hover {
+  background: #ffe583;
+}
+.start:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #103c73;
+}
+.start svg {
+  width: 1.25em;
+}
+.stage {
+  position: absolute;
+  inset: 12% 1.3vw 2% 38vw;
+}
+canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+.cloud {
+  position: absolute;
+  z-index: -1;
+  opacity: 0.64;
+  width: 20vw;
+}
+.one {
+  left: -8%;
+  top: 16%;
+}
+.two {
+  left: 40%;
+  top: 10%;
+  width: 15vw;
+}
+.three {
+  right: -10%;
+  top: 23%;
+  width: 22vw;
+}
+.four {
+  bottom: -4%;
+  left: -10%;
+  width: 53vw;
+}
+.five {
+  bottom: 4%;
+  right: -16%;
+  width: 46vw;
+}
+.six {
+  bottom: 21%;
+  left: 31%;
+  width: 10vw;
+}
+@media (max-width: 960px) {
+  .score {
+    gap: 16px;
+  }
+  .intro {
+    margin-left: 5vw;
+    max-width: 34vw;
+  }
+  .settings {
+    gap: 14px;
+    width: 100%;
+  }
+}
+@media (max-width: 730px), (max-aspect-ratio: 9/10) {
+  main {
+    display: grid;
+    min-height: max(650px, 100svh);
+    align-items: center;
+    grid-template-rows: auto auto 1fr auto;
+    align-content: stretch;
+  }
+  header {
+    position: static;
+    margin: 20px 5vw 0;
+  }
+  .brand {
+    font-size: 18px;
+    gap: 3px;
+  }
+  .score {
+    font-size: 13px;
+    gap: 12px;
+  }
+  .score button {
+    width: 32px;
+    height: 32px;
+  }
+  .score > div {
+    gap: 2px;
+  }
+  #hole {
+    padding: 0 3px;
+  }
+  .intro {
+    display: contents;
+  }
+  .copy {
+    margin: 24px auto 0;
+    display: grid;
+    justify-items: center;
+    text-align: center;
+  }
+  h1 {
+    font-size: clamp(48px, min(15.5vw, 10svh), 85px);
+    line-height: 0.95;
+    transform: rotate(-5deg) skewX(-10deg);
+    margin: 0 0 0.4em;
+  }
+  h1 span {
+    display: inline;
+    margin: 0;
+    font-size: 1em;
+  }
+  p {
+    margin: 0 auto;
+    max-width: 90vw;
+    font-size: clamp(14px, 3.7vw, 19px);
+    min-height: 2.5em;
+  }
+  .stage {
+    position: relative;
+    inset: auto;
+    align-self: stretch;
+    height: 100%;
+    margin: -1vh 1vw 0;
+    min-height: 290px;
+    grid-row: 3;
+  }
+  .controls {
+    padding: 12px 8vw 28px;
+    display: grid;
+    justify-items: center;
+    grid-row: 4;
+  }
+  .settings {
+    gap: 9vw;
+    margin: 0 0 14px;
+    max-width: 480px;
+  }
+  .start {
+    padding: 10px 30px;
+    min-height: 46px;
+  }
+  .one {
+    left: -18%;
+    width: 48vw;
+    top: 7%;
+  }
+  .two {
+    top: 29%;
+    left: 24%;
+  }
+  .three {
+    width: 40vw;
+  }
+  .four {
+    width: 96vw;
+    left: -44%;
+  }
+  .five {
+    width: 100vw;
+    right: -45%;
+  }
+  .six {
+    left: -7%;
+    width: 30vw;
+    bottom: 29%;
+  }
+}
+@media (max-width: 390px) {
+  .brand {
+    font-size: 16px;
+  }
+  .score {
+    gap: 8px;
+    font-size: 12px;
+  }
+  .score button {
+    width: 30px;
+    height: 30px;
+  }
+}
+@media (max-width: 346px) {
+  .brand svg {
+    display: none;
+  }
+  .score {
+    gap: 5px;
+  }
+}
+</style>
+</head>
+<body>
+<main>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="cloud" viewBox="0 0 300 95">
+        <path fill="#fff" d="M14 87C-7 81 5 58 34 61Q45 23 88 36C106-10 186-10 196 47Q234 23 249 63Q293 54 292 83Q289 90 270 90H42Z"/>
+      </symbol>
+    </defs>
+  </svg>
+  <svg aria-hidden="true" viewBox="0 0 300 95" class="cloud one"><use href="#cloud"/></svg>
+  <svg aria-hidden="true" viewBox="0 0 300 95" class="cloud two"><use href="#cloud"/></svg>
+  <svg aria-hidden="true" viewBox="0 0 300 95" class="cloud three"><use href="#cloud"/></svg>
+  <svg aria-hidden="true" viewBox="0 0 300 95" class="cloud four"><use href="#cloud"/></svg>
+  <svg aria-hidden="true" viewBox="0 0 300 95" class="cloud five"><use href="#cloud"/></svg>
+  <svg aria-hidden="true" viewBox="0 0 300 95" class="cloud six"><use href="#cloud"/></svg>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 54 52" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" aria-hidden="true"><circle cx="24" cy="28" r="21" fill="#fff"/><path d="M2 28C0 2 28-2 40 12Q62 2 48 15L3 29Z" fill="#ff7957"/><path d="M21 26v3M32 23v3M20 37Q30 44 36 32"/></svg>
+      Short Club
+    </div>
+    <div class="score">
+      <div>
+        <button id="prev" aria-label="Previous hole"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <span id="hole">Hole 1/3</span>
+        <button id="next" aria-label="Next hole"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <div>Shots <output id="score">0</output></div>
+      <button id="reset" aria-label="Restart hole"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 1 7"/></svg></button>
+    </div>
+  </header>
+  <section class="intro">
+    <div class="copy">
+      <h1>Pocket <span>Putt!</span></h1>
+      <p aria-live="polite">Pull back from the ball to aim, then let go to putt.</p>
+    </div>
+    <div class="controls">
+      <div class="settings">
+        <label>Aim <output id="angleRead"></output><input type="range" min="-180" max="180" value="-8" id="angle" aria-label="Aim in degrees"></label>
+        <label>Power <output id="powerRead"></output><input type="range" min="5" max="100" value="66" id="power" aria-label="Power in percent"></label>
+      </div>
+      <button id="shoot" class="start">
+        <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M8 24V3L26 9 8 14M13 20c5 .5 8 2 8 4 0 5-19 5-19 0q0-2 2-2"/><circle cx="25" cy="18" r="2" fill="currentColor"/></svg>
+        <span>Take a shot</span>
+      </button>
+    </div>
+  </section>
+  <div class="stage">
+    <canvas role="img" aria-label="A miniature golf island with mint letter bumpers, palm trees, a white ball and a red flag. Aim with the sliders or pull back from the ball."></canvas>
+  </div>
+</main>
+<script>
+'use strict'
+const $ = (s) => document.querySelector(s),
+  canvas = $('canvas'),
+  display = canvas.getContext('2d')
+const aim = $('#angle'),
+  power = $('#power'),
+  shot = $('#shoot'),
+  message = $('p'),
+  guide = message.textContent
+const PI = Math.PI,
+  TAU = Math.PI * 2,
+  clamp = (v, l, h) => Math.min(h, Math.max(l, v))
+const reduce = matchMedia('(prefers-reduced-motion: reduce)')
+const course = [
+  {
+    ball: [74, 259],
+    cup: [512, 191],
+    letters: [120, 120, 120, 120],
+    sand: [362, 316],
+    angle: -8,
+    power: 68,
+  },
+  { ball: [83, 80], cup: [505, 273], letters: [218, 126, 243, 100], sand: [260, 68], angle: 46, power: 54 },
+  {
+    ball: [112, 279],
+    cup: [477, 79],
+    letters: [86, 248, 118, 218],
+    sand: [363, 303],
+    angle: -43,
+    power: 50,
+  },
+]
+const W = 590,
+  H = 380,
+  R = 13
+const letterShapes = [
+  'M0 0V-106H43C107 -106 103 -32 43 -32H33V0ZM33 -77V-60H44C59 -60 59 -77 44 -77Z',
+  'M0 -106H33V-42Q33 -26 45 -26Q57 -26 57 -42V-106H90V-39C90 17 0 17 0 -39Z',
+  'M0 -106H92V-76H62V0H30V-76H0Z',
+  'M0 -106H92V-76H62V0H30V-76H0Z',
+]
+let hole,
+  data,
+  ball,
+  shots,
+  finished,
+  running = false,
+  drag = null,
+  raf
+let ctx = display,
+  scale,
+  offsetX,
+  offsetY,
+  ratio,
+  dimX,
+  dimY
+const staticScene = document.createElement('canvas'),
+  foreground = document.createElement('canvas')
+const project = (x, y, z = 0) => [0.89 * x + 0.68 * y, -0.432 * x + 0.6 * y - z]
+function grad(x, y, x1, y1, ...colors) {
+  const g = ctx.createLinearGradient(x, y, x1, y1)
+  colors.forEach((k, i) => g.addColorStop(i / (colors.length - 1), k))
+  return g
+}
+function round(x, y, r, ...colors) {
+  const g = ctx.createRadialGradient(x, y, 0, x, y, r)
+  colors.forEach((k, i) => g.addColorStop(i / (colors.length - 1), k))
+  return g
+}
+function fill(p, color) {
+  ctx.fillStyle = color
+  if (p) ctx.fill(p, 'evenodd')
+  else ctx.fill()
+}
+function oval(x, y, w, h, color, a = 0) {
+  ctx.beginPath()
+  ctx.ellipse(x, y, w, h, a, 0, TAU)
+  fill(null, color)
+}
+function stroke(path, color, w) {
+  ctx.lineWidth = w
+  ctx.strokeStyle = color
+  ctx.lineCap = 'round'
+  ctx.lineJoin = 'round'
+  ctx.stroke(path)
+}
+function at(x, y, f) {
+  ctx.save()
+  ctx.translate(x, y)
+  f()
+  ctx.restore()
+}
+function ground(f) {
+  ctx.save()
+  ctx.transform(0.89, -0.432, 0.68, 0.6, 0, 0)
+  f()
+  ctx.restore()
+}
+function border(pad) {
+  let path = new Path2D()
+  path.roundRect(-pad, -pad, W + 2 * pad, H + 2 * pad, 65 + pad)
+  return path
+}
+function island() {
+  const levels = [
+    [91, 83, 4, '#92567e', '#582974'],
+    [82, 33, 12, '#e68768', '#ba5272'],
+    [32, 12, 19, '#ffc571', '#fc7f4f'],
+    [11, 4, 21, '#fff69e', '#fdb764'],
+    [3, -6, 21, '#fff8bb', '#ffe578'],
+  ]
+  for (const [below, above, pad, a, b] of levels) {
+    const layer = border(pad),
+      paint = grad(140, 0, 650, 240, a, b)
+    for (let z = below; z >= above; z--) at(0, z, () => ground(() => fill(layer, paint)))
+  }
+  ground(() => {
+    fill(border(15), '#ffb45d')
+    fill(border(9), '#278d67')
+    fill(border(3), '#1a9968')
+    ctx.save()
+    ctx.clip(border(0))
+    ctx.fillStyle = grad(0, 0, W, H, '#bbed60', '#6ad75f', '#5bd07b')
+    ctx.fillRect(0, 0, W, H)
+    ctx.fillStyle = '#edff9242'
+    for (let i = 0; i < 10; i++)
+      for (let j = 0; j < 7; j++) if ((i + j) % 2) ctx.fillRect(i * 59, j * 59, 59, 59)
+    const bunker = new Path2D(
+      'M-79 -9C-68 -40 -38 -16 -12 -29C30 -61 87 -29 76 8C67 39 12 22 -24 34C-67 46 -88 25 -79 -9Z',
+    )
+    at(...data.sand, () => {
+      stroke(bunker, '#9fdf55', 8)
+      stroke(bunker, '#b0a749', 5)
+      fill(bunker, grad(0, -32, 0, 30, '#e4b06a', '#ffdf8a', '#fff9b8'))
+      for (let j = 0; j < 32; j++) oval(Math.sin(j * 3) * 57, Math.cos(j * 1.8) * 16, 2, 1, '#d9a4508a')
+    })
+    for (let j = 0; j < 1250; j++) {
+      const x = (j * 137.7) % W,
+        y = (j * j * 17.57) % H
+      oval(x, y, Math.sin(j) * 1.4 + 2, 0.92, j % 3 ? '#448a2f30' : '#f3fa8f61')
+    }
+    for (const [x, y, r] of [
+      [23, 73, 70],
+      [68, 20, 48],
+      [527, 40, 44],
+      [544, 357, 49],
+      [30, 325, 28],
+    ]) {
+      oval(x, y, r, 22, '#22774455')
+      oval(x, y, r * 0.7, 15, '#2563354e')
+    }
+    data.letters.forEach((y, i) =>
+      at(60 + i * 109, y, () => {
+        const x = i === 0 ? 0 : i === 1 ? 0 : 30
+        ctx.transform(1, 0, -0.31, -0.47, 0, 0)
+        fill(new Path2D(letterShapes[i]), '#00734460')
+      }),
+    )
+    const [x, y] = data.cup
+    oval(x, y, 28, 28, '#f9ffe5')
+    oval(x, y, 23, 23, '#155446')
+    oval(x + 2, y - 2, 20, 20, '#092637')
+    ctx.restore()
+  })
+}
+function plant(x, y, s) {
+  at(...project(x, y), () => {
+    ctx.scale(s, s)
+    const trunk = new Path2D('M-10 0Q-30 -79 8 -141L22 -140Q-6 -76 11 -2Z')
+    fill(trunk, grad(-19, 0, 7, 0, '#8f4750', '#ffae55', '#c16b41'))
+    ctx.save()
+    ctx.clip(trunk)
+    for (let j = 0; j < 12; j++) stroke(new Path2D('M-24 ' + -j * 14 + 'q13 9 48 -4'), '#a15c438f', 3)
+    ctx.restore()
+    at(13, -128, () => {
+      for (let [a, sx, sy] of [
+        [-0.73, -0.9, -0.85],
+        [-1.24, 0.84, 0.79],
+        [-0.04, 0.87, 0.83],
+        [0.38, -1, 0.95],
+        [0.66, 0.77, 0.89],
+        [1.49, 0.53, 0.78],
+      ]) {
+        ctx.save()
+        ctx.rotate(a)
+        ctx.scale(sx, sy)
+        fill(
+          new Path2D('M0 0Q50 -66 106 12L83 5L87 -4L76 4L57 1L53 -12L48 0L30 1L28 -13L21 3Z'),
+          grad(21, -29, 33, 6, '#faff69', '#86df35', '#23b246'),
+        )
+        fill(new Path2D('M0 0Q54 -32 106 12L80 9L78 3L71 9L47 8L45 4L38 11L20 7Z'), '#149f63')
+        ctx.restore()
+      }
+      for (let j = 0; j < 3; j++)
+        oval(-11 + j * 10, j % 2 ? 12 : 4, 8, 9, round(-10 + j * 10, 2, 17, '#ffcf47', '#ce6748'))
+    })
+  })
+}
+function bush(x, y, s) {
+  at(...project(x, y), () => {
+    ctx.scale(s, s)
+    for (const [dx, dy, r] of [
+      [-18, -9, 17],
+      [6, -17, 26],
+      [24, -8, 17],
+      [-10, -4, 14],
+    ]) {
+      oval(dx, dy, r, r, round(dx - 6, dy - 9, r * 1.4, '#daff5d', '#68cd42', '#239954'))
+    }
+    for (let j = 0; j < 5; j++)
+      oval(-18 + Math.sin((j * TAU) / 5) * 7, -22 + Math.cos((j * TAU) / 5) * 7, 5, 5, '#fff8e4')
+    oval(-18, -22, 6, 6, '#ffb931')
+  })
+}
+function letter(i, y) {
+  at(...project(60 + i * 109, y), () => {
+    const shape = new Path2D(letterShapes[i])
+    const side = grad(-10, -125, 43, 0, '#52e8d4', '#16bda9', '#007672')
+    for (let d = -33; d <= 0; d += 0.9) {
+      ctx.save()
+      ctx.translate(0.68 * d, 0.6 * d)
+      ctx.transform(0.89, -0.432, 0, 1, 0, 0)
+      fill(shape, d < -5 ? side : '#007d82')
+      ctx.restore()
+    }
+    ctx.transform(0.89, -0.432, 0, 1, 0, 0)
+    stroke(shape, '#50ceb2', 5)
+    fill(shape, grad(0, -100, 0, 0, '#ebfff5', '#a3ffd7', '#53e8b5'))
+    stroke(shape, '#edfff3', 2.4)
+  })
+}
+function flag() {
+  at(...project(...data.cup), () => {
+    fill(new Path2D('M-3 0V-157H3V0Z'), grad(-3, 0, 3, 0, '#435a75', '#fff', '#abbccc'))
+    const path = new Path2D(
+      'M2 -157Q32 -176 56 -157Q76 -141 94 -151L82 -129L98 -108Q81 -94 54 -111Q26 -127 2 -110Z',
+    )
+    fill(path, grad(0, -120, 96, -130, '#b72244', '#ff5d4c', '#ed274b', '#ff7053'))
+    stroke(new Path2D('M3 -156Q32 -174 56 -155Q76 -139 93 -149'), '#ff9189', 2.7)
+    oval(0, -161, 7, 7, round(-2, -164, 10, '#fff9ba', '#ffba29', '#d26d19'))
+    ctx.fillStyle = 'white'
+    ctx.font = 'italic 900 32px Arial'
+    ctx.fillText(String(hole + 1), 22, -128)
+  })
+}
+function transform() {
+  ctx.setTransform(ratio * scale, 0, 0, ratio * scale, offsetX * ratio, offsetY * ratio)
+}
+function rebuild() {
+  dimX = canvas.clientWidth
+  dimY = canvas.clientHeight
+  ratio = Math.min(2, devicePixelRatio)
+  scale = Math.min(dimX / 819, dimY / 628)
+  offsetX = dimX / 2 - scale * 380
+  offsetY = dimY / 2 - scale * 33
+  for (const layer of [canvas, staticScene, foreground]) {
+    layer.width = Math.round(dimX * ratio)
+    layer.height = Math.round(dimY * ratio)
+  }
+  ctx = staticScene.getContext('2d')
+  transform()
+  island()
+  plant(64, 40, 1.02)
+  plant(129, 13, 0.72)
+  bush(24, 68, 1.1)
+  bush(92, 15, 0.65)
+  bush(460, 17, 1)
+  bush(544, 25, 0.58)
+  bush(30, 325, 0.85)
+  data.letters.forEach((y, i) => letter(i, y))
+  ctx = foreground.getContext('2d')
+  transform()
+  flag()
+  bush(554, 328, 1.24)
+  bush(499, 364, 0.64)
+  render()
+}
+function render() {
+  ctx = display
+  ctx.resetTransform()
+  ctx.clearRect(0, 0, canvas.width, canvas.height)
+  ctx.drawImage(staticScene, 0, 0)
+  transform()
+  if (!running && !finished) {
+    let ghost = launch()
+    for (let j = 0; j < 144; j++) {
+      const done = step(ghost, 1 / 180)
+      if (j % 9 === 0 && j > 6) {
+        let [x, y] = project(ghost.x, ghost.y, 5)
+        const d = 5 - j * 0.013
+        oval(x, y + 2, d, d, '#21673978')
+        oval(x, y, d, d, 'white')
+      }
+      if (done) break
+    }
+  }
+  if (!finished) {
+    const [x, y] = project(ball.x, ball.y)
+    oval(x + 3, y + 3, 19, 10, '#215f5475')
+    oval(x, y - 14, 17, 17, round(x - 6, y - 22, 26, '#ffffff', '#fafafa', '#b0cfe6', '#6d94bf'))
+    for (let j = 0; j < 19; j++) {
+      let a = j * 2.4,
+        d = Math.sqrt(j) * 3.32
+      oval(x + Math.sin(a) * d, y - 14 + Math.cos(a) * d, 1.7, 1.25, '#7395b52f')
+    }
+    if (!running) {
+      ctx.beginPath()
+      ctx.arc(x, y - 14, 27, 0, TAU)
+      ctx.lineWidth = 2
+      ctx.strokeStyle = '#ffffffbb'
+      ctx.stroke()
+    }
+  }
+  ctx.resetTransform()
+  ctx.drawImage(foreground, 0, 0)
+}
+// Pixel-independent physics in course space. Smaller fixed steps prevent tunneling.
+function launch() {
+  const a = (+aim.value * PI) / 180
+  const v = +power.value * 7.15
+  return { x: ball.x, y: ball.y, vx: v * Math.cos(a), vy: v * Math.sin(a) }
+}
+function step(b, dt) {
+  const [hx, hy] = data.cup,
+    [sx, sy] = data.sand
+  const speed = Math.hypot(b.vx, b.vy)
+  if (Math.hypot(b.x - hx, b.y - hy) < 21 && speed < 440) return 'cup'
+  if (speed < 2) return 'stop'
+  const dragForce = ((b.x - sx) / 75) ** 2 + ((b.y - sy) / 32) ** 2 < 1 ? 585 : 244
+  const f = Math.max(0, 1 - (dragForce * dt) / speed)
+  b.vx *= f
+  b.vy *= f
+  b.x += b.vx * dt
+  b.y += b.vy * dt
+  function bounce(nx, ny, d) {
+    b.x += nx * d
+    b.y += ny * d
+    const dot = b.vx * nx + b.vy * ny
+    if (dot < 0) {
+      b.vx -= 1.79 * dot * nx
+      b.vy -= 1.79 * dot * ny
+    }
+  }
+  const ax = clamp(b.x, 65, W - 65),
+    ay = clamp(b.y, 65, H - 65)
+  let dx = ax - b.x,
+    dy = ay - b.y,
+    d = Math.hypot(dx, dy)
+  if (d > 65 - R) bounce(dx / d, dy / d, d - (65 - R))
+  data.letters.forEach((y, i) => {
+    const x = 60 + 109 * i,
+      lo = x + (i >= 2 ? 30 : 0),
+      hi = x + (i === 0 ? 33 : i === 1 ? 90 : 62)
+    dx = b.x - clamp(b.x, lo, hi)
+    dy = b.y - clamp(b.y, y - 33, y)
+    d = Math.hypot(dx, dy)
+    if (d > 0 && d < R) bounce(dx / d, dy / d, R - d)
+  })
+}
+function takeShot() {
+  if (finished) {
+    loadHole(hole + 1)
+    return
+  }
+  if (running) return
+  running = true
+  ball = launch()
+  shots++
+  $('#score').value = shots
+  shot.disabled = aim.disabled = power.disabled = true
+  let time = performance.now(),
+    debt = 0
+  function roll(now) {
+    debt += reduce.matches ? 6 : Math.min(0.06, (now - time) / 1000)
+    time = now
+    while (debt >= 1 / 180 && running) {
+      const result = step(ball, 1 / 180)
+      debt -= 1 / 180
+      if (result) {
+        running = false
+        finished = result === 'cup'
+        shot.disabled = false
+        if (finished) {
+          message.textContent =
+            shots === 1
+              ? 'Hole in one! Ready for another?'
+              : 'In the cup in ' + shots + ' shots! Ready for another?'
+          $('#shoot span').textContent = 'Play another hole'
+        } else {
+          aim.disabled = power.disabled = false
+          const dx = data.cup[0] - ball.x,
+            dy = data.cup[1] - ball.y
+          aim.value = Math.round((Math.atan2(dy, dx) * 180) / PI)
+          power.value = Math.round(Math.sqrt(488 * Math.hypot(dx, dy)) / 7.15)
+          sync()
+        }
+      }
+    }
+    render()
+    if (running) raf = requestAnimationFrame(roll)
+  }
+  raf = requestAnimationFrame(roll)
+}
+function sync() {
+  for (let input of [aim, power]) {
+    input.style.setProperty('--percent', ((input.value - input.min) / (input.max - input.min)) * 100 + '%')
+    $('#' + input.id + 'Read').value = input.value + (input === aim ? '°' : '%')
+  }
+}
+function loadHole(n) {
+  cancelAnimationFrame(raf)
+  hole = (n + course.length) % course.length
+  data = course[hole]
+  running = finished = aim.disabled = power.disabled = shot.disabled = false
+  drag = null
+  ball = { x: data.ball[0], y: data.ball[1] }
+  shots = 0
+  $('#score').value = 0
+  aim.value = data.angle
+  power.value = data.power
+  $('#hole').textContent = 'Hole ' + (hole + 1) + '/' + course.length
+  $('#shoot span').textContent = 'Take a shot'
+  message.textContent = guide
+  sync()
+  rebuild()
+}
+function pointer(e) {
+  const rect = canvas.getBoundingClientRect(),
+    [x, y] = project(ball.x, ball.y, 14)
+  return [e.clientX - rect.left - offsetX - x * scale, e.clientY - rect.top - offsetY - y * scale]
+}
+canvas.onpointerdown = (e) => {
+  if (running || finished || e.button !== 0 || Math.hypot(...pointer(e)) > Math.max(36, 42 * scale)) return
+  drag = [e.clientX, e.clientY]
+  canvas.setPointerCapture(e.pointerId)
+}
+canvas.onpointermove = (e) => {
+  canvas.style.cursor = drag
+    ? 'grabbing'
+    : Math.hypot(...pointer(e)) < Math.max(36, 42 * scale)
+      ? 'grab'
+      : 'default'
+  if (!drag) return
+  const dx = drag[0] - e.clientX,
+    dy = drag[1] - e.clientY
+  aim.value = Math.round((Math.atan2(0.432 * dx + 0.89 * dy, 0.6 * dx - 0.68 * dy) * 180) / PI)
+  power.value = Math.round(clamp(Math.hypot(dx, dy) / (Math.max(0.58, scale) * 1.42), 5, 100))
+  sync()
+  render()
+}
+canvas.onpointerup = (e) => {
+  if (!drag) return
+  const ready = Math.hypot(drag[0] - e.clientX, drag[1] - e.clientY) > 7
+  drag = null
+  canvas.style.cursor = 'default'
+  if (ready) takeShot()
+}
+canvas.onpointercancel = () => {
+  drag = null
+}
+$('#next').onclick = () => loadHole(hole + 1)
+$('#prev').onclick = () => loadHole(hole - 1)
+$('#reset').onclick = () => loadHole(hole)
+shot.onclick = takeShot
+aim.oninput = power.oninput = () => {
+  sync()
+  render()
+}
+loadHole(0)
+new ResizeObserver(rebuild).observe(canvas)
+</script>
+</body>
+</html>

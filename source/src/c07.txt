@@ -1,0 +1,173 @@
+=== meta
+{ dir: 'cards/07-open-to-detail', p: 'od', title: 'Open to Detail', brand: 'Leafhold', style: 'Photo grid that opens', diff: 'advanced', genre: 'modern-minimal',
+  summary: 'A grid of houseplants where the photo you press grows into a full care sheet and flies back.',
+  interaction: 'Press a plant to open its care sheet, step through with the arrows, and close to return it.',
+  fonts: ['Onest:wght@400;500;600'],
+  sig: 'one photograph makes the whole journey from the grid to the sheet and back, so you never lose your place',
+  crit: 'P5 H5 E5 S5 R5 V4 · weakest: V, a growing photo is a known move; here it keeps its shape and lands beside care facts that are true',
+  live: 'Next plant · the sheet goes round the shelf without an end, so neither arrow is ever switched off',
+  doc: {
+    what: 'Build a plant shelf for Leafhold, a fictional houseplant shop. Eight portraits of plants stand in a grid. Pressing one makes its photo grow out of the grid and settle beside a short care sheet. Closing sends the photo back to where it came from.',
+    comp: 'A headline and one sentence at the top left, then a grid of four columns by two rows. Photos are 4:5 with the name underneath. The open sheet covers the screen: the photo on the left at the same 4:5 shape, and on the right the name, one useful sentence, a list of light, water and pets, and the arrows. On phones the grid has two columns and the sheet stacks, with the photo on top.',
+    art: 'A deep leaf green field and pale green-white text. The photos share one warm beige backdrop, so the set looks like one shoot. The sheet is that pale tone with dark green text. Set everything in Onest, 500 for headings with tight spacing. Photos have 6px corners. No shadows and no icons for care facts.',
+    inter: 'On opening, measure the photo in the grid and the one in the sheet, then move the second from the place of the first with `transform`. Both have the same shape, so nothing stretches. It takes just under half a second. The text fades in behind it. Closing plays the same path back. The arrows and arrow keys change the plant inside the open sheet.',
+    acc: 'Use a native `dialog`, so focus stays inside, Escape closes it and focus returns to the plant that is showing. Care facts are a description list. The change of plant is announced. Reduced motion opens and closes at once. With scripting off, every care sheet is printed under its photo.',
+    content: 'Headline: "Plants that forgive you." Eight common houseplants with true, general care advice: light, water and whether it is safe for pets. Credit the photographer.',
+    accept: ['The photo starts and ends exactly on its place in the grid.', 'Closing after stepping to another plant returns to that plant.', 'Escape, the close button and a press outside the sheet all close it.', 'Care facts match the plant in the photo.', 'The sheet fits a phone without sideways scrolling.'] } }
+=== css
+:root {
+  --od-bg: oklch(33% 0.065 152);
+  --od-ink: oklch(96% 0.022 130);
+  --od-soft: oklch(84% 0.04 135);
+  --od-sheet: oklch(95% 0.022 130);
+  --od-dark: oklch(24% 0.05 152);
+  --od-mid: oklch(43% 0.05 152);
+  --od-line: oklch(80% 0.035 140);
+  --od-wait: oklch(75% 0.03 70);
+  --od-focus: var(--od-ink);
+  --od-font: "Onest", "Segoe UI", system-ui, sans-serif;
+}
+
+.od { padding: 64px max(32px, calc((100% - 1320px) / 2)) 32px; }
+.od-title { font-size: clamp(2.5rem, 1.2rem + 4vw, 4.75rem); font-weight: 500; line-height: 1; letter-spacing: -0.055em; overflow-wrap: break-word; }
+.od-lede { margin-top: 12px; color: var(--od-soft); font-size: 1.1875rem; }
+.od-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 20px; margin-top: 40px; list-style: none; }
+.od-card { display: flex; flex-direction: column; }
+.od-pic { display: block; width: 100%; padding: 0; border: 0; border-radius: 6px; background: var(--od-wait); overflow: hidden; cursor: pointer; }
+.od-pic img, .od-photo img { display: block; width: 100%; aspect-ratio: 4 / 5; border-radius: 6px; object-fit: cover; }
+.od-pic img { transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.od-pic:hover { box-shadow: 0 0 0 3px var(--od-focus); }
+.od-pic:active img { transform: scale(1.01); }
+.od-pic[data-away] img { visibility: hidden; }
+.od-card h3 { order: 1; margin-top: 12px; font-size: 1.1875rem; font-weight: 500; letter-spacing: -0.02em; }
+.od-care { order: 2; margin-top: 8px; color: var(--od-soft); }
+.od[data-js] .od-care { display: none; }
+.od-care dt { font-weight: 600; }
+
+.od-sheet { width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; color: var(--od-dark); overflow: hidden auto; }
+.od-sheet::backdrop { background: transparent; }
+.od-body { position: relative; display: grid; grid-template-columns: auto minmax(0, 460px); gap: 72px; align-items: center; justify-content: center; min-height: 100%; padding: 32px; }
+.od-field { position: absolute; inset: 0; background: var(--od-sheet); }
+.od-photo { position: relative; z-index: 1; width: min(calc((100dvh - 64px) * 0.8), 44vw); border-radius: 6px; background: var(--od-wait); }
+.od-text { position: relative; }
+.od-text h3 { font-size: clamp(2.5rem, 1.6rem + 2.4vw, 4rem); font-weight: 500; line-height: 1; letter-spacing: -0.055em; overflow-wrap: break-word; }
+.od-tip { margin-top: 16px; font-size: 1.25rem; line-height: 1.4; }
+.od-facts { margin-top: 32px; border-top: 1px solid var(--od-line); }
+.od-facts > div { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 16px; padding-block: 12px; border-bottom: 1px solid var(--od-line); }
+.od-facts dt { color: var(--od-mid); }
+.od-facts dd { font-weight: 500; }
+.od-nav { display: flex; gap: 8px; margin-top: 32px; }
+.od-arrow, .od-close { display: grid; place-items: center; min-height: 52px; border: 1px solid var(--od-dark); border-radius: 6px; background: transparent; color: inherit; font: 500 1.0625rem/1 var(--od-font); cursor: pointer; }
+.od-arrow { width: 52px; padding: 0; }
+.od-arrow svg { width: 24px; height: 24px; }
+.od-close { padding-inline: 24px; border-color: var(--od-dark); background: var(--od-dark); color: var(--od-sheet); }
+.od-arrow:hover { background: var(--od-dark); color: var(--od-sheet); }
+.od-close:hover { background: var(--od-bg); }
+.od-arrow:active, .od-close:active { transform: scale(0.97); }
+.od-sheet :focus-visible { outline-color: var(--od-dark); }
+.od-credit { margin-top: 40px; color: var(--od-soft); font-size: 0.875rem; }
+.od-credit a { color: inherit; text-underline-offset: 3px; }
+.od-credit a:hover { color: var(--od-ink); }
+
+@media (max-width: 899px) {
+  .od { padding: 40px 16px 24px; }
+  .od-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 12px; margin-top: 24px; }
+  .od-card h3 { font-size: 1.0625rem; }
+  .od-body { grid-template-columns: minmax(0, 1fr); gap: 24px; align-content: start; padding: 16px 16px 32px; }
+  .od-photo { width: min(100%, calc(52dvh * 0.8)); margin-inline: auto; }
+  .od-tip { margin-top: 8px; font-size: 1.0625rem; }
+  .od-facts, .od-nav { margin-top: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .od-pic img { transition: none; }
+  .od-pic:is(:hover, :active) img, .od-arrow:active, .od-close:active { transform: none; }
+}
+=== html
+<section class="od" aria-labelledby="od-title">
+  <h2 class="od-title" id="od-title">Plants that forgive you</h2>
+  <p class="od-lede">Eight that live through holidays, dark corners and good intentions.</p>
+  <ul class="od-grid" data-grid>
+    <li class="od-card"><h3>Bird of paradise</h3><button class="od-pic" type="button" aria-label="Care for bird of paradise">{{img:07-plants:0:900}}</button><dl class="od-care"><div><dt>Good to know</dt><dd>Its big leaves split along the veins on purpose, so do not trim them.</dd></div><div><dt>Light</dt><dd>As much as you have</dd></div><div><dt>Water</dt><dd>When the top of the soil is dry</dd></div><div><dt>Pets</dt><dd>Keep out of reach</dd></div></dl></li>
+    <li class="od-card"><h3>Monstera</h3><button class="od-pic" type="button" aria-label="Care for monstera">{{img:07-plants:1:900}}</button><dl class="od-care"><div><dt>Good to know</dt><dd>Young leaves are whole. The holes come with age and light.</dd></div><div><dt>Light</dt><dd>Bright, out of direct sun</dd></div><div><dt>Water</dt><dd>About once a week in summer</dd></div><div><dt>Pets</dt><dd>Keep out of reach</dd></div></dl></li>
+    <li class="od-card"><h3>Snake plant</h3><button class="od-pic" type="button" aria-label="Care for snake plant">{{img:07-plants:2:900}}</button><dl class="od-care"><div><dt>Good to know</dt><dd>Too much water is the only thing that really upsets it.</dd></div><div><dt>Light</dt><dd>Anything from dim to bright</dd></div><div><dt>Water</dt><dd>Every few weeks, once fully dry</dd></div><div><dt>Pets</dt><dd>Keep out of reach</dd></div></dl></li>
+    <li class="od-card"><h3>ZZ plant</h3><button class="od-pic" type="button" aria-label="Care for ZZ plant">{{img:07-plants:3:900}}</button><dl class="od-care"><div><dt>Good to know</dt><dd>It keeps its own water in thick roots that look like potatoes.</dd></div><div><dt>Light</dt><dd>Copes well with little</dd></div><div><dt>Water</dt><dd>Every few weeks, once fully dry</dd></div><div><dt>Pets</dt><dd>Keep out of reach</dd></div></dl></li>
+    <li class="od-card"><h3>Philodendron Birkin</h3><button class="od-pic" type="button" aria-label="Care for philodendron Birkin">{{img:07-plants:4:900:loading="lazy"}}</button><dl class="od-care"><div><dt>Good to know</dt><dd>No two leaves have the same stripes, and new ones start out paler.</dd></div><div><dt>Light</dt><dd>Bright, out of direct sun</dd></div><div><dt>Water</dt><dd>When the top of the soil is dry</dd></div><div><dt>Pets</dt><dd>Keep out of reach</dd></div></dl></li>
+    <li class="od-card"><h3>Dracaena</h3><button class="od-pic" type="button" aria-label="Care for dracaena">{{img:07-plants:5:900:loading="lazy"}}</button><dl class="od-care"><div><dt>Good to know</dt><dd>Brown tips often come from tap water. Try rain or filtered water.</dd></div><div><dt>Light</dt><dd>Medium, out of direct sun</dd></div><div><dt>Water</dt><dd>When the top half of the soil is dry</dd></div><div><dt>Pets</dt><dd>Keep out of reach</dd></div></dl></li>
+    <li class="od-card"><h3>Bird’s nest fern</h3><button class="od-pic" type="button" aria-label="Care for bird’s nest fern">{{img:07-plants:6:900:loading="lazy"}}</button><dl class="od-care"><div><dt>Good to know</dt><dd>Water around the edge. A wet middle can rot.</dd></div><div><dt>Light</dt><dd>Soft light or shade</dd></div><div><dt>Water</dt><dd>Keep the soil slightly damp</dd></div><div><dt>Pets</dt><dd>Safe for cats and dogs</dd></div></dl></li>
+    <li class="od-card"><h3>Cylindrical snake plant</h3><button class="od-pic" type="button" aria-label="Care for cylindrical snake plant">{{img:07-plants:7:900:loading="lazy"}}</button><dl class="od-care"><div><dt>Good to know</dt><dd>The round leaves store water, a trick from dry parts of Angola.</dd></div><div><dt>Light</dt><dd>Anything from dim to bright</dd></div><div><dt>Water</dt><dd>Every few weeks, once fully dry</dd></div><div><dt>Pets</dt><dd>Keep out of reach</dd></div></dl></li>
+  </ul>
+  <p class="od-credit">{{credit:07-plants}}</p>
+  <dialog class="od-sheet" aria-labelledby="od-name" data-sheet>
+    <div class="od-body" data-body>
+      <div class="od-field" data-field></div>
+      <div class="od-photo" data-photo></div>
+      <div class="od-text" data-text>
+        <h3 id="od-name" aria-live="polite" data-name></h3>
+        <p class="od-tip" data-tip></p>
+        <dl class="od-facts" data-facts></dl>
+        <div class="od-nav">
+          <button class="od-close" type="button" data-close>Back to the shelf</button>
+          <button class="od-arrow" type="button" aria-label="Previous plant" data-step="-1">{{arrow:left}}</button>
+          <button class="od-arrow" type="button" aria-label="Next plant" data-step="1">{{arrow:right}}</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</section>
+=== js
+const cards = $$('.od-card'), pics = $$('.od-pic');
+const sheet = $('[data-sheet]'), photo = $('[data-photo]'), field = $('[data-field]'), text = $('[data-text]');
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+let now = 0, closing = false;
+
+function fill(i) {
+  pics[now].removeAttribute('data-away');
+  now = (i + cards.length) % cards.length;
+  const rows = [...cards[now].querySelectorAll('.od-care > div')];
+  $('[data-name]').textContent = cards[now].querySelector('h3').textContent;
+  $('[data-tip]').textContent = rows[0].querySelector('dd').textContent;
+  $('[data-facts]').replaceChildren(...rows.slice(1).map((r) => r.cloneNode(true)));
+  const img = pics[now].querySelector('img').cloneNode();
+  img.loading = 'eager';
+  photo.replaceChildren(img);
+  pics[now].setAttribute('data-away', '');
+}
+// The photo in the sheet starts from the place of the photo in the grid.
+function fly(back) {
+  if (still.matches) return null;
+  const from = pics[now].getBoundingClientRect(), to = photo.getBoundingClientRect();
+  const start = { transform: `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${from.width / to.width})`, transformOrigin: '0 0' };
+  const end = { transform: 'none', transformOrigin: '0 0' };
+  const time = { duration: 440, easing: 'cubic-bezier(0.3, 0.75, 0.15, 1)', fill: 'both' };
+  const fade = [{ opacity: 0 }, { opacity: 1 }];
+  const all = [photo.animate(back ? [end, start] : [start, end], time), ...[field, text].map((el) => el.animate(back ? [...fade].reverse() : fade, { duration: back ? 260 : 360, fill: 'both' }))];
+  return all[0].finished.then(() => all.forEach((a) => a.cancel()));
+}
+function open(i) {
+  fill(i);
+  sheet.showModal();
+  sheet.scrollTop = 0;
+  fly(false);
+}
+async function close() {
+  if (closing) return;
+  closing = true;
+  pics[now].scrollIntoView({ block: 'nearest' });
+  await fly(true);
+  sheet.close();
+  closing = false;
+}
+sheet.addEventListener('close', () => { pics[now].removeAttribute('data-away'); pics[now].focus({ preventScroll: true }); });
+sheet.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
+sheet.addEventListener('keydown', (e) => {
+  const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+  if (step) { e.preventDefault(); turn(step); }
+});
+function turn(step) {
+  fill(now + step);
+  if (!still.matches) photo.firstChild.animate([{ clipPath: step > 0 ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)' }, { clipPath: 'inset(0)' }], { duration: 360, easing: 'cubic-bezier(0.3, 0.7, 0.1, 1)' });
+}
+pics.forEach((b, i) => b.addEventListener('click', () => open(i)));
+$$('[data-step]').forEach((b) => b.addEventListener('click', () => turn(Number(b.dataset.step))));
+$('[data-close]').addEventListener('click', close);
+$('[data-body]').addEventListener('click', (e) => { if (e.target === e.currentTarget || e.target === field) close(); });

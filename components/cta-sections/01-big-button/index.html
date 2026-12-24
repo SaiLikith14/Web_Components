@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Big Button call to action for Loudroom</title>
+<meta name="description" content="The whole call to action is one giant button that sinks when pressed and stays down once booked.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&amp;family=Geologica:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+/* Hallmark · call to action · custom · component scope · signature: a button as big as the section, with a real edge to sink into */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V4 · weakest: V, one button and one row of times; the depth of the press carries it */
+/* Hallmark · waive 26b · Studio 3 has drums, two amps and a door that shuts · one of the times is always chosen, so the button for the studio never has to be switched off */
+:root {
+  --bu-bg: oklch(93.5% 0.028 25);
+  --bu-ink: oklch(24% 0.06 25);
+  --bu-red: oklch(66% 0.215 32);
+  --bu-edge: oklch(46% 0.165 30);
+  --bu-down: oklch(27% 0.075 25);
+  --bu-paper: oklch(98.5% 0.01 25);
+  --bu-focus: var(--bu-ink);
+  --bu-font: "Geologica", "Segoe UI", sans-serif;
+  --bu-loud: "Dela Gothic One", "Arial Black", sans-serif;
+  --bu-deep: 28px;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body { background: var(--bu-bg); color: var(--bu-ink); font-family: var(--bu-font); -webkit-font-smoothing: antialiased; }
+
+.bu { box-sizing: border-box; min-height: min(100svh, 860px); background: var(--bu-bg); color: var(--bu-ink); font-family: var(--bu-font); font-size: 1.0625rem; line-height: 1.45; }
+.bu *, .bu *::before, .bu *::after { box-sizing: border-box; }
+.bu :where(h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote, fieldset, legend, pre) { margin: 0; padding: 0; border: 0; min-width: 0; }
+.bu :where(h1, h2, h3) { text-wrap: balance; }
+.bu :where(p, li) { text-wrap: pretty; }
+.bu [hidden] { display: none; }
+.bu :focus-visible { outline: 3px solid var(--bu-focus); outline-offset: 3px; }
+
+.bu { display: grid; grid-template-rows: auto 1fr auto; gap: 24px; padding: 32px max(32px, calc((100% - 1560px) / 2)) 20px; }
+.bu-top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 40px; }
+.bu-title { max-width: 16ch; font: 400 clamp(1.75rem, 1.2rem + 1.7vw, 2.75rem)/1.12 var(--bu-loud); letter-spacing: -0.01em; overflow-wrap: break-word; }
+.bu-times { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.bu-times legend { float: left; padding-right: 12px; }
+.bu-times label { position: relative; display: grid; place-items: center; min-width: 88px; min-height: 52px; padding: 0 16px; border: 2px solid var(--bu-ink); border-radius: 16px; font-weight: 600; cursor: pointer; }
+.bu-times label:hover { background: var(--bu-paper); }
+.bu-times input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.bu-times label:has(:checked) { background: var(--bu-ink); color: var(--bu-paper); }
+.bu-times label:has(:focus-visible) { outline: 3px solid var(--bu-focus); outline-offset: 3px; }
+
+.bu-base { position: relative; display: grid; min-height: 340px; padding-bottom: var(--bu-deep); }
+.bu-base::before { content: ""; position: absolute; inset: var(--bu-deep) 0 0; border-radius: 40px; background: var(--bu-edge); }
+.bu-go { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; width: 100%; padding: clamp(20px, 2.6vw, 40px); border: 0; border-radius: 40px; background: var(--bu-red); color: var(--bu-ink); font: 600 clamp(1.125rem, 1rem + 0.5vw, 1.5rem)/1.3 var(--bu-font); text-align: left; cursor: pointer; transition: transform 260ms cubic-bezier(0.2, 0.9, 0.3, 1), background-color 160ms; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.bu-go:hover { transform: translateY(6px); }
+.bu-go:active, .bu-go[data-down] { transform: translateY(var(--bu-deep)); transition-duration: 160ms; }
+.bu-go[data-down] { background: var(--bu-down); color: var(--bu-bg); }
+.bu-go:focus-visible { outline-offset: 6px; }
+.bu-word { display: block; padding-bottom: 0.14em; font: 400 clamp(3rem, 12.6vw, 13rem)/0.92 var(--bu-loud); letter-spacing: -0.035em; }
+.bu-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 32px; min-height: 26px; }
+
+@media (max-width: 699px) {
+  .bu { --bu-deep: 20px; gap: 20px; padding: 24px 16px 20px; }
+  .bu-times { width: 100%; }
+  .bu-times legend { float: none; width: 100%; padding: 0 0 8px; }
+  .bu-times label { flex: 1; min-width: 0; padding: 0 8px; }
+  .bu-base::before, .bu-go { border-radius: 28px; }
+  .bu-word { font-size: clamp(2.75rem, 16.4vw, 6rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bu-go { transition: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="bu" aria-labelledby="bu-title">
+    <div class="bu-top">
+      <h2 class="bu-title" id="bu-title">Your band has a room tonight.</h2>
+      <fieldset class="bu-times">
+        <legend>Start at</legend>
+        <label><input type="radio" name="bu-time" value="7pm" data-price="24" data-say="seven" checked>7pm</label>
+        <label><input type="radio" name="bu-time" value="8.30pm" data-price="24" data-say="half eight">8.30pm</label>
+        <label><input type="radio" name="bu-time" value="10pm" data-price="16" data-say="ten">10pm</label>
+      </fieldset>
+    </div>
+    <div class="bu-base">
+      <button class="bu-go" type="button" data-primary>
+        <span data-line>Book Studio 3 for 7pm, two hours, $24</span>
+        <span class="bu-word" data-word>Make some noise</span>
+      </button>
+    </div>
+    <div class="bu-foot">
+      <p role="status" data-status>Studio 3 has drums, two amps and a door that shuts.</p>
+      <p>Sample room and prices</p>
+    </div>
+  </section>
+</main>
+<script>
+(() => {
+  const root = document.querySelector('.bu');
+  const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
+  root.dataset.js = '';
+
+  const go = $('[data-primary]'), times = $$('input'), about = $('[data-status]').textContent;
+  let down = false;
+
+  function write() {
+    const t = times.find((x) => x.checked);
+    go.toggleAttribute('data-down', down);
+    $('[data-line]').textContent = down ? `Studio 3, ${t.value}. Press again to cancel` : `Book Studio 3 for ${t.value}, two hours, $${t.dataset.price}`;
+    $('[data-word]').textContent = down ? `See you at ${t.dataset.say}` : 'Make some noise';
+  }
+  go.addEventListener('click', () => {
+    down = !down;
+    write();
+    $('[data-status]').textContent = down ? 'Booked. This is a demo, so no room was really taken.' : 'Cancelled. The room is free again.';
+  });
+  times.forEach((t) => t.addEventListener('change', () => {
+    // A new time means a new booking, so the button comes back up.
+    down = false;
+    write();
+    $('[data-status]').textContent = about;
+  }));
+  write();
+})();
+</script>
+</body>
+</html>

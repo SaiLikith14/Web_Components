@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photo Booking call to action for Casa Sal</title>
+<meta name="description" content="A seaside hotel photo with a booking line at its foot that adds up the nights as you choose.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Forum&amp;family=Kumbh+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+/* Hallmark · call to action · custom · component scope · signature: the pool at dusk, with the price of staying there written along its edge */
+/* Hallmark · pre-emit critique: P5 H5 E5 S4 R5 V5 · weakest: S, a full photo is a common opening; the running price along the bottom does the work */
+/* Hallmark · waive 26b · Breakfast is included and the pool opens at seven · a stay always has at least one night, so the button that asks for the stay never needs to be off */
+:root {
+  --ph-bg: oklch(90% 0.035 78);
+  --ph-ink: oklch(23% 0.045 215);
+  --ph-soft: oklch(40% 0.045 215);
+  --ph-lift: oklch(35% 0.065 215);
+  --ph-pale: oklch(97% 0.014 78);
+  --ph-sky: oklch(76% 0.075 210);
+  --ph-line: oklch(74% 0.045 75);
+  --ph-focus: var(--ph-ink);
+  --ph-font: "Kumbh Sans", "Segoe UI", sans-serif;
+  --ph-face: "Forum", Georgia, serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body { background: var(--ph-bg); color: var(--ph-ink); font-family: var(--ph-font); -webkit-font-smoothing: antialiased; }
+
+.ph { box-sizing: border-box; min-height: min(100svh, 1080px); background: var(--ph-bg); color: var(--ph-ink); font-family: var(--ph-font); font-size: 1.0625rem; line-height: 1.45; }
+.ph *, .ph *::before, .ph *::after { box-sizing: border-box; }
+.ph :where(h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote, fieldset, legend, pre) { margin: 0; padding: 0; border: 0; min-width: 0; }
+.ph :where(h1, h2, h3) { text-wrap: balance; }
+.ph :where(p, li) { text-wrap: pretty; }
+.ph [hidden] { display: none; }
+.ph :focus-visible { outline: 3px solid var(--ph-focus); outline-offset: 3px; }
+
+.ph { position: relative; display: grid; grid-template-rows: 1fr auto; }
+.ph-view { position: relative; min-height: 0; background: var(--ph-sky); }
+.ph-view img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.ph-words { position: relative; padding: clamp(20px, 2vw, 40px) max(40px, calc((100% - 1560px) / 2)); }
+.ph-title { max-width: 100%; font: 400 clamp(3rem, 9.4vw, 8.5rem)/0.92 var(--ph-face); letter-spacing: -0.035em; overflow-wrap: break-word; }
+.ph-credit { position: absolute; right: 0; bottom: 0; padding: 0 16px; background: var(--ph-bg); font-size: 0.875rem; }
+.ph-credit a { display: inline-block; padding-block: 8px; color: inherit; }
+
+.ph-band { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; gap: 24px clamp(24px, 3.4vw, 64px); padding: 24px max(40px, calc((100% - 1560px) / 2)); background: var(--ph-bg); }
+.ph-band label, .ph-nights > span { display: block; padding-bottom: 8px; font-weight: 600; }
+.ph-date { min-height: 56px; width: 100%; padding: 0 16px; border: 2px solid var(--ph-ink); border-radius: 4px; background: var(--ph-pale); color: inherit; font: 400 1.0625rem/1 var(--ph-font); }
+.ph-step { display: flex; width: max-content; border: 2px solid var(--ph-ink); border-radius: 4px; background: var(--ph-pale); }
+.ph-step button { width: 48px; height: 52px; border: 0; background: none; color: inherit; font: 600 1.5rem/1 var(--ph-font); cursor: pointer; }
+.ph-step button:hover { background: var(--ph-line); }
+.ph-step button:active { background: var(--ph-sky); }
+.ph-step span { display: grid; place-items: center; width: 40px; font-size: 1.25rem; font-weight: 600; }
+.ph-sum { padding-left: clamp(24px, 3.4vw, 64px); border-left: 2px solid var(--ph-line); }
+.ph-sum b { display: block; font: 400 3.25rem/1 var(--ph-face); letter-spacing: -0.02em; }
+.ph-go { min-height: 64px; padding: 0 32px; border: 0; border-radius: 4px; background: var(--ph-ink); color: var(--ph-pale); font: 600 1.1875rem/1 var(--ph-font); white-space: nowrap; cursor: pointer; }
+.ph-go:hover { background: var(--ph-lift); }
+.ph-go:active { transform: translateY(1px); }
+.ph-say { grid-column: 1 / -1; color: var(--ph-soft); }
+
+@media (max-width: 959px) {
+  .ph-view { min-height: 420px; }
+  .ph-words { padding: 28px 20px; }
+  .ph-band { grid-template-columns: minmax(0, 1fr) auto; gap: 20px 16px; padding: 24px 20px; }
+  .ph-sum { grid-column: 1 / -1; padding: 16px 0 0; border: 0; border-top: 2px solid var(--ph-line); }
+  .ph-go { grid-column: 1 / -1; width: 100%; }
+}
+@media (max-width: 599px) {
+  .ph-title { font-size: clamp(3rem, 14.5vw, 5.5rem); }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="ph" aria-labelledby="ph-title">
+    <div class="ph-view">
+      <img src="https://images.unsplash.com/photo-1604176514792-c6c92dfaaf6a?w=2000&amp;q=80&amp;auto=format&amp;fit=crop" alt="A row of sun chairs beside a pool, with a hillside town and the sea behind" style="object-position:50% 78%">
+      <div class="ph-words">
+        <h2 class="ph-title" id="ph-title">Swim before breakfast.</h2>
+      </div>
+      <p class="ph-credit">Photo by <a href="https://unsplash.com/@betno?utm_source=component_library&amp;utm_medium=referral">Dominik Bednarz</a> on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a></p>
+    </div>
+    <form class="ph-band" data-form>
+      <div>
+        <label for="ph-date">Arriving</label>
+        <input class="ph-date" id="ph-date" type="date" required data-date>
+      </div>
+      <div class="ph-nights" role="group" aria-label="Nights">
+        <span aria-hidden="true">Nights</span>
+        <div class="ph-step">
+          <button type="button" aria-label="One night fewer" data-by="-1">−</button>
+          <span data-nights>3</span>
+          <button type="button" aria-label="One night more" data-by="1">+</button>
+        </div>
+      </div>
+      <p class="ph-sum" aria-live="polite" aria-atomic="true"><b data-sum>$480</b> <span data-leave>for the whole stay</span></p>
+      <button class="ph-go" type="submit" data-primary>Ask for 3 nights</button>
+      <p class="ph-say" role="status" data-say>Breakfast is included and the pool opens at seven. Sample prices: $160 a night for two, $195 on Friday and Saturday.</p>
+    </form>
+  </section>
+</main>
+<script>
+(() => {
+  const root = document.querySelector('.ph');
+  const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
+  root.dataset.js = '';
+
+  const PRICE = 160, WEEKEND = 195; // US dollars for one night
+  const date = $('[data-date]'), say = $('[data-say]');
+  let nights = 3;
+  const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const plus = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+  const first = () => { const [y, m, d] = date.value.split('-').map(Number); return new Date(y, m - 1, d); };
+  const long = (d) => d.toLocaleDateString('en-US', { weekday: 'long', day: 'numeric', month: 'long' });
+
+  date.min = iso(new Date());
+  date.value = iso(plus(new Date(), 14));
+
+  function write() {
+    if (!date.value) return;
+    let sum = 0;
+    for (let i = 0; i < nights; i++) sum += [5, 6].includes(plus(first(), i).getDay()) ? WEEKEND : PRICE;
+    $('[data-nights]').textContent = nights;
+    $('[data-sum]').textContent = `$${sum.toLocaleString('en-US')}`;
+    $('[data-leave]').textContent = `in all, leaving on ${long(plus(first(), nights))}`;
+    $('[data-primary]').textContent = `Ask for ${nights} ${nights > 1 ? 'nights' : 'night'}`;
+  }
+  date.addEventListener('change', write);
+  $$('[data-by]').forEach((b) => b.addEventListener('click', () => {
+    nights = Math.max(1, Math.min(14, nights + Number(b.dataset.by)));
+    write();
+  }));
+  $('[data-form]').addEventListener('submit', (e) => {
+    e.preventDefault();
+    say.textContent = `We would check ${nights} ${nights > 1 ? 'nights' : 'night'} from ${long(first())}. Demo: nothing was sent.`;
+  });
+  write();
+
+  // Photos that drop on a shaky connection get two more tries.
+  const again = (img) => {
+    const n = Number(img.dataset.tries || 0);
+    if (n > 1) return;
+    img.dataset.tries = n + 1;
+    setTimeout(() => { img.src = img.src; }, 600 * (n + 1));
+  };
+  root.addEventListener('error', (e) => { if (e.target.tagName === 'IMG') again(e.target); }, true);
+  root.querySelectorAll('img').forEach((img) => { if (img.complete && !img.naturalWidth && img.src) again(img); });
+})();
+</script>
+</body>
+</html>

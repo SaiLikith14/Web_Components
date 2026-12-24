@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marquee Rows testimonials for Gridline</title>
+<meta name="description" content="A testimonials section with two rows of outlined quote cards drifting in opposite directions around the heading, with a pause control and a static fallback.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · testimonials · custom · component scope · signature: the heading sits between two rows of hairline quote cards drifting in opposite directions, and any card you hover, tap or tab to stops its row in place */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R5 V4 · weakest: V, black and off-white alone can feel flat; the heading is set large between the rows, so the motion frames the type instead of competing with it */
+:root {
+  --mr-black: oklch(16% 0.004 270);
+  --mr-raise: oklch(20% 0.004 270);
+  --mr-paper: oklch(96% 0.006 95);
+  --mr-muted: oklch(74% 0.006 270);
+  --mr-line: oklch(38% 0.005 270);
+  --mr-line-strong: oklch(70% 0.005 270);
+  --mr-font: "Hanken Grotesk", "Segoe UI", system-ui, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--mr-black);
+  color: var(--mr-paper);
+  font-family: var(--mr-font);
+  -webkit-font-smoothing: antialiased;
+}
+
+.mr {
+  padding: 64px 0 80px;
+  background: var(--mr-black);
+  color: var(--mr-paper);
+  font-family: var(--mr-font);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.mr *, .mr *::before, .mr *::after { box-sizing: border-box; }
+.mr :where(h2, p, ul, blockquote, figure) { margin: 0; }
+.mr :where(ul) { padding: 0; list-style: none; }
+.mr :where(h2) { text-wrap: balance; }
+.mr :focus-visible { outline: 2px solid var(--mr-paper); outline-offset: 3px; }
+
+/* Rows: a scrollable strip by default, a drifting marquee once the script runs */
+.mr-row {
+  max-width: 1680px;
+  margin-inline: auto;
+  padding-block: 8px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 24px;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--mr-line) transparent;
+}
+.mr-track {
+  position: relative;
+  display: flex;
+  gap: 16px;
+  width: max-content;
+  padding-inline: 24px;
+}
+.mr-item { display: flex; flex: none; width: 352px; scroll-snap-align: start; }
+.mr[data-anim] .mr-row {
+  overflow: clip;
+  scroll-snap-type: none;
+  mask-image: linear-gradient(to right, transparent, var(--mr-black) 64px, var(--mr-black) calc(100% - 64px), transparent);
+}
+.mr[data-anim] .mr-track { padding-inline: 0; will-change: transform; }
+
+.mr-card {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: 24px;
+  width: 100%;
+  padding: 24px;
+  border: 1px solid var(--mr-line);
+  border-radius: 6px;
+  background: var(--mr-black);
+  color: var(--mr-paper);
+  transition: border-color 160ms ease;
+}
+.mr-card:hover { border-color: var(--mr-line-strong); }
+.mr-card:focus-visible { border-color: var(--mr-paper); outline-offset: 2px; }
+.mr-quote { font-size: 1.0625rem; line-height: 1.5; }
+.mr-who { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 0 12px; align-items: center; }
+.mr-mono {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--mr-line-strong);
+  border-radius: 4px;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+.mr-name { display: block; font-weight: 700; line-height: 1.3; }
+.mr-role { display: block; color: var(--mr-muted); font-size: 0.875rem; line-height: 1.35; }
+
+/* Heading block between the rows */
+.mr-mid {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding-inline: 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  gap: 24px 64px;
+  align-items: end;
+}
+.mr-head { container-type: inline-size; min-width: 0; }
+.mr-title {
+  font-size: min(clamp(2.5rem, 1.4rem + 4vw, 5.5rem), 15cqi);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+.mr-side { display: grid; gap: 16px; justify-items: start; }
+.mr-sample { color: var(--mr-muted); font-size: 0.9375rem; max-width: 40ch; }
+.mr-static-hint { color: var(--mr-muted); font-size: 0.875rem; }
+.mr[data-anim] .mr-static-hint { display: none; }
+
+.mr-pause {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0 20px 0 16px;
+  border: 1px solid var(--mr-line-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--mr-paper);
+  font: 500 0.9375rem/1 var(--mr-font);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.mr:not([data-js]) .mr-pause, .mr[data-js]:not([data-anim]) .mr-pause { display: none; }
+.mr-pause:hover { background: var(--mr-raise); border-color: var(--mr-paper); }
+.mr-pause:active { transform: translateY(1px); }
+.mr-pause:disabled { color: var(--mr-muted); cursor: not-allowed; }
+.mr-pause svg { width: 16px; height: 16px; }
+.mr-pause .mr-i-play { display: none; }
+.mr-pause[data-paused] .mr-i-play { display: block; }
+.mr-pause[data-paused] .mr-i-pause { display: none; }
+
+.mr-sr {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+@media (max-width: 899px) {
+  .mr-mid { grid-template-columns: minmax(0, 1fr); align-items: start; }
+}
+@media (max-width: 599px) {
+  .mr { padding: 48px 0 64px; }
+  .mr-mid { margin: 32px auto; padding-inline: 16px; }
+  .mr-track { padding-inline: 16px; gap: 12px; }
+  .mr-row { scroll-padding-inline: 16px; }
+  .mr-item { width: 288px; }
+  .mr-card { padding: 20px; }
+  .mr-quote { font-size: 1rem; }
+  .mr[data-anim] .mr-row {
+    mask-image: linear-gradient(to right, transparent, var(--mr-black) 24px, var(--mr-black) calc(100% - 24px), transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mr-card { transition: none; }
+  .mr-pause:active { transform: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="mr" aria-labelledby="mr-title">
+    <div class="mr-row" data-mr-row role="group" aria-label="Quotes, first row">
+      <ul class="mr-track" role="list">
+        <li class="mr-item">
+          <figure class="mr-card" tabindex="0">
+            <blockquote class="mr-quote"><p>“Our button had fourteen variants in the design file and nine in code. Seeing them side by side ended a two-year argument in one meeting.”</p></blockquote>
+            <figcaption class="mr-who"><span class="mr-mono" aria-hidden="true">LB</span><span><span class="mr-name">Leah Brandt</span><span class="mr-role">Design systems lead, Osprey Mutual</span></span></figcaption>
+          </figure>
+        </li>
+        <li class="mr-item">
+          <figure class="mr-card" tabindex="0">
+            <blockquote class="mr-quote"><p>“I renamed a colour token on Tuesday and every app had it by lunch. Nobody opened a ticket. Nobody even noticed, which is the point.”</p></blockquote>
+            <figcaption class="mr-who"><span class="mr-mono" aria-hidden="true">KM</span><span><span class="mr-name">Kofi Mensah</span><span class="mr-role">Front-end engineer, Tallgrass Health</span></span></figcaption>
+          </figure>
+        </li>
+        <li class="mr-item">
+          <figure class="mr-card" tabindex="0">
+            <blockquote class="mr-quote"><p>“The changelog reads like a person wrote it. Our product managers actually read it now, and I did not see that coming.”</p></blockquote>
+            <figcaption class="mr-who"><span class="mr-mono" aria-hidden="true">SI</span><span><span class="mr-name">Sana Iqbal</span><span class="mr-role">Product designer, Lumenfold</span></span></figcaption>
+          </figure>
+        </li>
+        <li class="mr-item">
+          <figure class="mr-card" tabindex="0">
+            <blockquote class="mr-quote"><p>“Docs used to rot the day we shipped. Now the examples are the real components, so they can’t drift away from the code.”</p></blockquote>
+            <figcaption class="mr-who"><span class="mr-mono" aria-hidden="true">MR</span><span><span class="mr-name">Mateo Ruiz</span><span class="mr-role">Staff engineer, Northpine Travel</span></span></figcaption>
+          </figure>
+        </li>
+        <li class="mr-item">
+          <figure class="mr-card" tabindex="0">
+            <blockquote class="mr-quote"><p>“A contractor joined on Thursday and shipped a correct modal on Friday, spacing and focus order included. I checked twice.”</p></blockquote>
+            <figcaption class="mr-who"><span class="mr-mono" aria-hidden="true">HV</span><span><span class="mr-name">Hanna Virtanen</span><span class="mr-role">Head of design, Brightwater Studio</span></span></figcaption>
+          </figure>
+        </li>
+      </ul>
+    </div>
+
+    <div class="mr-mid">
+      <div class="mr-head">
+        <h2 class="mr-title" id="mr-title">Overheard in design reviews</h2>
+      </div>
+      <div class="mr-side">
+        <p class="mr-sample">Sample quotes for a fictional brand.</p>
+        <p class="mr-static-hint">Scroll each row sideways to read every quote.</p>
+        <button class="mr-pause" type="button" data-mr-pause>
+          <svg class="mr-i-pause" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 3v10M11.5 3v10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+          <svg class="mr-i-play" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 3.2v9.6L13 8z" fill="currentColor"/></svg>
+          <span data-mr-pause-label>Pause motion</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mr-row" data-mr-row role="group" aria-label="Quotes, second row">
+      <ul class="mr-track" role="list">
+        <li class="mr-item">
+          <figure class="mr-card" tabindex="0">
+            <blockquote class="mr-quote"><p>“Dark mode was a quarter-long project at my last job. Here it took an afternoon and one slightly long code review.”</p></blockquote>
+            <figcaption class="mr-who"><span class="mr-mono" aria-hidden="true">DP</span><span><span class="mr-name">Dev Patel</span><span class="mr-role">iOS engineer, Fieldstone Insurance</span></span></figcaption>
+          </figure>
+        </li>
+        <li class="mr-item">
+          <figure class="mr-card" tabindex="0">
+            <blockquote class="mr-quote"><p>“Contrast checks run on every token change, so I’m no longer the person who says ‘contrast’ in every single review.”</p></blockquote>
+            <figcaption class="mr-who"><span class="mr-mono" aria-hidden="true">CM</span><span><span class="mr-name">Chloé Martin</span><span class="mr-role">Accessibility specialist, Parcelo</span></span></figcaption>
+          </figure>
+        </li>
+        <li class="mr-item">
+          <figure class="mr-card" tabindex="0">
+            <blockquote class="mr-quote"><p>“At last, one place where ‘primary blue’ means the same thing to marketing and to engineering.”</p></blockquote>
+            <figcaption class="mr-who"><span class="mr-mono" aria-hidden="true">RA</span><span><span class="mr-name">Ruth Adeyemi</span><span class="mr-role">Brand designer, Copperline Media</span></span></figcaption>
+          </figure>
+        </li>
+        <li class="mr-item">
+          <figure class="mr-card" tabindex="0">
+            <blockquote class="mr-quote"><p>“I was sceptical of yet another tool. Three sprints in, it’s the one tab I keep pinned.”</p></blockquote>
+            <figcaption class="mr-who"><span class="mr-mono" aria-hidden="true">TH</span><span><span class="mr-name">Tom Hargreaves</span><span class="mr-role">Engineering manager, Wexford Logistics</span></span></figcaption>
+          </figure>
+        </li>
+        <li class="mr-item">
+          <figure class="mr-card" tabindex="0">
+            <blockquote class="mr-quote"><p>“Our audit turned up forty-two greys. We agreed on seven in a single workshop, and nobody left the room upset.”</p></blockquote>
+            <figcaption class="mr-who"><span class="mr-mono" aria-hidden="true">AR</span><span><span class="mr-name">Ana Sofía Reyes</span><span class="mr-role">UI designer, Mesa Freight</span></span></figcaption>
+          </figure>
+        </li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const root = document.querySelector('.mr');
+  if (!root) return;
+  root.setAttribute('data-js', '');
+
+  const pauseBtn = root.querySelector('[data-mr-pause]');
+  const pauseLabel = root.querySelector('[data-mr-pause-label]');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const rows = Array.from(root.querySelectorAll('[data-mr-row]')).map((row, i) => ({
+    row,
+    track: row.querySelector('.mr-track'),
+    dir: i % 2 ? 'reverse' : 'normal',
+    speed: i % 2 ? 30 : 36, // pixels per second
+    anim: null,
+    hover: false,
+    focus: false,
+    L: 0,
+    D: 1,
+  }));
+  let paused = false;
+
+  // Where the row sits now, as a translateX in pixels (0 to -L).
+  const offsetOf = (r) => {
+    const p = ((r.anim.currentTime || 0) % r.D) / r.D;
+    return r.dir === 'reverse' ? -(1 - p) * r.L : -p * r.L;
+  };
+  const seek = (r, t) => {
+    const p = r.dir === 'reverse' ? 1 + t / r.L : -t / r.L;
+    r.anim.currentTime = Math.min(Math.max(p, 0), 0.9999) * r.D;
+  };
+
+  const update = (r) => {
+    if (!r.anim) return;
+    if (paused || r.hover || r.focus) r.anim.pause();
+    else r.anim.play();
+  };
+
+  const measure = (r) => {
+    const first = r.track.querySelector('.mr-item');
+    const clone = r.track.querySelector('[data-mr-clone]');
+    if (!first || !clone) return;
+    const keep = r.anim ? offsetOf(r) : 0;
+    r.L = clone.offsetLeft - first.offsetLeft;
+    r.D = (r.L / r.speed) * 1000;
+    if (r.anim) r.anim.cancel();
+    r.anim = r.track.animate(
+      [{ transform: 'translateX(0px)' }, { transform: 'translateX(' + -r.L + 'px)' }],
+      { duration: r.D, iterations: Infinity, direction: r.dir, easing: 'linear' }
+    );
+    seek(r, Math.max(keep, -r.L + 1));
+    update(r);
+  };
+
+  const build = (r) => {
+    const originals = Array.from(r.track.children);
+    originals.forEach((li) => {
+      const copy = li.cloneNode(true);
+      copy.setAttribute('data-mr-clone', '');
+      copy.setAttribute('aria-hidden', 'true');
+      copy.inert = true;
+      copy.querySelectorAll('[tabindex]').forEach((el) => { el.tabIndex = -1; });
+      r.track.append(copy);
+    });
+    measure(r);
+  };
+
+  const teardown = (r) => {
+    if (r.anim) r.anim.cancel();
+    r.anim = null;
+    r.track.querySelectorAll('[data-mr-clone]').forEach((el) => el.remove());
+  };
+
+  // Bring a focused card fully into view, then hold the row there.
+  const reveal = (r, item) => {
+    if (!r.anim || !item) return;
+    const t = offsetOf(r);
+    const o = item.offsetLeft;
+    const w = item.offsetWidth;
+    const vw = r.row.clientWidth;
+    const pad = Math.max(0, Math.min(72, (vw - w) / 2));
+    if (o + t >= pad && o + t + w <= vw - pad) return;
+    seek(r, Math.min(0, pad - o));
+  };
+
+  const setMode = () => {
+    const animate = !reduce.matches && typeof Element.prototype.animate === 'function';
+    rows.forEach((r) => { teardown(r); r.row.scrollLeft = 0; });
+    if (animate) {
+      root.setAttribute('data-anim', '');
+      rows.forEach(build);
+    } else {
+      root.removeAttribute('data-anim');
+    }
+  };
+
+  rows.forEach((r) => {
+    r.row.addEventListener('mouseenter', () => { r.hover = true; update(r); });
+    r.row.addEventListener('mouseleave', () => { r.hover = false; update(r); });
+    r.track.addEventListener('focusin', (e) => {
+      r.focus = true;
+      update(r);
+      reveal(r, e.target.closest('.mr-item'));
+    });
+    r.track.addEventListener('focusout', (e) => {
+      if (r.track.contains(e.relatedTarget)) return;
+      r.focus = false;
+      update(r);
+    });
+  });
+
+  pauseBtn.addEventListener('click', () => {
+    paused = !paused;
+    pauseBtn.toggleAttribute('data-paused', paused);
+    pauseLabel.textContent = paused ? 'Play motion' : 'Pause motion';
+    rows.forEach(update);
+  });
+
+  let resizeTimer = 0;
+  window.addEventListener('resize', () => {
+    window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(() => rows.forEach((r) => { if (r.anim) measure(r); }), 200);
+  });
+  if (reduce.addEventListener) reduce.addEventListener('change', setMode);
+
+  setMode();
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => rows.forEach((r) => { if (r.anim) measure(r); }));
+  }
+})();
+</script>
+</body>
+</html>

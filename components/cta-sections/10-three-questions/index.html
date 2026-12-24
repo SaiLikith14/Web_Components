@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three Questions call to action for Tallyho</title>
+<meta name="description" content="An accountant asks three yes or no questions and says honestly whether you need one.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vollkorn:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+/* Hallmark · call to action · custom · component scope · signature: a verdict that can say "No. Keep your money." */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V4 · weakest: V, two flat halves; the size and frankness of the verdict carry the page */
+/* Hallmark · waive 26b · Answer three questions and we will tell you honestly · every state of the questions has its own next step, so the button always does something */
+:root {
+  --tq-bg: oklch(29% 0.055 205);
+  --tq-ink: oklch(91% 0.058 68);
+  --tq-line: oklch(47% 0.055 205);
+  --tq-over: oklch(38% 0.06 205);
+  --tq-warm: oklch(85% 0.08 66);
+  --tq-focus: var(--tq-ink);
+  --tq-font: "Vollkorn", Georgia, serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body { background: var(--tq-bg); color: var(--tq-ink); font-family: var(--tq-font); -webkit-font-smoothing: antialiased; }
+
+.tq { box-sizing: border-box; min-height: min(100svh, 860px); background: var(--tq-bg); color: var(--tq-ink); font-family: var(--tq-font); font-size: 1.0625rem; line-height: 1.45; }
+.tq *, .tq *::before, .tq *::after { box-sizing: border-box; }
+.tq :where(h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote, fieldset, legend, pre) { margin: 0; padding: 0; border: 0; min-width: 0; }
+.tq :where(h1, h2, h3) { text-wrap: balance; }
+.tq :where(p, li) { text-wrap: pretty; }
+.tq [hidden] { display: none; }
+.tq :focus-visible { outline: 3px solid var(--tq-focus); outline-offset: 3px; }
+
+.tq { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); font-size: 1.125rem; }
+.tq-ask { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; padding: 44px 48px 24px max(44px, calc((100vi - 1560px) / 2)); }
+.tq-title, .tq-verdict { font-size: clamp(3rem, 0.5rem + 5.9vw, 7rem); font-weight: 700; line-height: 0.96; letter-spacing: -0.04em; overflow-wrap: break-word; }
+.tq-title { max-width: 9ch; }
+.tq-row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 24px; padding: 12px 0; border-top: 2px solid var(--tq-line); }
+.tq-row legend { float: left; padding: 8px 0; font-size: clamp(1.25rem, 1rem + 0.7vw, 1.625rem); font-weight: 500; line-height: 1.2; text-wrap: balance; }
+.tq-pick { display: flex; gap: 4px; }
+.tq-pick label { position: relative; display: grid; place-items: center; min-width: 68px; min-height: 52px; font-size: 1.375rem; font-weight: 500; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; cursor: pointer; }
+.tq-pick label:hover { background: var(--tq-over); }
+.tq-pick label:has(:checked) { background: var(--tq-ink); color: var(--tq-bg); text-decoration: none; }
+.tq-pick label:has(:focus-visible) { outline: 3px solid var(--tq-focus); outline-offset: 3px; }
+.tq-pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+
+.tq-say { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; padding: 44px max(44px, calc((100vi - 1560px) / 2)) 40px 48px; background: var(--tq-warm); color: var(--tq-bg); }
+.tq-why { max-width: 32ch; margin-top: 24px; font-size: 1.5rem; line-height: 1.32; }
+.tq-go { display: block; width: 100%; min-height: 76px; padding: 0 28px; border: 0; background: var(--tq-bg); color: var(--tq-ink); font: 700 1.5rem/1 var(--tq-font); white-space: nowrap; cursor: pointer; }
+.tq-go:hover { background: var(--tq-over); }
+.tq-go:active { transform: translateY(1px); }
+.tq-go:focus-visible { outline-color: var(--tq-bg); }
+.tq-done { min-height: 28px; margin-top: 12px; }
+
+@media (max-width: 899px) {
+  .tq { grid-template-columns: minmax(0, 1fr); }
+  .tq-ask, .tq-say { gap: 28px; padding: 32px 20px 24px; }
+  .tq-title, .tq-verdict { font-size: clamp(2.75rem, 13vw, 5rem); }
+  .tq-why { margin-top: 16px; font-size: 1.25rem; }
+}
+@media (max-width: 479px) {
+  .tq-row { gap: 8px; }
+  .tq-row legend { font-size: 1.1875rem; }
+  .tq-pick label { min-width: 52px; font-size: 1.25rem; }
+  .tq-go { min-height: 64px; font-size: 1.25rem; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="tq" aria-labelledby="tq-title">
+    <div class="tq-ask">
+      <h2 class="tq-title" id="tq-title">Do you need an accountant?</h2>
+      <div data-questions>
+        <fieldset class="tq-row" data-why="you pay other people">
+          <legend>Do you pay anyone besides yourself?</legend>
+          <div class="tq-pick"><label><input type="radio" name="tq-1" value="yes">Yes</label><label><input type="radio" name="tq-1" value="no">No</label></div>
+        </fieldset>
+        <fieldset class="tq-row" data-why="you sell abroad">
+          <legend>Do you sell to other countries?</legend>
+          <div class="tq-pick"><label><input type="radio" name="tq-2" value="yes">Yes</label><label><input type="radio" name="tq-2" value="no">No</label></div>
+        </fieldset>
+        <fieldset class="tq-row" data-why="your weekends are worth more than our fee">
+          <legend>Did your last tax return ruin a weekend?</legend>
+          <div class="tq-pick"><label><input type="radio" name="tq-3" value="yes">Yes</label><label><input type="radio" name="tq-3" value="no">No</label></div>
+        </fieldset>
+      </div>
+    </div>
+    <div class="tq-say">
+      <div aria-live="polite" aria-atomic="true">
+        <p class="tq-verdict" data-verdict>We can tell you.</p>
+        <p class="tq-why" data-reason>Answer three questions and we will tell you honestly, even if the answer is no.</p>
+      </div>
+      <div>
+        <button class="tq-go" type="button" data-primary>Talk to Tallyho</button>
+        <p class="tq-done" role="status" data-done>A fictional firm, for this demo.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+(() => {
+  const root = document.querySelector('.tq');
+  const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
+  root.dataset.js = '';
+
+  const go = $('[data-primary]'), done = $('[data-done]'), rows = $$('.tq-row');
+  const list = (a) => (a.length > 1 ? `${a.slice(0, -1).join(', ')} and ${a.at(-1)}` : a[0]);
+
+  function judge() {
+    const picked = rows.map((r) => r.querySelector(':checked')?.value), left = picked.filter((x) => !x).length;
+    const why = rows.filter((_, i) => picked[i] === 'yes').map((r) => r.dataset.why);
+    let verdict, reason, button = 'Talk to Tallyho';
+    if (left) {
+      verdict = ['', 'One to go.', 'Two to go.', 'We can tell you.'][left];
+      reason = 'Answer three questions and we will tell you honestly, even if the answer is no.';
+    } else if (!why.length) {
+      verdict = 'No. Keep your money.';
+      reason = 'A small, simple business can do its own books. Our checklist shows what to save and when to send it.';
+      button = 'Get the free checklist';
+    } else if (why.length === 1) {
+      verdict = 'Maybe. Let us talk once.';
+      reason = `Because ${why[0]}, one call could save you a mistake. After that you may be fine alone.`;
+      button = 'Book one free call';
+    } else {
+      verdict = 'Yes. You do.';
+      reason = `Because ${list(why)}. That is exactly the work we take off people.`;
+      button = 'Start with Tallyho';
+    }
+    $('[data-verdict]').textContent = verdict;
+    $('[data-reason]').textContent = reason;
+    go.textContent = button;
+    done.textContent = 'A fictional firm, for this demo.';
+  }
+  $('[data-questions]').addEventListener('change', judge);
+  go.addEventListener('click', () => { done.textContent = 'Thank you. This is a demo, so nothing was sent.'; });
+  judge();
+})();
+</script>
+</body>
+</html>

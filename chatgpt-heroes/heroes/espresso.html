@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Espresso Pull · Caffè Tempo</title>
+<style>
+@font-face {
+  font-family: DM;
+  src: url('../assets/dm.woff2');
+  font-weight: 100 1000;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #8f0006;
+  color: #fff0d8;
+  font:
+    500 16px DM,
+    Arial,
+    sans-serif;
+}
+button,
+input {
+  color: inherit;
+  accent-color: #9c0709;
+  font: inherit;
+}
+button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #1b8db6;
+  outline-offset: 3px;
+}
+main {
+  display: grid;
+  grid-template-columns: 30% 40% 30%;
+  align-items: center;
+  min-height: max(570px, 100svh);
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 49% 42%, #c30207, #730003);
+}
+header,
+footer {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1;
+}
+header {
+  top: 5%;
+  font-weight: 600;
+}
+footer {
+  bottom: 5%;
+  font-size: 14px;
+}
+.brand {
+  font: bold italic clamp(22px, 2.45vw, 44px)/1 Georgia;
+  letter-spacing: -0.07em;
+}
+header button {
+  border: 1px solid #fff6;
+  border-radius: 40px;
+  padding: 10px 18px;
+  font-size: 14px;
+}
+header button:hover {
+  background: #fff2;
+}
+.intro {
+  margin-left: 13%;
+  z-index: 1;
+  pointer-events: none;
+}
+.intro p {
+  font-size: clamp(15px, 1.24vw, 23px);
+  max-width: 19em;
+  line-height: 1.45;
+  margin: 24px 0 0;
+  font-weight: 460;
+  text-wrap: balance;
+}
+h1 {
+  margin: 0;
+  font:
+    1000 min(8.65vw, 17vh)/0.85 DM,
+    Arial,
+    sans-serif;
+  letter-spacing: -0.084em;
+  transform: scaleX(0.77);
+  transform-origin: left center;
+  width: max-content;
+}
+.basket {
+  position: relative;
+  width: 151%;
+  margin-left: -21%;
+  aspect-ratio: 1122/1402;
+  align-self: center;
+  max-width: 137vh;
+  justify-self: center;
+  transform: translateX(8%);
+}
+.basket img {
+  width: 100%;
+  display: block;
+  mask-image: linear-gradient(90deg, transparent, #000 21%, #000 78%, transparent);
+}
+.clock {
+  position: absolute;
+  left: 48.7%;
+  top: 42%;
+  transform: translate(-50%, -50%);
+  width: 54%;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  border-radius: 50%;
+  background: #2008005e;
+  text-shadow: 1px 2px 12px #350b00;
+}
+.clock svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+#needle {
+  stroke: #ffdd7a;
+  stroke-dasharray: 0 100;
+}
+#seconds {
+  font-weight: 720;
+  font-size: min(7.2vw, 14vh);
+  letter-spacing: -0.07em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.12;
+}
+.clock small {
+  font-size: clamp(12px, 1.3vw, 21px);
+}
+.panel {
+  position: relative;
+  background: #fff1d2;
+  color: #442411;
+  border-radius: 6px;
+  padding: clamp(20px, 2.2vw, 42px);
+  margin: 0 13% 0 0;
+  box-shadow: 0 14px 34px #31000043;
+  transform: rotate(1.5deg);
+}
+.panel h2 {
+  font: 700 italic clamp(28px, 2.7vw, 45px) Georgia;
+  letter-spacing: -0.065em;
+  margin: 0 0 2vh;
+  color: #8f0006;
+}
+.row,
+.meter,
+.settings {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.row,
+.meter {
+  padding: 12px 0;
+  border-top: 1px dashed #44241150;
+}
+.row input {
+  width: 100%;
+  min-width: 0;
+  cursor: pointer;
+  margin: 0;
+}
+.meter span {
+  font-size: 14px;
+}
+strong {
+  font-weight: 740;
+  white-space: nowrap;
+}
+#taste {
+  margin: 0 0 15px;
+  font-size: 14px;
+  min-height: 3.9em;
+  line-height: 1.35;
+}
+#brew {
+  padding: 15px 9px;
+  background: #97050c;
+  color: #fff6df;
+  font-weight: 720;
+  width: 100%;
+  border-radius: 5px;
+}
+#brew:hover {
+  background: #6a0108;
+}
+.settings {
+  margin-top: 14px;
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+.settings label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.settings button {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.ticks {
+  height: 14px;
+  width: 11%;
+  background: repeating-linear-gradient(90deg, #fff0d8 0 2px, transparent 2px 6px);
+}
+dialog {
+  background: #fff3d8;
+  color: #602104;
+  width: min(430px, 93vw);
+  border: none;
+  border-radius: 8px;
+  padding: 26px;
+  font-size: 16px;
+  line-height: 1.55;
+}
+dialog h2 {
+  letter-spacing: -0.04em;
+  margin-top: 0;
+}
+dialog::backdrop {
+  background: #2000009c;
+}
+dialog button {
+  padding: 9px 16px;
+  border: 1px solid;
+  border-radius: 5px;
+}
+@media (min-width: 901px) {
+  .basket {
+    position: absolute;
+    left: 50%;
+    width: min(62vw, 111vh);
+    height: 100%;
+    margin: 0;
+    transform: translateX(-50%);
+    display: grid;
+    align-items: center;
+  }
+  .basket .inner {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-42%);
+    width: 100%;
+  }
+  .panel {
+    grid-column: 3;
+  }
+}
+@media (max-width: 900px) {
+  main {
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+    padding: 72px 5% 18px;
+  }
+  header {
+    top: 20px;
+    left: 5%;
+    right: 5%;
+  }
+  .intro {
+    margin: 18px auto 0;
+    text-align: center;
+    width: 100%;
+  }
+  h1 {
+    font-size: clamp(45px, 11vw, 78px);
+    transform: none;
+    width: auto;
+    word-spacing: 0.1em;
+  }
+  h1 br {
+    display: none;
+  }
+  .intro p {
+    font-size: 14px;
+    margin: 14px auto 0;
+    max-width: 29em;
+  }
+  .basket {
+    width: min(108%, 500px);
+    aspect-ratio: 1.45;
+    margin: 0 auto;
+    transform: none;
+  }
+  .basket .inner {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-42%);
+    width: 100%;
+    mask-image: linear-gradient(transparent 14%, #000 24%, #000 60%, transparent 74%);
+  }
+  #seconds {
+    font-size: clamp(47px, 13vw, 72px);
+  }
+  .panel {
+    width: min(100%, 450px);
+    margin: 0 auto;
+    transform: none;
+    padding: 18px 22px;
+  }
+  .panel h2 {
+    font-size: 26px;
+    margin: 0 0 10px;
+  }
+  .row,
+  .meter {
+    padding: 9px 0;
+  }
+  #taste {
+    min-height: 2.7em;
+    margin-bottom: 10px;
+  }
+  footer {
+    display: none;
+  }
+}
+@media (max-width: 370px) {
+  header button {
+    font-size: 12px;
+    padding: 9px 12px;
+  }
+  .panel {
+    padding: 17px;
+  }
+  .settings {
+    font-size: 12px;
+  }
+  .row {
+    gap: 7px;
+  }
+}
+</style></head><body><main>
+<header><div class="brand">Caffè Tempo</div><button id="guide">Brew guide +</button></header>
+<div class="intro"><h1>Double <br>shot.</h1><p>One house roast. A few seconds between bright, sweet and bold.</p></div>
+<div class="basket"><div class="inner"><img src="../assets/espresso.webp" alt="Freshly ground coffee in a steel portafilter"><div class="clock">
+<svg viewBox="0 0 100 100" fill="none" aria-hidden="true">
+<circle cx="50" cy="50" r="47" stroke="#ffefceaa" stroke-width="2.5" pathLength="100" stroke-dasharray=".2 1.8"/>
+<circle id="needle" cx="50" cy="50" r="47" stroke-width="3" pathLength="100"/>
+</svg>
+<output id="seconds" aria-label="Elapsed seconds" aria-live="off">00.0</output><small>seconds</small></div></div></div>
+<section class="panel"><h2>House recipe</h2>
+<div class="row"><label for="dose">Dose</label><input id="dose" type="range" min="14" max="22" value="18"><strong id="grams"></strong></div>
+<div class="meter"><span>Target yield</span><strong id="yield"></strong></div>
+<div class="meter"><span>Target time</span><strong>25–30 sec</strong></div>
+<p id="taste" role="status">Try a quick practice shot. Stop when the timer reaches the target.</p>
+<button id="brew">Start practice</button>
+<div class="settings"><label><input type="checkbox" id="real">Real-time timer</label><button id="reset">Reset</button></div></section>
+<footer><div class="ticks"></div><span>Espresso blend № 03</span></footer>
+</main>
+<dialog><form method="dialog"><h2>Pull a double</h2><p>Choose your coffee dose. Our starting recipe uses twice that weight of espresso in the cup.</p><p>Practice runs five times faster than real time. For a real shot, switch on the real-time timer, start it with your machine and stop it at your target yield.</p><p>Use taste as your guide. Timing alone can’t measure extraction.</p><button>Got it</button></form></dialog>
+<script>
+const $ = (s) => document.querySelector(s),
+  real = $('#real'),
+  dose = $('#dose'),
+  brew = $('#brew')
+let started = null,
+  frame
+function recipe() {
+  $('#grams').textContent = dose.value + ' g'
+  $('#yield').textContent = 2 * dose.value + ' g'
+}
+function show(seconds) {
+  $('#seconds').textContent = seconds.toFixed(1).padStart(4, '0')
+  $('#needle').style.strokeDasharray = Math.min(100, (seconds / 40) * 100) + ' 100'
+}
+function ready() {
+  cancelAnimationFrame(frame)
+  started = null
+  real.disabled = dose.disabled = false
+  brew.textContent = real.checked ? 'Start timer' : 'Start practice'
+  $('#taste').textContent = real.checked
+    ? 'Start with the pump. Stop at your target yield.'
+    : 'Try a quick practice shot at 5× speed. Stop at the target time.'
+  show(0)
+}
+function elapsed() {
+  return ((performance.now() - started) / 1000) * (real.checked ? 1 : 5)
+}
+function finish() {
+  const t = Math.round(elapsed() * 10) / 10
+  cancelAnimationFrame(frame)
+  started = null
+  show(t)
+  real.disabled = dose.disabled = false
+  brew.textContent = 'Try again'
+  $('#taste').textContent =
+    t < 25
+      ? 'Quick pull. If it tastes sour, try a finer grind.'
+      : t <= 30
+        ? 'On target. Look for cocoa sweetness and a round finish.'
+        : 'Long pull. If it tastes bitter, try a coarser grind.'
+}
+function tick() {
+  const t = elapsed()
+  if (!real.checked && t >= 40) {
+    finish()
+    return
+  }
+  show(t)
+  frame = requestAnimationFrame(tick)
+}
+brew.onclick = () => {
+  if (started !== null) {
+    finish()
+    return
+  }
+  started = performance.now()
+  dose.disabled = real.disabled = true
+  brew.textContent = 'Stop shot'
+  $('#taste').textContent = real.checked
+    ? 'Timer running at normal speed.'
+    : 'Practice running at 5× speed.'
+  tick()
+}
+$('#reset').onclick = ready
+real.onchange = ready
+dose.oninput = () => {
+  recipe()
+  ready()
+}
+$('#guide').onclick = () => $('dialog').showModal()
+recipe()
+ready()
+</script></body></html>

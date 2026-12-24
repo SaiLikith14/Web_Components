@@ -1,0 +1,38 @@
+export default [
+  [
+    'darkroom',
+    'Darkroom',
+    'Editorial,Minimal',
+    'Photography',
+    'Slide between the original and a film treatment.',
+    'Design a photography portfolio and film preset demo for Halide Club. A full-bleed Atlantic surf shot at sunset has a monochrome version on its left and a warm original at right. Set “Find your film.” in white tightly spaced heavy type. Place an aperture mark and a local photo picker across the top, with a dark filmstrip and butter-yellow JPEG export button along the bottom.',
+    'Use a keyboard-accessible range input to move a vertical reveal with a circular grip. The first comparison hides the headline. Offer four different CSS color treatments with real previews. Let users try a JPEG, PNG or WebP in their browser without uploading it. Reset to the sample and revoke obsolete object URLs. Use canvas to export the entire treated image as a JPEG, separate from the split view. Include readable validation and export errors.',
+  ],
+  [
+    'scent',
+    'Scent Lab',
+    'Product,Minimal',
+    'Fragrance',
+    'Mix three notes to find a fragrance and save your blend.',
+    'Create a Florée fragrance finder with a warm ivory background, olive text and fine serif heading “Compose your scent.” Pair translucent droplet samples with edge-to-edge golden still-life photography of a faceted perfume bottle, orchid, citrus and wood. Include a small translucent diagram with three overlapping colored circles.',
+    'Let shoppers add or subtract drops of bergamot, orchid and sandalwood. Keep at least one drop in the mix. Normalize to proportions, match the nearest of seven sample compositions by squared distance and size the circles by proportion. Announce the matching fragrance, support resetting and downloading the current scent card. Move the photo above the controls on mobile.',
+  ],
+  [
+    'espresso',
+    'Espresso Pull',
+    'Product,Editorial',
+    'Coffee',
+    'Time a practice shot or use a real espresso timer.',
+    'Create a bold red Caffè Tempo coffee roaster hero. Set “Double shot.” in oversized compressed cream type, with a top-down steel portafilter at the center. Align a circular timer and pale tick marks with the coffee grounds. Stand a slightly tilted cream recipe ticket at the right. Include a short brew guide.',
+    'Provide a dose slider and a two-to-one target output by weight. Use elapsed wall time for a start and stop timer with a 25–30 second target. Practice at 5× speed or time a real shot at normal speed. Stop updates when idle, show a timing-based suggestion, and offer reset. Keep the timer and action reachable on mobile.',
+  ],
+  [
+    'postcard',
+    'Postmarked',
+    'Illustrated,Editorial',
+    'Travel',
+    'Pick a Lisbon stamp, flip the card and save a weekend plan.',
+    'Design a Portuguese travel guide on a warm woven tabletop. A slightly rotated paper postcard shows a yellow tram, tiled houses and the Lisbon waterfront in vintage illustrated poster art. Pair it with a rich navy serif headline, “48 hours in Lisbon.”, and three tactile perforated postage stamps with individually drawn icons.',
+    'Offer food, coast and culture themes. Each selection updates the edition on the card and two daily itineraries on the reverse. A button turns the postcard on its vertical axis. Keep the current choice when turning it back. Support a plain-text itinerary download, hide the inactive face from assistive technology, remove the flip transition for reduced motion and place the illustration first on narrow screens.',
+  ],
+]

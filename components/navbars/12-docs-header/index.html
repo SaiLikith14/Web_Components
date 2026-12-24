@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docs Header navbar for Lattice</title>
+<meta name="description" content="A documentation header with a product switcher, a version selector that rewrites the breadcrumb, search, links and a working light and dark toggle.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · navbar · custom · component scope · nav: two-tier docs header, tool row over a breadcrumb that reports where you are and which version · footer: none · signature: picking an older version rewrites the breadcrumb and raises a plain note with a way back to latest */
+/* Hallmark · pre-emit critique: P4 H5 E5 S4 R5 V4 · weakest: S, docs headers share a shape; the lattice mark, the version written into the trail and the highly legible face keep it honest and Lattice's own */
+:root {
+  --dh-l-page: oklch(99.2% 0.002 270);
+  --dh-l-surface: oklch(96.4% 0.004 270);
+  --dh-l-pop: oklch(100% 0 0);
+  --dh-l-text: oklch(24% 0.012 270);
+  --dh-l-muted: oklch(47% 0.012 270);
+  --dh-l-rule: oklch(89% 0.006 270);
+  --dh-l-accent: oklch(49% 0.19 272);
+  --dh-l-accent-soft: oklch(94.5% 0.028 272);
+  --dh-l-block: oklch(95.5% 0.004 270);
+  --dh-d-page: oklch(17% 0.006 270);
+  --dh-d-surface: oklch(23% 0.008 270);
+  --dh-d-pop: oklch(21% 0.008 270);
+  --dh-d-text: oklch(94% 0.005 270);
+  --dh-d-muted: oklch(73% 0.01 270);
+  --dh-d-rule: oklch(31% 0.01 270);
+  --dh-d-accent: oklch(78% 0.12 275);
+  --dh-d-accent-soft: oklch(28% 0.05 275);
+  --dh-d-block: oklch(21% 0.007 270);
+  --dh-font: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+
+  --dh-page: var(--dh-l-page);
+  --dh-surface: var(--dh-l-surface);
+  --dh-pop: var(--dh-l-pop);
+  --dh-text: var(--dh-l-text);
+  --dh-muted: var(--dh-l-muted);
+  --dh-rule: var(--dh-l-rule);
+  --dh-accent: var(--dh-l-accent);
+  --dh-accent-soft: var(--dh-l-accent-soft);
+  --dh-block: var(--dh-l-block);
+  color-scheme: light;
+}
+:root[data-dh-theme="dark"] {
+  --dh-page: var(--dh-d-page);
+  --dh-surface: var(--dh-d-surface);
+  --dh-pop: var(--dh-d-pop);
+  --dh-text: var(--dh-d-text);
+  --dh-muted: var(--dh-d-muted);
+  --dh-rule: var(--dh-d-rule);
+  --dh-accent: var(--dh-d-accent);
+  --dh-accent-soft: var(--dh-d-accent-soft);
+  --dh-block: var(--dh-d-block);
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-dh-theme="light"]) {
+    --dh-page: var(--dh-d-page);
+    --dh-surface: var(--dh-d-surface);
+    --dh-pop: var(--dh-d-pop);
+    --dh-text: var(--dh-d-text);
+    --dh-muted: var(--dh-d-muted);
+    --dh-rule: var(--dh-d-rule);
+    --dh-accent: var(--dh-d-accent);
+    --dh-accent-soft: var(--dh-d-accent-soft);
+    --dh-block: var(--dh-d-block);
+    color-scheme: dark;
+  }
+}
+
+html { scroll-padding-top: 128px; }
+html, body { margin: 0; overflow-x: clip; }
+html[data-dh-lock] { overflow: hidden; }
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--dh-page);
+  color: var(--dh-muted);
+  font-family: var(--dh-font);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Header */
+.dh {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--dh-page);
+  color: var(--dh-text);
+  font-family: var(--dh-font);
+  font-size: 1rem;
+  line-height: 1.5;
+  border-bottom: 1px solid var(--dh-rule);
+}
+.dh *, .dh *::before, .dh *::after { box-sizing: border-box; }
+.dh :where(ul, ol, p, form) { margin: 0; }
+.dh ul, .dh ol { padding: 0; list-style: none; }
+.dh :where(a) { color: inherit; text-decoration: none; }
+.dh svg { flex: none; }
+.dh :focus-visible { outline: 2px solid var(--dh-accent); outline-offset: 2px; }
+
+.dh-skip {
+  position: absolute;
+  top: 8px;
+  left: 16px;
+  z-index: 5;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: var(--dh-accent);
+  color: var(--dh-page);
+  font-weight: 700;
+  white-space: nowrap;
+  transform: translateY(-200%);
+}
+.dh .dh-skip:focus { transform: none; }
+
+.dh-bar {
+  max-width: 1400px;
+  min-height: 64px;
+  margin-inline: auto;
+  padding: 8px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+.dh-brandset { display: flex; align-items: center; gap: 4px; }
+.dh-logo { display: inline-grid; place-items: center; width: 44px; height: 44px; color: var(--dh-accent); }
+.dh-logo svg { width: 28px; height: 28px; }
+
+/* Disclosure dropdowns built on details */
+.dh-dd { position: relative; }
+.dh-dd summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 8px;
+  list-style: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.dh-dd summary::-webkit-details-marker { display: none; }
+.dh-dd summary:hover { background: var(--dh-surface); }
+.dh-dd summary svg { width: 14px; height: 14px; color: var(--dh-muted); transition: transform 160ms ease; }
+.dh-dd[open] summary svg { transform: rotate(180deg); }
+.dh-product summary { padding-left: 4px; font-size: 1.125rem; font-weight: 700; }
+.dh-version summary { border: 1px solid var(--dh-rule); font-size: 0.9375rem; }
+.dh-version summary span { color: var(--dh-muted); }
+.dh-version summary strong { font-weight: 700; }
+
+.dh-pop {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 3;
+  width: max-content;
+  min-width: 240px;
+  max-width: calc(100dvw - 80px);
+  padding: 8px;
+  border: 1px solid var(--dh-rule);
+  border-radius: 12px;
+  background: var(--dh-pop);
+  animation: dh-pop 140ms ease-out;
+}
+@keyframes dh-pop { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.dh-pop a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+.dh-pop a:hover { background: var(--dh-surface); }
+.dh-pop a span { display: grid; }
+.dh-pop a small { color: var(--dh-muted); font-size: 0.875rem; }
+.dh-pop a svg { width: 16px; height: 16px; color: var(--dh-accent); visibility: hidden; }
+.dh-pop a[aria-current="true"] { background: var(--dh-accent-soft); color: var(--dh-accent); font-weight: 700; }
+.dh-pop a[aria-current="true"] svg { visibility: visible; }
+.dh-pop-note { padding: 4px 12px 8px; color: var(--dh-muted); font-size: 0.875rem; }
+
+/* Tools: version, search, links, theme */
+.dh-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; flex-basis: 100%; }
+.dh-search { position: relative; flex: 1 1 240px; display: flex; align-items: center; }
+.dh-search svg { position: absolute; left: 12px; width: 18px; height: 18px; color: var(--dh-muted); pointer-events: none; }
+.dh-search input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 44px 0 40px;
+  border: 1px solid var(--dh-rule);
+  border-radius: 8px;
+  background: var(--dh-surface);
+  color: var(--dh-text);
+  font: inherit;
+  font-size: 1rem;
+}
+.dh-search input::placeholder { color: var(--dh-muted); }
+.dh-search input:hover { border-color: var(--dh-muted); }
+.dh-search input:disabled { opacity: 0.5; cursor: not-allowed; }
+.dh-search kbd {
+  position: absolute;
+  right: 8px;
+  display: inline-grid;
+  place-items: center;
+  min-width: 28px;
+  height: 28px;
+  border: 1px solid var(--dh-rule);
+  border-radius: 6px;
+  background: var(--dh-page);
+  color: var(--dh-muted);
+  font: 700 0.875rem/1 var(--dh-font);
+  pointer-events: none;
+}
+
+.dh-links { display: flex; gap: 4px; }
+.dh-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 8px;
+  color: var(--dh-muted);
+  white-space: nowrap;
+}
+.dh-links a:hover { color: var(--dh-text); background: var(--dh-surface); }
+.dh-links a[aria-current="page"] { color: var(--dh-accent); font-weight: 700; }
+
+.dh-theme,
+.dh-menu {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--dh-rule);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--dh-text);
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.dh-theme:hover, .dh-menu:hover { background: var(--dh-surface); }
+.dh-theme:active, .dh-menu:active { transform: translateY(1px); }
+.dh-theme:disabled, .dh-menu:disabled { opacity: 0.5; cursor: not-allowed; }
+.dh-theme svg, .dh-menu svg { width: 18px; height: 18px; }
+.dh-theme .dh-moon { display: none; }
+.dh-theme[aria-pressed="true"] { background: var(--dh-accent-soft); color: var(--dh-accent); border-color: transparent; }
+.dh-theme[aria-pressed="true"] .dh-moon { display: block; }
+.dh-theme[aria-pressed="true"] .dh-sun { display: none; }
+.dh-menu .dh-x { display: none; }
+.dh-menu[aria-expanded="true"] .dh-x { display: block; }
+.dh-menu[aria-expanded="true"] .dh-lines { display: none; }
+.dh[data-js] .dh-theme { display: inline-flex; }
+
+/* Breadcrumb row */
+.dh-sub {
+  max-width: 1400px;
+  margin-inline: auto;
+  padding: 0 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 24px;
+  border-top: 1px solid var(--dh-rule);
+}
+.dh-crumbs ol { display: flex; flex-wrap: wrap; align-items: center; }
+.dh-crumbs li { display: inline-flex; align-items: center; color: var(--dh-muted); font-size: 0.9375rem; }
+.dh-crumbs li svg { width: 14px; height: 14px; margin: 0 4px; }
+.dh-crumbs a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; }
+.dh-crumbs a:hover { color: var(--dh-text); text-decoration: underline; text-underline-offset: 0.2em; }
+.dh-crumbs [aria-current="page"] { padding: 0 4px; color: var(--dh-text); font-weight: 700; }
+.dh-crumbs .dh-crumb-version a { color: var(--dh-accent); }
+
+.dh-old { color: var(--dh-text); font-size: 0.9375rem; }
+.dh-old:not(:empty) { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; margin: 4px 0; padding: 4px 4px 4px 12px; border-radius: 8px; background: var(--dh-accent-soft); }
+.dh-old a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 8px; color: var(--dh-accent); font-weight: 700; text-decoration: underline; text-underline-offset: 0.2em; white-space: nowrap; }
+.dh-msg { margin-left: auto; color: var(--dh-muted); font-size: 0.875rem; }
+
+.dh-sr {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+/* Wide: one tool row */
+@media (min-width: 960px) {
+  .dh-bar { padding: 8px 24px; flex-wrap: nowrap; }
+  .dh-sub { padding: 0 24px; }
+  .dh-tools { display: contents; }
+  .dh-search { flex: 0 1 360px; margin-left: 8px; }
+  .dh-nav { margin-left: auto; }
+  .dh-theme span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .dh-theme { padding: 0; justify-content: center; }
+}
+
+/* Narrow: a sheet holds the tools */
+@media (max-width: 959px) {
+  .dh-brandset { flex: 1; min-width: 0; }
+  .dh-tools { padding-bottom: 8px; }
+  .dh[data-js] .dh-bar { position: relative; }
+  .dh[data-js] .dh-brandset,
+  .dh[data-js] .dh-product { position: static; }
+  .dh[data-js] .dh-product .dh-pop { top: calc(100% - 4px); left: 16px; right: 16px; z-index: 5; width: auto; min-width: 0; max-width: none; }
+  .dh[data-js] .dh-menu { display: inline-flex; }
+  .dh[data-js] .dh-tools {
+    position: fixed;
+    top: var(--dh-sheet-top, 64px);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 4;
+    display: grid;
+    align-content: start;
+    gap: 24px;
+    padding: 24px 16px 40px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--dh-page);
+    border-top: 1px solid var(--dh-rule);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity 180ms ease, transform 180ms ease, visibility 0s linear 180ms;
+  }
+  .dh[data-js][data-open] .dh-tools {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition: opacity 180ms ease, transform 180ms ease, visibility 0s;
+  }
+  .dh[data-js] .dh-tools .dh-pop { position: static; width: auto; margin-top: 8px; animation: none; }
+  .dh[data-js] .dh-version summary { width: 100%; justify-content: space-between; }
+  .dh[data-js] .dh-links { display: grid; gap: 0; }
+  .dh[data-js] .dh-links a { min-height: 52px; padding: 0 4px; font-size: 1.25rem; border-bottom: 1px solid var(--dh-rule); border-radius: 0; }
+  .dh[data-js] .dh-theme { justify-self: start; }
+  .dh-sub { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .dh-crumbs ol { flex-wrap: nowrap; white-space: nowrap; }
+  .dh-sub:has(.dh-old:not(:empty)) { flex-wrap: wrap; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dh-pop { animation: none; }
+  .dh-dd summary svg { transition: none; }
+  .dh[data-js] .dh-tools, .dh[data-js][data-open] .dh-tools { transition: none; transform: none; }
+  .dh-theme:active, .dh-menu:active { transform: none; }
+}
+
+/* sample page: start. It stands in for your own page; delete up to "sample page: end". */
+.demo-page { width: 100%; box-sizing: border-box; }
+.demo-page *, .demo-page *::after { box-sizing: border-box; }
+.demo-page:focus { outline: none; }
+.demo-page :where(h1, h2, p, ul, figure, table) { margin: 0; padding: 0; list-style: none; min-width: 0; }
+.demo-page :where(h1, h2) { overflow-wrap: break-word; text-wrap: balance; }
+.demo-page :where(img) { display: block; width: 100%; object-fit: cover; }
+.demo-page :where(a) { color: inherit; text-underline-offset: 4px; }
+.demo-page :where(a, button, [tabindex="0"]):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.demo-page { max-width: 1400px; margin-inline: auto; padding: 32px 16px 64px; }
+@media (min-width: 768px) { .demo-page { padding: 48px 16px 96px; } }
+.demo-doc { max-width: 760px; }
+.demo-doc h1, .demo-doc h2 { color: var(--dh-text); font-weight: 700; letter-spacing: -0.02em; }
+.demo-doc h1 { font-size: clamp(2.25rem, 1.8rem + 1.8vw, 3.25rem); line-height: 1.05; }
+.demo-doc h2 { margin-top: 48px; font-size: 1.5rem; }
+.demo-doc p { margin-top: 12px; font-size: 1.125rem; line-height: 1.6; }
+.demo-try { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: center; min-height: 200px; margin-top: 24px; padding: 24px; border: 1px solid var(--dh-rule); border-radius: 12px 12px 0 0; }
+.demo-btn { min-height: 44px; padding: 0 20px; border: 1px solid var(--dh-accent); border-radius: 8px; background: var(--dh-accent); color: var(--dh-page); font: 700 1rem/1 var(--dh-font); cursor: pointer; }
+.demo-btn.is-line { background: transparent; color: var(--dh-accent); }
+.demo-btn.is-quiet { border-color: transparent; background: var(--dh-accent-soft); color: var(--dh-text); }
+.demo-code { margin: 0; padding: 20px 24px; overflow-x: auto; border: 1px solid var(--dh-rule); border-top: 0; border-radius: 0 0 12px 12px; background: var(--dh-surface); color: var(--dh-text); font: 400 0.9375rem/1.7 ui-monospace, Consolas, monospace; }
+.demo-props { width: 100%; margin-top: 16px; border-collapse: collapse; font-size: 1rem; line-height: 1.5; }
+.demo-props :is(th, td) { padding: 12px 16px 12px 0; border-top: 1px solid var(--dh-rule); font-weight: 400; text-align: left; vertical-align: top; }
+.demo-props th { color: var(--dh-text); font-weight: 700; white-space: nowrap; }
+.demo-toc { display: none; }
+@media (min-width: 1100px) {
+  .demo-page { display: grid; grid-template-columns: minmax(0, 760px) 240px; gap: 0 96px; justify-content: center; }
+  .demo-toc { display: grid; align-content: start; gap: 12px; position: sticky; top: 128px; align-self: start; font-size: 1rem; }
+  .demo-toc b { color: var(--dh-text); }
+}
+.demo-credit { margin-top: 48px; font-size: 0.9375rem; line-height: 1.6; }
+/* sample page: end */
+</style>
+</head>
+<body>
+<header class="dh">
+  <a class="dh-skip" href="#main">Skip to content</a>
+  <div class="dh-bar">
+    <div class="dh-brandset">
+      <a class="dh-logo" href="#home" aria-label="Lattice home">
+        <svg viewBox="0 0 28 28" aria-hidden="true" focusable="false"><rect x="3" y="3" width="22" height="22" rx="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 14h22M14 3v22M8.5 3v22M19.5 3v22" stroke="currentColor" stroke-width="1.4" opacity="0.55"/><path d="M8.5 8.5h11v11h-11z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      </a>
+      <details class="dh-dd dh-product">
+        <summary><span data-dh-product>Lattice</span><span class="dh-sr">, switch product</span><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="m3.5 5.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="dh-pop">
+          <ul>
+            <li><a href="#lattice" data-name="Lattice" aria-current="true"><span>Lattice<small>Components and tokens</small></span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+            <li><a href="#lattice-icons" data-name="Lattice Icons"><span>Lattice Icons<small>A 24px outline set</small></span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+            <li><a href="#lattice-charts" data-name="Lattice Charts"><span>Lattice Charts<small>Accessible chart primitives</small></span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <button class="dh-menu" type="button" aria-expanded="false" aria-controls="dh-tools">
+      <svg class="dh-lines" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M3 5h12M3 9h12M3 13h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <svg class="dh-x" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="m4.5 4.5 9 9M13.5 4.5l-9 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <span>Menu</span>
+    </button>
+
+    <div class="dh-tools" id="dh-tools">
+      <details class="dh-dd dh-version">
+        <summary><span>Version</span><strong data-dh-version>v3.2</strong><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="m3.5 5.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="dh-pop">
+          <p class="dh-pop-note">Sample versions</p>
+          <ul>
+            <li><a href="#v3-2" data-version="v3.2" aria-current="true"><span>v3.2<small>Latest</small></span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+            <li><a href="#v3-1" data-version="v3.1"><span>v3.1<small>Previous minor</small></span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+            <li><a href="#v2-9" data-version="v2.9"><span>v2.9<small>Long-term support</small></span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          </ul>
+        </div>
+      </details>
+
+      <form class="dh-search" role="search" action="#search">
+        <label class="dh-sr" for="dh-q">Search the docs</label>
+        <svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><circle cx="7.5" cy="7.5" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m11.5 11.5 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="dh-q" type="search" name="q" placeholder="Search the docs" autocomplete="off" aria-keyshortcuts="/">
+        <kbd aria-hidden="true">/</kbd>
+      </form>
+
+      <nav class="dh-nav" aria-label="Main">
+        <ul class="dh-links">
+          <li><a href="#docs" aria-current="page">Docs</a></li>
+          <li><a href="#components">Components</a></li>
+          <li><a href="#blog">Blog</a></li>
+        </ul>
+      </nav>
+
+      <button class="dh-theme" type="button" aria-pressed="false">
+        <svg class="dh-sun" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><circle cx="9" cy="9" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 1.5v2M9 14.5v2M1.5 9h2M14.5 9h2M3.7 3.7l1.4 1.4M12.9 12.9l1.4 1.4M3.7 14.3l1.4-1.4M12.9 5.1l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <svg class="dh-moon" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M15 11.2A6.5 6.5 0 0 1 6.8 3a6.5 6.5 0 1 0 8.2 8.2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        <span>Dark theme</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="dh-sub">
+    <nav class="dh-crumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="#lattice" data-dh-crumb-product>Lattice</a></li>
+        <li class="dh-crumb-version"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="m5.5 3.5 3.5 3.5-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><a href="#v3-2" data-dh-crumb-version>v3.2</a></li>
+        <li><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="m5.5 3.5 3.5 3.5-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><a href="#components">Components</a></li>
+        <li><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="m5.5 3.5 3.5 3.5-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span aria-current="page">Button</span></li>
+      </ol>
+    </nav>
+    <p class="dh-old" role="status" aria-live="polite"></p>
+    <p class="dh-msg" role="status" aria-live="polite"></p>
+  </div>
+</header>
+
+<!-- sample page: start. Everything up to "sample page: end" stands in for your own page; delete it, and the matching block in the CSS. -->
+<main class="demo-page" id="main" tabindex="-1">
+  <article class="demo-doc">
+    <h1>Button</h1>
+    <p>Starts an action. If it takes someone to another page, use a link.</p>
+    <div class="demo-try">
+      <button class="demo-btn" type="button">Save changes</button>
+      <button class="demo-btn is-line" type="button">Preview</button>
+      <button class="demo-btn is-quiet" type="button">Cancel</button>
+    </div>
+    <pre class="demo-code" tabindex="0" aria-label="Code example"><code>&lt;Button&gt;Save changes&lt;/Button&gt;
+&lt;Button variant="outline"&gt;Preview&lt;/Button&gt;
+&lt;Button variant="quiet"&gt;Cancel&lt;/Button&gt;</code></pre>
+    <h2 id="props">Props</h2>
+    <table class="demo-props">
+      <tr><th scope="row">variant</th><td>How strong the button looks: solid, outline or quiet.</td></tr>
+      <tr><th scope="row">size</th><td>Small, medium or large. Medium is the default.</td></tr>
+      <tr><th scope="row">loading</th><td>Shows a spinner and keeps the width the same.</td></tr>
+    </table>
+    <h2 id="labels">Writing labels</h2>
+    <p>Start with a verb and say what happens next. “Save changes” beats “OK”.</p>
+  </article>
+  <nav class="demo-toc" aria-label="On this page"><b>On this page</b><a href="#props">Props</a><a href="#labels">Writing labels</a></nav>
+</main>
+<!-- sample page: end -->
+
+<script>
+(() => {
+  const root = document.querySelector('.dh');
+  if (!root) return;
+  root.setAttribute('data-js', '');
+  const html = document.documentElement;
+  const bar = root.querySelector('.dh-bar');
+  const tools = root.querySelector('.dh-tools');
+  const menuBtn = root.querySelector('.dh-menu');
+  const themeBtn = root.querySelector('.dh-theme');
+  const form = root.querySelector('.dh-search');
+  const input = root.querySelector('#dh-q');
+  const productDd = root.querySelector('.dh-product');
+  const versionDd = root.querySelector('.dh-version');
+  const dds = [productDd, versionDd];
+  const productLabel = root.querySelector('[data-dh-product]');
+  const versionLabel = root.querySelector('[data-dh-version]');
+  const crumbProduct = root.querySelector('[data-dh-crumb-product]');
+  const crumbVersion = root.querySelector('[data-dh-crumb-version]');
+  const oldNote = root.querySelector('.dh-old');
+  const msg = root.querySelector('.dh-msg');
+  const narrow = window.matchMedia('(max-width: 959px)');
+  const LATEST = 'v3.2';
+
+  // Theme: explicit choice on <html>, otherwise the system setting.
+  const KEY = 'lattice-docs-theme';
+  const system = window.matchMedia('(prefers-color-scheme: dark)');
+  try {
+    const saved = window.localStorage.getItem(KEY);
+    if (saved === 'dark' || saved === 'light') html.setAttribute('data-dh-theme', saved);
+  } catch (err) { /* storage unavailable */ }
+  const isDark = () => {
+    const t = html.getAttribute('data-dh-theme');
+    return t ? t === 'dark' : system.matches;
+  };
+  const syncTheme = () => themeBtn.setAttribute('aria-pressed', String(isDark()));
+  syncTheme();
+  if (system.addEventListener) system.addEventListener('change', syncTheme);
+  themeBtn.addEventListener('click', () => {
+    const next = isDark() ? 'light' : 'dark';
+    html.setAttribute('data-dh-theme', next);
+    try { window.localStorage.setItem(KEY, next); } catch (err) { /* storage unavailable */ }
+    syncTheme();
+  });
+
+  // Dropdowns: details keeps them working without scripting; the script adds the keyboard model.
+  const items = (dd) => Array.from(dd.querySelectorAll('.dh-pop a'));
+  const closeDd = (dd, focus) => {
+    if (!dd.open) return;
+    dd.open = false;
+    if (focus) dd.querySelector('summary').focus();
+  };
+  dds.forEach((dd) => {
+    const summary = dd.querySelector('summary');
+    dd.addEventListener('toggle', () => {
+      if (dd.open) dds.forEach((other) => { if (other !== dd) other.open = false; });
+    });
+    summary.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+      e.preventDefault();
+      dd.open = true;
+      const list = items(dd);
+      const current = list.find((a) => a.getAttribute('aria-current') === 'true');
+      const target = e.key === 'ArrowUp' ? list[list.length - 1] : (current || list[0]);
+      if (target) target.focus();
+    });
+    dd.querySelector('.dh-pop').addEventListener('keydown', (e) => {
+      const list = items(dd);
+      const i = list.indexOf(document.activeElement);
+      if (i === -1) return;
+      let next = -1;
+      if (e.key === 'ArrowDown') next = (i + 1) % list.length;
+      else if (e.key === 'ArrowUp') next = (i - 1 + list.length) % list.length;
+      else if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = list.length - 1;
+      if (next === -1) return;
+      e.preventDefault();
+      list[next].focus();
+    });
+    dd.addEventListener('focusout', (e) => {
+      if (dd.open && e.relatedTarget && !dd.contains(e.relatedTarget)) dd.open = false;
+    });
+  });
+
+  const markCurrent = (dd, a) => {
+    items(dd).forEach((x) => x.removeAttribute('aria-current'));
+    a.setAttribute('aria-current', 'true');
+  };
+
+  productDd.addEventListener('click', (e) => {
+    const a = e.target.closest('.dh-pop a');
+    if (!a) return;
+    e.preventDefault();
+    markCurrent(productDd, a);
+    productLabel.textContent = a.dataset.name;
+    crumbProduct.textContent = a.dataset.name;
+    crumbProduct.setAttribute('href', a.getAttribute('href'));
+    closeDd(productDd, true);
+  });
+
+  const setVersion = (v) => {
+    const a = items(versionDd).find((x) => x.dataset.version === v);
+    if (!a) return;
+    markCurrent(versionDd, a);
+    versionLabel.textContent = v;
+    crumbVersion.textContent = v;
+    crumbVersion.setAttribute('href', a.getAttribute('href'));
+    oldNote.textContent = '';
+    if (v !== LATEST) {
+      const text = document.createElement('span');
+      text.textContent = 'You are viewing an older version, ' + v + '.';
+      const back = document.createElement('a');
+      back.href = '#v3-2';
+      back.textContent = 'Go to ' + LATEST;
+      back.addEventListener('click', (ev) => {
+        ev.preventDefault();
+        setVersion(LATEST);
+        crumbVersion.focus();
+      });
+      oldNote.append(text, back);
+    }
+  };
+  versionDd.addEventListener('click', (e) => {
+    const a = e.target.closest('.dh-pop a');
+    if (!a) return;
+    e.preventDefault();
+    setVersion(a.dataset.version);
+    closeDd(versionDd, true);
+  });
+
+  // Search posts nowhere in the demo
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const q = input.value.trim();
+    msg.textContent = q ? 'Demo: nothing was searched for \u201c' + q + '\u201d.' : 'Type something to search.';
+  });
+
+  // Narrow sheet: traps focus and locks the page while open
+  const focusables = () => Array.from(bar.querySelectorAll('summary, a[href], button, input')).filter((el) => el.getClientRects().length > 0);
+  const isOpen = () => root.hasAttribute('data-open');
+  const openSheet = () => {
+    root.style.setProperty('--dh-sheet-top', Math.round(bar.getBoundingClientRect().bottom) + 'px');
+    root.setAttribute('data-open', '');
+    menuBtn.setAttribute('aria-expanded', 'true');
+    html.setAttribute('data-dh-lock', '');
+  };
+  const closeSheet = (focus) => {
+    if (!isOpen()) return;
+    root.removeAttribute('data-open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    html.removeAttribute('data-dh-lock');
+    if (focus) menuBtn.focus();
+  };
+  menuBtn.addEventListener('click', () => { if (isOpen()) closeSheet(false); else openSheet(); });
+  tools.addEventListener('click', (e) => {
+    const a = e.target.closest('.dh-links a');
+    if (a && isOpen()) closeSheet(false);
+  });
+  root.addEventListener('keydown', (e) => {
+    if (e.key !== 'Tab' || !isOpen()) return;
+    const list = focusables();
+    const first = list[0];
+    const last = list[list.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+  const onNarrow = () => { if (!narrow.matches) closeSheet(false); };
+  if (narrow.addEventListener) narrow.addEventListener('change', onNarrow);
+
+  // Outside clicks, Esc and the slash shortcut
+  document.addEventListener('pointerdown', (e) => {
+    dds.forEach((dd) => { if (dd.open && !dd.contains(e.target)) dd.open = false; });
+    if (isOpen() && !root.contains(e.target)) closeSheet(false);
+  });
+  const TYPING = /^(text|search|email|url|tel|password|number)$/i;
+  const isTyping = (el) => {
+    if (!el) return false;
+    if (el.isContentEditable || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT') return true;
+    return el.tagName === 'INPUT' && TYPING.test(el.type || 'text');
+  };
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      const open = dds.find((dd) => dd.open);
+      if (open) { closeDd(open, open.contains(document.activeElement)); return; }
+      if (isOpen()) closeSheet(true);
+      return;
+    }
+    if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey && !isTyping(e.target)) {
+      e.preventDefault();
+      if (narrow.matches && !isOpen()) openSheet();
+      input.focus();
+    }
+  });
+})();
+</script>
+</body>
+</html>

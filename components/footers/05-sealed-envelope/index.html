@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Postscript footer: Sealed Envelope</title>
+<meta name="description" content="A newsletter footer for a weekly letter about small shops: subscribe and the letter slides into a tomato-red envelope, the flap folds shut and a postmark stamps today's date.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..800&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · footer · custom · component scope · signature: a tomato-red envelope that swallows the letter, folds its flap and takes a dated postmark when you subscribe */
+/* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V4 · weakest: H, the envelope out-shouted the form at mobile, so it shrinks to 340px and sits above the card */
+:root {
+  --se-sky: oklch(0.86 0.07 232);
+  --se-sky-deep: oklch(0.76 0.09 234);
+  --se-tomato: oklch(0.64 0.2 32);
+  --se-tomato-lit: oklch(0.69 0.19 35);
+  --se-tomato-deep: oklch(0.5 0.18 29);
+  --se-paper: oklch(0.985 0.008 85);
+  --se-ink: oklch(0.27 0.07 262);
+  --se-ink-soft: oklch(0.4 0.06 258);
+  --se-font: "Gabarito", "Trebuchet MS", system-ui, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--se-sky);
+  color: var(--se-ink);
+  font-family: var(--se-font);
+}
+.demo-page {
+  padding: 48px 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+  color: var(--se-ink-soft);
+}
+.demo-page p { margin: 0; font-size: 1.375rem; line-height: 1.4; text-wrap: balance; }
+
+.se {
+  margin-top: auto;
+  background: var(--se-sky);
+  color: var(--se-ink);
+  font-family: var(--se-font);
+  padding: 48px 16px 24px;
+}
+.se *, .se *::before, .se *::after { box-sizing: border-box; }
+.se__wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.se__main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+  align-items: center;
+}
+
+/* Letter card: the form */
+.se__card {
+  background: var(--se-paper);
+  border: 2px solid var(--se-ink);
+  border-radius: 12px;
+  box-shadow: 6px 6px 0 var(--se-ink);
+  padding: 24px;
+}
+.se__mark {
+  margin: 0 0 16px;
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1;
+}
+.se__head {
+  margin: 0;
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.05;
+  overflow-wrap: break-word;
+  min-width: 0;
+  max-width: 16ch;
+}
+.se__lede {
+  margin: 12px 0 24px;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  color: var(--se-ink-soft);
+  max-width: 40ch;
+}
+.se__label {
+  display: block;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.se__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.se__input {
+  flex: 1 1 200px;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 16px;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--se-ink);
+  background: var(--se-paper);
+  border: 2px solid var(--se-ink);
+  border-radius: 8px;
+}
+.se__input::placeholder { color: var(--se-ink-soft); }
+.se__input[aria-invalid="true"] { border-color: var(--se-tomato-deep); }
+.se__btn {
+  min-height: 48px;
+  padding: 0 24px;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--se-paper);
+  background: var(--se-ink);
+  border: 2px solid var(--se-ink);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 140ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.se__btn:hover { background: var(--se-tomato-deep); border-color: var(--se-tomato-deep); transform: translate(-2px, -2px); }
+.se__btn:active { transform: translate(1px, 1px); }
+.se__btn:disabled { cursor: not-allowed; opacity: 0.6; transform: none; }
+.se__input:focus-visible,
+.se__btn:focus-visible,
+.se__link:focus-visible {
+  outline: 3px solid var(--se-tomato-deep);
+  outline-offset: 2px;
+}
+.se__error {
+  min-height: 24px;
+  margin: 8px 0 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--se-tomato-deep);
+}
+.se__done[hidden] { display: none; }
+.se__done p {
+  margin: 0 0 16px;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  max-width: 36ch;
+}
+.se__done strong { font-weight: 700; }
+.se__form[hidden] { display: none; }
+
+/* Envelope stage */
+.se__stage {
+  order: -1;
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto;
+}
+.se__env {
+  position: relative;
+  margin-top: 32%;
+  aspect-ratio: 16 / 10;
+  perspective: 900px;
+}
+.se__env > * { position: absolute; }
+.se__back {
+  inset: 0;
+  background: var(--se-tomato-deep);
+  border-radius: 6px;
+  box-shadow: 8px 8px 0 var(--se-sky-deep);
+}
+.se__flap-open {
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 50%;
+  background: var(--se-tomato-deep);
+  clip-path: polygon(0 100%, 50% 0, 100% 100%);
+  transform-origin: 50% 100%;
+  transform: rotateX(0deg);
+  transition: transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1) 320ms;
+}
+.se__letter {
+  left: 7%;
+  right: 7%;
+  bottom: 6%;
+  height: 86%;
+  background: var(--se-paper);
+  border-radius: 4px;
+  padding: 8% 9%;
+  transform: translateY(-44%);
+  transition: transform 520ms cubic-bezier(0.3, 0, 0.2, 1) 520ms;
+  display: flex;
+  flex-direction: column;
+  gap: 8%;
+}
+.se__letter-title {
+  font-size: clamp(0.75rem, 3.2vw, 1rem);
+  font-weight: 800;
+  line-height: 1;
+}
+.se__letter-line {
+  display: block;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--se-sky-deep);
+}
+.se__letter-line:nth-child(3) { width: 82%; }
+.se__letter-line:nth-child(4) { width: 64%; }
+.se__front {
+  inset: 0;
+  background: var(--se-tomato);
+  border-radius: 6px;
+  clip-path: polygon(0 0, 50% 52%, 100% 0, 100% 100%, 0 100%);
+}
+.se__flap-shut {
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 54%;
+  background: var(--se-tomato-lit);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: 50% 0;
+  transform: rotateX(89deg);
+  transition: transform 200ms cubic-bezier(0.6, 0, 0.9, 0.4) 120ms;
+}
+.se__addr {
+  left: 7%;
+  bottom: 12%;
+  width: 52%;
+  padding: 3% 4%;
+  background: var(--se-paper);
+  color: var(--se-ink);
+  border-radius: 4px;
+  font-size: clamp(0.6875rem, 2.6vw, 0.875rem);
+  line-height: 1.25;
+}
+.se__addr span {
+  display: block;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.se__stamp {
+  right: 7%;
+  bottom: 12%;
+  width: 19%;
+  aspect-ratio: 4 / 5;
+  background: var(--se-paper);
+  padding: 4px;
+  /* Dots in the envelope colour read as perforations */
+  border: 4px dotted var(--se-tomato);
+}
+.se__stamp-face {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--se-tomato-deep);
+  color: var(--se-paper);
+}
+.se__stamp-face svg { display: block; width: 100%; height: 100%; }
+.se__postmark {
+  right: 14%;
+  bottom: 6%;
+  width: 30%;
+  aspect-ratio: 1;
+  color: var(--se-ink);
+  transform: rotate(-14deg);
+}
+/* Script present: the postmark waits off the envelope until the letter is sealed */
+.se[data-js] .se__postmark {
+  opacity: 0;
+  transform: rotate(-14deg) scale(1.35);
+  transition: opacity 160ms ease-out 0ms, transform 160ms ease-out 0ms;
+}
+.se__postmark svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.se__pm-disc { fill: var(--se-paper); fill-opacity: 0.9; }
+.se__pm-date {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  font-size: clamp(0.625rem, 2.4vw, 0.8125rem);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+/* Sealed: letter in, flap over, postmark down */
+.se.is-sealed .se__letter {
+  transform: translateY(0);
+  transition: transform 600ms cubic-bezier(0.55, 0, 0.25, 1) 0ms;
+}
+.se.is-sealed .se__flap-open {
+  transform: rotateX(-89deg);
+  transition: transform 200ms cubic-bezier(0.6, 0, 0.9, 0.4) 560ms;
+}
+.se.is-sealed .se__flap-shut {
+  transform: rotateX(0deg);
+  transition: transform 280ms cubic-bezier(0.2, 0.8, 0.2, 1) 760ms;
+}
+.se[data-js].is-sealed .se__postmark {
+  opacity: 1;
+  transform: rotate(-14deg) scale(1);
+  transition: opacity 120ms ease-out 1100ms, transform 220ms cubic-bezier(0.3, 1.4, 0.5, 1) 1100ms;
+}
+
+/* Bottom row */
+.se__base {
+  margin-top: 48px;
+  padding-top: 16px;
+  border-top: 2px solid var(--se-ink);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+}
+.se__navs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 32px;
+}
+.se__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+}
+.se__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--se-ink);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  border-radius: 4px;
+}
+.se__link:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.se__copy {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--se-ink-soft);
+}
+
+@media (min-width: 720px) {
+  .se { padding: 64px 32px 24px; }
+  .se__card { padding: 32px; }
+  .se__stage { max-width: 420px; }
+}
+
+@media (min-width: 960px) {
+  .se { padding: 80px 48px 32px; }
+  .se__main {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 64px;
+  }
+  .se__card { padding: 40px; }
+  .se__stage { order: 0; max-width: 480px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .se__btn,
+  .se__flap-open,
+  .se__flap-shut,
+  .se__letter,
+  .se__postmark,
+  .se.is-sealed .se__letter,
+  .se.is-sealed .se__flap-open,
+  .se.is-sealed .se__flap-shut,
+  .se[data-js] .se__postmark,
+  .se[data-js].is-sealed .se__postmark { transition: none; }
+  .se__btn:hover,
+  .se__btn:active { transform: none; }
+}
+</style>
+</head>
+<body>
+<!-- sample page: start. It stands in for your own page; delete it, and the .demo-page rules in the CSS. -->
+<main class="demo-page">
+  <p>That was this week’s letter. The next one is on its way.</p>
+</main>
+<!-- sample page: end -->
+
+<footer class="se">
+  <div class="se__wrap">
+    <div class="se__main">
+      <section class="se__card" aria-labelledby="se-head">
+        <p class="se__mark">Postscript</p>
+        <h2 class="se__head" id="se-head">Small shops, one letter a week.</h2>
+        <p class="se__lede">Every Sunday: one shop, the people behind the counter and what they make by hand.</p>
+
+        <form class="se__form" method="post" action="#" novalidate data-se-form>
+          <label class="se__label" for="se-email">Your email</label>
+          <div class="se__row">
+            <input class="se__input" id="se-email" name="email" type="email" autocomplete="email" placeholder="name@example.com" required aria-describedby="se-error">
+            <button class="se__btn" type="submit">Subscribe</button>
+          </div>
+          <p class="se__error" id="se-error" aria-live="polite"></p>
+        </form>
+
+        <div class="se__done" role="status" hidden data-se-done>
+          <p><strong>Sealed and postmarked <span data-se-date>today</span>.</strong> Demo: nothing was sent.</p>
+          <button class="se__btn" type="button" data-se-again>Write another</button>
+        </div>
+      </section>
+
+      <div class="se__stage" aria-hidden="true">
+        <div class="se__env">
+          <div class="se__back"></div>
+          <div class="se__flap-open"></div>
+          <div class="se__letter">
+            <span class="se__letter-title">Dear reader,</span>
+            <span class="se__letter-line"></span>
+            <span class="se__letter-line"></span>
+            <span class="se__letter-line"></span>
+          </div>
+          <div class="se__front"></div>
+          <div class="se__flap-shut"></div>
+          <div class="se__addr">To<span data-se-to>you</span></div>
+          <div class="se__stamp"><span class="se__stamp-face">
+            <svg viewBox="0 0 40 50"><path d="M8 20h24l-3-8H11z M10 20v18h20V20 M17 38v-9h6v9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/></svg>
+          </span></div>
+          <div class="se__postmark">
+            <svg viewBox="0 0 100 100">
+              <path d="M-70 38q8-6 16 0t16 0 16 0 16 0M-70 50q8-6 16 0t16 0 16 0 16 0M-70 62q8-6 16 0t16 0 16 0 16 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+              <circle class="se__pm-disc" cx="50" cy="50" r="46"/>
+              <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="4"/>
+              <circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+            <span class="se__pm-date" data-se-stampdate>Sunday<br>post</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="se__base">
+      <div class="se__navs">
+        <nav aria-label="Postscript">
+          <ul class="se__list">
+            <li><a class="se__link" href="#archive">Archive</a></li>
+            <li><a class="se__link" href="#about">About</a></li>
+            <li><a class="se__link" href="#shops">Shops we love</a></li>
+            <li><a class="se__link" href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Social">
+          <ul class="se__list">
+            <li><a class="se__link" href="#instagram">Instagram</a></li>
+            <li><a class="se__link" href="#bluesky">Bluesky</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="se__copy">&copy; 2026 Postscript</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.querySelector('.se');
+  if (!root) return;
+  var form = root.querySelector('[data-se-form]');
+  var input = root.querySelector('#se-email');
+  var error = root.querySelector('#se-error');
+  var done = root.querySelector('[data-se-done]');
+  var again = root.querySelector('[data-se-again]');
+  var to = root.querySelector('[data-se-to]');
+  var dateText = root.querySelector('[data-se-date]');
+  var stampDate = root.querySelector('[data-se-stampdate]');
+  root.setAttribute('data-js', '');
+  var pattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  function mirror() {
+    var value = input.value.trim();
+    to.textContent = value || 'you';
+  }
+
+  function setError(message) {
+    error.textContent = message;
+    if (message) input.setAttribute('aria-invalid', 'true');
+    else input.removeAttribute('aria-invalid');
+  }
+
+  input.addEventListener('input', function () {
+    mirror();
+    if (input.hasAttribute('aria-invalid') && pattern.test(input.value.trim())) setError('');
+  });
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var value = input.value.trim();
+    if (!value) {
+      setError('Enter your email so we know where to post it.');
+      input.focus();
+      return;
+    }
+    if (!pattern.test(value)) {
+      setError('That address looks incomplete. Try name@example.com.');
+      input.focus();
+      return;
+    }
+    setError('');
+    var now = new Date();
+    var long = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(now);
+    var shortDay = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short' }).format(now);
+    var year = new Intl.DateTimeFormat('en-GB', { year: 'numeric' }).format(now);
+    dateText.textContent = long;
+    stampDate.textContent = '';
+    stampDate.appendChild(document.createTextNode(shortDay));
+    stampDate.appendChild(document.createElement('br'));
+    stampDate.appendChild(document.createTextNode(year));
+    root.classList.add('is-sealed');
+    form.hidden = true;
+    done.hidden = false;
+    again.focus();
+  });
+
+  again.addEventListener('click', function () {
+    root.classList.remove('is-sealed');
+    form.reset();
+    mirror();
+    setError('');
+    done.hidden = true;
+    form.hidden = false;
+    input.focus();
+  });
+})();
+</script>
+</body>
+</html>

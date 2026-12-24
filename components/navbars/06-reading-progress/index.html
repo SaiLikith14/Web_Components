@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading Progress navbar for Longform Weekly</title>
+<meta name="description" content="An article navbar that hides as you read down, returns when you scroll up, fills a vermilion progress line and shows the section you are reading.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · navbar · custom · component scope · nav: quiet edge-aligned article bar, wordmark and running section on the left, links and Share on the right, progress line along the bottom edge · footer: none · signature: when the bar slides away it leaves its vermilion progress line behind at the top of the screen */
+/* Hallmark · pre-emit critique: P4 H4 E5 S5 R4 V4 · weakest: H, the running head competes with the wordmark on phones, so below 640px it takes the wordmark's place once you pass the title instead of squeezing beside it */
+:root {
+  --rp-paper: oklch(99% 0.002 250);
+  --rp-paper-2: oklch(95.5% 0.006 250);
+  --rp-ink: oklch(22% 0.035 262);
+  --rp-ink-soft: oklch(44% 0.025 262);
+  --rp-rule: oklch(90% 0.01 262);
+  --rp-vermilion: oklch(61% 0.2 33);
+  --rp-shadow: oklch(22% 0.035 262 / 0.12);
+  --rp-font-serif: "Source Serif 4", "Iowan Old Style", Georgia, serif;
+  --rp-font-sans: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+}
+
+html { scroll-padding-top: 80px; }
+html, body { margin: 0; overflow-x: clip; }
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--rp-paper);
+  color: var(--rp-ink);
+  font-family: var(--rp-font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Bar */
+.rp {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--rp-paper);
+  color: var(--rp-ink);
+  font-family: var(--rp-font-sans);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+.rp[data-js] { transition: transform 280ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.rp[data-hidden] { transform: translateY(calc(-100% + 3px)); }
+.rp *, .rp *::before, .rp *::after { box-sizing: border-box; }
+.rp :where(p, ul) { margin: 0; }
+.rp ul { padding: 0; list-style: none; }
+.rp :where(a) { color: inherit; text-decoration: none; }
+.rp a:focus-visible,
+.rp button:focus-visible {
+  outline: 2px solid var(--rp-ink);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+.rp-nav a:active, .rp-word:active { color: var(--rp-ink-soft); }
+.rp button:active { transform: translateY(1px); }
+.rp button:disabled { opacity: 0.5; cursor: not-allowed; }
+.rp svg { display: block; flex: none; }
+
+.rp-sr {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+.rp-skip {
+  position: absolute;
+  top: 8px;
+  left: 16px;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  background: var(--rp-ink);
+  font-weight: 600;
+  white-space: nowrap;
+  transform: translateY(-200%);
+}
+.rp .rp-skip { color: var(--rp-paper); }
+.rp-skip:focus, .rp-skip:focus-visible { transform: none; outline-color: var(--rp-vermilion); }
+
+.rp-bar {
+  position: relative;
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding: 0 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 8px;
+  min-height: 64px;
+}
+
+/* Identity: wordmark and the running head */
+.rp-id { flex: 1 1 0; min-width: 0; display: grid; align-items: center; }
+.rp-word,
+.rp-context { grid-area: 1 / 1; }
+.rp-word {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--rp-font-serif);
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.rp-context { display: none; min-width: 0; }
+.rp-sec { font-weight: 600; font-size: 0.9375rem; white-space: nowrap; }
+.rp-now {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--rp-font-serif);
+  font-style: italic;
+  font-size: 1.0625rem;
+}
+.rp-now:empty { display: none; }
+
+/* Actions */
+.rp-actions { display: flex; align-items: center; gap: 4px; }
+.rp-share,
+.rp-menu-btn { display: none; }
+.rp[data-js] .rp-share,
+.rp[data-js] .rp-menu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 2px;
+  background: none;
+  color: var(--rp-ink);
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.rp[data-js] .rp-share:hover,
+.rp[data-js] .rp-menu-btn:hover { background: var(--rp-paper-2); }
+.rp-share svg, .rp-menu-btn svg { width: 20px; height: 20px; }
+.rp-share-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.rp-toast {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 16px;
+  padding: 8px 12px;
+  background: var(--rp-ink);
+  color: var(--rp-paper);
+  font-size: 0.875rem;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 180ms ease-out, transform 180ms ease-out;
+}
+.rp-toast:empty { display: none; }
+.rp-toast[data-show] { opacity: 1; transform: none; }
+
+/* Links */
+.rp-nav { flex-basis: 100%; order: 3; }
+.rp-nav ul { display: flex; flex-wrap: wrap; column-gap: 4px; }
+.rp-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 8px;
+  font-size: 0.9375rem;
+  white-space: nowrap;
+}
+.rp-nav a:hover { text-decoration: underline; text-underline-offset: 0.3em; }
+.rp-nav a[aria-current="page"] {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--rp-vermilion);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
+/* Progress line */
+.rp-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--rp-rule);
+  overflow: hidden;
+}
+.rp-fill {
+  display: block;
+  height: 100%;
+  background: var(--rp-vermilion);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+.rp-wrap-line { position: relative; padding-bottom: 4px; }
+
+/* Phones: the running head replaces the wordmark once you pass the title */
+@media (max-width: 639px) {
+  .rp[data-js] .rp-context {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    opacity: 0;
+    transform: translateY(6px);
+    pointer-events: none;
+    transition: opacity 200ms ease-out, transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .rp[data-js] .rp-sec { display: none; }
+  .rp[data-js] .rp-word { transition: opacity 200ms ease-out, transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .rp[data-js][data-past] .rp-word { opacity: 0; transform: translateY(-6px); pointer-events: none; }
+  .rp[data-js][data-past] .rp-context { opacity: 1; transform: none; pointer-events: auto; }
+}
+
+/* With scripting, links move into a menu under 960px */
+@media (max-width: 959px) {
+  .rp[data-js] .rp-nav {
+    display: none;
+    position: absolute;
+    top: calc(100% - 4px);
+    right: 16px;
+    width: min(320px, calc(100% - 32px));
+    padding: 8px;
+    background: var(--rp-paper);
+    border: 1px solid var(--rp-rule);
+    box-shadow: 0 16px 32px -16px var(--rp-shadow);
+  }
+  .rp[data-js][data-open] .rp-nav { display: block; animation: rp-drop 200ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .rp[data-js] .rp-nav ul { flex-direction: column; }
+  .rp[data-js] .rp-nav a { display: flex; min-height: 48px; padding: 0 12px; font-size: 1.0625rem; }
+  .rp[data-js] .rp-nav a:hover { background: var(--rp-paper-2); text-decoration: none; }
+  .rp[data-js] .rp-nav a[aria-current="page"] { text-decoration: none; box-shadow: inset 3px 0 0 var(--rp-vermilion); }
+}
+@keyframes rp-drop {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (min-width: 640px) {
+  .rp-bar { padding: 0 24px; column-gap: 16px; }
+  .rp-id { display: flex; align-items: center; gap: 16px; }
+  .rp-context {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    min-width: 0;
+    padding-left: 16px;
+    border-left: 1px solid var(--rp-rule);
+  }
+  .rp-sec { color: var(--rp-ink-soft); }
+  .rp-share-label { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
+  .rp-toast { right: 24px; }
+}
+@media (min-width: 960px) {
+  .rp-bar { padding: 0 40px; flex-wrap: nowrap; }
+  .rp-nav { flex-basis: auto; order: 0; }
+  .rp-nav ul { flex-wrap: nowrap; }
+  .rp[data-js] .rp-menu-btn { display: none; }
+  .rp-toast { right: 40px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rp[data-js],
+  .rp-toast,
+  .rp[data-js] .rp-context,
+  .rp[data-js] .rp-word { transition: none; }
+  .rp[data-hidden] { transform: none; }
+  .rp[data-js][data-open] .rp-nav { animation: none; }
+  .rp button:active { transform: none; }
+}
+
+/* sample page: start. It stands in for your own page; delete up to "sample page: end". */
+.demo-page { width: 100%; box-sizing: border-box; }
+.demo-page *, .demo-page *::after { box-sizing: border-box; }
+.demo-page:focus { outline: none; }
+.demo-page :where(h1, h2, p, ul, figure, table) { margin: 0; padding: 0; list-style: none; min-width: 0; }
+.demo-page :where(h1, h2) { overflow-wrap: break-word; text-wrap: balance; }
+.demo-page :where(img) { display: block; width: 100%; object-fit: cover; }
+.demo-page :where(a) { color: inherit; text-underline-offset: 4px; }
+.demo-page :where(a, button, [tabindex="0"]):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.demo-page { max-width: 1080px; margin-inline: auto; padding: 40px 16px 160px; }
+@media (min-width: 768px) { .demo-page { padding: 64px 24px 200px; } }
+.demo-article { color: var(--rp-ink-soft); font-family: var(--rp-font-serif); }
+.demo-article > :not(figure) { max-width: 680px; margin-inline: auto; }
+.demo-article h1, .demo-article h2 { color: var(--rp-ink); }
+.demo-article h1 { font-size: clamp(2.5rem, 1.6rem + 3.6vw, 4.25rem); font-weight: 700; line-height: 1.02; letter-spacing: -0.025em; }
+.demo-article h2 { margin-top: 64px; font-size: 1.75rem; font-weight: 600; line-height: 1.15; }
+.demo-article p { margin-top: 20px; font-size: 1.25rem; line-height: 1.6; }
+.demo-article .demo-by { font-family: var(--rp-font-sans); font-size: 1rem; }
+.demo-article figure { margin-top: 48px; }
+.demo-article figure img { aspect-ratio: 3 / 2; }
+.demo-article figcaption { margin-top: 12px; font-family: var(--rp-font-sans); font-size: 1rem; }
+.demo-credit { margin-top: 48px; font-size: 0.9375rem; line-height: 1.6; }
+/* sample page: end */
+</style>
+</head>
+<body>
+<header class="rp">
+  <a class="rp-skip" href="#main">Skip to article</a>
+  <div class="rp-wrap-line">
+    <div class="rp-bar">
+      <div class="rp-id">
+        <a class="rp-word" href="#home">Longform Weekly</a>
+        <p class="rp-context"><span class="rp-sec">Science</span><span class="rp-now"></span></p>
+      </div>
+
+      <nav class="rp-nav" id="rp-nav" aria-label="Main">
+        <ul>
+          <li><a href="#latest">Latest</a></li>
+          <li><a href="#essays">Essays</a></li>
+          <li><a href="#science" aria-current="page">Science</a></li>
+          <li><a href="#archive">Archive</a></li>
+        </ul>
+      </nav>
+
+      <div class="rp-actions">
+        <button class="rp-share" type="button">
+          <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 12.5V2.5M6.5 6 10 2.5 13.5 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 8.5H4.5v9h11v-9H14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <span class="rp-share-label">Share</span>
+        </button>
+        <button class="rp-menu-btn" type="button" aria-expanded="false" aria-controls="rp-nav">
+          <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 6h14M3 10h14M3 14h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          Menu
+        </button>
+      </div>
+
+      <p class="rp-toast" aria-live="polite"></p>
+    </div>
+    <div class="rp-progress" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="rp-fill"></span></div>
+  </div>
+</header>
+
+<!-- sample page: start. Everything up to "sample page: end" stands in for your own page; delete it, and the matching block in the CSS. -->
+<main class="demo-page" id="main" tabindex="-1">
+  <article class="demo-article" data-rp-article>
+    <h1>The glacier archivists</h1>
+    <p>Inside the freezer rooms where a small team keeps cores of ancient ice.</p>
+    <p class="demo-by">By Ines Marlow (sample article)</p>
+    <figure><img src="https://images.unsplash.com/photo-1550955183-92ad2041fbe3?w=1600&amp;q=80&amp;auto=format&amp;fit=crop" alt="Person in silhouette under the blue ceiling of an ice cave"><figcaption>A guide waits under the ceiling before the season’s last drilling.</figcaption></figure>
+
+    <h2>Core samples</h2>
+    <p>Each cylinder is logged, wrapped and shelved at minus thirty-six degrees. Nobody talks much in the room. Breath freezes on the sleeves, and pens stop working after a minute, so the labels are written in pencil.</p>
+    <p>The oldest piece on the shelf is no longer than a forearm. It fell as snow before anyone had thought to write down the weather.</p>
+
+    <h2>The cold chain</h2>
+    <p>A single warm hour in transit can erase a century of record. The drivers know this, and they plan their stops around plug sockets rather than coffee.</p>
+    <figure><img src="https://images.unsplash.com/photo-1701143917332-4639dbfeaa29?w=1600&amp;q=80&amp;auto=format&amp;fit=crop" alt="View out of a large ice cave towards a mountain"><figcaption>The mouth of the cave in the first light of March.</figcaption></figure>
+
+    <h2>What the bubbles say</h2>
+    <p>Trapped air is the archive’s quietest witness, and its most exact. Crack a sliver under a microscope and it lets go of a breath of old sky, which a machine reads before it can mix with ours.</p>
+    <p>The team keeps a small piece back from every core. It is for a question nobody has asked yet.</p>
+  </article>
+  <p class="demo-credit">Photos on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a> by <a href="https://unsplash.com/@mael_balland?utm_source=component_library&amp;utm_medium=referral">Maël BALLAND</a> and <a href="https://unsplash.com/@zbao?utm_source=component_library&amp;utm_medium=referral">Zongnan Bao</a>.</p>
+</main>
+<!-- sample page: end -->
+
+<script>
+(() => {
+  const root = document.querySelector('.rp');
+  if (!root) return;
+  root.setAttribute('data-js', '');
+
+  const word = root.querySelector('.rp-word');
+  const now = root.querySelector('.rp-now');
+  const fill = root.querySelector('.rp-fill');
+  const meter = root.querySelector('.rp-progress');
+  const share = root.querySelector('.rp-share');
+  const toast = root.querySelector('.rp-toast');
+  const menuBtn = root.querySelector('.rp-menu-btn');
+  const bar = root.querySelector('.rp-bar');
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const narrow = window.matchMedia('(max-width: 639px)');
+  const wide = window.matchMedia('(min-width: 960px)');
+
+  const article = document.querySelector('[data-rp-article]') || document.querySelector('main');
+  const title = article ? article.querySelector('h1') : null;
+  const heads = article ? Array.from(article.querySelectorAll('h2')) : [];
+
+  // Progress: how far through the article the reader is.
+  let lastValue = -1;
+  const updateProgress = () => {
+    if (!article) return;
+    const rect = article.getBoundingClientRect();
+    const span = rect.height - window.innerHeight;
+    let p = span > 0 ? -rect.top / span : (rect.bottom <= window.innerHeight ? 1 : 0);
+    p = Math.min(1, Math.max(0, p));
+    fill.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+    const value = Math.round(p * 100);
+    if (value !== lastValue) {
+      lastValue = value;
+      meter.setAttribute('aria-valuenow', String(value));
+    }
+  };
+
+  // Hide on the way down, return on the way up.
+  let hidden = false;
+  let lastY = window.scrollY;
+  let menuOpen = false;
+  const setHidden = (h) => {
+    if (h === hidden) return;
+    hidden = h;
+    root.toggleAttribute('data-hidden', h);
+  };
+  const updateHidden = () => {
+    const y = window.scrollY;
+    const dy = y - lastY;
+    if (y <= 0) { setHidden(false); lastY = y; return; }
+    if (Math.abs(dy) < 8) return;
+    const keyboardInside = !!root.querySelector(':focus-visible');
+    if (dy > 0 && y > root.offsetHeight + 40 && !still.matches && !menuOpen && !keyboardInside) setHidden(true);
+    else if (dy < 0) setHidden(false);
+    lastY = y;
+  };
+
+  let ticking = false;
+  const onScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(() => {
+      ticking = false;
+      updateProgress();
+      updateHidden();
+    });
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', updateProgress);
+  root.addEventListener('focusin', () => setHidden(false));
+  updateProgress();
+
+  // Running head: IntersectionObserver tells us when the title and headings cross the top of the page.
+  let past = false;
+  let shownText = '';
+  const setRunningHead = () => {
+    if (!title) return;
+    const barBottom = 64;
+    const isPast = title.getBoundingClientRect().bottom < barBottom;
+    const line = Math.max(window.innerHeight * 0.25, 96);
+    let active = null;
+    heads.forEach((h) => { if (h.getBoundingClientRect().top < line) active = h; });
+    const text = isPast ? (active || title).textContent.trim() : '';
+
+    if (isPast !== past) {
+      past = isPast;
+      root.toggleAttribute('data-past', past);
+      word.inert = past && narrow.matches;
+    }
+    if (text !== shownText) {
+      shownText = text;
+      now.textContent = text;
+      if (text && !still.matches && typeof now.animate === 'function') {
+        now.animate(
+          [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }],
+          { duration: 220, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' }
+        );
+      }
+    }
+  };
+  if (title && 'IntersectionObserver' in window) {
+    const titleIo = new IntersectionObserver(setRunningHead, { rootMargin: '-64px 0px 0px 0px', threshold: [0, 1] });
+    titleIo.observe(title);
+    const headIo = new IntersectionObserver(setRunningHead, { rootMargin: '0px 0px -75% 0px', threshold: [0, 1] });
+    heads.forEach((h) => headIo.observe(h));
+  }
+  const onNarrow = () => { word.inert = past && narrow.matches; };
+  if (narrow.addEventListener) narrow.addEventListener('change', onNarrow);
+  else if (narrow.addListener) narrow.addListener(onNarrow);
+
+  // Share: the system sheet where there is one, otherwise copy the link.
+  let toastTimer = 0;
+  const say = (msg) => {
+    window.clearTimeout(toastTimer);
+    toast.textContent = msg;
+    window.requestAnimationFrame(() => toast.setAttribute('data-show', ''));
+    toastTimer = window.setTimeout(() => {
+      toast.removeAttribute('data-show');
+      toastTimer = window.setTimeout(() => { toast.textContent = ''; }, 300);
+    }, 2400);
+  };
+  share.addEventListener('click', async () => {
+    const data = { title: document.title, url: window.location.href };
+    if (navigator.share) {
+      try { await navigator.share(data); return; }
+      catch (err) { if (err && err.name === 'AbortError') return; }
+    }
+    try {
+      await navigator.clipboard.writeText(data.url);
+      say('Link copied');
+    } catch (err) {
+      say('Copy the link from the address bar');
+    }
+  });
+
+  // Menu under 960px.
+  const setMenu = (open, returnFocus) => {
+    menuOpen = open;
+    root.toggleAttribute('data-open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+    if (open) setHidden(false);
+    if (!open && returnFocus) menuBtn.focus();
+  };
+  menuBtn.addEventListener('click', () => setMenu(!menuOpen, false));
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menuOpen) {
+      event.preventDefault();
+      setMenu(false, true);
+    }
+  });
+  document.addEventListener('pointerdown', (event) => {
+    if (menuOpen && !bar.contains(event.target)) setMenu(false, false);
+  });
+  root.querySelector('.rp-nav').addEventListener('click', (event) => {
+    if (event.target.closest('a') && menuOpen) setMenu(false, false);
+  });
+  const onWide = () => { if (wide.matches && menuOpen) setMenu(false, false); };
+  if (wide.addEventListener) wide.addEventListener('change', onWide);
+  else if (wide.addListener) wide.addListener(onWide);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,798 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Overprint — Registration Error</title>
+<style>
+@font-face {
+  font-family: DM;
+  src: url('../assets/dm.woff2') format('woff2');
+  font-weight: 100 1000;
+  font-display: swap;
+}
+* {
+  box-sizing: border-box;
+}
+:root {
+  --blue: #263bce;
+  --paper: #fff9e9;
+  --yellow: #ffe528;
+  --black: #161523;
+  --cyan: #15d9ff;
+  --pink: #ff378d;
+  color: var(--paper);
+  font:
+    500 16px/1.25 DM,
+    Arial,
+    sans-serif;
+  background: var(--blue);
+}
+body,
+h1,
+p {
+  margin: 0;
+}
+body {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding: 0 6vw;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 36% 30%, #344de9 0, #293ed7 56%, #2036c1);
+}
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' fill='white' d='M0 0H200V200H0Z'/%3E%3C/svg%3E");
+  opacity: 0.34;
+  mix-blend-mode: overlay;
+}
+header,
+.logo,
+.save,
+main,
+.panel,
+.ink,
+.tools,
+.readout,
+.adjust,
+.nudge button {
+  display: flex;
+  align-items: center;
+}
+header {
+  justify-content: space-between;
+  padding-top: clamp(16px, 3.5svh, 42px);
+}
+.logo {
+  font-size: clamp(24px, 2.55vw, 46px);
+  font-weight: 900;
+  letter-spacing: -0.08em;
+  line-height: 1;
+  gap: 0.28em;
+}
+.logo svg {
+  width: 1.35em;
+  overflow: visible;
+  transform: rotate(-20deg);
+}
+button {
+  color: inherit;
+  font: inherit;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  background: none;
+  transition: transform 0.14s;
+}
+button:focus-visible,
+canvas:focus-visible {
+  outline: 3px dashed white;
+  outline-offset: 5px;
+}
+button:active {
+  transform: scale(0.95);
+}
+.save,
+.adjust {
+  font-size: clamp(14px, 1.15vw, 19px);
+  font-weight: 800;
+  gap: 0.6em;
+  letter-spacing: -0.025em;
+}
+.save {
+  background: var(--yellow);
+  color: var(--black);
+  padding: 0.82em 1.2em;
+  border: 2px solid var(--black);
+  box-shadow: 3px 3px var(--black);
+  transform: rotate(-2deg);
+}
+.save:hover {
+  transform: rotate(0);
+}
+.save:active {
+  box-shadow: none;
+  transform: translate(3px, 3px);
+}
+button svg {
+  width: 1.3em;
+  height: 1.3em;
+  flex-shrink: 0;
+}
+main {
+  display: grid;
+  grid-template-columns: 46% 48%;
+  grid-template-rows: auto auto;
+  justify-content: space-between;
+  margin: auto;
+  width: min(100%, 1520px);
+  padding: clamp(22px, 4svh, 62px) 0 clamp(30px, 6svh, 84px);
+  row-gap: clamp(18px, 3.7svh, 38px);
+}
+.intro {
+  align-self: end;
+}
+h1 {
+  font-size: clamp(78px, min(13vw, 19svh), 250px);
+  font-weight: 1000;
+  letter-spacing: -0.08em;
+  line-height: 0.77;
+  transform: skewX(-8deg) rotate(-3deg);
+  position: relative;
+  text-shadow: 0.024em 0.024em var(--black);
+}
+h1 span {
+  display: block;
+  transform-origin: left;
+  width: max-content;
+}
+h1 .top {
+  transform: scaleX(1.23);
+}
+h1 .btm {
+  transform: scaleX(0.68);
+}
+.burst {
+  position: absolute;
+  top: -0.3em;
+  left: 2.4em;
+  width: 1.19em;
+  height: 1.19em;
+  transform: rotate(17deg) skewX(8deg);
+  filter: drop-shadow(0.026em 0.022em var(--black));
+}
+.intro p {
+  font-size: clamp(16px, 1.5vw, 23px);
+  letter-spacing: -0.025em;
+  line-height: 1.35;
+  margin-top: clamp(23px, 4svh, 42px);
+  max-width: 33ch;
+  text-wrap: pretty;
+}
+.sheet {
+  grid-column: 2;
+  grid-row: 1/3;
+  display: grid;
+  place-items: center;
+}
+.art {
+  width: min(93%, 53svh);
+  transform: rotate(6deg);
+  position: relative;
+  box-shadow:
+    0 5px 6px #0810614d,
+    3px 13px 15px #11196f45,
+    6px 35px 47px #13166296;
+  background: var(--paper);
+}
+.art::before,
+.art::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+  background: linear-gradient(90deg, #fff0 48%, #6b561415 49.8%, #fff4 50.1%, #fff0 53%);
+  mix-blend-mode: multiply;
+}
+.art::after {
+  background: linear-gradient(#fff0 48%, #7c511616 49.65%, #fff5 50%, #fff0 52%);
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+canvas:active {
+  cursor: grabbing;
+}
+.panel {
+  align-self: start;
+  gap: clamp(20px, 3.25vw, 65px);
+  width: 100%;
+}
+.settings {
+  flex: 0 1 auto;
+}
+.ink {
+  gap: clamp(12px, 1.1vw, 24px);
+}
+.ink button {
+  width: clamp(39px, 3.75vw, 64px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--black);
+  font-weight: 900;
+  font-size: clamp(16px, 1.6vw, 25px);
+  border: 2px solid var(--black);
+  box-shadow: 2px 2px var(--black);
+}
+.ink button:hover {
+  transform: translateY(-2px);
+}
+.ink button[aria-pressed='true'] {
+  outline: 3px solid var(--paper);
+  outline-offset: 3px;
+}
+.ink button:nth-child(1) {
+  background: var(--cyan);
+}
+.ink button:nth-child(2) {
+  background: var(--pink);
+}
+.ink button:nth-child(3) {
+  background: var(--yellow);
+}
+.readout {
+  margin-top: 16px;
+  gap: 8px;
+  white-space: nowrap;
+  min-width: 17ch;
+  font:
+    600 clamp(12px, 1.03vw, 18px)/1.1 Consolas,
+    monospace;
+}
+.readout span {
+  font:
+    bold 1.1em DM,
+    Arial,
+    sans-serif;
+  letter-spacing: -0.03em;
+}
+.tools {
+  gap: clamp(16px, 1.9vw, 40px);
+  margin-top: 15px;
+}
+.adjust {
+  gap: 6px;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.adjust:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.nudge {
+  --unit: clamp(37px, 3.55vw, 62px);
+  display: grid;
+  grid-template-columns: repeat(3, var(--unit));
+  grid-template-rows: repeat(3, var(--unit));
+  position: relative;
+}
+.nudge button,
+.hub {
+  background: var(--black);
+  justify-content: center;
+  border: 1px solid var(--black);
+}
+.nudge button {
+  font-size: clamp(16px, 1.55vw, 24px);
+  position: relative;
+  box-shadow: 0 2px #0b0a13;
+}
+.nudge button:hover {
+  color: var(--yellow);
+}
+.nudge .north {
+  grid-column: 2;
+  border-radius: 6px 6px 0 0;
+}
+.nudge .west {
+  grid-row: 2;
+  border-radius: 6px 0 0 6px;
+}
+.nudge .east {
+  grid-row: 2;
+  grid-column: 3;
+  border-radius: 0 6px 6px 0;
+}
+.nudge .south {
+  grid-row: 3;
+  grid-column: 2;
+  border-radius: 0 0 6px 6px;
+}
+.hub {
+  grid-row: 2;
+  grid-column: 2;
+  position: relative;
+}
+.hub::after {
+  content: '';
+  position: absolute;
+  inset: 24%;
+  border: 1px solid #0003;
+  border-radius: 50%;
+  background: #11101c;
+  box-shadow: inset -1px -1px 2px #ffffff32;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(100%);
+}
+@media (min-width: 731px) and (max-width: 930px) {
+  body {
+    padding-inline: 4vw;
+  }
+  .panel {
+    gap: 16px;
+  }
+  .nudge {
+    --unit: 34px;
+  }
+  .tools {
+    gap: 15px;
+  }
+  .adjust {
+    font-size: 13px;
+  }
+}
+@media (max-width: 730px) {
+  body {
+    padding: 0 5vw;
+  }
+  header {
+    padding-top: 16px;
+  }
+  .logo {
+    font-size: 24px;
+  }
+  .save {
+    font-size: 13px;
+    padding: 0.68em 1em;
+    box-shadow: 2px 2px var(--black);
+  }
+  main {
+    grid-template-columns: 100%;
+    gap: clamp(16px, 3.2svh, 30px);
+    padding: clamp(18px, 3svh, 30px) 0 21px;
+  }
+  h1 {
+    display: flex;
+    align-items: center;
+    gap: 0.18em;
+    font-size: min(13vw, 8.6svh);
+    width: max-content;
+    margin: 0 auto;
+    transform: skewX(-8deg) rotate(-2deg) scaleX(0.87);
+  }
+  .burst {
+    display: none;
+  }
+  h1 .top,
+  h1 .btm {
+    transform: none;
+  }
+  .intro p {
+    font-size: 14px;
+    max-width: 40ch;
+    text-wrap: balance;
+    margin: 13px auto 0;
+    text-align: center;
+  }
+  .sheet {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .art {
+    width: clamp(195px, min(74%, 35svh), 355px);
+    transform: rotate(4deg);
+  }
+  .panel {
+    justify-content: center;
+    gap: clamp(18px, 8vw, 48px);
+    padding-top: 5px;
+  }
+  .ink {
+    gap: 14px;
+  }
+  .ink button {
+    width: 38px;
+  }
+  .readout {
+    font-size: 12px;
+    margin-top: 13px;
+  }
+  .tools {
+    gap: 15px;
+    margin-top: 12px;
+  }
+  .adjust {
+    font-size: 13px;
+  }
+  .nudge {
+    --unit: 38px;
+  }
+}
+@media (max-width: 365px) {
+  .panel {
+    gap: 14px;
+  }
+  .adjust {
+    font-size: 12px;
+  }
+  .nudge {
+    --unit: 34px;
+  }
+  .intro p {
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo"><svg viewBox="0 0 44 32" aria-hidden="true"><ellipse fill="#11e3ff" cx="13" cy="16" rx="12" ry="14"/><ellipse fill="#ff3a98" cx="22" cy="16" rx="12" ry="14"/><ellipse fill="#ffe528" cx="31" cy="16" rx="12" ry="14"/><path d="M22 6q-6 10 0 20 6-10 0-20" fill="#161523"/></svg>Overprint</div>
+ <button class="save"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6" fill="none" aria-hidden="true"><path d="M12 2v14m-6-6 6 6 6-6M4 16v5h16v-5"/></svg>Save poster</button>
+</header>
+<main>
+ <div class="intro">
+  <h1><span class="top">OFF</span> <span class="btm">REGISTER</span><svg class="burst" viewBox="0 0 100 100" aria-hidden="true"><path fill="#ffe528" d="M50 0l6 27L75 6l-8 27 27-8-21 19 27 6-27 6 21 19-27-8 8 27-19-21-6 27-6-27-19 21 8-27-27 8 21-19L0 50l27-6L6 25l27 8-8-27 19 21Z"/><g stroke="#171725" stroke-width="3.5" fill="none"><circle cx="50" cy="50" r="19"/><path d="M50 22v56M22 50h56"/></g></svg></h1>
+  <p>Pick an ink, then drag the poster to shift its print layer. Keep the offset or line it up.</p>
+ </div>
+ <div class="sheet">
+  <div class="art"><canvas width="1200" height="1600" tabindex="0" aria-label="Nightshift concert poster. Drag the selected plate or use arrow keys."></canvas></div>
+ </div>
+ <div class="panel">
+  <div class="settings">
+   <div class="ink" role="group" aria-label="Print layer">
+    <button aria-label="Cyan" aria-pressed="true">C</button><button aria-label="Magenta" aria-pressed="false">M</button><button aria-label="Yellow" aria-pressed="false">Y</button>
+   </div>
+   <div class="readout" role="status"></div>
+   <div class="tools">
+    <button class="adjust" id="align"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><path d="M12 1v7m0 8v7M1 12h7m8 0h7"/><circle fill="currentColor" cx="12" cy="12" r="1"/></svg>Auto-align</button>
+    <button class="adjust" id="mix"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6c9 0 9 12 18 12m-5-4 5 4-5 4M3 18c9 0 9-12 18-12m-5-4 5 4-5 4"/></svg>Remix</button>
+   </div>
+  </div>
+  <div class="nudge" role="group" aria-label="Shift selected layer">
+   <button class="north" aria-label="Move up"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" fill="none" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button>
+   <button class="west" aria-label="Move left"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+   <i class="hub"></i>
+   <button class="east" aria-label="Move right"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+   <button class="south" aria-label="Move down"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="3" fill="none" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+  </div>
+ </div>
+</main>
+<script>
+const $ = (s) => document.querySelector(s),
+  canvas = $('canvas'),
+  out = canvas.getContext('2d')
+const inks = ['#10dbff', '#ff0889', '#ffee04']
+const keys = ['C', 'M', 'Y'],
+  names = ['Cyan', 'Magenta', 'Yellow']
+let selected = 0,
+  offsets = [
+    [-6, 3],
+    [6, -4],
+    [2, 3],
+  ],
+  plates = [],
+  queued = false
+const buffer = () => {
+  const c = document.createElement('canvas')
+  c.width = canvas.width
+  c.height = canvas.height
+  return c
+}
+// Each mask is inked separately. White cuts through, CMY overprints as near-black.
+function plate(index) {
+  const sheet = buffer(),
+    c = sheet.getContext('2d')
+  c.scale(2, 2)
+  const color = (code) => (code.includes(keys[index]) ? inks[index] : '#fff')
+  const K = 'CMY',
+    W = '',
+    C = 'C',
+    M = 'M',
+    Y = 'Y',
+    B = 'CM',
+    R = 'MY'
+  function path(d, fill = K, outline, width = 1) {
+    const p = new Path2D(d)
+    if (fill !== null) {
+      c.fillStyle = color(fill)
+      c.fill(p)
+    }
+    if (outline !== undefined) {
+      c.strokeStyle = color(outline)
+      c.lineWidth = width
+      c.stroke(p)
+    }
+  }
+  function oval(x, y, rx, ry, fill, rotation = 0) {
+    c.beginPath()
+    c.ellipse(x, y, rx, ry, rotation, 0, Math.PI * 2)
+    c.fillStyle = color(fill)
+    c.fill()
+  }
+  function title(s, x, y, w, h, fill, tracking = -5) {
+    c.save()
+    c.font = '1000 120px DM, Arial, sans-serif'
+    c.letterSpacing = tracking + 'px'
+    const m = c.measureText(s)
+    c.translate(x, y)
+    c.scale(
+      w / (m.actualBoundingBoxLeft + m.actualBoundingBoxRight),
+      h / (m.actualBoundingBoxAscent + m.actualBoundingBoxDescent),
+    )
+    c.fillStyle = color(fill)
+    c.fillText(s, m.actualBoundingBoxLeft, m.actualBoundingBoxAscent)
+    c.restore()
+  }
+  function star(x, y, r, fill) {
+    c.save()
+    c.translate(x, y)
+    c.scale(r / 20, r / 20)
+    path('M0 -25Q2 -2 20 0Q2 2 0 25Q-2 2 -20 0Q-2 -2 0 -25Z', fill)
+    c.restore()
+  }
+  c.fillStyle = 'white'
+  c.fillRect(0, 0, 600, 800)
+  for (const x of [23, 577])
+    for (const y of [23, 777]) {
+      c.save()
+      c.translate(x, y)
+      oval(0, 0, 9, 9, K)
+      oval(0, 0, 7, 7, W)
+      path('M0 -13V13M-13 0H13', null, K, 2)
+      c.restore()
+    }
+  title('AFTER HOURS', 51, 17, 163, 14, K, 4)
+  title('THE GLASSHOUSE', 399, 17, 151, 14, K, 4)
+  for (let i = 0; i < 14; i++) oval(237 + i * 9.7, 24, 3.5, 3.5, [C, M, Y, K][i % 4])
+  // Circular backdrop, sunbeams and halftone shadows.
+  oval(300, 394, 253, 253, M)
+  for (let i = 0; i < 36; i++) {
+    c.save()
+    c.translate(300, 394)
+    c.rotate((i * Math.PI) / 18)
+    path('M0 0L-9 -252L9 -252Z', Y)
+    c.restore()
+  }
+  oval(300, 394, 195, 195, K)
+  oval(300, 394, 183, 183, C)
+  for (let y = -176; y < 183; y += 9) {
+    for (let x = -176; x < 183; x += 9)
+      if (x * x + y * y < 177 * 177) oval(300 + x, 394 + y, (180 + y) / 86, (180 + y) / 86, B)
+  }
+  title('NIGHTSHIFT', 24, 44, 552, 127, K, -9)
+  // Left and right moth wings share the same cut-paper geometry.
+  for (let half = 0; half < 2; half++) {
+    c.save()
+    if (half) {
+      c.translate(600, 0)
+      c.scale(-1, 1)
+    }
+    path(
+      'M300 419Q203 378 146 431Q41 455 65 569L81 551Q65 614 122 614L117 580Q174 631 187 581Q234 646 164 660Q267 677 297 465Z',
+      K,
+      W,
+      7,
+    )
+    path(
+      'M290 438Q165 389 87 541Q111 530 126 513Q116 547 139 578Q153 552 181 542Q219 553 239 520Q248 573 207 637Q288 580 290 438Z',
+      M,
+    )
+    path('M297 410Q165 439 122 554Q120 484 212 436L94 488Q142 447 224 421L165 395Z', C)
+    path('M269 438Q152 478 148 553Q181 521 212 524Q249 512 269 438Z', Y, K, 5)
+    oval(202, 492, 41, 22, K, -0.73)
+    oval(202, 492, 27, 15, C, -0.73)
+    oval(202, 492, 16, 10, K, -0.73)
+    star(198, 488, 10, W)
+    for (let i = 0; i < 7; i++) oval(239 + i * 4, 572 - i * 12, 2 + i * 0.44, 4 + i * 0.39, K, 0.36)
+    path('M294 430C221 437 114 413 65 332C34 277 35 209 19 181Q133 178 242 311L300 410Z', K, W, 7)
+    path('M272 399Q193 282 54 203Q101 345 272 399Z', Y)
+    path('M76 228L214 346Q141 316 116 302Z', M)
+    path('M73 263C80 353 165 408 264 409Q137 363 73 263Z', C)
+    path('M74 198Q190 243 254 349L148 247Z', M)
+    for (let i = 0; i < 6; i++) {
+      const t = i / 6
+      oval(103 + 122 * t, 340 + 98 * t - 42 * t * t, 5 + i, 4, K, 0.6)
+      oval(72 + 153 * t, 211 + 95 * t + 52 * t * t, 3 + i * 0.3, 2 + i * 0.2, W, 0.68)
+    }
+    // Eyelid, ringed iris and the white reflection painted into each wing.
+    c.save()
+    c.translate(157, 322)
+    c.rotate(0.76)
+    path('M-74 0Q-3 -80 74 0Q-6 77 -74 0Z', W, K, 9)
+    oval(0, 0, 38, 38, K)
+    oval(0, 0, 31, 31, M)
+    oval(0, 0, 21, 21, Y)
+    oval(0, 0, 14, 14, K)
+    star(9, -9, 11, W)
+    for (let i = -2; i <= 2; i++) path('M' + i * 17 + ' -31l' + i * 6 + ' -20', null, K, 4)
+    c.restore()
+    path('M295 370Q269 289 184 249Q221 274 234 260Q244 280 247 309Q260 299 266 305Q271 328 274 345Z', K)
+    path('M294 354Q266 225 204 224', null, K, 5)
+    oval(205, 224, 14, 7, K, 0.4)
+    path('M289 407Q195 391 180 458M293 433Q239 431 213 494M299 467Q249 480 246 524', null, K, 7)
+    star(55, 416, 26, K)
+    star(114, 623, 31, K)
+    star(139, 194, 17, K)
+    star(86, 447, 10, K)
+    star(71, 639, 11, K)
+    star(111, 211, 9, K)
+    c.restore()
+  }
+  oval(300, 463, 36, 125, K)
+  for (let i = 0; i < 7; i++) {
+    const w = 27 - i * 2.6,
+      y = 470 + i * 15
+    path(
+      'M' + (300 - w) + ' ' + y + 'q' + w + ' 13 ' + 2 * w + ' 0v7q-' + w + ' 14 -' + 2 * w + ' 0Z',
+      i % 2 ? Y : W,
+    )
+  }
+  oval(300, 379, 49, 54, K)
+  oval(300, 403, 56, 58, K)
+  oval(300, 396, 45, 46, Y)
+  path('M259 393Q300 347 341 393Q300 441 259 393Z', W, K, 5)
+  oval(300, 393, 23, 23, K)
+  oval(300, 393, 16, 16, C)
+  oval(300, 393, 11, 11, K)
+  star(306, 386, 8, W)
+  star(300, 258, 42, Y)
+  path('M300 214V201M300 301V327', null, K, 4)
+  // Footer typesetting is separated into the same moving ink channels.
+  path('M26 672H574V751H26Z', K)
+  title('08.16', 39, 684, 163, 54, Y, -6)
+  title('LIVE + LOUD', 224, 684, 332, 54, W, -7)
+  title('MOTH CLUB', 52, 768, 162, 15, K, 6)
+  title('DOORS 8PM', 390, 768, 157, 15, K, 6)
+  for (let x = 235; x < 370; x += 4) {
+    c.fillStyle = color(K)
+    c.fillRect(x, 768, 1 + (x % 3), 14)
+  }
+  return sheet
+}
+// Grain is cached so dragging a plate only composites a few bitmaps.
+function texture() {
+  const layer = buffer(),
+    c = layer.getContext('2d')
+  const image = c.createImageData(1200, 1600),
+    pixels = image.data
+  let seed = 2026
+  for (let i = 0; i < pixels.length; i += 4) {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0
+    const grain = seed >>> 24
+    const shade = grain > 224 ? grain - 224 : 0
+    pixels[i] = 255 - shade
+    pixels[i + 1] = 249 - shade
+    pixels[i + 2] = 233 - shade
+    pixels[i + 3] = 255
+  }
+  c.putImageData(image, 0, 0)
+  return layer
+}
+const paper = texture()
+function display() {
+  queued = false
+  out.globalCompositeOperation = 'source-over'
+  out.drawImage(paper, 0, 0)
+  out.globalCompositeOperation = 'multiply'
+  plates.forEach((p, i) => out.drawImage(p, offsets[i][0] * 2, offsets[i][1] * 2))
+  const [x, y] = offsets[selected]
+  const aligned = offsets.every(([x, y]) => !x && !y)
+  $('.readout').innerHTML =
+    '<span>' + names[selected] + '</span> ' + (aligned ? 'All aligned' : 'X ' + x + ' · Y ' + y)
+}
+function queue() {
+  if (!queued) {
+    queued = true
+    requestAnimationFrame(display)
+  }
+}
+function offset(x, y) {
+  offsets[selected] = [x, y].map((n) => Math.min(35, Math.max(-35, Math.round(n))))
+  queue()
+}
+const moves = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }
+function nudge([dx, dy]) {
+  const [x, y] = offsets[selected]
+  offset(x + dx, y + dy)
+}
+const inkButtons = document.querySelectorAll('.ink button')
+inkButtons.forEach(
+  (button, i) =>
+    (button.onclick = () => {
+      selected = i
+      inkButtons.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)))
+      display()
+    }),
+)
+for (const [dir, key] of Object.entries({
+  north: 'ArrowUp',
+  south: 'ArrowDown',
+  east: 'ArrowRight',
+  west: 'ArrowLeft',
+}))
+  $('.' + dir).onclick = () => nudge(moves[key])
+canvas.onkeydown = (e) => {
+  if (moves[e.key]) {
+    e.preventDefault()
+    nudge(moves[e.key])
+  }
+}
+let drag = null
+canvas.onpointerdown = (e) => {
+  if (e.button !== 0) return
+  canvas.focus({ preventScroll: true })
+  canvas.setPointerCapture(e.pointerId)
+  const m = new DOMMatrix(getComputedStyle($('.art')).transform)
+  drag = { x: e.clientX, y: e.clientY, initial: offsets[selected], theta: Math.atan2(m.b, m.a) }
+}
+canvas.onpointermove = (e) => {
+  if (!drag || !canvas.hasPointerCapture(e.pointerId)) return
+  const a = drag.theta,
+    dx = e.clientX - drag.x,
+    dy = e.clientY - drag.y,
+    scale = 600 / canvas.clientWidth
+  offset(
+    drag.initial[0] + (dx * Math.cos(a) + dy * Math.sin(a)) * scale,
+    drag.initial[1] + (dy * Math.cos(a) - dx * Math.sin(a)) * scale,
+  )
+}
+canvas.onlostpointercapture = () => (drag = null)
+$('#align').onclick = () => {
+  offsets = keys.map(() => [0, 0])
+  display()
+}
+$('#mix').onclick = () => {
+  const rnd = () => Math.round(Math.random() * 26) - 13
+  offsets = keys.map(() => [rnd(), rnd()])
+  display()
+}
+$('.save').onclick = () => {
+  display()
+  canvas.toBlob((blob) => {
+    const link = document.createElement('a')
+    link.download = 'nightshift-overprint.png'
+    link.href = URL.createObjectURL(blob)
+    link.click()
+    setTimeout(() => URL.revokeObjectURL(link.href), 2000)
+  })
+}
+function start() {
+  plates = inks.map((_, i) => plate(i))
+  display()
+}
+document.fonts.load('1000 120px DM').then(start, start)
+</script>
+</body>
+</html>

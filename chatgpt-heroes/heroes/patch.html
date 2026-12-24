@@ -1,0 +1,951 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Patchbay — Connect your apps</title>
+<style>
+@font-face {
+  font-family: DM;
+  src: url('../assets/dm.woff2') format('woff2');
+  font-weight: 100 1000;
+  font-display: swap;
+}
+* {
+  box-sizing: border-box;
+}
+:root {
+  color-scheme: dark;
+  --light: #f4f3e9;
+  --safety: #ff7634;
+  --line: #16191c;
+  --mono: 'Consolas', 'Courier New', monospace;
+  font:
+    500 16px/1.25 DM,
+    Arial,
+    sans-serif;
+  color: var(--light);
+}
+body,
+h1,
+p {
+  margin: 0;
+}
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  background: radial-gradient(ellipse at 52% 55%, #343c44 0, #191d21 53%, #101215 91%);
+  padding: 0 5vw;
+  isolation: isolate;
+}
+body::after,
+.rack::after {
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 170 170' xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.77' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='white' filter='url(%23n)' d='M0 0H170V170H0Z'/%3E%3C/svg%3E");
+  pointer-events: none;
+  content: '';
+  opacity: 0.13;
+  border-radius: inherit;
+}
+body::after {
+  z-index: -1;
+  position: fixed;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #60eacf;
+  outline-offset: 5px;
+}
+header,
+.brand,
+.live,
+.reset,
+.actions,
+.dial,
+.key,
+.channel,
+.text,
+.socket,
+.row {
+  display: flex;
+  align-items: center;
+}
+header {
+  justify-content: space-between;
+  padding-top: clamp(16px, 3.8svh, 46px);
+  gap: clamp(15px, 2.5vw, 40px);
+}
+.brand {
+  font-weight: 780;
+  font-size: clamp(22px, 2.05vw, 38px);
+  letter-spacing: -0.055em;
+  gap: 0.3em;
+  margin-right: auto;
+}
+.brand svg {
+  width: 1.25em;
+  transform: rotate(-35deg);
+}
+.live,
+.reset {
+  font-size: clamp(13px, 1.12vw, 17px);
+  gap: 8px;
+}
+.live {
+  color: #c8cbd1;
+}
+.live::before,
+.led {
+  content: '';
+  width: 7px;
+  height: 7px;
+  background: #8cfac8;
+  box-shadow: 0 0 12px #47ff9990;
+  border-radius: 50%;
+}
+.reset svg {
+  width: 1.15em;
+}
+.reset:hover {
+  color: var(--safety);
+}
+main {
+  margin: auto;
+  width: min(100%, 1180px);
+  padding: clamp(24px, 4.5svh, 70px) 0 clamp(36px, 7svh, 95px);
+}
+.intro {
+  text-align: center;
+  margin-bottom: clamp(27px, 5svh, 62px);
+}
+h1 {
+  font-size: clamp(48px, min(7vw, 11.5svh), 116px);
+  line-height: 1.01;
+  letter-spacing: -0.065em;
+  font-weight: 680;
+}
+.intro p {
+  color: #c9ced1;
+  font-size: clamp(15px, 1.45vw, 22px);
+  letter-spacing: -0.02em;
+  margin-top: clamp(10px, 1.9svh, 22px);
+}
+.rack {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid #090a0c;
+  border-radius: 22px;
+  padding: clamp(24px, 3.4svh, 42px) clamp(24px, 4vw, 64px) clamp(16px, 3.2svh, 40px);
+  background: linear-gradient(#464c52, #383d43 18%, #33383e 64%, #282e33);
+  box-shadow:
+    inset 0 2px 1px #ffffff60,
+    inset 0 -3px 2px #010509b0,
+    inset 2px 0 2px #adbfc32e,
+    inset -2px 0 2px #adbfc31f,
+    0 6px 0 #16191d,
+    0 8px 0 #0c0d10,
+    0 14px 15px #06070a99,
+    0 25px 70px #06070aaa;
+}
+.rack::after {
+  opacity: 0.18;
+  z-index: -1;
+}
+.screw {
+  position: absolute;
+  inset: 15px auto auto 15px;
+  width: 14px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(
+    145deg,
+    #b2b7bb,
+    #686e75 42%,
+    #30343a 45% 50%,
+    #1d2225 51% 55%,
+    #767f89 57%,
+    #383c41 84%
+  );
+  box-shadow:
+    inset 0 0 2px 1px #ffffff20,
+    0 -1px 2px 1px #0a0b0e,
+    0 1px 2px 1px #ffffff30;
+}
+.screw.r {
+  left: auto;
+  right: 15px;
+  transform: rotate(87deg);
+}
+.screw.b {
+  top: auto;
+  bottom: 15px;
+}
+.screw.r.b {
+  transform: rotate(35deg);
+}
+.ports {
+  position: relative;
+  display: grid;
+  grid-template-columns: 29% 36% 29%;
+  justify-content: space-between;
+  --socket: clamp(35px, 4.35vw, 61px);
+  --row: clamp(56px, min(7.5vw, 10.6svh), 102px);
+}
+.bank {
+  display: grid;
+  grid-template-rows: 28px repeat(3, var(--row));
+}
+.channel {
+  font: 700 12px/1 var(--mono);
+  color: #d2d6d8;
+  letter-spacing: 0.16em;
+  gap: 12px;
+  padding-bottom: 7px;
+}
+.channel::after {
+  content: '';
+  height: 2px;
+  flex: 1;
+  background: repeating-linear-gradient(90deg, #a5aab0 0px 3px, transparent 3px 6px);
+  opacity: 0.62;
+}
+.destination .channel,
+.destination .row,
+.destination .label {
+  flex-direction: row-reverse;
+  text-align: right;
+}
+.row {
+  position: relative;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  border-top: 1px solid #ffffff17;
+  box-shadow: 0 -1px #1f2327;
+  text-align: left;
+  user-select: none;
+  touch-action: none;
+  cursor: grab;
+}
+.row:active {
+  cursor: grabbing;
+}
+.label {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1vw, 17px);
+}
+.app {
+  width: clamp(26px, 3.1vw, 43px);
+  height: auto;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 3px #0b0c1060);
+}
+.name {
+  font-size: clamp(16px, 1.6vw, 23px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  text-shadow: 0 1px 1px #0a0b0c99;
+  line-height: 1.08;
+}
+.name small {
+  display: block;
+  font-size: clamp(11px, 1vw, 14px);
+  font-weight: 500;
+  letter-spacing: 0;
+  margin-top: 5px;
+  color: #c2c6c9;
+}
+.socket {
+  position: relative;
+  width: var(--socket);
+  height: var(--socket);
+  border-radius: 50%;
+  flex-shrink: 0;
+  justify-content: center;
+  background: conic-gradient(
+    #e2e5e8,
+    #69707a 15%,
+    #eaeff2 22%,
+    #82878d 34%,
+    #51575d 48%,
+    #b3bcc6 59%,
+    #737a81 67%,
+    #f8fbff 77%,
+    #60686f 90%,
+    #e2e5e8
+  );
+  box-shadow:
+    0 2px 4px 1px #000b,
+    0 4px 0 2px #1b1e23,
+    0 0 0 5px #16191c,
+    0 0 0 6px #676c72,
+    inset 0 1px 2px white;
+}
+.socket::before {
+  content: '';
+  width: 70%;
+  height: 70%;
+  background: linear-gradient(#171b1f 15%, #454a52 61%, #c4cdd3);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #51575d;
+}
+.socket::after {
+  position: absolute;
+  content: '';
+  width: 52%;
+  height: 52%;
+  background: radial-gradient(circle at 60% 23%, #000 30%, #080b0e 64%, #373e47 100%);
+  border-radius: 50%;
+}
+.row:hover .socket,
+.row.active .socket {
+  outline: 2px solid #ff864d;
+  outline-offset: 6px;
+}
+.led {
+  width: 6px;
+  height: 6px;
+  position: absolute;
+  right: calc(var(--socket) + 16px);
+  background: #171d22;
+  box-shadow:
+    inset 0 1px 2px #060708,
+    0 1px 1px #ffffff21;
+}
+.destination .led {
+  right: auto;
+  left: calc(var(--socket) + 16px);
+}
+.row[aria-pressed='true'] .led {
+  background: #ffb273;
+  box-shadow:
+    0 0 6px #ff7e25,
+    0 0 14px 3px #ff66007d;
+}
+.screen {
+  align-self: start;
+  padding: 7px;
+  border: 1px solid #191c1f;
+  border-radius: 14px;
+  background: linear-gradient(#23272c, #52565a);
+  box-shadow:
+    0 1px 1px #ffffff52,
+    inset 0 2px 3px #090c0f;
+}
+.glass {
+  appearance: none;
+  background: radial-gradient(ellipse at center, #173b37, #0d2220 85%);
+  border: 2px solid #101519;
+  border-radius: 8px;
+  box-shadow:
+    inset 0 5px 17px #0009,
+    0 1px 2px #ffffff25;
+  position: relative;
+  padding: clamp(10px, 1.25vw, 21px);
+  overflow: hidden;
+  font: 600 clamp(11px, 1vw, 15px)/1.2 var(--mono);
+  color: #8cfbd7;
+  text-shadow: 0 0 7px #61ffd683;
+  --gain: 1;
+  filter: brightness(var(--gain));
+}
+.glass::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(#0001 0 1px, transparent 1px 3px),
+    linear-gradient(164deg, #ffffff10, transparent 45%);
+  pointer-events: none;
+}
+.glass .text {
+  justify-content: space-between;
+  gap: 0.5em;
+  letter-spacing: 0.08em;
+}
+.scope {
+  height: clamp(26px, 5.3svh, 76px);
+  display: block;
+  width: 100%;
+  margin: 8px 0;
+  overflow: visible;
+}
+.scope path {
+  stroke: #81f9dc;
+  fill: none;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 0 3px #61ffd67a);
+}
+.scope rect {
+  fill: url(#grid);
+}
+#feed {
+  font-weight: 400;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.glass.play .scope path {
+  stroke-dasharray: 20 16;
+  animation: signal 0.38s infinite linear;
+}
+@keyframes signal {
+  to {
+    stroke-dashoffset: -36;
+  }
+}
+#cable {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 2;
+}
+.actions {
+  position: relative;
+  justify-content: center;
+  gap: clamp(12px, 1.45vw, 24px);
+  padding-top: clamp(20px, 3svh, 44px);
+  margin-top: clamp(23px, 4.4svh, 52px);
+  border-top: 1px solid #15191c;
+  box-shadow: inset 0 1px #ffffff1a;
+}
+.key {
+  justify-content: center;
+  gap: 0.65em;
+  background: linear-gradient(#50585f, #384047);
+  border-radius: 9px;
+  min-height: clamp(41px, 5.7vh, 61px);
+  padding: 0 1.6em;
+  font-size: clamp(14px, 1.18vw, 19px);
+  font-weight: 700;
+  text-shadow: 0 1px #12171b;
+  box-shadow:
+    inset 0 2px 1px #ffffff4d,
+    inset 0 -2px 1px #0003,
+    0 4px 0 #262d32,
+    0 2px 1px 4px #121418,
+    0 6px 8px #030506bf,
+    0 4px 1px 3px #ffffff66;
+}
+.key svg {
+  width: 1.15em;
+}
+.key.run {
+  background: linear-gradient(#ff9958, #f56520);
+  color: #261912;
+  text-shadow: 0 1px #ffffff47;
+  box-shadow:
+    inset 0 2px 1px #ffffff77,
+    inset 0 -2px 1px #0002,
+    0 4px 0 #a93b14,
+    0 2px 1px 4px #121418,
+    0 6px 8px #030506bf,
+    0 4px 1px 3px #ffffff66;
+}
+.key:hover {
+  filter: brightness(1.1);
+}
+.key:active {
+  transform: translateY(3px);
+  filter: brightness(0.96);
+}
+.dial {
+  position: absolute;
+  left: 0;
+  gap: 17px;
+  color: #d0d4d8;
+  font: 700 11px/1 var(--mono);
+  letter-spacing: 0.06em;
+}
+.knob {
+  position: relative;
+  width: clamp(34px, 3.1vw, 47px);
+  aspect-ratio: 1;
+  display: block;
+  border-radius: 50%;
+  background: linear-gradient(115deg, #474f59 0, #242b33 65%);
+  box-shadow:
+    inset 0 1px 2px #ffffff73,
+    inset 0 -2px 2px #0b0d10,
+    0 4px 3px 1px #090b0e,
+    0 1px 1px 3px #1c2024;
+  cursor: ew-resize;
+}
+.knob::before,
+.knob::after {
+  position: absolute;
+  content: '';
+  inset: -9px;
+  background: repeating-conic-gradient(#ffffff77 0 2deg, transparent 2deg 20deg);
+  border-radius: 50%;
+  mask: radial-gradient(transparent 59%, black 60%);
+}
+.knob::after {
+  inset: 3px;
+  background: linear-gradient(#fff 0 0) center top/3px 34% no-repeat;
+  mask: none;
+  transform: rotate(var(--turn, 33deg));
+}
+.knob input {
+  appearance: none;
+  opacity: 0;
+  position: absolute;
+  inset: -8px;
+  width: calc(100% + 16px);
+  margin: 0;
+  cursor: ew-resize;
+  z-index: 1;
+}
+.knob:focus-within {
+  outline: 2px solid #60eacf;
+  outline-offset: 9px;
+}
+.vents {
+  width: 16%;
+  height: 34px;
+  position: absolute;
+  right: 0;
+  background: repeating-linear-gradient(90deg, #14171a 0 4px, #4e555a 5px, transparent 6px 10px);
+  mask: linear-gradient(black 0 40%, transparent 40% 58%, black 58%);
+}
+@media (max-width: 980px) {
+  .led,
+  .vents {
+    display: none;
+  }
+  .dial {
+    font-size: 0;
+  }
+  .name {
+    font-size: 15px;
+  }
+  .channel {
+    font-size: 11px;
+  }
+  .rack {
+    padding-inline: 28px;
+  }
+  .screw {
+    width: 11px;
+    top: 11px;
+    left: 11px;
+  }
+  .screw.r {
+    right: 11px;
+  }
+  .screw.b {
+    bottom: 11px;
+  }
+}
+@media (max-width: 730px) {
+  body {
+    padding-inline: 4vw;
+  }
+  .live {
+    display: none;
+  }
+  .intro {
+    margin-bottom: 24px;
+  }
+  h1 {
+    font-size: clamp(34px, 8.8vw, 58px);
+  }
+  .intro p {
+    font-size: 14px;
+    text-wrap: balance;
+  }
+  .rack {
+    padding: 24px clamp(20px, 6vw, 50px);
+    border-radius: 18px;
+  }
+  .ports {
+    grid-template-columns: 43% 43%;
+    --socket: 32px;
+    --row: 66px;
+  }
+  .screen {
+    grid-row: 1;
+    grid-column: 1/-1;
+    margin-bottom: 14px;
+  }
+  .glass {
+    padding: 10px 15px;
+    font-size: 12px;
+  }
+  .scope {
+    height: 26px;
+    margin: 5px 0;
+  }
+  .app {
+    width: 24px;
+  }
+  .label {
+    gap: 6px;
+  }
+  .name {
+    font-size: 14px;
+  }
+  .name small {
+    font-size: 10px;
+  }
+  .row {
+    gap: 8px;
+  }
+  .channel {
+    padding-bottom: 0;
+  }
+  .key {
+    font-size: 13px;
+    padding: 0 1.15em;
+    min-height: 40px;
+    gap: 6px;
+  }
+  .actions {
+    justify-content: flex-end;
+    margin-top: 20px;
+  }
+  .knob {
+    width: 30px;
+  }
+  .dial {
+    left: 2px;
+  }
+}
+@media (max-width: 480px) {
+  .app {
+    width: 20px;
+  }
+  .label {
+    gap: 4px;
+  }
+  .name {
+    font-size: 12px;
+  }
+  .name small {
+    font-size: 9px;
+    margin-top: 3px;
+  }
+  .ports {
+    --socket: 27px;
+    grid-template-columns: 44.5% 44.5%;
+  }
+  .actions {
+    gap: 13px;
+  }
+  .key {
+    font-size: 12px;
+    padding: 0 1em;
+  }
+  .dial {
+    left: 5px;
+  }
+  .knob {
+    width: 24px;
+  }
+}
+@media (max-width: 375px) {
+  .name small {
+    display: none;
+  }
+  .app {
+    width: 18px;
+  }
+  .rack {
+    padding-inline: 16px;
+  }
+  .key {
+    padding: 0 0.72em;
+  }
+  .dial {
+    left: 4px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><svg viewBox="0 0 40 32" fill="none" stroke="#ff793f" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path d="M22 8H12a8 8 0 0 0 0 16h3M18 24H28a8 8 0 0 0 0-16h-3M14 16h12"/></svg>Patchbay</div>
+ <span class="live">Demo mode</span>
+ <button class="reset" id="reset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 3v7h7M3 10a9 9 0 1 1 1 7"/></svg>Reset patch</button>
+</header>
+<main>
+ <div class="intro">
+  <h1>Make your apps talk.</h1>
+  <p>Drag a cable or select a trigger and an action to test a workflow.</p>
+ </div>
+ <section class="rack" aria-label="Workflow demo">
+  <i class="screw"></i><i class="screw b"></i><i class="screw r"></i><i class="screw r b"></i>
+  <div class="ports">
+   <div class="bank trigger" role="group" aria-label="Triggers"><div class="channel">TRIGGER</div></div>
+   <div class="screen">
+    <div class="glass">
+     <div class="text"><span id="status">READY</span><span id="route"></span></div>
+     <svg class="scope" viewBox="0 0 320 60" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="grid" width="16" height="10" patternUnits="userSpaceOnUse"><path d="M0 10V0H16" stroke="#86ffda" style="opacity:.13;stroke-width:1;filter:none"/></pattern></defs><rect width="320" height="60"/><path id="wave"/></svg>
+     <div id="feed" role="status"></div>
+    </div>
+   </div>
+   <div class="bank destination" role="group" aria-label="Actions"><div class="channel">ACTION</div></div>
+   <svg id="cable" aria-hidden="true">
+    <defs>
+     <filter id="shadow" x="-25%" y="-25%" width="155%" height="170%" filterUnits="userSpaceOnUse"><feDropShadow dx="1" dy="8" stdDeviation="4" flood-color="#090b0c" flood-opacity=".72"/></filter>
+     <linearGradient id="wire" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#f2480d"/><stop offset=".5" stop-color="#fc681d"/><stop offset="1" stop-color="#ff6720"/></linearGradient>
+     <radialGradient id="plug" cx=".37" cy=".2" r=".83"><stop stop-color="#ffbc7a"/><stop offset=".35" stop-color="#ff7a32"/><stop offset=".85" stop-color="#e14c0f"/><stop offset="1" stop-color="#9c300b"/></radialGradient>
+     <g id="tip"><circle r="17" fill="#261310"/><circle r="16" fill="url(#plug)"/><circle r="12" fill="none" stroke="#a64216" stroke-width="1.65"/><circle r="10" fill="url(#plug)"/></g>
+    </defs>
+    <g filter="url(#shadow)">
+     <g id="ends"><use id="first" href="#tip"/><use id="last" href="#tip"/></g>
+     <g id="paths" fill="none" stroke-linecap="round">
+      <path stroke="#7c250e" stroke-width="15"/><path stroke="url(#wire)" stroke-width="13" transform="translate(0,-1)"/>
+      <path stroke="#ffb063" stroke-width="4" opacity=".64" transform="translate(0,-4)"/>
+      <path id="pulse" stroke="#fff8c4" stroke-width="5" stroke-dasharray=".09 1" pathLength="1" style="opacity:0"/>
+     </g>
+    </g>
+   </svg>
+  </div>
+  <div class="actions">
+   <label class="dial"><span class="knob"><input type="range" aria-label="Screen brightness" title="Screen brightness" min="65" max="125" value="100"></span>DISPLAY</label>
+   <button class="key run"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3v18l16-9z"/></svg><span>Run test</span></button>
+   <button id="save" class="key" title="Download workflow as JSON"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v14m-6-6 6 6 6-6M4 15v6h16v-6"/></svg>Save recipe</button>
+   <i class="vents"></i>
+  </div>
+ </section>
+</main>
+<script>
+const $ = (s) => document.querySelector(s)
+const triggers = [
+  [
+    'Shopify',
+    'New order',
+    'Order #4082 · Desk lamp',
+    '$89.00',
+    '<path d="M6 12 28 6l4 4 3 28L3 35z" fill="#a0d865"/><path d="M12 14C12 0 24-3 24 13M18 16C17 3 27 1 27 13" fill="none" stroke="#a0d865" stroke-width="2"/><path d="M28 6l6 4 3 28-12-2z" fill="#7ab44b"/><path d="M22 16q-10-3-11 5c0 4 7 4 6 7q-1 2-6-1l-1 3c7 5 12 1 11-4-1-4-7-5-5-7q1-1 5 1z" fill="white"/>',
+  ],
+  [
+    'Stripe',
+    'Paid invoice',
+    'Invoice #802 · Studio',
+    '$49.00',
+    '<rect x="2" y="2" width="36" height="36" rx="9" fill="#7169fe"/><path d="M27 10v6q-9-4-9-1c0 2 10 2 10 9q0 10-16 6v-6q10 5 10 1c0-2-10-2-10-9q0-9 15-6z" fill="white"/>',
+  ],
+  [
+    'GitHub',
+    'New issue',
+    'Issue #172 · UI',
+    'Layout fix',
+    '<circle cx="20" cy="20" r="18" fill="#f5f4f5"/><path fill="#30353a" d="M14 39v-6q-7 1-9-5l-2-2q3-2 6 3 2 2 5 1l1-3c-8-1-11-9-6-15l.3-6 7 3q5-1 8 0l6-3q2 4 .8 7c5 6 2 13-6 14q2 1 2 5v7z"/>',
+  ],
+]
+const actions = [
+  [
+    'Sheets',
+    'Append row',
+    'Row added',
+    '<path fill="#2eb875" d="M5 2h19l11 11v25H5z"/><path fill="#91e8b4" d="M24 2v11h11"/><path fill="none" stroke="white" stroke-width="2" d="M12 18h16v12H12zm0 6h16m-10 6V18"/>',
+  ],
+  [
+    'Gmail',
+    'Send email',
+    'Email sent',
+    '<path fill="#eee" d="M3 9l17 10L37 9v22H3z"/><path stroke="#5090f0" stroke-width="7" d="M5 9v24"/><path stroke="#3bb66b" stroke-width="7" d="M35 9v24"/><path fill="none" stroke="#e7554e" stroke-width="7" stroke-linejoin="round" d="M5 14V9l15 11L35 9v5"/><path fill="#ffc54a" d="M31.5 7L34 5.5q4-2 4.5 3v6l-7 5z"/>',
+  ],
+  [
+    'Slack',
+    'Post alert',
+    'Alert posted',
+    '<g stroke-width="7" stroke-linecap="round"><path stroke="#32c6ef" d="M5 15h9m0-9v.1"/><path stroke="#35c995" d="M25 5v9m9 0h.1"/><path stroke="#ffbf27" d="M35 25h-9m0 9v.1"/><path stroke="#f0447b" d="M15 35v-9m-9 0h.1"/></g>',
+  ],
+]
+const ports = $('.ports'),
+  banks = [$('.trigger'), $('.destination')],
+  selected = [0, 2],
+  glass = $('.glass')
+let dragging = null,
+  timer
+const narrow = () => matchMedia('(max-width:730px)').matches
+const reduced = () => matchMedia('(prefers-reduced-motion:reduce)').matches
+for (const [side, data] of [triggers, actions].entries()) {
+  for (const [index, item] of data.entries()) {
+    const row = document.createElement('button')
+    row.className = 'row'
+    row.dataset.side = side
+    row.dataset.index = index
+    row.setAttribute('aria-label', item[0] + ', ' + item[1])
+    row.innerHTML =
+      '<span class="label"><svg class="app" viewBox="0 0 40 40" aria-hidden="true">' +
+      item.at(-1) +
+      '</svg><span class="name">' +
+      item[0] +
+      '<small>' +
+      item[1] +
+      '</small></span></span><span class="led"></span><span class="socket"></span>'
+    row.onclick = (e) => {
+      if (!e.detail) choose(side, index)
+    }
+    row.onpointerdown = (e) => {
+      if (e.button !== 0 || dragging) return
+      row.setPointerCapture(e.pointerId)
+      dragging = { side, index, x: e.clientX, y: e.clientY, id: e.pointerId }
+      row.classList.add('active')
+    }
+    row.onpointermove = (e) => {
+      if (!dragging || dragging.id !== e.pointerId) return
+      if (Math.hypot(e.clientX - dragging.x, e.clientY - dragging.y) > 5) dragging.moved = true
+      if (!dragging.moved) return
+      const rect = ports.getBoundingClientRect()
+      const cursor = [e.clientX - rect.left, e.clientY - rect.top]
+      const here = anchor(row)
+      cable(...(side === 0 ? [here, cursor] : [cursor, here]))
+    }
+    row.onpointerup = (e) => {
+      if (dragging?.id !== e.pointerId) return
+      const target = document.elementFromPoint(e.clientX, e.clientY)?.closest('.row')
+      const link = target && Number(target.dataset.side) !== side
+      if (link) selected[1 - side] = Number(target.dataset.index)
+      if (!dragging.moved || link) choose(side, index)
+      cleanup()
+    }
+    row.onpointercancel = cleanup
+    banks[side].appendChild(row)
+  }
+}
+function cleanup() {
+  dragging = null
+  for (const row of document.querySelectorAll('.active')) row.classList.remove('active')
+  draw()
+}
+function anchor(row) {
+  const r = row.querySelector('.socket').getBoundingClientRect(),
+    b = ports.getBoundingClientRect()
+  return [r.left + r.width / 2 - b.left, r.top + r.height / 2 - b.top]
+}
+function cable([x, y], [u, v]) {
+  const zoom = $('.socket').offsetWidth / 52
+  $('#first').setAttribute('transform', 'translate(' + x + ' ' + y + ') scale(' + zoom + ')')
+  $('#last').setAttribute('transform', 'translate(' + u + ' ' + v + ') scale(' + zoom + ')')
+  const low = ports.clientHeight + Math.min(innerHeight * 0.038, 36)
+  const span = narrow() ? Math.max(y, v) + 28 : low
+  const pull = narrow() ? (u - x) * 0.35 : 0
+  const curve =
+    'M' + x + ' ' + y + ' C' + (x + pull) + ' ' + span + ' ' + (u - pull) + ' ' + span + ' ' + u + ' ' + v
+  for (const path of document.querySelectorAll('#paths path')) path.setAttribute('d', curve)
+  for (const [i, size] of [15, 13, 4, 5].entries())
+    $('#paths').children[i].setAttribute('stroke-width', size * zoom)
+}
+function draw() {
+  cable(...banks.map((el, k) => anchor(el.querySelectorAll('button')[selected[k]])))
+}
+function update() {
+  const t = triggers[selected[0]],
+    a = actions[selected[1]]
+  for (const row of document.querySelectorAll('.row'))
+    row.setAttribute('aria-pressed', String(selected[row.dataset.side] === Number(row.dataset.index)))
+  draw()
+  $('#status').textContent = 'READY'
+  $('#route').textContent = t[0] + ' → ' + a[0]
+  $('#feed').textContent = t[2] + '  ' + t[3]
+  const f = 3.5 + selected[0],
+    g = 10 + selected[1] * 2
+  $('#wave').setAttribute(
+    'd',
+    Array.from(
+      { length: 321 },
+      (_, x) =>
+        (x ? 'L' : 'M') +
+        x +
+        ' ' +
+        (30 +
+          Math.sin((x / 320) * Math.PI * f * 2) * Math.cos((x / 320) * Math.PI * 2) * 18 +
+          Math.sin((x / 320) * Math.PI * g * 2) * 7),
+    ).join(' '),
+  )
+}
+function stop() {
+  clearTimeout(timer)
+  glass.classList.remove('play')
+  $('#pulse')
+    .getAnimations()
+    .forEach((a) => a.cancel())
+}
+function run() {
+  stop()
+  update()
+  const t = triggers[selected[0]],
+    a = actions[selected[1]]
+  $('#status').textContent = 'TESTING'
+  glass.classList.add('play')
+  if (!reduced())
+    $('#pulse').animate(
+      [
+        { opacity: 1, strokeDashoffset: 0 },
+        { opacity: 1, strokeDashoffset: -1 },
+      ],
+      { duration: 850 },
+    )
+  timer = setTimeout(
+    () => {
+      glass.classList.remove('play')
+      $('#status').textContent = 'TEST OK'
+      $('#feed').textContent = a[2] + ' · ' + t[2].split(' ·')[0]
+    },
+    reduced() ? 0 : 850,
+  )
+}
+function choose(side, index) {
+  selected[side] = index
+  run()
+}
+new ResizeObserver(draw).observe(ports)
+$('.run').onclick = run
+const brightness = $('input')
+brightness.oninput = () => {
+  glass.style.setProperty('--gain', brightness.value / 100)
+  $('.knob').style.setProperty('--turn', 4 * (brightness.value - 95) + 'deg')
+}
+$('#reset').onclick = () => {
+  stop()
+  selected.splice(0, 2, 0, 2)
+  brightness.value = brightness.defaultValue
+  brightness.oninput()
+  update()
+}
+$('#save').onclick = () => {
+  const t = triggers[selected[0]],
+    a = actions[selected[1]]
+  const recipe = {
+    mode: 'sample',
+    trigger: { app: t[0], event: t[1] },
+    action: { app: a[0], operation: a[1] },
+    example: { event: t[2], value: t[3] },
+  }
+  const link = document.createElement('a')
+  link.download = 'patchbay-' + t[0] + '-' + a[0] + '.json'
+  link.href = URL.createObjectURL(new Blob([JSON.stringify(recipe, null, 2)], { type: 'application/json' }))
+  link.click()
+  setTimeout(() => URL.revokeObjectURL(link.href), 2000)
+}
+brightness.oninput()
+update()
+</script>
+</body>
+</html>

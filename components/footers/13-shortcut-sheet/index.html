@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shortcut Sheet footer for Relay</title>
+<meta name="description" content="A product footer with link groups, a working Light, Dark and System theme switch, and a keyboard shortcut sheet opened with the question mark key.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<noscript><style>.ss .ss-keys { display: none; }</style></noscript>
+<style>
+/* Hallmark · footer · custom · component scope · signature: a product footer that behaves like the app, with a theme switch that really re-themes it and a ? key that opens the shortcut sheet */
+/* Hallmark · pre-emit critique: P4 H4 E5 S4 R5 V4 · weakest: S, three link groups are standard SaaS furniture; the theme switch and the shortcut sheet make it Relay's, and both work without leaving the footer */
+:root {
+  --ss-page: oklch(97% 0.003 210);
+  --ss-page-ink: oklch(45% 0.01 220);
+  --ss-l-bg: oklch(98.6% 0.002 210);
+  --ss-l-surface: oklch(95% 0.004 210);
+  --ss-l-text: oklch(26% 0.012 225);
+  --ss-l-muted: oklch(46% 0.012 225);
+  --ss-l-rule: oklch(88.5% 0.006 220);
+  --ss-l-accent: oklch(50% 0.1 192);
+  --ss-l-kbd: oklch(99.4% 0.002 210);
+  --ss-l-shadow: oklch(30% 0.02 225 / 0.16);
+  --ss-d-bg: oklch(19.5% 0.008 225);
+  --ss-d-surface: oklch(24% 0.01 225);
+  --ss-d-text: oklch(93% 0.005 220);
+  --ss-d-muted: oklch(73% 0.01 220);
+  --ss-d-rule: oklch(34% 0.012 225);
+  --ss-d-accent: oklch(79% 0.11 185);
+  --ss-d-kbd: oklch(27% 0.012 225);
+  --ss-d-shadow: oklch(8% 0.01 225 / 0.5);
+  --ss-scrim: oklch(18% 0.012 225 / 0.55);
+  --ss-font: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --ss-font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--ss-page);
+  color: var(--ss-page-ink);
+  font-family: var(--ss-font);
+  -webkit-font-smoothing: antialiased;
+}
+.demo-page { padding: 48px 16px; max-width: 1200px; margin-inline: auto; width: 100%; box-sizing: border-box; }
+.demo-page p { margin: 0; font-size: 1.375rem; line-height: 1.4; text-wrap: balance; }
+
+/* Theme mapping: light by default, dark by choice or by System */
+.ss {
+  --ss-bg: var(--ss-l-bg);
+  --ss-surface: var(--ss-l-surface);
+  --ss-text: var(--ss-l-text);
+  --ss-muted: var(--ss-l-muted);
+  --ss-rule: var(--ss-l-rule);
+  --ss-accent: var(--ss-l-accent);
+  --ss-kbd: var(--ss-l-kbd);
+  --ss-shadow: var(--ss-l-shadow);
+  color-scheme: light;
+}
+.ss:has(#ss-theme-dark:checked) {
+  --ss-bg: var(--ss-d-bg);
+  --ss-surface: var(--ss-d-surface);
+  --ss-text: var(--ss-d-text);
+  --ss-muted: var(--ss-d-muted);
+  --ss-rule: var(--ss-d-rule);
+  --ss-accent: var(--ss-d-accent);
+  --ss-kbd: var(--ss-d-kbd);
+  --ss-shadow: var(--ss-d-shadow);
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  .ss:has(#ss-theme-system:checked) {
+    --ss-bg: var(--ss-d-bg);
+    --ss-surface: var(--ss-d-surface);
+    --ss-text: var(--ss-d-text);
+    --ss-muted: var(--ss-d-muted);
+    --ss-rule: var(--ss-d-rule);
+    --ss-accent: var(--ss-d-accent);
+    --ss-kbd: var(--ss-d-kbd);
+    --ss-shadow: var(--ss-d-shadow);
+    color-scheme: dark;
+  }
+}
+
+/* Footer */
+.ss {
+  margin-top: auto;
+  background: var(--ss-bg);
+  color: var(--ss-text);
+  font-family: var(--ss-font);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  border-top: 1px solid var(--ss-rule);
+}
+.ss *, .ss *::before, .ss *::after { box-sizing: border-box; }
+.ss ::selection { background: var(--ss-accent); color: var(--ss-bg); }
+.ss p, .ss ul, .ss dl, .ss dd, .ss fieldset { margin: 0; }
+.ss ul { padding: 0; list-style: none; }
+.ss a { color: var(--ss-muted); text-decoration: none; }
+.ss a:hover { color: var(--ss-text); text-decoration: underline; text-decoration-color: var(--ss-accent); text-underline-offset: 0.25em; text-decoration-thickness: 2px; }
+.ss a:focus-visible,
+.ss button:focus-visible {
+  outline: 2px solid var(--ss-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.ss-wrap {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: 48px 16px 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+}
+
+/* Brand column */
+.ss-brand { display: grid; gap: 20px; align-content: start; }
+.ss-mark { display: flex; align-items: center; gap: 8px; font-size: 1.375rem; font-weight: 600; letter-spacing: -0.01em; }
+.ss-mark svg { width: 28px; height: 28px; color: var(--ss-accent); }
+.ss-line { color: var(--ss-muted); max-width: 36ch; }
+
+/* Theme switch */
+.ss-theme { border: 0; padding: 0; min-width: 0; }
+.ss-theme legend { padding: 0; margin-bottom: 8px; font-size: 0.875rem; color: var(--ss-muted); }
+.ss-seg {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 360px;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--ss-rule);
+  border-radius: 12px;
+  background: var(--ss-surface);
+}
+.ss-seg input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+.ss-seg label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: var(--ss-muted);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.ss-seg label svg { width: 18px; height: 18px; flex: none; }
+.ss-seg label:hover { color: var(--ss-text); }
+.ss-seg input:checked + label {
+  background: var(--ss-bg);
+  border-color: var(--ss-rule);
+  color: var(--ss-text);
+  box-shadow: 0 1px 2px var(--ss-shadow);
+}
+.ss-seg input:checked + label svg { color: var(--ss-accent); }
+.ss-seg input:focus-visible + label { outline: 2px solid var(--ss-accent); outline-offset: 2px; }
+.ss-seg input:disabled + label { opacity: 0.5; cursor: not-allowed; }
+.ss-seg label:active { transform: translateY(1px); }
+
+/* Shortcut trigger */
+.ss-keys-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ss-muted);
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.ss-keys-btn:hover { color: var(--ss-text); }
+.ss-keys-btn:hover kbd { border-color: var(--ss-accent); }
+.ss-keys-btn:active kbd { transform: translateY(1px); border-bottom-width: 1px; }
+.ss-keys-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.ss kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 28px;
+  min-height: 28px;
+  padding: 0 8px;
+  border: 1px solid var(--ss-rule);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  background: var(--ss-kbd);
+  color: var(--ss-text);
+  font-family: var(--ss-font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+/* Link groups */
+.ss-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; }
+.ss-group h2 { margin: 0 0 8px; font-size: 0.875rem; font-weight: 600; color: var(--ss-text); text-wrap: balance; }
+.ss-group a { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; }
+
+/* Base row */
+.ss-base {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--ss-rule);
+  color: var(--ss-muted);
+  font-size: 0.875rem;
+}
+.ss-base ul { display: flex; flex-wrap: wrap; column-gap: 24px; }
+.ss-base a { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; }
+
+/* Shortcut dialog */
+.ss-dialog {
+  width: min(680px, calc(100% - 32px));
+  max-height: calc(100dvh - 64px);
+  padding: 0;
+  border: 1px solid var(--ss-rule);
+  border-radius: 12px;
+  background: var(--ss-bg);
+  color: var(--ss-text);
+  box-shadow: 0 12px 20px var(--ss-shadow);
+  overflow: auto;
+}
+.ss-dialog::backdrop { background: var(--ss-scrim); }
+.ss-dialog[open] { animation: ss-in 200ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+@keyframes ss-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.ss-sheet { padding: 24px; display: grid; gap: 16px; }
+.ss-sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.ss-sheet-head h2 { margin: 0; font-size: 1.25rem; font-weight: 600; text-wrap: balance; }
+.ss-sample { color: var(--ss-muted); font-size: 0.875rem; }
+.ss-close {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--ss-rule);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ss-text);
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.ss-close:hover { border-color: var(--ss-muted); }
+.ss-close:active { transform: translateY(1px); }
+.ss-close:disabled { opacity: 0.5; cursor: not-allowed; }
+.ss-groups { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.ss-groups h3 { margin: 0 0 4px; font-size: 0.875rem; font-weight: 600; color: var(--ss-muted); }
+.ss-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; border-bottom: 1px solid var(--ss-rule); }
+.ss-row dd { display: inline-flex; align-items: center; gap: 4px; color: var(--ss-muted); font-size: 0.8125rem; white-space: nowrap; }
+
+.ss-sr {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+@media (min-width: 480px) {
+  .ss-seg { display: inline-grid; grid-template-columns: repeat(3, auto); max-width: none; }
+  .ss-seg label { padding: 0 16px 0 12px; }
+}
+@media (min-width: 640px) {
+  .ss-links { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ss-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
+  .ss-sheet { padding: 32px; }
+}
+@media (min-width: 768px) {
+  .ss-wrap { padding: 64px 32px 24px; }
+}
+@media (min-width: 1024px) {
+  .ss-wrap {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: 64px;
+    row-gap: 64px;
+    padding: 80px 48px 32px;
+  }
+  .ss-base { grid-column: 1 / -1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ss-dialog[open] { animation: none; }
+  .ss-seg label:active, .ss-close:active, .ss-keys-btn:active kbd { transform: none; }
+}
+</style>
+</head>
+<body>
+<!-- sample page: start. It stands in for your own page; delete it, and the .demo-page rules in the CSS. -->
+<main class="demo-page">
+  <p>That is what changed this month. Your team already has it.</p>
+</main>
+<!-- sample page: end -->
+
+<footer class="ss">
+  <div class="ss-wrap">
+    <div class="ss-brand">
+      <p class="ss-mark">
+        <svg viewBox="0 0 28 28" aria-hidden="true" focusable="false"><circle cx="8" cy="14" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="20" cy="14" r="4.5" fill="currentColor"/><path d="M12.5 14h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>Relay</span>
+      </p>
+      <p class="ss-line">Issues, cycles and roadmaps for teams that ship every week.</p>
+
+      <fieldset class="ss-theme">
+        <legend>Theme</legend>
+        <div class="ss-seg">
+          <input type="radio" name="ss-theme" id="ss-theme-light" value="light">
+          <label for="ss-theme-light"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 1.5v2.5M10 16v2.5M1.5 10H4M16 10h2.5M4 4l1.8 1.8M14.2 14.2 16 16M4 16l1.8-1.8M14.2 5.8 16 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Light</label>
+          <input type="radio" name="ss-theme" id="ss-theme-dark" value="dark">
+          <label for="ss-theme-dark"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Dark</label>
+          <input type="radio" name="ss-theme" id="ss-theme-system" value="system" checked>
+          <label for="ss-theme-system"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><rect x="2" y="3" width="16" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7 17.5h6M10 14v3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>System</label>
+        </div>
+      </fieldset>
+
+      <p class="ss-keys"><button class="ss-keys-btn" type="button" aria-haspopup="dialog" aria-controls="ss-dialog">Press <kbd>?</kbd> for keyboard shortcuts</button></p>
+    </div>
+
+    <nav class="ss-links" aria-label="Footer">
+      <div class="ss-group">
+        <h2>Product</h2>
+        <ul>
+          <li><a href="#boards">Boards</a></li>
+          <li><a href="#cycles">Cycles</a></li>
+          <li><a href="#roadmaps">Roadmaps</a></li>
+          <li><a href="#integrations">Integrations</a></li>
+          <li><a href="#changelog">Changelog</a></li>
+        </ul>
+      </div>
+      <div class="ss-group">
+        <h2>Resources</h2>
+        <ul>
+          <li><a href="#docs">Docs</a></li>
+          <li><a href="#api">API reference</a></li>
+          <li><a href="#templates">Templates</a></li>
+          <li><a href="#status">Status</a></li>
+        </ul>
+      </div>
+      <div class="ss-group">
+        <h2>Company</h2>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#careers">Careers</a></li>
+          <li><a href="#security">Security</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="ss-base">
+      <p>&copy; 2026 Relay Software Inc.</p>
+      <nav aria-label="Legal">
+        <ul>
+          <li><a href="#privacy">Privacy</a></li>
+          <li><a href="#terms">Terms</a></li>
+          <li><a href="#dpa">Data processing</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <dialog class="ss-dialog" id="ss-dialog" aria-labelledby="ss-dialog-title">
+    <div class="ss-sheet">
+      <div class="ss-sheet-head">
+        <h2 id="ss-dialog-title">Keyboard shortcuts</h2>
+        <button class="ss-close" type="button">Close</button>
+      </div>
+      <p class="ss-sample">Sample shortcuts for this demo. Press Esc to close.</p>
+      <div class="ss-groups">
+        <section aria-labelledby="ss-g1">
+          <h3 id="ss-g1">General</h3>
+          <dl>
+            <div class="ss-row"><dt>Search</dt><dd><kbd data-ss-mod>Ctrl</kbd><kbd>K</kbd></dd></div>
+            <div class="ss-row"><dt>Show shortcuts</dt><dd><kbd>?</kbd></dd></div>
+            <div class="ss-row"><dt>Close a dialog</dt><dd><kbd>Esc</kbd></dd></div>
+          </dl>
+        </section>
+        <section aria-labelledby="ss-g2">
+          <h3 id="ss-g2">Navigation</h3>
+          <dl>
+            <div class="ss-row"><dt>Go to board</dt><dd><kbd>G</kbd> then <kbd>B</kbd></dd></div>
+            <div class="ss-row"><dt>Go to cycles</dt><dd><kbd>G</kbd> then <kbd>C</kbd></dd></div>
+            <div class="ss-row"><dt>Go to roadmap</dt><dd><kbd>G</kbd> then <kbd>R</kbd></dd></div>
+          </dl>
+        </section>
+        <section aria-labelledby="ss-g3">
+          <h3 id="ss-g3">Issues</h3>
+          <dl>
+            <div class="ss-row"><dt>Create issue</dt><dd><kbd>C</kbd></dd></div>
+            <div class="ss-row"><dt>Assign to me</dt><dd><kbd>I</kbd></dd></div>
+            <div class="ss-row"><dt>Change status</dt><dd><kbd>S</kbd></dd></div>
+          </dl>
+        </section>
+        <section aria-labelledby="ss-g4">
+          <h3 id="ss-g4">Editing</h3>
+          <dl>
+            <div class="ss-row"><dt>Set priority</dt><dd><kbd>P</kbd></dd></div>
+            <div class="ss-row"><dt>Add label</dt><dd><kbd>L</kbd></dd></div>
+            <div class="ss-row"><dt>Copy issue link</dt><dd><kbd data-ss-mod>Ctrl</kbd><kbd>Shift</kbd><kbd>C</kbd></dd></div>
+          </dl>
+        </section>
+      </div>
+    </div>
+  </dialog>
+</footer>
+
+<script>
+(() => {
+  const root = document.querySelector('.ss');
+  if (!root) return;
+  const KEY = 'relay-footer-theme';
+  const THEMES = ['light', 'dark', 'system'];
+
+  // Theme: CSS does the work through :has(); the script only remembers the choice.
+  try {
+    const saved = window.localStorage.getItem(KEY);
+    if (THEMES.includes(saved)) {
+      const radio = root.querySelector('#ss-theme-' + saved);
+      if (radio) radio.checked = true;
+    }
+  } catch (err) { /* storage unavailable */ }
+  root.querySelectorAll('input[name="ss-theme"]').forEach((radio) => {
+    radio.addEventListener('change', () => {
+      try { window.localStorage.setItem(KEY, radio.value); } catch (err) { /* storage unavailable */ }
+    });
+  });
+
+  // Mac keyboards say Cmd where others say Ctrl.
+  const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent || '');
+  if (isMac) root.querySelectorAll('[data-ss-mod]').forEach((k) => { k.textContent = 'Cmd'; });
+
+  // Shortcut sheet.
+  const dialog = root.querySelector('.ss-dialog');
+  const trigger = root.querySelector('.ss-keys-btn');
+  const closeBtn = root.querySelector('.ss-close');
+  let returnTo = null;
+
+  const open = (from) => {
+    if (dialog.open) return;
+    returnTo = from && from !== document.body && typeof from.focus === 'function' ? from : trigger;
+    if (typeof dialog.showModal === 'function') dialog.showModal();
+    else dialog.setAttribute('open', '');
+    closeBtn.focus();
+  };
+  const close = () => {
+    if (typeof dialog.close === 'function') dialog.close();
+    else { dialog.removeAttribute('open'); restore(); }
+  };
+  const restore = () => {
+    const target = returnTo && document.contains(returnTo) ? returnTo : trigger;
+    target.focus({ preventScroll: true });
+    returnTo = null;
+  };
+
+  trigger.addEventListener('click', () => open(trigger));
+  closeBtn.addEventListener('click', close);
+  dialog.addEventListener('close', restore);
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) close();
+  });
+
+  const TYPING = /^(text|search|email|url|tel|password|number)$/i;
+  const isTyping = (el) => {
+    if (!el) return false;
+    if (el.isContentEditable || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT') return true;
+    return el.tagName === 'INPUT' && TYPING.test(el.type || 'text');
+  };
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== '?' || event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
+    if (isTyping(event.target)) return;
+    event.preventDefault();
+    open(document.activeElement);
+  });
+})();
+</script>
+</body>
+</html>

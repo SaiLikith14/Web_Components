@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colophon footer for The Long Room, an independent print magazine</title>
+<meta name="description" content="A masthead-style colophon footer: editors, typefaces, paper and printer, with a live specimen of each typeface on hover, focus or tap.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Karla:wght@400;500;600&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · footer · custom · component scope · genre: editorial · posture: restrained · signature: the magazine's own colophon, where naming a typeface sets it large in the specimen panel */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R5 V4 · weakest: H, a colophon is small type by nature; the specimen panel carries the scale with a 200px Aa so the block still has a focal point */
+/* Hallmark · waive 37 · four families, each named in the colophon it sets · the Long Room colophon lists four faces and the specimen must show each of them in its own letters */
+:root {
+  --co-page: oklch(98.5% 0.003 240);
+  --co-paper: oklch(95.5% 0.007 240);
+  --co-wash: oklch(91.5% 0.008 240);
+  --co-ink: oklch(21% 0.01 60);
+  --co-ink-2: oklch(40% 0.01 60);
+  --co-rule: oklch(76% 0.006 240);
+  --co-font-text: "EB Garamond", ui-serif, Georgia, serif;
+  --co-font-small: "Karla", ui-sans-serif, system-ui, sans-serif;
+  --co-face-garamond: "EB Garamond", ui-serif, Georgia, serif;
+  --co-face-karla: "Karla", ui-sans-serif, system-ui, sans-serif;
+  --co-face-dmserif: "DM Serif Display", ui-serif, Georgia, serif;
+  --co-face-mono: "Space Mono", ui-monospace, monospace;
+  --co-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; overflow-x: clip; }
+body {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--co-page);
+  color: var(--co-ink);
+  font-family: var(--co-font-text);
+}
+.demo-page { width: 100%; max-width: 1360px; margin: 0 auto; padding: 64px 24px; }
+.demo-page p { margin: 0; color: var(--co-ink-2); font-size: 1.375rem; line-height: 1.4; text-wrap: balance; }
+
+/* Footer */
+.co {
+  margin-top: auto;
+  background: var(--co-paper);
+  color: var(--co-ink);
+  font-family: var(--co-font-text);
+  font-size: 1.125rem;
+  line-height: 1.45;
+  border-top: 1px solid var(--co-rule);
+}
+.co ::selection { background: var(--co-ink); color: var(--co-paper); }
+.co-inner { max-width: 1360px; margin: 0 auto; padding: 64px 24px 32px; }
+.co-mast {
+  display: grid;
+  gap: 8px 32px;
+  padding-bottom: 20px;
+  border-bottom: 3px double var(--co-rule);
+}
+.co-name {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: break-word;
+  font-weight: 500;
+  font-size: clamp(2.75rem, 2rem + 3.5vw, 5.5rem);
+  line-height: 1;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.co-issue { margin: 0; font-family: var(--co-font-small); font-size: 0.9375rem; color: var(--co-ink-2); }
+.co-about { margin: 0; max-width: 40ch; font-style: italic; color: var(--co-ink-2); }
+
+.co-grid { display: grid; grid-template-columns: minmax(0, 1fr); }
+.co-block { padding: 24px 0; border-bottom: 1px solid var(--co-rule); min-width: 0; }
+.co-block h3 {
+  margin: 0 0 12px;
+  font-family: var(--co-font-small);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  color: var(--co-ink);
+}
+.co-dl { margin: 0; display: grid; gap: 8px; }
+.co-dl div { display: grid; gap: 0; }
+.co-dl dt { font-family: var(--co-font-small); font-size: 0.875rem; color: var(--co-ink-2); }
+.co-dl dd { margin: 0; }
+
+/* Typeface buttons */
+.co-faces { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--co-rule); }
+.co-face {
+  display: grid;
+  width: 100%;
+  min-height: 56px;
+  padding: 8px 12px;
+  border: 0;
+  border-bottom: 1px solid var(--co-rule);
+  background: transparent;
+  color: var(--co-ink);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 160ms var(--co-ease);
+}
+.co-face:hover { background: var(--co-wash); }
+.co-face:active { background: var(--co-rule); }
+.co-face[aria-pressed="true"] { background: var(--co-wash); }
+.co-face:focus-visible { outline: 2px solid var(--co-ink); outline-offset: -2px; transition: none; }
+.co-face:disabled { opacity: 0.5; cursor: not-allowed; }
+.co-face-name { font-size: 1.25rem; line-height: 1.2; white-space: nowrap; }
+.co-face-role { font-family: var(--co-font-small); font-size: 0.875rem; color: var(--co-ink-2); }
+.co-face[aria-pressed="true"] .co-face-name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.co [data-face="garamond"] .co-face-name, .co .co-spec[data-face="garamond"] .co-spec-type { font-family: var(--co-face-garamond); }
+.co [data-face="karla"] .co-face-name, .co .co-spec[data-face="karla"] .co-spec-type { font-family: var(--co-face-karla); }
+.co [data-face="dmserif"] .co-face-name, .co .co-spec[data-face="dmserif"] .co-spec-type { font-family: var(--co-face-dmserif); }
+.co [data-face="mono"] .co-face-name, .co .co-spec[data-face="mono"] .co-spec-type { font-family: var(--co-face-mono); }
+
+/* Specimen panel */
+.co-spec { padding: 32px 0; border-bottom: 1px solid var(--co-rule); min-width: 0; }
+.co-spec-type { transition: opacity 240ms var(--co-ease); }
+.co-spec.is-swapping .co-spec-type { opacity: 0; transition-duration: 120ms; }
+.co-aa {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: break-word;
+  font-size: clamp(7rem, 5rem + 10vw, 13rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+.co-pangram {
+  margin: 16px 0 0;
+  max-width: 22ch;
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2.125rem);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.co-caption { margin: 20px 0 0; font-family: var(--co-font-small); font-size: 0.9375rem; color: var(--co-ink-2); }
+
+.co-links { list-style: none; margin: 0; padding: 0; display: grid; }
+.co-links a, .co-legal a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--co-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--co-rule);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  white-space: nowrap;
+  transition: text-decoration-color 160ms var(--co-ease);
+}
+.co-links a:hover, .co-legal a:hover { text-decoration-color: currentColor; }
+.co-links a:active, .co-legal a:active { color: var(--co-ink-2); }
+.co-links a:focus-visible, .co-legal a:focus-visible { outline: 2px solid var(--co-ink); outline-offset: 2px; transition: none; }
+.co-note { margin: 4px 0 0; font-family: var(--co-font-small); font-size: 0.875rem; color: var(--co-ink-2); }
+
+.co-legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 24px;
+  padding-top: 12px;
+  font-family: var(--co-font-small);
+  font-size: 0.875rem;
+  color: var(--co-ink-2);
+}
+.co-legal p { margin: 0; }
+.co-legal a { font-family: var(--co-font-small); }
+
+@media (min-width: 640px) {
+  .co-inner { padding: 80px 40px 32px; }
+  .co-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "editors faces" "spec spec" "print subs";
+    column-gap: 40px;
+  }
+  .co-editors { grid-area: editors; }
+  .co-typefaces { grid-area: faces; }
+  .co-spec { grid-area: spec; }
+  .co-print { grid-area: print; }
+  .co-subs { grid-area: subs; }
+}
+@media (min-width: 1024px) {
+  .co-inner { padding: 96px 48px 40px; }
+  .co-mast { grid-template-columns: minmax(0, 1fr) minmax(0, 22rem); align-items: end; }
+  .co-mast-side { padding-bottom: 8px; }
+  .co-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-areas: none;
+    column-gap: 0;
+    border-bottom: 1px solid var(--co-rule);
+  }
+  .co-block { border-bottom: 0; padding: 32px 32px 40px 0; }
+  .co-editors { grid-column: 1 / span 3; grid-row: 1; }
+  .co-typefaces { grid-column: 4 / span 3; grid-row: 1; padding-left: 32px; border-left: 1px solid var(--co-rule); }
+  .co-print { grid-column: 1 / span 3; grid-row: 2; border-top: 1px solid var(--co-rule); }
+  .co-subs { grid-column: 4 / span 3; grid-row: 2; padding-left: 32px; border-left: 1px solid var(--co-rule); border-top: 1px solid var(--co-rule); }
+  .co-spec {
+    grid-column: 7 / -1;
+    grid-row: 1 / span 2;
+    border-bottom: 0;
+    border-left: 1px solid var(--co-rule);
+    padding: 32px 0 40px 48px;
+  }
+  .co-legal { padding-top: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .co-face, .co-spec-type, .co-links a, .co-legal a { transition: none; }
+  .co-spec.is-swapping .co-spec-type { opacity: 1; }
+}
+</style>
+</head>
+<body>
+<!-- sample page: start. It stands in for your own page; delete it, and the .demo-page rules in the CSS. -->
+<main class="demo-page">
+  <p>This is the end of the issue. Thank you for reading to the last page.</p>
+</main>
+<!-- sample page: end -->
+
+<footer class="co">
+  <div class="co-inner">
+    <div class="co-mast">
+      <h2 class="co-name">The Long Room</h2>
+      <div class="co-mast-side">
+        <p class="co-about">A quarterly about rooms and the work done in them.</p>
+        <p class="co-issue">Issue 14, winter 2026</p>
+      </div>
+    </div>
+
+    <div class="co-grid">
+      <section class="co-block co-editors" aria-labelledby="co-h-editors">
+        <h3 id="co-h-editors">Masthead</h3>
+        <dl class="co-dl">
+          <div><dt>Editor</dt><dd>Ines Halloran</dd></div>
+          <div><dt>Deputy editor</dt><dd>Tomasz Weir</dd></div>
+          <div><dt>Art director</dt><dd>Priya Calder</dd></div>
+          <div><dt>Picture editor</dt><dd>Noor Abbey</dd></div>
+        </dl>
+      </section>
+
+      <section class="co-block co-typefaces" aria-labelledby="co-h-faces">
+        <h3 id="co-h-faces">Typefaces</h3>
+        <ul class="co-faces">
+          <li><button class="co-face" type="button" data-face="garamond" aria-pressed="true" aria-controls="co-spec"><span class="co-face-name">EB Garamond</span><span class="co-face-role">Text and this colophon</span></button></li>
+          <li><button class="co-face" type="button" data-face="karla" aria-pressed="false" aria-controls="co-spec"><span class="co-face-name">Karla</span><span class="co-face-role">Captions and labels</span></button></li>
+          <li><button class="co-face" type="button" data-face="dmserif" aria-pressed="false" aria-controls="co-spec"><span class="co-face-name">DM Serif Display</span><span class="co-face-role">Headlines</span></button></li>
+          <li><button class="co-face" type="button" data-face="mono" aria-pressed="false" aria-controls="co-spec"><span class="co-face-name">Space Mono</span><span class="co-face-role">Listings and tables</span></button></li>
+        </ul>
+      </section>
+
+      <section class="co-spec" id="co-spec" data-face="garamond" aria-label="Type specimen">
+        <div class="co-spec-type">
+          <p class="co-aa" aria-hidden="true">Aa</p>
+          <p class="co-pangram">Sphinx of black quartz, judge my vow.</p>
+        </div>
+        <p class="co-caption" aria-live="polite"><span class="co-caption-text">EB Garamond, set for text and this colophon.</span></p>
+      </section>
+
+      <section class="co-block co-print" aria-labelledby="co-h-print">
+        <h3 id="co-h-print">Paper and print</h3>
+        <dl class="co-dl">
+          <div><dt>Cover</dt><dd>300gsm uncoated board</dd></div>
+          <div><dt>Text</dt><dd>90gsm recycled bookwove</dd></div>
+          <div><dt>Printer</dt><dd>Harrow &amp; Lind, Leeds</dd></div>
+        </dl>
+      </section>
+
+      <section class="co-block co-subs" aria-labelledby="co-h-subs">
+        <h3 id="co-h-subs">Reading</h3>
+        <nav aria-label="Subscriptions and back issues">
+          <ul class="co-links">
+            <li><a href="#subscribe">Subscribe</a></li>
+            <li><a href="#back-issues">Back issues</a></li>
+            <li><a href="#stockists">Stockists</a></li>
+            <li><a href="mailto:letters@longroom.example">Write to the editors</a></li>
+          </ul>
+        </nav>
+        <p class="co-note">Four issues a year, posted from Leeds.</p>
+      </section>
+    </div>
+
+    <div class="co-legal">
+      <p>© 2026 The Long Room</p>
+      <nav aria-label="Legal">
+        <a href="#privacy">Privacy</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const root = document.querySelector('.co');
+  if (!root) return;
+  const spec = root.querySelector('.co-spec');
+  const caption = root.querySelector('.co-caption-text');
+  const buttons = Array.from(root.querySelectorAll('.co-face'));
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const roles = {
+    garamond: 'EB Garamond, set for text and this colophon.',
+    karla: 'Karla, set for captions and labels.',
+    dmserif: 'DM Serif Display, set for headlines.',
+    mono: 'Space Mono, set for listings and tables.',
+  };
+  let current = 'garamond';
+  let timer = 0;
+
+  const show = (face) => {
+    if (!roles[face] || face === current) return;
+    current = face;
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.face === face)));
+    caption.textContent = roles[face];
+    clearTimeout(timer);
+    if (reduce.matches) { spec.dataset.face = face; return; }
+    spec.classList.add('is-swapping');
+    timer = setTimeout(() => {
+      spec.dataset.face = face;
+      spec.classList.remove('is-swapping');
+    }, 120);
+  };
+
+  buttons.forEach((b) => {
+    b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') show(b.dataset.face); });
+    b.addEventListener('focus', () => show(b.dataset.face));
+    b.addEventListener('click', () => show(b.dataset.face));
+  });
+})();
+</script>
+</body>
+</html>

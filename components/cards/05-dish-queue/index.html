@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dish Queue cards for Nightjar Kitchen</title>
+<meta name="description" content="A full-screen dish with the next courses waiting as small cards. The next card grows to fill the screen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · cards · custom · component scope · signature: the next dish waits as a small card, then grows out of its place to fill the whole room */
+/* Hallmark · waive 26b · button.dq-arrow has no disabled state in use · the menu loops, so neither arrow is ever disabled */
+/* Hallmark · pre-emit critique: P5 H5 E4 S5 R4 V5 · weakest: R, text sits on photographs of very different brightness; every photo carries the same dark fade on the text side */
+:root {
+  --dq-black: oklch(13% 0.008 50);
+  --dq-cream: oklch(95% 0.02 85);
+  --dq-soft: oklch(85% 0.025 80);
+  --dq-line: oklch(95% 0.02 85 / 0.55);
+  --dq-shade: oklch(10% 0.008 50 / 0.88);
+  --dq-half: oklch(10% 0.008 50 / 0.5);
+  --dq-clear: oklch(10% 0.008 50 / 0);
+  --dq-display: "Bodoni Moda", "Didot", "Bodoni MT", Georgia, serif;
+  --dq-font: "Jost", "Century Gothic", system-ui, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body { background: var(--dq-black); color: var(--dq-cream); font-family: var(--dq-font); -webkit-font-smoothing: antialiased; }
+
+.dq {
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 32px 48px;
+  min-height: 100svh;
+  padding: 40px max(40px, calc((100% - 1440px) / 2)) 24px;
+  background: var(--dq-black);
+  color: var(--dq-cream);
+  font-family: var(--dq-font);
+  font-size: 1.125rem;
+  line-height: 1.45;
+  isolation: isolate;
+  overflow: clip;
+}
+.dq *, .dq *::before, .dq *::after { box-sizing: border-box; }
+.dq :where(h2, h3, p, ol, ul) { margin: 0; padding: 0; }
+.dq :focus-visible { outline: 3px solid var(--dq-cream); outline-offset: 4px; }
+
+.dq-back { position: absolute; z-index: -1; inset: 0; overflow: hidden; }
+.dq-back::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to right, var(--dq-shade), var(--dq-half) 42%, var(--dq-clear) 72%), linear-gradient(to top, var(--dq-shade), var(--dq-clear) 40%); }
+.dq-back div { position: absolute; inset: 0; background: var(--dq-black); overflow: hidden; }
+.dq-back img { width: 100%; height: 100%; object-fit: cover; }
+
+.dq-title { grid-column: 1 / -1; font-size: 1.25rem; font-weight: 500; }
+.dq-dish { align-self: end; container-type: inline-size; min-width: 0; }
+.dq-dish h3 { max-width: 9em; font-family: var(--dq-display); font-size: min(clamp(3rem, 1rem + 6.6vw, 7.5rem), 17cqi); font-weight: 500; line-height: 0.96; letter-spacing: -0.035em; text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
+.dq-dish p { max-width: 36ch; margin-top: 20px; color: var(--dq-soft); font-size: 1.25rem; }
+
+.dq-side { align-self: end; display: grid; justify-items: end; gap: 24px; }
+.dq-queue { display: flex; gap: 16px; list-style: none; }
+.dq-queue button { position: relative; display: block; width: 156px; height: 216px; padding: 0; border: 0; border-radius: 12px; background: var(--dq-black); color: var(--dq-cream); font: 500 1rem/1.2 var(--dq-font); text-align: left; overflow: hidden; cursor: pointer; }
+.dq-queue img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.dq-queue button::after { content: ""; position: absolute; inset: 0; border: 1px solid var(--dq-line); border-radius: 12px; background: linear-gradient(to top, var(--dq-shade), var(--dq-clear) 60%); }
+.dq-queue button:hover::after { border-color: var(--dq-cream); }
+.dq-queue button:active { transform: scale(0.98); }
+.dq-queue span { position: absolute; z-index: 1; inset: auto 12px 12px; }
+
+.dq-nav { display: flex; align-items: center; gap: 12px; }
+.dq-nav p { margin-right: 12px; font-variant-numeric: tabular-nums; }
+.dq-arrow { display: grid; place-items: center; width: 56px; height: 56px; padding: 0; border: 1px solid var(--dq-line); border-radius: 50%; background: var(--dq-half); color: inherit; cursor: pointer; }
+.dq-arrow svg { width: 22px; height: 22px; }
+.dq-arrow:hover { background: var(--dq-cream); color: var(--dq-black); }
+.dq-arrow:active { transform: scale(0.95); }
+.dq-credit { grid-column: 1 / -1; color: var(--dq-soft); font-size: 0.875rem; }
+.dq-credit a { color: inherit; text-underline-offset: 3px; }
+.dq-credit a:hover { color: var(--dq-cream); }
+
+/* Without scripting the menu list itself is shown. */
+.dq-menu { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 24px; list-style: none; }
+.dq-menu img { width: 100%; height: 280px; border-radius: 12px; object-fit: cover; }
+.dq-menu h3 { margin-top: 12px; font-family: var(--dq-display); font-size: 1.5rem; font-weight: 500; line-height: 1.1; }
+.dq[data-js] .dq-menu { display: none; }
+.dq:not([data-js]) :is(.dq-dish, .dq-side) { display: none; }
+
+@media (max-width: 899px) {
+  .dq { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(180px, 1fr) auto auto; gap: 24px; padding: 24px 20px; }
+  .dq-back img { height: 60%; }
+  .dq-back::after { background: linear-gradient(to top, var(--dq-black) 41%, var(--dq-shade) 50%, var(--dq-half) 62%, var(--dq-clear) 80%); }
+  .dq-dish p { margin-top: 12px; font-size: 1.125rem; }
+  .dq-side { justify-items: stretch; min-width: 0; }
+  .dq-queue { gap: 8px; }
+  .dq-queue li { flex: 1; min-width: 0; }
+  .dq-queue button { width: 100%; height: 140px; font-size: 0.9375rem; }
+  .dq-queue span { inset: auto 8px 8px; }
+  .dq-nav p { margin-right: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dq-queue button:active, .dq-arrow:active { transform: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="dq" aria-labelledby="dq-title">
+    <div class="dq-back" data-back aria-hidden="true"></div>
+    <h2 class="dq-title" id="dq-title">Tonight at Nightjar Kitchen</h2>
+    <ol class="dq-menu" data-menu>
+      <li data-at="58% 62%"><img src="https://images.unsplash.com/photo-1780181612148-20a394ff0dff?w=1920&amp;q=80&amp;auto=format&amp;fit=crop" alt="Red fruit, sorbet and pastry on a dark stone plate"><h3>Red fruit and sorbet</h3><p>Berries, crisp pastry and a cold spoon of sorbet.</p></li>
+      <li data-at="50% 62%"><img src="https://images.unsplash.com/photo-1621494268492-d01b98eba7e4?w=1920&amp;q=80&amp;auto=format&amp;fit=crop" alt="A chef finishing a plate with a spoon"><h3>Golden carpaccio</h3><p>Sliced thin and finished at the pass by hand.</p></li>
+      <li data-at="50% 50%"><img src="https://images.unsplash.com/photo-1761315600943-d8a5bb0c499f?w=1920&amp;q=80&amp;auto=format&amp;fit=crop" alt="Grilled chicken, avocado and tomato in a deep blue bowl"><h3>Chicken and avocado</h3><p>Off the grill, with tomato, egg and green leaves.</p></li>
+      <li data-at="50% 58%"><img src="https://images.unsplash.com/photo-1593114630390-e35acaa7d7d6?w=1920&amp;q=80&amp;auto=format&amp;fit=crop" alt="Pasta in a dark glazed bowl beside a fork"><h3>Midnight pasta</h3><p>Butterfly pasta, red sauce and a little heat.</p></li>
+      <li data-at="50% 78%"><img src="https://images.unsplash.com/photo-1611280422374-fa3c1110c16e?w=1920&amp;q=80&amp;auto=format&amp;fit=crop" alt="Spaghetti with chilli and herbs on a wooden plate"><h3>Chilli spaghetti</h3><p>Garlic, herbs and as much chilli as you like.</p></li>
+      <li data-at="50% 55%"><img src="https://images.unsplash.com/photo-1780774450415-b6a93532fca0?w=1920&amp;q=80&amp;auto=format&amp;fit=crop" alt="Four strawberries on a black slate dish"><h3>Four strawberries</h3><p>Picked this week. Nothing else needed.</p></li>
+    </ol>
+    <div class="dq-dish" data-dish aria-live="polite" aria-atomic="true"><h3></h3><p></p></div>
+    <div class="dq-side">
+      <ul class="dq-queue" data-queue aria-label="Next dishes"></ul>
+      <div class="dq-nav">
+        <p data-count></p>
+        <button class="dq-arrow" type="button" data-prev aria-label="Previous dish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button>
+        <button class="dq-arrow" type="button" data-next aria-label="Next dish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+      </div>
+    </div>
+    <p class="dq-credit">Sample menu. Photos on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a> by <a href="https://unsplash.com/@sophielty?utm_source=component_library&amp;utm_medium=referral">Sophie Lee-Tin-Yien</a>, <a href="https://unsplash.com/@duanemendes?utm_source=component_library&amp;utm_medium=referral">Duane Mendes</a>, <a href="https://unsplash.com/@stinoco?utm_source=component_library&amp;utm_medium=referral">Ani Augustine</a>, <a href="https://unsplash.com/@hamideh_jafari?utm_source=component_library&amp;utm_medium=referral">Hamideh Jafari</a>, <a href="https://unsplash.com/@his_and?utm_source=component_library&amp;utm_medium=referral">Ikhsan Baihaqi</a> and <a href="https://unsplash.com/@basinati?utm_source=component_library&amp;utm_medium=referral">Le Tia</a>.</p>
+  </section>
+</main>
+<script>
+(() => {
+  const root = document.querySelector('.dq');
+  const $ = (s) => root.querySelector(s);
+  const back = $('[data-back]'), queue = $('[data-queue]'), dish = $('[data-dish]');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const EASE = 'cubic-bezier(0.65, 0, 0.2, 1)', TIME = 900, WAITING = 3;
+
+  // The menu list in the page is the data. Edit it there.
+  const dishes = [...root.querySelectorAll('[data-menu] li')].map((li) => ({
+    name: li.querySelector('h3').textContent, about: li.querySelector('p').textContent,
+    src: li.querySelector('img').src, at: li.dataset.at,
+  }));
+  const wrap = (i) => (i + dishes.length) % dishes.length;
+  let now = 0, busy = false;
+
+  function layer(i) {
+    const div = document.createElement('div'), img = new Image();
+    img.src = dishes[i].src; img.alt = ''; img.style.objectPosition = dishes[i].at;
+    div.append(img);
+    return div;
+  }
+  function text() {
+    dish.querySelector('h3').textContent = dishes[now].name;
+    dish.querySelector('p').textContent = dishes[now].about;
+    $('[data-count]').textContent = `${now + 1} of ${dishes.length}`;
+  }
+  function fill() {
+    queue.replaceChildren(...Array.from({ length: WAITING }, (_, k) => {
+      const i = wrap(now + 1 + k), li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', `Show ${dishes[i].name}`);
+      const img = new Image(), label = document.createElement('span');
+      img.src = dishes[i].src.replace('w=1920', 'w=480'); img.alt = ''; img.style.objectPosition = dishes[i].at;
+      label.textContent = dishes[i].name;
+      b.append(img, label);
+      b.addEventListener('click', () => show(i, b));
+      li.append(b);
+      return li;
+    }));
+  }
+
+  async function show(i, from) {
+    if (busy || i === now) return;
+    busy = true;
+    const hadFocus = queue.contains(document.activeElement);
+    const top = layer(i), old = back.lastElementChild, forward = !!from;
+    await top.firstChild.decode().catch(() => {});
+    if (!still.matches) {
+      const room = back.getBoundingClientRect();
+      if (forward) {
+        // Grow from the small card: cut the layer to the card, and shrink the photo to match it.
+        const c = from.getBoundingClientRect();
+        const x = c.left - room.left, y = c.top - room.top;
+        back.append(top);
+        const w = top.firstChild.offsetWidth, h = top.firstChild.offsetHeight;
+        const scale = Math.max(c.width / w, c.height / h);
+        const moveX = x + c.width / 2 - w / 2, moveY = y + c.height / 2 - h / 2;
+        from.style.visibility = 'hidden';
+        const moves = [
+          top.animate([{ clipPath: `inset(${y}px ${room.width - x - c.width}px ${room.height - y - c.height}px ${x}px round 12px)` }, { clipPath: 'inset(0px 0px 0px 0px round 0px)' }], { duration: TIME, easing: EASE }),
+          top.firstChild.animate([{ transform: `translate(${moveX}px, ${moveY}px) scale(${scale})` }, { transform: 'none' }], { duration: TIME, easing: EASE }),
+        ];
+        dish.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-16px)' }], { duration: 260, easing: 'ease-in', fill: 'forwards' });
+        await Promise.all(moves.map((m) => m.finished));
+      } else {
+        // Going back: the current dish lifts away to show the previous one underneath.
+        back.prepend(top);
+        dish.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: 'forwards' });
+        await old.animate([{ clipPath: 'inset(0 0 0 0)' }, { clipPath: 'inset(0 0 0 100%)' }], { duration: TIME * 0.7, easing: EASE, fill: 'forwards' }).finished;
+      }
+    } else back.append(top);
+    if (old) old.remove();
+    now = i;
+    text(); fill();
+    dish.getAnimations().forEach((a) => a.cancel());
+    if (!still.matches) {
+      dish.animate([{ opacity: 0, transform: 'translateY(20px)' }, { opacity: 1, transform: 'none' }], { duration: 520, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+      [...queue.children].forEach((li, k) => li.animate([{ opacity: k === WAITING - 1 ? 0 : 1, transform: 'translateX(48px)' }, { opacity: 1, transform: 'none' }], { duration: 480, delay: k * 40, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' }));
+    }
+    if (hadFocus) queue.querySelector('button').focus();
+    busy = false;
+  }
+
+  $('[data-next]').addEventListener('click', () => show(wrap(now + 1), queue.querySelector('button')));
+  $('[data-prev]').addEventListener('click', () => show(wrap(now - 1)));
+  root.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') $('[data-next]').click();
+    if (e.key === 'ArrowLeft') $('[data-prev]').click();
+  });
+  // A sideways swipe does the same.
+  let down = null;
+  root.addEventListener('touchstart', (e) => { down = e.touches[0]; down = { x: down.clientX, y: down.clientY }; }, { passive: true });
+  root.addEventListener('touchend', (e) => {
+    const dx = e.changedTouches[0].clientX - down.x, dy = e.changedTouches[0].clientY - down.y;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) $(dx < 0 ? '[data-next]' : '[data-prev]').click();
+  }, { passive: true });
+
+  // Photos that drop on a shaky connection get two more tries.
+  const again = (img) => {
+    const n = Number(img.dataset.tries || 0);
+    if (n > 1) return;
+    img.dataset.tries = n + 1;
+    setTimeout(() => { img.src = img.src; }, 600 * (n + 1));
+  };
+  root.addEventListener('error', (e) => { if (e.target.tagName === 'IMG') again(e.target); }, true);
+  root.querySelectorAll('img').forEach((img) => { if (img.complete && !img.naturalWidth) again(img); });
+
+  root.dataset.js = '';
+  back.append(layer(0));
+  text(); fill();
+})();
+</script>
+</body>
+</html>

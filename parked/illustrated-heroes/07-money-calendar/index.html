@@ -1,0 +1,739 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Money Calendar hero for Evenkeel</title>
+<meta name="description" content="A budgeting hero drawn as a sunlit wall calendar: move bill stickers between days and watch the lowest balance change.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · hero · custom · component scope · signature: a sunlit wall calendar where the balance runs along each week like a waterline and a red pencil ring follows the tightest day as you move the bills */
+/* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V5 · weakest: E, a month of numbers is a lot at once; the headline sentence always names the one day and amount that matter */
+:root {
+  --mc-wall: oklch(74% 0.045 142);
+  --mc-wall-lit: oklch(83% 0.05 128);
+  --mc-wall-deep: oklch(60% 0.045 148);
+  --mc-ink: oklch(25% 0.035 160);
+  --mc-soft: oklch(38% 0.035 158);
+  --mc-paper: oklch(97% 0.014 88);
+  --mc-paper-shade: oklch(90% 0.022 84);
+  --mc-paper-deep: oklch(80% 0.03 80);
+  --mc-line: oklch(84% 0.025 100);
+  --mc-tide: oklch(87% 0.045 195);
+  --mc-tide-line: oklch(64% 0.075 205);
+  --mc-sea: oklch(39% 0.06 205);
+  --mc-sea-lit: oklch(56% 0.075 200);
+  --mc-sky: oklch(87% 0.06 78);
+  --mc-sky-high: oklch(79% 0.055 165);
+  --mc-sun: oklch(72% 0.165 45);
+  --mc-hill: oklch(60% 0.06 165);
+  --mc-tomato: oklch(57% 0.205 29);
+  --mc-tomato-deep: oklch(47% 0.18 29);
+  --mc-brass: oklch(72% 0.115 82);
+  --mc-brass-lit: oklch(93% 0.08 95);
+  --mc-brass-deep: oklch(42% 0.075 65);
+  --mc-steel: oklch(64% 0.01 230);
+  --mc-steel-lit: oklch(96% 0.004 230);
+  --mc-steel-deep: oklch(34% 0.015 230);
+  --mc-butter: oklch(89% 0.125 92);
+  --mc-blue: oklch(82% 0.075 232);
+  --mc-rose: oklch(82% 0.085 12);
+  --mc-mint: oklch(86% 0.09 160);
+  --mc-white: oklch(99.5% 0.004 90);
+  --mc-shade: oklch(68% 0.035 215);
+  --mc-shadow: oklch(26% 0.04 170 / 0.42);
+  --mc-shadow-soft: oklch(26% 0.04 170 / 0.2);
+  --mc-font-display: "Young Serif", "Iowan Old Style", Georgia, serif;
+  --mc-font: "Albert Sans", "Segoe UI", system-ui, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; background: var(--mc-wall); }
+
+.mc {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 100svh;
+  padding: 16px 20px 40px;
+  overflow: clip;
+  background: linear-gradient(115deg, var(--mc-wall-lit), var(--mc-wall) 45%, var(--mc-wall-deep));
+  color: var(--mc-ink);
+  font: 400 1rem/1.5 var(--mc-font);
+  -webkit-font-smoothing: antialiased;
+}
+.mc *, .mc *::before, .mc *::after { box-sizing: border-box; }
+.mc :where(h1, p, ol) { margin: 0; padding: 0; }
+.mc :where(h1) { text-wrap: balance; }
+.mc [hidden] { display: none; }
+.mc :focus-visible { outline: 3px solid var(--mc-ink); outline-offset: 3px; }
+
+/* Wall: rolled paint, then the sun through a window with a plant on the sill */
+.mc-plaster { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; opacity: 0.5; mix-blend-mode: soft-light; }
+.mc-light { position: absolute; inset: 0; z-index: 5; width: 100%; height: 100%; pointer-events: none; mix-blend-mode: multiply; }
+.mc-light .shade { fill: var(--mc-shade); }
+
+.mc-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; }
+.mc-brand { display: inline-flex; align-items: center; gap: 12px; font: 400 1.375rem/1 var(--mc-font-display); white-space: nowrap; }
+.mc-brand svg { width: 34px; height: 34px; }
+.mc-sample { color: var(--mc-soft); font-size: 0.9375rem; font-weight: 500; }
+
+.mc-title { margin-top: 12px; font: 400 clamp(2.5rem, 13vw, 4.5rem)/0.98 var(--mc-font-display); letter-spacing: -0.025em; }
+.mc-now { max-width: 27ch; margin-top: 12px; font-size: 1.125rem; font-weight: 500; line-height: 1.4; text-wrap: balance; }
+.mc-now b { font-weight: 700; color: var(--mc-ink); background: linear-gradient(var(--mc-tomato), var(--mc-tomato)) 0 100% / 100% 3px no-repeat; }
+.mc-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.mc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--mc-ink);
+  font: 600 1rem/1 var(--mc-font);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.mc-btn svg { width: 20px; height: 20px; flex: none; }
+.mc-btn--main { background: var(--mc-ink); color: var(--mc-paper); box-shadow: 0 8px 16px -8px var(--mc-shadow); }
+.mc-btn--main:hover { background: var(--mc-sea); }
+.mc-btn--line { box-shadow: inset 0 0 0 2px var(--mc-ink); }
+.mc-btn--line:hover { background: var(--mc-wall-lit); }
+.mc-btn:active { transform: translateY(1px); }
+.mc-btn:disabled { background: var(--mc-wall-deep); color: var(--mc-ink); cursor: not-allowed; }
+.mc:not([data-js]) .mc-acts { display: none; }
+
+/* The calendar */
+.mc-hang { position: relative; container-type: inline-size; min-width: 0; margin: 64px -8px 0; }
+.mc-cal { position: relative; transform: rotate(-0.7deg); transform-origin: 50% -40px; }
+.mc-under {
+  position: absolute;
+  inset: 12px 0 -5px;
+  border-radius: 3px;
+  background: var(--mc-paper-shade);
+  box-shadow: 2px 3px 0 -1px var(--mc-paper), 2px 3px 0 0 var(--mc-paper-deep), 4px 6px 0 -1px var(--mc-paper-shade), 4px 6px 0 0 var(--mc-paper-deep), 10px 16px 12px var(--mc-shadow-soft), 26px 40px 44px var(--mc-shadow);
+}
+.mc-peek { position: absolute; right: 12px; bottom: 8px; font: 400 1rem/1 var(--mc-font-display); color: var(--mc-soft); }
+.mc-sheet {
+  position: relative;
+  padding-bottom: 12px;
+  border-radius: 3px;
+  background: var(--mc-paper);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 13cqi), calc(100% - 13cqi) 100%, 0 100%);
+}
+.mc-fibre { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.35; mix-blend-mode: multiply; pointer-events: none; }
+.mc-curl { position: absolute; right: -1px; bottom: -1px; width: 15cqi; height: 15cqi; overflow: visible; pointer-events: none; }
+.mc-curl .c0 { stop-color: var(--mc-paper-deep); }
+.mc-curl .c1 { stop-color: var(--mc-white); }
+.mc-curl .c2 { stop-color: var(--mc-paper-shade); }
+.mc-curl .cast { fill: var(--mc-shadow); }
+
+.mc-wire { position: absolute; z-index: 3; top: -46px; left: 0; width: 100%; height: 80px; overflow: visible; pointer-events: none; }
+.mc-wire .hole { fill: var(--mc-steel-deep); opacity: 0.75; }
+.mc-wire .loop-d { stroke: var(--mc-steel-deep); }
+.mc-wire .loop { stroke: var(--mc-steel); }
+.mc-wire .loop-l { stroke: var(--mc-steel-lit); }
+.mc-wire .cast { stroke: var(--mc-shadow); }
+.mc-wire .n0 { stop-color: var(--mc-brass-deep); }
+.mc-wire .n1 { stop-color: var(--mc-brass); }
+.mc-wire .n2 { stop-color: var(--mc-brass-lit); }
+
+.mc-pic { position: relative; height: 26cqi; overflow: clip; background: var(--mc-sky); }
+.mc-pic svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mc-pic .p-sky0 { stop-color: var(--mc-sky-high); }
+.mc-pic .p-sky1 { stop-color: var(--mc-sky); }
+.mc-pic .p-sea0 { stop-color: var(--mc-sea-lit); }
+.mc-pic .p-sea1 { stop-color: var(--mc-sea); }
+.mc-pic .sun { fill: var(--mc-sun); }
+.mc-pic .glint { stroke: var(--mc-sky); stroke-linecap: round; fill: none; }
+.mc-pic .hill { fill: var(--mc-hill); }
+.mc-pic .hill2 { fill: var(--mc-sea-lit); }
+.mc-pic .cloud { fill: var(--mc-paper); opacity: 0.75; }
+.mc-pic .sail { fill: var(--mc-paper); }
+.mc-pic .sail2 { fill: var(--mc-tomato); }
+.mc-pic .sail-sh { fill: var(--mc-paper-deep); }
+.mc-pic .hull { fill: var(--mc-ink); }
+.mc-pic .hull-l { fill: var(--mc-brass); }
+.mc-pic .rig { stroke: var(--mc-ink); fill: none; }
+.mc-pic .swell { fill: var(--mc-sea); }
+.mc-pic .foam { stroke: var(--mc-paper); stroke-linecap: round; fill: none; }
+.mc-boat { transform-box: view-box; transform-origin: 548px 146px; transform: rotate(var(--mc-heel, 14deg)); transition: transform 1100ms cubic-bezier(0.3, 1.5, 0.5, 1); }
+.mc-month { position: absolute; left: 4cqi; bottom: 2.6cqi; display: flex; align-items: baseline; gap: 2cqi; color: var(--mc-paper); font: 400 clamp(1.75rem, 7.6cqi, 3.75rem)/1 var(--mc-font-display); letter-spacing: -0.02em; }
+.mc-month span + span { font-size: 0.42em; letter-spacing: 0; }
+
+.mc-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); padding: 8px 1.4cqi 4px; color: var(--mc-soft); font-size: clamp(0.75rem, 1.9cqi, 0.9375rem); font-weight: 600; }
+.mc-week span { padding-left: 0.9cqi; }
+.mc-days { position: relative; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin: 0 1.4cqi; list-style: none; border-top: 1.5px solid var(--mc-ink); }
+.mc-day { position: relative; height: 17cqi; border-bottom: 1px solid var(--mc-line); }
+.mc-day + .mc-day { border-left: 1px solid var(--mc-line); }
+.mc-day:nth-child(7n + 1) { border-left: 0; }
+.mc-num { position: absolute; z-index: 1; top: 0.8cqi; left: 0.9cqi; font: 400 clamp(0.8125rem, 2.3cqi, 1.125rem)/1 var(--mc-font-display); }
+.mc-day.is-today .mc-num { box-shadow: 0 3px 0 -1px var(--mc-brass); }
+.mc-day.is-over { background: var(--mc-butter); }
+.mc-tide, .mc-tide::after { position: absolute; inset: 0; clip-path: polygon(0 var(--a, 100%), 100% var(--b, 100%), 100% 100%, 0 100%); transition: clip-path 520ms cubic-bezier(0.3, 1.25, 0.5, 1); transition-delay: calc(var(--i, 0) * 14ms); }
+.mc-tide { background: var(--mc-tide-line); }
+.mc-tide::after { content: ""; top: 2.5px; background: linear-gradient(var(--mc-tide), var(--mc-paper) 160%); }
+.mc-amt { position: absolute; z-index: 1; left: 0.9cqi; bottom: 0.6cqi; font-size: clamp(0.6875rem, 1.75cqi, 0.8125rem); font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+.mc-amt.is-low { color: var(--mc-tomato-deep); font-weight: 700; }
+.mc-pay { position: absolute; z-index: 1; top: 1cqi; right: 0.8cqi; padding: 0.35em 0.5em; border: 1.5px solid currentColor; border-radius: 4px; color: var(--mc-sea); font-size: clamp(0.625rem, 1.65cqi, 0.75rem); font-weight: 700; line-height: 1; transform: rotate(7deg); opacity: 0.85; white-space: nowrap; }
+
+/* Stickers: die-cut vinyl with one lifted corner */
+.mc-slot { position: absolute; z-index: 2; top: 4.1cqi; left: 50%; display: grid; justify-items: center; width: 0; }
+.mc-st {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 13.4cqi;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0 0 -30px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--mc-ink);
+  font: 700 clamp(0.75rem, 1.9cqi, 0.875rem)/1.1 var(--mc-font);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.mc-face {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7cqi;
+  width: 100%;
+  height: clamp(32px, 7.2cqi, 48px);
+  border: 3px solid var(--mc-white);
+  border-radius: 9px 9px 9px 9px;
+  background: linear-gradient(150deg, var(--mc-white) -60%, var(--mc-c) 45%);
+  box-shadow: 1px 1.5px 1px var(--mc-shadow-soft), 3px 5px 7px -1px var(--mc-shadow);
+  transform: rotate(var(--r, -2deg));
+  transition: transform 260ms cubic-bezier(0.3, 1.6, 0.5, 1), box-shadow 260ms ease-out;
+}
+.mc-face::after {
+  content: "";
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  width: 13px;
+  height: 13px;
+  border-radius: 9px 0 0 0;
+  background: linear-gradient(135deg, var(--mc-white) 20%, var(--mc-paper-deep) 52%, transparent 54%);
+  box-shadow: -2px -2px 3px -1px var(--mc-shadow-soft);
+}
+.mc-face svg { flex: none; width: clamp(16px, 3.3cqi, 24px); height: clamp(16px, 3.3cqi, 24px); }
+.mc-face svg * { vector-effect: non-scaling-stroke; }
+.mc-lab { display: grid; text-align: left; }
+.mc-lab span + span { font-weight: 600; font-variant-numeric: tabular-nums; }
+.mc-st--rent { --mc-c: var(--mc-butter); --r: -3deg; }
+.mc-st--power { --mc-c: var(--mc-blue); --r: 2.5deg; }
+.mc-st--phone { --mc-c: var(--mc-rose); --r: -1.5deg; }
+.mc-st--gym { --mc-c: var(--mc-mint); --r: 3.5deg; }
+.mc-st:hover .mc-face { transform: rotate(var(--r)) translateY(-3px); box-shadow: 1px 2px 1px var(--mc-shadow-soft), 6px 11px 12px -2px var(--mc-shadow); }
+.mc-st.is-held { z-index: 20; cursor: grabbing; }
+.mc-st.is-held .mc-face { transform: rotate(calc(var(--r) * -1.6)) scale(1.12); box-shadow: 2px 3px 2px var(--mc-shadow-soft), 14px 24px 20px -4px var(--mc-shadow); }
+.mc-st.is-flying { z-index: 20; transition: transform 640ms cubic-bezier(0.3, 0.9, 0.3, 1.08); }
+
+/* Red pencil ring */
+.mc-ring { position: absolute; z-index: 3; top: 0; left: 0; width: 17.5cqi; height: 17cqi; overflow: visible; pointer-events: none; }
+.mc-ring path { fill: none; stroke: var(--mc-tomato); stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 0; }
+.mc-ring.is-new path { animation: mc-draw 620ms cubic-bezier(0.5, 0, 0.3, 1) both; }
+@keyframes mc-draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+.mc:not([data-js]) .mc-ring { display: none; }
+
+.mc-pencil { display: none; }
+.mc-hint { margin-top: 20px; font-size: 0.9375rem; font-weight: 500; text-align: center; color: var(--mc-ink); }
+.mc:not([data-js]) .mc-hint { display: none; }
+.mc-sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 599px) {
+  .mc-lab { display: none; }
+  .mc-st { margin-bottom: -26px; }
+  .mc-day { height: 19cqi; }
+  .mc-ring { height: 19cqi; }
+  .mc-slot { top: 3.6cqi; }
+  .mc-pic { height: 30cqi; }
+  .mc-pay { top: -1px; right: 1px; border: 0; padding: 4px 2px; transform: none; }
+}
+
+@media (min-width: 960px) {
+  .mc {
+    grid-template-columns: minmax(0, 37fr) minmax(0, 63fr);
+    grid-template-rows: auto minmax(0, 1fr) auto auto auto minmax(0, 1.2fr);
+    column-gap: 40px;
+    min-height: max(640px, 100svh);
+    padding: 24px max(40px, calc((100% - 1360px) / 2)) 24px;
+  }
+  .mc > :where(.mc-top, .mc-title, .mc-now, .mc-acts) { grid-column: 1; }
+  .mc-top { grid-row: 1; justify-content: flex-start; gap: 24px; }
+  .mc-title { grid-row: 3; margin: 0; font-size: clamp(4rem, 7vw, 6.5rem); }
+  .mc-now { grid-row: 4; margin-top: 24px; font-size: 1.3125rem; }
+  .mc-acts { grid-row: 5; margin-top: 32px; gap: 12px; }
+  .mc-hang { grid-column: 2; grid-row: 1 / -1; align-self: center; justify-self: center; width: min(100%, calc((100svh - 132px) * 1.045)); margin: 44px 0 0; }
+  .mc-hint { position: absolute; right: 100%; bottom: 8%; width: 13ch; margin: 0 24px 0 0; text-align: right; line-height: 1.3; }
+  .mc-pencil { position: absolute; z-index: 4; display: block; top: -6px; right: -58px; width: 70px; height: 64cqi; overflow: visible; pointer-events: none; transform-origin: 14px 0; }
+  .mc-pencil .str { stroke: var(--mc-paper); }
+  .mc-pencil .cast { stroke: var(--mc-shadow); }
+  .mc-pencil .q0 { fill: var(--mc-tomato-deep); }
+  .mc-pencil .q1 { fill: var(--mc-tomato); }
+  .mc-pencil .q2 { fill: var(--mc-rose); }
+  .mc-pencil .wood { fill: var(--mc-sky); }
+  .mc-pencil .tip { fill: var(--mc-tomato-deep); }
+  .mc-pencil .cap { fill: var(--mc-brass); }
+  .mc-pencil .cap-l { fill: var(--mc-brass-lit); }
+}
+@media (min-width: 600px) and (max-width: 959px) {
+  .mc-title br { display: none; }
+  .mc-hang { width: min(100%, 720px); justify-self: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mc-tide, .mc-tide::after, .mc-face, .mc-boat, .mc-st.is-flying { transition: none; }
+  .mc-ring.is-new path { animation: none; }
+  .mc-btn:active { transform: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="mc" aria-labelledby="mc-title">
+    <svg class="mc-plaster" aria-hidden="true" focusable="false"><filter id="mc-f1"><feTurbulence type="fractalNoise" baseFrequency="0.035 0.05" numOctaves="4" seed="8"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="linear" slope="1.8" intercept="-0.4"/><feFuncG type="linear" slope="1.8" intercept="-0.4"/><feFuncB type="linear" slope="1.8" intercept="-0.4"/><feFuncA type="linear" slope="0" intercept="1"/></feComponentTransfer></filter><rect width="100%" height="100%" filter="url(#mc-f1)"/></svg>
+
+    <div class="mc-top">
+      <span class="mc-brand">
+        <svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 4v18M17 6c6 3 9 8 9 14H17M13.500 10C10 13 8 16.500 7.500 20h6M4 24h26c-2 4-5 6-9 6h-8c-4 0-7-2-9-6z"/></svg>
+        Evenkeel
+      </span>
+      <span class="mc-sample">Sample figures</span>
+    </div>
+
+    <h1 class="mc-title" id="mc-title">See the <br>tight day.</h1>
+    <p class="mc-now" data-mc-now>Move a bill to another day and see what it does to the rest of the month.</p>
+    <div class="mc-acts">
+      <button class="mc-btn mc-btn--main" type="button" data-primary data-mc-find>Find a better day</button>
+      <button class="mc-btn mc-btn--line" type="button" data-mc-copy>Copy the plan</button>
+    </div>
+
+    <div class="mc-hang">
+      <div class="mc-cal">
+        <div class="mc-under" aria-hidden="true"><span class="mc-peek">31</span></div>
+        <div class="mc-sheet">
+          <div class="mc-pic">
+            <svg viewBox="0 0 720 188" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="mc-g1" x2="0" y2="1"><stop offset="0" class="p-sky0"/><stop offset=".75" class="p-sky1"/></linearGradient>
+                <linearGradient id="mc-g2" x2="0" y2="1"><stop offset="0" class="p-sea0"/><stop offset=".6" class="p-sea1"/></linearGradient>
+              </defs>
+              <path d="M0 0h720v112H0z" fill="url(#mc-g1)"/>
+              <circle class="sun" cx="418" cy="88" r="42"/>
+              <path class="cloud" d="M52 44h96q8 0 8-7t-9-7q-3-13-17-13-10 0-15 8-6-5-13-2-8 3-8 10H52q-7 0-7 6t7 5zM600 34h70q6 0 6-5t-7-6q-3-9-13-9-8 0-11 7-5-4-10-1-5 2-5 7h-30q-6 0-6 4t6 3zM250 62h64q5 0 5-4t-6-5q-3-8-12-8-7 0-10 6-5-3-9 0-4 2-4 6h-28q-5 0-5 3t5 2z"/>
+              <path class="hill2" d="M470 112q36-30 74-26 26-22 58-12 40-18 78 6l40 10v22z" opacity=".55"/>
+              <path class="hill" d="M0 112V84q38-22 74-10 32-26 72-6 40-10 62 14 34 4 62 30z"/>
+              <path class="hill" d="M560 112q40-26 82-14 40-16 78-4v18z"/>
+              <g class="rig" stroke-width="1.600"><path d="M330 34q5-6 10 0 5-6 10 0M362 22q4-5 8 0 4-5 8 0M306 20q3.500-4 7 0 3.500-4 7 0"/></g>
+              <path d="M0 110h720v78H0z" fill="url(#mc-g2)"/>
+              <path class="glint" stroke-width="3" d="M388 116h62M396 123h42M402 130h50M392 137h30M410 144h34M400 152h18"/>
+              <path class="glint" stroke-width="1.600" opacity=".5" d="M20 121h46M96 128h30M160 119h54M236 131h38M296 122h26M620 126h50M664 136h36M486 121h20M40 140h34M210 146h40M590 152h38M120 150h22M660 160h40"/>
+              <g class="mc-boat">
+                <path class="rig" stroke-width="2.600" d="M548 26v116"/>
+                <path class="sail" d="M552 30q52 38 54 98h-54z"/>
+                <path class="sail-sh" d="M552 30q30 52 28 98h-28z" opacity=".5"/>
+                <path class="sail2" d="M543 40q-34 34-40 88h40z"/>
+                <path class="rig" stroke-width="1" d="M552 62q26 4 36 2M552 92q34 5 48 2M548 26 498 136M548 26l66 110" opacity=".6"/>
+                <path class="sail2" d="M548 26q10-6 18 0-8 4-18 4z"/>
+                <path class="hull" d="M486 136h138q-6 28-34 30h-62q-28 0-42-30z"/>
+                <path class="hull-l" d="M488 140h134l-2 5H490z"/>
+                <circle class="hull-l" cx="532" cy="153" r="2.600"/><circle class="hull-l" cx="552" cy="153" r="2.600"/><circle class="hull-l" cx="572" cy="153" r="2.600"/>
+              </g>
+              <path class="swell" d="M0 166q30-10 60 0t60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0 60 0v24H0z"/>
+              <path class="foam" stroke-width="2" opacity=".7" d="M462 162q14-8 28 0t28 0 28 0 28 0 28 0 28 0 22-2"/>
+              <path class="glint" stroke-width="1.600" opacity=".35" d="M300 178h60M420 174h44M560 178h80M660 176h30"/>
+            </svg>
+            <p class="mc-month"><span data-mc-month>This month</span><span data-mc-year></span></p>
+          </div>
+          <div class="mc-week" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+          <ol class="mc-days" data-mc-days aria-label="Days and balances">
+            <li class="mc-day"><span class="mc-num">1</span></li><li class="mc-day"><span class="mc-num">2</span></li><li class="mc-day"><span class="mc-num">3</span></li><li class="mc-day"><span class="mc-num">4</span></li><li class="mc-day"><span class="mc-num">5</span></li><li class="mc-day"><span class="mc-num">6</span></li><li class="mc-day"><span class="mc-num">7</span></li>
+            <li class="mc-day"><span class="mc-num">8</span><span class="mc-slot"><span class="mc-st mc-st--rent"><span class="mc-face">Rent</span></span></span></li><li class="mc-day"><span class="mc-num">9</span></li><li class="mc-day"><span class="mc-num">10</span></li><li class="mc-day"><span class="mc-num">11</span></li><li class="mc-day"><span class="mc-num">12</span><span class="mc-slot"><span class="mc-st mc-st--gym"><span class="mc-face">Gym</span></span></span></li><li class="mc-day"><span class="mc-num">13</span></li><li class="mc-day"><span class="mc-num">14</span></li>
+            <li class="mc-day"><span class="mc-num">15</span></li><li class="mc-day"><span class="mc-num">16</span></li><li class="mc-day"><span class="mc-num">17</span></li><li class="mc-day"><span class="mc-num">18</span><span class="mc-slot"><span class="mc-st mc-st--power"><span class="mc-face">Power</span></span></span></li><li class="mc-day"><span class="mc-num">19</span></li><li class="mc-day"><span class="mc-num">20</span></li><li class="mc-day"><span class="mc-num">21</span></li>
+            <li class="mc-day"><span class="mc-num">22</span></li><li class="mc-day"><span class="mc-num">23</span></li><li class="mc-day"><span class="mc-num">24</span></li><li class="mc-day"><span class="mc-num">25</span></li><li class="mc-day"><span class="mc-num">26</span></li><li class="mc-day"><span class="mc-num">27</span></li><li class="mc-day"><span class="mc-num">28</span></li>
+          </ol>
+          <svg class="mc-fibre" aria-hidden="true" focusable="false"><filter id="mc-f2"><feTurbulence type="fractalNoise" baseFrequency="0.7 0.5" numOctaves="3" seed="4"/><feColorMatrix values="0 0 0 0 .55  0 0 0 0 .48  0 0 0 0 .38  0 0 0 -1.100 .72"/></filter><rect width="100%" height="100%" filter="url(#mc-f2)"/></svg>
+        </div>
+        <svg class="mc-curl" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="mc-g3" gradientUnits="userSpaceOnUse" x1="58" y1="58" x2="22" y2="22"><stop offset="0" class="c0"/><stop offset=".28" class="c2"/><stop offset=".55" class="c1"/><stop offset=".85" class="c2"/><stop offset="1" class="c0"/></linearGradient>
+            <filter id="mc-f3" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="4"/></filter>
+          </defs>
+          <path class="cast" d="M12 100Q60 74 100 12L100 40Q82 80 40 100z" filter="url(#mc-f3)" opacity=".8"/>
+          <path d="M13 100Q18 58 24 34 28 20 40 24 66 26 100 13 64 62 13 100z" fill="url(#mc-g3)"/>
+        </svg>
+        <svg class="mc-wire" viewBox="0 0 720 80" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <g data-mc-loops></g>
+        </svg>
+        <svg class="mc-wire" viewBox="-60 0 120 80" preserveAspectRatio="xMidYMin meet" aria-hidden="true" focusable="false">
+          <defs><radialGradient id="mc-g4" cx=".34" cy=".3" r=".8"><stop offset="0" class="n2"/><stop offset=".45" class="n1"/><stop offset="1" class="n0"/></radialGradient></defs>
+          <path class="cast" d="M-31 60Q-20 24 7 21 30 24 40 60" fill="none" stroke-width="3" opacity=".6"/>
+          <path class="loop-d" d="M-36 54Q-26 14 0 13 26 14 36 54" fill="none" stroke-width="3.400"/>
+          <path class="loop" d="M-36 54Q-26 14 0 13 26 14 36 54" fill="none" stroke-width="2.200"/>
+          <path class="loop-l" d="M-34.500 48Q-25 14 0 12.500 14 13 23 24" fill="none" stroke-width=".9"/>
+          <path class="cast" d="M3 9 18 27" stroke-width="7" stroke-linecap="round" opacity=".7"/>
+          <circle cx="0" cy="8" r="8" fill="url(#mc-g4)"/>
+          <circle cx="0" cy="8" r="7.400" fill="none" class="loop-l" stroke-width=".6" opacity=".6"/>
+        </svg>
+        <svg class="mc-pencil" viewBox="0 0 70 460" preserveAspectRatio="xMidYMin meet" aria-hidden="true" focusable="false">
+          <path class="cast" d="M20 4Q34 90 44 176" fill="none" stroke-width="2" opacity=".5"/>
+          <path class="str" d="M12 0Q24 90 32 168" fill="none" stroke-width="2"/>
+          <path class="str" d="M8 4q4 10 10 2M8 2q-4 10 2 16" fill="none" stroke-width="2"/>
+          <g transform="translate(32 164) rotate(-4)">
+            <path class="cast" d="M12 20 20 214" stroke-width="13" fill="none" opacity=".35"/>
+            <path class="cap" d="M-7 0h14v18H-7z"/><path class="cap-l" d="M-3 0h3v18h-3zM-7 5H7v1.500H-7zM-7 12H7v1.500H-7z"/>
+            <path class="q0" d="M-7 18H7v158H-7z"/><path class="q1" d="M-7 18h9.500v158H-7z"/><path class="q2" d="M-4.500 18h2.500v158h-2.500z"/>
+            <path class="wood" d="M-7 176q3.500 6 7 0 3.500 6 7 0L1.500 202h-3z"/>
+            <path class="tip" d="M-2.600 195h5.200L0 208z"/>
+          </g>
+        </svg>
+      </div>
+      <p class="mc-hint" data-mc-hint>Drag a sticker to another day</p>
+    </div>
+
+    <svg class="mc-light" viewBox="0 0 1280 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      <defs>
+        <filter id="mc-f4" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="7"/></filter>
+        <filter id="mc-f5" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter>
+        <mask id="mc-m1" maskUnits="userSpaceOnUse" x="-100" y="-100" width="1480" height="1000">
+          <path d="M-100-100h1480V900H-100z" fill="white"/>
+          <g filter="url(#mc-f4)" fill="black">
+            <path d="M430-60 640-60 850 340 640 340zM664-60 874-60 1084 340 874 340zM650 366 860 366 1070 766 860 766zM884 366 1094 366 1304 766 1094 766z"/>
+          </g>
+          <g filter="url(#mc-f5)" data-mc-leaves fill="white"></g>
+        </mask>
+      </defs>
+      <path class="shade" d="M-100-100h1480V900H-100z" mask="url(#mc-m1)"/>
+    </svg>
+    <p class="mc-sr" role="status" aria-live="polite" data-mc-live></p>
+  </section>
+</main>
+
+<script>
+(() => {
+  'use strict';
+  const root = document.querySelector('.mc');
+  if (!root) return;
+  const $ = (s) => root.querySelector(s);
+  const NS = 'http://www.w3.org/2000/svg';
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const list = $('[data-mc-days]');
+  const live = $('[data-mc-live]');
+  const nowLine = $('[data-mc-now]');
+  const findBtn = $('[data-mc-find]');
+  const copyBtn = $('[data-mc-copy]');
+  const hint = $('[data-mc-hint]');
+
+  /* ---------- Sample month: everything on the page is worked out from this ---------- */
+  const today = new Date();
+  const YEAR = today.getFullYear(), MONTH = today.getMonth();
+  const LAST = new Date(YEAR, MONTH + 1, 0).getDate();
+  const LEAD = new Date(YEAR, MONTH, 1).getDay();
+  const SAMPLE = { open: 905, pay: { 10: 980, 24: 980 }, weekday: 23, weekend: 41 };
+  const ICON = {
+    rent: '<path d="M3 11 12 4l9 7M5.500 9.500V20h13V9.500M10 20v-6h4v6"/>',
+    power: '<path d="M13 3 5.500 13.500H11L10 21l8-11h-6z"/>',
+    phone: '<path d="M7.500 3h9v18h-9zM10.500 18h3M7.500 6h9"/>',
+    gym: '<path d="M7 7v10M4 9v6M17 7v10M20 9v6M7 12h10"/>',
+  };
+  const BILLS = [
+    { id: 'rent', name: 'Rent', cost: 560, day: 8 },
+    { id: 'phone', name: 'Phone', cost: 32, day: 4 },
+    { id: 'gym', name: 'Gym', cost: 45, day: 13 },
+    { id: 'power', name: 'Power', cost: 96, day: 18 },
+  ];
+  const cash = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+  const full = new Intl.DateTimeFormat('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+  const monthName = new Intl.DateTimeFormat('en-US', { month: 'long' }).format(today);
+  const dateOf = (d) => new Date(YEAR, MONTH, d);
+  const say = (d) => full.format(dateOf(d));
+
+  const balances = (bills) => {
+    let b = SAMPLE.open;
+    const out = [b];
+    for (let d = 1; d <= LAST; d++) {
+      const wd = dateOf(d).getDay();
+      b += (SAMPLE.pay[d] || 0) - (wd === 0 || wd === 6 ? SAMPLE.weekend : SAMPLE.weekday);
+      for (const bill of bills) if (bill.day === d) b -= bill.cost;
+      out.push(b);
+    }
+    return out;   // out[0] is the opening balance, out[d] the close of day d
+  };
+  const lowest = (bal) => { let m = 1; for (let d = 2; d <= LAST; d++) if (bal[d] < bal[m]) m = d; return m; };
+
+  /* ---------- Build the page of days ---------- */
+  root.setAttribute('data-js', '');
+  $('[data-mc-month]').textContent = monthName;
+  $('[data-mc-year]').textContent = YEAR;
+  $('.mc-peek').textContent = '4';
+  list.textContent = '';
+  for (let i = 0; i < LEAD; i++) { const li = document.createElement('li'); li.className = 'mc-day'; li.setAttribute('aria-hidden', 'true'); list.append(li); }
+  const cells = [null];
+  for (let d = 1; d <= LAST; d++) {
+    const li = document.createElement('li');
+    li.className = 'mc-day' + (d === today.getDate() ? ' is-today' : '');
+    li.dataset.day = d;
+    li.innerHTML = '<span class="mc-tide" aria-hidden="true"></span><span class="mc-num"></span><span class="mc-amt"></span><span class="mc-slot"></span>';
+    li.querySelector('.mc-num').textContent = d;
+    if (SAMPLE.pay[d]) { const p = document.createElement('span'); p.className = 'mc-pay'; p.textContent = 'Pay'; li.append(p); }
+    list.append(li);
+    cells.push({ li, tide: li.querySelector('.mc-tide'), amt: li.querySelector('.mc-amt'), slot: li.querySelector('.mc-slot') });
+  }
+  for (let i = (LEAD + LAST) % 7; i && i < 7; i++) { const li = document.createElement('li'); li.className = 'mc-day'; li.setAttribute('aria-hidden', 'true'); list.append(li); }
+
+  const ring = document.createElementNS(NS, 'svg');
+  ring.setAttribute('class', 'mc-ring');
+  ring.setAttribute('viewBox', '0 0 100 100');
+  ring.setAttribute('preserveAspectRatio', 'none');
+  ring.setAttribute('aria-hidden', 'true');
+  ring.innerHTML = '<path pathLength="100" stroke-width="3.400" d="M68 6C38-3 6 8 2 42c-4 36 20 56 50 55 32-1 48-22 46-52C96 18 74 3 44 7"/><path pathLength="100" stroke-width="1.300" opacity=".55" d="M66 9C38 1 9 11 5 43c-3 32 20 50 48 50 28-1 43-20 42-48C93 21 73 7 46 10"/>';
+  list.parentElement.append(ring);
+
+  // Wire binding: pairs of loops through square holes
+  const loops = $('[data-mc-loops]');
+  for (let i = 0; i < 30; i++) {
+    const x = 18 + i * 23.6;
+    if (i === 14 || i === 15) continue;
+    const g = document.createElementNS(NS, 'g');
+    g.setAttribute('transform', 'translate(' + x.toFixed(1) + ' 0)');
+    g.innerHTML = '<path class="hole" d="M-5 54h10v7H-5z"/><path class="cast" d="M0 58Q8 44 4 34" fill="none" stroke-width="3" opacity=".5"/>'
+      + [-2.7, 2.7].map((o) => '<path class="loop-d" fill="none" stroke-width="2.800" d="M' + o + ' 58C' + (o - 5) + ' 50 ' + (o - 4) + ' 35 ' + o + ' 34 ' + (o + 3) + ' 34 ' + (o + 3) + ' 42 ' + (o + 1) + ' 48"/><path class="loop" fill="none" stroke-width="1.800" d="M' + o + ' 58C' + (o - 5) + ' 50 ' + (o - 4) + ' 35 ' + o + ' 34"/><path class="loop-l" fill="none" stroke-width=".8" d="M' + (o - 2.6) + ' 51C' + (o - 4) + ' 45 ' + (o - 3) + ' 37 ' + (o - 0.6) + ' 35"/>').join('');
+    loops.append(g);
+  }
+  // Leaf shadows on the light: two arching stems
+  const leaves = $('[data-mc-leaves]');
+  const stem = (x, y, len, bend, n) => {
+    let out = '<path fill="none" stroke="white" stroke-width="5" d="M' + x + ' ' + y + 'q' + bend * 0.2 + ' ' + -len * 0.6 + ' ' + bend + ' ' + -len + '"/>';
+    for (let i = 1; i <= n; i++) {
+      const t = i / n, px = x + 2 * t * (1 - t) * bend * 0.2 + t * t * bend, py = y - (2 * t * (1 - t) * len * 0.6 + t * t * len), s = 1.15 - t * 0.5;
+      for (const side of [-1, 1]) out += '<path transform="translate(' + px.toFixed(0) + ' ' + py.toFixed(0) + ') rotate(' + (side * (62 - t * 26) + bend * 0.12) + ') scale(' + s.toFixed(2) + ')" d="M0 0C-17-18-18-52 0-84 18-52 17-18 0 0z"/>';
+    }
+    return out;
+  };
+  leaves.innerHTML = stem(1010, 860, 420, 120, 7) + stem(1120, 860, 330, -90, 6) + stem(1210, 880, 470, 60, 8) + stem(760, 420, 170, -70, 4);
+
+  /* ---------- State ---------- */
+  const say_ = (t) => { window.clearTimeout(say_.t); say_.t = window.setTimeout(() => { live.textContent = t; }, 300); };
+  let ringDay = 0;
+  const paint = (bills) => {
+    const bal = balances(bills), low = lowest(bal), top = Math.max(...bal) * 1.03;
+    // the tide takes the lower 58% of a day; the line enters at last night's balance and leaves at tonight's
+    const y = (v) => (100 - Math.max(0.03, v / top) * 58).toFixed(1) + '%';
+    for (let d = 1; d <= LAST; d++) {
+      const c = cells[d];
+      c.tide.style.setProperty('--a', y(bal[d - 1]));
+      c.tide.style.setProperty('--b', y(bal[d]));
+      c.tide.style.setProperty('--i', d);
+      c.amt.textContent = cash.format(bal[d]);
+      c.amt.classList.toggle('is-low', d === low);
+    }
+    const line = 'Your tightest day is <b></b>, with <b></b> left.';
+    nowLine.innerHTML = bal[low] < 0 ? 'Your tightest day is <b></b>, <b></b> short.' : line;
+    const [b1, b2] = nowLine.querySelectorAll('b');
+    b1.textContent = say(low);
+    b2.textContent = cash.format(Math.abs(bal[low]));
+    // the boat on the picture sits level when the month does
+    root.style.setProperty('--mc-heel', Math.max(-1, 17 - bal[low] / 34).toFixed(1) + 'deg');
+    if (low !== ringDay) { ringDay = low; placeRing(true); }
+    return { bal, low };
+  };
+  const placeRing = (draw) => {
+    const li = cells[ringDay].li, w = li.offsetWidth, h = li.offsetHeight;
+    ring.style.transform = 'translate(' + (list.offsetLeft + li.offsetLeft - w * 0.1) + 'px,' + (list.offsetTop + li.offsetTop - h * 0.08) + 'px)';
+    ring.style.width = w * 1.2 + 'px';
+    ring.style.height = h * 1.16 + 'px';
+    if (draw) { ring.classList.remove('is-new'); ring.getBoundingClientRect(); ring.classList.add('is-new'); }
+  };
+
+  const label = (b) => b.name + ', ' + cash.format(b.cost) + ', on ' + say(b.day) + '. Press Enter to pick up.';
+  for (const b of BILLS) {
+    const el = document.createElement('button');
+    el.type = 'button';
+    el.className = 'mc-st mc-st--' + b.id;
+    el.innerHTML = '<span class="mc-face"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICON[b.id] + '</svg><span class="mc-lab" aria-hidden="true"><span></span><span></span></span></span>';
+    const [n, c] = el.querySelectorAll('.mc-lab span');
+    n.textContent = b.name;
+    c.textContent = cash.format(b.cost);
+    el.setAttribute('aria-label', label(b));
+    b.el = el;
+    cells[b.day].slot.append(el);
+  }
+
+  // Put a sticker in a day's slot and let it travel there from where it was.
+  const land = (b, day, from) => {
+    const start = from || b.el.getBoundingClientRect();
+    const hadFocus = document.activeElement === b.el;
+    b.day = day;
+    b.el.style.transform = '';
+    b.el.classList.remove('is-held', 'is-flying');
+    cells[day].slot.append(b.el);
+    b.el.setAttribute('aria-label', label(b));
+    if (hadFocus) b.el.focus({ preventScroll: true });
+    if (reduce.matches) return;
+    const end = b.el.getBoundingClientRect();
+    b.el.style.transform = 'translate(' + (start.left - end.left) + 'px,' + (start.top - end.top) + 'px)';
+    b.el.getBoundingClientRect();
+    b.el.classList.add('is-flying');
+    b.el.style.transform = '';
+    window.setTimeout(() => b.el.classList.remove('is-flying'), 680);
+  };
+  const outcome = () => nowLine.textContent;
+  const withDay = (b, day) => BILLS.map((x) => (x === b ? { ...x, day } : x));
+
+  /* ---------- Pointer: peel, carry, press down ---------- */
+  let hold = null;
+  const over = (day) => { for (let d = 1; d <= LAST; d++) cells[d].li.classList.toggle('is-over', d === day); };
+  const dayAt = (x, y) => {
+    for (let d = 1; d <= LAST; d++) { const r = cells[d].li.getBoundingClientRect(); if (x >= r.left && x < r.right && y >= r.top && y < r.bottom) return d; }
+    return 0;
+  };
+  for (const b of BILLS) {
+    b.el.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0 || hold) return;
+      hold = { b, id: e.pointerId, x: e.clientX, y: e.clientY, day: b.day, moved: false };
+      b.el.setPointerCapture(e.pointerId);
+      b.el.classList.add('is-held');
+    });
+    b.el.addEventListener('pointermove', (e) => {
+      if (!hold || hold.keys || hold.id !== e.pointerId) return;
+      const dx = e.clientX - hold.x, dy = e.clientY - hold.y;
+      if (!hold.moved && Math.hypot(dx, dy) < 4) return;
+      hold.moved = true;
+      b.el.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+      const d = dayAt(e.clientX, e.clientY);
+      if (d && d !== hold.day) { hold.day = d; over(d); paint(withDay(b, d)); }
+    });
+    const drop = (e) => {
+      if (!hold || hold.keys || hold.id !== e.pointerId) return;
+      const h = hold;
+      hold = null;
+      over(0);
+      b.el.classList.remove('is-held');
+      if (!h.moved) return;
+      const day = e.type === 'pointerup' ? h.day : b.day;
+      const changed = day !== b.day;
+      land(b, day);
+      paint(BILLS);
+      if (changed) { hint.textContent = 'Every later day moved with it'; say_(b.name + ' moved to ' + say(day) + '. ' + outcome()); }
+      check();
+    };
+    b.el.addEventListener('pointerup', drop);
+    b.el.addEventListener('pointercancel', drop);
+
+    // Keyboard: Enter picks up and drops, arrows carry, Escape puts it back
+    b.el.addEventListener('keydown', (e) => {
+      const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key];
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        if (hold && hold.b === b) {
+          hold = null;
+          b.el.classList.remove('is-held');
+          over(0);
+          b.el.setAttribute('aria-label', label(b));
+          say_(b.name + ' dropped on ' + say(b.day) + '. ' + outcome());
+          check();
+        } else if (!hold) {
+          hold = { b, keys: true, from: b.day };
+          b.el.classList.add('is-held');
+          over(b.day);
+          say_(b.name + ' picked up. Use the arrow keys to move it, Enter to drop it, Escape to put it back.');
+        }
+      } else if (hold && hold.b === b && hold.keys && (step || e.key === 'Escape')) {
+        e.preventDefault();
+        const day = step ? Math.min(LAST, Math.max(1, b.day + step)) : hold.from;
+        const back = !step;
+        if (day !== b.day) { hold.moving = true; land(b, day); hold.moving = false; }
+        paint(BILLS);
+        if (back) { hold = null; over(0); say_(b.name + ' put back on ' + say(day) + '.'); check(); }
+        else { b.el.classList.add('is-held'); over(day); say_(say(day) + '. ' + outcome()); }
+      }
+    });
+    b.el.addEventListener('blur', () => {
+      if (!hold || !hold.keys || hold.b !== b || hold.moving) return;
+      hold = null;
+      over(0);
+      b.el.classList.remove('is-held');
+      check();
+    });
+  }
+
+  /* ---------- Find a better day: try every bill on every day, keep the best single move ---------- */
+  const best = () => {
+    const base = balances(BILLS), floor = base[lowest(base)];
+    let pick = null;
+    for (const b of BILLS) for (let d = 1; d <= LAST; d++) {
+      if (d === b.day) continue;
+      const bal = balances(withDay(b, d)), low = bal[lowest(bal)], far = Math.abs(d - b.day);
+      if (low > floor && (!pick || low > pick.low || (low === pick.low && far < pick.far))) pick = { b, d, low, far, gain: low - floor };
+    }
+    return pick;
+  };
+  const check = () => {
+    const p = best();
+    findBtn.disabled = !p;
+    findBtn.textContent = p ? 'Find a better day' : 'No better single move';
+  };
+  findBtn.addEventListener('click', () => {
+    const p = best();
+    if (!p) return;
+    land(p.b, p.d);
+    paint(BILLS);
+    hint.textContent = p.b.name + ' moved: ' + cash.format(p.gain) + ' more on the tightest day';
+    say_(p.b.name + ' moved to ' + say(p.d) + '. ' + outcome());
+    const wasFocused = document.activeElement === findBtn;
+    check();
+    if (findBtn.disabled && wasFocused) copyBtn.focus({ preventScroll: true });
+  });
+
+  /* ---------- Copy the plan ---------- */
+  const plan = () => {
+    const { bal, low } = { bal: balances(BILLS), low: lowest(balances(BILLS)) };
+    return ['Evenkeel plan for ' + monthName + ' ' + YEAR + ' (sample figures)', '']
+      .concat([...BILLS].sort((a, b) => a.day - b.day).map((b) => say(b.day) + ': ' + b.name + ', ' + cash.format(b.cost)))
+      .concat(['', 'Tightest day: ' + say(low) + ', ' + cash.format(bal[low]), 'Month ends with: ' + cash.format(bal[LAST])]).join('\n');
+  };
+  const copied = (ok) => {
+    copyBtn.textContent = ok ? 'Plan copied' : 'Copy failed';
+    say_(ok ? 'The plan is on your clipboard.' : 'Your browser blocked copying.');
+    window.clearTimeout(copied.t);
+    copied.t = window.setTimeout(() => { copyBtn.textContent = 'Copy the plan'; }, 2200);
+  };
+  const oldCopy = (text) => {
+    const t = document.createElement('textarea');
+    t.value = text;
+    t.className = 'mc-sr';
+    root.append(t);
+    t.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+    t.remove();
+    copyBtn.focus({ preventScroll: true });
+    copied(ok);
+  };
+  copyBtn.addEventListener('click', () => {
+    const text = plan();
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(() => copied(true), () => oldCopy(text));
+    else oldCopy(text);
+  });
+
+  paint(BILLS);
+  check();
+  new ResizeObserver(() => placeRing(false)).observe(list);
+})();
+</script>
+</body>
+</html>

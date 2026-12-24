@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drag Gallery cards for Fourteen Stems</title>
+<meta name="description" content="Fourteen flower photos laid out on a table far larger than the screen, to wander in every direction.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&amp;family=Karla:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+/* Hallmark · cards · custom · component scope · signature: the headline lies on the table with the flowers, so it moves away when you start to look around */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R4 V5 · weakest: R, a free table hides some photos at first; every edge shows part of the next one, and a button leads back */
+/* Hallmark · waive 26b · Back to the middle · the table can be moved from any place, so the button always does something useful */
+:root {
+  --dg-bg: oklch(82% 0.065 8);
+  --dg-ink: oklch(26% 0.085 8);
+  --dg-soft: oklch(38% 0.085 8);
+  --dg-wait: oklch(60% 0.05 8);
+  --dg-focus: var(--dg-ink);
+  --dg-serif: "Young Serif", Georgia, serif;
+  --dg-font: "Karla", "Segoe UI", system-ui, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body { background: var(--dg-bg); color: var(--dg-ink); font-family: var(--dg-font); -webkit-font-smoothing: antialiased; }
+
+.dg { box-sizing: border-box; min-height: 100svh; background: var(--dg-bg); color: var(--dg-ink); font-family: var(--dg-font); font-size: 1.0625rem; line-height: 1.45; }
+.dg *, .dg *::before, .dg *::after { box-sizing: border-box; }
+.dg :where(h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote, fieldset, legend, pre) { margin: 0; padding: 0; border: 0; min-width: 0; }
+.dg :where(h1, h2, h3) { text-wrap: balance; }
+.dg :where(p, li) { text-wrap: pretty; }
+.dg [hidden] { display: none; }
+.dg :focus-visible { outline: 3px solid var(--dg-focus); outline-offset: 3px; }
+
+.dg { --u: 1px; display: grid; grid-template-rows: minmax(0, 1fr) auto; height: 100svh; min-height: 520px; }
+.dg-view { min-width: 0; overflow: auto; scrollbar-width: none; cursor: grab; }
+.dg-view::-webkit-scrollbar { display: none; }
+.dg-view:focus-visible { outline-offset: -3px; }
+.dg-view[data-drag] { cursor: grabbing; user-select: none; }
+.dg-table { position: relative; width: calc(2600 * var(--u)); height: calc(1520 * var(--u)); }
+.dg-title { position: absolute; left: calc(1080 * var(--u)); top: calc(560 * var(--u)); display: grid; place-content: center; width: calc(600 * var(--u)); height: calc(300 * var(--u)); font: 400 calc(104 * var(--u))/0.96 var(--dg-serif); letter-spacing: -0.04em; text-align: center; }
+.dg-item { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); transition: opacity 0.35s ease-out; }
+.dg-photo { display: block; width: 100%; padding: 0; border: 0; background: var(--dg-wait); cursor: inherit; transition: transform 0.4s cubic-bezier(0.2, 0.75, 0.2, 1); }
+.dg-photo img { display: block; width: 100%; aspect-ratio: var(--r, 1); object-fit: cover; pointer-events: none; user-select: none; }
+.dg-item p { display: flex; justify-content: space-between; gap: 12px; margin-top: 8px; font-size: 0.9375rem; line-height: 1.2; white-space: nowrap; }
+.dg-item b { font-weight: 600; }
+.dg-item a { color: var(--dg-soft); text-decoration: none; }
+.dg-item a:hover { color: var(--dg-ink); text-decoration: underline; text-underline-offset: 3px; }
+.dg-view[data-look] .dg-item:not([data-on]) { opacity: 0.28; }
+.dg-item[data-on] { z-index: 1; }
+.dg-item[data-on] .dg-photo { transform: scale(1.2); }
+.dg-item[data-on] p { opacity: 0; }
+
+.dg-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; padding: 8px 32px; border-top: 1px solid var(--dg-soft); }
+.dg-bar p { color: var(--dg-soft); }
+.dg-bar p a { color: inherit; text-underline-offset: 3px; }
+.dg-back { min-height: 48px; padding: 0 24px; border: 0; border-radius: 24px; background: var(--dg-ink); color: var(--dg-bg); font: 600 1.0625rem/1 var(--dg-font); white-space: nowrap; cursor: pointer; }
+.dg-back:hover { background: var(--dg-soft); }
+.dg-back:active { transform: scale(0.98); }
+.dg:not([data-js]) .dg-back { display: none; }
+
+@media (max-width: 767px) {
+  .dg { --u: 0.62px; }
+  .dg-item p { flex-direction: column; gap: 0; font-size: 0.875rem; }
+  .dg-item p a { overflow: hidden; text-overflow: ellipsis; }
+  .dg-bar { padding: 8px 16px; }
+  .dg-hint { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dg-item, .dg-photo { transition: none; }
+  .dg-back:active { transform: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="dg" aria-labelledby="dg-title">
+    <div class="dg-view" tabindex="0" role="group" aria-label="Table of flower photos, scroll in any direction" data-view>
+      <div class="dg-table" data-table>
+        <h2 class="dg-title" id="dg-title">Go on,<br>look around</h2>
+        <figure class="dg-item" style="--x:740;--y:400;--w:300;--r:3/4"><button class="dg-photo" type="button" aria-label="Crimson rose"><img src="https://images.unsplash.com/photo-1580124917341-d318cbacc34f?w=800&amp;q=80&amp;auto=format&amp;fit=crop" alt="Deep crimson rose on black" style="object-position:45% 30%"></button><p><b>Rose</b><a href="https://unsplash.com/@salmanwap?utm_source=component_library&amp;utm_medium=referral">Salman Khan</a></p></figure>
+        <figure class="dg-item" style="--x:1110;--y:180;--w:320"><button class="dg-photo" type="button" aria-label="Pale pink rose"><img src="https://images.unsplash.com/photo-1693827958017-1bab491ec412?w=800&amp;q=80&amp;auto=format&amp;fit=crop" alt="Pale pink rose head on a coral red background" style="object-position:55% 40%"></button><p><b>Rose</b><a href="https://unsplash.com/@msaimakin?utm_source=component_library&amp;utm_medium=referral">Mustafa akın</a></p></figure>
+        <figure class="dg-item" style="--x:1480;--y:140;--w:300"><button class="dg-photo" type="button" aria-label="Irises in a vase"><img src="https://images.unsplash.com/photo-1603507312504-21146474977e?w=800&amp;q=80&amp;auto=format&amp;fit=crop" alt="Purple irises in a tall ceramic vase against a glowing peach wall" style="object-position:50% 45%"></button><p><b>Iris</b><a href="https://unsplash.com/@earl_plannerzone?utm_source=component_library&amp;utm_medium=referral">Earl Wilcox</a></p></figure>
+        <figure class="dg-item" style="--x:1820;--y:480;--w:300;--r:3/4"><button class="dg-photo" type="button" aria-label="Dahlia"><img src="https://images.unsplash.com/photo-1524602997322-c1900e093d3d?w=800&amp;q=80&amp;auto=format&amp;fit=crop" alt="Pale yellow dahlia head on a near-black background" style="object-position:50% 48%"></button><p><b>Dahlia</b><a href="https://unsplash.com/@majidrangraz?utm_source=component_library&amp;utm_medium=referral">Majid Rangraz</a></p></figure>
+        <figure class="dg-item" style="--x:1160;--y:900;--w:340"><button class="dg-photo" type="button" aria-label="Orange gerbera"><img src="https://images.unsplash.com/photo-1623427789815-33e6126f8b45?w=800&amp;q=80&amp;auto=format&amp;fit=crop" alt="Orange gerbera on a peach background" style="object-position:45% 55%"></button><p><b>Gerbera</b><a href="https://unsplash.com/@oweni?utm_source=component_library&amp;utm_medium=referral">Howen</a></p></figure>
+        <figure class="dg-item" style="--x:1530;--y:850;--w:260;--r:3/4"><button class="dg-photo" type="button" aria-label="Ivory parrot tulip"><img src="https://images.unsplash.com/photo-1712959171716-1c4faff5c9bc?w=800&amp;q=80&amp;auto=format&amp;fit=crop" alt="Ivory parrot tulip on black"></button><p><b>Tulip</b><a href="https://unsplash.com/@kierescape?utm_source=component_library&amp;utm_medium=referral">Kier E. Scape</a></p></figure>
+        <figure class="dg-item" style="--x:760;--y:870;--w:320"><button class="dg-photo" type="button" aria-label="Pink gerberas in a cone"><img src="https://images.unsplash.com/photo-1590165628860-ac2d537b1593?w=800&amp;q=80&amp;auto=format&amp;fit=crop" alt="Pink gerberas in a cone on a pink and green backdrop" style="object-position:50% 45%"></button><p><b>Gerbera</b><a href="https://unsplash.com/@dudi_dudewitz?utm_source=component_library&amp;utm_medium=referral">Dimitri Simon</a></p></figure>
+        <figure class="dg-item" style="--x:380;--y:240;--w:320;--r:2/3"><button class="dg-photo" type="button" aria-label="Red and yellow tulips"><img src="https://images.unsplash.com/photo-1728302941201-1d5ae1afb59b?w=800&amp;q=80&amp;auto=format&amp;fit=crop" alt="Bunch of red and yellow tulips lit against black" style="object-position:50% 40%"></button><p><b>Tulip</b><a href="https://unsplash.com/@ankumpan?utm_source=component_library&amp;utm_medium=referral">Anna Kumpan</a></p></figure>
+        <figure class="dg-item" style="--x:380;--y:800;--w:340"><button class="dg-photo" type="button" aria-label="Ruffled peach bloom"><img src="https://images.unsplash.com/photo-1709983965542-624ea28b1be2?w=800&amp;q=80&amp;auto=format&amp;fit=crop" alt="Peach ruffled bloom low in the frame against a pale blue background" style="object-position:50% 90%"></button><p><b>Ruffled peach</b><a href="https://unsplash.com/@micheile?utm_source=component_library&amp;utm_medium=referral">micheile henderson</a></p></figure>
+        <figure class="dg-item" style="--x:100;--y:580;--w:240;--r:2/3"><button class="dg-photo" type="button" aria-label="Small white flower"><img src="https://images.unsplash.com/photo-1762715281765-aa051ce82a9a?w=800&amp;q=80&amp;auto=format&amp;fit=crop" alt="Small white flower with an orange centre on dark" style="object-position:50% 48%"></button><p><b>Small white</b><a href="https://unsplash.com/@ivvndiaz?utm_source=component_library&amp;utm_medium=referral">Iván Martínez Díaz</a></p></figure>
+        <figure class="dg-item" style="--x:1840;--y:90;--w:300"><button class="dg-photo" type="button" aria-label="Cream chrysanthemum"><img src="https://images.unsplash.com/photo-1619170937562-992c50f54b55?w=800&amp;q=80&amp;auto=format&amp;fit=crop" alt="Cream pompom chrysanthemum on a stem before pale blue curtains" style="object-position:60% 45%"></button><p><b>Chrysanthemum</b><a href="https://unsplash.com/@sql?utm_source=component_library&amp;utm_medium=referral">sq lim</a></p></figure>
+        <figure class="dg-item" style="--x:1840;--y:960;--w:320"><button class="dg-photo" type="button" aria-label="Yellow chrysanthemums"><img src="https://images.unsplash.com/photo-1640157680284-7163b0885ed3?w=800&amp;q=80&amp;auto=format&amp;fit=crop" alt="Small yellow flowers at the foot of a sunlit yellow wall" style="object-position:45% 90%"></button><p><b>Yellow, again</b><a href="https://unsplash.com/@kilimanjarostudioz?utm_source=component_library&amp;utm_medium=referral">Kilimanjaro STUDIOz</a></p></figure>
+        <figure class="dg-item" style="--x:2220;--y:480;--w:280;--r:2/3"><button class="dg-photo" type="button" aria-label="Yellow star-shaped bloom"><img src="https://images.unsplash.com/photo-1703664769188-a637a2c3d771?w=800&amp;q=80&amp;auto=format&amp;fit=crop" alt="Yellow daisy-like bloom against a dark background" style="object-position:48% 50%"></button><p><b>Yellow star</b><a href="https://unsplash.com/@em_aaron?utm_source=component_library&amp;utm_medium=referral">Aaron Vasquez</a></p></figure>
+        <figure class="dg-item" style="--x:2240;--y:980;--w:260;--r:2/3"><button class="dg-photo" type="button" aria-label="Pink rose at dusk"><img src="https://images.unsplash.com/photo-1488730792340-bdc88feffb98?w=800&amp;q=80&amp;auto=format&amp;fit=crop" alt="Single pink rose against a dim blue-green background" style="object-position:50% 55%"></button><p><b>Rose</b><a href="https://unsplash.com/@saffu?utm_source=component_library&amp;utm_medium=referral">Saffu</a></p></figure>
+      </div>
+    </div>
+    <div class="dg-bar">
+      <p class="dg-hint">Drag the table, scroll it or use the arrow keys.</p>
+      <button class="dg-back" type="button" data-back>Back to the middle</button>
+      <p>Photos on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a></p>
+    </div>
+  </section>
+</main>
+<script>
+(() => {
+  const root = document.querySelector('.dg');
+  const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
+  root.dataset.js = '';
+
+  const view = $('[data-view]'), items = $$('.dg-item');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  let drag = null, glide = 0;
+
+  const smooth = () => (still.matches ? 'auto' : 'smooth');
+  function center(el, behavior) {
+    const v = view.getBoundingClientRect(), b = el.getBoundingClientRect();
+    view.scrollBy({ left: b.left + b.width / 2 - v.left - v.width / 2, top: b.top + b.height / 2 - v.top - v.height / 2, behavior });
+  }
+  function look(item) {
+    items.forEach((el) => { el.toggleAttribute('data-on', el === item); el.querySelector('button').setAttribute('aria-pressed', el === item); });
+    view.toggleAttribute('data-look', !!item);
+  }
+  items.forEach((item) => item.querySelector('button').addEventListener('click', () => {
+    if (drag?.moved) return;
+    const on = item.hasAttribute('data-on');
+    look(on ? null : item);
+    if (!on) center(item.querySelector('button'), smooth());
+  }));
+  $('[data-back]').addEventListener('click', () => { cancelAnimationFrame(glide); look(null); center($('.dg-title'), smooth()); });
+
+  // Touch and trackpads scroll the table by themselves. This adds dragging for a mouse.
+  view.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse' || e.button || e.target.closest('a')) return;
+    cancelAnimationFrame(glide);
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, left: view.scrollLeft, top: view.scrollTop, vx: 0, vy: 0, t: e.timeStamp, moved: false };
+  });
+  addEventListener('pointermove', (e) => {
+    if (!drag || drag.done || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!drag.moved && Math.hypot(dx, dy) < 6) return;
+    if (!drag.moved) { drag.moved = true; look(null); view.setAttribute('data-drag', ''); }
+    const dt = Math.max(1, e.timeStamp - drag.t), left = drag.left - dx, top = drag.top - dy;
+    drag.vx = drag.vx * 0.6 + ((left - view.scrollLeft) / dt) * 0.4;
+    drag.vy = drag.vy * 0.6 + ((top - view.scrollTop) / dt) * 0.4;
+    drag.t = e.timeStamp;
+    view.scrollTo(left, top);
+  });
+  function drop(e) {
+    if (!drag || drag.done || e.pointerId !== drag.id) return;
+    drag.done = true;
+    view.removeAttribute('data-drag');
+    let { vx, vy } = drag, then = performance.now();
+    const slide = (now) => {
+      const dt = Math.min(40, now - then), keep = Math.exp(-dt / 260);
+      then = now;
+      view.scrollBy(vx * dt, vy * dt);
+      vx *= keep;
+      vy *= keep;
+      if (Math.hypot(vx, vy) > 0.02) glide = requestAnimationFrame(slide);
+    };
+    if (drag.moved && !still.matches && e.timeStamp - drag.t < 80) glide = requestAnimationFrame(slide);
+    setTimeout(() => { if (drag?.done) drag = null; }, 0); // After the click that follows
+  }
+  addEventListener('pointerup', drop);
+  addEventListener('pointercancel', drop);
+  view.addEventListener('dragstart', (e) => e.preventDefault());
+  view.addEventListener('wheel', () => cancelAnimationFrame(glide), { passive: true });
+  center($('.dg-title'), 'auto');
+
+  // Photos that drop on a shaky connection get two more tries.
+  const again = (img) => {
+    const n = Number(img.dataset.tries || 0);
+    if (n > 1) return;
+    img.dataset.tries = n + 1;
+    setTimeout(() => { img.src = img.src; }, 600 * (n + 1));
+  };
+  root.addEventListener('error', (e) => { if (e.target.tagName === 'IMG') again(e.target); }, true);
+  root.querySelectorAll('img').forEach((img) => { if (img.complete && !img.naturalWidth && img.src) again(img); });
+})();
+</script>
+</body>
+</html>

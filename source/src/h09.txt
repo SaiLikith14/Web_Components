@@ -1,0 +1,203 @@
+=== meta
+{ dir: 'hero-sections/09-bento-hero', p: 'bh', title: 'Bento Hero', brand: 'Kestrel', style: 'Colour block bento', diff: 'medium', genre: 'playful',
+  summary: 'The headline is one tile of five, and the other four are small banking tools that already work.',
+  interaction: 'Split a bill, freeze the card, read a day of spending or set round-ups, all inside the hero.',
+  fonts: ['Figtree:wght@500;600;800'],
+  sig: 'four tiles that are the product itself, each doing one honest job',
+  crit: 'P5 H4 E5 S5 R5 V4 · weakest: H, five tiles can shout at once; only the headline tile carries a button in ink and the largest type',
+  live: 'Open an account · the steppers stop at their limits by themselves and every other control always has something to do',
+  doc: {
+    what: 'Build a bento hero for Kestrel, a fictional bank account. The whole first screen is a grid of five flat colour tiles. The largest one holds the headline. The other four are working pieces of the app, so visitors try the bank before they read about it.',
+    comp: 'The tiles fill the screen with 12px gaps and a slim top row above. The first row has the headline tile, seven columns of twelve, and the bill splitter, five columns. The second row has the card, three columns, the week of spending, five columns, and round-ups, four columns. On tablets the headline takes a full row and the tools pair up. On phones every tile is full width, with the headline first.',
+    art: 'White page, and five flat tiles: coral, sky, ink, stone and lemon. All text is near-black ink except on the ink tile. Set everything in Figtree, 800 for the headline and the numbers. Tiles have 24px corners and no borders, shadows or inner boxes. No pictures of phones or bank cards.',
+    inter: 'The splitter takes an amount and a number of people from 2 to 12 and shows the share to the cent. The card tile has one switch: when frozen it fades to a pale tile and says so. The week shows seven bars, and choosing a day shows its total. Round-ups let you choose the next 1, 2 or 5 dollars and add up what six sample purchases would have saved.',
+    acc: 'Every tool uses native inputs or buttons with visible labels. Bars are radio buttons with the day and amount spoken, so arrow keys move along the week. Results are status text. Colour is never the only sign that the card is frozen. Reduced motion removes the short scale and colour changes. With scripting off, every tile shows a finished sample.',
+    content: 'Headline: "Money with nothing to hide." Sentence: "One account, no small print, and tools you can try right here." Button: "Open an account". All figures are samples. Every total must be worked out from the sample list, never typed in.',
+    accept: ['Shares multiplied by people are never less than the bill.', 'The week total equals the sum of its seven days.', 'Round-up savings are correct for 1, 2 and 5 dollars.', 'The headline, sentence and button are visible at 1280 by 800 without scrolling.', 'No tile contains another box.'] } }
+=== css
+:root {
+  --bh-bg: oklch(99.5% 0.002 250);
+  --bh-ink: oklch(20% 0.02 262);
+  --bh-white: oklch(98% 0.004 250);
+  --bh-coral: oklch(74% 0.165 32);
+  --bh-sky: oklch(85% 0.08 230);
+  --bh-stone: oklch(92.5% 0.008 90);
+  --bh-lemon: oklch(91% 0.155 102);
+  --bh-bar: oklch(78% 0.015 90);
+  --bh-dim: oklch(40% 0.02 262);
+  --bh-ice: oklch(88% 0.025 225);
+  --bh-focus: var(--bh-ink);
+  --bh-font: "Figtree", "Segoe UI", system-ui, sans-serif;
+}
+
+.bh { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 12px; max-width: 1680px; margin-inline: auto; padding: 12px 20px 20px; font-weight: 500; }
+.bh-top { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-inline: 12px; }
+.bh-brand { color: inherit; font-size: 1.5rem; font-weight: 800; letter-spacing: -0.045em; text-decoration: none; }
+.bh-link { padding-block: 12px; color: inherit; font-weight: 600; text-underline-offset: 4px; }
+.bh-link:hover { text-decoration-thickness: 2px; }
+
+.bh-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: minmax(0, 1.25fr) minmax(0, 1fr); gap: 12px; }
+.bh-tile { display: flex; flex-direction: column; justify-content: space-between; gap: 16px; min-width: 0; padding: 24px 28px; border-radius: 24px; }
+.bh-tile h2 { font-size: 1.1875rem; font-weight: 600; letter-spacing: -0.02em; }
+.bh-lead { grid-column: span 7; padding: 32px 36px; background: var(--bh-coral); }
+.bh-split { grid-column: span 5; background: var(--bh-sky); }
+.bh-card { grid-column: span 3; background: var(--bh-ink); color: var(--bh-white); transition: background-color 0.25s ease-out; --bh-focus: var(--bh-lemon); }
+.bh-week { grid-column: span 5; background: var(--bh-stone); }
+.bh-round { grid-column: span 4; background: var(--bh-lemon); }
+
+.bh-title { max-width: 7.5em; font-size: clamp(3rem, 0.5rem + 6.2vw, 7.5rem); font-weight: 800; line-height: 0.9; letter-spacing: -0.06em; overflow-wrap: break-word; }
+.bh-under { display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+.bh-under p { max-width: 21em; font-size: 1.1875rem; line-height: 1.35; }
+.bh-go { display: inline-grid; flex: none; place-items: center; min-height: 56px; padding: 0 28px; border-radius: 28px; background: var(--bh-ink); color: var(--bh-white); font-size: 1.125rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.bh-go:hover { background: var(--bh-dim); }
+.bh-go:active { transform: scale(0.98); }
+
+.bh-big { font-size: clamp(2.5rem, 0.8rem + 3.4vw, 4.5rem); font-weight: 800; line-height: 0.95; letter-spacing: -0.055em; font-variant-numeric: tabular-nums; }
+.bh-split .bh-big { font-size: clamp(3.5rem, 0.8rem + 6.4vw, 7.5rem); }
+.bh-row { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; }
+.bh-field { display: grid; gap: 4px; }
+.bh-field input { width: 6.2em; height: 48px; padding: 0 12px; border: 2px solid var(--bh-ink); border-radius: 12px; background: transparent; color: inherit; font: 600 1.25rem/1 var(--bh-font); }
+.bh-step { display: flex; align-items: center; gap: 4px; }
+.bh-step button { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 2px solid var(--bh-ink); border-radius: 50%; background: transparent; color: inherit; cursor: pointer; }
+.bh-step button:hover { background: var(--bh-ink); color: var(--bh-white); }
+.bh-step button:active { transform: scale(0.94); }
+.bh-step output { min-width: 5.4em; font-size: 1.125rem; font-weight: 600; text-align: center; white-space: nowrap; }
+.bh-step svg { width: 20px; height: 20px; }
+
+.bh-switch { display: flex; align-items: center; gap: 12px; min-height: 44px; font-weight: 600; cursor: pointer; }
+.bh-switch input { position: relative; flex: none; width: 60px; height: 36px; margin: 0; border: 2px solid currentColor; border-radius: 18px; color: inherit; appearance: none; cursor: pointer; }
+.bh-switch input::after { content: ""; position: absolute; left: 4px; top: 4px; width: 24px; height: 24px; border-radius: 50%; background: currentColor; transition: transform 0.2s ease-out; }
+.bh-switch input:checked::after { transform: translateX(24px); }
+.bh-card[data-frozen] { background: var(--bh-ice); color: var(--bh-ink); --bh-focus: var(--bh-ink); }
+
+.bh-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); flex: 1; gap: 8px; min-height: 88px; }
+.bh-day { position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 4px; text-align: center; }
+.bh-day input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.bh-bar { align-self: end; height: calc(var(--n) * 100%); border-radius: 8px; background: var(--bh-bar); }
+.bh-day input:hover ~ .bh-bar { background: var(--bh-dim); }
+.bh-day input:checked ~ .bh-bar { background: var(--bh-ink); }
+.bh-day input:focus-visible ~ .bh-bar { outline: 3px solid var(--bh-ink); outline-offset: 2px; }
+.bh-day input:checked ~ span:last-child { font-weight: 800; }
+.bh-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.bh-head > * { white-space: nowrap; }
+.bh-head output { font-size: clamp(1.375rem, 1rem + 1vw, 1.75rem); font-weight: 800; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+
+.bh-picks { display: flex; gap: 8px; margin-bottom: 8px; }
+.bh-pick { position: relative; }
+.bh-pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.bh-pick span { display: grid; place-items: center; min-width: 56px; height: 44px; border: 2px solid var(--bh-ink); border-radius: 22px; font-weight: 600; }
+.bh-pick input:checked + span { background: var(--bh-ink); color: var(--bh-lemon); }
+.bh-pick input:focus-visible + span { outline: 3px solid var(--bh-ink); outline-offset: 3px; }
+.bh:not([data-js]) :is(.bh-step button, .bh-switch, .bh-picks) { display: none; }
+
+@media (min-width: 1100px) {
+  .bh { height: 100svh; min-height: 680px; }
+}
+@media (max-width: 1099px) {
+  .bh-grid { grid-template-rows: none; }
+  .bh-lead { grid-column: 1 / -1; gap: 48px; }
+  .bh-tile:not(.bh-lead) { grid-column: span 6; }
+}
+@media (max-width: 699px) {
+  .bh { padding: 4px 12px 12px; }
+  .bh-tile, .bh-tile:not(.bh-lead) { grid-column: 1 / -1; padding: 24px; }
+  .bh-title { font-size: clamp(3rem, 15.5vw, 6rem); }
+  .bh-under { flex-direction: column; align-items: stretch; gap: 20px; }
+  .bh-card { gap: 32px; }
+  .bh-days { min-height: 140px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bh-card, .bh-switch input::after { transition: none; }
+  .bh-go:active, .bh-step button:active { transform: none; }
+}
+=== html
+<section class="bh" aria-labelledby="bh-title">
+  <div class="bh-top">
+    <a class="bh-brand" href="#">Kestrel</a>
+    <a class="bh-link" href="#">Read every fee</a>
+  </div>
+  <div class="bh-grid">
+    <div class="bh-tile bh-lead">
+      <h1 class="bh-title" id="bh-title">Money with nothing to hide.</h1>
+      <div class="bh-under">
+        <p>One account, no small print, and tools you can try right here.</p>
+        <a class="bh-go" href="#" data-primary>Open an account</a>
+      </div>
+    </div>
+    <div class="bh-tile bh-split">
+      <h2>Split the bill</h2>
+      <p class="bh-big" role="status" data-share>$28.00</p>
+      <div class="bh-row">
+        <label class="bh-field">Bill in dollars<input type="number" min="1" max="9999" step="0.01" value="84" inputmode="decimal" data-bill></label>
+        <div class="bh-step">
+          <button type="button" data-add="-1" aria-label="One person fewer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+          <output data-people>3 people</output>
+          <button type="button" data-add="1" aria-label="One person more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="bh-tile bh-card" data-card>
+      <h2>Your card</h2>
+      <p class="bh-big" role="status" data-state>Ready</p>
+      <label class="bh-switch"><input type="checkbox" role="switch" data-freeze>Freeze it</label>
+    </div>
+    <div class="bh-tile bh-week">
+      <div class="bh-head"><h2 id="bh-week">Spent this week</h2><output data-day>$212.00</output></div>
+      <div class="bh-days" role="radiogroup" aria-labelledby="bh-week" data-days></div>
+    </div>
+    <div class="bh-tile bh-round">
+      <h2 id="bh-round">Round up and save</h2>
+      <p class="bh-big" role="status" data-saved>$3.25</p>
+      <div>
+        <div class="bh-picks" role="radiogroup" aria-labelledby="bh-round">
+          <label class="bh-pick"><input type="radio" name="bh-to" value="1" aria-label="To the next dollar" checked><span>$1</span></label>
+          <label class="bh-pick"><input type="radio" name="bh-to" value="2" aria-label="To the next 2 dollars"><span>$2</span></label>
+          <label class="bh-pick"><input type="radio" name="bh-to" value="5" aria-label="To the next 5 dollars"><span>$5</span></label>
+        </div>
+        <p>From six sample purchases</p>
+      </div>
+    </div>
+  </div>
+</section>
+=== js
+// Edit these to change the samples. Money is kept in cents.
+const WEEK = [['Monday', 1850], ['Tuesday', 4200], ['Wednesday', 940], ['Thursday', 2675], ['Friday', 6130], ['Saturday', 3480], ['Sunday', 1925]];
+const BOUGHT = [340, 1225, 860, 2410, 575, 1265];
+const usd = (cents, digits = 2) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: digits }).format(cents / 100);
+let people = 3;
+
+function share() {
+  const cents = Math.round(Number($('[data-bill]').value) * 100);
+  $('[data-people]').textContent = `${people} people`;
+  $('[data-share]').textContent = cents > 0 && cents <= 999900 ? usd(Math.ceil(cents / people)) : 'Add a bill';
+}
+$('[data-bill]').addEventListener('input', share);
+$$('[data-add]').forEach((b) => b.addEventListener('click', () => { people = Math.min(12, Math.max(2, people + Number(b.dataset.add))); share(); }));
+
+$('[data-freeze]').addEventListener('change', (e) => {
+  $('[data-card]').toggleAttribute('data-frozen', e.target.checked);
+  $('[data-state]').textContent = e.target.checked ? 'Frozen' : 'Ready';
+});
+
+const most = Math.max(...WEEK.map((d) => d[1]));
+$('[data-days]').replaceChildren(...WEEK.map(([name, cents]) => {
+  const tag = document.createElement('label'), input = document.createElement('input'), bar = document.createElement('span'), text = document.createElement('span');
+  tag.className = 'bh-day';
+  Object.assign(input, { type: 'radio', name: 'bh-day' });
+  input.setAttribute('aria-label', `${name}, ${usd(cents)}`);
+  bar.className = 'bh-bar';
+  bar.style.setProperty('--n', cents / most);
+  text.textContent = name.slice(0, 3);
+  input.addEventListener('change', () => { $('[data-day]').textContent = `${usd(cents)} on ${name.slice(0, 3)}`; });
+  tag.append(input, bar, text);
+  return tag;
+}));
+$('[data-day]').textContent = `${usd(WEEK.reduce((n, d) => n + d[1], 0))}`;
+
+const saved = () => {
+  const to = Number($('[name="bh-to"]:checked').value) * 100;
+  $('[data-saved]').textContent = usd(BOUGHT.reduce((n, c) => n + (to - (c % to)) % to, 0));
+};
+$$('[name="bh-to"]').forEach((r) => r.addEventListener('change', saved));
+share();
+saved();

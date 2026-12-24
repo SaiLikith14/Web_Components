@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Story Cards cards for Crumb</title>
+<meta name="description" content="A loaf of bread told as a phone-style story, with progress bars, tap zones and a list of steps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
+<style>
+/* Hallmark · cards · custom · component scope · signature: the story and the written list are the same recipe and always point at the same step */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: R, story timers can rush people; it starts paused, holds under a finger and can be read as a list */
+:root {
+  --st-bg: oklch(88% 0.06 165);
+  --st-ink: oklch(22% 0.045 170);
+  --st-soft: oklch(38% 0.055 170);
+  --st-line: oklch(74% 0.06 167);
+  --st-white: oklch(99% 0.006 90);
+  --st-rail: oklch(99% 0.006 90 / 0.42);
+  --st-wait: oklch(28% 0.02 60);
+  --st-shade: oklch(12% 0.015 60 / 0.9);
+  --st-top: oklch(12% 0.015 60 / 0.55);
+  --st-clear: oklch(12% 0.015 60 / 0);
+  --st-focus: var(--st-ink);
+  --st-font: "Rubik", "Segoe UI", system-ui, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body { background: var(--st-bg); color: var(--st-ink); font-family: var(--st-font); -webkit-font-smoothing: antialiased; }
+
+.st { box-sizing: border-box; min-height: 100svh; background: var(--st-bg); color: var(--st-ink); font-family: var(--st-font); font-size: 1.0625rem; line-height: 1.45; }
+.st *, .st *::before, .st *::after { box-sizing: border-box; }
+.st :where(h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote, fieldset, legend, pre) { margin: 0; padding: 0; border: 0; min-width: 0; }
+.st :where(h1, h2, h3) { text-wrap: balance; }
+.st :where(p, li) { text-wrap: pretty; }
+.st [hidden] { display: none; }
+.st :focus-visible { outline: 3px solid var(--st-focus); outline-offset: 3px; }
+
+.st { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 32px 64px; align-items: center; padding: 32px max(32px, calc((100% - 1280px) / 2)); }
+.st-title { font-size: clamp(2.75rem, 1rem + 4.6vw, 5.25rem); font-weight: 800; line-height: 0.92; letter-spacing: -0.055em; overflow-wrap: break-word; }
+.st-lede { max-width: 20em; margin-top: 16px; color: var(--st-soft); font-size: 1.1875rem; line-height: 1.4; }
+.st-play { min-height: 56px; margin-top: 28px; padding: 0 28px; border: 0; border-radius: 28px; background: var(--st-ink); color: var(--st-white); font: 500 1.125rem/1 var(--st-font); white-space: nowrap; cursor: pointer; }
+.st-play:hover { background: var(--st-soft); }
+.st-play:active { transform: scale(0.98); }
+.st:not([data-js]) :is(.st-play, .st-zone, .st-bars) { display: none; }
+
+.st-card { position: relative; width: min(calc((100svh - 64px) * 0.5625), 420px); aspect-ratio: 9 / 16; border-radius: 24px; background: var(--st-wait); color: var(--st-white); overflow: hidden; user-select: none; -webkit-touch-callout: none; }
+.st-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.st-card img:not([data-on]) { visibility: hidden; }
+.st-card::after { content: ""; position: absolute; inset: 0; z-index: 10; background: linear-gradient(var(--st-top), var(--st-clear) 18%, var(--st-clear) 52%, var(--st-shade)); pointer-events: none; }
+.st-bars { position: absolute; inset: 16px 16px auto; z-index: 11; display: flex; gap: 4px; }
+.st-bars i { flex: 1; height: 4px; border-radius: 2px; background: var(--st-rail); overflow: hidden; }
+.st-bars i::after { content: ""; display: block; height: 100%; background: var(--st-white); transform: scaleX(var(--n, 0)); transform-origin: 0 0; }
+.st-say { position: absolute; inset: auto 24px 28px; z-index: 11; font-size: clamp(1.5rem, 1.2rem + 0.6vw, 1.75rem); font-weight: 500; line-height: 1.15; letter-spacing: -0.025em; pointer-events: none; }
+.st-zone { position: absolute; inset: 0 auto 0 0; z-index: 12; width: 34%; padding: 0; border: 0; background: transparent; cursor: pointer; touch-action: pan-y; }
+.st-zone + .st-zone { inset: 0 0 0 auto; width: 66%; }
+.st-zone:focus-visible { outline-color: var(--st-white); outline-offset: -8px; border-radius: 24px; }
+.st-zone:disabled { cursor: default; }
+
+.st-list { list-style: none; }
+.st-list li { border-bottom: 1px solid var(--st-line); }
+.st-list li:first-child { border-top: 1px solid var(--st-line); }
+.st-list h3 { font-size: 1.375rem; font-weight: 700; letter-spacing: -0.025em; }
+.st-step { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; width: 100%; min-height: 56px; padding: 12px 0; border: 0; background: transparent; color: var(--st-soft); font: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; }
+.st-step span { font-size: 1rem; font-weight: 400; letter-spacing: 0; text-align: right; }
+.st-step:hover, .st-step[aria-current] { color: var(--st-ink); }
+.st-step:hover { text-decoration: underline; text-underline-offset: 5px; }
+.st-step:active { transform: translateY(1px); }
+.st-list p { padding-bottom: 16px; }
+.st[data-js] .st-list li:not([data-on]) p { display: none; }
+.st-credit { grid-column: 1 / -1; color: var(--st-soft); font-size: 0.875rem; }
+.st-credit a { color: inherit; text-underline-offset: 3px; }
+.st-credit a:hover { color: var(--st-ink); }
+
+@media (min-width: 1000px) {
+  .st { grid-template-rows: minmax(0, 1fr) auto; row-gap: 12px; padding-block: 24px 20px; }
+  .st-card { width: min(calc((100svh - 92px) * 0.5625), 420px); }
+}
+@media (max-width: 999px) {
+  .st { grid-template-columns: minmax(0, 1fr); justify-items: stretch; }
+  .st-card { width: min(100%, 420px, calc(88svh * 0.5625)); margin-inline: auto; }
+}
+@media (max-width: 599px) {
+  .st { gap: 24px; padding: 32px 16px 24px; }
+  .st-card { width: 100%; aspect-ratio: 4 / 6.4; border-radius: 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .st-play:active, .st-step:active { transform: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="st" aria-labelledby="st-title">
+    <div>
+      <h2 class="st-title" id="st-title">A loaf in five steps</h2>
+      <p class="st-lede">Flour, water, salt and a starter. Most of the work is leaving it alone.</p>
+      <button class="st-play" type="button" data-play>Play the recipe</button>
+    </div>
+    <div class="st-card" data-card>
+      <img src="https://images.unsplash.com/photo-1549590143-d5855148a9d5?w=1000&amp;q=80&amp;auto=format&amp;fit=crop" alt="Hands clapping a cloud of flour over a dark table with eggs and a whisk" style="object-position:50% 45%" data-on>
+      <img src="https://images.unsplash.com/photo-1652283321082-72bb2b601abd?w=1000&amp;q=80&amp;auto=format&amp;fit=crop" alt="Two hands shaping a ball of dough on a floured surface" style="object-position:45% 45%">
+      <img src="https://images.unsplash.com/photo-1767065888181-b9ffca1860b1?w=1000&amp;q=80&amp;auto=format&amp;fit=crop" alt="Close-up of floured dough scored with a leaf pattern" style="object-position:50% 45%">
+      <img src="https://images.unsplash.com/photo-1625489602996-c770d63da9df?w=1000&amp;q=80&amp;auto=format&amp;fit=crop" alt="Golden loaf baking on an oven rack" style="object-position:50% 45%">
+      <img src="https://images.unsplash.com/photo-1767065887348-6e76f3338c80?w=1000&amp;q=80&amp;auto=format&amp;fit=crop" alt="Hands holding a sourdough loaf cut in half to show the open crumb" style="object-position:50% 45%">
+      <div class="st-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <p class="st-say" aria-live="polite" data-say>500&nbsp;g flour, 350&nbsp;g water, 100&nbsp;g starter, 10&nbsp;g salt.</p>
+      <button class="st-zone" type="button" aria-label="Previous step" data-step="-1" disabled></button>
+      <button class="st-zone" type="button" aria-label="Next step" data-step="1"></button>
+    </div>
+    <ol class="st-list" data-list>
+      <li data-on><h3>Mix <span>10 minutes, then 4 hours to rise</span></h3><p>500&nbsp;g flour, 350&nbsp;g water, 100&nbsp;g starter, 10&nbsp;g salt.</p></li>
+      <li><h3>Shape <span>5 minutes, then a night in the fridge</span></h3><p>Fold the edges in until it holds itself up.</p></li>
+      <li><h3>Score <span>1 minute</span></h3><p>Flour the top. One deep cut first, then the pretty ones.</p></li>
+      <li><h3>Bake <span>45 minutes</span></h3><p>230°C, until the crust is darker than you dare.</p></li>
+      <li><h3>Cut <span>After 1 hour</span></h3><p>Let it cool on a rack. This is the hardest step.</p></li>
+    </ol>
+    <p class="st-credit">Photos on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a> by <a href="https://unsplash.com/@picoftasty?utm_source=component_library&amp;utm_medium=referral">Mae Mu</a>, <a href="https://unsplash.com/@skylerewing?utm_source=component_library&amp;utm_medium=referral">Skyler Ewing</a>, <a href="https://unsplash.com/@diegoarenasderodrigo?utm_source=component_library&amp;utm_medium=referral">Diego Arenas de Rodrigo</a> and <a href="https://unsplash.com/@scottbrayley?utm_source=component_library&amp;utm_medium=referral">Scott Brayley</a>.</p>
+  </section>
+</main>
+<script>
+(() => {
+  const root = document.querySelector('.st');
+  const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
+  root.dataset.js = '';
+
+  const card = $('[data-card]'), photos = [...card.querySelectorAll('img')], bars = $$('.st-bars i'), rows = [...$('[data-list]').children];
+  const play = $('[data-play]'), say = $('[data-say]'), [back, on] = $$('[data-step]');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const TIME = 5000, LAST = photos.length - 1;
+  let now = 0, playing = false, held = false, share = 0, then = 0, layer = 1, press = 0;
+
+  const steps = rows.map((li, i) => {
+    const h = li.querySelector('h3'), b = Object.assign(document.createElement('button'), { type: 'button', className: 'st-step' });
+    b.append(...h.childNodes);
+    h.append(b);
+    b.addEventListener('click', () => { run(false); show(i); });
+    return b;
+  });
+  function show(i) {
+    const from = now, img = photos[i];
+    now = i;
+    share = 0;
+    say.textContent = rows[i].querySelector('p').textContent;
+    rows.forEach((li, n) => li.toggleAttribute('data-on', n === i));
+    steps.forEach((b, n) => { if (n === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+    back.disabled = i === 0;
+    on.disabled = i === LAST;
+    fill();
+    if (i === from) return;
+    img.style.zIndex = layer = (layer % 8) + 1;
+    photos.forEach((p) => { if (p !== img && p !== photos[from]) p.removeAttribute('data-on'); });
+    if (layer === 1) photos[from].style.zIndex = 0;
+    img.setAttribute('data-on', '');
+    const tidy = () => { if (now === i) photos.forEach((p) => p.toggleAttribute('data-on', p === img)); };
+    if (still.matches) tidy();
+    else img.animate([{ clipPath: i > from ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)' }, { clipPath: 'inset(0)' }], { duration: 380, easing: 'cubic-bezier(0.3, 0.7, 0.1, 1)' }).onfinish = tidy;
+  }
+  // Bars before this step are full. This one fills while playing, and is full when read by hand.
+  const fill = () => bars.forEach((bar, n) => bar.style.setProperty('--n', n < now ? 1 : n > now ? 0 : playing ? share : 1));
+  function run(go) {
+    if (go && now === LAST) show(0);
+    playing = go;
+    share = 0;
+    then = performance.now();
+    say.setAttribute('aria-live', go ? 'off' : 'polite');
+    play.textContent = go ? 'Pause' : now === LAST ? 'Play it again' : 'Play the recipe';
+    fill();
+    if (go) requestAnimationFrame(tick);
+  }
+  function tick(t) {
+    if (!playing) return;
+    if (!held) share += Math.min(250, t - then) / TIME;
+    then = t;
+    if (share >= 1) {
+      if (now === LAST) { run(false); return; }
+      show(now + 1);
+    }
+    fill();
+    requestAnimationFrame(tick);
+  }
+  const move = (by) => {
+    const to = now + by;
+    if (to < 0 || to > LAST) return;
+    show(to);
+    if (!playing) play.textContent = to === LAST ? 'Play it again' : 'Play the recipe';
+  };
+
+  play.addEventListener('click', () => run(!playing));
+  [back, on].forEach((zone) => {
+    zone.addEventListener('pointerdown', () => { held = true; press = performance.now(); });
+    zone.addEventListener('contextmenu', (e) => e.preventDefault());
+    // A long press is a pause, not a tap.
+    zone.addEventListener('click', (e) => { if (e.detail && playing && performance.now() - press > 350) return; move(Number(zone.dataset.step)); });
+  });
+  ['pointerup', 'pointercancel'].forEach((name) => addEventListener(name, () => { held = false; }));
+  card.addEventListener('keydown', (e) => {
+    const by = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (by) { e.preventDefault(); move(by); }
+  });
+  show(0);
+
+  // Photos that drop on a shaky connection get two more tries.
+  const again = (img) => {
+    const n = Number(img.dataset.tries || 0);
+    if (n > 1) return;
+    img.dataset.tries = n + 1;
+    setTimeout(() => { img.src = img.src; }, 600 * (n + 1));
+  };
+  root.addEventListener('error', (e) => { if (e.target.tagName === 'IMG') again(e.target); }, true);
+  root.querySelectorAll('img').forEach((img) => { if (img.complete && !img.naturalWidth && img.src) again(img); });
+})();
+</script>
+</body>
+</html>

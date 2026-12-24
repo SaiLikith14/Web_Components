@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comparison Matrix pricing for Northstar</title>
+<meta name="description" content="A CRM pricing comparison table with a sticky plan header, collapsible feature groups and a switch that shows only the rows where plans differ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · pricing · custom · component scope · signature: a plan header that rides along eighteen rows while one switch strips every row where the three plans agree */
+/* Hallmark · pre-emit critique: P4 H4 E5 S4 R5 V4 · weakest: S, a comparison table is expected; the sticky header, grouped rowgroups and the differences switch make the table the product instead of an appendix */
+:root {
+  --cx-page: oklch(97% 0.004 245);
+  --cx-paper: oklch(99% 0.002 245);
+  --cx-band: oklch(96.5% 0.006 245);
+  --cx-group: oklch(93% 0.01 245);
+  --cx-ink: oklch(25% 0.025 252);
+  --cx-muted: oklch(46% 0.02 252);
+  --cx-faint: oklch(62% 0.015 252);
+  --cx-rule: oklch(88% 0.01 250);
+  --cx-teal: oklch(47% 0.09 192);
+  --cx-teal-soft: oklch(94% 0.03 190);
+  --cx-on-teal: oklch(99% 0.005 190);
+  --cx-shadow: oklch(25% 0.025 252 / 0.18);
+  --cx-font-display: "Red Hat Display", "Segoe UI", system-ui, sans-serif;
+  --cx-font: "Red Hat Text", "Segoe UI", system-ui, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--cx-page);
+  color: var(--cx-ink);
+  font-family: var(--cx-font);
+  -webkit-font-smoothing: antialiased;
+}
+
+.cx {
+  padding: 64px 24px 96px;
+  background: var(--cx-paper);
+  color: var(--cx-ink);
+  font-family: var(--cx-font);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.cx *, .cx *::before, .cx *::after { box-sizing: border-box; }
+.cx :where(h2, p, fieldset) { margin: 0; }
+.cx h2 { text-wrap: balance; }
+.cx :where(fieldset) { padding: 0; border: 0; min-width: 0; }
+.cx :where(a) { color: inherit; }
+.cx :focus-visible { outline: 3px solid var(--cx-teal); outline-offset: 2px; }
+.cx-wrap { max-width: 1120px; margin-inline: auto; }
+
+.cx-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px 48px;
+  margin-bottom: 32px;
+}
+.cx-title {
+  max-width: 18ch;
+  font-family: var(--cx-font-display);
+  font-size: clamp(2rem, 1.4rem + 2vw, 3rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+.cx-lede { max-width: 46ch; margin-top: 20px; color: var(--cx-muted); font-size: 1.0625rem; }
+
+.cx-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; }
+.cx:not([data-js]) .cx-tools { display: none; }
+
+/* Switch */
+.cx-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  color: var(--cx-ink);
+  font: 600 0.9375rem/1.2 var(--cx-font);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.cx-track {
+  position: relative;
+  flex: none;
+  width: 44px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--cx-faint);
+}
+.cx-track::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--cx-paper);
+  transition: transform 180ms cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+.cx-switch[aria-checked="true"] .cx-track { background: var(--cx-teal); }
+.cx-switch[aria-checked="true"] .cx-track::after { transform: translateX(20px); }
+
+/* Plan picker, narrow screens only */
+.cx-pick { display: none; }
+.cx-pick legend { float: left; width: 100%; padding: 0; margin-bottom: 8px; font-size: 0.875rem; font-weight: 600; }
+.cx-seg { clear: both; display: flex; padding: 4px; border-radius: 12px; background: var(--cx-group); }
+.cx-seg label { position: relative; flex: 1; }
+.cx-seg input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.cx-seg span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.cx-seg input:checked + span { background: var(--cx-paper); color: var(--cx-teal); box-shadow: 0 1px 2px var(--cx-shadow); }
+.cx-seg input:focus-visible + span { outline: 3px solid var(--cx-teal); outline-offset: 2px; }
+
+/* Table */
+.cx-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  font-size: 0.9375rem;
+}
+.cx-col-feature { width: 34%; }
+.cx-sr {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+.cx-table thead th, .cx-table thead td {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 20px 16px 16px;
+  background: var(--cx-paper);
+  border-bottom: 2px solid var(--cx-ink);
+  text-align: left;
+  vertical-align: bottom;
+}
+.cx-corner { color: var(--cx-muted); font-size: 0.875rem; font-weight: 400; }
+.cx-plan { font-weight: 400; }
+.cx-plan-growth { box-shadow: inset 0 4px 0 var(--cx-teal); }
+.cx-pname { display: block; font-family: var(--cx-font-display); font-size: 1.375rem; font-weight: 800; line-height: 1.1; }
+.cx-for { display: block; margin-top: 4px; color: var(--cx-muted); font-size: 0.875rem; }
+.cx-price { display: block; margin-top: 12px; font-family: var(--cx-font-display); font-size: 2rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.cx-per { display: block; margin-top: 4px; color: var(--cx-muted); font-size: 0.8125rem; }
+.cx-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin-top: 16px;
+  padding: 0 16px;
+  border: 2px solid var(--cx-ink);
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.cx .cx-cta:hover { background: var(--cx-group); }
+.cx .cx-cta-primary { background: var(--cx-teal); border-color: var(--cx-teal); color: var(--cx-on-teal); }
+.cx .cx-cta-primary:hover { background: var(--cx-ink); border-color: var(--cx-ink); }
+.cx .cx-cta:active, .cx-gbtn:active, .cx-switch:active { transform: translateY(1px); }
+.cx-gbtn:disabled, .cx-switch:disabled { color: var(--cx-faint); cursor: not-allowed; }
+
+/* Group head rows */
+.cx-ghead th { padding: 0; background: var(--cx-group); text-align: left; }
+.cx-gbtn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 16px;
+  border: 0;
+  background: transparent;
+  color: var(--cx-ink);
+  font: 700 1rem/1.2 var(--cx-font-display);
+  text-align: left;
+  cursor: pointer;
+}
+.cx-gbtn:hover { background: var(--cx-rule); }
+.cx-gbtn svg { width: 16px; height: 16px; flex: none; transition: transform 180ms ease; }
+.cx-gbtn[aria-expanded="false"] svg { transform: rotate(-90deg); }
+.cx-gcount { margin-left: auto; color: var(--cx-muted); font: 500 0.875rem/1.2 var(--cx-font); white-space: nowrap; }
+
+/* Feature rows */
+.cx-table tbody th[scope="row"], .cx-table tbody td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--cx-rule);
+  vertical-align: middle;
+}
+.cx-table tbody th[scope="row"] { font-weight: 500; text-align: left; }
+.cx-table tbody td { color: var(--cx-ink); font-variant-numeric: tabular-nums; }
+.cx-table tr[data-band] > * { background: var(--cx-band); }
+.cx-table tr[hidden] { display: none; }
+.cx-yes, .cx-no { display: block; width: 20px; height: 20px; }
+.cx-yes { color: var(--cx-teal); }
+.cx-no { color: var(--cx-faint); }
+
+.cx-foot { margin-top: 20px; color: var(--cx-muted); font-size: 0.875rem; }
+
+/* Narrow: one plan column beside the feature names */
+@media (max-width: 719px) {
+  .cx { padding: 48px 16px 64px; }
+  .cx-tools { width: 100%; flex-direction: column; align-items: stretch; }
+  .cx[data-js] .cx-pick { display: block; }
+  .cx-switch { justify-content: flex-start; }
+  .cx:not([data-js]) .cx-scroll { overflow-x: auto; }
+  .cx:not([data-js]) .cx-table { min-width: 640px; }
+  .cx[data-js] .cx-table { table-layout: auto; }
+  .cx[data-js] .cx-table col { width: auto; }
+  .cx[data-js] .cx-table tbody th[scope="row"] { width: 52%; }
+  .cx[data-js] .cx-table[data-plan="starter"] tr > :is(:nth-child(3), :nth-child(4)),
+  .cx[data-js] .cx-table[data-plan="growth"] tr > :is(:nth-child(2), :nth-child(4)),
+  .cx[data-js] .cx-table[data-plan="scale"] tr > :is(:nth-child(2), :nth-child(3)) { display: none; }
+  .cx-table thead th, .cx-table thead td { padding: 16px 12px 12px; }
+  .cx-table tbody th[scope="row"], .cx-table tbody td { padding: 12px; }
+  .cx-price { font-size: 1.75rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cx-track::after, .cx-gbtn svg { transition: none; }
+  .cx .cx-cta:active, .cx-gbtn:active, .cx-switch:active { transform: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="cx" aria-labelledby="cx-title">
+    <div class="cx-wrap">
+      <div class="cx-top">
+        <div>
+          <h2 class="cx-title" id="cx-title">Compare every Northstar plan, row by row</h2>
+          <p class="cx-lede">Three plans, eighteen features. Fold away the groups you don’t need, or keep only the rows where plans differ.</p>
+        </div>
+        <div class="cx-tools">
+          <button class="cx-switch" type="button" role="switch" aria-checked="false">
+            <span class="cx-track" aria-hidden="true"></span>
+            <span>Show only differences</span>
+          </button>
+          <fieldset class="cx-pick">
+            <legend>Plan to show</legend>
+            <div class="cx-seg">
+              <label><input type="radio" name="cx-plan" value="starter"><span>Starter</span></label>
+              <label><input type="radio" name="cx-plan" value="growth" checked><span>Growth</span></label>
+              <label><input type="radio" name="cx-plan" value="scale"><span>Scale</span></label>
+            </div>
+          </fieldset>
+        </div>
+      </div>
+
+      <div class="cx-scroll">
+        <table class="cx-table" data-plan="growth">
+          <caption class="cx-sr">Northstar plans compared feature by feature. Sample prices in US dollars per user a month.</caption>
+          <colgroup>
+            <col class="cx-col-feature">
+            <col class="cx-col-plan">
+            <col class="cx-col-plan">
+            <col class="cx-col-plan">
+          </colgroup>
+          <thead>
+            <tr>
+              <td class="cx-corner">Sample prices in US dollars, per user a month, billed monthly.</td>
+              <th scope="col" class="cx-plan">
+                <span class="cx-pname">Starter</span>
+                <span class="cx-for">For your first sales hires</span>
+                <span class="cx-price" data-cx-price="1500">$15</span>
+                <span class="cx-per">per user a month</span>
+                <a class="cx-cta" href="#trial-starter">Try Starter</a>
+              </th>
+              <th scope="col" class="cx-plan cx-plan-growth">
+                <span class="cx-pname">Growth</span>
+                <span class="cx-for">For teams of 5 or more reps</span>
+                <span class="cx-price" data-cx-price="3900">$39</span>
+                <span class="cx-per">per user a month</span>
+                <a class="cx-cta cx-cta-primary" href="#trial-growth">Try Growth</a>
+              </th>
+              <th scope="col" class="cx-plan">
+                <span class="cx-pname">Scale</span>
+                <span class="cx-for">For several sales teams</span>
+                <span class="cx-price" data-cx-price="7900">$79</span>
+                <span class="cx-per">per user a month</span>
+                <a class="cx-cta" href="#talk-scale">Talk to sales</a>
+              </th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr class="cx-ghead">
+              <th scope="rowgroup" colspan="4">
+                <button class="cx-gbtn" type="button" aria-expanded="true" aria-controls="cx-r1 cx-r2 cx-r3 cx-r4 cx-r5">
+                  <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 6 4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>Contacts</span><span class="cx-gcount" data-cx-count>5 features</span>
+                </button>
+              </th>
+            </tr>
+            <tr id="cx-r1"><th scope="row">Contact records</th><td>2,500</td><td>25,000</td><td>Unlimited</td></tr>
+            <tr id="cx-r2" data-band><th scope="row">Custom fields</th><td>10</td><td>50</td><td>Unlimited</td></tr>
+            <tr id="cx-r3"><th scope="row">Duplicate merging</th>
+              <td><svg class="cx-yes" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cx-sr">Included</span></td>
+              <td><svg class="cx-yes" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cx-sr">Included</span></td>
+              <td><svg class="cx-yes" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cx-sr">Included</span></td>
+            </tr>
+            <tr id="cx-r4" data-band><th scope="row">Spreadsheet import</th>
+              <td><svg class="cx-yes" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cx-sr">Included</span></td>
+              <td><svg class="cx-yes" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cx-sr">Included</span></td>
+              <td><svg class="cx-yes" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cx-sr">Included</span></td>
+            </tr>
+            <tr id="cx-r5"><th scope="row">Company hierarchies</th>
+              <td><svg class="cx-no" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M6 10h8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="cx-sr">Not included</span></td>
+              <td><svg class="cx-yes" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cx-sr">Included</span></td>
+              <td><svg class="cx-yes" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cx-sr">Included</span></td>
+            </tr>
+          </tbody>
+
+          <tbody>
+            <tr class="cx-ghead">
+              <th scope="rowgroup" colspan="4">
+                <button class="cx-gbtn" type="button" aria-expanded="true" aria-controls="cx-r6 cx-r7 cx-r8 cx-r9 cx-r10">
+                  <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 6 4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>Pipeline</span><span class="cx-gcount" data-cx-count>5 features</span>
+                </button>
+              </th>
+            </tr>
+            <tr id="cx-r6"><th scope="row">Sales pipelines</th><td>1</td><td>5</td><td>Unlimited</td></tr>
+            <tr id="cx-r7" data-band><th scope="row">Revenue forecasts</th>
+              <td><svg class="cx-no" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M6 10h8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="cx-sr">Not included</span></td>
+              <td><svg class="cx-yes" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cx-sr">Included</span></td>
+              <td><svg class="cx-yes" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cx-sr">Included</span></td>
+            </tr>
+            <tr id="cx-r8"><th scope="row">Quotes and products</th>
+              <td><svg class="cx-no" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M6 10h8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="cx-sr">Not included</span></td>
+              <td><svg class="cx-yes" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cx-sr">Included</span></td>
+              <td><svg class="cx-yes" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cx-sr">Included</span></td>
+            </tr>
+            <tr id="cx-r9" data-band><th scope="row">Mobile app</th>
+              <td><svg class="cx-yes" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cx-sr">Included</span></td>
+              <td><svg class="cx-yes" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cx-sr">Included</span></td>
+              <td><svg class="cx-yes" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cx-sr">Included</span></td>
+            </tr>
+            <tr id="cx-r10"><th scope="row">Stalled deal alerts</th>
+              <td><svg class="cx-no" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M6 10h8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="cx-sr">Not included</span></td>
+              <td><svg class="cx-yes" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cx-sr">Included</span></td>
+              <td><svg class="cx-yes" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cx-sr">Included</span></td>
+            </tr>
+          </tbody>
+
+          <tbody>
+            <tr class="cx-ghead">
+              <th scope="rowgroup" colspan="4">
+                <button class="cx-gbtn" type="button" aria-expanded="true" aria-controls="cx-r11 cx-r12 cx-r13 cx-r14">
+                  <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 6 4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>Automation</span><span class="cx-gcount" data-cx-count>4 features</span>
+                </button>
+              </th>
+            </tr>
+            <tr id="cx-r11"><th scope="row">Workflow rules</th><td>5</td><td>50</td><td>500</td></tr>
+            <tr id="cx-r12" data-band><th scope="row">Email sequences</th>
+              <td><svg class="cx-no" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M6 10h8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="cx-sr">Not included</span></td>
+              <td><svg class="cx-yes" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cx-sr">Included</span></td>
+              <td><svg class="cx-yes" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cx-sr">Included</span></td>
+            </tr>
+            <tr id="cx-r13"><th scope="row">Lead scoring</th>
+              <td><svg class="cx-no" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M6 10h8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="cx-sr">Not included</span></td>
+              <td><svg class="cx-no" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M6 10h8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="cx-sr">Not included</span></td>
+              <td><svg class="cx-yes" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cx-sr">Included</span></td>
+            </tr>
+            <tr id="cx-r14" data-band><th scope="row">API access</th><td>Read only</td><td>Full</td><td>Full</td></tr>
+          </tbody>
+
+          <tbody>
+            <tr class="cx-ghead">
+              <th scope="rowgroup" colspan="4">
+                <button class="cx-gbtn" type="button" aria-expanded="true" aria-controls="cx-r15 cx-r16 cx-r17 cx-r18">
+                  <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 6 4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span>Admin</span><span class="cx-gcount" data-cx-count>4 features</span>
+                </button>
+              </th>
+            </tr>
+            <tr id="cx-r15"><th scope="row">Two-step sign-in</th>
+              <td><svg class="cx-yes" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cx-sr">Included</span></td>
+              <td><svg class="cx-yes" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cx-sr">Included</span></td>
+              <td><svg class="cx-yes" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cx-sr">Included</span></td>
+            </tr>
+            <tr id="cx-r16" data-band><th scope="row">Roles and permissions</th><td>Basic</td><td>Custom</td><td>Custom</td></tr>
+            <tr id="cx-r17"><th scope="row">Single sign-on</th>
+              <td><svg class="cx-no" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M6 10h8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="cx-sr">Not included</span></td>
+              <td><svg class="cx-no" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M6 10h8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="cx-sr">Not included</span></td>
+              <td><svg class="cx-yes" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cx-sr">Included</span></td>
+            </tr>
+            <tr id="cx-r18" data-band><th scope="row">Audit log history</th>
+              <td><svg class="cx-no" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M6 10h8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="cx-sr">Not included</span></td>
+              <td>30 days</td>
+              <td>1 year</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="cx-foot">Every plan includes email support and a 14-day trial. Sample features and prices.</p>
+      <p class="cx-sr" role="status" aria-live="polite" data-cx-live></p>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const root = document.querySelector('.cx');
+  if (!root) return;
+
+  // calc:start
+  // A row is "the same" when every plan cell reads the same, icons included (their hidden text says Included or Not included).
+  const cellText = (cell) => cell.textContent.replace(/\s+/g, ' ').trim().toLowerCase();
+  const isSame = (values) => values.every((v) => v === values[0]);
+  const visibleRows = (rows, collapsed, diffOnly) => rows.filter((r) => !collapsed && !(diffOnly && r.same));
+  // calc:end
+
+  root.setAttribute('data-js', '');
+
+  const table = root.querySelector('.cx-table');
+  const toggle = root.querySelector('.cx-switch');
+  const live = root.querySelector('[data-cx-live]');
+  const picks = root.querySelectorAll('input[name="cx-plan"]');
+  const fmt = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+
+  root.querySelectorAll('[data-cx-price]').forEach((el) => {
+    el.textContent = fmt.format(Number(el.dataset.cxPrice) / 100);
+  });
+
+  const groups = Array.from(table.tBodies).map((body) => {
+    const btn = body.querySelector('.cx-gbtn');
+    const rows = Array.from(body.rows).filter((r) => !r.classList.contains('cx-ghead')).map((el) => ({
+      el,
+      same: isSame(Array.from(el.cells).slice(1).map(cellText)),
+    }));
+    return { btn, rows, count: body.querySelector('[data-cx-count]') };
+  });
+
+  let diffOnly = false;
+  let liveTimer = 0;
+
+  const update = (announce) => {
+    let shown = 0;
+    let total = 0;
+    groups.forEach((g) => {
+      const collapsed = g.btn.getAttribute('aria-expanded') === 'false';
+      const visible = visibleRows(g.rows, collapsed, diffOnly);
+      const differing = g.rows.filter((r) => !r.same).length;
+      let band = false;
+      g.rows.forEach((r) => {
+        const on = visible.includes(r);
+        r.el.hidden = !on;
+        if (on) {
+          r.el.toggleAttribute('data-band', band);
+          band = !band;
+        }
+      });
+      g.count.textContent = diffOnly
+        ? differing + ' of ' + g.rows.length + ' differ'
+        : g.rows.length + ' features';
+      shown += diffOnly ? differing : g.rows.length;
+      total += g.rows.length;
+    });
+    if (!announce) return;
+    window.clearTimeout(liveTimer);
+    liveTimer = window.setTimeout(() => {
+      live.textContent = diffOnly
+        ? 'Showing ' + shown + ' of ' + total + ' features, where plans differ.'
+        : 'Showing all ' + total + ' features.';
+    }, 300);
+  };
+
+  groups.forEach((g) => {
+    g.btn.addEventListener('click', () => {
+      const open = g.btn.getAttribute('aria-expanded') === 'true';
+      g.btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+      update(false);
+    });
+  });
+
+  toggle.addEventListener('click', () => {
+    diffOnly = !diffOnly;
+    toggle.setAttribute('aria-checked', diffOnly ? 'true' : 'false');
+    update(true);
+  });
+
+  picks.forEach((r) => r.addEventListener('change', () => {
+    if (r.checked) table.dataset.plan = r.value;
+  }));
+
+  update(false);
+})();
+</script>
+</body>
+</html>

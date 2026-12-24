@@ -1,0 +1,127 @@
+=== meta
+{ dir: 'cta-sections/06-ten-for-two', p: 'rf', title: 'Ten for Two', brand: 'Larder', style: 'Referral you can fill in', diff: 'easy', genre: 'playful',
+  summary: 'A referral offer where typing a friend\'s name rewrites the headline and the invitation.',
+  interaction: 'Type a name and choose a tone. The headline, message and button follow as you type.',
+  fonts: ['SUSE:wght@400;600;800'],
+  sig: 'your friend\'s name lands in the headline while you type it',
+  crit: 'P5 H5 E5 S5 R5 V4 · weakest: S, a referral is a familiar offer; the name inside the headline makes it personal',
+  waive: ['waive 38iii · $10 for Sam · the name is the one word the visitor writes, so its colour marks the blank they filled in'],
+  live: 'You both get $10 off the first box · an empty name falls back to "a friend", so the invitation for the first box can always be copied',
+  doc: {
+    what: 'Build a referral section for Larder, a fictional grocery box. The offer is simple: ten dollars for a friend and ten for you. Typing the friend\'s first name puts it straight into the headline, and the invitation is written for you, ready to copy.',
+    comp: 'The headline takes the top half in two giant lines, one for the friend and one for you, sized by the length of the name so that it always fits. Below, two columns: on the left the name field, three tones and the terms in one sentence; on the right the finished message in large type with the copy button under it. A thick line separates the halves. On phones the message follows the form.',
+    art: 'Peach field and deep green ink, with a tomato red used only for the friend\'s name. SUSE at 800 for the headline and 600 for the message, which is set large like a quote. No boxes, no coupon shapes, no confetti. The name is underlined with a thick line so that it reads as a blank that was filled in.',
+    inter: 'The headline updates on every keystroke, with the first letter made a capital and the length kept to 12 characters so that the line never breaks badly. Three tones, "Friendly", "Short" and "Nagging", rewrite the message. The button reads "Copy Sam\'s invitation" and copies the full text with the link. On devices with a share sheet, a second button opens it.',
+    acc: 'The field has a visible label and a hint. The headline is not announced on each key; the button text and the status line carry the result. The tones are radio buttons. If the clipboard is blocked, the message is selected so it can be copied by hand. There is no movement in the section. With scripting off, the headline reads "$10 for a friend."',
+    content: 'Headline: "$10 for Sam. $10 for you." Terms: "You both get $10 off the first box. It lands in your account when theirs is delivered." Three messages in the voice of one person writing to another, each with the code. The code and the amounts are samples.',
+    accept: ['An empty field reads "a friend" everywhere.', 'The copied text is exactly the text on screen.', 'A 12-letter name fits on one line at 320px.', 'The tone changes the message and nothing else.', 'The share button appears only where sharing works.'] } }
+=== css
+:root {
+  --rf-bg: oklch(87% 0.082 58);
+  --rf-ink: oklch(27% 0.065 155);
+  --rf-lift: oklch(37% 0.08 155);
+  --rf-red: oklch(47% 0.175 28);
+  --rf-pale: oklch(97% 0.025 70);
+  --rf-focus: var(--rf-ink);
+  --rf-font: "SUSE", "Segoe UI", sans-serif;
+}
+
+.rf { display: grid; grid-template-rows: 1fr auto; padding: 36px max(40px, calc((100% - 1480px) / 2)) 28px; }
+.rf-title { align-self: center; padding-bottom: 24px; font-size: min(17vw, var(--rf-fit, 11vw), 15rem); font-weight: 800; line-height: 0.92; letter-spacing: -0.06em; }
+.rf-title > span { display: block; width: max-content; white-space: nowrap; }
+.rf-name { color: var(--rf-red); text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.08em; text-decoration-skip-ink: none; }
+
+.rf-low { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 32px clamp(40px, 6vw, 112px); padding-top: 28px; border-top: 6px solid var(--rf-ink); }
+.rf-form { display: grid; align-content: start; gap: 8px; }
+.rf-form > label { font-weight: 600; }
+.rf-field { width: 100%; min-height: 60px; padding: 0 16px; border: 3px solid var(--rf-ink); border-radius: 10px; background: var(--rf-pale); color: inherit; font: 600 1.375rem/1 var(--rf-font); }
+.rf-tones { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.rf-tones label { display: flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; cursor: pointer; }
+.rf-tones label:hover { text-decoration: underline; text-underline-offset: 4px; }
+.rf-tones input { width: 22px; height: 22px; margin: 0; accent-color: var(--rf-ink); }
+.rf-terms { max-width: 44ch; }
+
+.rf-note { display: flex; flex-direction: column; justify-content: space-between; gap: 20px; }
+.rf-text { min-height: 4.1em; font-size: clamp(1.25rem, 1rem + 0.9vw, 1.75rem); font-weight: 600; line-height: 1.3; letter-spacing: -0.02em; overflow-wrap: break-word; }
+.rf-act { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
+.rf-go, .rf-share { min-height: 60px; padding: 0 28px; border: 3px solid var(--rf-ink); border-radius: 10px; background: var(--rf-ink); color: var(--rf-pale); font: 800 1.1875rem/1 var(--rf-font); white-space: nowrap; cursor: pointer; }
+.rf-share { background: none; color: var(--rf-ink); }
+.rf-go:hover { background: var(--rf-lift); }
+.rf-share:hover { background: var(--rf-pale); }
+.rf-go:active, .rf-share:active { transform: translateY(1px); }
+
+@media (max-width: 799px) {
+  .rf { padding: 28px 20px 24px; }
+  .rf-title { font-size: min(20vw, var(--rf-fit, 11vw)); }
+  .rf-low { grid-template-columns: minmax(0, 1fr); }
+  .rf-text { min-height: 0; }
+}
+@media (max-width: 479px) {
+  .rf-go, .rf-share { width: 100%; }
+}
+=== html
+<section class="rf" aria-labelledby="rf-title">
+  <h2 class="rf-title" id="rf-title"><span>$10 for <span class="rf-name" data-name>a friend</span>.</span> <span>$10 for you.</span></h2>
+  <div class="rf-low">
+    <div class="rf-form">
+      <label for="rf-field">Your friend’s first name</label>
+      <input class="rf-field" id="rf-field" type="text" maxlength="12" autocomplete="off" autocapitalize="words" spellcheck="false" value="Sam" data-field>
+      <fieldset class="rf-tones" aria-label="Tone of the invitation" data-tones>
+        <label><input type="radio" name="rf-tone" value="0" checked>Friendly</label>
+        <label><input type="radio" name="rf-tone" value="1">Short</label>
+        <label><input type="radio" name="rf-tone" value="2">Nagging</label>
+      </fieldset>
+      <p class="rf-terms">You both get $10 off the first box. Yours arrives when theirs does. Sample offer and code.</p>
+    </div>
+    <div class="rf-note">
+      <p class="rf-text" data-text></p>
+      <div class="rf-act">
+        <button class="rf-go" type="button" data-copy data-primary>Copy the invitation</button>
+        <button class="rf-share" type="button" data-share hidden>Share it</button>
+        <p role="status" data-say></p>
+      </div>
+    </div>
+  </div>
+</section>
+=== js
+const LINK = 'larder.example/pear-42';
+const NOTES = [
+  (n) => `${n ? `Hi ${n}` : 'Hi'}, I get a box of groceries from Larder and it has saved my Sundays. Here is $10 off your first one: ${LINK}`,
+  (n) => `${n ? `${n}: ` : ''}$10 off good groceries. ${LINK}`,
+  (n) => `${n ? `${n}, you` : 'You'} said you would cook more. That was in March. Here is $10 to begin with: ${LINK}`,
+];
+const title = $('.rf-title'), field = $('[data-field]'), text = $('[data-text]'), say = $('[data-say]');
+
+// The headline is measured at 100px and then scaled, so every name fits on one line.
+function fit() {
+  title.style.fontSize = '100px';
+  const wide = Math.max(...[...title.children].map((x) => x.getBoundingClientRect().width));
+  title.style.fontSize = '';
+  root.style.setProperty('--rf-fit', `${(title.clientWidth / wide) * 97}px`);
+}
+function write() {
+  const raw = field.value.trim(), name = raw && raw[0].toUpperCase() + raw.slice(1);
+  $('[data-name]').textContent = name || 'a friend';
+  fit();
+  text.textContent = NOTES[$('[data-tones] :checked').value](name);
+  $('[data-copy]').textContent = name ? `Copy ${name}${/s$/i.test(name) ? '’' : '’s'} invitation` : 'Copy the invitation';
+  say.textContent = '';
+}
+field.addEventListener('input', write);
+addEventListener('resize', fit);
+document.fonts.load('800 100px SUSE').then(fit);
+$('[data-tones]').addEventListener('change', write);
+$('[data-copy]').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(text.textContent);
+    say.textContent = 'Copied. Paste it anywhere.';
+  } catch {
+    getSelection().selectAllChildren(text);
+    say.textContent = 'The message is selected. Copy it from there.';
+  }
+});
+if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+  $('[data-share]').hidden = false;
+  $('[data-share]').addEventListener('click', () => navigator.share({ text: text.textContent }).catch(() => {}));
+}
+write();

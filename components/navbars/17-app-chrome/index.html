@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App Chrome navbar for Fieldwork</title>
+<meta name="description" content="A CRM app top bar with a workspace switcher, primary links, search, a notifications popover with an unread count, and an account menu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · navbar · custom · component scope · nav: app chrome, workspace switcher left, tab-like primary links, utilities right · footer: none · signature: three popovers that behave as one system, so opening one closes the others and Esc always hands focus back */
+/* Hallmark · pre-emit critique: P4 H5 E5 S4 R5 V4 · weakest: S, app bars are utilitarian by nature; the workspace tile, filled current tab and the single red count keep it Fieldwork's, and every popover works with keys and touch */
+:root {
+  --ac-app: oklch(97.2% 0.003 250);
+  --ac-bar: oklch(100% 0 0);
+  --ac-surface: oklch(95.6% 0.004 250);
+  --ac-hover: oklch(93.6% 0.005 250);
+  --ac-rule: oklch(90% 0.005 250);
+  --ac-text: oklch(25% 0.012 255);
+  --ac-muted: oklch(48% 0.012 255);
+  --ac-accent: oklch(52% 0.18 255);
+  --ac-accent-soft: oklch(94.5% 0.03 255);
+  --ac-red: oklch(52% 0.2 27);
+  --ac-on-red: oklch(99% 0 0);
+  --ac-block: oklch(93% 0.004 250);
+  --ac-font: "Public Sans", "Segoe UI", system-ui, sans-serif;
+}
+
+html { scroll-padding-top: 80px; }
+html, body { margin: 0; overflow-x: clip; }
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--ac-app);
+  color: var(--ac-muted);
+  font-family: var(--ac-font);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Bar */
+.ac {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--ac-bar);
+  color: var(--ac-text);
+  font-family: var(--ac-font);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  border-bottom: 1px solid var(--ac-rule);
+}
+.ac *, .ac *::before, .ac *::after { box-sizing: border-box; }
+.ac :where(ul, p, form) { margin: 0; }
+.ac ul { padding: 0; list-style: none; }
+.ac :where(a) { color: inherit; text-decoration: none; }
+.ac svg { flex: none; }
+.ac :focus-visible { outline: 2px solid var(--ac-accent); outline-offset: 2px; }
+
+.ac-skip {
+  position: absolute;
+  top: 8px;
+  left: 16px;
+  z-index: 5;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: var(--ac-accent);
+  color: var(--ac-bar);
+  font-weight: 600;
+  white-space: nowrap;
+  transform: translateY(-200%);
+}
+.ac .ac-skip:focus { transform: none; }
+
+.ac-bar {
+  max-width: 1440px;
+  min-height: 60px;
+  margin-inline: auto;
+  padding: 8px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Shared control look */
+.ac-btn,
+.ac-pop > summary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ac-text);
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+  list-style: none;
+}
+.ac-pop > summary::-webkit-details-marker { display: none; }
+.ac-btn:hover,
+.ac-pop > summary:hover,
+.ac-pop[open] > summary,
+.ac-btn[aria-expanded="true"] { background: var(--ac-hover); }
+.ac-btn:active, .ac-pop > summary:active { transform: translateY(1px); }
+.ac-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.ac-btn svg, .ac-pop > summary svg { width: 20px; height: 20px; color: var(--ac-muted); }
+.ac-menu, .ac-search-btn { display: none; }
+.ac-menu .ac-x { display: none; }
+.ac-menu[aria-expanded="true"] .ac-x { display: block; }
+.ac-menu[aria-expanded="true"] .ac-lines { display: none; }
+
+/* Workspace switcher */
+.ac-ws > summary { gap: 12px; padding: 0 12px 0 4px; font-weight: 600; }
+.ac-ws > summary .ac-chev { width: 16px; height: 16px; }
+.ac-tile {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--ac-accent);
+  color: var(--ac-bar);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+/* Primary links */
+.ac-nav { padding-left: 12px; margin-left: 4px; border-left: 1px solid var(--ac-rule); }
+.ac-links { display: flex; gap: 4px; }
+.ac-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 8px;
+  color: var(--ac-muted);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.ac-links a:hover { color: var(--ac-text); background: var(--ac-surface); }
+.ac-links a[aria-current="page"] { color: var(--ac-accent); background: var(--ac-accent-soft); font-weight: 600; }
+
+/* Search */
+.ac-search { position: relative; flex: 0 1 280px; margin-left: auto; display: flex; align-items: center; }
+.ac-search svg { position: absolute; left: 12px; width: 18px; height: 18px; color: var(--ac-muted); pointer-events: none; }
+.ac-search input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px 0 40px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: var(--ac-surface);
+  color: var(--ac-text);
+  font: inherit;
+  font-size: 1rem;
+}
+.ac-search input::placeholder { color: var(--ac-muted); }
+.ac-search input:hover { border-color: var(--ac-rule); }
+.ac-search input:focus-visible { outline-offset: 0; background: var(--ac-bar); border-color: var(--ac-accent); }
+.ac-search input:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Notifications and account */
+.ac-bell > summary { position: relative; }
+.ac-badge {
+  position: absolute;
+  top: 4px;
+  right: 2px;
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 4px;
+  border: 2px solid var(--ac-bar);
+  border-radius: 999px;
+  background: var(--ac-red);
+  color: var(--ac-on-red);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.ac-badge:empty { display: none; }
+.ac-avatar {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: var(--ac-accent-soft);
+  color: var(--ac-accent);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+.ac-account > summary { padding: 0 4px; }
+
+/* Popovers */
+.ac-pop { position: relative; }
+.ac-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  z-index: 3;
+  width: 280px;
+  max-width: calc(100dvw - 32px);
+  padding: 8px;
+  border: 1px solid var(--ac-rule);
+  border-radius: 12px;
+  background: var(--ac-bar);
+  color: var(--ac-text);
+  animation: ac-pop 140ms ease-out;
+}
+@keyframes ac-pop { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.ac-ws .ac-panel { left: 0; }
+.ac-bell .ac-panel, .ac-account .ac-panel { right: 0; }
+.ac-bell .ac-panel { width: 360px; }
+.ac-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 4px 8px 8px; }
+.ac-head h2 { margin: 0; font-size: 0.9375rem; font-weight: 700; text-wrap: balance; }
+.ac-head span, .ac-foot { color: var(--ac-muted); font-size: 0.8125rem; }
+.ac-foot { padding: 8px 8px 4px; border-top: 1px solid var(--ac-rule); margin-top: 4px; }
+.ac-panel li a,
+.ac-panel li button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--ac-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.ac-panel li a:hover, .ac-panel li button:hover { background: var(--ac-surface); }
+.ac-panel .ac-tile { width: 28px; height: 28px; font-size: 0.8125rem; }
+.ac-wsopt span:last-child { display: grid; }
+.ac-wsopt small { color: var(--ac-muted); font-size: 0.8125rem; }
+.ac-wsopt .ac-check { margin-left: auto; width: 16px; height: 16px; color: var(--ac-accent); visibility: hidden; }
+.ac-wsopt[aria-current="true"] { background: var(--ac-accent-soft); }
+.ac-wsopt[aria-current="true"] .ac-check { visibility: visible; }
+.ac-wsopt .ac-tile { background: var(--ac-muted); }
+.ac-wsopt[aria-current="true"] .ac-tile { background: var(--ac-accent); }
+.ac-sep { margin-top: 4px; padding-top: 4px; border-top: 1px solid var(--ac-rule); }
+
+.ac-markall {
+  min-height: 36px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--ac-accent);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  display: none;
+}
+.ac[data-js] .ac-markall { display: inline-flex; align-items: center; }
+.ac-markall:hover { background: var(--ac-accent-soft); }
+.ac-markall:disabled { opacity: 0.5; cursor: not-allowed; background: none; }
+
+.ac-panel .ac-notes li a { align-items: flex-start; flex-direction: column; gap: 2px; color: var(--ac-muted); }
+.ac-notes time { color: var(--ac-muted); font-size: 0.8125rem; }
+.ac-notes .is-unread a { color: var(--ac-text); font-weight: 600; box-shadow: inset 3px 0 0 var(--ac-accent); border-radius: 0 8px 8px 0; }
+.ac-notes .is-unread time { font-weight: 400; }
+
+.ac-who { display: grid; padding: 8px 8px 12px; margin-bottom: 4px; border-bottom: 1px solid var(--ac-rule); }
+.ac-who strong { font-weight: 700; }
+.ac-who span { color: var(--ac-muted); font-size: 0.875rem; overflow-wrap: anywhere; }
+
+.ac-toast {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 16px;
+  max-width: calc(100% - 32px);
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: var(--ac-text);
+  color: var(--ac-bar);
+  font-size: 0.875rem;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+.ac-toast:empty { padding: 0; }
+.ac-toast.is-on { opacity: 1; transform: none; }
+
+.ac-sr {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+/* Narrow: menu sheet and search icon */
+@media (max-width: 899px) {
+  .ac-ws > summary .ac-wsname {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+  .ac-ws > summary { padding-right: 8px; gap: 8px; }
+  .ac-ws { margin-right: auto; }
+  .ac-nav { order: 10; flex-basis: 100%; padding-left: 0; margin-left: 0; border-left: 0; }
+  .ac-links { overflow-x: auto; scrollbar-width: none; }
+  .ac-search { order: 11; flex-basis: 100%; margin-left: 0; }
+  .ac-bell .ac-panel { width: 340px; }
+
+  .ac[data-js] .ac-bar { position: relative; }
+  .ac[data-js] .ac-pop { position: static; }
+  .ac[data-js] .ac-panel { top: calc(100% - 4px); left: 12px; right: 12px; width: auto; max-width: none; }
+  .ac[data-js] .ac-menu,
+  .ac[data-js] .ac-search-btn { display: inline-flex; }
+  .ac[data-js] .ac-nav,
+  .ac[data-js] .ac-search {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    padding: 12px 16px 16px;
+    background: var(--ac-bar);
+    border-bottom: 1px solid var(--ac-rule);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity 160ms ease, transform 160ms ease, visibility 0s linear 160ms;
+  }
+  .ac[data-js] .ac-search svg { left: 28px; }
+  .ac[data-js] .ac-links { display: grid; gap: 4px; overflow: visible; }
+  .ac[data-js] .ac-links a { min-height: 48px; font-size: 1.0625rem; }
+  .ac[data-js][data-open="menu"] .ac-nav,
+  .ac[data-js][data-open="search"] .ac-search {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition: opacity 160ms ease, transform 160ms ease, visibility 0s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ac-panel { animation: none; }
+  .ac-toast, .ac[data-js] .ac-nav, .ac[data-js] .ac-search,
+  .ac[data-js][data-open] .ac-nav, .ac[data-js][data-open] .ac-search { transition: none; transform: none; }
+  .ac-btn:active, .ac-pop > summary:active { transform: none; }
+}
+
+/* sample page: start. It stands in for your own page; delete up to "sample page: end". */
+.demo-page { width: 100%; box-sizing: border-box; }
+.demo-page *, .demo-page *::after { box-sizing: border-box; }
+.demo-page:focus { outline: none; }
+.demo-page :where(h1, h2, p, ul, figure, table) { margin: 0; padding: 0; list-style: none; min-width: 0; }
+.demo-page :where(h1, h2) { overflow-wrap: break-word; text-wrap: balance; }
+.demo-page :where(img) { display: block; width: 100%; object-fit: cover; }
+.demo-page :where(a) { color: inherit; text-underline-offset: 4px; }
+.demo-page :where(a, button, [tabindex="0"]):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.demo-page { max-width: 1440px; margin-inline: auto; padding: 24px 16px 64px; }
+@media (min-width: 768px) { .demo-page { padding: 32px 16px 80px; } }
+.demo-page h1 { color: var(--ac-text); font-size: 1.75rem; font-weight: 700; letter-spacing: -0.02em; }
+.demo-board { display: grid; grid-auto-columns: minmax(260px, 1fr); grid-auto-flow: column; gap: 16px; margin-top: 24px; padding-bottom: 8px; overflow-x: auto; scroll-snap-type: x proximity; }
+.demo-board > section { padding: 16px; border-radius: 12px; background: var(--ac-block); scroll-snap-align: start; }
+.demo-stage { display: flex; justify-content: space-between; color: var(--ac-muted); font-size: 1rem; }
+.demo-board h2 { color: var(--ac-text); font-size: 1rem; font-weight: 600; }
+.demo-board ul { display: grid; gap: 8px; margin-top: 16px; }
+.demo-board li { padding: 16px; border-radius: 8px; background: var(--ac-bar); line-height: 1.4; }
+.demo-board b { display: block; color: var(--ac-text); font-weight: 600; }
+.demo-board li p { display: flex; justify-content: space-between; gap: 8px; margin-top: 8px; font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+.demo-credit { margin-top: 48px; font-size: 0.9375rem; line-height: 1.6; }
+/* sample page: end */
+</style>
+</head>
+<body>
+<header class="ac">
+  <a class="ac-skip" href="#main">Skip to content</a>
+  <div class="ac-bar">
+    <button class="ac-btn ac-menu" type="button" aria-expanded="false" aria-controls="ac-nav">
+      <svg class="ac-lines" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3.5 6h13M3.5 10h13M3.5 14h13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <svg class="ac-x" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <span class="ac-sr">Menu</span>
+    </button>
+
+    <details class="ac-pop ac-ws">
+      <summary>
+        <span class="ac-tile" aria-hidden="true" data-ac-tile>N</span>
+        <span class="ac-wsname" data-ac-wsname>Northwind Sales</span>
+        <span class="ac-sr">, switch workspace</span>
+        <svg class="ac-chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m4.5 6.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="ac-panel">
+        <div class="ac-head"><h2>Workspaces</h2><span>Sample</span></div>
+        <ul>
+          <li><a class="ac-wsopt" href="#ws-northwind" data-name="Northwind Sales" data-initial="N" aria-current="true"><span class="ac-tile" aria-hidden="true">N</span><span>Northwind Sales<small>Team workspace</small></span><svg class="ac-check" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><a class="ac-wsopt" href="#ws-harbor" data-name="Harbor Studio" data-initial="H"><span class="ac-tile" aria-hidden="true">H</span><span>Harbor Studio<small>Client workspace</small></span><svg class="ac-check" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><a class="ac-wsopt" href="#ws-personal" data-name="Personal" data-initial="P"><span class="ac-tile" aria-hidden="true">P</span><span>Personal<small>Only you</small></span><svg class="ac-check" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li class="ac-sep"><a href="#new-workspace">Create a workspace</a></li>
+        </ul>
+      </div>
+    </details>
+
+    <nav class="ac-nav" id="ac-nav" aria-label="Main">
+      <ul class="ac-links">
+        <li><a href="#inbox">Inbox</a></li>
+        <li><a href="#deals" aria-current="page">Deals</a></li>
+        <li><a href="#contacts">Contacts</a></li>
+        <li><a href="#reports">Reports</a></li>
+      </ul>
+    </nav>
+
+    <form class="ac-search" id="ac-search" role="search" action="#search">
+      <label class="ac-sr" for="ac-q">Search Fieldwork</label>
+      <svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><circle cx="7.5" cy="7.5" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m11.5 11.5 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <input id="ac-q" type="search" name="q" placeholder="Search deals, people, notes" autocomplete="off">
+    </form>
+
+    <button class="ac-btn ac-search-btn" type="button" aria-expanded="false" aria-controls="ac-search">
+      <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m13 13 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <span class="ac-sr">Search</span>
+    </button>
+
+    <details class="ac-pop ac-bell">
+      <summary>
+        <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 8a5 5 0 0 1 10 0v3.5l1.5 2.5h-13L5 11.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 16.5a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <span class="ac-sr" data-ac-bell-label>Notifications, 3 unread</span>
+        <span class="ac-badge" aria-hidden="true" data-ac-badge>3</span>
+      </summary>
+      <div class="ac-panel">
+        <div class="ac-head"><h2>Notifications</h2><button class="ac-markall" type="button">Mark all read</button></div>
+        <ul class="ac-notes">
+          <li class="is-unread"><a href="#note-1"><span><span class="ac-sr">Unread: </span>Dana Ortiz assigned you the Brightline renewal</span><time>8 min ago</time></a></li>
+          <li class="is-unread"><a href="#note-2"><span><span class="ac-sr">Unread: </span>Sam Lee replied on Q1 onboarding</span><time>26 min ago</time></a></li>
+          <li class="is-unread"><a href="#note-3"><span><span class="ac-sr">Unread: </span>Your weekly pipeline report is ready</span><time>1 hr ago</time></a></li>
+          <li><a href="#note-4"><span>Priya Shah mentioned you on a contact</span><time>Yesterday</time></a></li>
+        </ul>
+        <p class="ac-foot">Sample notifications</p>
+      </div>
+    </details>
+
+    <details class="ac-pop ac-account">
+      <summary>
+        <span class="ac-avatar" aria-hidden="true">JR</span>
+        <span class="ac-sr">Account</span>
+      </summary>
+      <div class="ac-panel">
+        <p class="ac-who"><strong>Jules Rivera</strong><span>jules@fieldwork.example</span></p>
+        <ul>
+          <li><a href="#profile">Profile</a></li>
+          <li><a href="#preferences">Preferences</a></li>
+          <li><a href="#shortcuts">Keyboard shortcuts</a></li>
+          <li class="ac-sep"><a href="#sign-out">Sign out</a></li>
+        </ul>
+      </div>
+    </details>
+  </div>
+  <p class="ac-toast" role="status" aria-live="polite"></p>
+</header>
+
+<!-- sample page: start. Everything up to "sample page: end" stands in for your own page; delete it, and the matching block in the CSS. -->
+<main class="demo-page" id="main" tabindex="-1">
+  <h1>Deals</h1>
+  <div class="demo-board" tabindex="0" role="region" aria-label="Sample deals by stage">
+    <section><div class="demo-stage"><h2>New</h2><p>3</p></div><ul><li><b>Harbour Café</b><p><span>£2,400</span><span>Today</span></p></li><li><b>Otter Books</b><p><span>£900</span><span>Yesterday</span></p></li><li><b>Fern Dental</b><p><span>£5,100</span><span>Monday</span></p></li></ul></section>
+    <section><div class="demo-stage"><h2>Talking</h2><p>2</p></div><ul><li><b>Pine and Co</b><p><span>£12,000</span><span>Call on Tuesday</span></p></li><li><b>Mill Lane School</b><p><span>£3,600</span><span>Waiting</span></p></li></ul></section>
+    <section><div class="demo-stage"><h2>Quote sent</h2><p>3</p></div><ul><li><b>Tide Hotels</b><p><span>£18,500</span><span>4 days ago</span></p></li><li><b>Juno Bikes</b><p><span>£7,250</span><span>Yesterday</span></p></li><li><b>Alder Press</b><p><span>£1,980</span><span>Today</span></p></li></ul></section>
+    <section><div class="demo-stage"><h2>Won</h2><p>2</p></div><ul><li><b>Northside Gym</b><p><span>£6,400</span><span>Signed</span></p></li><li><b>Pocket Theatre</b><p><span>£2,150</span><span>Signed</span></p></li></ul></section>
+  </div>
+  <p class="demo-credit">Sample deals.</p>
+</main>
+<!-- sample page: end -->
+
+<script>
+(() => {
+  const root = document.querySelector('.ac');
+  if (!root) return;
+  root.setAttribute('data-js', '');
+
+  const pops = Array.from(root.querySelectorAll('.ac-pop'));
+  const menuBtn = root.querySelector('.ac-menu');
+  const searchBtn = root.querySelector('.ac-search-btn');
+  const nav = root.querySelector('.ac-nav');
+  const form = root.querySelector('.ac-search');
+  const input = root.querySelector('#ac-q');
+  const toast = root.querySelector('.ac-toast');
+  const narrow = window.matchMedia('(max-width: 899px)');
+
+  let toastTimer = 0;
+  const say = (text) => {
+    toast.textContent = text;
+    toast.classList.add('is-on');
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => toast.classList.remove('is-on'), 2800);
+  };
+
+  // Narrow-only disclosures: the menu sheet and the search row
+  const panels = { menu: { btn: menuBtn, region: nav }, search: { btn: searchBtn, region: form } };
+  const openPanel = () => root.getAttribute('data-open');
+  const closePanel = (focus) => {
+    const name = openPanel();
+    if (!name) return;
+    root.removeAttribute('data-open');
+    panels[name].btn.setAttribute('aria-expanded', 'false');
+    if (focus) panels[name].btn.focus();
+  };
+  const showPanel = (name) => {
+    closeOthers(name);
+    root.setAttribute('data-open', name);
+    panels[name].btn.setAttribute('aria-expanded', 'true');
+    if (name === 'search') input.focus();
+  };
+  menuBtn.addEventListener('click', () => { if (openPanel() === 'menu') closePanel(false); else showPanel('menu'); });
+  searchBtn.addEventListener('click', () => { if (openPanel() === 'search') closePanel(false); else showPanel('search'); });
+  nav.addEventListener('click', (e) => { if (e.target.closest('a') && openPanel() === 'menu') closePanel(false); });
+
+  // One popover at a time
+  function closeOthers(keep) {
+    pops.forEach((p) => { if (p !== keep) p.open = false; });
+    if (openPanel() && openPanel() !== keep) closePanel(false);
+  }
+  const summaryOf = (p) => p.querySelector('summary');
+  const itemsOf = (p) => Array.from(p.querySelectorAll('.ac-panel a, .ac-panel button')).filter((el) => el.getClientRects().length > 0 && !el.disabled);
+  const closePop = (p, focus) => {
+    if (!p.open) return;
+    p.open = false;
+    if (focus) summaryOf(p).focus();
+  };
+  pops.forEach((p) => {
+    p.addEventListener('toggle', () => { if (p.open) closeOthers(p); });
+    summaryOf(p).addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowDown') return;
+      e.preventDefault();
+      p.open = true;
+      const first = itemsOf(p)[0];
+      if (first) first.focus();
+    });
+    p.querySelector('.ac-panel').addEventListener('keydown', (e) => {
+      const list = itemsOf(p);
+      const i = list.indexOf(document.activeElement);
+      if (i === -1) return;
+      let next = -1;
+      if (e.key === 'ArrowDown') next = (i + 1) % list.length;
+      else if (e.key === 'ArrowUp') next = (i - 1 + list.length) % list.length;
+      else if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = list.length - 1;
+      if (next === -1) return;
+      e.preventDefault();
+      list[next].focus();
+    });
+    p.addEventListener('focusout', (e) => {
+      if (p.open && e.relatedTarget && !p.contains(e.relatedTarget)) p.open = false;
+    });
+  });
+
+  // Workspace switcher
+  const ws = root.querySelector('.ac-ws');
+  const tile = root.querySelector('[data-ac-tile]');
+  const wsName = root.querySelector('[data-ac-wsname]');
+  ws.addEventListener('click', (e) => {
+    const opt = e.target.closest('.ac-wsopt');
+    if (!opt) return;
+    e.preventDefault();
+    ws.querySelectorAll('.ac-wsopt').forEach((o) => o.removeAttribute('aria-current'));
+    opt.setAttribute('aria-current', 'true');
+    tile.textContent = opt.dataset.initial;
+    wsName.textContent = opt.dataset.name;
+    closePop(ws, true);
+    say('Switched to ' + opt.dataset.name);
+  });
+
+  // Notifications
+  const bell = root.querySelector('.ac-bell');
+  const badge = root.querySelector('[data-ac-badge]');
+  const bellLabel = root.querySelector('[data-ac-bell-label]');
+  const markAll = root.querySelector('.ac-markall');
+  const markRead = (li) => {
+    li.classList.remove('is-unread');
+    const sr = li.querySelector('.ac-sr');
+    if (sr) sr.remove();
+  };
+  const syncCount = () => {
+    const n = bell.querySelectorAll('.is-unread').length;
+    badge.textContent = n ? String(n) : '';
+    bellLabel.textContent = n ? 'Notifications, ' + n + ' unread' : 'Notifications, none unread';
+    markAll.disabled = n === 0;
+  };
+  markAll.addEventListener('click', () => {
+    bell.querySelectorAll('.is-unread').forEach(markRead);
+    syncCount();
+    say('All notifications marked as read');
+    summaryOf(bell).focus();
+  });
+  bell.querySelector('.ac-notes').addEventListener('click', (e) => {
+    const a = e.target.closest('a');
+    if (!a) return;
+    e.preventDefault();
+    const li = a.closest('li');
+    if (li.classList.contains('is-unread')) { markRead(li); syncCount(); }
+    closePop(bell, true);
+    say('Demo: this would open the notification');
+  });
+  syncCount();
+
+  // Account links and search post nowhere in the demo
+  root.querySelector('.ac-account .ac-panel').addEventListener('click', (e) => {
+    const a = e.target.closest('a');
+    if (!a) return;
+    e.preventDefault();
+    closePop(a.closest('.ac-pop'), true);
+    say('Demo: \u201c' + a.textContent.trim() + '\u201d would open here');
+  });
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const q = input.value.trim();
+    say(q ? 'Demo: nothing was searched for \u201c' + q + '\u201d' : 'Type something to search');
+  });
+
+  // Outside clicks, focus leaving, Esc and resizing
+  document.addEventListener('pointerdown', (e) => {
+    pops.forEach((p) => { if (p.open && !p.contains(e.target)) p.open = false; });
+    const name = openPanel();
+    if (name && !panels[name].region.contains(e.target) && !panels[name].btn.contains(e.target)) closePanel(false);
+  });
+  root.addEventListener('focusout', (e) => {
+    const name = openPanel();
+    if (!name || !e.relatedTarget) return;
+    const { btn, region } = panels[name];
+    if (!region.contains(e.relatedTarget) && !btn.contains(e.relatedTarget)) closePanel(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const open = pops.find((p) => p.open);
+    if (open) { e.preventDefault(); closePop(open, true); return; }
+    if (openPanel()) { e.preventDefault(); closePanel(true); }
+  });
+  const onNarrow = () => { if (!narrow.matches) closePanel(false); };
+  if (narrow.addEventListener) narrow.addEventListener('change', onNarrow);
+})();
+</script>
+</body>
+</html>

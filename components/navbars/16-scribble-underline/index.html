@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scribble Underline navbar for Ivy Park</title>
+<meta name="description" content="A loose, airy portfolio nav where every link draws its own hand-drawn blue scribble on hover or focus, and the current page stays circled.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&display=swap" rel="stylesheet">
+<noscript><style>.su .su-menu-btn { display: none; }</style></noscript>
+<style>
+/* Hallmark · navbar · custom · component scope · nav: name and a hand-lettered sign-off line on the left, five loosely spaced links on the right with no rule under the bar · footer: none · signature: each link draws its own blue pen scribble when you point at it, and the current page is circled like a note in a sketchbook margin */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V5 · weakest: H, a light nav risks reading as unfinished; the ringed current page and the doodled spark beside the name give it a clear anchor */
+:root {
+  --su-paper: oklch(95.6% 0.024 8);
+  --su-sheet: oklch(97.6% 0.014 8);
+  --su-ink: oklch(21% 0.012 20);
+  --su-muted: oklch(44% 0.02 15);
+  --su-blue: oklch(55% 0.22 263);
+  --su-shadow: oklch(21% 0.012 20 / 0.12);
+  --su-font: "DM Sans", "Avenir Next", "Segoe UI", sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--su-paper);
+  color: var(--su-muted);
+  font-family: var(--su-font);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Navbar */
+.su {
+  position: relative;
+  z-index: 10;
+  color: var(--su-ink);
+  font-family: var(--su-font);
+  line-height: 1.3;
+}
+.su *, .su *::before, .su *::after { box-sizing: border-box; }
+.su :where(ul, p) { margin: 0; padding: 0; list-style: none; }
+.su :where(a) { color: inherit; text-decoration: none; }
+.su a:focus-visible,
+.su button:focus-visible {
+  outline: 2px solid var(--su-ink);
+  outline-offset: 6px;
+  border-radius: 4px;
+}
+
+.su-skip {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--su-ink);
+  color: var(--su-paper);
+  font-weight: 600;
+  white-space: nowrap;
+  transform: translateY(-200%);
+}
+.su .su-skip:focus-visible { transform: none; }
+
+.su-bar {
+  max-width: 1280px;
+  margin-inline: auto;
+  padding: 20px 20px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+}
+.su-id { display: grid; gap: 0; min-width: 0; }
+.su-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 1.625rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variation-settings: "opsz" 40;
+  white-space: nowrap;
+}
+.su-spark { width: 22px; height: 22px; flex: none; fill: none; stroke: var(--su-blue); stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; }
+.su-sub { color: var(--su-muted); font-size: 0.9375rem; }
+
+.su-menu-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 24px;
+  border: 0;
+  background: transparent;
+  color: var(--su-ink);
+  font: inherit;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.su-menu-btn svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--su-ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.su-menu-btn:hover svg { stroke: var(--su-blue); }
+.su-menu-btn:active { transform: rotate(-2deg); }
+.su-menu-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Links */
+.su-nav { flex: 1 1 100%; }
+.su-links { display: flex; flex-wrap: wrap; gap: 8px 32px; }
+.su-links a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  font-size: 1.125rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.su-label { position: relative; z-index: 1; }
+.su-scrib,
+.su-ring {
+  position: absolute;
+  overflow: visible;
+  fill: none;
+  stroke: var(--su-blue);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.su-scrib {
+  left: -4px;
+  bottom: 4px;
+  width: calc(100% + 8px);
+  height: 12px;
+  stroke-width: 2.25;
+}
+.su-ring {
+  left: -16px;
+  top: 2px;
+  width: calc(100% + 32px);
+  height: calc(100% - 4px);
+  stroke-width: 2;
+}
+.su-scrib path,
+.su-ring path {
+  stroke-dasharray: 1 1.2;
+  stroke-dashoffset: 1.1;
+}
+.su-scrib path { transition: stroke-dashoffset 480ms cubic-bezier(0.45, 0, 0.2, 1); }
+.su-links a:hover .su-scrib path,
+.su-links a:focus-visible .su-scrib path { stroke-dashoffset: 0; }
+.su-links a[aria-current="page"] .su-scrib { display: none; }
+.su-links a[aria-current="page"] .su-ring path {
+  stroke-dashoffset: 0;
+  animation: su-draw 900ms cubic-bezier(0.45, 0, 0.2, 1) 300ms both;
+}
+@keyframes su-draw { from { stroke-dashoffset: 1.1; } to { stroke-dashoffset: 0; } }
+
+/* Phone: a sheet that drops under the bar, every scribble drawn */
+.su[data-js] .su-sheet {
+  position: absolute;
+  top: 100%;
+  left: 12px;
+  right: 12px;
+  padding: 16px 24px 24px;
+  border: 2px solid var(--su-ink);
+  border-radius: 20px 6px 22px 8px;
+  background: var(--su-sheet);
+  box-shadow: 6px 6px 0 var(--su-shadow);
+  opacity: 0;
+  transform: translateY(-8px) rotate(-0.6deg);
+  visibility: hidden;
+  transition: opacity 180ms ease-out, transform 260ms cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s linear 260ms;
+}
+.su[data-js] .su-sheet.is-open {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+  transition-delay: 0s;
+}
+.su[data-js] .su-sheet .su-links { flex-direction: column; flex-wrap: nowrap; gap: 4px; }
+.su[data-js] .su-sheet .su-links a { min-height: 56px; font-size: 1.75rem; font-weight: 600; letter-spacing: -0.02em; }
+.su[data-js] .su-sheet .su-scrib { bottom: 6px; height: 14px; }
+.su[data-js] .su-sheet.is-open .su-scrib path {
+  stroke-dashoffset: 0;
+  transition-delay: calc(140ms + var(--su-i, 0) * 70ms);
+}
+
+@media (min-width: 768px) {
+  .su-bar { padding: 32px 32px 24px; flex-wrap: nowrap; }
+  .su-menu-btn { display: none; }
+  .su-nav { flex: 0 1 auto; }
+  .su-links { flex-wrap: nowrap; column-gap: 32px; }
+  .su[data-js] .su-sheet,
+  .su[data-js] .su-sheet.is-open {
+    position: static;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    opacity: 1;
+    transform: none;
+    visibility: visible;
+    transition: none;
+  }
+  .su[data-js] .su-sheet .su-links { flex-direction: row; gap: 8px 32px; }
+  .su[data-js] .su-sheet .su-links a { min-height: 48px; font-size: 1.125rem; font-weight: 500; letter-spacing: 0; }
+  .su[data-js] .su-sheet .su-scrib { bottom: 4px; height: 12px; }
+  .su[data-js] .su-sheet.is-open .su-scrib path { stroke-dashoffset: 1.1; transition-delay: 0s; }
+  .su[data-js] .su-sheet .su-links a:hover .su-scrib path,
+  .su[data-js] .su-sheet .su-links a:focus-visible .su-scrib path { stroke-dashoffset: 0; }
+
+}
+@media (min-width: 1024px) {
+  .su-bar { padding: 40px 48px 32px; }
+  .su-name { font-size: 2rem; }
+  .su-links,
+  .su[data-js] .su-sheet .su-links { column-gap: 48px; }
+  .su-links a,
+  .su[data-js] .su-sheet .su-links a { font-size: 1.1875rem; }
+
+}
+
+/* Without scripting on phones, every scribble shows */
+@media (max-width: 767.98px) {
+  .su:not([data-js]) .su-scrib path { stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .su-scrib path,
+  .su[data-js] .su-sheet { transition: none; }
+  .su[data-js] .su-sheet.is-open .su-scrib path { transition-delay: 0s; }
+  .su-links a[aria-current="page"] .su-ring path { animation: none; }
+  .su-menu-btn:active { transform: none; }
+}
+
+/* sample page: start. It stands in for your own page; delete up to "sample page: end". */
+.demo-page { width: 100%; box-sizing: border-box; }
+.demo-page *, .demo-page *::after { box-sizing: border-box; }
+.demo-page:focus { outline: none; }
+.demo-page :where(h1, h2, p, ul, figure, table) { margin: 0; padding: 0; list-style: none; min-width: 0; }
+.demo-page :where(h1, h2) { overflow-wrap: break-word; text-wrap: balance; }
+.demo-page :where(img) { display: block; width: 100%; object-fit: cover; }
+.demo-page :where(a) { color: inherit; text-underline-offset: 4px; }
+.demo-page :where(a, button, [tabindex="0"]):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.demo-page { max-width: 1280px; margin-inline: auto; padding: 32px 20px 80px; }
+@media (min-width: 768px) { .demo-page { padding: 48px 32px 96px; } }
+@media (min-width: 1024px) { .demo-page { padding: 48px 48px 96px; } }
+.demo-page h1 { max-width: 13ch; color: var(--su-ink); font-size: clamp(2.75rem, 1.2rem + 5.6vw, 6rem); font-weight: 600; line-height: 0.96; letter-spacing: -0.05em; }
+.demo-pics { display: grid; gap: 40px 24px; margin-top: 48px; }
+.demo-pics img { aspect-ratio: 4 / 5; border-radius: 4px; }
+.demo-pics h2 { margin-top: 12px; color: var(--su-ink); font-size: 1.125rem; font-weight: 600; }
+.demo-pics p { font-size: 1rem; }
+@media (min-width: 768px) {
+  .demo-pics { grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 3fr); align-items: end; }
+}
+.demo-credit { margin-top: 48px; font-size: 0.9375rem; line-height: 1.6; }
+/* sample page: end */
+</style>
+</head>
+<body>
+<header class="su">
+  <a class="su-skip" href="#main">Skip to content</a>
+  <div class="su-bar">
+    <div class="su-id">
+      <a class="su-name" href="#main" aria-label="Ivy Park, home">
+        <span>Ivy Park</span>
+        <svg class="su-spark" viewBox="0 0 22 22" aria-hidden="true" focusable="false"><path d="M11 2.5c.4 3 .2 6-.3 8.8M3 10.6c2.8.6 6 .7 15.6-.4M5.4 4.6c2.4 2.6 6.8 8.4 10.4 12.6M17.2 4.2c-2.6 3-6.2 7.4-11.6 13.4"/></svg>
+      </a>
+      <p class="su-sub">Illustrator in Bristol</p>
+    </div>
+
+    <button class="su-menu-btn" type="button" aria-expanded="false" aria-controls="su-sheet">
+      <svg viewBox="0 0 100 48" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M18 6C44 0 90 4 96 22c5 16-32 24-58 22C12 42 2 32 6 20 9 11 30 5 58 5"/></svg>
+      <span class="su-menu-label">Menu</span>
+    </button>
+
+    <nav class="su-nav su-sheet" id="su-sheet" aria-label="Main">
+      <ul class="su-links">
+        <li style="--su-i: 0"><a href="#work" aria-current="page"><span class="su-label">Work</span>
+          <svg class="su-ring" viewBox="0 0 100 50" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M34 5C62-1 97 7 96 25c-1 18-42 24-72 19C4 40 1 22 14 13 26 5 52 3 72 6"/></svg>
+          <svg class="su-scrib" viewBox="0 0 60 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M2 7c10-4 18 3 28 0s18-5 28 1"/></svg></a></li>
+        <li style="--su-i: 1"><a href="#picture-books"><span class="su-label">Picture books</span>
+          <svg class="su-scrib" viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M2 8 9 3l7 7 7-7 7 7 7-7 7 7 7-7 7 7 7-7 7 7 7-7 7 7 7-7 7 7 7-7 4 4"/></svg></a></li>
+        <li style="--su-i: 2"><a href="#shop"><span class="su-label">Shop</span>
+          <svg class="su-scrib" viewBox="0 0 54 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M2 9c6 0 10-6 8-7s-3 9 6 8 7-8 5-8-2 9 7 8 7-8 5-8-2 9 7 8 8-5 13-3"/></svg></a></li>
+        <li style="--su-i: 3"><a href="#about"><span class="su-label">About</span>
+          <svg class="su-scrib" viewBox="0 0 64 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M2 8c6-7 12-7 15-1s9 6 14 0 10-6 14 0 10 5 17-2"/></svg></a></li>
+        <li style="--su-i: 4"><a href="#contact"><span class="su-label">Contact</span>
+          <svg class="su-scrib" viewBox="0 0 80 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M3 5c22-3 50-3 74-1M60 3C44 6 22 9 8 10c20 1 44 0 66-1"/></svg></a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- sample page: start. Everything up to "sample page: end" stands in for your own page; delete it, and the matching block in the CSS. -->
+<main class="demo-page" id="main" tabindex="-1">
+  <h1>Pictures for books, boxes and walls</h1>
+  <ul class="demo-pics">
+    <li><img src="https://images.unsplash.com/photo-1712637002637-ea0f3955c379?w=1000&amp;q=80&amp;auto=format&amp;fit=crop" alt="Spiral sketchbook page painted with loose pink, blue and yellow watercolour flowers" style="object-position: 55% 50%"><h2>Garden Year</h2><p>Picture book</p></li>
+    <li><img src="https://images.unsplash.com/photo-1723763877779-9b66e5f569be?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="Well-used watercolour tin and five brushes on a pale blue-white table" style="object-position: 50% 45%"><h2>Field kit</h2><p>Drawn on the bus</p></li>
+    <li><img src="https://images.unsplash.com/photo-1581985283743-abc20b6d8993?w=800&amp;q=80&amp;auto=format&amp;fit=crop" alt="Soft pink and blue paint flowing across a white painted surface" style="object-position: 35% 50%"><h2>Blue Hour</h2><p>Tea box</p></li>
+  </ul>
+  <p class="demo-credit">Sample projects. Photos on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a> by <a href="https://unsplash.com/@alexgallegos?utm_source=component_library&amp;utm_medium=referral">Alex Gallegos</a>, <a href="https://unsplash.com/@sixteenmilesout?utm_source=component_library&amp;utm_medium=referral">Sixteen Miles Out</a> and <a href="https://unsplash.com/@pawel_czerwinski?utm_source=component_library&amp;utm_medium=referral">Pawel Czerwinski</a>.</p>
+</main>
+<!-- sample page: end -->
+
+<script>
+(() => {
+  const root = document.querySelector('.su');
+  if (!root) return;
+  const btn = root.querySelector('.su-menu-btn');
+  const label = root.querySelector('.su-menu-label');
+  const sheet = root.querySelector('.su-sheet');
+  const wide = window.matchMedia('(min-width: 768px)');
+
+  root.setAttribute('data-js', '');
+
+  const isOpen = () => sheet.classList.contains('is-open');
+  const open = () => {
+    sheet.classList.add('is-open');
+    btn.setAttribute('aria-expanded', 'true');
+    label.textContent = 'Close';
+  };
+  const close = (restore) => {
+    if (!isOpen()) return;
+    sheet.classList.remove('is-open');
+    btn.setAttribute('aria-expanded', 'false');
+    label.textContent = 'Menu';
+    if (restore) btn.focus();
+  };
+
+  btn.addEventListener('click', () => (isOpen() ? close(false) : open()));
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !isOpen()) return;
+    close(sheet.contains(document.activeElement) || document.activeElement === btn);
+  });
+  document.addEventListener('click', (event) => {
+    if (isOpen() && !sheet.contains(event.target) && !btn.contains(event.target)) close(false);
+  });
+  sheet.addEventListener('click', (event) => {
+    if (event.target.closest('a[href]')) close(false);
+  });
+  // Moving focus out of the sheet with Tab closes it.
+  sheet.addEventListener('focusout', (event) => {
+    if (isOpen() && !wide.matches && event.relatedTarget && !sheet.contains(event.relatedTarget) && event.relatedTarget !== btn) close(false);
+  });
+  wide.addEventListener('change', () => close(false));
+})();
+</script>
+</body>
+</html>

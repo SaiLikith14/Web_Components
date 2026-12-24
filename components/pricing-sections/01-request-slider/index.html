@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Request Slider pricing for Quanta</title>
+<meta name="description" content="Usage pricing for a geocoding API: a log-scale slider sets monthly requests, a huge live total updates, and a table shows what each price band costs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · pricing · custom · component scope · signature: a log-scale request slider whose track is cut into four price bands with the rate printed on each, so the price per 1,000 visibly falls as you drag */
+/* Hallmark · pre-emit critique: P4 H5 E5 S4 R4 V4 · weakest: S, usage sliders are common on API sites; the banded track, the oversized total and a breakdown table that fills band by band give Quanta its own face */
+:root {
+  --rs-paper: oklch(99.3% 0.002 265);
+  --rs-wash: oklch(96.8% 0.008 265);
+  --rs-ink: oklch(21% 0.03 266);
+  --rs-muted: oklch(47% 0.025 266);
+  --rs-rule: oklch(89% 0.012 266);
+  --rs-cobalt: oklch(47% 0.2 264);
+  --rs-cobalt-deep: oklch(40% 0.18 264);
+  --rs-on-cobalt: oklch(99% 0.005 265);
+  --rs-band: oklch(91% 0.035 264);
+  --rs-band-free: oklch(94.5% 0.018 264);
+  --rs-shadow: oklch(21% 0.03 266 / 0.25);
+  --rs-font: "Schibsted Grotesk", "Segoe UI", system-ui, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--rs-paper);
+  color: var(--rs-ink);
+  font-family: var(--rs-font);
+  -webkit-font-smoothing: antialiased;
+}
+main { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+
+/* Section */
+.rs {
+  padding: 64px 16px 48px;
+  background: var(--rs-paper);
+  color: var(--rs-ink);
+  font-family: var(--rs-font);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.rs *, .rs *::before, .rs *::after { box-sizing: border-box; }
+.rs :where(h2, h3, p, table, figure) { margin: 0; }
+.rs h2 { text-wrap: balance; }
+.rs :where(a) { color: inherit; }
+.rs :focus-visible { outline: 2px solid var(--rs-cobalt); outline-offset: 3px; }
+
+.rs-wrap {
+  max-width: 1200px;
+  margin-inline: auto;
+  display: grid;
+  gap: 40px;
+}
+
+.rs-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 16px 64px;
+}
+.rs-title {
+  font-size: clamp(2.25rem, 4.6vw, 3.75rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  min-width: 0;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+.rs-lede { max-width: 46ch; color: var(--rs-muted); font-size: 1.0625rem; text-wrap: pretty; }
+
+/* Meter: readout, banded track, ticks and presets */
+.rs-meter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "read presets" "track track";
+  align-items: end;
+  gap: 16px 24px;
+  padding: 24px 24px 20px;
+  border: 1px solid var(--rs-rule);
+  border-radius: 16px;
+  background: var(--rs-wash);
+}
+.rs:not([data-js]) .rs-meter { display: none; }
+
+.rs-read { grid-area: read; display: grid; gap: 0; }
+.rs-label { color: var(--rs-muted); font-size: 0.9375rem; }
+.rs-count {
+  font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.rs-presets { grid-area: presets; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.rs-presets-label { margin-right: 4px; color: var(--rs-muted); font-size: 0.9375rem; }
+.rs-chip {
+  min-width: 64px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--rs-rule);
+  border-radius: 999px;
+  background: var(--rs-paper);
+  color: var(--rs-ink);
+  font: 600 0.9375rem/1 var(--rs-font);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.rs-chip:hover { border-color: var(--rs-cobalt); color: var(--rs-cobalt); }
+.rs-chip:disabled, .rs-range:disabled { opacity: 0.5; cursor: not-allowed; }
+.rs-chip[aria-pressed="true"] { border-color: var(--rs-cobalt); background: var(--rs-cobalt); color: var(--rs-on-cobalt); }
+
+.rs-track { grid-area: track; position: relative; padding-top: 28px; }
+/* The 16px inset matches half the thumb, so bands, ticks and thumb share one scale */
+.rs-bands {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: 28px;
+  height: 48px;
+  display: grid;
+  grid-template-columns: 12fr 12fr 12fr 7fr;
+  gap: 4px;
+  pointer-events: none;
+}
+.rs-seg { position: relative; display: flex; align-items: center; }
+.rs-seg-rate {
+  position: absolute;
+  bottom: calc(100% - 4px);
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: var(--rs-muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.rs-seg-bar {
+  position: relative;
+  width: 100%;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--rs-band);
+  overflow: hidden;
+}
+.rs-seg:first-child .rs-seg-bar { background: var(--rs-band-free); }
+.rs-seg-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--rs-cobalt);
+  transform-origin: left center;
+  transform: scaleX(var(--rs-f, 0));
+  transition: transform 140ms ease-out;
+}
+
+.rs-range {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 48px;
+  margin: 0;
+  background: transparent;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+.rs-range::-webkit-slider-runnable-track { height: 48px; background: transparent; }
+.rs-range::-moz-range-track { height: 48px; background: transparent; }
+.rs-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 32px;
+  height: 32px;
+  margin-top: 8px;
+  border: 4px solid var(--rs-cobalt);
+  border-radius: 50%;
+  background: var(--rs-paper);
+  box-shadow: 0 1px 4px var(--rs-shadow);
+}
+.rs-range::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 32px;
+  height: 32px;
+  border: 4px solid var(--rs-cobalt);
+  border-radius: 50%;
+  background: var(--rs-paper);
+  box-shadow: 0 1px 4px var(--rs-shadow);
+}
+.rs-range:active::-webkit-slider-thumb { transform: scale(1.12); }
+.rs-range:active::-moz-range-thumb { transform: scale(1.12); }
+.rs .rs-range:focus-visible { outline-offset: 2px; border-radius: 8px; }
+
+.rs-ticks { position: relative; height: 24px; margin: 4px 16px 0; color: var(--rs-muted); font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
+.rs-ticks span { position: absolute; top: 0; left: calc(var(--at) * 100%); transform: translateX(-50%); white-space: nowrap; }
+
+/* Result: total and breakdown */
+.rs-result {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  align-items: start;
+  gap: 40px 64px;
+}
+.rs-sum { container-type: inline-size; display: grid; justify-items: start; gap: 8px; min-width: 0; }
+.rs-sum-label { color: var(--rs-muted); font-size: 0.9375rem; }
+.rs-total {
+  font-size: min(7.5rem, 22cqi);
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.rs-per { font-size: 1.125rem; font-weight: 600; }
+.rs-avg { color: var(--rs-muted); }
+.rs-volume {
+  margin-top: 8px;
+  padding: 12px 16px;
+  border-left: 3px solid var(--rs-cobalt);
+  background: var(--rs-wash);
+}
+.rs-volume[hidden] { display: none; }
+.rs-volume a { color: var(--rs-cobalt-deep); font-weight: 700; text-underline-offset: 3px; }
+.rs-cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  margin-top: 16px;
+  padding: 0 24px;
+  border-radius: 10px;
+  background: var(--rs-cobalt);
+  color: var(--rs-on-cobalt);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.rs-cta:hover { background: var(--rs-cobalt-deep); }
+.rs-cta:active { transform: translateY(1px); }
+.rs-sample { color: var(--rs-muted); font-size: 0.875rem; }
+
+.rs-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.rs-table caption { padding-bottom: 12px; text-align: left; font-size: 1.125rem; font-weight: 700; }
+.rs-table th, .rs-table td { padding: 12px 0; text-align: left; vertical-align: top; }
+.rs-table thead th { padding-top: 0; color: var(--rs-muted); font-size: 0.875rem; font-weight: 500; border-bottom: 1px solid var(--rs-ink); }
+.rs-table tbody th, .rs-table tbody td { border-bottom: 1px solid var(--rs-rule); }
+.rs-table :is(th, td):not(:first-child) { padding-left: 16px; text-align: right; }
+.rs-table tbody th { font-weight: 600; }
+.rs-band-name { display: block; }
+.rs-band-rate { display: block; color: var(--rs-muted); font-size: 0.875rem; font-weight: 400; }
+.rs-row-bar { display: block; height: 4px; margin-top: 8px; border-radius: 2px; background: var(--rs-rule); overflow: hidden; }
+.rs-row-bar i { display: block; height: 100%; background: var(--rs-cobalt); transform-origin: left center; transform: scaleX(var(--rs-share, 0)); transition: transform 160ms ease-out; }
+.rs-row { transition: opacity 160ms ease; }
+.rs-row.is-idle { opacity: 0.55; }
+.rs-row.is-current .rs-band-name { color: var(--rs-cobalt-deep); }
+.rs-table tfoot th, .rs-table tfoot td { padding-top: 16px; font-size: 1.125rem; font-weight: 700; border-top: 1px solid var(--rs-ink); }
+
+.rs-sr {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+@media (max-width: 899px) {
+  .rs-head { grid-template-columns: minmax(0, 1fr); }
+  .rs-result { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 599px) {
+  .rs { padding: 48px 16px 40px; }
+  .rs-wrap { gap: 32px; }
+  .rs-meter { grid-template-columns: minmax(0, 1fr); grid-template-areas: "read" "track" "presets"; padding: 20px 16px 16px; }
+  .rs-presets-label { flex-basis: 100%; }
+  .rs-seg-rate { font-size: 0.75rem; }
+  .rs-table { font-size: 0.9375rem; }
+}
+@media (min-width: 1600px) {
+  .rs { padding-block: 96px 80px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rs-seg-fill, .rs-row-bar i, .rs-row { transition: none; }
+  .rs-range:active::-webkit-slider-thumb, .rs-range:active::-moz-range-thumb, .rs-cta:active { transform: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="rs" aria-labelledby="rs-title">
+    <div class="rs-wrap">
+      <div class="rs-head">
+        <h2 class="rs-title" id="rs-title">Pay per lookup, and less as you grow</h2>
+        <p class="rs-lede">Quanta turns addresses into coordinates and back. The first 100,000 requests each month are free, and the rate per 1,000 drops at every band after that.</p>
+      </div>
+
+      <div class="rs-meter">
+        <div class="rs-read">
+          <label class="rs-label" for="rs-range">Requests a month</label>
+          <output class="rs-count" for="rs-range" data-rs-count>1,000,000</output>
+        </div>
+        <div class="rs-presets" role="group" aria-labelledby="rs-presets-label">
+          <span class="rs-presets-label" id="rs-presets-label">Jump to</span>
+          <button class="rs-chip" type="button" data-rs-preset="12" aria-pressed="false">100k</button>
+          <button class="rs-chip" type="button" data-rs-preset="24" aria-pressed="true">1M</button>
+          <button class="rs-chip" type="button" data-rs-preset="36" aria-pressed="false">10M</button>
+        </div>
+        <div class="rs-track">
+          <div class="rs-bands" aria-hidden="true">
+            <span class="rs-seg" data-rs-seg="0 12"><span class="rs-seg-rate">Free</span><span class="rs-seg-bar"><span class="rs-seg-fill" style="--rs-f: 1"></span></span></span>
+            <span class="rs-seg" data-rs-seg="12 24"><span class="rs-seg-rate">$0.50</span><span class="rs-seg-bar"><span class="rs-seg-fill" style="--rs-f: 1"></span></span></span>
+            <span class="rs-seg" data-rs-seg="24 36"><span class="rs-seg-rate">$0.40</span><span class="rs-seg-bar"><span class="rs-seg-fill" style="--rs-f: 0"></span></span></span>
+            <span class="rs-seg" data-rs-seg="36 43"><span class="rs-seg-rate">$0.30</span><span class="rs-seg-bar"><span class="rs-seg-fill" style="--rs-f: 0"></span></span></span>
+          </div>
+          <input class="rs-range" id="rs-range" type="range" min="0" max="43" step="1" value="24" aria-valuetext="1 million requests">
+          <div class="rs-ticks" aria-hidden="true">
+            <span style="--at: 0">10k</span>
+            <span style="--at: 0.2791">100k</span>
+            <span style="--at: 0.5581">1M</span>
+            <span style="--at: 0.8372">10M</span>
+            <span style="--at: 1">50M</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="rs-result">
+        <div class="rs-sum">
+          <p class="rs-sum-label">Estimated monthly bill</p>
+          <p class="rs-total" data-rs-total>$450</p>
+          <p class="rs-per">per month</p>
+          <p class="rs-avg" data-rs-avg>That averages $0.45 per 1,000 requests.</p>
+          <p class="rs-volume" data-rs-volume hidden>Sending more than 20 million a month? <a href="#volume">Talk to us about volume</a></p>
+          <a class="rs-cta" href="#signup">Create a free API key</a>
+          <p class="rs-sample">Sample prices in US dollars, billed monthly.</p>
+        </div>
+
+        <table class="rs-table">
+          <caption data-rs-caption>How 1,000,000 requests are billed</caption>
+          <thead>
+            <tr>
+              <th scope="col">Band and rate per 1,000</th>
+              <th scope="col">Requests</th>
+              <th scope="col">Cost</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="rs-row" data-rs-row>
+              <th scope="row"><span class="rs-band-name">First 100k</span><span class="rs-band-rate">Free</span><span class="rs-row-bar" aria-hidden="true"><i style="--rs-share: 1"></i></span></th>
+              <td data-rs-used>100,000</td>
+              <td data-rs-cost>$0</td>
+            </tr>
+            <tr class="rs-row is-current" data-rs-row>
+              <th scope="row"><span class="rs-band-name">100k to 1M</span><span class="rs-band-rate">$0.50</span><span class="rs-row-bar" aria-hidden="true"><i style="--rs-share: 1"></i></span></th>
+              <td data-rs-used>900,000</td>
+              <td data-rs-cost>$450</td>
+            </tr>
+            <tr class="rs-row is-idle" data-rs-row>
+              <th scope="row"><span class="rs-band-name">1M to 10M</span><span class="rs-band-rate">$0.40</span><span class="rs-row-bar" aria-hidden="true"><i style="--rs-share: 0"></i></span></th>
+              <td data-rs-used>0</td>
+              <td data-rs-cost>$0</td>
+            </tr>
+            <tr class="rs-row is-idle" data-rs-row>
+              <th scope="row"><span class="rs-band-name">10M to 50M</span><span class="rs-band-rate">$0.30</span><span class="rs-row-bar" aria-hidden="true"><i style="--rs-share: 0"></i></span></th>
+              <td data-rs-used>0</td>
+              <td data-rs-cost>$0</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <th scope="row">Total</th>
+              <td data-rs-n>1,000,000</td>
+              <td data-rs-sum>$450</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+      <p class="rs-sr" aria-live="polite" data-rs-live></p>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const root = document.querySelector('.rs');
+  if (!root) return;
+
+  // <calc> Pure pricing logic, kept free of the DOM so it can be tested on its own.
+  const STEPS = [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 7, 8, 9];
+  const VALUES = [];
+  [1e4, 1e5, 1e6].forEach((d) => STEPS.forEach((s) => VALUES.push(Math.round(d * s))));
+  [1, 1.2, 1.5, 2, 2.5, 3, 4, 5].forEach((s) => VALUES.push(Math.round(1e7 * s)));
+  // Rates are whole cents per 1,000 requests.
+  const BANDS = [
+    { from: 0, to: 1e5, cents: 0 },
+    { from: 1e5, to: 1e6, cents: 50 },
+    { from: 1e6, to: 1e7, cents: 40 },
+    { from: 1e7, to: 5e7, cents: 30 },
+  ];
+  const VOLUME_FROM = 2e7;
+  const bill = (n) => {
+    const rows = BANDS.map((b) => {
+      const used = Math.max(0, Math.min(n, b.to) - b.from);
+      return { used, cents: Math.round((used / 1000) * b.cents), share: used / (b.to - b.from) };
+    });
+    const cents = rows.reduce((sum, r) => sum + r.cents, 0);
+    return { rows, cents, avgCents: n ? cents / (n / 1000) : 0 };
+  };
+  // </calc>
+
+  root.setAttribute('data-js', '');
+
+  const range = root.querySelector('.rs-range');
+  const countEl = root.querySelector('[data-rs-count]');
+  const totalEl = root.querySelector('[data-rs-total]');
+  const avgEl = root.querySelector('[data-rs-avg]');
+  const volEl = root.querySelector('[data-rs-volume]');
+  const capEl = root.querySelector('[data-rs-caption]');
+  const nEl = root.querySelector('[data-rs-n]');
+  const sumEl = root.querySelector('[data-rs-sum]');
+  const live = root.querySelector('[data-rs-live]');
+  const rows = Array.from(root.querySelectorAll('[data-rs-row]'));
+  const segs = Array.from(root.querySelectorAll('[data-rs-seg]')).map((el) => {
+    const [a, b] = el.getAttribute('data-rs-seg').split(' ').map(Number);
+    return { a, b, fill: el.querySelector('.rs-seg-fill') };
+  });
+  const chips = Array.from(root.querySelectorAll('[data-rs-preset]'));
+
+  const num = new Intl.NumberFormat('en-US');
+  const words = new Intl.NumberFormat('en-US', { notation: 'compact', compactDisplay: 'long', maximumFractionDigits: 1 });
+  const money = (cents) => new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'USD',
+    minimumFractionDigits: cents % 100 === 0 ? 0 : 2,
+    maximumFractionDigits: 2,
+  }).format(cents / 100);
+  const rate = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 3 });
+
+  let liveTimer = 0;
+  const announce = (text) => {
+    window.clearTimeout(liveTimer);
+    liveTimer = window.setTimeout(() => { live.textContent = text; }, 300);
+  };
+
+  const render = (speak) => {
+    const idx = Number(range.value);
+    const n = VALUES[idx];
+    const result = bill(n);
+    const said = words.format(n) + ' requests';
+
+    countEl.textContent = num.format(n);
+    range.setAttribute('aria-valuetext', said);
+    totalEl.textContent = money(result.cents);
+    avgEl.textContent = result.cents === 0
+      ? 'Every request sits inside the free 100,000.'
+      : 'That averages ' + rate.format(result.avgCents / 100) + ' per 1,000 requests.';
+    volEl.hidden = n <= VOLUME_FROM;
+    capEl.textContent = 'How ' + num.format(n) + ' requests are billed';
+    nEl.textContent = num.format(n);
+    sumEl.textContent = money(result.cents);
+
+    let current = 0;
+    result.rows.forEach((r, i) => { if (r.used > 0) current = i; });
+    rows.forEach((row, i) => {
+      const r = result.rows[i];
+      row.querySelector('[data-rs-used]').textContent = num.format(r.used);
+      row.querySelector('[data-rs-cost]').textContent = money(r.cents);
+      row.querySelector('.rs-row-bar i').style.setProperty('--rs-share', String(r.share));
+      row.classList.toggle('is-idle', r.used === 0);
+      row.classList.toggle('is-current', i === current && r.used > 0);
+    });
+    segs.forEach((s) => {
+      const f = Math.min(1, Math.max(0, (idx - s.a) / (s.b - s.a)));
+      s.fill.style.setProperty('--rs-f', String(f));
+    });
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(Number(c.getAttribute('data-rs-preset')) === idx)));
+
+    if (speak) announce(said + ' a month: ' + money(result.cents) + ' a month.');
+  };
+
+  range.addEventListener('input', () => render(true));
+  chips.forEach((c) => c.addEventListener('click', () => {
+    range.value = c.getAttribute('data-rs-preset');
+    render(true);
+  }));
+  render(false);
+})();
+</script>
+</body>
+</html>

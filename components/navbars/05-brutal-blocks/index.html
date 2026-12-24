@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brutal Blocks navbar for RAW, an independent zine press</title>
+<meta name="description" content="A brutalist navbar of big bordered cells: each link is a block that inverts and lifts off a hard pink shadow, with a full-screen stacked menu on mobile.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@500..900&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · navbar · custom · component scope · nav: a row of oversized bordered cells, one per link, wordmark block first · footer: none · signature: every link is a slab that snaps up off a hard pink shadow, and on phones the same slabs stack into a full-screen wall of giant words */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4 · weakest: E, one list serves both the row and the full-screen menu, so the overlay is gated on [data-js], traps focus, locks scroll and closes itself when the row comes back at 1100px */
+:root {
+  --bb-paper: oklch(98.5% 0.005 350);
+  --bb-ink: oklch(15% 0.006 350);
+  --bb-pink: oklch(69% 0.24 352);
+  --bb-grey: oklch(91% 0.006 350);
+  --bb-muted: oklch(42% 0.008 350);
+  --bb-font: "Darker Grotesque", "Arial Narrow", Arial, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+html { scroll-padding-top: 104px; }
+@media (min-width: 1100px) { html { scroll-padding-top: 144px; } }
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--bb-paper);
+  color: var(--bb-ink);
+  font-family: var(--bb-font);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Navbar */
+.bb {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--bb-paper);
+  color: var(--bb-ink);
+  font-family: var(--bb-font);
+  border-bottom: 4px solid var(--bb-ink);
+}
+.bb *, .bb *::before, .bb *::after { box-sizing: border-box; }
+.bb :where(ul) { margin: 0; padding: 0; list-style: none; }
+.bb :where(a) { color: inherit; text-decoration: none; }
+
+.bb-skip {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 10;
+  padding: 12px 16px;
+  background: var(--bb-pink);
+  color: var(--bb-ink);
+  border: 4px solid var(--bb-ink);
+  font-size: 1.25rem;
+  font-weight: 800;
+  white-space: nowrap;
+  transform: translateY(-200%);
+}
+.bb-skip:focus-visible { transform: none; outline: none; }
+
+.bb-row {
+  position: relative;
+  z-index: 2;
+  max-width: 1600px;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  border-top: 4px solid var(--bb-ink);
+}
+
+/* Wordmark block */
+.bb-brand, .bb-tag, .bb-toggle { position: relative; z-index: 2; }
+.bb-brand {
+  display: flex;
+  align-items: flex-end;
+  min-height: 72px;
+  padding: 0 16px 8px;
+  background: var(--bb-ink);
+  color: var(--bb-paper);
+  font-size: 3.5rem;
+  font-weight: 900;
+  line-height: 0.8;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.bb-brand:focus-visible { outline: 4px solid var(--bb-pink); outline-offset: -10px; }
+
+.bb-tag {
+  display: none;
+  margin: 0;
+  align-items: flex-end;
+  padding: 0 16px 12px;
+  border-left: 4px solid var(--bb-ink);
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Menu cell (exists only once the script runs) */
+.bb-toggle {
+  display: none;
+  grid-column: 3;
+  align-items: flex-end;
+  justify-content: flex-start;
+  gap: 12px;
+  min-width: 132px;
+  min-height: 72px;
+  margin: 0;
+  padding: 0 16px 12px;
+  border: 0;
+  border-left: 4px solid var(--bb-ink);
+  border-radius: 0;
+  background: var(--bb-paper);
+  color: var(--bb-ink);
+  font: inherit;
+  font-size: 2rem;
+  font-weight: 900;
+  line-height: 0.8;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.bb-toggle-bars {
+  display: grid;
+  gap: 4px;
+  width: 24px;
+  margin-bottom: 4px;
+}
+.bb-toggle-bars span { display: block; height: 4px; background: currentColor; transition: transform 120ms steps(2, jump-none); }
+.bb-toggle:hover, .bb-toggle[aria-expanded="true"] { background: var(--bb-ink); color: var(--bb-paper); }
+.bb-toggle:focus-visible { outline: 4px solid var(--bb-pink); outline-offset: -10px; }
+.bb-toggle:active { transform: translate(2px, 2px); }
+.bb-toggle:disabled { opacity: 0.5; cursor: not-allowed; }
+.bb-toggle[aria-expanded="true"] .bb-toggle-bars span:first-child { transform: translateY(8px) rotate(45deg); }
+.bb-toggle[aria-expanded="true"] .bb-toggle-bars span:nth-child(2) { transform: scaleX(0); }
+.bb-toggle[aria-expanded="true"] .bb-toggle-bars span:last-child { transform: translateY(-8px) rotate(-45deg); }
+.bb[data-js] .bb-toggle { display: inline-flex; }
+
+/* The link cells */
+.bb-nav { grid-column: 1 / -1; min-width: 0; }
+.bb-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 4px solid var(--bb-ink);
+}
+.bb-list li { position: relative; min-width: 0; border-bottom: 4px solid var(--bb-ink); }
+.bb-list li:nth-child(odd) { border-right: 4px solid var(--bb-ink); }
+.bb-list li:last-child { grid-column: 1 / -1; border-right: 0; border-bottom: 0; }
+.bb-list li:hover, .bb-list li:focus-within { z-index: 3; }
+
+.bb-link {
+  position: relative;
+  display: block;
+  min-height: 80px;
+  height: 100%;
+  background: var(--bb-pink);
+}
+.bb-link[aria-current="page"] { background: var(--bb-ink); }
+.bb-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 8px 12px 12px;
+  background: var(--bb-paper);
+  color: var(--bb-ink);
+}
+.bb-num { font-size: 1rem; font-weight: 700; line-height: 1; }
+.bb-label {
+  min-width: 0;
+  font-size: 2rem;
+  font-weight: 900;
+  line-height: 0.8;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.bb-link[aria-current="page"] .bb-face { background: var(--bb-pink); }
+.bb-link:hover .bb-face,
+.bb-link:focus-visible .bb-face {
+  background: var(--bb-ink);
+  color: var(--bb-paper);
+  transform: translate(-4px, -4px);
+}
+.bb-link[aria-current="page"]:hover .bb-face,
+.bb-link[aria-current="page"]:focus-visible .bb-face {
+  background: var(--bb-pink);
+  color: var(--bb-ink);
+}
+.bb-link:focus-visible { outline: none; }
+.bb-link:focus-visible .bb-face { outline: 4px solid var(--bb-pink); outline-offset: -12px; }
+.bb-link[aria-current="page"]:focus-visible .bb-face { outline-color: var(--bb-ink); }
+.bb-link:active .bb-face { transform: none; }
+
+/* Tablet: the tagline earns its own cell */
+@media (min-width: 600px) {
+  .bb-row { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .bb-brand { min-height: 88px; font-size: 4.5rem; padding: 0 20px 12px; }
+  .bb-tag { display: flex; }
+  .bb-toggle { min-height: 88px; min-width: 168px; font-size: 2.5rem; padding: 0 20px 12px; }
+  .bb-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .bb-list li, .bb-list li:nth-child(odd) { border-right: 4px solid var(--bb-ink); }
+  .bb-list li:nth-child(3n), .bb-list li:last-child { border-right: 0; }
+  .bb-list li:nth-child(n+4) { border-bottom: 0; }
+  .bb-list li:last-child { grid-column: auto / span 2; }
+  .bb-link { min-height: 96px; }
+  .bb-label { font-size: 2.5rem; }
+}
+
+/* Mobile and tablet, scripted: the list becomes a full-screen wall */
+@media (max-width: 1099px) {
+  .bb[data-js] .bb-list {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(5, minmax(88px, 1fr));
+    padding-top: 76px;
+    border-top: 0;
+    background: var(--bb-ink);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 160ms steps(2, jump-none), visibility 0s linear 160ms;
+  }
+  .bb[data-js] .bb-list.is-open { visibility: visible; opacity: 1; transition: opacity 160ms steps(2, jump-none), visibility 0s; }
+  .bb[data-js] .bb-list li,
+  .bb[data-js] .bb-list li:nth-child(odd),
+  .bb[data-js] .bb-list li:nth-child(n+4),
+  .bb[data-js] .bb-list li:last-child {
+    grid-column: 1;
+    border-right: 0;
+    border-bottom: 4px solid var(--bb-ink);
+    transform: translateX(-32px);
+    transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .bb[data-js] .bb-list.is-open li { transform: none; }
+  .bb[data-js] .bb-list.is-open li:nth-child(2) { transition-delay: 40ms; }
+  .bb[data-js] .bb-list.is-open li:nth-child(3) { transition-delay: 80ms; }
+  .bb[data-js] .bb-list.is-open li:nth-child(4) { transition-delay: 120ms; }
+  .bb[data-js] .bb-list.is-open li:nth-child(5) { transition-delay: 160ms; }
+  .bb[data-js] .bb-list .bb-face { flex-direction: row-reverse; align-items: flex-end; padding: 8px 16px 12px; }
+  .bb[data-js] .bb-list .bb-label { font-size: clamp(3.5rem, 17vw, 8.5rem); line-height: 0.72; letter-spacing: -0.02em; }
+  .bb[data-js] .bb-list .bb-num { font-size: 1.25rem; }
+}
+@media (min-width: 600px) and (max-width: 1099px) {
+  .bb[data-js] .bb-list { padding-top: 92px; }
+  .bb[data-js] .bb-list .bb-face { padding: 12px 24px 16px; }
+}
+
+/* Desktop: one row of slabs */
+@media (min-width: 1100px) {
+  .bb-row { grid-template-columns: minmax(max-content, 15%) minmax(0, 1fr); }
+  .bb-brand { min-width: 200px; min-height: 120px; font-size: 6rem; padding: 0 20px 12px; }
+  .bb-tag, .bb[data-js] .bb-toggle { display: none; }
+  .bb-nav { grid-column: 2; }
+  .bb-list {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr) minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr);
+    height: 100%;
+    border-top: 0;
+  }
+  .bb-list li,
+  .bb-list li:nth-child(odd),
+  .bb-list li:nth-child(3n),
+  .bb-list li:nth-child(n+4),
+  .bb-list li:last-child {
+    grid-column: auto;
+    border-right: 0;
+    border-bottom: 0;
+    border-left: 4px solid var(--bb-ink);
+  }
+  .bb-link { min-height: 120px; }
+  .bb-face { padding: 12px 16px 16px; }
+  .bb-label { font-size: clamp(2rem, 0.5rem + 2.2vw, 3.5rem); }
+}
+@media (min-width: 1608px) {
+  .bb-row { border-inline: 4px solid var(--bb-ink); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bb-toggle-bars span,
+  .bb[data-js] .bb-list,
+  .bb[data-js] .bb-list.is-open,
+  .bb[data-js] .bb-list li,
+  .bb[data-js] .bb-list li:nth-child(odd),
+  .bb[data-js] .bb-list li:nth-child(n+4),
+  .bb[data-js] .bb-list li:last-child { transition: none; }
+  .bb[data-js] .bb-list li,
+  .bb[data-js] .bb-list li:nth-child(odd),
+  .bb[data-js] .bb-list li:nth-child(n+4),
+  .bb[data-js] .bb-list li:last-child { transform: none; }
+  .bb-toggle:active { transform: none; }
+}
+
+/* sample page: start. It stands in for your own page; delete up to "sample page: end". */
+.demo-page { width: 100%; box-sizing: border-box; }
+.demo-page *, .demo-page *::after { box-sizing: border-box; }
+.demo-page:focus { outline: none; }
+.demo-page :where(h1, h2, p, ul, figure, table) { margin: 0; padding: 0; list-style: none; min-width: 0; }
+.demo-page :where(h1, h2) { overflow-wrap: break-word; text-wrap: balance; }
+.demo-page :where(img) { display: block; width: 100%; object-fit: cover; }
+.demo-page :where(a) { color: inherit; text-underline-offset: 4px; }
+.demo-page :where(a, button, [tabindex="0"]):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.demo-page { max-width: 1600px; margin-inline: auto; padding: 32px 16px 64px; }
+@media (min-width: 768px) { .demo-page { padding: 40px 32px 96px; } }
+.demo-page h1 { font-size: clamp(3.5rem, 0.8rem + 11.5vw, 12rem); font-weight: 900; line-height: 0.78; letter-spacing: -0.045em; }
+.demo-issues { display: grid; gap: 32px 24px; margin-top: 40px; }
+.demo-issues img { aspect-ratio: 4 / 5; border: 4px solid var(--bb-ink); }
+.demo-issues h2 { margin-top: 12px; font-size: 1.875rem; font-weight: 800; line-height: 1; }
+.demo-issues p { color: var(--bb-muted); font-size: 1.25rem; font-weight: 600; }
+.demo-call { display: grid; gap: 16px; margin-top: 48px; padding: 24px; background: var(--bb-pink); }
+.demo-call p { font-size: clamp(1.75rem, 1.2rem + 2vw, 3rem); font-weight: 800; line-height: 0.95; }
+@media (min-width: 768px) {
+  .demo-issues { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .demo-call { padding: 40px; }
+}
+.demo-credit { margin-top: 48px; font-size: 0.9375rem; line-height: 1.6; }
+/* sample page: end */
+</style>
+</head>
+<body>
+<header class="bb">
+  <a class="bb-skip" href="#main">Skip to content</a>
+  <div class="bb-row">
+    <a class="bb-brand" href="#home">RAW</a>
+    <p class="bb-tag">Independent zine press</p>
+    <button class="bb-toggle" type="button" aria-expanded="false" aria-controls="bb-list">
+      <span class="bb-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span class="bb-toggle-text">Menu</span>
+    </button>
+    <nav class="bb-nav" aria-label="Main">
+      <ul class="bb-list" id="bb-list">
+        <li><a class="bb-link" href="#zines" aria-current="page"><span class="bb-face"><span class="bb-num">01</span><span class="bb-label">Zines</span></span></a></li>
+        <li><a class="bb-link" href="#shop"><span class="bb-face"><span class="bb-num">02</span><span class="bb-label">Shop</span></span></a></li>
+        <li><a class="bb-link" href="#open-calls"><span class="bb-face"><span class="bb-num">03</span><span class="bb-label">Open calls</span></span></a></li>
+        <li><a class="bb-link" href="#events"><span class="bb-face"><span class="bb-num">04</span><span class="bb-label">Events</span></span></a></li>
+        <li><a class="bb-link" href="#about"><span class="bb-face"><span class="bb-num">05</span><span class="bb-label">About</span></span></a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- sample page: start. Everything up to "sample page: end" stands in for your own page; delete it, and the matching block in the CSS. -->
+<main class="demo-page" id="main" tabindex="-1">
+  <h1>Made on a photocopier.</h1>
+  <ul class="demo-issues">
+    <li><img src="https://images.unsplash.com/photo-1456456496250-d5e7c0a9b44d?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="Hands pulling a squeegee across a wooden screen printing frame by a window" style="object-position: 50% 55%"><h2>Wet ink</h2><p>24 pages, £4</p></li>
+    <li><img src="https://images.unsplash.com/photo-1794688861159-f5393f0702c4?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="Torn pink posters with bold black type on a rough beige wall" style="object-position: 65% 55%"><h2>Paste-up</h2><p>32 pages, £5</p></li>
+    <li><img src="https://images.unsplash.com/photo-1778690142874-af0794fc5470?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="Hand peeling a plate off a bold black ink print on white paper" style="object-position: 55% 45%"><h2>Heavy roller</h2><p>16 pages, £3</p></li>
+  </ul>
+  <div class="demo-call"><p>Got something to print? Bring it on Thursday. We have the staples.</p></div>
+  <p class="demo-credit">Sample zines and prices. Photos on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a> by <a href="https://unsplash.com/@emarts?utm_source=component_library&amp;utm_medium=referral">emarts emarts</a>, <a href="https://unsplash.com/@safolka?utm_source=component_library&amp;utm_medium=referral">olga safronova</a> and <a href="https://unsplash.com/@filippocastegnaro?utm_source=component_library&amp;utm_medium=referral">Filippo Castegnaro</a>.</p>
+</main>
+<!-- sample page: end -->
+
+<script>
+(() => {
+  const root = document.querySelector('.bb');
+  if (!root) return;
+  const toggle = root.querySelector('.bb-toggle');
+  const label = root.querySelector('.bb-toggle-text');
+  const list = root.querySelector('.bb-list');
+  const desktop = window.matchMedia('(min-width: 1100px)');
+  let isOpen = false;
+
+  root.setAttribute('data-js', '');
+
+  const focusables = () => [root.querySelector('.bb-brand'), toggle, ...list.querySelectorAll('a')];
+
+  const open = () => {
+    if (isOpen) return;
+    isOpen = true;
+    list.classList.add('is-open');
+    toggle.setAttribute('aria-expanded', 'true');
+    label.textContent = 'Close';
+    document.documentElement.style.overflow = 'hidden';
+    const first = list.querySelector('a');
+    if (first) first.focus({ preventScroll: true });
+  };
+
+  const close = (returnFocus) => {
+    if (!isOpen) return;
+    isOpen = false;
+    list.classList.remove('is-open');
+    toggle.setAttribute('aria-expanded', 'false');
+    label.textContent = 'Menu';
+    document.documentElement.style.overflow = '';
+    if (returnFocus) toggle.focus({ preventScroll: true });
+  };
+
+  toggle.addEventListener('click', () => (isOpen ? close(true) : open()));
+
+  list.addEventListener('click', (event) => {
+    if (event.target.closest('a')) close(false);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (!isOpen) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      close(true);
+      return;
+    }
+    if (event.key !== 'Tab') return;
+    const items = focusables();
+    const first = items[0];
+    const last = items[items.length - 1];
+    const current = document.activeElement;
+    if (!items.includes(current)) {
+      event.preventDefault();
+      first.focus();
+    } else if (event.shiftKey && current === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && current === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+
+  const onBreakpoint = () => { if (desktop.matches) close(false); };
+  if (typeof desktop.addEventListener === 'function') desktop.addEventListener('change', onBreakpoint);
+  else if (typeof desktop.addListener === 'function') desktop.addListener(onBreakpoint);
+})();
+</script>
+</body>
+</html>

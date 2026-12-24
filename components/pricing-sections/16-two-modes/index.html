@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two Modes pricing for Inkwell</title>
+<meta name="description" content="A writing app's pricing that flips between Personal, warm yellow with one plan, and Business, deep navy with two team plans, from one big switch.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400..900&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · pricing · custom · component scope · signature: one oversized Personal or Business switch that crossfades the whole section from warm yellow to deep navy and slides in a different set of plans */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V5 · weakest: E, the business side carries more rows than the personal side; both sides keep one giant price as the anchor so the flip still reads as one design */
+:root {
+  --tm-yellow: oklch(88% 0.15 90);
+  --tm-ink: oklch(21% 0.03 70);
+  --tm-ink-soft: oklch(36% 0.04 70);
+  --tm-sheet: oklch(98.5% 0.012 95);
+  --tm-sheet-rule: oklch(86% 0.05 90);
+  --tm-navy: oklch(26% 0.075 262);
+  --tm-navy-raise: oklch(32% 0.08 262);
+  --tm-paper: oklch(97.5% 0.008 90);
+  --tm-paper-soft: oklch(84% 0.025 262);
+  --tm-shadow: oklch(21% 0.03 70 / 0.18);
+  --tm-font: "Epilogue", "Segoe UI", system-ui, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--tm-paper);
+  color: var(--tm-ink);
+  font-family: var(--tm-font);
+  -webkit-font-smoothing: antialiased;
+}
+main { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+
+/* Section and its two colour layers */
+.tm {
+  --tm-fg: var(--tm-ink);
+  --tm-fg-soft: var(--tm-ink-soft);
+  --tm-bgc: var(--tm-yellow);
+  position: relative;
+  isolation: isolate;
+  padding: 56px 16px;
+  color: var(--tm-fg);
+  font-family: var(--tm-font);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.tm[data-mode="business"] {
+  --tm-fg: var(--tm-paper);
+  --tm-fg-soft: var(--tm-paper-soft);
+  --tm-bgc: var(--tm-navy);
+}
+.tm *, .tm *::before, .tm *::after { box-sizing: border-box; }
+.tm :where(h2, h3, p, ul, fieldset) { margin: 0; }
+.tm :where(ul) { padding: 0; list-style: none; }
+.tm :where(a) { color: inherit; }
+.tm h2 { text-wrap: balance; }
+.tm :focus-visible { outline: 3px solid var(--tm-fg); outline-offset: 3px; }
+
+.tm-bg { position: absolute; inset: 0; z-index: -1; }
+.tm-bg span { position: absolute; inset: 0; transition: opacity 420ms ease; }
+.tm-bg-personal { background: var(--tm-yellow); }
+.tm-bg-business { background: var(--tm-navy); opacity: 0; }
+.tm[data-mode="business"] .tm-bg-business { opacity: 1; }
+
+.tm-wrap { max-width: 1200px; margin-inline: auto; display: grid; gap: 40px; }
+
+.tm-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px 48px;
+}
+.tm-title {
+  flex: 1 1 0;
+  min-width: min(100%, 12ch);
+  font-size: clamp(2.75rem, 6.4vw, 5.5rem);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  overflow-wrap: break-word;
+}
+
+/* The switch: native radios inside a big pill */
+.tm-switch { position: relative; min-width: 0; padding: 0; border: 0; }
+.tm:not([data-js]) .tm-switch { display: none; }
+.tm-switch legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.tm-pill {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: min(400px, 100%);
+  padding: 4px;
+  border: 2px solid var(--tm-fg);
+  border-radius: 999px;
+}
+/* The thumb carries a second copy of the labels in the background colour and
+   counter-slides it, so the label under the thumb always reads, mid-slide too. */
+.tm-thumb {
+  position: absolute;
+  z-index: 2;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc(50% - 4px);
+  border-radius: 999px;
+  background: var(--tm-fg);
+  overflow: hidden;
+  pointer-events: none;
+  transition: transform 320ms cubic-bezier(0.5, 0, 0.2, 1.2);
+}
+.tm-thumb-track {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 200%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  color: var(--tm-bgc);
+  transition: transform 320ms cubic-bezier(0.5, 0, 0.2, 1.2);
+}
+.tm[data-pick="business"] .tm-thumb { transform: translateX(100%); }
+.tm[data-pick="business"] .tm-thumb-track { transform: translateX(-50%); }
+.tm-side { position: relative; display: block; cursor: pointer; }
+.tm-side input { position: absolute; z-index: 3; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.tm-lab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 0 24px;
+  border-radius: 999px;
+  font-size: 1.25rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.tm-side input:not(:checked) + .tm-lab:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.tm-pill:has(input:focus-visible) { outline: 3px solid var(--tm-fg); outline-offset: 4px; }
+.tm-side input:disabled + .tm-lab { opacity: 0.5; cursor: not-allowed; }
+
+/* Swap motion: content leaves, colours flip, new content slides in */
+.tm-swap { transition: opacity 180ms ease, transform 240ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+.tm[data-js][data-phase="out"] .tm-swap { opacity: 0; transform: translateX(calc(var(--tm-dir, 1) * -24px)); }
+.tm[data-js][data-phase="in"] .tm-swap { opacity: 0; transform: translateX(calc(var(--tm-dir, 1) * 32px)); transition: none; }
+.tm-panel[hidden] { display: none; }
+
+.tm-name { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; }
+.tm-for { max-width: 40ch; color: var(--tm-fg-soft); }
+.tm-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.tm-amount { font-weight: 900; line-height: 0.9; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
+.tm-unit { font-size: 1.125rem; font-weight: 600; }
+.tm-calc { color: var(--tm-fg-soft); }
+.tm-calc strong { color: var(--tm-fg); }
+
+.tm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  min-height: 52px;
+  padding: 0 28px;
+  border: 2px solid var(--tm-fg);
+  border-radius: 999px;
+  color: var(--tm-fg);
+  font-size: 1.0625rem;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.tm-btn:hover { text-decoration: underline; text-underline-offset: 4px; }
+.tm-btn:active { transform: translateY(2px); }
+.tm-btn-solid { background: var(--tm-fg); color: var(--tm-bgc); }
+
+/* Personal: one plan, a big price and a ruled sheet */
+.tm-personal { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 48px 64px; }
+.tm-personal .tm-plan { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.tm-personal .tm-amount { font-size: clamp(6rem, 15vw, 11rem); }
+.tm-sheet {
+  padding: 32px 32px 40px 64px;
+  border-radius: 4px;
+  background:
+    linear-gradient(90deg, transparent 47px, var(--tm-sheet-rule) 47px 49px, transparent 49px),
+    repeating-linear-gradient(180deg, transparent 0 39px, var(--tm-sheet-rule) 39px 40px) 0 32px,
+    var(--tm-sheet);
+  color: var(--tm-ink);
+  box-shadow: 0 24px 40px -24px var(--tm-shadow);
+  transform: rotate(-2deg);
+  transition: transform 240ms ease;
+}
+.tm-sheet:hover { transform: rotate(0deg); }
+.tm-sheet h3 { font-size: 1.25rem; font-weight: 800; line-height: 40px; }
+.tm-sheet li { font-size: 1.125rem; line-height: 40px; }
+
+/* Business: two plans that differ in weight */
+.tm-business { display: grid; gap: 24px; }
+.tm-alt-title { font-size: clamp(2.25rem, 5vw, 3.5rem); font-weight: 900; letter-spacing: -0.04em; line-height: 1; }
+.tm[data-js] .tm-alt-title { display: none; }
+.tm-duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: stretch; gap: 24px; }
+.tm-biz { display: flex; flex-direction: column; gap: 16px; min-width: 0; padding: 32px; border-radius: 24px; }
+.tm-team { border: 2px solid var(--tm-fg); }
+.tm-company { --tm-fg: var(--tm-navy); --tm-fg-soft: var(--tm-navy-raise); --tm-bgc: var(--tm-paper); background: var(--tm-paper); color: var(--tm-navy); }
+.tm-biz .tm-amount { font-size: clamp(3.5rem, 5.5vw, 5rem); }
+.tm-feats { display: grid; gap: 8px; margin-top: 8px; padding-top: 16px; border-top: 1px solid currentColor; }
+.tm-feats li { position: relative; padding-left: 28px; }
+.tm-feats li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 16px;
+  height: 3px;
+  border-radius: 2px;
+  background: currentColor;
+}
+
+.tm-sample { color: var(--tm-fg-soft); font-size: 0.9375rem; }
+
+.tm-sr {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+/* Without scripting both sets show, the business set on its own navy band */
+.tm:not([data-js]) .tm-business {
+  margin-inline: -16px;
+  padding: 48px 16px;
+  border-radius: 24px;
+  background: var(--tm-navy);
+  color: var(--tm-paper);
+  --tm-fg: var(--tm-paper);
+  --tm-fg-soft: var(--tm-paper-soft);
+  --tm-bgc: var(--tm-navy);
+}
+
+@media (max-width: 899px) {
+  .tm-personal { grid-template-columns: minmax(0, 1fr); }
+  .tm-sheet { margin-inline: 8px; }
+  .tm-duo { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 599px) {
+  .tm { padding: 48px 16px; }
+  .tm-wrap { gap: 32px; }
+  .tm-pill { width: 100%; }
+  .tm-lab { min-height: 52px; padding: 0 12px; font-size: 1.125rem; }
+  .tm-sheet { padding: 24px 20px 32px 48px; background:
+    linear-gradient(90deg, transparent 31px, var(--tm-sheet-rule) 31px 33px, transparent 33px),
+    repeating-linear-gradient(180deg, transparent 0 39px, var(--tm-sheet-rule) 39px 40px) 0 24px,
+    var(--tm-sheet); }
+  .tm-sheet li { font-size: 1rem; }
+  .tm-biz { padding: 24px 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tm-bg span, .tm-thumb, .tm-thumb-track, .tm-swap, .tm-sheet { transition: none; }
+  .tm[data-phase] .tm-swap { transform: none; }
+  .tm-btn:active { transform: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="tm" data-mode="personal" data-pick="personal" aria-labelledby="tm-title">
+    <div class="tm-bg" aria-hidden="true"><span class="tm-bg-personal"></span><span class="tm-bg-business"></span></div>
+    <div class="tm-wrap">
+      <div class="tm-top">
+        <h2 class="tm-title tm-swap" id="tm-title">Write for yourself</h2>
+        <fieldset class="tm-switch">
+          <legend>Show plans for</legend>
+          <div class="tm-pill">
+            <label class="tm-side"><input type="radio" name="tm-mode" value="personal" checked><span class="tm-lab">Personal</span></label>
+            <label class="tm-side"><input type="radio" name="tm-mode" value="business"><span class="tm-lab">Business</span></label>
+            <span class="tm-thumb" aria-hidden="true"><span class="tm-thumb-track"><span class="tm-lab">Personal</span><span class="tm-lab">Business</span></span></span>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="tm-panel tm-personal tm-swap" data-tm-panel="personal">
+        <div class="tm-plan">
+          <h3 class="tm-name">Inkwell Personal</h3>
+          <p class="tm-for">For journals, drafts and the novel you keep promising yourself.</p>
+          <p class="tm-price"><span class="tm-amount" data-tm-price="personal">$6</span><span class="tm-unit">a month</span></p>
+          <p class="tm-calc" data-tm-calc="personal">Or $60 for a whole year, which saves <strong>$12</strong>.</p>
+          <a class="tm-btn tm-btn-solid" href="#personal-trial">Start writing free for 14 days</a>
+        </div>
+        <div class="tm-sheet">
+          <h3>What you get</h3>
+          <ul>
+            <li>Unlimited drafts and notebooks</li>
+            <li>Focus mode for one line at a time</li>
+            <li>Sync on phone, tablet and laptop</li>
+            <li>Export to Markdown, PDF or Word</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tm-panel tm-business tm-swap" data-tm-panel="business">
+        <h3 class="tm-alt-title">Write as a team</h3>
+        <div class="tm-duo">
+          <article class="tm-biz tm-team" aria-labelledby="tm-team">
+            <h3 class="tm-name" id="tm-team">Team</h3>
+            <p class="tm-for">For editorial and content teams of 3 to 50 writers.</p>
+            <p class="tm-price"><span class="tm-amount" data-tm-price="team">$10</span><span class="tm-unit">per writer a month</span></p>
+            <p class="tm-calc" data-tm-calc="team">From <strong>$30 a month</strong> for the minimum of 3 writers.</p>
+            <a class="tm-btn" href="#team-trial">Start a team trial</a>
+            <ul class="tm-feats">
+              <li>Shared folders and comments</li>
+              <li>One house style guide</li>
+              <li>Admin console for seats</li>
+            </ul>
+          </article>
+          <article class="tm-biz tm-company" aria-labelledby="tm-company">
+            <h3 class="tm-name" id="tm-company">Company</h3>
+            <p class="tm-for">Recommended once you need single sign-on or more than 50 writers.</p>
+            <p class="tm-price"><span class="tm-amount" data-tm-price="company">$18</span><span class="tm-unit">per writer a month</span></p>
+            <p class="tm-calc" data-tm-calc="company">From <strong>$180 a month</strong> for the minimum of 10 writers.</p>
+            <a class="tm-btn tm-btn-solid" href="#company">Choose Company</a>
+            <ul class="tm-feats">
+              <li>Everything in Team</li>
+              <li>Single sign-on with SAML</li>
+              <li>Audit log and data export</li>
+              <li>Invoice billing</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+
+      <p class="tm-sample">Sample prices in US dollars.</p>
+    </div>
+    <p class="tm-sr" aria-live="polite" data-tm-live></p>
+  </section>
+</main>
+
+<script>
+(() => {
+  const root = document.querySelector('.tm');
+  if (!root) return;
+
+  // <calc> Sample prices in whole US dollars.
+  const PLANS = {
+    personal: { month: 6, year: 60 },
+    team: { seat: 10, minSeats: 3 },
+    company: { seat: 18, minSeats: 10 },
+  };
+  const personalSaving = () => PLANS.personal.month * 12 - PLANS.personal.year;
+  const minimumMonthly = (id) => PLANS[id].seat * PLANS[id].minSeats;
+  // </calc>
+
+  root.setAttribute('data-js', '');
+
+  const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+  const title = root.querySelector('#tm-title');
+  const live = root.querySelector('[data-tm-live]');
+  const panels = {
+    personal: root.querySelector('[data-tm-panel="personal"]'),
+    business: root.querySelector('[data-tm-panel="business"]'),
+  };
+  const TITLES = { personal: 'Write for yourself', business: 'Write as a team' };
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const q = (sel) => root.querySelector(sel);
+
+  // Every figure comes from PLANS
+  q('[data-tm-price="personal"]').textContent = usd.format(PLANS.personal.month);
+  q('[data-tm-price="team"]').textContent = usd.format(PLANS.team.seat);
+  q('[data-tm-price="company"]').textContent = usd.format(PLANS.company.seat);
+  const calcLine = (el, parts) => {
+    el.textContent = '';
+    parts.forEach((p) => {
+      if (typeof p === 'string') { el.append(p); return; }
+      const s = document.createElement('strong');
+      s.textContent = p.strong;
+      el.append(s);
+    });
+  };
+  calcLine(q('[data-tm-calc="personal"]'), ['Or ' + usd.format(PLANS.personal.year) + ' for a whole year, which saves ', { strong: usd.format(personalSaving()) }, '.']);
+  ['team', 'company'].forEach((id) => {
+    calcLine(q('[data-tm-calc="' + id + '"]'), ['From ', { strong: usd.format(minimumMonthly(id)) + ' a month' }, ' for the minimum of ' + PLANS[id].minSeats + ' writers.']);
+  });
+
+  const SAY = {
+    personal: 'Personal plan shown: ' + usd.format(PLANS.personal.month) + ' a month, or ' + usd.format(PLANS.personal.year) + ' a year.',
+    business: 'Business plans shown: Team ' + usd.format(PLANS.team.seat) + ' and Company ' + usd.format(PLANS.company.seat) + ' per writer a month.',
+  };
+
+  const show = (mode) => {
+    root.setAttribute('data-mode', mode);
+    root.setAttribute('data-pick', mode);
+    title.textContent = TITLES[mode];
+    panels.personal.hidden = mode !== 'personal';
+    panels.business.hidden = mode !== 'business';
+  };
+
+  let t1 = 0;
+  let t2 = 0;
+  let liveTimer = 0;
+  const go = (mode) => {
+    window.clearTimeout(t1);
+    window.cancelAnimationFrame(t2);
+    root.setAttribute('data-pick', mode);
+    root.style.setProperty('--tm-dir', mode === 'business' ? '1' : '-1');
+    window.clearTimeout(liveTimer);
+    liveTimer = window.setTimeout(() => { live.textContent = SAY[mode]; }, 300);
+    if (reduce.matches) {
+      root.removeAttribute('data-phase');
+      show(mode);
+      return;
+    }
+    root.setAttribute('data-phase', 'out');
+    t1 = window.setTimeout(() => {
+      show(mode);
+      root.setAttribute('data-phase', 'in');
+      void root.offsetWidth;
+      t2 = window.requestAnimationFrame(() => root.removeAttribute('data-phase'));
+    }, 180);
+  };
+
+  root.querySelectorAll('input[name="tm-mode"]').forEach((r) => {
+    r.addEventListener('change', () => { if (r.checked) go(r.value); });
+  });
+
+  const start = root.querySelector('input[name="tm-mode"]:checked');
+  show(start ? start.value : 'personal');
+})();
+</script>
+</body>
+</html>

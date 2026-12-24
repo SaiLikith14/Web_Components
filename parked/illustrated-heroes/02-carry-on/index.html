@@ -1,0 +1,1156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carry On hero for Hopsack luggage</title>
+<meta name="description" content="A luggage hero: pack an open cabin suitcase with illustrated essentials, watch the litres add up on the baggage tag, then try to close the lid.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · hero · custom · component scope · signature: an open suitcase you really pack, whose litre meter is the barcode printed on its own baggage tag, one bar per litre */
+/* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V5 · weakest: E, many items compete for the eye; the packed block stays calm on navy and the loose items sit along the edges */
+:root {
+  --co-lemon: oklch(88% 0.17 97);
+  --co-lemon-lit: oklch(92.5% 0.145 100);
+  --co-lemon-deep: oklch(83.5% 0.168 92);
+  --co-floor-line: oklch(74% 0.145 84);
+  --co-shadow: oklch(52% 0.12 68 / 0.5);
+  --co-shadow-held: oklch(24% 0.05 265 / 0.38);
+  --co-shadow-soft: oklch(52% 0.12 68 / 0.22);
+  --co-tomato: oklch(62% 0.215 31);
+  --co-tomato-lit: oklch(72% 0.18 38);
+  --co-tomato-deep: oklch(51% 0.19 29);
+  --co-tomato-dark: oklch(40% 0.15 28);
+  --co-action: oklch(52% 0.195 29);
+  --co-action-dark: oklch(38% 0.14 28);
+  --co-navy: oklch(31% 0.078 264);
+  --co-navy-lit: oklch(41% 0.088 264);
+  --co-navy-soft: oklch(52% 0.085 264);
+  --co-navy-deep: oklch(21% 0.058 265);
+  --co-cream: oklch(95.5% 0.032 92);
+  --co-cream-shade: oklch(89% 0.046 88);
+  --co-cream-deep: oklch(77% 0.056 82);
+  --co-white: oklch(99% 0.006 95);
+  --co-ink: oklch(23% 0.055 265);
+  --co-ink-soft: oklch(40% 0.05 265);
+  --co-straw: oklch(84% 0.095 82);
+  --co-straw-lit: oklch(92% 0.075 88);
+  --co-straw-deep: oklch(70% 0.1 72);
+  --co-straw-dark: oklch(56% 0.088 64);
+  --co-teal: oklch(62% 0.105 188);
+  --co-teal-lit: oklch(75% 0.1 186);
+  --co-teal-deep: oklch(47% 0.085 192);
+  --co-green: oklch(50% 0.098 158);
+  --co-green-lit: oklch(60% 0.11 156);
+  --co-green-deep: oklch(38% 0.078 160);
+  --co-denim: oklch(52% 0.092 250);
+  --co-denim-lit: oklch(64% 0.086 246);
+  --co-denim-deep: oklch(39% 0.082 254);
+  --co-stitch: oklch(78% 0.13 68);
+  --co-pink: oklch(78% 0.118 8);
+  --co-pink-lit: oklch(87% 0.076 10);
+  --co-pink-deep: oklch(62% 0.15 8);
+  --co-mint: oklch(87% 0.07 168);
+  --co-mint-deep: oklch(72% 0.085 172);
+  --co-sky: oklch(78% 0.09 232);
+  --co-steel: oklch(76% 0.014 250);
+  --co-steel-lit: oklch(93% 0.008 250);
+  --co-steel-deep: oklch(52% 0.022 252);
+  --co-black: oklch(26% 0.018 262);
+  --co-black-lit: oklch(40% 0.022 262);
+  --co-wood: oklch(63% 0.105 56);
+  --co-wood-deep: oklch(47% 0.09 50);
+  --co-font: "Bricolage Grotesque", "Trebuchet MS", "Segoe UI", sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body { background: var(--co-lemon); }
+
+.co {
+  position: relative;
+  container-type: inline-size;
+  isolation: isolate;
+  overflow: clip;
+  background: var(--co-lemon);
+  color: var(--co-ink);
+  font-family: var(--co-font);
+  font-size: 1rem;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+.co *, .co *::before, .co *::after { box-sizing: border-box; }
+.co :where(h1, p) { margin: 0; }
+.co :where(h1) { text-wrap: balance; }
+.co :where(button) { margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.co [hidden] { display: none; }
+.co :focus-visible { outline: 3px solid var(--co-ink); outline-offset: 3px; }
+.co svg { display: block; overflow: visible; }
+.co-defs { position: absolute; width: 0; height: 0; }
+
+/* Floor: painted boards with window light across them */
+.co-floor { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; }
+
+/* ---- Scene ----------------------------------------------------------------
+   Everything in the scene is placed in scene units; --u is one unit in px. */
+.co > * { --u: calc(100cqi / 460); }
+.co-scene { --case-x: -336; --case-y: 26; position: relative; width: calc(var(--u) * 460); height: calc(var(--u) * 912); }
+.co-world { position: absolute; inset: 0; transform: rotate(-1.2deg); transform-origin: 50% 40%; }
+.co-half, .co-lidwrap {
+  position: absolute;
+  top: calc(var(--case-y) * var(--u));
+  width: calc(386 * var(--u));
+  height: calc(518 * var(--u));
+}
+.co-half { left: calc((var(--case-x) + 396) * var(--u)); }
+.co-lidwrap {
+  left: calc(var(--case-x) * var(--u));
+  z-index: 1;
+  perspective: calc(1900 * var(--u));
+  perspective-origin: 100% 46%;
+  pointer-events: none;
+}
+.co-lidwrap.is-up { z-index: 5; }
+.co-half, .co-lidwrap { transition: translate 620ms cubic-bezier(0.3, 0.7, 0.15, 1); }
+.co-shade {
+  position: absolute;
+  inset: calc(14 * var(--u)) calc(-16 * var(--u)) calc(-22 * var(--u)) calc(12 * var(--u));
+  border-radius: calc(46 * var(--u));
+  background: var(--co-shadow);
+}
+.co-lidwrap .co-shade { transition: opacity 260ms; }
+.co-lidwrap.is-up .co-shade { opacity: 0; }
+.co-lid { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: calc(391 * var(--u)) 50%; }
+.co-lid > svg { position: absolute; inset: 0; width: 100%; height: 100%; backface-visibility: hidden; }
+.co-lid > .co-outer { transform: rotateY(180deg); }
+.co-lid.is-shut { transform: rotateY(180deg); }
+.co-base { position: absolute; inset: 0; width: 100%; height: 100%; }
+.co-straps { transition: opacity 200ms; }
+.co-scene.is-shut .co-straps { opacity: 0; }
+
+/* Zip */
+.co-zip { fill: none; stroke: var(--co-steel); stroke-width: 7; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.co-puller { opacity: 0; }
+.co-scene.is-zipped .co-zip { stroke-dashoffset: 0; }
+
+/* Items */
+.co-item {
+  --cx: var(--mx);
+  --cy: var(--my);
+  --rot: var(--hr, 0deg);
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  width: calc(var(--w) * 66 * var(--u));
+  height: calc(var(--h) * 66 * var(--u));
+  transform: translate(calc((var(--cx) - var(--w) * 33) * var(--u)), calc((var(--cy) - var(--h) * 33) * var(--u))) rotate(var(--rot));
+  transition: transform 460ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  border-radius: 12px;
+}
+.co-item svg { width: 100%; height: 100%; pointer-events: none; filter: drop-shadow(calc(5 * var(--u)) calc(6 * var(--u)) 0 var(--co-shadow)); }
+.co-item.is-packed {
+  --cx: calc(var(--case-x) + 396 + 28 + var(--gx) * 66);
+  --cy: calc(var(--case-y) + 28 + var(--gy) * 66);
+  --rot: var(--pr, 0deg);
+  z-index: 3;
+}
+.co-item.is-packed svg { filter: drop-shadow(calc(3 * var(--u)) calc(4 * var(--u)) 0 var(--co-navy-deep)); }
+.co-item.is-over { z-index: 4; }
+.co-item.is-loose { --cx: var(--fx); --cy: var(--fy); }
+.co-item.is-held { z-index: 7; transition: none; cursor: grabbing; }
+.co-item.is-held svg { scale: 1.07; }
+.co-item.is-held svg { filter: drop-shadow(calc(14 * var(--u)) calc(18 * var(--u)) 0 var(--co-shadow-held)); }
+.co-scene.is-shut .co-item.is-packed { visibility: hidden; }
+.co-art { display: block; width: 100%; height: 100%; }
+.co-item.is-squash .co-art { animation: co-squash 420ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+@keyframes co-squash {
+  0% { transform: scale(1.06); }
+  34% { transform: scale(1.09, 0.88); }
+  62% { transform: scale(0.965, 1.04); }
+  82% { transform: scale(1.015, 0.99); }
+  100% { transform: scale(1); }
+}
+.co-item.is-bulky .co-art { animation: co-wiggle 560ms ease-in-out 2; }
+@keyframes co-wiggle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-5deg); } 75% { transform: rotate(5deg); } }
+.co-name {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  padding: 4px 12px;
+  border-radius: 6px;
+  background: var(--co-ink);
+  color: var(--co-cream);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translate(-50%, -50%) rotate(calc(var(--rot) * -1));
+}
+.co[data-js] .co-name { visibility: hidden; }
+.co[data-js] :is(.co-item:hover, .co-item:focus-visible):not(.is-held) .co-name { visibility: visible; }
+
+/* Outline of the slot under a dragged item, and the pointer to the bulky one */
+.co-slot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  border: 2px dashed var(--co-lemon);
+  border-radius: 10px;
+  width: calc(var(--w) * 66 * var(--u));
+  height: calc(var(--h) * 66 * var(--u));
+  transform: translate(calc((var(--case-x) + 424 + var(--sx) * 66) * var(--u)), calc((var(--case-y) + 28 + var(--sy) * 66) * var(--u)));
+  pointer-events: none;
+}
+.co-point {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 6;
+  width: calc(230 * var(--u));
+  transform: translate(calc((var(--px) - 244) * var(--u)), calc((var(--py) - 150) * var(--u)));
+  pointer-events: none;
+  color: var(--co-ink);
+}
+.co-point b {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: var(--co-lemon-lit);
+  box-shadow: 3px 4px 0 var(--co-ink);
+  border: 2px solid var(--co-ink);
+  font-size: max(0.875rem, calc(16 * var(--u)));
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.co-point svg { width: calc(110 * var(--u)); margin: calc(4 * var(--u)) 0 0 calc(96 * var(--u)); }
+
+/* ---- Top row --------------------------------------------------------------- */
+.co-top { position: relative; z-index: 8; display: flex; align-items: center; justify-content: space-between; padding: 16px 20px 0; pointer-events: none; }
+.co-top > * { pointer-events: auto; }
+.co-brand { display: inline-flex; align-items: center; gap: 12px; font-size: 1.375rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+.co-brand svg { width: 30px; height: 34px; }
+.co-reset { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border-radius: 10px; font-size: 0.9375rem; font-weight: 600; white-space: nowrap; }
+.co-reset svg { width: 18px; height: 18px; }
+.co-reset:hover { background: var(--co-lemon-lit); }
+
+/* ---- Baggage tag ------------------------------------------------------------ */
+.co-tag { position: relative; z-index: 6; margin: 20px 16px 0; padding: 52px 24px 20px; transform: rotate(0.8deg); }
+.co-tag::before, .co-tag::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  clip-path: polygon(44px 0, calc(100% - 44px) 0, 100% 44px, 100% 100%, 0 100%, 0 44px);
+}
+.co-tag::before { background: var(--co-shadow); transform: translate(9px, 12px); z-index: -2; }
+.co-tag::after {
+  background:
+    linear-gradient(var(--co-tomato), var(--co-tomato)) left 0 / 9px 100% no-repeat,
+    linear-gradient(var(--co-tomato), var(--co-tomato)) right 0 / 9px 100% no-repeat,
+    repeating-linear-gradient(92deg, transparent 0 3px, oklch(from var(--co-cream-shade) l c h / 0.35) 3px 4px),
+    linear-gradient(155deg, var(--co-white), var(--co-cream) 38%, var(--co-cream-shade));
+}
+.co-eyelet { position: absolute; top: 9px; left: 50%; width: 40px; height: 40px; margin-left: -20px; }
+.co-title { font-size: min(5rem, 19.5cqi); font-weight: 800; font-stretch: 86%; line-height: 0.82; letter-spacing: -0.006em; font-variant-ligatures: none; min-width: 0; overflow-wrap: break-word; }
+.co-title span { display: block; }
+.co-lede { margin-top: 12px; max-width: 32ch; font-size: 1rem; font-weight: 500; }
+.co-meter { margin-top: 12px; }
+.co-bars { display: flex; align-items: stretch; height: 40px; }
+.co-bars i { flex: 1 1 0; margin-right: 2px; background: var(--co-cream-deep); opacity: 0.5; transform: scaleY(0.62); transform-origin: 50% 100%; transition: transform 260ms cubic-bezier(0.2, 0.7, 0.2, 1), opacity 160ms; }
+.co-bars i:nth-child(3n) { flex-grow: 2; }
+.co-bars i:nth-child(5n + 2) { flex-grow: 0.6; }
+.co-bars i.is-on { background: var(--co-ink); opacity: 1; transform: none; }
+.co-bars i.is-extra { background: var(--co-tomato); opacity: 1; transform: scaleY(1.18); }
+.co-count { display: flex; align-items: baseline; justify-content: space-between; margin-top: 8px; font-size: 0.875rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+.co-count b { font-size: 1.125rem; font-weight: 800; letter-spacing: -0.01em; }
+.co-count span { color: var(--co-ink-soft); }
+.co-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  margin-top: 12px;
+  border-radius: 12px;
+  background: var(--co-action);
+  color: var(--co-white);
+  box-shadow: inset 0 2px 0 var(--co-tomato-lit), 0 5px 0 var(--co-action-dark);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: transform 100ms;
+}
+.co .co-primary { background: var(--co-action); color: var(--co-white); }
+.co .co-primary:hover { background: var(--co-tomato-deep); }
+.co-primary:active { transform: translateY(3px); }
+.co .co-primary[aria-disabled="true"] { background: var(--co-tomato-dark); box-shadow: inset 0 2px 0 var(--co-tomato-deep), 0 5px 0 var(--co-action-dark); cursor: progress; }
+.co-primary svg { width: 22px; height: 22px; }
+.co-status { min-height: 2.8em; margin-top: 16px; font-size: 0.9375rem; font-weight: 600; line-height: 1.4; }
+.co-stub { position: relative; margin: 8px -24px 0; padding: 12px 24px 0; border-top: 2px dashed var(--co-cream-deep); }
+.co-acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.co .co-act {
+  flex: 1 1 auto;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 2px solid var(--co-ink);
+  border-radius: 10px;
+  background: var(--co-white);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.co .co-act:hover { background: var(--co-lemon-lit); }
+.co-act:active { transform: translateY(1px); }
+.co-sizes { display: flex; align-items: flex-end; justify-content: space-between; margin-top: 8px; }
+.co-size { position: relative; display: grid; justify-items: center; gap: 4px; color: var(--co-ink-soft); font-size: 0.8125rem; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1; }
+.co-size svg { width: auto; }
+.co-size .co-stamp { position: absolute; left: 50%; bottom: -9px; width: 64px; height: 64px; margin-left: -32px; color: var(--co-tomato); transform: rotate(-12deg); animation: co-stamp 260ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+@keyframes co-stamp { from { opacity: 0; transform: scale(1.8) rotate(-34deg); } }
+.co-size.is-pick { color: var(--co-ink); }
+.co-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; }
+.co-sample { max-width: 19ch; color: var(--co-ink-soft); font-size: 0.8125rem; line-height: 1.3; }
+.co-copy { min-height: 44px; font-size: 0.9375rem; font-weight: 700; white-space: nowrap; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.co-copy:hover { color: var(--co-action); }
+.co:not([data-js]) :is(.co-meter, .co-primary, .co-status, .co-acts, .co-copy, .co-reset) { display: none; }
+.co .co-string { display: none; }
+.co-string g { transition: opacity 240ms; }
+.co-string-shut, .co-scene.is-shut .co-string-open { opacity: 0; }
+.co-scene.is-shut .co-string-shut { opacity: 1; }
+
+/* ---- Tablet ------------------------------------------------------------------ */
+@container (min-width: 700px) {
+  .co > * { --u: calc(100cqi / 860); }
+  .co-scene { --case-x: 38; --case-y: 40; width: 100%; height: calc(var(--u) * 860); }
+  .co-item { --cx: var(--tx); --cy: var(--ty); touch-action: none; }
+  .co-top { padding: 24px 32px 0; }
+  .co-tag { width: min(560px, 80cqi); margin: 24px auto 0; padding: 56px 32px 24px; }
+  .co-title { font-size: 5.25rem; }
+  .co-title span { display: inline; }
+  .co-stub { margin-inline: -32px; padding-inline: 32px; }
+}
+
+/* ---- Desktop: one screen, tag on the left, case on the right ------------------ */
+@media (min-width: 1000px) {
+  .co { height: 100svh; min-height: 640px; container-type: size; }
+  .co > * { --u: max(calc(100cqi / 1360), min(calc(100cqi / 1280), calc(100cqb / 800))); }
+  .co-scene {
+    --case-x: 448;
+    --case-y: 132;
+    position: absolute;
+    top: calc(50% - 400 * var(--u));
+    left: calc(50% - 640 * var(--u));
+    width: calc(1280 * var(--u));
+    height: calc(800 * var(--u));
+  }
+  .co-world { transform-origin: 60% 50%; }
+  .co-item { --cx: var(--hx); --cy: var(--hy); }
+  .co-top { padding: 0; position: absolute; inset: calc(24 * var(--u)) max(32px, calc(50cqi - 604 * var(--u))) auto; }
+  .co-brand { font-size: max(1.375rem, calc(26 * var(--u))); }
+  .co-tag {
+    position: absolute;
+    top: calc(50cqb - 306 * var(--u));
+    left: calc(50cqi - 606 * var(--u));
+    width: calc(360 * var(--u));
+    margin: 0;
+    padding: calc(56 * var(--u)) calc(28 * var(--u)) calc(10 * var(--u));
+    transform: rotate(-1.6deg);
+  }
+  .co-title { font-size: calc(119 * var(--u)); }
+  .co-title span { display: block; }
+  .co-lede { font-size: calc(16 * var(--u)); letter-spacing: -0.01em; }
+  .co-stub { margin-inline: calc(-28 * var(--u)); padding-inline: calc(28 * var(--u)); }
+  .co .co-string { display: block; position: absolute; inset: 0; z-index: 7; width: 100%; height: 100%; pointer-events: none; }
+  .co-half.is-moved, .co-lidwrap.is-moved { translate: calc(-150 * var(--u)) 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .co *, .co *::before, .co *::after { animation: none; transition: none; }
+}
+</style>
+</head>
+<body>
+<main>
+<section class="co" aria-labelledby="co-title">
+  <svg class="co-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <pattern id="co-boards" width="420" height="148" patternUnits="userSpaceOnUse">
+        <rect width="420" height="148" fill="var(--co-lemon)"/>
+        <rect width="420" height="73" fill="var(--co-lemon-lit)" opacity=".38"/>
+        <path d="M0 73.5h420M0 147.5h420" stroke="var(--co-floor-line)" stroke-width="2" opacity=".55"/>
+        <path d="M0 75.500h420M0 1.500h420" stroke="var(--co-lemon-lit)" stroke-width="1.500"/>
+        <path d="M130 0v73M318 74v74" stroke="var(--co-floor-line)" stroke-width="2" opacity=".55"/>
+        <g fill="var(--co-floor-line)" opacity=".7"><circle cx="121" cy="14" r="2.200"/><circle cx="121" cy="60" r="2.200"/><circle cx="139" cy="14" r="2.200"/><circle cx="139" cy="60" r="2.200"/><circle cx="309" cy="88" r="2.200"/><circle cx="309" cy="134" r="2.200"/><circle cx="327" cy="88" r="2.200"/><circle cx="327" cy="134" r="2.200"/></g>
+        <path d="M20 24c60-8 70 9 100 2M180 44c70 10 120-10 210 0M30 104c80 9 160-7 250 2M340 122c30-5 50 4 74-1M210 18c40 5 70-3 130 2" fill="none" stroke="var(--co-floor-line)" stroke-width="1.300" opacity=".3"/>
+      </pattern>
+      <linearGradient id="co-shell" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--co-tomato-lit)"/><stop offset=".35" style="stop-color:var(--co-tomato)"/><stop offset="1" style="stop-color:var(--co-tomato-deep)"/></linearGradient>
+      <linearGradient id="co-rib" x1="0" x2="1"><stop offset="0" style="stop-color:var(--co-tomato-deep)"/><stop offset=".16" style="stop-color:var(--co-tomato-lit)"/><stop offset=".42" style="stop-color:var(--co-tomato)"/><stop offset=".86" style="stop-color:var(--co-tomato)"/><stop offset="1" style="stop-color:var(--co-tomato-deep)"/></linearGradient>
+      <pattern id="co-ribs" width="30" height="40" x="28" patternUnits="userSpaceOnUse"><rect width="30" height="40" fill="url(#co-rib)"/></pattern>
+      <pattern id="co-lining" width="66" height="66" x="28" y="28" patternUnits="userSpaceOnUse">
+        <path d="M0 0h66M0 0v66" stroke="var(--co-navy-soft)" stroke-width="1.600" stroke-dasharray="5 4" fill="none"/>
+        <path d="M33 24v18M27 24v18M27 33h6" stroke="var(--co-navy-lit)" stroke-width="2.600" stroke-linecap="round" fill="none"/>
+        <path d="M2 2c20 4 42 4 62 0M2 2c4 20 4 42 0 62" stroke="var(--co-navy-lit)" stroke-width="2" fill="none" opacity=".6"/>
+      </pattern>
+      <linearGradient id="co-wallT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--co-navy-deep)"/><stop offset="1" style="stop-color:var(--co-navy-deep);stop-opacity:0"/></linearGradient>
+      <linearGradient id="co-wallL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:var(--co-navy-deep)"/><stop offset="1" style="stop-color:var(--co-navy-deep);stop-opacity:0"/></linearGradient>
+      <linearGradient id="co-steelg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--co-steel-lit)"/><stop offset=".5" style="stop-color:var(--co-steel)"/><stop offset="1" style="stop-color:var(--co-steel-deep)"/></linearGradient>
+      <pattern id="co-mesh" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0h11M0 0v11" stroke="var(--co-navy-deep)" stroke-width="2.600"/><path d="M0 -.800h11M-.800 0v11" stroke="var(--co-navy-soft)" stroke-width="1"/></pattern>
+      <radialGradient id="co-hatg" cx=".36" cy=".32" r=".75"><stop offset="0" style="stop-color:var(--co-straw-lit)"/><stop offset=".55" style="stop-color:var(--co-straw)"/><stop offset="1" style="stop-color:var(--co-straw-deep)"/></radialGradient>
+      <pattern id="co-weave" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><path d="M0 2h5M4 6h5" stroke="var(--co-straw-deep)" stroke-width="1.500" stroke-linecap="round"/><path d="M0 4h4" stroke="var(--co-straw-lit)" stroke-width="1.300" stroke-linecap="round"/></pattern>
+      <pattern id="co-knit" width="8" height="9" patternUnits="userSpaceOnUse"><path d="M0 1l4 5 4-5" stroke="var(--co-green-deep)" stroke-width="1.500" fill="none" opacity=".55"/><path d="M0 -1l4 5 4-5" stroke="var(--co-green-lit)" stroke-width="1.200" fill="none" opacity=".7"/></pattern>
+      <pattern id="co-twill" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-40)"><path d="M0 1h5" stroke="var(--co-denim-lit)" stroke-width="1" opacity=".5"/></pattern>
+      <pattern id="co-stripe" width="15" height="10" patternUnits="userSpaceOnUse"><rect width="15" height="10" fill="var(--co-white)"/><rect x="4" width="6" height="10" fill="var(--co-pink)"/></pattern>
+      <pattern id="co-terry" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M1 1h1.500M4 4h1.500" stroke="var(--co-white)" stroke-width="1.300" stroke-linecap="round" opacity=".55"/></pattern>
+      <pattern id="co-rubber" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="var(--co-black-lit)"/><circle cx="5" cy="5" r="1" fill="var(--co-black-lit)"/></pattern>
+      <linearGradient id="co-round" x1="0" x2="1"><stop offset="0" style="stop-color:var(--co-white);stop-opacity:.5"/><stop offset=".3" style="stop-color:var(--co-white);stop-opacity:0"/><stop offset=".62" style="stop-color:var(--co-ink);stop-opacity:0"/><stop offset="1" style="stop-color:var(--co-ink);stop-opacity:.38"/></linearGradient>
+      <linearGradient id="co-diag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--co-white);stop-opacity:.34"/><stop offset=".4" style="stop-color:var(--co-white);stop-opacity:0"/><stop offset=".6" style="stop-color:var(--co-ink);stop-opacity:0"/><stop offset="1" style="stop-color:var(--co-ink);stop-opacity:.3"/></linearGradient>
+      <symbol id="co-caseicon" viewBox="0 0 40 56"><path d="M13 9V2.500h14V9" fill="none" stroke="currentColor" stroke-width="3"/><rect x="3" y="9" width="34" height="41" rx="6" fill="none" stroke="currentColor" stroke-width="3"/><path d="M13 15v29M20 15v29M27 15v29" stroke="currentColor" stroke-width="2.500" stroke-linecap="round"/><path d="M9 53h4M27 53h4" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></symbol>
+      <symbol id="co-stampring" viewBox="0 0 66 66"><circle cx="33" cy="33" r="29" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="44 3 70 2 40 4"/><circle cx="33" cy="33" r="24" fill="none" stroke="currentColor" stroke-width="1.500" stroke-dasharray="30 4 60 3"/></symbol>
+    </defs>
+  </svg>
+
+  <svg class="co-floor" aria-hidden="true" focusable="false">
+    <rect width="100%" height="100%" fill="url(#co-boards)"/>
+    <svg viewBox="0 0 1280 800" preserveAspectRatio="xMidYMid slice" width="100%" height="100%">
+      <g fill="var(--co-lemon-lit)" opacity=".62"><path d="M-300-60 180-60 740 860H260zM250-60 560-60 1120 860H810zM820-60 1080-60 1640 860H1380z"/></g>
+      <path d="M-20 700 1300 760V820H-20z" fill="var(--co-lemon-deep)" opacity=".35"/>
+    </svg>
+  </svg>
+
+  <header class="co-top">
+    <span class="co-brand">
+      <svg viewBox="0 0 30 34" aria-hidden="true" focusable="false"><path d="M9 8V3.500A2 2 0 0 1 11 1.500h8a2 2 0 0 1 2 2V8" fill="none" stroke="currentColor" stroke-width="3"/><rect x="1" y="7" width="28" height="23" rx="6" fill="var(--co-tomato)" stroke="currentColor" stroke-width="2"/><path d="M10 13v11M20 13v11M10 18.500h10" fill="none" stroke="var(--co-cream)" stroke-width="3.500" stroke-linecap="round"/><path d="M6 32.500h3M21 32.500h3" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+      Hopsack
+    </span>
+    <button class="co-reset" type="button" data-co="reset">
+      <svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M3.500 3v4.500H8M4 7.200A6 6 0 1 1 3.300 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Start over
+    </button>
+  </header>
+
+  <div class="co-tag">
+    <svg class="co-eyelet" viewBox="0 0 38 38" aria-hidden="true" focusable="false"><circle cx="19" cy="19" r="17" fill="var(--co-tomato)"/><circle cx="19" cy="19" r="17" fill="none" stroke="var(--co-tomato-deep)" stroke-width="1.500"/><circle cx="19" cy="19" r="9.500" fill="var(--co-floor-line)"/><circle cx="19" cy="19" r="10.500" fill="none" stroke="url(#co-steelg)" stroke-width="4"/></svg>
+    <h1 class="co-title" id="co-title"><span>Will it </span><span>all fit?</span></h1>
+    <p class="co-lede">Drag or tap to pack it. Then shut the lid.</p>
+    <div class="co-meter">
+      <div class="co-bars" data-co-bars aria-hidden="true"></div>
+      <p class="co-count"><b data-co-count>31 of 35 litres</b><span>Cabin case</span></p>
+    </div>
+    <button class="co-primary" type="button" data-primary data-co="close">
+      <svg viewBox="0 0 22 22" aria-hidden="true" focusable="false"><path d="M3 7V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2M3 15v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/><path d="M2 11h11M16.500 11H20" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-dasharray="2.500 3"/><circle cx="14.700" cy="11" r="2" fill="currentColor"/></svg>
+      <span data-co-closelabel>Close the lid</span>
+    </button>
+    <p class="co-status" role="status" aria-live="polite" data-co-status>Room for 4 more litres.</p>
+    <div class="co-stub">
+      <div class="co-acts">
+        <button class="co-act" type="button" data-co="auto">Pack it for me</button>
+        <button class="co-act" type="button" data-co="size">Find my size</button>
+      </div>
+      <div class="co-sizes" role="img" aria-label="Case sizes: 20, 35, 63 and 96 litres">
+        <span class="co-size" data-l="20"><svg height="22" width="16"><use href="#co-caseicon"/></svg>20 L</span>
+        <span class="co-size" data-l="35"><svg height="28" width="20"><use href="#co-caseicon"/></svg>35 L</span>
+        <span class="co-size" data-l="63"><svg height="35" width="25"><use href="#co-caseicon"/></svg>63 L</span>
+        <span class="co-size" data-l="96"><svg height="42" width="30"><use href="#co-caseicon"/></svg>96 L</span>
+      </div>
+      <div class="co-foot"><p class="co-sample">Sample volumes. One quilted square is a litre.</p><button class="co-copy" type="button" data-co="copy">Copy packing list</button></div>
+    </div>
+  </div>
+
+  <div class="co-scene" data-co-scene>
+    <svg class="co-string" viewBox="0 0 1280 800" aria-hidden="true" focusable="false">
+      <g class="co-string-open"><path d="M212 121C196 78 246 58 318 70c80 14 86 66 150 78" fill="none" stroke="var(--co-shadow-soft)" stroke-width="5" stroke-linecap="round" transform="translate(6 9)"/>
+      <path d="M216 119C206 84 252 66 322 78c74 12 84 60 146 74" fill="none" stroke="var(--co-tomato-deep)" stroke-width="4.500" stroke-linecap="round"/>
+      <path d="M212 121C196 78 246 58 318 70c80 14 86 66 150 78" fill="none" stroke="var(--co-cream)" stroke-width="4.500" stroke-linecap="round"/>
+      <path d="M212 121C196 78 246 58 318 70c80 14 86 66 150 78" fill="none" stroke="var(--co-tomato)" stroke-width="4.500" stroke-dasharray="5 8"/></g>
+      <g class="co-string-shut" fill="none" stroke-linecap="round" stroke-width="4.500"><path d="M212 121C196 78 246 58 330 84c120 40 250 90 330 70 90-22 60-62 152-58" stroke="var(--co-shadow-soft)" transform="translate(6 10)"/><path d="M216 119C206 84 252 66 334 92c120 40 246 90 326 70 90-22 62-60 152-58" stroke="var(--co-tomato-deep)"/><path d="M212 121C196 78 246 58 330 84c120 40 250 90 330 70 90-22 60-62 152-58" stroke="var(--co-cream)"/><path d="M212 121C196 78 246 58 330 84c120 40 250 90 330 70 90-22 60-62 152-58" stroke="var(--co-tomato)" stroke-dasharray="5 8"/></g>
+    </svg>
+    <div class="co-world" data-co-world role="group" aria-label="Open suitcase and things to pack">
+
+      <!-- Base half: the part you pack -->
+      <div class="co-half" data-co-half>
+        <span class="co-shade"></span>
+        <svg class="co-base" viewBox="0 0 386 518" aria-hidden="true" focusable="false">
+          <g>
+            <rect x="44" y="500" width="46" height="34" rx="9" fill="var(--co-black)"/><rect x="296" y="500" width="46" height="34" rx="9" fill="var(--co-black)"/>
+            <rect x="50" y="516" width="34" height="14" rx="5" fill="url(#co-rubber)"/><rect x="302" y="516" width="34" height="14" rx="5" fill="url(#co-rubber)"/>
+            <path d="M48 505h38M300 505h38" stroke="var(--co-black-lit)" stroke-width="3" stroke-linecap="round"/>
+            <path d="M118 12V-14a8 8 0 0 1 8-8h134a8 8 0 0 1 8 8v26" fill="none" stroke="var(--co-steel-deep)" stroke-width="13"/>
+            <path d="M118 12V-14a8 8 0 0 1 8-8h134a8 8 0 0 1 8 8v26" fill="none" stroke="var(--co-steel)" stroke-width="9"/>
+            <path d="M116 12V-14a10 10 0 0 1 10-10h134" fill="none" stroke="var(--co-steel-lit)" stroke-width="2.500"/>
+            <rect x="158" y="-31" width="70" height="18" rx="8" fill="var(--co-black)"/><path d="M166-27h52" stroke="var(--co-black-lit)" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          <rect x="0" y="0" width="386" height="518" rx="46" fill="url(#co-shell)"/>
+          <rect x="7" y="7" width="372" height="504" rx="40" fill="none" stroke="var(--co-tomato-deep)" stroke-width="13" stroke-dasharray="8 9" opacity=".75"/>
+          <path d="M3 470V46A43 43 0 0 1 46 3h290" fill="none" stroke="var(--co-tomato-lit)" stroke-width="4" stroke-linecap="round"/>
+          <path d="M383 50v424a41 41 0 0 1-41 41H50" fill="none" stroke="var(--co-tomato-dark)" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+          <rect x="15" y="15" width="356" height="488" rx="33" fill="var(--co-navy-deep)"/>
+          <rect x="18" y="18" width="350" height="482" rx="30" fill="none" stroke="var(--co-steel-deep)" stroke-width="4" stroke-dasharray="3 2.500"/>
+          <rect x="23" y="23" width="340" height="472" rx="25" fill="var(--co-navy-lit)"/>
+          <rect x="28" y="28" width="330" height="462" rx="20" fill="var(--co-navy)"/>
+          <rect x="28" y="28" width="330" height="462" rx="20" fill="url(#co-lining)"/>
+          <path d="M28 48a20 20 0 0 1 20-20h290a20 20 0 0 1 20 20l-20 30H50z" fill="url(#co-wallT)" opacity=".85"/>
+          <path d="M28 48a20 20 0 0 1 20-20l22 50v382l-22 30a20 20 0 0 1-20-20z" fill="url(#co-wallL)" opacity=".7"/>
+          <path d="M356 50v420a18 18 0 0 1-18 18H50" fill="none" stroke="var(--co-navy-soft)" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+          <g class="co-straps">
+            <g>
+              <path d="M352 140h64v26h-64z" fill="var(--co-ink)" opacity=".25" transform="translate(5 7)"/>
+              <path d="M340 138h62v28h-62z" fill="var(--co-teal)"/><path d="M340 143h62M340 161h62" stroke="var(--co-teal-lit)" stroke-width="2" stroke-dasharray="4 3"/>
+              <rect x="396" y="131" width="26" height="42" rx="6" fill="var(--co-black)"/><path d="M401 136h16" stroke="var(--co-black-lit)" stroke-width="3" stroke-linecap="round"/><rect x="418" y="140" width="9" height="24" rx="3" fill="var(--co-black-lit)"/>
+              <path d="M340 340h62v28h-62z" fill="var(--co-teal)"/><path d="M340 345h62M340 363h62" stroke="var(--co-teal-lit)" stroke-width="2" stroke-dasharray="4 3"/>
+              <rect x="396" y="333" width="26" height="42" rx="6" fill="var(--co-black)"/><path d="M401 338h16" stroke="var(--co-black-lit)" stroke-width="3" stroke-linecap="round"/><rect x="418" y="342" width="9" height="24" rx="3" fill="var(--co-black-lit)"/>
+            </g>
+          </g>
+          <path class="co-zip" pathLength="1" data-co-zip d="M18 140V50a32 32 0 0 1 32-32H336a32 32 0 0 1 32 32V468a32 32 0 0 1-32 32H50a32 32 0 0 1-32-32V378"/>
+          <path d="M18 140V50a32 32 0 0 1 32-32H336a32 32 0 0 1 32 32V468a32 32 0 0 1-32 32H50a32 32 0 0 1-32-32V378" fill="none" stroke="var(--co-navy-deep)" stroke-width="7" stroke-dasharray="1.500 4"/>
+        </svg>
+      </div>
+
+      <!-- Lid half: mesh side when open, ribbed shell when shut -->
+      <div class="co-lidwrap" data-co-lidwrap>
+        <span class="co-shade"></span>
+        <div class="co-lid" data-co-lid>
+          <svg class="co-inner" viewBox="0 0 386 518" aria-hidden="true" focusable="false">
+            <path d="M386 60h10v64h-10zM386 394h10v64h-10z" fill="var(--co-steel-deep)"/><path d="M386 64h10M386 398h10" stroke="var(--co-steel-lit)" stroke-width="3"/>
+            <rect width="386" height="518" rx="46" fill="url(#co-shell)"/>
+            <rect x="7" y="7" width="372" height="504" rx="40" fill="none" stroke="var(--co-tomato-deep)" stroke-width="13" stroke-dasharray="8 9" opacity=".75"/>
+            <path d="M3 470V46A43 43 0 0 1 46 3h290" fill="none" stroke="var(--co-tomato-lit)" stroke-width="4" stroke-linecap="round"/>
+            <path d="M383 50v424a41 41 0 0 1-41 41H50" fill="none" stroke="var(--co-tomato-dark)" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+            <rect x="15" y="15" width="356" height="488" rx="33" fill="var(--co-navy-deep)"/>
+            <rect x="18" y="18" width="350" height="482" rx="30" fill="none" stroke="var(--co-steel-deep)" stroke-width="4" stroke-dasharray="3 2.500"/>
+            <rect x="24" y="24" width="338" height="470" rx="24" fill="var(--co-navy-lit)"/>
+            <rect x="24" y="24" width="338" height="470" rx="24" fill="url(#co-diag)" opacity=".8"/>
+            <rect x="33" y="33" width="320" height="452" rx="17" fill="none" stroke="var(--co-navy-soft)" stroke-width="2" stroke-dasharray="7 5"/>
+            <!-- small zip pocket -->
+            <path d="M58 104h270" stroke="var(--co-navy-deep)" stroke-width="13" stroke-linecap="round"/><path d="M58 104h270" stroke="var(--co-steel)" stroke-width="4.500" stroke-dasharray="3 2.500"/>
+            <g transform="translate(92 104)"><rect x="-10" y="-8" width="20" height="16" rx="4" fill="url(#co-steelg)"/><path d="M-3 7h6l3 24a6 6 0 0 1-12 0z" fill="var(--co-tomato)" stroke="var(--co-tomato-deep)" stroke-width="1.500"/><circle cx="0" cy="28" r="2.500" fill="var(--co-navy-deep)"/></g>
+            <!-- woven label -->
+            <g transform="translate(166 50)"><rect x="3" y="4" width="130" height="34" rx="3" fill="var(--co-navy-deep)" opacity=".5"/><rect width="130" height="34" rx="3" fill="var(--co-cream)"/><path d="M0 4h130M0 30h130" stroke="var(--co-tomato)" stroke-width="2.500"/><path d="M4 1v32M126 1v32" stroke="var(--co-cream-deep)" stroke-width="1.500" stroke-dasharray="2.500 2"/><text x="65" y="23.500" text-anchor="middle" font-size="18" font-weight="800" letter-spacing="-.3" fill="var(--co-ink)">Hopsack</text></g>
+            <!-- things behind the mesh -->
+            <g>
+              <g transform="rotate(-9 130 290)"><rect x="62" y="214" width="150" height="104" rx="3" fill="var(--co-white)"/><path d="M69 221h136v66H69z" fill="var(--co-sky)"/><path d="M69 287v-18c30-26 46 8 70-10s40-6 66 6v22z" fill="var(--co-teal)"/><path d="M69 287v-6c40-14 90 6 136-6v12z" fill="var(--co-straw)"/><circle cx="178" cy="240" r="11" fill="var(--co-lemon)"/><path d="M112 262l14-22 14 22zM126 262v7" fill="var(--co-white)" stroke="var(--co-white)" stroke-width="2"/></g>
+              <g transform="rotate(7 262 300)"><rect x="196" y="236" width="140" height="78" rx="5" fill="var(--co-cream)"/><path d="M196 241a5 5 0 0 1 5-5h130a5 5 0 0 1 5 5v14H196z" fill="var(--co-tomato)"/><path d="M300 255v59" stroke="var(--co-cream-deep)" stroke-width="2" stroke-dasharray="4 4"/><path d="M206 268h52M206 280h36M206 292h62" stroke="var(--co-navy)" stroke-width="4" stroke-linecap="round"/><path d="M308 264v42M313 264v42M319 264v42M327 264v42" stroke="var(--co-ink)" stroke-width="2.500"/></g>
+              <g><path d="M52 372c0-22 20-34 46-34s46 12 46 34v26c0 22-20 32-46 32s-46-10-46-32z" fill="var(--co-pink)"/><path d="M53 372c14 9 76 9 90 0M52 388c16 9 76 9 92 0M53 404c14 9 74 9 90 0" stroke="var(--co-cream)" stroke-width="6" fill="none"/><path d="M98 338c-18 0-28 8-28 18s10 14 28 14 28-4 28-14-10-18-28-18z" fill="var(--co-pink-deep)"/></g>
+              <g transform="translate(0 10)"><path d="M160 366c0-22 18-32 42-32s42 10 42 32v22c0 20-18 30-42 30s-42-10-42-30z" fill="var(--co-lemon-deep)"/><path d="M161 366c12 8 70 8 82 0M160 382c12 8 72 8 84 0" stroke="var(--co-navy)" stroke-width="5" fill="none"/><path d="M202 334c-16 0-26 7-26 16s10 13 26 13 26-4 26-13-10-16-26-16z" fill="var(--co-straw-deep)"/></g>
+              <g fill="none" stroke="var(--co-white)" stroke-width="6" stroke-linecap="round"><ellipse cx="296" cy="386" rx="34" ry="28"/><ellipse cx="296" cy="386" rx="24" ry="18"/><path d="M290 412c-8 20 6 30 24 26"/></g><rect x="312" y="428" width="22" height="16" rx="3" fill="var(--co-steel)"/>
+            </g>
+            <path d="M40 210h306v250a16 16 0 0 1-16 16H56a16 16 0 0 1-16-16z" fill="var(--co-navy)" opacity=".14"/>
+            <path d="M40 210h306v250a16 16 0 0 1-16 16H56a16 16 0 0 1-16-16z" fill="url(#co-mesh)" opacity=".62"/>
+            <path d="M44 330c60 16 240 14 298-6M44 420c80 10 210 8 298-2" fill="none" stroke="var(--co-navy-soft)" stroke-width="2" opacity=".6"/>
+            <path d="M36 196h314v24H36z" fill="var(--co-teal)"/><path d="M36 196h314v5H36z" fill="var(--co-teal-lit)"/><path d="M36 220h314v5H36z" fill="var(--co-navy-deep)" opacity=".5"/>
+            <path d="M44 196v24M54 196v24M64 196v24M74 196v24M84 196v24M94 196v24M104 196v24M114 196v24M124 196v24M134 196v24M144 196v24M154 196v24M164 196v24M174 196v24M184 196v24M194 196v24M204 196v24M214 196v24M224 196v24M234 196v24M244 196v24M254 196v24M264 196v24M274 196v24M284 196v24M294 196v24M304 196v24M314 196v24M324 196v24M334 196v24M344 196v24" stroke="var(--co-teal-deep)" stroke-width="2" opacity=".6"/>
+            <g transform="translate(176 188)"><rect width="34" height="44" rx="4" fill="var(--co-tomato)"/><path d="M5 6h24M5 38h24" stroke="var(--co-cream)" stroke-width="2" stroke-dasharray="3 3"/><circle cx="17" cy="22" r="7" fill="url(#co-steelg)"/></g>
+          </svg>
+          <svg class="co-outer" viewBox="0 0 386 518" aria-hidden="true" focusable="false">
+            <g><rect x="44" y="496" width="46" height="30" rx="9" fill="var(--co-black)"/><rect x="296" y="496" width="46" height="30" rx="9" fill="var(--co-black)"/></g>
+            <rect x="26" y="26" width="334" height="466" rx="32" fill="var(--co-tomato)"/>
+            <rect x="26" y="26" width="334" height="466" rx="32" fill="url(#co-ribs)"/>
+            <rect x="26" y="26" width="334" height="466" rx="32" fill="url(#co-diag)"/>
+            <path d="M29 440V58a29 29 0 0 1 29-29h240" fill="none" stroke="var(--co-tomato-lit)" stroke-width="5" stroke-linecap="round"/>
+            <path d="M357 60v400a29 29 0 0 1-29 29H60" fill="none" stroke="var(--co-tomato-dark)" stroke-width="5" stroke-linecap="round" opacity=".75"/>
+            <!-- corner guards -->
+            <g fill="var(--co-tomato-deep)" stroke="var(--co-tomato-dark)" stroke-width="2"><path d="M24 104V58a34 34 0 0 1 34-34h46c0 44-36 80-80 80z"/><path d="M362 104V58a34 34 0 0 0-34-34h-46c0 44 36 80 80 80z"/><path d="M24 414v46a34 34 0 0 0 34 34h46c0-44-36-80-80-80z"/><path d="M362 414v46a34 34 0 0 1-34 34h-46c0-44 36-80 80-80z"/></g>
+            <path d="M31 88V60a29 29 0 0 1 29-29h30M289 31h38a28 28 0 0 1 27 27" fill="none" stroke="var(--co-tomato-lit)" stroke-width="3.500" stroke-linecap="round"/>
+            <g fill="url(#co-steelg)" stroke="var(--co-tomato-dark)" stroke-width="1"><circle cx="56" cy="56" r="6"/><circle cx="330" cy="56" r="6"/><circle cx="56" cy="462" r="6"/><circle cx="330" cy="462" r="6"/></g>
+            <!-- badge -->
+            <g transform="translate(138 246)"><rect x="4" y="6" width="110" height="34" rx="8" fill="var(--co-tomato-dark)"/><rect width="110" height="34" rx="8" fill="url(#co-steelg)"/><rect x="3" y="3" width="104" height="28" rx="6" fill="var(--co-navy)"/><text x="55" y="23.500" text-anchor="middle" font-size="18" font-weight="800" letter-spacing="-.3" fill="var(--co-cream)">Hopsack</text></g>
+            <!-- stickers -->
+            <g transform="translate(118 152) rotate(-14)"><circle cx="3" cy="4" r="50" fill="var(--co-tomato-dark)" opacity=".6"/><circle r="50" fill="var(--co-white)"/><circle r="45" fill="var(--co-lemon)"/><path d="M-45 8a45 45 0 0 0 90 0c-20-12-30 6-45 0s-26-10-45 0z" fill="var(--co-teal)"/><path d="M-41 20c16-8 24 6 41 0s26-8 41 0" fill="none" stroke="var(--co-white)" stroke-width="3"/><circle cy="-10" r="17" fill="var(--co-tomato)"/><path d="M-12-32l3 7M12-32l-3 7M0-36v8M-26-18l8 3M26-18l-8 3" stroke="var(--co-tomato)" stroke-width="3.500" stroke-linecap="round"/><text y="38" text-anchor="middle" font-size="11" font-weight="800" fill="var(--co-white)">Slow coast</text></g>
+            <g transform="translate(262 158) rotate(9)"><rect x="-48" y="-32" width="104" height="72" rx="8" fill="var(--co-tomato-dark)" opacity=".6"/><rect x="-52" y="-36" width="104" height="72" rx="8" fill="var(--co-white)"/><rect x="-47" y="-31" width="94" height="62" rx="5" fill="var(--co-navy)"/><text x="0" y="-5" text-anchor="middle" font-size="19" font-weight="800" fill="var(--co-lemon)">Window</text><text x="0" y="15" text-anchor="middle" font-size="19" font-weight="800" fill="var(--co-lemon)">seat only</text></g>
+            <g transform="translate(110 364) rotate(8)"><path d="M-46-34h100v84h-100z" fill="var(--co-tomato-dark)" opacity=".6"/><path d="M-50-40h100v84h-100z" fill="var(--co-white)"/><path d="M-45-35h90v74h-90z" fill="var(--co-pink)"/><path d="M-14 34v-44a14 14 0 0 1 28 0v44z" fill="var(--co-green)"/><path d="M-14 8h-9a8 8 0 0 1-8-8v-12M14 16h9a8 8 0 0 0 8-8v-10" fill="none" stroke="var(--co-green)" stroke-width="10" stroke-linecap="round"/><path d="M-5-14v44M5-14v44" stroke="var(--co-green-lit)" stroke-width="2.500" stroke-dasharray="4 5"/><path d="M-45 33h90v6h-90z" fill="var(--co-straw-deep)"/></g>
+            <g transform="translate(262 356) rotate(-7)"><path d="M0-50 14-38 32-42 34-24 50-14 40 2 48 20 30 26 24 44 6 38-8 50-20 36-40 36-38 18-52 6-40-8-44-26-26-30-20-48-4-40z" transform="translate(3 5)" fill="var(--co-tomato-dark)" opacity=".6"/><path d="M0-50 14-38 32-42 34-24 50-14 40 2 48 20 30 26 24 44 6 38-8 50-20 36-40 36-38 18-52 6-40-8-44-26-26-30-20-48-4-40z" fill="var(--co-sky)" stroke="var(--co-white)" stroke-width="4"/><text y="-2" text-anchor="middle" font-size="17" font-weight="800" fill="var(--co-ink)">Not my</text><text y="16" text-anchor="middle" font-size="17" font-weight="800" fill="var(--co-ink)">first trip</text></g>
+            <!-- wear -->
+            <path d="M206 98l26 9M214 96l12 4M70 300l-14 20M318 262l14-10M200 440l30-4M210 446l14-2" stroke="var(--co-tomato-lit)" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+            <path d="M60 210V120" stroke="var(--co-white)" stroke-width="7" stroke-linecap="round" opacity=".5"/><path d="M60 236v-8" stroke="var(--co-white)" stroke-width="7" stroke-linecap="round" opacity=".5"/>
+          </svg>
+        </div>
+        <svg class="co-base" viewBox="0 0 386 518" aria-hidden="true" focusable="false"><g class="co-puller" data-co-puller><rect x="-11" y="-9" width="22" height="18" rx="5" fill="url(#co-steelg)" stroke="var(--co-steel-deep)" stroke-width="1"/><path d="M-4 7h8l4 26a8 8 0 0 1-16 0z" fill="var(--co-teal)" stroke="var(--co-teal-deep)" stroke-width="1.500"/></g></svg>
+      </div>
+
+      <!-- Things to pack. --w and --h are litres across and down; h* desktop, t* tablet, m* phone homes -->
+      <button type="button" class="co-item is-packed" data-id="trainers" style="--w:2;--h:3;--gx:1;--gy:1.500;--hx:878;--hy:742;--hr:90deg;--tx:130;--ty:800;--mx:112;--my:816">
+        <span class="co-art"><svg viewBox="0 0 132 198" aria-hidden="true" focusable="false">
+          <g id="co-shoe"><path d="M36 6C16 6 7 26 8 56c1 22 6 38 5 62-1 20-6 32-4 48 2 18 12 26 27 26s25-8 26-26c1-16-1-30 0-50 1-22 5-40 3-62C62 24 54 6 36 6z" fill="var(--co-cream)"/><path d="M36 192c15 0 25-8 26-26 1-16-1-30 0-50 1-22 5-40 3-62" fill="none" stroke="var(--co-cream-deep)" stroke-width="4"/>
+          <path d="M36 13C20 13 13 32 14 56c1 20 5 38 4 62-1 18-5 32-3 46 2 14 10 21 21 21s19-7 20-21c1-14-1-30 0-48 1-22 5-40 3-60-2-24-9-43-23-43z" fill="var(--co-teal)"/>
+          <path d="M36 13C20 13 13 32 14 56c6-6 40-7 45-1-2-24-9-42-23-42z" fill="var(--co-teal-lit)"/><path d="M20 34c5-9 26-10 32-1M18 44c8-7 32-8 38 0" stroke="var(--co-teal-deep)" stroke-width="2" fill="none" stroke-dasharray="3 3"/>
+          <path d="M24 58c6-4 20-4 25 0l-2 62H27z" fill="var(--co-cream)"/><path d="M22 66l28 6M51 66l-28 7M22 80l28 6M51 80l-27 7M23 94l27 6M50 94l-26 7M24 108l25 5M49 108l-25 6" stroke="var(--co-tomato)" stroke-width="4" stroke-linecap="round"/>
+          <path d="M22 126c8-10 22-10 29 0 5 10 4 28 2 40-2 10-8 14-17 14s-15-5-16-14c-2-14-3-30 2-40z" fill="var(--co-navy)"/><path d="M28 134c5-6 13-6 17 0 3 9 2 20 1 29-1 7-5 9-10 9s-8-3-9-9c-1-9-2-21 1-29z" fill="var(--co-navy-soft)"/>
+          <path d="M16 126c-2 14-3 28-1 40" stroke="var(--co-teal-lit)" stroke-width="3" fill="none"/><path d="M57 70c1 16-1 30-1 46" stroke="var(--co-teal-deep)" stroke-width="3" fill="none"/><path d="M29 184h14" stroke="var(--co-tomato)" stroke-width="5" stroke-linecap="round"/></g>
+          <use href="#co-shoe" transform="translate(132 0) scale(-1 1)"/><g text-anchor="middle" font-size="11" font-weight="800" fill="var(--co-cream)"><text x="36.500" y="160">42</text><text x="95.500" y="160">42</text></g>
+        </svg></span><span class="co-name">Trainers</span>
+      </button>
+
+      <button type="button" class="co-item is-packed" data-id="jumper" style="--w:3;--h:2;--gx:3.500;--gy:1;--hx:706;--hy:744;--hr:-4deg;--tx:330;--ty:800;--mx:324;--my:772">
+        <span class="co-art"><svg viewBox="0 0 198 132" aria-hidden="true" focusable="false">
+          <path d="M14 24C14 14 24 8 38 8l28 2c16 10 50 10 66 0l28-2c14 0 24 6 24 16l4 84c0 12-8 18-20 18H30c-12 0-20-6-20-18z" fill="var(--co-green)"/>
+          <path d="M14 24C14 14 24 8 38 8l28 2c16 10 50 10 66 0l28-2c14 0 24 6 24 16l4 84c0 12-8 18-20 18H30c-12 0-20-6-20-18z" fill="url(#co-knit)"/>
+          <path d="M66 10c16 10 50 10 66 0l4 8c-20 14-54 14-74 0z" fill="var(--co-green-deep)"/><path d="M68 12l-3 8M76 15l-3 9M85 17l-2 9M95 18v9M105 17l1 9M114 16l3 8M123 13l4 8" stroke="var(--co-green-lit)" stroke-width="2.500"/>
+          <g fill="var(--co-cream)"><path d="M13 52h173l1 5H13zM12 84h175l1 5H12z"/><path d="M20 70l8-9 8 9-8 9zM44 70l8-9 8 9-8 9zM68 70l8-9 8 9-8 9zM92 70l8-9 8 9-8 9zM116 70l8-9 8 9-8 9zM140 70l8-9 8 9-8 9zM164 70l8-9 8 9-8 9z"/></g>
+          <g fill="var(--co-tomato)"><circle cx="40" cy="70" r="3"/><circle cx="64" cy="70" r="3"/><circle cx="88" cy="70" r="3"/><circle cx="112" cy="70" r="3"/><circle cx="136" cy="70" r="3"/><circle cx="160" cy="70" r="3"/></g>
+          <path d="M34 100c20-10 60-6 78 4l-4 20c-26-4-52-4-78-1z" fill="var(--co-green-lit)"/><path d="M34 100c20-10 60-6 78 4l-4 20c-26-4-52-4-78-1z" fill="url(#co-knit)"/><path d="M96 100l14 4-4 20-14-2z" fill="var(--co-green-deep)"/><path d="M34 100c20-10 60-6 78 4" fill="none" stroke="var(--co-green-lit)" stroke-width="2.500"/><path d="M30 124c26-3 52-3 78 1l4-20" fill="none" stroke="var(--co-green-deep)" stroke-width="3"/>
+          <path d="M12 104c0 12 8 20 20 20h134c12 0 20-6 20-18" fill="none" stroke="var(--co-green-deep)" stroke-width="5"/><path d="M17 26c1-9 9-14 21-14l26 1" fill="none" stroke="var(--co-green-lit)" stroke-width="3" stroke-linecap="round"/>
+          <path d="M150 12c8 30 6 70 14 108" fill="none" stroke="var(--co-green-deep)" stroke-width="3" opacity=".6"/>
+        </svg></span><span class="co-name">Knit jumper</span>
+      </button>
+
+      <button type="button" class="co-item is-packed" data-id="jeans" style="--w:2;--h:2;--gx:3;--gy:3;--hx:1050;--hy:738;--hr:6deg;--tx:480;--ty:790;--mx:78;--my:836">
+        <span class="co-art"><svg viewBox="0 0 132 132" aria-hidden="true" focusable="false">
+          <path d="M10 12h112l2 104c0 6-4 9-9 9H17c-6 0-9-3-9-9z" fill="var(--co-denim)"/><path d="M10 12h112l2 104c0 6-4 9-9 9H17c-6 0-9-3-9-9z" fill="url(#co-twill)"/>
+          <path d="M66 30v95M66 30h56v86c0 6-4 9-9 9H66z" fill="var(--co-denim-deep)" opacity=".38"/>
+          <path d="M8 10a4 4 0 0 1 4-4h108a4 4 0 0 1 4 4v18H8z" fill="var(--co-denim-lit)"/><path d="M8 28h116" stroke="var(--co-denim-deep)" stroke-width="3"/><path d="M11 11h110M11 24h110" stroke="var(--co-stitch)" stroke-width="1.700" stroke-dasharray="5 3"/>
+          <g fill="var(--co-denim-deep)"><path d="M26 3h8v28h-8zM98 3h8v28h-8z"/></g><path d="M28 6v22M32 6v22M100 6v22M104 6v22" stroke="var(--co-stitch)" stroke-width="1.200" stroke-dasharray="3 2"/>
+          <circle cx="66" cy="17" r="7" fill="var(--co-wood)"/><circle cx="64.500" cy="15.500" r="3.500" fill="var(--co-stitch)"/>
+          <path d="M72 44h42v38l-21 13-21-13z" fill="var(--co-denim)" stroke="var(--co-denim-deep)" stroke-width="2"/><path d="M75 47h36v33l-18 11-18-11zM75 53h36M78 64c8 8 12-6 15 0s8 8 15 0" fill="none" stroke="var(--co-stitch)" stroke-width="1.700" stroke-dasharray="4 2.500"/><rect x="99" y="38" width="17" height="11" rx="1" fill="var(--co-wood)"/>
+          <path d="M14 40c20-4 34 4 46 0M16 64c18 4 30-5 44 0M14 96c16-5 34 4 46-1" fill="none" stroke="var(--co-denim-lit)" stroke-width="3" stroke-linecap="round" opacity=".7"/><path d="M62 34v88" stroke="var(--co-stitch)" stroke-width="1.700" stroke-dasharray="5 3"/>
+          <path d="M9 108c0 10 2 14 9 14h98" fill="none" stroke="var(--co-denim-deep)" stroke-width="4"/><path d="M10 100h54" stroke="var(--co-denim-deep)" stroke-width="2.500"/>
+        </svg></span><span class="co-name">Jeans</span>
+      </button>
+
+      <button type="button" class="co-item is-packed" data-id="shirt" style="--w:2;--h:2;--gx:1;--gy:4;--hx:590;--hy:742;--hr:-8deg;--tx:620;--ty:790;--mx:206;--my:838">
+        <span class="co-art"><svg viewBox="0 0 132 132" aria-hidden="true" focusable="false">
+          <path d="M8 22 38 9h56l30 13 2 94c0 6-3 9-9 9H15c-6 0-9-3-9-9z" fill="url(#co-stripe)"/>
+          <path d="M8 22 38 9h56l30 13 2 94c0 6-3 9-9 9H15c-6 0-9-3-9-9z" fill="url(#co-diag)"/>
+          <path d="M58 30h16v95H58z" fill="var(--co-white)"/><path d="M58 30v95M74 30v95" stroke="var(--co-pink-deep)" stroke-width="1.500"/>
+          <g fill="var(--co-white)" stroke="var(--co-pink-deep)" stroke-width="1.700"><circle cx="66" cy="50" r="4"/><circle cx="66" cy="74" r="4"/><circle cx="66" cy="98" r="4"/></g>
+          <path d="M38 8c12 8 44 8 56 0l-6 26c-6 2-16-8-22-8s-16 10-22 8z" fill="var(--co-pink-deep)"/><path d="M38 6 66 26 48 44 30 12zM94 6 66 26l18 18 18-32z" fill="var(--co-white)" stroke="var(--co-pink-deep)" stroke-width="2" stroke-linejoin="round"/><path d="M37 13 50 38M95 13 82 38" stroke="var(--co-pink)" stroke-width="2"/>
+          <path d="M84 58h30v30l-15 7-15-7z" fill="url(#co-stripe)" stroke="var(--co-pink-deep)" stroke-width="2"/><path d="M84 65h30" stroke="var(--co-pink-deep)" stroke-width="1.500"/><path d="M104 50v16M108 50v16" stroke="var(--co-teal-deep)" stroke-width="3" stroke-linecap="round"/>
+          <path d="M7 112c0 9 3 12 9 12h102" fill="none" stroke="var(--co-pink-deep)" stroke-width="4" opacity=".7"/><path d="M12 60c14 6 28-2 40 4M10 92c18-4 30 5 44 0" stroke="var(--co-pink-deep)" stroke-width="2" fill="none" opacity=".45"/>
+        </svg></span><span class="co-name">Striped shirt</span>
+      </button>
+
+      <button type="button" class="co-item is-packed" data-id="wash" style="--w:2;--h:1;--gx:1;--gy:5.500;--hx:1050;--hy:72;--hr:4deg;--tx:700;--ty:680;--mx:384;--my:700">
+        <span class="co-art"><svg viewBox="0 0 132 66" aria-hidden="true" focusable="false">
+          <path d="M92 6l30-5a4 4 0 0 1 2 7l-30 6z" fill="var(--co-tomato)"/><path d="M110 0l12-2 1 5-12 2z" fill="var(--co-white)"/>
+          <path d="M16 12h100c8 0 12 6 13 14l1 22c0 9-6 14-14 14H16C8 62 2 57 2 48l1-22c1-8 5-14 13-14z" fill="var(--co-mint)"/>
+          <path d="M16 12h100c8 0 12 6 13 14l1 22c0 9-6 14-14 14H16C8 62 2 57 2 48l1-22c1-8 5-14 13-14z" fill="url(#co-diag)"/>
+          <path d="M12 21h108" stroke="var(--co-mint-deep)" stroke-width="9" stroke-linecap="round"/><path d="M12 21h108" stroke="var(--co-steel-lit)" stroke-width="3.500" stroke-dasharray="2.500 2"/><rect x="28" y="15" width="13" height="12" rx="3" fill="url(#co-steelg)"/><path d="M41 21h16" stroke="var(--co-tomato)" stroke-width="5" stroke-linecap="round"/>
+          <g fill="none" stroke="var(--co-teal-deep)" stroke-width="2.500" stroke-linecap="round"><path d="M22 42c4-5 8-5 12 0s8 5 12 0 8-5 12 0 8 5 12 0 8-5 12 0 8 5 12 0 8-5 12 0"/><path d="M22 52c4-5 8-5 12 0s8 5 12 0 8-5 12 0 8 5 12 0 8-5 12 0 8 5 12 0 8-5 12 0" opacity=".55"/></g>
+          <path d="M4 50c1 8 6 11 13 11h98" fill="none" stroke="var(--co-mint-deep)" stroke-width="3.500"/>
+        </svg></span><span class="co-name">Wash bag</span>
+      </button>
+
+      <button type="button" class="co-item is-packed" data-id="towel" style="--w:1;--h:3;--gx:4.500;--gy:3.500;--hx:780;--hy:84;--hr:86deg;--tx:760;--ty:760;--mx:330;--my:850">
+        <span class="co-art"><svg viewBox="0 0 66 198" aria-hidden="true" focusable="false">
+          <path d="M6 14c0-8 12-11 27-11s27 3 27 11v170c0 8-12 11-27 11S6 192 6 184z" fill="var(--co-white)"/>
+          <g fill="var(--co-tomato)"><path d="M6 26h54v14H6zM6 50h54v7H6zM6 141h54v7H6zM6 158h54v14H6z"/></g><path d="M6 72h54v54H6z" fill="var(--co-sky)"/><path d="M6 80h54M6 118h54" stroke="var(--co-white)" stroke-width="4"/>
+          <path d="M6 14c0-8 12-11 27-11s27 3 27 11v170c0 8-12 11-27 11S6 192 6 184z" fill="url(#co-terry)"/><path d="M6 14c0-8 12-11 27-11s27 3 27 11v170c0 8-12 11-27 11S6 192 6 184z" fill="url(#co-round)"/>
+          <path d="M50 8c-3 60 3 120 0 182" fill="none" stroke="var(--co-ink)" stroke-width="2" opacity=".3"/>
+          <path d="M8 12c6 6 44 6 50 0" fill="none" stroke="var(--co-cream-deep)" stroke-width="3"/><path d="M12 195v5M20 196v6M28 197v6M36 197v6M44 196v6M52 195v5" stroke="var(--co-white)" stroke-width="3.500" stroke-linecap="round"/>
+        </svg></span><span class="co-name">Beach towel</span>
+      </button>
+
+      <button type="button" class="co-item is-packed" data-id="books" style="--w:1;--h:2;--gx:4.500;--gy:6;--hx:1130;--hy:738;--hr:78deg;--tx:700;--ty:790;--mx:420;--my:806">
+        <span class="co-art"><svg viewBox="0 0 66 132" aria-hidden="true" focusable="false">
+          <g transform="rotate(5 33 66)"><rect x="8" y="16" width="52" height="108" rx="3" fill="var(--co-teal-deep)"/><path d="M12 121h45V20" fill="none" stroke="var(--co-cream)" stroke-width="3.500"/></g>
+          <g transform="rotate(-3 33 66)"><path d="M6 10h52l3 3v106H9l-3-3z" fill="var(--co-cream-shade)"/><path d="M9 117h50V14" fill="none" stroke="var(--co-cream-deep)" stroke-width="1.500"/><rect x="5" y="8" width="52" height="108" rx="2.500" fill="var(--co-tomato)"/><path d="M5 10.500A2.500 2.500 0 0 1 7.500 8H13v108H7.500a2.500 2.500 0 0 1-2.500-2.500z" fill="var(--co-tomato-deep)"/><circle cx="35" cy="74" r="15" fill="var(--co-lemon)"/><path d="M13 82c10-6 16 3 24-1s12-2 20 1v34H13z" fill="var(--co-navy)"/><path d="M18 94h12M28 102h16M40 92h10" stroke="var(--co-sky)" stroke-width="2.500" stroke-linecap="round"/><text x="35" y="28" text-anchor="middle" font-size="12.500" font-weight="800" fill="var(--co-cream)">Slow</text><text x="35" y="41" text-anchor="middle" font-size="12.500" font-weight="800" fill="var(--co-cream)">ferries</text><path d="M44 8h8v24l-4-4-4 4z" fill="var(--co-mint)"/></g>
+        </svg></span><span class="co-name">Paperbacks</span>
+      </button>
+
+      <button type="button" class="co-item" data-id="hat" style="--w:3;--h:3;--hx:510;--hy:702;--hr:-10deg;--tx:170;--ty:732;--mx:108;--my:668">
+        <span class="co-art"><svg viewBox="0 0 198 198" aria-hidden="true" focusable="false">
+          <path d="M99 5c28-3 56 10 74 32 20 24 26 58 14 88-12 32-38 60-74 66-34 6-70-4-90-32C4 132 0 96 12 66 26 32 60 8 99 5z" fill="url(#co-hatg)"/>
+          <path d="M99 5c28-3 56 10 74 32 20 24 26 58 14 88-12 32-38 60-74 66-34 6-70-4-90-32C4 132 0 96 12 66 26 32 60 8 99 5z" fill="url(#co-weave)"/>
+          <g fill="none" stroke="var(--co-straw-deep)" stroke-width="2" opacity=".75"><circle cx="99" cy="99" r="86" stroke-dasharray="7 4"/><circle cx="99" cy="99" r="77" stroke-dasharray="6 4"/><circle cx="99" cy="99" r="68" stroke-dasharray="7 3"/></g>
+          <path d="M99 5c28-3 56 10 74 32 20 24 26 58 14 88-12 32-38 60-74 66-34 6-70-4-90-32C4 132 0 96 12 66 26 32 60 8 99 5z" fill="none" stroke="var(--co-straw-dark)" stroke-width="3"/>
+          <path d="M20 62C34 32 62 15 98 13" fill="none" stroke="var(--co-straw-lit)" stroke-width="5" stroke-linecap="round"/>
+          <path d="M104 156c36 6 62-24 60-58l12 8c0 40-34 72-72 66z" fill="var(--co-straw-dark)" opacity=".4"/>
+          <circle cx="99" cy="98" r="59" fill="var(--co-navy)"/><path d="M44 78a59 59 0 0 1 60-39" fill="none" stroke="var(--co-navy-soft)" stroke-width="5" stroke-linecap="round"/>
+          <path d="M146 128l26 16-8 5 3 10-28-18z" fill="var(--co-navy)"/><path d="M142 122l22-4-4 9 8 7-26 3z" fill="var(--co-navy-lit)"/><rect x="136" y="118" width="14" height="19" rx="4" transform="rotate(-38 143 127)" fill="var(--co-navy-soft)"/>
+          <circle cx="98" cy="96" r="47" fill="url(#co-hatg)"/><circle cx="98" cy="96" r="47" fill="url(#co-weave)"/><g fill="none" stroke="var(--co-straw-deep)" stroke-width="2"><circle cx="98" cy="96" r="38" stroke-dasharray="6 3"/><circle cx="98" cy="96" r="29" stroke-dasharray="5 3"/><circle cx="98" cy="96" r="20" stroke-dasharray="5 3"/><circle cx="98" cy="96" r="11" stroke-dasharray="4 2"/></g>
+          <path d="M80 82c10-12 30-12 38-2-6 8-8 20-18 26-12-4-20-14-20-24z" fill="var(--co-straw-dark)" opacity=".3"/><path d="M62 84a38 38 0 0 1 32-26" fill="none" stroke="var(--co-straw-lit)" stroke-width="6" stroke-linecap="round"/>
+        </svg></span><span class="co-name">Sun hat</span>
+      </button>
+
+      <button type="button" class="co-item" data-id="phones" style="--w:2;--h:2;--hx:1180;--hy:730;--hr:14deg;--tx:384;--ty:712;--mx:282;--my:652">
+        <span class="co-art"><svg viewBox="0 0 132 132" aria-hidden="true" focusable="false">
+          <path d="M22 84C14 40 36 12 66 12s52 28 44 72" fill="none" stroke="var(--co-pink-deep)" stroke-width="17" stroke-linecap="round"/><path d="M21 80C15 40 36 10 66 10s50 26 45 70" fill="none" stroke="var(--co-pink)" stroke-width="12" stroke-linecap="round"/><path d="M22 60C24 28 42 11 64 9" fill="none" stroke="var(--co-pink-lit)" stroke-width="4" stroke-linecap="round"/><path d="M40 22c14-10 38-10 52 0" fill="none" stroke="var(--co-cream)" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 7"/>
+          <path d="M17 60l10-3 2 24-11 2zM115 60l-10-3-2 24 11 2z" fill="url(#co-steelg)"/>
+          <g transform="rotate(8 26 96)"><rect x="4" y="68" width="42" height="56" rx="19" fill="var(--co-pink-deep)"/><rect x="4" y="66" width="38" height="56" rx="18" fill="var(--co-pink)"/><ellipse cx="22" cy="94" rx="12" ry="20" fill="var(--co-pink-lit)"/><ellipse cx="22" cy="94" rx="6" ry="12" fill="var(--co-pink)"/><rect x="38" y="72" width="16" height="48" rx="8" fill="var(--co-navy)"/><path d="M43 78v34" stroke="var(--co-navy-soft)" stroke-width="3" stroke-linecap="round"/></g>
+          <g transform="rotate(-8 106 96)"><rect x="88" y="68" width="42" height="56" rx="19" fill="var(--co-pink-deep)"/><rect x="88" y="66" width="38" height="56" rx="18" fill="var(--co-pink)"/><ellipse cx="108" cy="94" rx="12" ry="20" fill="var(--co-pink-lit)"/><ellipse cx="108" cy="94" rx="6" ry="12" fill="var(--co-pink)"/><rect x="78" y="72" width="16" height="48" rx="8" fill="var(--co-navy)"/><path d="M83 78v34" stroke="var(--co-navy-soft)" stroke-width="3" stroke-linecap="round"/></g>
+        </svg></span><span class="co-name">Headphones</span>
+      </button>
+
+      <button type="button" class="co-item is-packed" data-id="umbrella" style="--w:1;--h:3;--gx:1.500;--gy:6.500;--pr:90deg;--hx:606;--hy:74;--hr:82deg;--tx:800;--ty:720;--mx:300;--my:730">
+        <span class="co-art"><svg viewBox="0 0 66 198" aria-hidden="true" focusable="false">
+          <path d="M33 140v36c0 14 20 14 20 1v-5" fill="none" stroke="var(--co-wood-deep)" stroke-width="11" stroke-linecap="round"/><path d="M32 140v36c0 14 20 14 20 1v-5" fill="none" stroke="var(--co-wood)" stroke-width="7" stroke-linecap="round"/><path d="M30.500 146v26" stroke="var(--co-straw)" stroke-width="2.500" stroke-linecap="round"/><rect x="26" y="134" width="14" height="10" rx="2" fill="url(#co-steelg)"/>
+          <path d="M33 0v12" stroke="var(--co-steel-deep)" stroke-width="5" stroke-linecap="round"/>
+          <path d="M33 8c10 6 18 34 21 78 1 22 0 40-2 48-10 6-28 6-38 0-2-8-3-26-2-48C15 42 23 14 33 8z" fill="var(--co-teal)"/><path d="M33 8c10 6 18 34 21 78 1 22 0 40-2 48-5 3-11 4-17 4 6-40 6-90-2-130z" fill="var(--co-teal-deep)"/><path d="M33 8c-6 40-8 84-8 129" fill="none" stroke="var(--co-teal-lit)" stroke-width="5"/><path d="M42 24c5 34 6 74 3 110" fill="none" stroke="var(--co-teal)" stroke-width="4"/>
+          <g fill="var(--co-cream)"><circle cx="19" cy="66" r="3.500"/><circle cx="17" cy="90" r="3.500"/><circle cx="19" cy="118" r="3.500"/><circle cx="34" cy="50" r="3.500"/><circle cx="35" cy="80" r="3.500"/><circle cx="34" cy="122" r="3.500"/><circle cx="47" cy="66" r="3"/><circle cx="50" cy="96" r="3"/></g>
+          <path d="M11 98c14 7 30 7 44 0v11c-14 7-30 7-44 0z" fill="var(--co-tomato)"/><path d="M11 98c14 7 30 7 44 0" fill="none" stroke="var(--co-tomato-lit)" stroke-width="2.500"/><circle cx="33" cy="109" r="4" fill="url(#co-steelg)"/>
+        </svg></span><span class="co-name">Umbrella</span>
+      </button>
+
+      <button type="button" class="co-item" data-id="camera" style="--w:2;--h:1;--hx:652;--hy:68;--hr:-7deg;--tx:540;--ty:690;--mx:392;--my:612">
+        <span class="co-art"><svg viewBox="0 0 132 66" aria-hidden="true" focusable="false">
+          <path d="M8 22C-14 60 30 86 60 74" fill="none" stroke="var(--co-wood-deep)" stroke-width="6" stroke-linecap="round" opacity="0"/>
+          <path d="M44 8l6-7h32l6 7z" fill="var(--co-steel)"/><path d="M50 2h32" stroke="var(--co-steel-lit)" stroke-width="2.500"/><rect x="12" y="3" width="20" height="8" rx="2" fill="url(#co-steelg)"/><rect x="100" y="2" width="14" height="9" rx="3" fill="var(--co-tomato)"/>
+          <rect x="3" y="8" width="126" height="54" rx="9" fill="var(--co-black)"/><path d="M3 17a9 9 0 0 1 9-9h108a9 9 0 0 1 9 9v5H3z" fill="url(#co-steelg)"/><rect x="3" y="22" width="126" height="32" fill="url(#co-rubber)"/><path d="M4 53h124c0 6-4 9-9 9H12c-5 0-8-3-8-9z" fill="var(--co-steel-deep)"/>
+          <rect x="96" y="11" width="24" height="13" rx="3" fill="var(--co-navy)"/><path d="M99 21l7-7" stroke="var(--co-sky)" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="17" r="3.500" fill="var(--co-lemon)"/>
+          <circle cx="66" cy="37" r="27" fill="var(--co-steel-deep)"/><circle cx="65" cy="36" r="26" fill="url(#co-steelg)"/><circle cx="65" cy="36" r="21" fill="var(--co-black)"/><circle cx="65" cy="36" r="21" fill="none" stroke="var(--co-steel-lit)" stroke-width="2" stroke-dasharray="1.500 4"/><circle cx="65" cy="36" r="14" fill="var(--co-navy)"/><circle cx="65" cy="36" r="9" fill="var(--co-navy-soft)"/><circle cx="65" cy="36" r="5" fill="var(--co-navy-deep)"/><path d="M55 32a11 11 0 0 1 8-7" stroke="var(--co-white)" stroke-width="3.500" stroke-linecap="round" fill="none"/><circle cx="71" cy="42" r="2.200" fill="var(--co-sky)"/>
+        </svg></span><span class="co-name">Camera</span>
+      </button>
+
+      <button type="button" class="co-item is-packed" data-id="passport" style="--w:1;--h:1;--gx:3.500;--gy:6.500;--hx:984;--hy:72;--hr:11deg;--tx:640;--ty:680;--mx:424;--my:690">
+        <span class="co-art"><svg viewBox="0 0 66 66" aria-hidden="true" focusable="false">
+          <g transform="rotate(8 33 33)"><rect x="16" y="-2" width="38" height="64" rx="3" fill="var(--co-white)"/><path d="M16 1a3 3 0 0 1 3-3h32a3 3 0 0 1 3 3v8H16z" fill="var(--co-teal)"/></g>
+          <path d="M12 9h42l3 3v49H15l-3-3z" fill="var(--co-cream-shade)"/><rect x="10" y="6" width="44" height="53" rx="4" fill="var(--co-navy)"/><path d="M12 10a4 4 0 0 1 4-4" stroke="var(--co-navy-soft)" stroke-width="2" fill="none"/><path d="M14 7v51" stroke="var(--co-navy-deep)" stroke-width="2.500"/>
+          <g fill="none" stroke="var(--co-stitch)" stroke-width="2"><circle cx="33" cy="31" r="10"/><path d="M23 31h20M33 21c-6 6-6 14 0 20M33 21c6 6 6 14 0 20M22 50h22M26 14h14"/></g>
+        </svg></span><span class="co-name">Passport</span>
+      </button>
+
+      <span class="co-slot" data-co-slot hidden></span>
+      <div class="co-point" data-co-point aria-hidden="true" hidden><b data-co-pointlabel></b><svg viewBox="0 0 110 60" focusable="false"><path d="M6 4c10 30 40 44 90 42" fill="none" stroke="var(--co-cream)" stroke-width="13" stroke-linecap="round"/><path d="M84 30l16 16-18 13" fill="none" stroke="var(--co-cream)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 4c10 30 40 44 90 42M84 30l16 16-18 13" fill="none" stroke="var(--co-ink)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<script>
+(() => {
+  const root = document.querySelector('.co');
+  if (!root) return;
+  root.setAttribute('data-js', '');
+
+  const COLS = 5, ROWS = 7, CAP = COLS * ROWS, CELL = 66;
+  const SIZES = [['Weekender', 20], ['Cabin', 35], ['Medium', 63], ['Large', 96]];
+  const TILT = -1.2 * Math.PI / 180; // the world's rotation in CSS
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const $ = (s) => root.querySelector(s);
+  const scene = $('[data-co-scene]'), world = $('[data-co-world]'), lid = $('[data-co-lid]');
+  const lidwrap = $('[data-co-lidwrap]'), half = $('[data-co-half]'), zip = $('[data-co-zip]'), puller = $('[data-co-puller]');
+  const slotEl = $('[data-co-slot]'), point = $('[data-co-point]'), statusEl = $('[data-co-status]');
+  const closeBtn = $('[data-co="close"]'), bars = $('[data-co-bars]');
+
+  const items = Array.from(root.querySelectorAll('.co-item')).map((el) => {
+    const css = (k) => parseFloat(el.style.getPropertyValue(k));
+    const w = css('--w'), h = css('--h');
+    const name = el.querySelector('.co-name').textContent;
+    const packed = el.classList.contains('is-packed'), turned = css('--pr') === 90 ? 1 : 0;
+    return { el, id: el.dataset.id, name, w, h, litres: w * h, over: false,
+      slot: packed ? { x: css('--gx') - (turned ? h : w) / 2, y: css('--gy') - (turned ? w : h) / 2, r: turned } : null };
+  });
+  const start = items.map((it) => (it.slot ? { ...it.slot } : null));
+  const stamp = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  stamp.setAttribute('class', 'co-stamp');
+  stamp.innerHTML = '<use href="#co-stampring"/>';
+  let shut = false, busy = false, picked = null, sayTimer = 0;
+
+  const litres = (list) => list.reduce((n, it) => n + it.litres, 0);
+  const inCase = () => items.filter((it) => it.slot || it.over);
+  const dims = (it, r) => (r ? [it.h, it.w] : [it.w, it.h]);
+  const lower = (s) => s.charAt(0).toLowerCase() + s.slice(1);
+
+  /* ---- Packing ------------------------------------------------------------ */
+  const free = (it, x, y, r) => {
+    const [w, h] = dims(it, r);
+    if (x < 0 || y < 0 || x + w > COLS || y + h > ROWS) return false;
+    return !items.some((o) => {
+      if (o === it || !o.slot) return false;
+      const [ow, oh] = dims(o, o.slot.r);
+      return x < o.slot.x + ow && o.slot.x < x + w && y < o.slot.y + oh && o.slot.y < y + h;
+    });
+  };
+  const nearest = (it, px, py) => {
+    let best = null;
+    for (const r of it.w === it.h ? [0] : [0, 1]) {
+      const [w, h] = dims(it, r);
+      for (let y = 0; y <= ROWS - h; y++) for (let x = 0; x <= COLS - w; x++) {
+        if (!free(it, x, y, r)) continue;
+        const d = Math.hypot(x + w / 2 - px, y + h / 2 - py) + r * 0.6;
+        if (!best || d < best.d) best = { x, y, r, d };
+      }
+    }
+    return best;
+  };
+  // Fill the first empty square with something that fits, or leave it empty; back up when stuck.
+  const solve = (list) => {
+    const spare = CAP - litres(list);
+    if (spare < 0) return null;
+    const order = [...list].sort((a, b) => b.litres - a.litres);
+    const grid = new Uint8Array(CAP), out = new Map(), dead = new Set();
+    const mark = (x, y, w, h, v) => { for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) grid[(y + j) * COLS + x + i] = v; };
+    const step = (blanks, left) => {
+      if (!left) return true;
+      const key = left + '|' + grid.join('');
+      if (dead.has(key)) return false;
+      let c = 0;
+      while (c < CAP && grid[c]) c++;
+      const cx = c % COLS, cy = Math.floor(c / COLS);
+      for (let k = 0; k < order.length; k++) {
+        if (!(left & (1 << k))) continue;
+        const it = order[k];
+        for (const r of it.w === it.h ? [0] : [0, 1]) {
+          const [w, h] = dims(it, r);
+          if (cx + w > COLS || cy + h > ROWS) continue;
+          let ok = true;
+          for (let j = 0; j < h && ok; j++) for (let i = 0; i < w; i++) if (grid[(cy + j) * COLS + cx + i]) { ok = false; break; }
+          if (!ok) continue;
+          mark(cx, cy, w, h, 1);
+          out.set(it, { x: cx, y: cy, r });
+          if (step(blanks, left & ~(1 << k))) return true;
+          mark(cx, cy, w, h, 0);
+        }
+      }
+      if (blanks) {
+        grid[c] = 1;
+        if (step(blanks - 1, left)) return true;
+        grid[c] = 0;
+      }
+      dead.add(key);
+      return false;
+    };
+    return step(spare, (1 << order.length) - 1) ? out : null;
+  };
+
+  const seat = (it, slot) => {
+    const moved = !it.slot || it.slot.x !== slot.x || it.slot.y !== slot.y || it.slot.r !== slot.r;
+    it.slot = { x: slot.x, y: slot.y, r: slot.r };
+    it.over = false;
+    if (moved) squash(it);
+  };
+  const squash = (it) => {
+    if (reduce.matches) return;
+    it.el.classList.remove('is-squash');
+    void it.el.offsetWidth;
+    it.el.classList.add('is-squash');
+  };
+  const pack = (it, px = COLS / 2, py = ROWS / 2) => {
+    it.slot = null;
+    it.over = false;
+    const near = nearest(it, px, py);
+    if (near) { seat(it, near); return true; }
+    const all = solve([...inCase(), it]);
+    if (all) { all.forEach((s, o) => seat(o, s)); return true; }
+    it.over = true;
+    it.ox = Math.min(COLS - 1.2, Math.max(1.2, px));
+    it.oy = Math.min(ROWS - 1.2, Math.max(1.2, py));
+    squash(it);
+    return false;
+  };
+  const unpack = (it, floor) => {
+    it.slot = null;
+    it.over = false;
+    it.floor = floor || null;
+    const piled = items.filter((o) => o.over);
+    if (piled.length) {
+      const all = solve(inCase());
+      if (all) all.forEach((s, o) => seat(o, s));
+    }
+  };
+
+  /* ---- Drawing the state --------------------------------------------------- */
+  for (let i = 0; i < CAP; i++) bars.append(document.createElement('i'));
+  const say = (text) => {
+    clearTimeout(sayTimer);
+    sayTimer = setTimeout(() => { statusEl.textContent = text; }, 60);
+  };
+  const room = (n) => (n > CAP ? `${n - CAP} ${n - CAP === 1 ? 'litre' : 'litres'} too many.` : n === CAP ? 'Full to the zip.' : `Room for ${CAP - n} more ${CAP - n === 1 ? 'litre' : 'litres'}.`);
+  const render = () => {
+    const n = litres(inCase());
+    items.forEach((it, i) => {
+      const packed = !!(it.slot || it.over);
+      const s = it.el.style;
+      it.el.classList.toggle('is-packed', packed);
+      it.el.classList.toggle('is-over', it.over);
+      it.el.classList.toggle('is-loose', !packed && !!it.floor);
+      it.el.setAttribute('aria-pressed', String(packed));
+      it.el.setAttribute('aria-label', `${it.name}, ${it.litres} ${it.litres === 1 ? 'litre' : 'litres'}`);
+      if (it.slot) {
+        const [w, h] = dims(it, it.slot.r);
+        s.setProperty('--gx', it.slot.x + w / 2);
+        s.setProperty('--gy', it.slot.y + h / 2);
+        s.setProperty('--pr', it.slot.r ? '90deg' : '0deg');
+      } else if (it.over) {
+        s.setProperty('--gx', it.ox);
+        s.setProperty('--gy', it.oy);
+        s.setProperty('--pr', (i % 2 ? 9 : -11) + 'deg');
+      } else if (it.floor) {
+        s.setProperty('--fx', it.floor.x);
+        s.setProperty('--fy', it.floor.y);
+      }
+    });
+    Array.from(bars.children).forEach((b, i) => {
+      b.classList.toggle('is-on', i < Math.min(n, CAP));
+      b.classList.toggle('is-extra', i >= CAP - Math.max(0, n - CAP));
+    });
+    $('[data-co-count]').textContent = `${n} of ${CAP} litres`;
+    $('[data-co-closelabel]').textContent = shut ? 'Open the case' : 'Close the lid';
+    root.querySelectorAll('.co-size').forEach((el) => {
+      const on = +el.dataset.l === picked;
+      if (on !== el.classList.contains('is-pick')) {
+        el.classList.toggle('is-pick', on);
+        if (on) el.append(stamp); else if (stamp.parentNode === el) stamp.remove();
+      }
+    });
+  };
+  const changed = (text) => {
+    picked = null;
+    point.hidden = true;
+    items.forEach((it) => it.el.classList.remove('is-bulky'));
+    render();
+    say(text);
+  };
+  items.forEach((it) => {
+    const label = it.el.querySelector('.co-name');
+    label.textContent = `${it.name}, ${it.litres} L`;
+    it.el.addEventListener('animationend', () => it.el.classList.remove('is-squash'));
+  });
+
+  /* ---- The lid ------------------------------------------------------------- */
+  const setBusy = (on) => {
+    busy = on;
+    if (on) closeBtn.setAttribute('aria-disabled', 'true'); else closeBtn.removeAttribute('aria-disabled');
+  };
+  const wait = (ms) => new Promise((r) => setTimeout(r, reduce.matches ? 0 : ms));
+  const swing = (frames, ms) => {
+    if (reduce.matches) return Promise.resolve();
+    return lid.animate(frames, { duration: ms, fill: 'none' }).finished.catch(() => {});
+  };
+  const R = (d, o, easing) => ({ transform: `rotateY(${d}deg)`, ...(o === undefined ? {} : { offset: o }), ...(easing ? { easing } : {}) });
+  const runZip = () => new Promise((done) => {
+    // The puller is drawn on the lid wrapper, whose base sits 396 units to its right.
+    const len = zip.getTotalLength(), total = 1500;
+    const put = (t) => {
+      const p = zip.getPointAtLength(len * t), q = zip.getPointAtLength(Math.min(len, len * t + 2)), o = zip.getPointAtLength(Math.max(0, len * t - 2));
+      const a = Math.atan2(q.y - o.y, q.x - o.x) * 180 / Math.PI;
+      zip.style.strokeDashoffset = 1 - t;
+      puller.setAttribute('transform', `translate(${p.x + 396} ${p.y}) rotate(${a + 90})`);
+    };
+    puller.style.opacity = 1;
+    if (reduce.matches) { put(1); done(); return; }
+    const t0 = performance.now();
+    const tick = (now) => {
+      const k = Math.min(1, (now - t0) / total);
+      put(k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2);
+      if (k < 1) requestAnimationFrame(tick); else done();
+    };
+    requestAnimationFrame(tick);
+  });
+
+  const openCase = async (quiet) => {
+    if (!shut || busy) return;
+    setBusy(true);
+    half.classList.remove('is-moved');
+    lidwrap.classList.remove('is-moved');
+    puller.style.opacity = 0;
+    zip.style.strokeDashoffset = 1;
+    scene.classList.remove('is-shut');
+    lid.classList.remove('is-shut');
+    shut = false;
+    render();
+    await swing([R(180, 0, 'cubic-bezier(.45,0,.3,1)'), R(-5, 0.78, 'ease-out'), R(2, 0.9), R(0, 1)], 900);
+    lidwrap.classList.remove('is-up');
+    setBusy(false);
+    if (!quiet) say(room(litres(inCase())));
+  };
+  const closeCase = async () => {
+    if (busy) return;
+    if (shut) { openCase(); return; }
+    setBusy(true);
+    point.hidden = true;
+    lidwrap.classList.add('is-up');
+    const n = litres(inCase());
+    if (n <= CAP) {
+      say('Closing.');
+      await swing([R(0, 0, 'cubic-bezier(.5,0,.6,1)'), R(180, 0.72, 'ease-out'), R(172, 0.83, 'ease-in'), R(180, 1)], 1000);
+      lid.classList.add('is-shut');
+      scene.classList.add('is-shut');
+      shut = true;
+      render();
+      half.classList.add('is-moved');
+      lidwrap.classList.add('is-moved');
+      await runZip();
+      say(n ? `It fits. Zipped with ${n} of ${CAP} litres inside.` : 'Zipped, and very empty.');
+      setBusy(false);
+    } else {
+      const bulky = inCase().sort((a, b) => b.litres - a.litres)[0];
+      await swing([R(0, 0, 'cubic-bezier(.5,0,.7,1)'), R(152, 0.34, 'ease-out'), R(138, 0.42, 'ease-in'), R(154, 0.5, 'ease-out'), R(142, 0.57, 'ease-in'), R(150, 0.63, 'cubic-bezier(.4,0,.3,1)'), R(-7, 0.88, 'ease-out'), R(2, 0.95), R(0, 1)], 1500);
+      lidwrap.classList.remove('is-up');
+      items.forEach((it) => { if (it.slot || it.over) squash(it); });
+      setBusy(false);
+      const cx = bulky.slot ? bulky.slot.x + dims(bulky, bulky.slot.r)[0] / 2 : bulky.ox;
+      const cy = bulky.slot ? bulky.slot.y + dims(bulky, bulky.slot.r)[1] / 2 : bulky.oy;
+      const cs = getComputedStyle(scene);
+      point.style.setProperty('--px', +cs.getPropertyValue('--case-x') + 424 + cx * CELL - bulky.w * 10);
+      point.style.setProperty('--py', +cs.getPropertyValue('--case-y') + 28 + cy * CELL);
+      $('[data-co-pointlabel]').textContent = `${bulky.name}, ${bulky.litres} litres`;
+      point.hidden = false;
+      bulky.el.classList.add('is-bulky');
+      say(`${n - CAP} ${n - CAP === 1 ? 'litre' : 'litres'} over. Start with the ${lower(bulky.name)}, the bulkiest at ${bulky.litres}.`);
+    }
+  };
+
+  /* ---- Pointer and keyboard ------------------------------------------------- */
+  const toScene = (e) => {
+    const box = scene.getBoundingClientRect();
+    const u = box.width / scene.offsetWidth * parseFloat(getComputedStyle(half).width) / 386;
+    const org = getComputedStyle(world).transformOrigin.split(' ').map(parseFloat);
+    const dx = e.clientX - box.left - org[0], dy = e.clientY - box.top - org[1];
+    const c = Math.cos(-TILT), s = Math.sin(-TILT);
+    return { x: (dx * c - dy * s + org[0]) / u, y: (dx * s + dy * c + org[1]) / u };
+  };
+  const cellAt = (p) => {
+    const cs = getComputedStyle(scene);
+    return { x: (p.x - +cs.getPropertyValue('--case-x') - 424) / CELL, y: (p.y - +cs.getPropertyValue('--case-y') - 28) / CELL };
+  };
+  const inside = (c) => c.x > -0.35 && c.y > -0.35 && c.x < COLS + 0.35 && c.y < ROWS + 0.35;
+
+  const toggle = async (it) => {
+    if (busy) return;
+    if (shut) await openCase(true);
+    if (it.slot || it.over) {
+      unpack(it);
+      changed(`${it.name} out. ${room(litres(inCase()))}`);
+    } else {
+      pack(it);
+      changed(`${it.name} in. ${room(litres(inCase()))}`);
+    }
+  };
+
+  let drag = null;
+  items.forEach((it) => {
+    const el = it.el;
+    el.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0 || busy || shut) return;
+      const p = toScene(e), cs = getComputedStyle(el);
+      const m = new DOMMatrix(cs.transform);
+      const u = parseFloat(getComputedStyle(half).width) / 386;
+      const cx = (m.e + el.offsetWidth / 2) / u, cy = (m.f + el.offsetHeight / 2) / u;
+      drag = { it, id: e.pointerId, sx: e.clientX, sy: e.clientY, ox: cx - p.x, oy: cy - p.y, moved: false, rot: it.slot && it.slot.r ? 90 : 0 };
+    });
+    el.addEventListener('pointermove', (e) => {
+      if (!drag || drag.it !== it || drag.id !== e.pointerId) return;
+      if (!drag.moved) {
+        if (Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) < 7) return;
+        drag.moved = true;
+        el.setPointerCapture(e.pointerId);
+        const slot = it.slot;
+        it.slot = null;
+        it.over = false;
+        point.hidden = true;
+        el.classList.remove('is-packed', 'is-over', 'is-squash', 'is-bulky');
+        el.classList.add('is-loose', 'is-held');
+        el.style.setProperty('--hr', (slot && slot.r ? 90 : 0) + 'deg');
+        el.style.setProperty('--w', it.w);
+      }
+      const p = toScene(e);
+      drag.x = p.x + drag.ox;
+      drag.y = p.y + drag.oy;
+      el.style.setProperty('--fx', drag.x.toFixed(1));
+      el.style.setProperty('--fy', drag.y.toFixed(1));
+      const c = cellAt(drag);
+      const near = inside(c) && nearest(it, c.x, c.y);
+      slotEl.hidden = !near;
+      if (near) {
+        const [w, h] = dims(it, near.r);
+        slotEl.style.setProperty('--w', w);
+        slotEl.style.setProperty('--h', h);
+        slotEl.style.setProperty('--sx', near.x);
+        slotEl.style.setProperty('--sy', near.y);
+      }
+    });
+    const end = (e) => {
+      if (!drag || drag.it !== it || drag.id !== e.pointerId) return;
+      const d = drag;
+      drag = null;
+      if (!d.moved) return;
+      it.justDragged = true;
+      setTimeout(() => { it.justDragged = false; }, 0);
+      slotEl.hidden = true;
+      el.classList.remove('is-held');
+      const c = cellAt(d);
+      if (inside(c)) {
+        pack(it, c.x, c.y);
+        changed(`${it.name} in. ${room(litres(inCase()))}`);
+      } else {
+        unpack(it, { x: d.x.toFixed(1), y: d.y.toFixed(1) });
+        changed(`${it.name} out. ${room(litres(inCase()))}`);
+      }
+    };
+    el.addEventListener('pointerup', end);
+    el.addEventListener('pointercancel', end);
+    el.addEventListener('click', () => { if (!it.justDragged) toggle(it); });
+    el.addEventListener('keydown', (e) => {
+      const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+      if (!d || !it.slot || shut || busy) return;
+      e.preventDefault();
+      const s = it.slot;
+      if (free(it, s.x + d[0], s.y + d[1], s.r)) {
+        seat(it, { x: s.x + d[0], y: s.y + d[1], r: s.r });
+        render();
+      }
+    });
+  });
+
+  /* ---- Tag buttons ------------------------------------------------------------ */
+  const best = () => {
+    // Most things first, then most litres. Every load of 35 litres or less has a layout.
+    let top = null;
+    for (let m = 1; m < 1 << items.length; m++) {
+      const list = items.filter((_, i) => m & (1 << i)), n = litres(list);
+      if (n > CAP) continue;
+      if (!top || list.length > top.list.length || (list.length === top.list.length && n > top.n)) top = { list, n };
+    }
+    return top.list;
+  };
+  const listText = () => {
+    const inn = inCase(), out = items.filter((it) => !inn.includes(it));
+    const line = (it) => `- ${it.name} (${it.litres} L)`;
+    return ['Hopsack packing list', `Cabin case: ${litres(inn)} of ${CAP} litres`, '', 'Packed', ...(inn.length ? inn.map(line) : ['- Nothing yet']), ...(out.length ? ['', 'Staying home', ...out.map(line)] : [])].join('\n');
+  };
+  const copy = async (text) => {
+    try { await navigator.clipboard.writeText(text); return true; } catch {
+      const t = document.createElement('textarea');
+      t.value = text;
+      t.className = 'co-defs';
+      root.append(t);
+      t.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch { ok = false; }
+      t.remove();
+      return ok;
+    }
+  };
+  const actions = {
+    close: closeCase,
+    async auto() {
+      if (busy) return;
+      if (shut) await openCase(true);
+      const pick = best(), slots = solve(pick);
+      items.forEach((it) => { if (!pick.includes(it)) { it.slot = null; it.over = false; it.floor = null; } });
+      slots.forEach((s, it) => seat(it, s));
+      const left = items.filter((it) => !pick.includes(it)).map((it) => lower(it.name));
+      changed(`${pick.length} things packed. The ${left.join(' and ')} ${left.length > 1 || /s$/.test(left[0]) ? 'stay' : 'stays'} home.`);
+    },
+    size() {
+      const n = litres(inCase());
+      const hit = SIZES.find(([, l]) => l >= n);
+      picked = hit[1];
+      render();
+      say(n ? `The ${hit[0]} ${hit[1]} is the smallest case for these ${n} litres.` : `Nothing packed yet, so the ${hit[0]} ${hit[1]} will do.`);
+    },
+    async copy() {
+      const ok = await copy(listText());
+      say(ok ? 'Packing list copied.' : 'Copying is blocked here. Select the list by hand.');
+    },
+    async reset() {
+      if (busy) return;
+      if (shut) await openCase(true);
+      items.forEach((it, i) => { it.slot = start[i] && { ...start[i] }; it.over = false; it.floor = null; });
+      changed(room(litres(inCase())));
+    },
+  };
+  root.querySelectorAll('[data-co]').forEach((b) => b.addEventListener('click', () => actions[b.dataset.co]()));
+  render();
+})();
+</script>
+</body>
+</html>

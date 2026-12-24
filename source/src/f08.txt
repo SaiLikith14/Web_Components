@@ -1,0 +1,126 @@
+=== meta
+{ dir: 'feature-sections/08-feature-switches', p: 'fs', title: 'Feature Switches', brand: 'Sieve', style: 'Switches that act on a live inbox', diff: 'medium', genre: 'modern-minimal',
+  summary: 'Four switches, one messy inbox. Turn each feature on and see how much mail is left.',
+  interaction: 'Flip a switch and the inbox folds, sorts and shrinks. The headline counts what is left to read.',
+  fonts: ['Anek Latin:wdth,wght@75..125,400..800'],
+  sig: 'a headline number that falls from twelve as you turn features on',
+  crit: 'P5 H5 E5 S5 R5 V4 · weakest: V, a list of mail is plain; the count is set at 200px and does the shouting',
+  doc: {
+    what: 'Build a feature section for Sieve, a fictional email app. Each feature is a real switch, and beside them is a sample inbox with twelve emails. Turning a feature on changes the inbox at once, and one giant number shows how many emails are left to read. The visitor proves the claim without being told it.',
+    comp: 'Two columns. The left one, five parts of twelve, holds the headline, with the count as its first line, and four switch rows underneath. The right one, seven parts, is the inbox on white, running to the top, right and bottom edges. On phones the switches come first and the inbox follows, and the headline stays pinned to the top so the number is always in sight.',
+    art: 'Bright sky blue field, ink type, white inbox. Anek Latin, a variable font: extra wide at 800 for the number, normal width for everything else. Rows in the inbox are divided by thin lines, senders in bold. No avatars, icons or coloured labels.',
+    inter: '"Fold newsletters" turns four newsletters into one line. "File receipts" takes three receipts out and leaves a note at the bottom. "People first" moves mail from people to the top. "Quiet robots" removes two automatic notices. Rows slide to their new places in 400ms and rows that leave fade out.',
+    acc: 'Every feature is a native checkbox with the switch role and its sentence as the description. The count is status text and is read as a full sentence. The inbox is a list. Reduced motion shows the new inbox at once. With scripting off, the full inbox and the four explanations are shown.',
+    content: 'Headline: the number and "left to read". Twelve sample emails with a sender and a subject, each with a kind: person, newsletter, receipt or robot. The count is worked out from the list.',
+    accept: ['All sixteen combinations of switches give the right count.', 'With every switch on, only people and one newsletter line are left.', 'Turning a switch off brings every email back in its old place.', 'Rows never overlap once they have settled.', 'The headline is readable as one sentence by a screen reader.'] } }
+=== css
+:root {
+  --fs-bg: oklch(80% 0.115 232);
+  --fs-ink: oklch(21% 0.045 250);
+  --fs-paper: oklch(99% 0.003 240);
+  --fs-line: oklch(87% 0.015 240);
+  --fs-rule: oklch(63% 0.1 236);
+  --fs-dim: oklch(44% 0.03 245);
+  --fs-focus: var(--fs-ink);
+  --fs-font: "Anek Latin", "Segoe UI", system-ui, sans-serif;
+}
+
+.fs { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); font-size: 1.125rem; }
+.fs-side { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding: 32px 48px 36px max(48px, calc((100vi - 1560px) / 2)); }
+.fs-title { font-size: clamp(2rem, 1rem + 2.2vw, 3.25rem); font-weight: 700; line-height: 1; letter-spacing: -0.03em; }
+.fs-count { display: block; margin-left: -0.04em; font-size: clamp(9rem, 1rem + 17vw, 18rem); font-weight: 800; font-stretch: 112%; line-height: 0.82; letter-spacing: -0.07em; font-variant-numeric: tabular-nums; }
+.fs-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 24px; min-height: 80px; padding: 8px 0; border-top: 2px solid var(--fs-rule); cursor: pointer; }
+.fs-row b { display: block; font-size: 1.375rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
+.fs-row span { line-height: 1.3; }
+.fs-row input { position: relative; width: 76px; height: 44px; margin: 0; border: 3px solid var(--fs-ink); border-radius: 22px; appearance: none; cursor: pointer; }
+.fs-row input::after { content: ""; position: absolute; left: 4px; top: 4px; width: 30px; height: 30px; border-radius: 50%; background: var(--fs-ink); transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
+.fs-row input:checked { background: var(--fs-ink); }
+.fs-row input:checked::after { background: var(--fs-bg); transform: translateX(32px); }
+.fs-row:hover b { text-decoration: underline; text-underline-offset: 4px; }
+
+.fs-box { padding: 32px max(48px, calc((100vi - 1560px) / 2)) 24px 48px; background: var(--fs-paper); }
+.fs-box h3 { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-bottom: 12px; font-size: 1.375rem; font-weight: 700; letter-spacing: -0.02em; }
+.fs-box h3 small { color: var(--fs-dim); font-size: 1rem; font-weight: 400; letter-spacing: 0; }
+.fs-mail { position: relative; min-height: calc(12 * 56px); list-style: none; }
+.fs-mail li { display: grid; grid-template-columns: minmax(0, 11em) minmax(0, 1fr); align-items: center; gap: 16px; height: 56px; border-top: 1px solid var(--fs-line); }
+.fs-mail li > * { overflow: hidden; line-height: 1.5; text-overflow: ellipsis; white-space: nowrap; }
+.fs-mail b { font-weight: 700; }
+.fs-mail span { color: var(--fs-dim); }
+.fs-mail li[hidden] { display: none; }
+.fs:not([data-js]) .fs-row input { display: none; }
+
+@media (max-width: 899px) {
+  .fs { grid-template-columns: minmax(0, 1fr); }
+  .fs-side { display: contents; }
+  .fs-title { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 12px; padding: 12px 20px 8px; background: var(--fs-bg); font-size: 1.75rem; }
+  .fs-count { display: inline; min-width: 1.1em; font-size: 5rem; line-height: 0.95; }
+  .fs-rows { padding: 0 20px 20px; }
+  .fs-row { min-height: 72px; }
+  .fs-box { padding: 24px 20px 16px; }
+  .fs-mail { min-height: 0; }
+  .fs-mail li { grid-template-columns: minmax(0, 1fr); align-content: center; gap: 0; height: 64px; }
+  .fs-mail li > * { line-height: 1.35; }
+}
+@media (prefers-reduced-motion: reduce) { .fs-row input::after { transition: none; } }
+=== html
+<section class="fs" aria-labelledby="fs-title">
+  <div class="fs-side">
+    <h2 class="fs-title" id="fs-title" role="status" aria-atomic="true"><span class="fs-count" data-count>12</span> left to read</h2>
+    <div class="fs-rows">
+      <label class="fs-row"><span><b>Fold newsletters</b>One line instead of four.</span><input type="checkbox" role="switch" data-do="news"></label>
+      <label class="fs-row"><span><b>File receipts</b>Kept for tax, out of your way.</span><input type="checkbox" role="switch" data-do="receipt"></label>
+      <label class="fs-row"><span><b>Quiet robots</b>No more “someone viewed your page”.</span><input type="checkbox" role="switch" data-do="robot"></label>
+      <label class="fs-row"><span><b>People first</b>Mail written by a human goes on top.</span><input type="checkbox" role="switch" data-do="people"></label>
+    </div>
+  </div>
+  <div class="fs-box">
+    <h3>Monday, 8:40 <small>Sample inbox</small></h3>
+    <ul class="fs-mail" data-mail>
+      <li data-kind="news"><b>The Daily Loaf</b><span>Nine breads you can bake tonight</span></li>
+      <li data-kind="robot"><b>Teamboard</b><span>Someone viewed your page</span></li>
+      <li data-kind="person"><b>Hana Weiss</b><span>Can we move Thursday to the morning?</span></li>
+      <li data-kind="receipt"><b>Northline Rail</b><span>Your receipt for two tickets</span></li>
+      <li data-kind="news"><b>Garden Post</b><span>What to plant before the frost</span></li>
+      <li data-kind="news"><b>Chair Weekly</b><span>The return of the stool</span></li>
+      <li data-kind="receipt"><b>Corner Books</b><span>Receipt for your order</span></li>
+      <li data-kind="person"><b>Dad</b><span>Found your old skates in the loft</span></li>
+      <li data-kind="robot"><b>Teamboard</b><span>You have three new badges</span></li>
+      <li data-kind="receipt"><b>Phone bill</b><span>This month’s receipt is ready</span></li>
+      <li data-kind="news"><b>Long Reads</b><span>One story, forty minutes</span></li>
+      <li data-kind="person"><b>Milo Grant</b><span>The contract, with my two changes</span></li>
+    </ul>
+  </div>
+</section>
+=== js
+const mail = $('[data-mail]'), all = [...mail.children], calm = matchMedia('(prefers-reduced-motion: reduce)');
+const line = (who, what) => {
+  const li = document.createElement('li'), b = document.createElement('b'), s = document.createElement('span');
+  b.textContent = who;
+  s.textContent = what;
+  li.append(b, s);
+  return li;
+};
+const folded = line('4 newsletters', all.filter((x) => x.dataset.kind === 'news').map((x) => x.firstChild.textContent).join(', '));
+const filed = line('3 receipts filed', 'In your receipts folder, not counted');
+
+function sort() {
+  const on = Object.fromEntries($$('[data-do]').map((i) => [i.dataset.do, i.checked]));
+  const was = new Map([...mail.children].map((x) => [x, x.offsetTop]));
+  const first = all.findIndex((x) => x.dataset.kind === 'news');
+  let rows = all.flatMap((x, i) => {
+    const k = x.dataset.kind;
+    if (k === 'news' && on.news) return i === first ? [folded] : [];
+    return (k === 'receipt' && on.receipt) || (k === 'robot' && on.robot) ? [] : [x];
+  });
+  if (on.people) rows = [...rows.filter((x) => x.dataset.kind === 'person'), ...rows.filter((x) => x.dataset.kind !== 'person')];
+  const left = rows.length;
+  mail.replaceChildren(...rows, ...(on.receipt ? [filed] : []));
+  $('[data-count]').textContent = left;
+  if (calm.matches) return;
+  for (const x of mail.children) {
+    const move = was.has(x) ? was.get(x) - x.offsetTop : null;
+    if (move === null) x.animate({ opacity: [0, 1] }, { duration: 300, easing: 'ease-out' });
+    else if (move) x.animate({ transform: [`translateY(${move}px)`, 'none'] }, { duration: 400, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
+  }
+}
+$('.fs-rows').addEventListener('change', sort);

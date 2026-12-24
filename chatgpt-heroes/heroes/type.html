@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forma — Type under tension</title>
+<style>
+@font-face {
+  font-family: DM;
+  src: url('../assets/dm.woff2') format('woff2');
+  font-weight: 100 1000;
+  font-display: swap;
+}
+* {
+  box-sizing: border-box;
+}
+:root {
+  --ink: #0b0b0b;
+  --rubine: #f3351e;
+  --mark: #de2917;
+  --guide: #f8a398;
+  font:
+    500 16px/1.2 DM,
+    Arial,
+    sans-serif;
+  color: var(--ink);
+}
+body,
+h1,
+p {
+  margin: 0;
+}
+body {
+  background: #fff;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: 0 4vw;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  padding: 0;
+}
+button {
+  cursor: pointer;
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #1851db;
+  outline-offset: 5px;
+}
+header,
+footer,
+.logo,
+.meta,
+.actions,
+.bar,
+label,
+.tool {
+  display: flex;
+  align-items: center;
+}
+header,
+footer {
+  justify-content: space-between;
+  gap: 18px;
+  padding: clamp(20px, 3.8vh, 44px) 0;
+}
+header {
+  font-size: clamp(14px, 1.45vw, 21px);
+}
+.logo {
+  font-size: clamp(28px, 3.3vw, 52px);
+  letter-spacing: -0.075em;
+  font-weight: 850;
+  line-height: 1;
+}
+.logo svg {
+  width: 0.95em;
+  height: 0.95em;
+  margin-right: 0.23em;
+}
+sup {
+  font:
+    500 0.35em/1 DM,
+    Arial,
+    sans-serif;
+  align-self: flex-start;
+  margin: 0.2em 0 0 0.16em;
+}
+.meta {
+  gap: 1em;
+  letter-spacing: -0.04em;
+}
+.meta span {
+  color: #686868;
+}
+.copy {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  background: var(--ink);
+  color: white;
+  padding: 0.76em 1.25em;
+  border-radius: 30px;
+  font-weight: 600;
+  font-size: 0.88em;
+  letter-spacing: -0.015em;
+}
+.copy:hover {
+  background: #333;
+}
+.copy svg {
+  width: 1.1em;
+  height: 1.1em;
+}
+main {
+  display: grid;
+  place-items: center;
+  position: relative;
+  min-height: 290px;
+  margin: 5vh 1.8vw 6vh;
+}
+#view {
+  position: absolute;
+  inset: 0;
+  cursor: text;
+  display: grid;
+  place-items: center;
+}
+canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+#box {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  left: 0;
+}
+.guide {
+  position: absolute;
+  background: var(--guide);
+}
+.top,
+.bottom {
+  height: 1px;
+  left: -2vw;
+  right: -2vw;
+}
+.left,
+.right {
+  width: 1px;
+  top: -3vh;
+  bottom: -3vh;
+}
+.top,
+.left {
+  top: 0;
+}
+.bottom {
+  bottom: 0;
+}
+.right {
+  right: 0;
+}
+.guide:is(.left, .right) {
+  top: -3vh;
+}
+.rh {
+  position: absolute;
+  background: #fff;
+  border: 1.5px solid var(--rubine);
+  width: 10px;
+  height: 10px;
+  transform: translate(-50%, -50%);
+}
+.rh.r {
+  left: 100%;
+}
+.rh.b {
+  top: 100%;
+}
+.handle {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  z-index: 1;
+  border-radius: 50%;
+  background: var(--rubine);
+  color: #fff;
+  width: clamp(44px, 4.5vw, 75px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  touch-action: none;
+  pointer-events: auto;
+  cursor: ew-resize;
+  transition: box-shadow 0.15s;
+}
+.handle:hover,
+.handle:active {
+  box-shadow: 0 0 0 7px #ff43212b;
+}
+.handle svg {
+  width: 58%;
+}
+.handle#thickness {
+  left: 50%;
+  cursor: ns-resize;
+}
+#thickness svg {
+  transform: rotate(90deg);
+}
+#length {
+  left: 100%;
+  top: 50%;
+}
+.ruler {
+  position: absolute;
+  top: calc(100% + 2.5vh);
+  height: 7px;
+  background: repeating-linear-gradient(to right, var(--rubine) 0px 1px, transparent 1px 5%);
+  width: 100%;
+  left: 0;
+}
+.ruler::before {
+  content: '';
+  display: block;
+  position: absolute;
+  top: -5px;
+  height: 12px;
+  left: 0;
+  width: 100%;
+  background: repeating-linear-gradient(to right, var(--rubine) 0px 1px, transparent 1px 25%);
+}
+.ruler::after {
+  content: '';
+  display: block;
+  position: absolute;
+  height: 12px;
+  top: -5px;
+  width: 1px;
+  right: 0;
+  background: var(--rubine);
+}
+.unit {
+  position: absolute;
+  color: var(--mark);
+  font:
+    500 clamp(11px, 0.95vw, 14px)/1 Consolas,
+    monospace;
+  white-space: nowrap;
+}
+.wt {
+  bottom: calc(100% + 1.25vh);
+  left: 0;
+}
+.wd {
+  top: calc(100% + 2.8vh + 12px);
+  right: 0;
+}
+.tool {
+  font-size: clamp(14px, 1.35vw, 22px);
+  gap: 12px;
+  white-space: nowrap;
+  letter-spacing: -0.035em;
+}
+.tool svg,
+.edit svg {
+  width: 1.28em;
+  height: 1.28em;
+  flex: none;
+}
+.tool:hover,
+.edit:hover {
+  color: var(--mark);
+}
+.edit {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  cursor: text;
+}
+.edit:focus-within {
+  color: var(--mark);
+}
+#word {
+  min-width: 0;
+  width: 100%;
+  font-size: 1.18em;
+  letter-spacing: -0.03em;
+  font-weight: 650;
+  border-bottom: 1px solid #bbb;
+  line-height: 1.6;
+}
+.bar {
+  width: 100%;
+  gap: 2vw;
+  padding: 22px 0;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr 1fr auto;
+  border-block: 1px solid #d6d6d6;
+  font-size: clamp(15px, 1.2vw, 20px);
+}
+.axis {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+}
+.axis output {
+  font-variant-numeric: tabular-nums;
+}
+input[type='range'] {
+  appearance: none;
+  background: linear-gradient(to right, var(--ink) var(--progress), #ccc var(--progress)) left center/100%
+    2px no-repeat;
+  cursor: pointer;
+  width: 100%;
+  height: 20px;
+  margin: 0;
+  grid-column: 1/-1;
+}
+input[type='range']::-webkit-slider-thumb {
+  appearance: none;
+  background: var(--ink);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+input[type='range']::-moz-range-thumb {
+  background: var(--ink);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: none;
+}
+input[type='range']:hover::-webkit-slider-thumb {
+  background: var(--rubine);
+}
+footer {
+  align-items: center;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding: clamp(16px, 2.6vh, 35px) 0;
+}
+footer p {
+  white-space: nowrap;
+  overflow: hidden;
+}
+#sample {
+  display: block;
+  width: max-content;
+  transform-origin: left center;
+  font-size: clamp(18px, 2vw, 32px);
+  letter-spacing: -0.045em;
+}
+footer > span:last-child {
+  color: #686868;
+  font-size: clamp(12px, 1.15vw, 18px);
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(100%);
+  overflow: hidden;
+}
+dialog {
+  max-width: min(430px, 90vw);
+  font: inherit;
+  border: 1px solid;
+}
+textarea {
+  display: block;
+  width: 100%;
+  height: 110px;
+  margin: 12px 0;
+}
+@media (max-width: 760px) {
+  body {
+    padding-inline: 5vw;
+  }
+  header {
+    padding: 22px 0;
+    gap: 8px;
+  }
+  .meta {
+    font-size: 13px;
+  }
+  .meta span {
+    display: none;
+  }
+  main {
+    margin: 4vh 3vw 5vh;
+    min-height: 230px;
+  }
+  .bar {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 28px;
+  }
+  .tool {
+    grid-row: 1;
+    grid-column: 2;
+    justify-self: end;
+  }
+  .ruler {
+    top: calc(100% + 19px);
+  }
+  .wd {
+    top: calc(100% + 34px);
+  }
+  footer {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-start;
+    padding-top: 18px;
+  }
+  footer p {
+    width: 100%;
+  }
+  #sample {
+    font-size: min(4.3vw, 21px);
+  }
+}
+@media (max-width: 375px) {
+  .meta {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+</style>
+</head>
+<body>
+<header>
+ <h1 class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="currentColor"><path d="M0 0H40L34 8H0ZM0 11H32L26 19H0ZM0 22H24L18 30H0ZM0 33H16L10 40H0Z"/></g></svg>Forma<sup>®</sup><span class="sr"> Type under tension</span></h1>
+ <span class="meta">DM Sans <span>Variable type</span></span>
+ <button id="copy" class="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 16H3V3h12v1"/></svg><span aria-live="polite">Copy CSS</span></button>
+</header>
+<main>
+ <div id="view" title="Edit the sample"><canvas aria-hidden="true"></canvas></div>
+ <div id="box">
+  <i class="guide top"></i><i class="guide bottom"></i><i class="guide left"></i><i class="guide right"></i>
+  <i class="rh"></i><i class="rh r"></i><i class="rh b"></i><i class="rh r b"></i>
+  <div id="thickness" class="handle" title="Pull up for a heavier weight" aria-hidden="true"><svg fill="none" viewBox="0 0 32 24" stroke="currentColor" stroke-width="2.2"><path d="M2 12h28M12 2 2 12l10 10M20 2l10 10-10 10"/></svg></div>
+  <div id="length" class="handle" title="Drag to stretch the type" aria-hidden="true"><svg fill="none" viewBox="0 0 32 24" stroke="currentColor" stroke-width="2.2"><path d="M2 12h28M12 2 2 12l10 10M20 2l10 10-10 10"/></svg></div>
+  <span class="unit wt"></span><div class="ruler"></div><span class="unit wd"></span>
+ </div>
+</main>
+<section aria-label="Typeface settings">
+ <div class="bar">
+  <label class="edit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 21l5-1L21 7l-5-5L3 15zM13 5l5 5"/></svg><span class="sr">Specimen text</span><input id="word" type="text" placeholder="Type here" value="Flex" maxlength="20" spellcheck="false"></label>
+  <label class="axis" for="weight">Weight<output id="wght"></output><input id="weight" type="range" min="100" max="1000" value="835" step="5"></label>
+  <label class="axis" for="width">Width<output id="wdth"></output><input id="width" type="range" min="45" max="110" value="105"></label>
+  <button class="tool" id="reset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 3v7h7M3 10a9 9 0 1 1 1 7"/></svg>Reset</button>
+ </div>
+ <footer>
+  <p><span id="sample">Sphinx of black quartz, judge my vow.</span></p>
+  <span>Drag the red handles to shape the type.</span>
+ </footer>
+</section>
+<dialog><strong>Select and copy the CSS</strong><textarea readonly aria-label="CSS snippet"></textarea><button class="copy">Done</button></dialog>
+<script>
+const $ = (s) => document.querySelector(s)
+const canvas = $('canvas'),
+  view = $('#view'),
+  box = $('#box'),
+  word = $('#word'),
+  width = $('#width'),
+  weight = $('#weight')
+const ctx = canvas.getContext('2d')
+function render() {
+  const dpr = Math.min(devicePixelRatio, 3)
+  const W = view.clientWidth,
+    H = view.clientHeight
+  if (!W || !H) return
+  canvas.width = Math.ceil(W * dpr)
+  canvas.height = Math.ceil(H * dpr)
+  const text = word.value.trim() || 'Flex'
+  const scale = +width.value / 100
+  ctx.scale(dpr, dpr)
+  ctx.font = weight.value + ' 400px DM, Arial, sans-serif'
+  ctx.letterSpacing = '-26px'
+  const m = ctx.measureText(text)
+  const tw = m.actualBoundingBoxLeft + m.actualBoundingBoxRight
+  const th = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent
+  if (tw <= 0 || th <= 0) return
+  const w = ((W - 2) * scale) / 1.1
+  const h = Math.min(H * 0.94, ((W * th) / tw) * (W < 680 ? 1.32 : 1.08))
+  const y = (H - h) * 0.5
+  const x = (W - ((W - 2) * 1.05) / 1.1) * 0.45
+  const origin = Math.min(x, W - w - 1)
+  ctx.translate(origin, y)
+  ctx.scale(w / tw, h / th)
+  ctx.fillStyle = '#0b0b0b'
+  ctx.fillText(text, m.actualBoundingBoxLeft, m.actualBoundingBoxAscent)
+  Object.assign(box.style, { left: origin + 'px', top: y + 'px', height: h + 'px', width: w + 'px' })
+  $('#wght').textContent = weight.value
+  $('#wdth').textContent = width.value + '%'
+  $('.wt').textContent = 'wght ' + weight.value
+  $('.wd').textContent = 'wdth ' + width.value + '%'
+  for (const el of [weight, width])
+    el.style.setProperty('--progress', (100 * (el.value - el.min)) / (el.max - el.min) + '%')
+  $('#sample').style.fontWeight = weight.value
+  $('#sample').style.transform = 'scaleX(' + scale + ')'
+}
+new ResizeObserver(render).observe(view)
+document.fonts.load('835 400px DM').then(render, render)
+for (const el of [weight, width, word]) el.addEventListener('input', render)
+view.onclick = () => {
+  word.focus()
+  word.select()
+}
+function dragAxis(el, input, measure) {
+  let start
+  el.onpointerdown = (e) => {
+    e.preventDefault()
+    el.setPointerCapture(e.pointerId)
+    start = { x: e.clientX, y: e.clientY, v: Number(input.value) }
+  }
+  el.onpointermove = (e) => {
+    if (!el.hasPointerCapture(e.pointerId)) return
+    input.value = start.v + measure(e.clientX - start.x, e.clientY - start.y)
+    render()
+  }
+}
+dragAxis($('#length'), width, (x) => (x * 110) / view.clientWidth)
+dragAxis($('#thickness'), weight, (x, y) => (-y * 900) / view.clientHeight)
+$('#reset').onclick = () => {
+  for (const el of [word, width, weight]) el.value = el.defaultValue
+  render()
+}
+const dialog = $('dialog')
+dialog.querySelector('button').onclick = () => dialog.close()
+let timer
+$('#copy').onclick = async () => {
+  const css =
+    '/* Load the variable DM Sans font before using this rule. */\n.specimen {\n  display: inline-block;\n  font-family: "DM Sans", sans-serif;\n  font-weight: ' +
+    weight.value +
+    ';\n  letter-spacing: -0.065em;\n  transform-origin: left center;\n  transform: scaleX(' +
+    Number(width.value) / 100 +
+    ');\n}'
+  try {
+    await navigator.clipboard.writeText(css)
+    $('#copy span').textContent = 'Copied!'
+    clearTimeout(timer)
+    timer = setTimeout(() => ($('#copy span').textContent = 'Copy CSS'), 1700)
+  } catch {
+    $('textarea').value = css
+    dialog.showModal()
+    $('textarea').select()
+  }
+}
+</script>
+</body>
+</html>

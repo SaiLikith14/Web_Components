@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Back Index footer for Field &amp; Margin, an independent publisher</title>
+<meta name="description" content="A footer set like the index at the back of a book: an A to Z letter rail, entries with page-style references, and a filter.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · footer · custom · component scope · genre: editorial · posture: restrained · signature: the site set as a book's back index, page references for links and dead letters left in the rail */
+/* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V5 · weakest: H, thirty entries can turn to grey; group letters set heavy, page numbers in tabular figures and a column rule give the eye a grid */
+:root {
+  --bi-page: oklch(98% 0.005 245);
+  --bi-paper: oklch(94% 0.013 245);
+  --bi-field: oklch(98.5% 0.005 245);
+  --bi-ink: oklch(27% 0.075 262);
+  --bi-ink-2: oklch(41% 0.06 262);
+  --bi-rule: oklch(74% 0.05 262);
+  --bi-off: oklch(60% 0.035 262);
+  --bi-mark: oklch(86% 0.045 245);
+  --bi-font: "Newsreader", ui-serif, Georgia, serif;
+  --bi-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; overflow-x: clip; }
+body {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bi-page);
+  color: var(--bi-ink);
+  font-family: var(--bi-font);
+}
+.demo-page { width: 100%; max-width: 1360px; margin: 0 auto; padding: 64px 24px; }
+.demo-page p { margin: 0; color: var(--bi-ink-2); font-size: 1.375rem; line-height: 1.4; text-wrap: balance; }
+
+/* Footer */
+.bi {
+  margin-top: auto;
+  background: var(--bi-paper);
+  color: var(--bi-ink);
+  font-family: var(--bi-font);
+  font-optical-sizing: auto;
+}
+.bi ::selection { background: var(--bi-ink); color: var(--bi-paper); }
+.bi-inner { max-width: 1360px; margin: 0 auto; padding: 64px 24px 40px; }
+.bi-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  align-items: end;
+}
+.bi-title {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: break-word;
+  font-size: clamp(3.5rem, 2.5rem + 4vw, 6.5rem);
+  font-weight: 300;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+.bi-line { margin: 0; max-width: 34ch; font-size: 1.125rem; line-height: 1.45; color: var(--bi-ink-2); font-style: italic; }
+.bi-filter { display: grid; gap: 8px; }
+.bi-filter label { font-size: 0.9375rem; color: var(--bi-ink); }
+.bi-input {
+  width: 100%;
+  height: 48px;
+  padding: 0 16px;
+  border: 1px solid var(--bi-ink-2);
+  border-radius: 2px;
+  background: var(--bi-field);
+  color: var(--bi-ink);
+  font: inherit;
+  font-size: 1.0625rem;
+  caret-color: var(--bi-ink);
+}
+.bi-input::placeholder { color: var(--bi-ink-2); font-style: italic; }
+.bi-input:hover { border-color: var(--bi-ink); }
+.bi-input:focus-visible { outline: 2px solid var(--bi-ink); outline-offset: 2px; }
+.bi-input:disabled { opacity: 0.6; cursor: not-allowed; }
+.bi-count { margin: 0; min-height: 1.5em; font-size: 0.9375rem; color: var(--bi-ink-2); font-variant-numeric: tabular-nums; }
+
+/* Letter rail */
+.bi-rail { margin-top: 40px; border-top: 1px solid var(--bi-rule); border-bottom: 1px solid var(--bi-rule); }
+.bi-rail ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+}
+.bi-letter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  color: var(--bi-ink);
+  font-size: 1.25rem;
+  font-weight: 600;
+  text-decoration: none;
+  font-variant-numeric: lining-nums;
+  transition: background-color 160ms var(--bi-ease);
+}
+a.bi-letter[href]:hover { background: var(--bi-mark); }
+a.bi-letter[href]:active { background: var(--bi-rule); }
+.bi-letter[aria-disabled="true"] {
+  color: var(--bi-off);
+  font-weight: 300;
+  cursor: default;
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+.bi-letter:focus-visible { outline: 2px solid var(--bi-ink); outline-offset: -2px; transition: none; }
+
+/* Entries */
+.bi-entries { margin-top: 32px; columns: 2 9rem; column-gap: 32px; column-rule: 1px solid var(--bi-rule); }
+.bi-group { break-inside: avoid; padding-bottom: 20px; position: relative; }
+.bi-group::before {
+  content: "";
+  position: absolute;
+  inset: -4px -12px 8px;
+  background: var(--bi-mark);
+  border-radius: 2px;
+  opacity: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.bi-group > * { position: relative; z-index: 1; }
+.bi-group.is-target::before { animation: bi-flash 1400ms var(--bi-ease); }
+.bi-group:target::before { opacity: 1; }
+.bi.js .bi-group:target::before { opacity: 0; }
+@keyframes bi-flash { 0% { opacity: 1; } 60% { opacity: 1; } 100% { opacity: 0; } }
+.bi-group h3 {
+  margin: 0 0 4px;
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.1;
+  outline: none;
+}
+.bi-group h3:focus-visible { outline: 2px solid var(--bi-ink); outline-offset: 2px; }
+.bi-group ul { list-style: none; margin: 0; padding: 0; }
+.bi-group ul ul { padding-left: 16px; }
+.bi-entry {
+  display: block;
+  padding: 12px 0 12px 16px;
+  text-indent: -16px;
+  color: var(--bi-ink);
+  font-size: 1.0625rem;
+  line-height: 1.3;
+  text-decoration: none;
+  transition: color 160ms var(--bi-ease);
+}
+.bi-entry:hover .bi-term { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.bi-entry:active { color: var(--bi-ink-2); }
+.bi-entry:focus-visible { outline: 2px solid var(--bi-ink); outline-offset: 2px; border-radius: 2px; transition: none; }
+.bi-pg { font-variant-numeric: tabular-nums lining-nums; color: var(--bi-ink-2); }
+.bi-see { font-style: italic; color: var(--bi-ink-2); }
+.bi-entry mark { background: var(--bi-mark); color: inherit; border-radius: 2px; }
+.bi [hidden] { display: none; }
+
+.bi-empty {
+  margin: 32px 0 0;
+  padding: 24px 0;
+  border-top: 1px solid var(--bi-rule);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+  font-size: 1.125rem;
+}
+.bi-empty p { margin: 0; max-width: 52ch; }
+.bi-clear {
+  height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--bi-ink);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--bi-ink);
+  font: inherit;
+  font-size: 1rem;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 160ms var(--bi-ease), color 160ms var(--bi-ease);
+}
+.bi-clear:hover { background: var(--bi-ink); color: var(--bi-paper); }
+.bi-clear:active { background: var(--bi-ink-2); color: var(--bi-paper); }
+.bi-clear:focus-visible { outline: 2px solid var(--bi-ink); outline-offset: 2px; transition: none; }
+.bi-clear:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.bi-foot {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid var(--bi-rule);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  font-size: 0.9375rem;
+  color: var(--bi-ink-2);
+}
+.bi-foot p, .bi-foot address { margin: 0; font-style: normal; }
+
+@media (pointer: fine) {
+  .bi-entry { padding-top: 4px; padding-bottom: 4px; }
+}
+@media (min-width: 560px) {
+  .bi-rail ul { grid-template-columns: repeat(13, minmax(0, 1fr)); }
+  .bi-entries { columns: 3 10rem; }
+}
+@media (min-width: 768px) {
+  .bi-inner { padding: 80px 40px 40px; }
+  .bi-head { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 40px; }
+  .bi-title { grid-column: 1 / -1; }
+}
+@media (min-width: 1100px) {
+  .bi-inner { padding: 96px 48px 48px; }
+  .bi-head { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px; }
+  .bi-title { grid-column: 1 / span 4; }
+  .bi-line { grid-column: 5 / span 4; }
+  .bi-filter { grid-column: 9 / -1; }
+  .bi-rail ul { grid-template-columns: repeat(26, minmax(0, 1fr)); }
+  .bi-entries { columns: 4 12rem; column-gap: 48px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bi-letter, .bi-entry, .bi-clear { transition: none; }
+  .bi-group.is-target::before { animation: none; }
+}
+</style>
+</head>
+<body>
+<!-- sample page: start. It stands in for your own page; delete it, and the .demo-page rules in the CSS. -->
+<main class="demo-page">
+  <p>The next issue is at the printer. Thank you for reading this one.</p>
+</main>
+<!-- sample page: end -->
+
+<footer class="bi" aria-labelledby="bi-title">
+  <div class="bi-inner">
+    <div class="bi-head">
+      <h2 class="bi-title" id="bi-title">Index</h2>
+      <p class="bi-line">Every page of Field &amp; Margin, in the order a reader looks for it.</p>
+      <div class="bi-filter">
+        <label for="bi-q">Filter the index</label>
+        <input class="bi-input" id="bi-q" type="search" autocomplete="off" spellcheck="false" placeholder="poetry, rights, events" aria-describedby="bi-count">
+        <p class="bi-count" id="bi-count" aria-live="polite">29 entries</p>
+      </div>
+    </div>
+
+    <nav class="bi-rail" aria-label="Index letters">
+      <ul>
+        <li><a class="bi-letter" href="#bi-a">A</a></li>
+        <li><a class="bi-letter" href="#bi-b">B</a></li>
+        <li><a class="bi-letter" href="#bi-c">C</a></li>
+        <li><a class="bi-letter" role="link" aria-disabled="true">D</a></li>
+        <li><a class="bi-letter" href="#bi-e">E</a></li>
+        <li><a class="bi-letter" href="#bi-f">F</a></li>
+        <li><a class="bi-letter" href="#bi-g">G</a></li>
+        <li><a class="bi-letter" role="link" aria-disabled="true">H</a></li>
+        <li><a class="bi-letter" href="#bi-i">I</a></li>
+        <li><a class="bi-letter" href="#bi-j">J</a></li>
+        <li><a class="bi-letter" role="link" aria-disabled="true">K</a></li>
+        <li><a class="bi-letter" href="#bi-l">L</a></li>
+        <li><a class="bi-letter" role="link" aria-disabled="true">M</a></li>
+        <li><a class="bi-letter" href="#bi-n">N</a></li>
+        <li><a class="bi-letter" role="link" aria-disabled="true">O</a></li>
+        <li><a class="bi-letter" href="#bi-p">P</a></li>
+        <li><a class="bi-letter" role="link" aria-disabled="true">Q</a></li>
+        <li><a class="bi-letter" href="#bi-r">R</a></li>
+        <li><a class="bi-letter" href="#bi-s">S</a></li>
+        <li><a class="bi-letter" href="#bi-t">T</a></li>
+        <li><a class="bi-letter" role="link" aria-disabled="true">U</a></li>
+        <li><a class="bi-letter" role="link" aria-disabled="true">V</a></li>
+        <li><a class="bi-letter" role="link" aria-disabled="true">W</a></li>
+        <li><a class="bi-letter" role="link" aria-disabled="true">X</a></li>
+        <li><a class="bi-letter" role="link" aria-disabled="true">Y</a></li>
+        <li><a class="bi-letter" role="link" aria-disabled="true">Z</a></li>
+      </ul>
+    </nav>
+
+    <nav class="bi-entries" aria-label="Site index">
+      <section class="bi-group" id="bi-a" aria-labelledby="bi-a-h">
+        <h3 id="bi-a-h" tabindex="-1">A</h3>
+        <ul>
+          <li><a class="bi-entry" href="#about"><span class="bi-term">About the press</span>, <span class="bi-pg">2</span></a></li>
+          <li><a class="bi-entry" href="#audio"><span class="bi-term">Audio editions</span>, <span class="bi-pg">19</span></a></li>
+          <li><a class="bi-entry" href="#authors"><span class="bi-term">Authors</span>, <span class="bi-pg">12</span></a></li>
+        </ul>
+      </section>
+      <section class="bi-group" id="bi-b" aria-labelledby="bi-b-h">
+        <h3 id="bi-b-h" tabindex="-1">B</h3>
+        <ul>
+          <li><a class="bi-entry" href="#backlist"><span class="bi-term">Backlist</span>, <span class="bi-pg">6</span></a></li>
+          <li><a class="bi-entry" href="#bluesky"><span class="bi-term">Bluesky</span>, <span class="bi-pg">42</span></a></li>
+          <li><a class="bi-entry" href="#bookshops"><span class="bi-term">Bookshops near you</span>, <span class="bi-pg">27</span></a></li>
+        </ul>
+      </section>
+      <section class="bi-group" id="bi-c" aria-labelledby="bi-c-h">
+        <h3 id="bi-c-h" tabindex="-1">C</h3>
+        <ul>
+          <li><a class="bi-entry" href="#catalogue"><span class="bi-term">Catalogue</span>, <span class="bi-pg">4</span></a></li>
+          <li><a class="bi-entry" href="#contact"><span class="bi-term">Contact</span>, <span class="bi-pg">40</span></a></li>
+          <li><a class="bi-entry" href="#cookies"><span class="bi-term">Cookies</span>, <span class="bi-pg">44</span></a></li>
+        </ul>
+      </section>
+      <section class="bi-group" id="bi-e" aria-labelledby="bi-e-h">
+        <h3 id="bi-e-h" tabindex="-1">E</h3>
+        <ul>
+          <li><a class="bi-entry" href="#editors"><span class="bi-term">Editors</span>, <span class="bi-pg">3</span></a></li>
+          <li><a class="bi-entry" href="#events"><span class="bi-term">Events and readings</span>, <span class="bi-pg">22</span></a></li>
+        </ul>
+      </section>
+      <section class="bi-group" id="bi-f" aria-labelledby="bi-f-h">
+        <h3 id="bi-f-h" tabindex="-1">F</h3>
+        <ul>
+          <li><a class="bi-entry" href="#forthcoming"><span class="bi-term">Forthcoming titles</span>, <span class="bi-pg">5</span></a></li>
+          <li><a class="bi-entry" href="#foreign-rights"><span class="bi-term">Foreign rights</span>, <span class="bi-pg">34</span></a></li>
+        </ul>
+      </section>
+      <section class="bi-group" id="bi-g" aria-labelledby="bi-g-h">
+        <h3 id="bi-g-h" tabindex="-1">G</h3>
+        <ul>
+          <li><a class="bi-entry" href="#gifts"><span class="bi-term">Gift subscriptions</span>, <span class="bi-pg">17</span></a></li>
+        </ul>
+      </section>
+      <section class="bi-group" id="bi-i" aria-labelledby="bi-i-h">
+        <h3 id="bi-i-h" tabindex="-1">I</h3>
+        <ul>
+          <li><a class="bi-entry" href="#instagram"><span class="bi-term">Instagram</span>, <span class="bi-pg">41</span></a></li>
+        </ul>
+      </section>
+      <section class="bi-group" id="bi-j" aria-labelledby="bi-j-h">
+        <h3 id="bi-j-h" tabindex="-1">J</h3>
+        <ul>
+          <li><a class="bi-entry" href="#jobs"><span class="bi-term">Jobs at the press</span>, <span class="bi-pg">38</span></a></li>
+        </ul>
+      </section>
+      <section class="bi-group" id="bi-l" aria-labelledby="bi-l-h">
+        <h3 id="bi-l-h" tabindex="-1">L</h3>
+        <ul>
+          <li><a class="bi-entry" href="#letters"><span class="bi-term">Letters, our fortnightly note</span>, <span class="bi-pg">21</span></a></li>
+        </ul>
+      </section>
+      <section class="bi-group" id="bi-n" aria-labelledby="bi-n-h">
+        <h3 id="bi-n-h" tabindex="-1">N</h3>
+        <ul>
+          <li><a class="bi-entry" href="#bi-l" data-see="letters"><span class="bi-term">Newsletter</span>, <span class="bi-see">see Letters</span></a></li>
+        </ul>
+      </section>
+      <section class="bi-group" id="bi-p" aria-labelledby="bi-p-h">
+        <h3 id="bi-p-h" tabindex="-1">P</h3>
+        <ul>
+          <li><a class="bi-entry" href="#poetry"><span class="bi-term">Poetry list</span>, <span class="bi-pg">8</span></a></li>
+          <li><a class="bi-entry" href="#press"><span class="bi-term">Press enquiries</span>, <span class="bi-pg">36</span></a></li>
+          <li><a class="bi-entry" href="#privacy"><span class="bi-term">Privacy</span>, <span class="bi-pg">45</span></a></li>
+        </ul>
+      </section>
+      <section class="bi-group" id="bi-r" aria-labelledby="bi-r-h">
+        <h3 id="bi-r-h" tabindex="-1">R</h3>
+        <ul>
+          <li><a class="bi-entry" href="#guides"><span class="bi-term">Reading guides</span>, <span class="bi-pg">15</span></a></li>
+          <li><a class="bi-entry" href="#rights"><span class="bi-term">Rights and permissions</span>, <span class="bi-pg">33</span></a></li>
+        </ul>
+      </section>
+      <section class="bi-group" id="bi-s" aria-labelledby="bi-s-h">
+        <h3 id="bi-s-h" tabindex="-1">S</h3>
+        <ul>
+          <li><a class="bi-entry" href="#submissions"><span class="bi-term">Submissions</span>, <span class="bi-pg">30</span></a>
+            <ul>
+              <li><a class="bi-entry" href="#submit-fiction"><span class="bi-term">fiction</span>, <span class="bi-pg">30</span></a></li>
+              <li><a class="bi-entry" href="#submit-poetry"><span class="bi-term">poetry</span>, <span class="bi-pg">31</span></a></li>
+              <li><a class="bi-entry" href="#submit-guidelines"><span class="bi-term">guidelines</span>, <span class="bi-pg">32</span></a></li>
+            </ul>
+          </li>
+          <li><a class="bi-entry" href="#subscriptions"><span class="bi-term">Subscriptions</span>, <span class="bi-pg">16</span></a></li>
+        </ul>
+      </section>
+      <section class="bi-group" id="bi-t" aria-labelledby="bi-t-h">
+        <h3 id="bi-t-h" tabindex="-1">T</h3>
+        <ul>
+          <li><a class="bi-entry" href="#translation"><span class="bi-term">Translation list</span>, <span class="bi-pg">10</span></a></li>
+        </ul>
+      </section>
+    </nav>
+
+    <div class="bi-empty" hidden>
+      <p>Nothing in the index under &ldquo;<span class="bi-empty-q"></span>&rdquo;. Try a shorter word, or browse by letter.</p>
+      <button class="bi-clear" type="button">Clear the filter</button>
+    </div>
+
+    <div class="bi-foot">
+      <address>Field &amp; Margin, 14 Corder Street, Norwich NR2 1AH</address>
+      <p>© 2026 Field &amp; Margin Press</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const root = document.querySelector('.bi');
+  if (!root) return;
+  root.classList.add('js');
+  const input = root.querySelector('.bi-input');
+  const count = root.querySelector('.bi-count');
+  const empty = root.querySelector('.bi-empty');
+  const emptyQ = root.querySelector('.bi-empty-q');
+  const clearBtn = root.querySelector('.bi-clear');
+  const letters = Array.from(root.querySelectorAll('.bi-letter'));
+  const groups = Array.from(root.querySelectorAll('.bi-group'));
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+  // Remember each letter's target and each term's original text.
+  letters.forEach((a) => { a.dataset.target = (a.getAttribute('href') || '').slice(1); });
+  const terms = Array.from(root.querySelectorAll('.bi-term'));
+  terms.forEach((t) => { t.dataset.text = t.textContent; });
+  const total = root.querySelectorAll('.bi-entry').length;
+
+  // Roving tabindex across the enabled letters.
+  const enabled = () => letters.filter((a) => a.getAttribute('aria-disabled') !== 'true');
+  let current = enabled()[0] || null;
+  const syncTabs = () => {
+    const on = enabled();
+    if (!on.includes(current)) current = on[0] || null;
+    letters.forEach((a) => { a.tabIndex = a === current ? 0 : -1; });
+  };
+  const setLetter = (a, on) => {
+    if (on) {
+      a.setAttribute('href', '#' + a.dataset.target);
+      a.removeAttribute('aria-disabled');
+    } else {
+      a.removeAttribute('href');
+      a.setAttribute('aria-disabled', 'true');
+    }
+  };
+
+  const highlight = (el, q) => {
+    const text = el.dataset.text;
+    el.textContent = '';
+    const i = q ? norm(text).indexOf(q) : -1;
+    if (i < 0) { el.textContent = text; return; }
+    const mark = document.createElement('mark');
+    mark.textContent = text.slice(i, i + q.length);
+    el.append(text.slice(0, i), mark, text.slice(i + q.length));
+  };
+
+  const apply = () => {
+    const q = norm(input.value.trim());
+    let shown = 0;
+    groups.forEach((g) => {
+      let any = false;
+      g.querySelectorAll(':scope > ul > li').forEach((li) => {
+        const own = li.querySelector(':scope > .bi-entry');
+        const ownTerm = own.querySelector('.bi-term');
+        const ownHit = !q || norm(ownTerm.dataset.text).includes(q);
+        const subs = Array.from(li.querySelectorAll(':scope > ul > li'));
+        let subHits = 0;
+        subs.forEach((s) => {
+          const t = s.querySelector('.bi-term');
+          const hit = !q || ownHit || norm(t.dataset.text).includes(q);
+          s.hidden = !hit;
+          highlight(t, q);
+          if (hit) subHits += 1;
+        });
+        const show = ownHit || subHits > 0;
+        li.hidden = !show;
+        highlight(ownTerm, ownHit ? q : '');
+        if (show) { any = true; shown += 1 + subHits; }
+      });
+      g.hidden = !any;
+      const letter = letters.find((a) => a.dataset.target === g.id);
+      if (letter) setLetter(letter, any);
+    });
+    syncTabs();
+    empty.hidden = shown > 0;
+    emptyQ.textContent = input.value.trim();
+    if (!q) count.textContent = total + ' entries';
+    else if (shown === 0) count.textContent = 'No entries match';
+    else count.textContent = shown + (shown === 1 ? ' entry matches ' : ' entries match ') + '\u201c' + input.value.trim() + '\u201d';
+  };
+
+  input.addEventListener('input', apply);
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && input.value) { e.preventDefault(); input.value = ''; apply(); }
+  });
+  clearBtn.addEventListener('click', () => { input.value = ''; apply(); input.focus(); });
+
+  // Jump to a group: scroll, focus its heading, flash it.
+  const jump = (id) => {
+    const g = root.querySelector('#' + CSS.escape(id));
+    if (!g || g.hidden) return;
+    g.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'nearest' });
+    const h = g.querySelector('h3');
+    if (h) h.focus({ preventScroll: true });
+    g.classList.remove('is-target');
+    void g.offsetWidth;
+    g.classList.add('is-target');
+  };
+  root.addEventListener('click', (e) => {
+    const a = e.target.closest('a');
+    if (!a || !root.contains(a)) return;
+    if (a.getAttribute('aria-disabled') === 'true') { e.preventDefault(); return; }
+    const href = a.getAttribute('href') || '';
+    if (/^#bi-[a-z]$/.test(href)) {
+      e.preventDefault();
+      if (a.classList.contains('bi-letter')) { current = a; syncTabs(); }
+      jump(href.slice(1));
+    }
+  });
+  root.querySelector('.bi-rail').addEventListener('keydown', (e) => {
+    const on = enabled();
+    const i = on.indexOf(document.activeElement);
+    if (i < 0) return;
+    let next = null;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = on[(i + 1) % on.length];
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = on[(i - 1 + on.length) % on.length];
+    else if (e.key === 'Home') next = on[0];
+    else if (e.key === 'End') next = on[on.length - 1];
+    if (!next) return;
+    e.preventDefault();
+    current = next;
+    syncTabs();
+    next.focus();
+  });
+  groups.forEach((g) => g.addEventListener('animationend', () => g.classList.remove('is-target')));
+  syncTabs();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Torch call to action for Deepwell Caves</title>
+<meta name="description" content="A cave tour section in the dark, where your pointer is the torch that finds the photograph.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Faculty+Glyphic&amp;family=Schibsted+Grotesk:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+/* Hallmark · call to action · custom · component scope · signature: a real cave you can only see where you point */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: E, a dark page needs a hint; the light starts on the best part of the photo and drifts until you take it */
+/* Hallmark · waive 26b · We hand you a torch and switch off the lights · the tour can be asked for with the lights on or off, so the button never goes dark */
+:root {
+  --tl-bg: oklch(15% 0.018 60);
+  --tl-ink: oklch(94% 0.025 82);
+  --tl-gold: oklch(83% 0.115 78);
+  --tl-lift: oklch(90% 0.085 82);
+  --tl-focus: var(--tl-ink);
+  --tl-font: "Schibsted Grotesk", "Segoe UI", sans-serif;
+  --tl-face: "Faculty Glyphic", Georgia, serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body { background: var(--tl-bg); color: var(--tl-ink); font-family: var(--tl-font); -webkit-font-smoothing: antialiased; }
+
+.tl { box-sizing: border-box; min-height: min(100svh, 860px); background: var(--tl-bg); color: var(--tl-ink); font-family: var(--tl-font); font-size: 1.0625rem; line-height: 1.45; }
+.tl *, .tl *::before, .tl *::after { box-sizing: border-box; }
+.tl :where(h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote, fieldset, legend, pre) { margin: 0; padding: 0; border: 0; min-width: 0; }
+.tl :where(h1, h2, h3) { text-wrap: balance; }
+.tl :where(p, li) { text-wrap: pretty; }
+.tl [hidden] { display: none; }
+.tl :focus-visible { outline: 3px solid var(--tl-focus); outline-offset: 3px; }
+
+.tl { position: relative; display: grid; align-items: end; overflow: clip; isolation: isolate; }
+.tl > img { position: absolute; inset: 0; z-index: -3; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+/* The torch: a soft round window that moves one way while the bright photo inside it moves the other. */
+.tl-beam { --r: clamp(150px, 21vw, 400px); position: absolute; left: calc(var(--r) * -1); top: calc(var(--r) * -1); z-index: -2; display: none; width: calc(var(--r) * 2); height: calc(var(--r) * 2); overflow: clip; mask: radial-gradient(circle closest-side, black 62%, transparent); pointer-events: none; will-change: transform; }
+.tl-beam img { position: absolute; left: var(--r); top: var(--r); width: var(--w); max-width: none; height: var(--h); object-fit: cover; object-position: 50% 30%; filter: brightness(1.45); will-change: transform; }
+.tl[data-js] .tl-beam { display: block; }
+.tl[data-on] .tl-beam { visibility: hidden; }
+.tl[data-js] > img { opacity: 0.13; transition: opacity 600ms ease-out; }
+.tl[data-js][data-on] > img { opacity: 1; }
+.tl::after { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse 72% 104% at 0 100%, var(--tl-bg) 62%, transparent); opacity: 0.88; pointer-events: none; }
+
+.tl-words { padding: 0 max(40px, calc((100% - 1560px) / 2)) 40px; }
+.tl-title { max-width: 12ch; font: 400 clamp(3.25rem, 1rem + 7vw, 8.5rem)/1.04 var(--tl-face); letter-spacing: -0.035em; overflow-wrap: break-word; }
+.tl-line { max-width: 44ch; margin-top: 20px; font-size: 1.25rem; line-height: 1.4; }
+.tl-act { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; margin-top: 28px; }
+.tl-go { min-height: 60px; padding: 0 28px; border: 0; border-radius: 6px; background: var(--tl-gold); color: var(--tl-bg); font: 600 1.1875rem/1 var(--tl-font); white-space: nowrap; cursor: pointer; }
+.tl-go:hover { background: var(--tl-lift); }
+.tl-go:active, .tl-all:active { transform: translateY(1px); }
+.tl-all { min-height: 48px; padding: 0; border: 0; background: none; color: inherit; font: 600 1.0625rem/1 var(--tl-font); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; white-space: nowrap; cursor: pointer; }
+.tl-all:hover { color: var(--tl-gold); }
+.tl:not([data-js]) .tl-all { display: none; }
+.tl-credit { margin-top: 12px; font-size: 0.875rem; }
+.tl-credit a { display: inline-block; padding-block: 8px; color: inherit; }
+
+@media (max-width: 799px) {
+  .tl::after { background: linear-gradient(to top, var(--tl-bg) 56%, transparent 82%); }
+  .tl-words { padding: 0 20px 20px; }
+  .tl-title { font-size: clamp(3rem, 15vw, 6rem); }
+  .tl-line { font-size: 1.125rem; }
+}
+@media (max-width: 479px) {
+  .tl-go { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tl[data-js] > img { transition: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="tl" aria-labelledby="tl-title">
+    <img src="https://images.unsplash.com/photo-1779814888539-310978a5dada?w=2000&amp;q=80&amp;auto=format&amp;fit=crop" alt="Tall golden stalactites hanging in a deep cave" style="object-position:50% 40%">
+    <div class="tl-beam" aria-hidden="true" data-beam><img src="https://images.unsplash.com/photo-1779814888539-310978a5dada?w=2000&amp;q=80&amp;auto=format&amp;fit=crop" alt="Tall golden stalactites hanging in a deep cave" style="object-position:50% 40%" data-lit></div>
+    <div class="tl-words">
+      <h2 class="tl-title" id="tl-title">Bring your own light.</h2>
+      <p class="tl-line">We hand you a torch and switch off the lights. It takes an hour.</p>
+      <div class="tl-act">
+        <button class="tl-go" type="button" data-primary>Join the torch tour</button>
+        <button class="tl-all" type="button" aria-pressed="false" data-all>Turn on the lights</button>
+        <p role="status" data-say></p>
+      </div>
+      <p class="tl-credit">Sample caves. Photo by <a href="https://unsplash.com/@krzysztof_h?utm_source=component_library&amp;utm_medium=referral">Krzysztof</a> on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a></p>
+    </div>
+  </section>
+</main>
+<script>
+(() => {
+  const root = document.querySelector('.tl');
+  const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
+  root.dataset.js = '';
+
+  const beam = $('[data-beam]'), lit = $('[data-lit]'), all = $('[data-all]');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  let aim = null, x = 0, y = 0, seen = false, frame = 0, before = 0;
+
+  // Until someone takes the torch, it drifts over the formations.
+  const drift = (t) => ({ x: root.clientWidth * (0.6 + 0.2 * Math.sin(t / 2600)), y: root.clientHeight * (0.3 + 0.08 * Math.sin(t / 1700)) });
+  const put = () => {
+    beam.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+    lit.style.transform = `translate3d(${(-x).toFixed(1)}px, ${(-y).toFixed(1)}px, 0)`;
+  };
+  function step(t) {
+    // The same speed on slow and fast screens
+    const to = aim || drift(t), gap = Math.min(100, t - before), pull = still.matches ? 1 : 1 - Math.exp(-gap / (aim ? 95 : 320));
+    before = t;
+    x += (to.x - x) * pull;
+    y += (to.y - y) * pull;
+    put();
+    const resting = aim && Math.hypot(to.x - x, to.y - y) < 0.3;
+    frame = seen && !resting && !root.hasAttribute('data-on') && !(still.matches && !aim) ? requestAnimationFrame(step) : 0;
+  }
+  const wake = () => { if (!frame && seen) { before = performance.now() - 16; frame = requestAnimationFrame(step); } };
+  const point = (e) => { const b = root.getBoundingClientRect(); aim = { x: e.clientX - b.left, y: e.clientY - b.top }; wake(); };
+  root.addEventListener('pointermove', point);
+  root.addEventListener('pointerdown', point);
+  // A finger may scroll the page and still move the light.
+  root.addEventListener('touchmove', (e) => point(e.touches[0]), { passive: true });
+
+  all.addEventListener('click', () => {
+    const on = root.toggleAttribute('data-on');
+    all.setAttribute('aria-pressed', on);
+    all.textContent = on ? 'Turn them off again' : 'Turn on the lights';
+    wake();
+  });
+  $('[data-primary]').addEventListener('click', () => { $('[data-say]').textContent = 'This is a demo, so no tour was booked.'; });
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; wake(); }).observe(root);
+  new ResizeObserver(() => { beam.style.setProperty('--w', `${root.clientWidth}px`); beam.style.setProperty('--h', `${root.clientHeight}px`); }).observe(root);
+  ({ x, y } = drift(0));
+  put();
+
+  // Photos that drop on a shaky connection get two more tries.
+  const again = (img) => {
+    const n = Number(img.dataset.tries || 0);
+    if (n > 1) return;
+    img.dataset.tries = n + 1;
+    setTimeout(() => { img.src = img.src; }, 600 * (n + 1));
+  };
+  root.addEventListener('error', (e) => { if (e.target.tagName === 'IMG') again(e.target); }, true);
+  root.querySelectorAll('img').forEach((img) => { if (img.complete && !img.naturalWidth && img.src) again(img); });
+})();
+</script>
+</body>
+</html>

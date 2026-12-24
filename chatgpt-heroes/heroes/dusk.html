@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pull for Dusk · Luma</title>
+<style>
+@font-face {
+  font-family: DM;
+  src: url('../assets/dm.woff2');
+  font-weight: 100 1000;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: #241a10;
+  font:
+    500 15px DM,
+    Arial,
+    sans-serif;
+  background: #d3b79b;
+}
+main {
+  position: relative;
+  isolation: isolate;
+  height: 100dvh;
+  min-height: 420px;
+  overflow: hidden;
+  transition: color 0.7s;
+}
+.picture {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.picture img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 57% 40%;
+  user-select: none;
+}
+#evening {
+  opacity: 0;
+  transition: opacity 1.05s ease;
+}
+.night {
+  color: #fff5e2;
+}
+.night #evening {
+  opacity: 1;
+}
+header,
+footer {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  left: 5%;
+  right: 5%;
+  top: 5%;
+}
+.logo {
+  font: 600 clamp(30px, 3vw, 54px)/1 DM;
+  letter-spacing: -0.08em;
+}
+.logo sup {
+  font: 400 0.35em DM;
+  vertical-align: top;
+  padding-left: 4px;
+}
+button {
+  color: inherit;
+  font: inherit;
+  background: none;
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+}
+button:focus-visible {
+  outline: 3px solid #008dbd;
+  outline-offset: 5px;
+}
+#info,
+#switch {
+  padding: 11px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  backdrop-filter: blur(16px);
+  border-radius: 40px;
+  color: #20190f;
+  background: #fff8e3a8;
+  font-size: 14px;
+}
+#info b {
+  font: 400 20px/1 DM;
+}
+section {
+  position: absolute;
+  top: 49%;
+  left: 7%;
+  transform: translateY(-50%);
+}
+h1 {
+  font:
+    400 min(7.65vw, 14vh)/0.95 Georgia,
+    'Times New Roman',
+    serif;
+  letter-spacing: -0.065em;
+  margin: 0;
+}
+#switch {
+  margin-top: 5vh;
+  background: #251c13;
+  color: white;
+  padding: 16px 24px;
+  font-size: clamp(14px, 1.2vw, 20px);
+}
+.night #switch {
+  background: #faebd6;
+  color: #241807;
+}
+#switch svg {
+  height: 19px;
+  width: 19px;
+}
+footer {
+  top: auto;
+  bottom: 5%;
+  font-size: 14px;
+  gap: 10px;
+  color: white;
+  text-shadow: 0 1px 6px #231208;
+}
+footer span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+footer span:before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ffebbb;
+  box-shadow: 0 0 12px #ffd06b;
+}
+#cord {
+  position: absolute;
+  top: 43.4%;
+  left: 69.7%;
+  width: 54px;
+  height: 12%;
+  transform: translateX(-50%);
+  touch-action: none;
+  cursor: grab;
+  transform-origin: 50% 0;
+  display: grid;
+  place-items: end center;
+  user-select: none;
+  transition: transform 0.55s cubic-bezier(0.18, 1.8, 0.45, 1);
+}
+#cord:before {
+  position: absolute;
+  top: 0;
+  left: calc(50% - 1px);
+  content: '';
+  width: 2px;
+  height: 100%;
+  background: #493422;
+}
+#cord:after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  width: 12px;
+  height: 24px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #422d1b, #ad8556 34%, #664122 70%, #301e12);
+  box-shadow: 0 3px 5px #190d0744;
+}
+#cord:active {
+  cursor: grabbing;
+}
+#hint {
+  position: absolute;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  bottom: -5px;
+  left: calc(50% + 18px);
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 18px;
+  color: #291e14;
+  background: #fff7e0d4;
+}
+.night #cord:before {
+  background: #eee0bb;
+}
+.night #cord:after {
+  box-shadow: 0 0 0 1px #fff7cf;
+}
+dialog {
+  max-width: min(420px, 90vw);
+  border: 0;
+  border-radius: 20px;
+  color: #221a11;
+  background: #fff8ed;
+  padding: 32px;
+}
+dialog::backdrop {
+  background: #140f0a66;
+  backdrop-filter: blur(6px);
+}
+dialog h2 {
+  font: 400 40px Georgia;
+  margin: 20px 0;
+  letter-spacing: -0.05em;
+}
+dialog p {
+  line-height: 1.6;
+}
+dialog button {
+  float: right;
+  border: 1px solid;
+  padding: 6px 12px;
+  border-radius: 24px;
+}
+@media (max-aspect-ratio: 11/10) {
+  .picture img {
+    object-position: 74% 40%;
+  }
+  main:after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent 48%, #1a0f08a8 78%, #100904a6);
+    pointer-events: none;
+    z-index: -1;
+  }
+  section {
+    top: auto;
+    transform: none;
+    bottom: 11%;
+    left: 6%;
+    color: #fff;
+  }
+  #switch {
+    margin-top: 3vh;
+    background: #fff3df;
+    color: #25180c;
+    padding: 13px 18px;
+  }
+  h1 {
+    font-size: min(13vw, 9.5vh);
+  }
+  footer {
+    font-size: 12px;
+    bottom: 3%;
+  }
+  #info {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+</style></head>
+<body>
+<main>
+<div class="picture"><img src="../assets/day.webp" alt="Pleated paper pendant in a Copenhagen apartment"><img id="evening" src="../assets/night.webp" alt=""></div>
+<header><div class="logo">Luma<sup>®</sup></div><button id="info">Pendant 01 <b>+</b></button></header>
+<section><h1>A softer<br>kind of light.</h1>
+<button id="switch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2v9M6 5a9 9 0 1 0 12 0"/></svg><span>Turn on the light</span></button></section>
+<button id="cord" aria-label="Pull cord to toggle lamp"><span id="hint">↓ Pull</span></button>
+<footer><span id="status" aria-live="polite">Daylight</span> <div>Copenhagen, DK</div></footer>
+</main>
+<dialog><form method="dialog"><button>Close</button></form><small>Luma / Lighting</small><h2>Pendant 01</h2><p>Fine paper pleats wrap a wire frame. In daylight they catch the shadows of the room. After dark, each fold softens the light inside.</p><p>Ø 62 cm &nbsp; · &nbsp; Paper and steel &nbsp; · &nbsp; Warm white</p></dialog>
+<script>
+const $ = (s) => document.querySelector(s),
+  main = $('main'),
+  cord = $('#cord')
+$('#info').onclick = () => $('dialog').showModal()
+function place() {
+  const w = main.clientWidth,
+    h = main.clientHeight,
+    iw = Math.max(w, (h * 1672) / 941),
+    ih = (iw * 941) / 1672
+  cord.style.left = iw * 0.697 + (w - iw) * (w / h <= 1.1 ? 0.74 : 0.57) + 'px'
+  cord.style.top = ih * 0.434 + (h - ih) * 0.4 + 'px'
+  cord.style.height = Math.min(h * 0.126, 135) + 'px'
+}
+new ResizeObserver(place).observe(main)
+place()
+function toggle() {
+  const dark = main.classList.toggle('night')
+  $('#switch span').textContent = dark ? 'Turn off the light' : 'Turn on the light'
+  $('#status').textContent = dark ? 'Lamplight' : 'Daylight'
+  $('#hint').style.display = 'none'
+}
+$('#switch').onclick = toggle
+let start = null
+cord.onpointerdown = (e) => {
+  if (e.button || start) return
+  start = { x: e.clientX, y: e.clientY, id: e.pointerId }
+  cord.setPointerCapture(e.pointerId)
+  cord.style.transition = 'none'
+}
+cord.onpointermove = (e) => {
+  if (start?.id !== e.pointerId) return
+  const angle = Math.max(-28, Math.min(28, (e.clientX - start.x) * -0.28))
+  const stretch = 1 + Math.min(0.65, Math.max(0, e.clientY - start.y) / cord.offsetHeight)
+  cord.style.transform = 'translateX(-50%) rotate(' + angle + 'deg) scaleY(' + stretch + ')'
+}
+function release() {
+  start = null
+  cord.style.transition = ''
+  cord.style.transform = ''
+}
+cord.onpointerup = (e) => {
+  if (e.pointerId === start?.id) {
+    release()
+    toggle()
+  }
+}
+cord.onpointercancel = cord.onlostpointercapture = release
+cord.onclick = (e) => {
+  if (e.detail === 0) toggle()
+}
+</script></body></html>

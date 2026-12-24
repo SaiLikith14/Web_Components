@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photo Paragraph features for Fell House</title>
+<meta name="description" content="One large paragraph describes a country inn, with small photos among the words that open full size.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Ibarra+Real+Nova:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+/* Hallmark · features · custom · component scope · signature: photographs used as words in a sentence */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: none stands out; the photos keep the line height, so the paragraph stays even */
+:root {
+  --pp-bg: oklch(98.5% 0.004 150);
+  --pp-ink: oklch(29% 0.05 165);
+  --pp-shade: oklch(16% 0.02 165);
+  --pp-focus: var(--pp-ink);
+  --pp-font: "Ibarra Real Nova", Georgia, serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body { background: var(--pp-bg); color: var(--pp-ink); font-family: var(--pp-font); -webkit-font-smoothing: antialiased; }
+
+.pp { box-sizing: border-box; min-height: min(100svh, 900px); background: var(--pp-bg); color: var(--pp-ink); font-family: var(--pp-font); font-size: 1.0625rem; line-height: 1.45; }
+.pp *, .pp *::before, .pp *::after { box-sizing: border-box; }
+.pp :where(h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote, fieldset, legend, pre) { margin: 0; padding: 0; border: 0; min-width: 0; }
+.pp :where(h1, h2, h3) { text-wrap: balance; }
+.pp :where(p, li) { text-wrap: pretty; }
+.pp [hidden] { display: none; }
+.pp :focus-visible { outline: 3px solid var(--pp-focus); outline-offset: 3px; }
+.pp :is(button, summary):active { translate: 0 1px; }
+.pp button:disabled { cursor: default; translate: none; }
+
+.pp { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; gap: 32px; padding: 40px max(48px, calc((100vi - 1560px) / 2)) 28px; font-size: 1.1875rem; }
+.pp-title { font-size: 1.75rem; font-weight: 500; line-height: 1.1; letter-spacing: -0.02em; }
+.pp-long { align-self: center; font-size: clamp(2rem, 0.6rem + 3.8vw, 5rem); line-height: 1.16; letter-spacing: -0.035em; text-wrap: wrap; }
+.pp-pic { position: relative; display: inline-block; width: 2.3em; height: 0.8em; margin: 0 0.06em; padding: 0; border: 0; border-radius: 0.4em; background: var(--pp-ink); font: inherit; vertical-align: -0.06em; cursor: zoom-in; transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+.pp-pic:hover { transform: scale(1.08); }
+.pp-pic::after { content: ""; position: absolute; inset: -0.17em 0; } /* a taller area to press */
+.pp-pic img { display: block; width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
+.pp-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 32px; }
+.pp-foot a { color: inherit; text-underline-offset: 4px; }
+.pp-foot p { font-size: 1rem; }
+.pp-link { display: inline-flex; align-items: center; min-height: 44px; font-size: 1.375rem; font-weight: 500; white-space: nowrap; }
+.pp-link:hover { text-decoration-thickness: 2px; }
+
+.pp-view { width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; overflow: hidden; border: 0; background: var(--pp-shade); color: var(--pp-bg); --pp-focus: var(--pp-bg); }
+.pp-view::backdrop { background: transparent; }
+.pp-view > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; cursor: zoom-out; }
+.pp-view::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(to top, var(--pp-shade), transparent); opacity: 0.9; pointer-events: none; }
+.pp-bar { position: absolute; left: max(32px, calc((100vi - 1560px) / 2)); right: max(32px, calc((100vi - 1560px) / 2)); bottom: 32px; z-index: 1; display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; }
+.pp-bar p { max-width: 22em; font: 400 clamp(1.5rem, 1rem + 1.7vw, 2.75rem)/1.12 var(--pp-font); letter-spacing: -0.02em; text-wrap: balance; }
+.pp-acts { display: flex; flex: none; gap: 8px; }
+.pp-btn { display: grid; place-items: center; min-width: 52px; min-height: 52px; padding: 0 16px; border: 0; background: var(--pp-bg); color: var(--pp-ink); font: 500 1.1875rem/1 var(--pp-font); cursor: pointer; }
+.pp-btn:hover { background: var(--pp-ink); color: var(--pp-bg); }
+.pp-btn svg { width: 22px; height: 22px; }
+
+@media (max-width: 799px) {
+  .pp { gap: 24px; padding: 32px 20px 20px; }
+  .pp-long { font-size: clamp(1.875rem, 9vw, 3.5rem); line-height: 1.3; }
+  .pp-pic::after { inset: -0.25em 0; }
+  .pp-bar { left: 20px; right: 20px; bottom: 20px; flex-direction: column; align-items: flex-start; gap: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .pp-pic { transition: none; } .pp-pic:hover { transform: none; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="pp" aria-labelledby="pp-title">
+    <h2 class="pp-title" id="pp-title">What a night here is like.</h2>
+    <p class="pp-long">You wake up and open the doors <button class="pp-pic" type="button" aria-label="Look out of the doors" data-more="All nine rooms open onto the valley. The chair is yours until checkout."><img src="https://images.unsplash.com/photo-1761591672163-abaa765eb459?w=1800&amp;q=80&amp;auto=format&amp;fit=crop" alt="Open wooden doors looking out to green hills"></button> before you open your phone. You walk to the lake <button class="pp-pic" type="button" aria-label="See the lake" data-more="It is four minutes through the trees. There are towels in a box at the end of the jetty."><img src="https://images.unsplash.com/photo-1454372182658-c712e4c5a1db?w=1800&amp;q=80&amp;auto=format&amp;fit=crop" alt="Long wooden jetty reaching into a still lake with mountains behind" style="object-position:50% 60%"></button> in borrowed boots, come back cold, and breakfast <button class="pp-pic" type="button" aria-label="See breakfast" data-more="Breakfast is served until the last person is up. Nobody has beaten eleven o’clock yet."><img src="https://images.unsplash.com/photo-1704283735270-f973e7e9c14e?w=1800&amp;q=80&amp;auto=format&amp;fit=crop" alt="Yellow cup of coffee beside a plate of croissants in warm light" style="object-position:50% 80%"></button> is still going. Nothing happens until dinner <button class="pp-pic" type="button" aria-label="See dinner" data-more="Dinner is one long table at eight. You sit next to someone you did not come with."><img src="https://images.unsplash.com/photo-1562050344-f7ad946cee35?w=1800&amp;q=80&amp;auto=format&amp;fit=crop" alt="Long table laid with white plates, glasses and candles" style="object-position:50% 60%"></button> and that is the point.</p>
+    <div class="pp-foot"><a class="pp-link" href="#">See which nights are free</a><p>Photos on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a> by <a href="https://unsplash.com/@___atmos?utm_source=component_library&amp;utm_medium=referral">Caroline Badran</a>, <a href="https://unsplash.com/@tjholowaychuk?utm_source=component_library&amp;utm_medium=referral">Tj Holowaychuk</a>, <a href="https://unsplash.com/@jakubzerdzicki?utm_source=component_library&amp;utm_medium=referral">Jakub Żerdzicki</a> and <a href="https://unsplash.com/@nadiavalko?utm_source=component_library&amp;utm_medium=referral">Nadia Valko</a>.</p></div>
+    <dialog class="pp-view" aria-label="Photo" data-view>
+      <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" data-big>
+      <div class="pp-bar">
+        <p aria-live="polite" data-words></p>
+        <div class="pp-acts">
+          <button class="pp-btn" type="button" aria-label="Previous photo" data-step="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button>
+          <button class="pp-btn" type="button" aria-label="Next photo" data-step="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+          <button class="pp-btn" type="button" data-close>Close</button>
+        </div>
+      </div>
+    </dialog>
+  </section>
+</main>
+<script>
+(() => {
+  const root = document.querySelector('.pp');
+  const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
+  root.dataset.js = '';
+
+  const pics = $$('.pp-pic'), view = $('[data-view]'), big = $('[data-big]'), calm = matchMedia('(prefers-reduced-motion: reduce)');
+  let on = 0, busy = false;
+
+  function fill(i) {
+    on = (i + pics.length) % pics.length;
+    const small = pics[on].querySelector('img');
+    Object.assign(big, { src: small.src, alt: small.alt });
+    big.style.objectPosition = small.style.objectPosition;
+    $('[data-words]').textContent = pics[on].dataset.more;
+  }
+  // The view is cut to the shape of the small photo, then the cut opens.
+  function cut() {
+    const r = pics[on].getBoundingClientRect();
+    return `inset(${r.top}px ${innerWidth - r.right}px ${innerHeight - r.bottom}px ${r.left}px round ${r.height / 2}px)`;
+  }
+  const move = (frames, easing) => view.animate({ clipPath: frames }, { duration: calm.matches ? 0 : 550, easing }).finished;
+  function open(i) {
+    fill(i);
+    view.showModal();
+    move([cut(), 'inset(0px 0px 0px 0px round 0px)'], 'cubic-bezier(0.16, 1, 0.3, 1)');
+  }
+  async function close() {
+    if (busy) return;
+    busy = true;
+    await move(['inset(0px 0px 0px 0px round 0px)', cut()], 'cubic-bezier(0.5, 0, 0.2, 1)').catch(() => {});
+    view.close();
+    busy = false;
+    pics[on].focus({ preventScroll: true });
+  }
+  pics.forEach((p, i) => p.addEventListener('click', () => open(i)));
+  big.addEventListener('click', close);
+  $('[data-close]').addEventListener('click', close);
+  $$('[data-step]').forEach((b) => b.addEventListener('click', () => fill(on + Number(b.dataset.step))));
+  view.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
+  view.addEventListener('keydown', (e) => { const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (step) fill(on + step); });
+
+  // Photos that drop on a shaky connection get two more tries.
+  const again = (img) => {
+    const n = Number(img.dataset.tries || 0);
+    if (n > 1) return;
+    img.dataset.tries = n + 1;
+    setTimeout(() => { img.src = img.src; }, 600 * (n + 1));
+  };
+  root.addEventListener('error', (e) => { if (e.target.tagName === 'IMG') again(e.target); }, true);
+  root.querySelectorAll('img').forEach((img) => { if (img.complete && !img.naturalWidth && img.src) again(img); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+=== meta
+{ dir: 'cards/15-compare-cards', p: 'cc', title: 'Compare Cards', brand: 'Two Wheels Good', style: 'Head-to-head products', diff: 'medium', genre: 'modern-minimal',
+  summary: 'Two bikes side by side, each swappable, with the differences worked out in plain words between them.',
+  interaction: 'Choose a bike on either side and the photos, numbers and verdict change with it.',
+  fonts: ['Sofia Sans Condensed:wght@400;500;700;900', 'Sofia Sans:wght@400;500;700'],
+  sig: 'the middle column says the difference in words, so nobody has to do sums',
+  crit: 'P5 H5 E5 S5 R5 V5 · weakest: S, comparison tables grow quickly; four rows are enough to choose a bike',
+  live: 'Bike on the left · all six bikes can be chosen on either side, and choosing the same one swaps the two',
+  doc: {
+    what: 'Build a comparison for Two Wheels Good, a fictional bike shop. Two bikes stand head to head in large photos that touch in the middle. Each side can be swapped for any of the six bikes. Below them the numbers are compared, with the difference said in words.',
+    comp: 'A headline at the top. Under it the two photos fill the full width, half each, with no gap. Below each photo is a row of six small photos to choose from. Then come four rows in three columns: the value on the left, the difference in the middle and the value on the right. On phones the photos stay side by side as tall crops, the choices scroll, and the difference stands above the two values.',
+    art: 'An acid lime field with black text. The photos show bikes against coloured walls, so the pair always makes a strong contrast. Set the headline, names and values in Sofia Sans Condensed at 900, and the rest in Sofia Sans. Only black lines separate the rows. Corners are square.',
+    inter: 'Choosing a bike wipes its photo in from the outer edge. All numbers and differences are worked out from the data at once, and the better value of each row is underlined. Choosing the bike that already stands on the other side swaps the two.',
+    acc: 'Each row of choices is a radio group named after its side, with the names of the bikes as labels. The comparison is a real table with row headers. A short summary is announced after every change. Reduced motion swaps photos at once. With scripting off, the first pair is shown with its full comparison.',
+    content: 'Headline: "Pick two. Keep one." Six invented bikes with a sample weight, gears, price and best use. Credit the photographers.',
+    accept: ['Every difference is right for all pairs, in both directions.', 'The same bike never stands on both sides.', 'The better value is marked by more than colour.', 'Equal values are called equal.', 'The table fits a 320px screen.'] } }
+=== css
+:root {
+  --cc-bg: oklch(90% 0.19 118);
+  --cc-ink: oklch(16% 0.02 120);
+  --cc-soft: oklch(34% 0.06 120);
+  --cc-wait: oklch(76% 0.12 118);
+  --cc-focus: var(--cc-ink);
+  --cc-big: "Sofia Sans Condensed", "Arial Narrow", sans-serif;
+  --cc-font: "Sofia Sans", "Segoe UI", system-ui, sans-serif;
+}
+
+.cc { --cc-side: max(32px, calc((100% - 1280px) / 2)); padding-block: 32px 24px; font-size: 1.125rem; }
+.cc-title { padding-inline: var(--cc-side); font: 900 clamp(3.25rem, 1rem + 5.2vw, 6.5rem)/0.82 var(--cc-big); letter-spacing: -0.045em; overflow-wrap: break-word; }
+.cc-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-top: 28px; }
+.cc-photo { position: relative; height: clamp(240px, 36svh, 520px); background: var(--cc-wait); overflow: hidden; }
+.cc-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cc-picks { display: flex; gap: 8px; padding: 12px var(--cc-side) 0 24px; overflow-x: auto; scrollbar-width: none; }
+.cc-half:first-child .cc-picks { justify-content: flex-end; padding: 12px 24px 0 var(--cc-side); }
+.cc-pick { position: relative; flex: 0 1 64px; min-width: 48px; }
+.cc-pick input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.cc-pick img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.cc-pick::after { content: ""; display: block; height: 6px; margin-top: 4px; background: var(--cc-ink); transform: scaleX(0); }
+.cc-pick:has(input:checked)::after { transform: none; }
+.cc-pick:hover::after { transform: scaleX(0.35); }
+.cc-pick:has(input:checked):hover::after { transform: none; }
+.cc-pick input:focus-visible ~ img { outline: 3px solid var(--cc-ink); outline-offset: -3px; }
+.cc:not([data-js]) .cc-picks { display: none; }
+
+.cc-table { width: calc(100% - 2 * var(--cc-side)); margin: 16px auto 0; border-collapse: collapse; table-layout: fixed; }
+.cc-table :is(th, td) { padding: 8px 0; border-top: 1px solid var(--cc-ink); vertical-align: baseline; }
+.cc-table thead :is(th, td) { padding-block: 4px 12px; border: 0; }
+.cc-table :is(th, td):first-child { text-align: left; }
+.cc-table :is(th, td):last-child { text-align: right; }
+.cc-table thead th { font: 900 clamp(2rem, 1.2rem + 2.4vw, 3.5rem)/0.9 var(--cc-big); letter-spacing: -0.035em; }
+.cc-table tbody th { font-weight: 500; text-align: center; }
+.cc-table td { font: 700 clamp(1.375rem, 1.1rem + 0.8vw, 1.875rem)/1.1 var(--cc-big); letter-spacing: -0.015em; }
+.cc-table td[data-best] { font-weight: 900; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; }
+.cc-credit { margin-top: 20px; padding-inline: var(--cc-side); color: var(--cc-soft); font-size: 0.9375rem; }
+.cc-credit a { color: inherit; text-underline-offset: 3px; }
+.cc-credit a:hover { color: var(--cc-ink); }
+.cc-heard { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+@media (max-width: 767px) {
+  .cc { --cc-side: 16px; padding-block: 24px; }
+  .cc-title { font-size: clamp(3.5rem, 18vw, 6rem); }
+  .cc-photo { height: 46vw; min-height: 180px; }
+  .cc-picks, .cc-half:first-child .cc-picks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 8px 16px 0 4px; }
+  .cc-half:first-child .cc-picks { padding: 8px 4px 0 16px; }
+  .cc-table tbody th { padding-inline: 4px; font-size: 1rem; line-height: 1.2; }
+}
+=== html
+<section class="cc" aria-labelledby="cc-title">
+  <h2 class="cc-title" id="cc-title">Pick two. Keep one.</h2>
+  <div class="cc-pair">
+    <div class="cc-half" data-half="0">
+      <div class="cc-photo" data-photo>{{img:15-bikes:0:1200}}</div>
+      <div class="cc-picks" role="radiogroup" aria-label="Bike on the left" data-picks></div>
+    </div>
+    <div class="cc-half" data-half="1">
+      <div class="cc-photo" data-photo>{{img:15-bikes:2:1200}}</div>
+      <div class="cc-picks" role="radiogroup" aria-label="Bike on the right" data-picks></div>
+    </div>
+  </div>
+  <table class="cc-table">
+    <thead><tr><th scope="col" data-name>Tangerine</th><td></td><th scope="col" data-name>Picnic</th></tr></thead>
+    <tbody>
+      <tr data-row="weight"><td data-best>9.8 kg</td><th scope="row">Tangerine is 5.4 kg lighter</th><td>15.2 kg</td></tr>
+      <tr data-row="gears"><td>1 gear</td><th scope="row">Picnic has 6 more gears</th><td data-best>7 gears</td></tr>
+      <tr data-row="price"><td data-best>$420</td><th scope="row">Tangerine costs $270 less</th><td>$690</td></tr>
+      <tr data-row="use"><td>Flat cities</td><th scope="row">Made for</th><td>Slow Sundays</td></tr>
+    </tbody>
+  </table>
+  <p class="cc-heard" role="status" data-heard></p>
+  <p class="cc-credit">Sample bikes and prices. {{credit:15-bikes}}</p>
+</section>
+=== js
+// Edit these to change the bikes. Weight in kilograms, price in US dollars.
+const BIKES = [
+  { name: 'Tangerine', weight: 9.8, gears: 1, price: 420, use: 'Flat cities', photo: `{{img:15-bikes:0:240}}` },
+  { name: 'Harbour', weight: 10.6, gears: 8, price: 560, use: 'Every day', photo: `{{img:15-bikes:1:240}}` },
+  { name: 'Picnic', weight: 15.2, gears: 7, price: 690, use: 'Slow Sundays', photo: `{{img:15-bikes:2:240}}` },
+  { name: 'Postie', weight: 14.4, gears: 3, price: 480, use: 'Errands', photo: `{{img:15-bikes:3:240}}` },
+  { name: 'Orchard', weight: 11.2, gears: 10, price: 740, use: 'Long lanes', photo: `{{img:15-bikes:4:240}}` },
+  { name: 'Penny', weight: 8.9, gears: 1, price: 880, use: 'Showing off', photo: `{{img:15-bikes:5:240}}` },
+];
+const halves = $$('[data-half]'), names = $$('[data-name]');
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const pair = [0, 2];
+
+const s = (n) => (n === 1 ? '' : 's');
+const ROWS = {
+  weight: { say: (b) => `${b.weight.toFixed(1)} kg`, best: Math.min, diff: (n, by) => `${n} is ${by.toFixed(1)} kg lighter`, same: 'The same weight' },
+  gears: { say: (b) => `${b.gears} gear${s(b.gears)}`, best: Math.max, diff: (n, by) => `${n} has ${by} more gear${s(by)}`, same: 'The same number of gears' },
+  price: { say: (b) => `$${b.price}`, best: Math.min, diff: (n, by) => `${n} costs $${by} less`, same: 'The same price' },
+};
+const make = (html) => { const t = document.createElement('template'); t.innerHTML = html; return t.content.firstChild; };
+
+halves.forEach((half, side) => half.querySelector('[data-picks]').append(...BIKES.map((bike, i) => {
+  const label = document.createElement('label'), input = Object.assign(document.createElement('input'), { type: 'radio', name: `cc-${side}`, value: i, checked: pair[side] === i });
+  const img = make(bike.photo);
+  img.alt = '';
+  label.className = 'cc-pick';
+  input.setAttribute('aria-label', bike.name);
+  label.append(input, img);
+  input.addEventListener('change', () => choose(side, i));
+  return label;
+})));
+
+function photo(side) {
+  const box = halves[side].querySelector('[data-photo]'), old = [...box.children], img = make(BIKES[pair[side]].photo);
+  img.src = img.src.replace('w=240', 'w=1200');
+  box.append(img);
+  const clear = () => old.forEach((el) => el.remove());
+  if (still.matches) clear();
+  else img.animate([{ clipPath: side ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)' }, { clipPath: 'inset(0)' }], { duration: 420, easing: 'cubic-bezier(0.3, 0.7, 0.1, 1)' }).onfinish = clear;
+}
+function choose(side, i) {
+  if (pair[1 - side] === i) { pair[1 - side] = pair[side]; pair[side] = i; photo(1 - side); } else pair[side] = i;
+  photo(side);
+  halves.forEach((half, n) => half.querySelectorAll('input').forEach((r, k) => { r.checked = pair[n] === k; }));
+  compare();
+}
+function compare() {
+  const bikes = pair.map((i) => BIKES[i]), heard = [];
+  bikes.forEach((b, n) => { names[n].textContent = b.name; });
+  for (const key in ROWS) {
+    const { say, best, diff, same } = ROWS[key], [a, b] = bikes.map((x) => x[key]);
+    const row = $(`[data-row="${key}"]`), cells = row.querySelectorAll('td'), win = a === b ? -1 : best(a, b) === a ? 0 : 1;
+    cells.forEach((td, n) => { td.textContent = say(bikes[n]); td.toggleAttribute('data-best', n === win); });
+    row.querySelector('th').textContent = win < 0 ? same : diff(bikes[win].name, Math.abs(a - b));
+    heard.push(row.querySelector('th').textContent);
+  }
+  $$('[data-row="use"] td').forEach((td, n) => { td.textContent = bikes[n].use; });
+  $('[data-heard]').textContent = `${heard.join('. ')}.`;
+}

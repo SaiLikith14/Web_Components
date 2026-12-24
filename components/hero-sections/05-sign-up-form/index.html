@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign-up Form hero for Portico</title>
+<meta name="description" content="The trial form is the hero, and the portal beside it takes your name and colour as you type.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+/* Hallmark · hero · custom · component scope · signature: the visitor names the thing they are signing up for, and it appears beside the form in their colour */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V4 · weakest: V, a form beside a preview is a known shape; the preview runs off two edges of the screen and is painted by the visitor */
+/* Hallmark · waive 26b · Start my free trial · the trial button always answers, with a clear message beside whichever field needs work */
+:root {
+  --su-bg: oklch(86% 0.075 232);
+  --su-ink: oklch(24% 0.05 20);
+  --su-soft: oklch(36% 0.04 20);
+  --su-white: oklch(99.5% 0.003 230);
+  --su-line: oklch(89% 0.012 230);
+  --su-red: oklch(40% 0.15 20);
+  --su-red-deep: oklch(32% 0.12 20);
+  --su-green: oklch(41% 0.09 155);
+  --su-blue: oklch(44% 0.17 262);
+  --su-grey: oklch(32% 0.012 260);
+  --su-focus: var(--su-ink);
+  --su-font: "Schibsted Grotesk", "Segoe UI", system-ui, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body { background: var(--su-bg); color: var(--su-ink); font-family: var(--su-font); -webkit-font-smoothing: antialiased; }
+
+.su { box-sizing: border-box; min-height: 100svh; background: var(--su-bg); color: var(--su-ink); font-family: var(--su-font); font-size: 1.0625rem; line-height: 1.45; }
+.su *, .su *::before, .su *::after { box-sizing: border-box; }
+.su :where(h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote, fieldset, legend, pre) { margin: 0; padding: 0; border: 0; min-width: 0; }
+.su :where(h1, h2, h3) { text-wrap: balance; }
+.su :where(p, li) { text-wrap: pretty; }
+.su [hidden] { display: none; }
+.su :focus-visible { outline: 3px solid var(--su-focus); outline-offset: 3px; }
+
+.su { --su-side: max(40px, calc((100% - 1240px) / 2)); --su-tone: var(--su-red); display: grid; grid-template-rows: auto minmax(0, 1fr); padding-top: 24px; }
+.su-top { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-inline: var(--su-side); }
+.su-brand { color: inherit; font-size: 1.375rem; font-weight: 700; letter-spacing: -0.03em; text-decoration: none; }
+.su-link { padding-block: 12px; color: inherit; font-weight: 500; text-underline-offset: 4px; }
+.su-link:hover { text-decoration-thickness: 2px; }
+.su-body { display: grid; grid-template-columns: minmax(0, 500px) minmax(0, 1fr); gap: 72px; padding-left: var(--su-side); }
+
+.su-form { align-self: center; padding-block: 24px 48px; }
+.su-title { font-size: clamp(2.75rem, 1.4rem + 3.4vw, 4.25rem); font-weight: 700; line-height: 0.98; letter-spacing: -0.045em; overflow-wrap: break-word; text-wrap: balance; }
+.su-lede { margin-top: 16px; color: var(--su-soft); font-size: 1.1875rem; }
+.su-field { margin-top: 20px; }
+.su-field > label, .su-field legend { display: block; margin-bottom: 8px; font-weight: 500; }
+.su-field input[type="text"], .su-field input[type="email"] { width: 100%; height: 52px; padding: 0 16px; border: 2px solid var(--su-ink); border-radius: 10px; background: var(--su-white); color: var(--su-ink); font: 500 1.125rem/1 var(--su-font); }
+.su-field input[aria-invalid="true"] { border-color: var(--su-red); }
+.su-error { margin-top: 8px; color: var(--su-red); font-weight: 500; }
+.su-tones { display: flex; gap: 8px; }
+.su-tone { position: relative; width: 52px; height: 44px; }
+.su-tone input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.su-tone span { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 10px; background: var(--su-red); color: var(--su-white); }
+.su-tone svg { width: 20px; height: 20px; opacity: 0; }
+.su-tone input:checked + span svg { opacity: 1; }
+.su-tone input:focus-visible + span { outline: 3px solid var(--su-ink); outline-offset: 3px; }
+.su-tone [data-c="red"] { --su-tone: var(--su-red); }
+.su-tone [data-c="green"], .su[data-tone="green"] { --su-tone: var(--su-green); }
+.su-tone [data-c="blue"], .su[data-tone="blue"] { --su-tone: var(--su-blue); }
+.su-tone [data-c="grey"], .su[data-tone="grey"] { --su-tone: var(--su-grey); }
+.su-tone span[data-c] { background: var(--su-tone); }
+.su-go { min-height: 56px; margin-top: 24px; padding: 0 28px; border: 0; border-radius: 10px; background: var(--su-red); color: var(--su-white); font: 700 1.125rem/1 var(--su-font); white-space: nowrap; cursor: pointer; }
+.su-go:hover { background: var(--su-red-deep); }
+.su-go:active { transform: translateY(1px); }
+.su-say { margin-top: 12px; font-weight: 500; }
+.su-say:empty { display: none; }
+
+.su-sheet { display: flex; flex-direction: column; min-width: 0; margin-top: 40px; border-radius: 24px 0 0 0; background: var(--su-white); overflow: hidden; }
+.su-face { display: flex; flex: 1; flex-direction: column; justify-content: space-between; gap: 32px; min-height: 240px; padding: 32px 40px; background: var(--su-tone); color: var(--su-white); transition: background-color 0.25s ease-out; }
+.su-url { overflow-wrap: anywhere; }
+.su-name { font-size: clamp(3rem, 0.6rem + 5.6vw, 6.5rem); font-weight: 700; line-height: 0.92; letter-spacing: -0.05em; overflow-wrap: anywhere; }
+.su-work { padding: 16px 40px 32px; }
+.su-hello { padding-block: 8px 12px; font-size: 1.375rem; font-weight: 700; letter-spacing: -0.025em; }
+.su-work li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 24px; padding-block: 12px; border-top: 1px solid var(--su-line); list-style: none; }
+.su-work li span, .su-note { color: var(--su-soft); }
+.su-note { padding-top: 12px; border-top: 1px solid var(--su-line); font-size: 0.9375rem; }
+
+@media (min-width: 900px) {
+  .su-sheet { max-height: calc(100svh - 110px); }
+}
+@media (max-width: 899px) {
+  .su { --su-side: 20px; padding-top: 12px; }
+  .su-body { grid-template-columns: minmax(0, 1fr); gap: 0; padding-left: 0; }
+  .su-form { padding: 24px 20px 40px; }
+  .su-go { width: 100%; }
+  .su-sheet { margin: 0 0 0 20px; }
+  .su-face { padding: 24px; }
+  .su-work { padding-inline: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .su-face { transition: none; }
+  .su-go:active { transform: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="su" aria-labelledby="su-title">
+    <div class="su-top">
+      <a class="su-brand" href="#">Portico</a>
+      <a class="su-link" href="#">Log in</a>
+    </div>
+    <div class="su-body">
+      <form class="su-form" data-form novalidate>
+        <h1 class="su-title" id="su-title">One front door for every client.</h1>
+        <p class="su-lede">Name your portal and see it take shape before you sign up.</p>
+        <div class="su-field">
+          <label for="su-studio">Studio name</label>
+          <input id="su-studio" type="text" value="Juniper Studio" maxlength="28" autocomplete="organization" data-studio aria-describedby="su-e1">
+          <p class="su-error" id="su-e1" hidden>Give your portal a name first.</p>
+        </div>
+        <fieldset class="su-field">
+          <legend>Your colour</legend>
+          <div class="su-tones">
+            <label class="su-tone"><input type="radio" name="su-tone" value="red" aria-label="Oxblood" checked><span data-c="red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg></span></label>
+            <label class="su-tone"><input type="radio" name="su-tone" value="green" aria-label="Forest"><span data-c="green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg></span></label>
+            <label class="su-tone"><input type="radio" name="su-tone" value="blue" aria-label="Cobalt"><span data-c="blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg></span></label>
+            <label class="su-tone"><input type="radio" name="su-tone" value="grey" aria-label="Graphite"><span data-c="grey"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg></span></label>
+          </div>
+        </fieldset>
+        <div class="su-field">
+          <label for="su-mail">Work email</label>
+          <input id="su-mail" type="email" autocomplete="email" data-mail aria-describedby="su-e2">
+          <p class="su-error" id="su-e2" hidden>Enter an email address such as ana@studio.com.</p>
+        </div>
+        <button class="su-go" type="submit" data-primary>Start my free trial</button>
+        <p class="su-say" role="status" data-say></p>
+      </form>
+      <div class="su-sheet">
+        <div class="su-face">
+          <p class="su-url">portico.example/<span data-slug>juniper-studio</span></p>
+          <p class="su-name" data-name>Juniper Studio</p>
+        </div>
+        <div class="su-work">
+          <p class="su-hello">Welcome back, Ana</p>
+          <ul>
+            <li>Logo, round two<span>Waiting for your notes</span></li>
+            <li>Brand guidelines<span>Shared on Monday</span></li>
+            <li>Invoice 014<span>$1,800, due 2 June</span></li>
+          </ul>
+          <p class="su-note">Sample portal, as a client sees it.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+(() => {
+  const root = document.querySelector('.su');
+  const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
+  root.dataset.js = '';
+
+  const studio = $('[data-studio]'), mail = $('[data-mail]'), say = $('[data-say]');
+  const slug = (s) => s.normalize('NFKD').toLowerCase().replace(/ø/g, 'o').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'your-studio';
+
+  function paint() {
+    const name = studio.value.trim();
+    $('[data-name]').textContent = name || 'Your studio';
+    $('[data-slug]').textContent = slug(name);
+  }
+  function mark(input, wrong) {
+    input.setAttribute('aria-invalid', wrong);
+    document.getElementById(input.getAttribute('aria-describedby')).hidden = !wrong;
+    return wrong;
+  }
+
+  studio.addEventListener('input', () => { paint(); mark(studio, false); say.textContent = ''; });
+  mail.addEventListener('input', () => { mark(mail, false); say.textContent = ''; });
+  $$('[name="su-tone"]').forEach((r) => r.addEventListener('change', () => { root.dataset.tone = r.value; }));
+  $('[data-form]').addEventListener('submit', (e) => {
+    e.preventDefault();
+    say.textContent = '';
+    const noName = mark(studio, !studio.value.trim());
+    const noMail = mark(mail, !/^\S+@\S+\.\S{2,}$/.test(mail.value.trim()));
+    if (noName) studio.focus(); else if (noMail) mail.focus();
+    else say.textContent = `${studio.value.trim()} is ready to open. Demo: nothing was sent.`;
+  });
+  root.dataset.tone = $('[name="su-tone"]:checked').value;
+  paint();
+})();
+</script>
+</body>
+</html>

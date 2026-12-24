@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polaroid Fan cards for Long Weekend</title>
+<meta name="description" content="Seven instant photos held like a hand of cards, each with a handwritten line on its white edge.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&amp;family=Reenie+Beanie&amp;display=swap" rel="stylesheet">
+<style>
+/* Hallmark · cards · custom · component scope · signature: the handwriting on the photos tells the whole weekend in order, from Friday to Monday */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V4 · weakest: V, polaroids are a familiar device; the fan, the single story and the clean field keep it fresh */
+/* Hallmark · waive 26b · Gather them up · all photos of the weekend can always be gathered or spread again, so the button is never switched off */
+:root {
+  --pn-bg: oklch(74% 0.155 32);
+  --pn-ink: oklch(18% 0.035 30);
+  --pn-soft: oklch(28% 0.06 30);
+  --pn-paper: oklch(98.5% 0.006 80);
+  --pn-wait: oklch(80% 0.03 220);
+  --pn-shadow: oklch(35% 0.12 30 / 0.3);
+  --pn-focus: var(--pn-ink);
+  --pn-hand: "Reenie Beanie", "Segoe Print", cursive;
+  --pn-font: "Work Sans", "Segoe UI", system-ui, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body { background: var(--pn-bg); color: var(--pn-ink); font-family: var(--pn-font); -webkit-font-smoothing: antialiased; }
+
+.pn { box-sizing: border-box; min-height: 100svh; background: var(--pn-bg); color: var(--pn-ink); font-family: var(--pn-font); font-size: 1.0625rem; line-height: 1.45; }
+.pn *, .pn *::before, .pn *::after { box-sizing: border-box; }
+.pn :where(h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote, fieldset, legend, pre) { margin: 0; padding: 0; border: 0; min-width: 0; }
+.pn :where(h1, h2, h3) { text-wrap: balance; }
+.pn :where(p, li) { text-wrap: pretty; }
+.pn [hidden] { display: none; }
+.pn :focus-visible { outline: 3px solid var(--pn-focus); outline-offset: 3px; }
+
+.pn { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; justify-items: center; padding: 36px 32px 20px; overflow: clip; }
+.pn-title { font-size: clamp(2.25rem, 1.2rem + 3.2vw, 4rem); font-weight: 700; line-height: 0.98; letter-spacing: -0.055em; text-align: center; overflow-wrap: break-word; }
+.pn-fan { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; width: 100%; margin-block: 32px; list-style: none; }
+.pn-photo { display: block; width: var(--w, 220px); padding: 12px 12px 0; border: 0; background: var(--pn-paper); color: var(--pn-ink); box-shadow: 0 8px 24px var(--pn-shadow); text-align: center; cursor: pointer; }
+.pn-photo img { display: block; width: 100%; aspect-ratio: 1; background: var(--pn-wait); object-fit: cover; }
+.pn-photo span { display: block; padding: 8px 0 12px; font: 400 clamp(1.25rem, calc(var(--w, 220px) * 0.135), 2.25rem)/1 var(--pn-hand); white-space: nowrap; }
+.pn-fan li:nth-child(odd) { rotate: -2deg; }
+.pn-fan li:nth-child(even) { rotate: 2deg; }
+.pn-photo:active { filter: brightness(0.96); }
+
+.pn[data-js] .pn-fan { --w: clamp(150px, min(21vw, 35svh), 300px); position: relative; display: block; align-self: center; height: calc(var(--w) * 1.66); margin-block: 8px 20px; }
+.pn[data-js] .pn-fan li { --turn: calc(var(--i) * var(--step, 9.5deg)); position: absolute; left: calc(50% - var(--w) / 2); top: calc(var(--w) * 0.12); z-index: var(--z, 0); rotate: none; transform: rotate(var(--turn)); transform-origin: 50% var(--far, 340%); transition: transform 0.5s cubic-bezier(0.3, 1.25, 0.5, 1); }
+.pn[data-js] .pn-fan li:hover:not([data-on]) { transform: rotate(var(--turn)) translateY(-14px); }
+.pn[data-js] .pn-fan li[data-on] { z-index: 20; transform: rotate(0deg) translateY(calc(var(--w) * 0.6)) scale(1.2); }
+.pn[data-js] .pn-fan[data-pile] li { transform: rotate(calc(var(--i) * 0.5deg)) rotate(var(--messy)); }
+
+.pn-foot { display: grid; justify-items: center; gap: 16px; }
+.pn-all { min-width: 212px; min-height: 52px; padding: 0 28px; border: 0; border-radius: 26px; background: var(--pn-ink); color: var(--pn-paper); font: 600 1.0625rem/1 var(--pn-font); white-space: nowrap; cursor: pointer; }
+.pn-all:hover { background: var(--pn-paper); color: var(--pn-ink); }
+.pn-all:active { transform: scale(0.98); }
+.pn:not([data-js]) .pn-all { display: none; }
+.pn-credit { color: var(--pn-soft); font-size: 0.875rem; text-align: center; }
+.pn-credit a { color: inherit; text-underline-offset: 3px; }
+.pn-credit a:hover { color: var(--pn-ink); }
+
+@media (max-width: 767px) {
+  .pn { padding: 32px 16px 20px; }
+  .pn[data-js] .pn-fan { --step: 9deg; --far: 210%; --w: clamp(120px, 37vw, 210px); height: calc(var(--w) * 2); }
+  .pn[data-js] .pn-fan li[data-on] { transform: rotate(0deg) translateY(calc(var(--w) * 0.6)) scale(1.5); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pn[data-js] .pn-fan li { transition: none; }
+  .pn-all:active { transform: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="pn" aria-labelledby="pn-title">
+    <h2 class="pn-title" id="pn-title">We only went for the weekend</h2>
+    <ul class="pn-fan" data-fan>
+      <li><button class="pn-photo" type="button"><img src="https://images.unsplash.com/photo-1623055849431-0ce1674c6a55?w=640&amp;q=80&amp;auto=format&amp;fit=crop" alt="Blue flip-flops on the stone edge of a bright blue swimming pool, seen from above" style="object-position:50% 80%"><span>friday, shoes off</span></button></li>
+      <li><button class="pn-photo" type="button"><img src="https://images.unsplash.com/photo-1526565311-3355ff9ab57d?w=640&amp;q=80&amp;auto=format&amp;fit=crop" alt="Two green and white striped beach umbrellas against a deep blue sky" style="object-position:50% 55%"><span>found the shade</span></button></li>
+      <li><button class="pn-photo" type="button"><img src="https://images.unsplash.com/photo-1472056443255-3ed8e9248ca4?w=640&amp;q=80&amp;auto=format&amp;fit=crop" alt="A halved watermelon and a pineapple on the sand with the sea behind" style="object-position:55% 60%"><span>lunch, all of it</span></button></li>
+      <li><button class="pn-photo" type="button"><img src="https://images.unsplash.com/photo-1629388684419-9001049809be?w=640&amp;q=80&amp;auto=format&amp;fit=crop" alt="A white ice lolly melting on a purple background"><span>too slow!</span></button></li>
+      <li><button class="pn-photo" type="button"><img src="https://images.unsplash.com/photo-1613153262524-360f61a4f0bd?w=640&amp;q=80&amp;auto=format&amp;fit=crop" alt="A swimmer in shallow turquoise water, seen from high above" style="object-position:20% 80%"><span>guess who</span></button></li>
+      <li><button class="pn-photo" type="button"><img src="https://images.unsplash.com/photo-1598994929617-4dd2dd417ec0?w=640&amp;q=80&amp;auto=format&amp;fit=crop" alt="A sailing boat on a deep blue sea with hills behind, under a clear sky" style="object-position:55% 55%"><span>not our boat</span></button></li>
+      <li><button class="pn-photo" type="button"><img src="https://images.unsplash.com/photo-1552674510-62c267e73ada?w=640&amp;q=80&amp;auto=format&amp;fit=crop" alt="Clear turquoise waves washing onto pale sand, seen from above"><span>monday. already?</span></button></li>
+    </ul>
+    <div class="pn-foot">
+      <button class="pn-all" type="button" data-all>Gather them up</button>
+      <p class="pn-credit">Photos on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a> by <a href="https://unsplash.com/@hdbernd?utm_source=component_library&amp;utm_medium=referral">Bernd Dittrich</a>, <a href="https://unsplash.com/@seakei?utm_source=component_library&amp;utm_medium=referral">CK Yeo</a>, <a href="https://unsplash.com/@shamblenstudios?utm_source=component_library&amp;utm_medium=referral">Shamblen Studios</a>, <a href="https://unsplash.com/@claudiopiazzi?utm_source=component_library&amp;utm_medium=referral">Claudio Piazzi</a>, <a href="https://unsplash.com/@osilost?utm_source=component_library&amp;utm_medium=referral">Osman Yunus Bekcan</a>, <a href="https://unsplash.com/@pineapple?utm_source=component_library&amp;utm_medium=referral">Pineapple Supply Co.</a> and <a href="https://unsplash.com/@ariiph?utm_source=component_library&amp;utm_medium=referral">Arif Rasheed</a>.</p>
+    </div>
+  </section>
+</main>
+<script>
+(() => {
+  const root = document.querySelector('.pn');
+  const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
+  root.dataset.js = '';
+
+  const fan = $('[data-fan]'), items = [...fan.children], buttons = $$('.pn-photo'), all = $('[data-all]');
+  const MESSY = [-4, 5, -2, 3, -6, 2, -3]; // Degrees, so the pile looks thrown down
+  const middle = (items.length - 1) / 2;
+  let on = -1;
+
+  items.forEach((li, i) => {
+    li.style.setProperty('--i', i - middle);
+    li.style.setProperty('--z', i);
+    li.style.setProperty('--messy', `${MESSY[i % MESSY.length]}deg`);
+  });
+  const spread = (yes) => {
+    fan.toggleAttribute('data-pile', !yes);
+    all.textContent = yes ? 'Gather them up' : 'Spread them out';
+  };
+  function pull(i) {
+    on = i;
+    if (i >= 0) spread(true);
+    items.forEach((li, n) => {
+      li.toggleAttribute('data-on', n === i);
+      buttons[n].setAttribute('aria-expanded', n === i);
+      // The neighbours lean away to make room for the one that is out.
+      li.style.setProperty('--i', n - middle + (i < 0 || n === i ? 0 : Math.sign(n - i) * 0.35));
+    });
+  }
+  buttons.forEach((b, i) => b.addEventListener('click', () => pull(i === on ? -1 : i)));
+  all.addEventListener('click', () => { const pile = fan.hasAttribute('data-pile'); pull(-1); spread(pile); });
+  fan.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') { pull(-1); return; }
+    const by = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (!by) return;
+    e.preventDefault();
+    const at = buttons.indexOf(document.activeElement), to = Math.max(0, Math.min(items.length - 1, at + by));
+    buttons[to].focus();
+    pull(to);
+  });
+  pull(-1);
+
+  // Photos that drop on a shaky connection get two more tries.
+  const again = (img) => {
+    const n = Number(img.dataset.tries || 0);
+    if (n > 1) return;
+    img.dataset.tries = n + 1;
+    setTimeout(() => { img.src = img.src; }, 600 * (n + 1));
+  };
+  root.addEventListener('error', (e) => { if (e.target.tagName === 'IMG') again(e.target); }, true);
+  root.querySelectorAll('img').forEach((img) => { if (img.complete && !img.naturalWidth && img.src) again(img); });
+})();
+</script>
+</body>
+</html>

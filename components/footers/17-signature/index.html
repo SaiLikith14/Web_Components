@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mara Ellison footer: Signature</title>
+<meta name="description" content="A personal sign-off footer for an independent product designer: a large invitation, a copyable email, Dublin time and a signature that writes itself.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Literata:opsz,wght@7..72,400;7..72,500&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · footer · custom · component scope · signature: a letter-style sign-off whose ink-blue signature writes itself once when the footer comes into view */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R5 V4 · weakest: P, the details column read like a form, so time and availability became sentences set as a postscript */
+:root {
+  --sg-paper: oklch(0.95 0.022 145);
+  --sg-ink: oklch(0.24 0.02 160);
+  --sg-ink-soft: oklch(0.42 0.02 160);
+  --sg-sign: oklch(0.36 0.12 262);
+  --sg-rule: oklch(0.8 0.025 150);
+  --sg-font-display: "Literata", Georgia, serif;
+  --sg-font-text: "Figtree", system-ui, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--sg-paper);
+  color: var(--sg-ink);
+  font-family: var(--sg-font-text);
+}
+.demo-page {
+  padding: 48px 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+  color: var(--sg-ink-soft);
+}
+.demo-page p { margin: 0; font-size: 1.375rem; line-height: 1.4; text-wrap: balance; }
+
+.sg {
+  margin-top: auto;
+  background: var(--sg-paper);
+  color: var(--sg-ink);
+  font-family: var(--sg-font-text);
+  padding: 64px 20px 24px;
+}
+.sg *, .sg *::before, .sg *::after { box-sizing: border-box; }
+.sg__wrap { max-width: 1200px; margin: 0 auto; }
+
+.sg__line {
+  margin: 0;
+  font-family: var(--sg-font-display);
+  font-weight: 400;
+  font-optical-sizing: auto;
+  font-size: clamp(2.75rem, 8vw, 6rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  max-width: 13ch;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+.sg__body {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+}
+.sg__mailrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+.sg__mail {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: clamp(1.25rem, 2.6vw, 1.625rem);
+  font-weight: 500;
+  color: var(--sg-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+  overflow-wrap: anywhere;
+}
+.sg__copy {
+  min-height: 44px;
+  padding: 0 16px;
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--sg-ink);
+  background: transparent;
+  border: 1px solid var(--sg-ink);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 120ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.sg__copy:hover { background: var(--sg-ink); color: var(--sg-paper); }
+.sg__copy:active { transform: scale(0.97); }
+.sg__copy:disabled { opacity: 0.5; cursor: not-allowed; }
+.sg__notes {
+  margin: 24px 0 0;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--sg-ink-soft);
+}
+.sg__notes p { margin: 0; }
+.sg__notes time { color: var(--sg-ink); font-variant-numeric: tabular-nums; }
+.sg__status {
+  min-height: 24px;
+  margin: 8px 0 0;
+  font-size: 0.9375rem;
+  color: var(--sg-sign);
+}
+
+.sg__sigblock {
+  margin: 0;
+  justify-self: start;
+  width: min(100%, 420px);
+  color: var(--sg-sign);
+}
+.sg__sig { display: block; width: 100%; height: auto; overflow: visible; }
+.sg__path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+/* With script, the pen waits for the footer to scroll into view */
+.sg[data-js] .sg__path { stroke-dashoffset: 1; }
+.sg[data-js].is-drawn .sg__path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 2600ms cubic-bezier(0.45, 0.05, 0.25, 1);
+}
+.sg__caption {
+  margin-top: 8px;
+  font-size: 0.9375rem;
+  color: var(--sg-ink-soft);
+}
+
+.sg__base {
+  margin-top: 48px;
+  padding-top: 16px;
+  border-top: 1px solid var(--sg-rule);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 32px;
+}
+.sg__nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+}
+.sg__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--sg-ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.sg__link:hover,
+.sg__mail:hover { color: var(--sg-sign); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.sg__link:active,
+.sg__mail:active { opacity: 0.7; }
+.sg__link:focus-visible,
+.sg__mail:focus-visible,
+.sg__copy:focus-visible {
+  outline: 2px solid var(--sg-sign);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.sg__copy:focus-visible { border-radius: 999px; }
+.sg__legal {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--sg-ink-soft);
+}
+
+@media (min-width: 768px) {
+  .sg { padding: 96px 40px 32px; }
+  .sg__body {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    align-items: end;
+    gap: 48px;
+  }
+  .sg__sigblock { justify-self: end; }
+}
+
+@media (min-width: 1200px) {
+  .sg { padding: 128px 48px 32px; }
+  .sg__body { margin-top: 48px; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sg__copy { transition: none; }
+  .sg__copy:active { transform: none; }
+  .sg[data-js] .sg__path,
+  .sg[data-js].is-drawn .sg__path { stroke-dashoffset: 0; transition: none; }
+}
+</style>
+</head>
+<body>
+<!-- sample page: start. It stands in for your own page; delete it, and the .demo-page rules in the CSS. -->
+<main class="demo-page">
+  <p>Thank you for looking through the work.</p>
+</main>
+<!-- sample page: end -->
+
+<footer class="sg">
+  <div class="sg__wrap">
+    <h2 class="sg__line">Let’s make something useful</h2>
+
+    <div class="sg__body">
+      <div>
+        <div class="sg__mailrow">
+          <a class="sg__mail" href="mailto:hello@maraellison.example" data-sg-mail>hello@maraellison.example</a>
+          <button class="sg__copy" type="button" data-sg-copy hidden>Copy email</button>
+        </div>
+        <p class="sg__status" aria-live="polite" data-sg-status></p>
+        <div class="sg__notes">
+          <p>Working from Dublin<span data-sg-clockwrap hidden>, where it’s <time data-sg-clock>now</time></span>.</p>
+          <p>Sample: booking from March.</p>
+        </div>
+      </div>
+
+      <figure class="sg__sigblock">
+        <svg class="sg__sig" viewBox="0 0 360 140" role="img" aria-label="Mara Ellison's signature" data-sg-sign>
+          <path class="sg__path" pathLength="1" d="M18 112C26 80 34 46 42 30C46 22 50 30 50 44C50 70 48 92 52 104C56 80 62 44 72 32C78 26 82 34 82 46C82 70 80 92 86 104C92 112 100 96 106 86C112 76 104 68 96 74C86 82 88 102 100 100C110 98 114 84 116 76C114 90 114 104 124 102C132 100 136 86 140 78C144 72 150 74 150 80C152 74 160 70 166 76C160 86 158 98 168 100C176 102 182 90 188 82C192 74 184 68 176 74C166 82 168 102 180 100C190 98 194 84 196 76C194 92 194 104 206 102C236 96 280 70 330 52C344 47 346 56 334 62C290 86 170 124 40 124"/>
+        </svg>
+        <figcaption class="sg__caption">Mara Ellison, independent product designer</figcaption>
+      </figure>
+    </div>
+
+    <div class="sg__base">
+      <nav class="sg__nav" aria-label="Mara Ellison">
+        <ul>
+          <li><a class="sg__link" href="#work">Work</a></li>
+          <li><a class="sg__link" href="#about">About</a></li>
+          <li><a class="sg__link" href="#writing">Writing</a></li>
+          <li><a class="sg__link" href="#linkedin">LinkedIn</a></li>
+          <li><a class="sg__link" href="#github">GitHub</a></li>
+        </ul>
+      </nav>
+      <p class="sg__legal">&copy; 2026 Mara Ellison</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.querySelector('.sg');
+  if (!root) return;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* Signature: draw once when it scrolls into view */
+  var sign = root.querySelector('[data-sg-sign]');
+  root.setAttribute('data-js', '');
+  function draw() { root.classList.add('is-drawn'); }
+  if (!sign || reduce.matches || !('IntersectionObserver' in window)) {
+    draw();
+  } else {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          draw();
+          observer.disconnect();
+        }
+      });
+    }, { threshold: 0.6 });
+    observer.observe(sign);
+  }
+
+  /* Dublin time, refreshed each minute */
+  var clock = root.querySelector('[data-sg-clock]');
+  var clockWrap = root.querySelector('[data-sg-clockwrap]');
+  var fmt = null;
+  try {
+    fmt = new Intl.DateTimeFormat('en-IE', { timeZone: 'Europe/Dublin', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+  } catch (err) {
+    fmt = null;
+  }
+  function tick() {
+    if (!fmt || !clock) return;
+    var now = new Date();
+    clock.textContent = fmt.format(now);
+    clock.setAttribute('datetime', now.toISOString());
+    clockWrap.hidden = false;
+    window.setTimeout(tick, 60000 - (now.getTime() % 60000) + 50);
+  }
+  tick();
+
+  /* Copy email */
+  var copy = root.querySelector('[data-sg-copy]');
+  var mail = root.querySelector('[data-sg-mail]');
+  var status = root.querySelector('[data-sg-status]');
+  var address = mail ? mail.textContent.trim() : '';
+  var resetTimer = null;
+
+  function legacyCopy(text) {
+    var area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+    document.body.removeChild(area);
+    return ok;
+  }
+
+  function announce(ok) {
+    status.textContent = ok ? 'Email address copied.' : 'Copy did not work. The address is ' + address + '.';
+    copy.textContent = ok ? 'Copied' : 'Copy email';
+    window.clearTimeout(resetTimer);
+    resetTimer = window.setTimeout(function () {
+      copy.textContent = 'Copy email';
+      status.textContent = '';
+    }, 2400);
+  }
+
+  if (copy) {
+    copy.hidden = false;
+    copy.addEventListener('click', function () {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(address).then(function () { announce(true); }, function () { announce(legacyCopy(address)); });
+      } else {
+        announce(legacyCopy(address));
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>

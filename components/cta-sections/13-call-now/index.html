@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Call Now call to action for Burst</title>
+<meta name="description" content="An emergency plumber section with a page-wide phone number and advice for the wait.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alumni+Sans:wght@500;700;800&amp;display=swap" rel="stylesheet">
+<style>
+/* Hallmark · call to action · custom · component scope · signature: a phone number as wide as the page that you can press */
+/* Hallmark · pre-emit critique: P5 H5 E5 S4 R5 V4 · weakest: S, a big number is an old idea; the advice for each problem makes it useful before the call */
+/* Hallmark · waive 26b · Someone answers, day and night · a phone number can always be called, so nothing here is ever off */
+:root {
+  --cn-bg: oklch(73% 0.19 48);
+  --cn-ink: oklch(17% 0.02 50);
+  --cn-lift: oklch(31% 0.04 48);
+  --cn-hot: oklch(80% 0.15 62);
+  --cn-focus: var(--cn-ink);
+  --cn-font: "Alumni Sans", "Arial Narrow", sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body { background: var(--cn-bg); color: var(--cn-ink); font-family: var(--cn-font); -webkit-font-smoothing: antialiased; }
+
+.cn { box-sizing: border-box; min-height: min(100svh, 860px); background: var(--cn-bg); color: var(--cn-ink); font-family: var(--cn-font); font-size: 1.0625rem; line-height: 1.45; }
+.cn *, .cn *::before, .cn *::after { box-sizing: border-box; }
+.cn :where(h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote, fieldset, legend, pre) { margin: 0; padding: 0; border: 0; min-width: 0; }
+.cn :where(h1, h2, h3) { text-wrap: balance; }
+.cn :where(p, li) { text-wrap: pretty; }
+.cn [hidden] { display: none; }
+.cn :focus-visible { outline: 3px solid var(--cn-focus); outline-offset: 3px; }
+
+.cn { --side: max(36px, calc((100vi - 1640px) / 2)); display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; font-size: 1.5rem; line-height: 1.25; }
+.cn-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 40px; padding: 28px var(--side) 0; }
+/* The giant digits reach past their line, so everything around them sits on top and stays easy to press. */
+.cn-top, .cn-wait { position: relative; z-index: 1; }
+.cn-title { font-size: clamp(2.25rem, 1.4rem + 2.6vw, 4rem); font-weight: 800; line-height: 1; letter-spacing: -0.02em; overflow-wrap: break-word; }
+.cn-side { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 28px; }
+.cn-copy { min-height: 48px; padding: 0; border: 0; background: none; color: inherit; font: 700 1.5rem/1.2 var(--cn-font); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; white-space: nowrap; cursor: pointer; }
+.cn-copy:hover { text-decoration-thickness: 5px; }
+.cn-copy:active { transform: translateY(1px); }
+
+.cn-num { align-self: center; justify-self: center; padding: 0 0.04em; color: inherit; font-size: min(31vw, 33rem); font-weight: 800; line-height: 0.82; letter-spacing: -0.045em; word-spacing: -0.24em; text-decoration: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cn-num:hover { color: var(--cn-lift); }
+.cn-num:active { transform: translateY(2px); }
+.cn-num:focus-visible { outline-width: 5px; outline-offset: -4px; }
+
+.cn-wait { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 24px 56px; padding: 28px var(--side) 24px; background: var(--cn-ink); color: var(--cn-hot); }
+.cn-kinds legend { padding-bottom: 8px; font-weight: 700; }
+.cn-kinds label { position: relative; display: flex; align-items: center; min-height: 44px; padding: 0 12px; margin-inline: -12px; font-weight: 700; cursor: pointer; }
+.cn-kinds label:hover { background: var(--cn-lift); }
+.cn-kinds label:has(:checked) { background: var(--cn-hot); color: var(--cn-ink); }
+.cn-kinds label:has(:focus-visible) { outline: 3px solid var(--cn-hot); outline-offset: 3px; }
+.cn-kinds input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.cn-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 40px; list-style: none; counter-reset: step; }
+.cn-steps li { max-width: 24ch; font-size: 1.625rem; font-weight: 500; line-height: 1.2; counter-increment: step; }
+.cn-steps li::before { content: counter(step); display: block; padding-bottom: 8px; font-size: 3.25rem; font-weight: 800; line-height: 0.9; }
+.cn-note { grid-column: 1 / -1; font-size: 1.125rem; font-weight: 500; }
+
+@media (max-width: 899px) {
+  .cn { --side: 20px; font-size: 1.375rem; }
+  .cn-num { padding-block: 24px; }
+  .cn-wait { grid-template-columns: minmax(0, 1fr); }
+  .cn-kinds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+  .cn-kinds legend { grid-column: 1 / -1; }
+  .cn-kinds label { margin: 0; line-height: 1.05; }
+}
+@media (max-width: 599px) {
+  .cn-steps { grid-template-columns: minmax(0, 1fr); }
+  .cn-steps li { display: grid; grid-template-columns: 36px minmax(0, 1fr); max-width: none; font-size: 1.375rem; }
+  .cn-steps li::before { padding: 0; font-size: 2.25rem; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="cn" aria-labelledby="cn-title">
+    <div class="cn-top">
+      <h2 class="cn-title" id="cn-title">Water where it should not be?</h2>
+      <div class="cn-side">
+        <p role="status" data-say>Someone answers, day and night.</p>
+        <button class="cn-copy" type="button" data-copy>Copy the number</button>
+      </div>
+    </div>
+    <a class="cn-num" href="tel:5550142" aria-label="Call 555 0142" data-primary>555 0142</a>
+    <div class="cn-wait">
+      <fieldset class="cn-kinds" data-kinds>
+        <legend>While you wait for us</legend>
+        <label><input type="radio" name="cn-kind" value="pipe" checked>A pipe burst</label>
+        <label><input type="radio" name="cn-kind" value="drain">A drain is blocked</label>
+        <label><input type="radio" name="cn-kind" value="cold">No hot water</label>
+        <label><input type="radio" name="cn-kind" value="gas">I smell gas</label>
+      </fieldset>
+      <ol class="cn-steps" aria-live="polite" data-steps>
+        <li>Shut the main water valve. It is often under the kitchen sink.</li>
+        <li>Open every cold tap to empty the pipes.</li>
+        <li>Keep away from wet sockets and switches.</li>
+      </ol>
+      <p class="cn-note">Sample company and number. General advice, not a repair guide.</p>
+    </div>
+  </section>
+</main>
+<script>
+(() => {
+  const root = document.querySelector('.cn');
+  const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
+  root.dataset.js = '';
+
+  const STEPS = {
+    pipe: ['Shut the main water valve. It is often under the kitchen sink.', 'Open every cold tap to empty the pipes.', 'Keep away from wet sockets and switches.'],
+    drain: ['Stop running water and do not flush again.', 'Put towels down and move what you can lift.', 'Leave drain chemicals alone. They burn whoever opens the pipe.'],
+    cold: ['Check that the power and the fuel are on.', 'Look for an error code and write it down.', 'If the boiler leaks, switch it off and wait.'],
+    gas: ['Do not call us first. Get everyone outside now.', 'Touch no switches, and light nothing.', 'From outside, call your gas emergency line.'],
+  };
+  $('[data-kinds]').addEventListener('change', (e) => {
+    $('[data-steps]').innerHTML = STEPS[e.target.value].map((s) => `<li>${s}</li>`).join('');
+  });
+  $('[data-copy]').addEventListener('click', async () => {
+    const say = $('[data-say]');
+    try {
+      await navigator.clipboard.writeText('555 0142');
+      say.textContent = 'Copied 555 0142.';
+    } catch {
+      getSelection().selectAllChildren($('.cn-num'));
+      say.textContent = 'The number is selected. Copy it from there.';
+    }
+  });
+})();
+</script>
+</body>
+</html>

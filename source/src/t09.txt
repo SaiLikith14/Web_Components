@@ -1,0 +1,122 @@
+=== meta
+{ dir: 'cta-sections/09-photo-booking', p: 'ph', title: 'Photo Booking', brand: 'Casa Sal', style: 'Full photo, one booking line', diff: 'medium', genre: 'atmospheric',
+  summary: 'A seaside hotel photo with a booking line at its foot that adds up the nights as you choose.',
+  interaction: 'Pick a date and the number of nights. The price and the leaving day follow.',
+  fonts: ['Forum', 'Kumbh Sans:wght@400;600'],
+  min: 'min(100svh, 1080px)',
+  sig: 'the pool at dusk, with the price of staying there written along its edge',
+  crit: 'P5 H5 E5 S4 R5 V5 · weakest: S, a full photo is a common opening; the running price along the bottom does the work',
+  live: 'Breakfast is included and the pool opens at seven · a stay always has at least one night, so the button that asks for the stay never needs to be off',
+  doc: {
+    what: 'Build a call to action for Casa Sal, a fictional hotel above the sea. One large photograph does the persuading, and a single line along its foot does the arithmetic: when you arrive, how many nights, and exactly what that costs.',
+    comp: 'The photo covers the whole section. The headline runs across the empty sky at the top, alone. The booking line is a solid band across the full width at the bottom, split into four parts: arriving, nights, the total, and the button. The photo credit sits just above it on the right. On phones the band becomes a two-column panel under the photo, with the total and the button full width.',
+    art: 'The picture decides the palette: dusk turquoise, sand and pine. The headline is very dark teal on the pale sky, so it needs no dark film over the photo. The band is warm sand with the same teal ink. Forum for the headline and the total, Kumbh Sans for the controls. No frosted glass, no rounded floating search box.',
+    inter: 'The date is a native date field that starts two weeks from today and cannot go into the past. The stepper runs from one to fourteen nights. Friday and Saturday nights cost more, and each night is priced by its real weekday. The total shows the sum, and a line beneath it shows when you leave. The button repeats the choice: "Ask for 3 nights". It answers in the page.',
+    acc: 'Every control has a visible label. The stepper buttons are named "One night fewer" and "One night more". The total is a polite live region that is read once after a change. The headline is checked for contrast against the lightest and darkest part of the sky behind it. Nothing moves. With scripting off, the date and the button still form a normal request.',
+    content: 'Headline: "Swim before breakfast." Line: "Breakfast is included and the pool opens at seven." Sample prices: $160 a night, $195 on Friday and Saturday. One real photo of a pool above a coastal town, credited.',
+    accept: ['The total equals the sum of the real weekdays in the stay.', 'The leaving day is right across the end of a month.', 'Past dates cannot be chosen.', 'The headline stays on clear sky at every width.', 'The band never covers the row of chairs on desktop.'] } }
+=== css
+:root {
+  --ph-bg: oklch(90% 0.035 78);
+  --ph-ink: oklch(23% 0.045 215);
+  --ph-soft: oklch(40% 0.045 215);
+  --ph-lift: oklch(35% 0.065 215);
+  --ph-pale: oklch(97% 0.014 78);
+  --ph-sky: oklch(76% 0.075 210);
+  --ph-line: oklch(74% 0.045 75);
+  --ph-focus: var(--ph-ink);
+  --ph-font: "Kumbh Sans", "Segoe UI", sans-serif;
+  --ph-face: "Forum", Georgia, serif;
+}
+
+.ph { position: relative; display: grid; grid-template-rows: 1fr auto; }
+.ph-view { position: relative; min-height: 0; background: var(--ph-sky); }
+.ph-view img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.ph-words { position: relative; padding: clamp(20px, 2vw, 40px) max(40px, calc((100% - 1560px) / 2)); }
+.ph-title { max-width: 100%; font: 400 clamp(3rem, 9.4vw, 8.5rem)/0.92 var(--ph-face); letter-spacing: -0.035em; overflow-wrap: break-word; }
+.ph-credit { position: absolute; right: 0; bottom: 0; padding: 0 16px; background: var(--ph-bg); font-size: 0.875rem; }
+.ph-credit a { display: inline-block; padding-block: 8px; color: inherit; }
+
+.ph-band { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; gap: 24px clamp(24px, 3.4vw, 64px); padding: 24px max(40px, calc((100% - 1560px) / 2)); background: var(--ph-bg); }
+.ph-band label, .ph-nights > span { display: block; padding-bottom: 8px; font-weight: 600; }
+.ph-date { min-height: 56px; width: 100%; padding: 0 16px; border: 2px solid var(--ph-ink); border-radius: 4px; background: var(--ph-pale); color: inherit; font: 400 1.0625rem/1 var(--ph-font); }
+.ph-step { display: flex; width: max-content; border: 2px solid var(--ph-ink); border-radius: 4px; background: var(--ph-pale); }
+.ph-step button { width: 48px; height: 52px; border: 0; background: none; color: inherit; font: 600 1.5rem/1 var(--ph-font); cursor: pointer; }
+.ph-step button:hover { background: var(--ph-line); }
+.ph-step button:active { background: var(--ph-sky); }
+.ph-step span { display: grid; place-items: center; width: 40px; font-size: 1.25rem; font-weight: 600; }
+.ph-sum { padding-left: clamp(24px, 3.4vw, 64px); border-left: 2px solid var(--ph-line); }
+.ph-sum b { display: block; font: 400 3.25rem/1 var(--ph-face); letter-spacing: -0.02em; }
+.ph-go { min-height: 64px; padding: 0 32px; border: 0; border-radius: 4px; background: var(--ph-ink); color: var(--ph-pale); font: 600 1.1875rem/1 var(--ph-font); white-space: nowrap; cursor: pointer; }
+.ph-go:hover { background: var(--ph-lift); }
+.ph-go:active { transform: translateY(1px); }
+.ph-say { grid-column: 1 / -1; color: var(--ph-soft); }
+
+@media (max-width: 959px) {
+  .ph-view { min-height: 420px; }
+  .ph-words { padding: 28px 20px; }
+  .ph-band { grid-template-columns: minmax(0, 1fr) auto; gap: 20px 16px; padding: 24px 20px; }
+  .ph-sum { grid-column: 1 / -1; padding: 16px 0 0; border: 0; border-top: 2px solid var(--ph-line); }
+  .ph-go { grid-column: 1 / -1; width: 100%; }
+}
+@media (max-width: 599px) {
+  .ph-title { font-size: clamp(3rem, 14.5vw, 5.5rem); }
+}
+=== html
+<section class="ph" aria-labelledby="ph-title">
+  <div class="ph-view">
+    {{img:t09-hotel:0:2000}}
+    <div class="ph-words">
+      <h2 class="ph-title" id="ph-title">Swim before breakfast.</h2>
+    </div>
+    <p class="ph-credit">Photo by {{by:t09-hotel:0}} on {{unsplash}}</p>
+  </div>
+  <form class="ph-band" data-form>
+    <div>
+      <label for="ph-date">Arriving</label>
+      <input class="ph-date" id="ph-date" type="date" required data-date>
+    </div>
+    <div class="ph-nights" role="group" aria-label="Nights">
+      <span aria-hidden="true">Nights</span>
+      <div class="ph-step">
+        <button type="button" aria-label="One night fewer" data-by="-1">−</button>
+        <span data-nights>3</span>
+        <button type="button" aria-label="One night more" data-by="1">+</button>
+      </div>
+    </div>
+    <p class="ph-sum" aria-live="polite" aria-atomic="true"><b data-sum>$480</b> <span data-leave>for the whole stay</span></p>
+    <button class="ph-go" type="submit" data-primary>Ask for 3 nights</button>
+    <p class="ph-say" role="status" data-say>Breakfast is included and the pool opens at seven. Sample prices: $160 a night for two, $195 on Friday and Saturday.</p>
+  </form>
+</section>
+=== js
+const PRICE = 160, WEEKEND = 195; // US dollars for one night
+const date = $('[data-date]'), say = $('[data-say]');
+let nights = 3;
+const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const plus = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+const first = () => { const [y, m, d] = date.value.split('-').map(Number); return new Date(y, m - 1, d); };
+const long = (d) => d.toLocaleDateString('en-US', { weekday: 'long', day: 'numeric', month: 'long' });
+
+date.min = iso(new Date());
+date.value = iso(plus(new Date(), 14));
+
+function write() {
+  if (!date.value) return;
+  let sum = 0;
+  for (let i = 0; i < nights; i++) sum += [5, 6].includes(plus(first(), i).getDay()) ? WEEKEND : PRICE;
+  $('[data-nights]').textContent = nights;
+  $('[data-sum]').textContent = `$${sum.toLocaleString('en-US')}`;
+  $('[data-leave]').textContent = `in all, leaving on ${long(plus(first(), nights))}`;
+  $('[data-primary]').textContent = `Ask for ${nights} ${nights > 1 ? 'nights' : 'night'}`;
+}
+date.addEventListener('change', write);
+$$('[data-by]').forEach((b) => b.addEventListener('click', () => {
+  nights = Math.max(1, Math.min(14, nights + Number(b.dataset.by)));
+  write();
+}));
+$('[data-form]').addEventListener('submit', (e) => {
+  e.preventDefault();
+  say.textContent = `We would check ${nights} ${nights > 1 ? 'nights' : 'night'} from ${long(first())}. Demo: nothing was sent.`;
+});
+write();

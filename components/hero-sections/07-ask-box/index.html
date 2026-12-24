@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask Box hero for Clause</title>
+<meta name="description" content="An assistant hero with one big question box; answers write themselves and quote the exact clause they came from.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+/* Hallmark · hero · custom · component scope · signature: every answer arrives with the exact clause of the lease it came from */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V4 · weakest: V, a centred prompt box is the shape of its category; the answer and its source sit under it as two facing pages */
+/* Hallmark · waive 26b · Type a question first · you can ask the lease anything and always get plain answers, so the button is never switched off */
+:root {
+  --ab-bg: oklch(25% 0.075 340);
+  --ab-ink: oklch(95% 0.015 60);
+  --ab-soft: oklch(80% 0.04 350);
+  --ab-line: oklch(42% 0.07 342);
+  --ab-peach: oklch(88% 0.075 55);
+  --ab-dark: oklch(22% 0.06 340);
+  --ab-mid: oklch(40% 0.06 345);
+  --ab-focus: var(--ab-peach);
+  --ab-serif: "Newsreader", Georgia, serif;
+  --ab-font: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body { background: var(--ab-bg); color: var(--ab-ink); font-family: var(--ab-font); -webkit-font-smoothing: antialiased; }
+
+.ab { box-sizing: border-box; min-height: 100svh; background: var(--ab-bg); color: var(--ab-ink); font-family: var(--ab-font); font-size: 1.0625rem; line-height: 1.45; }
+.ab *, .ab *::before, .ab *::after { box-sizing: border-box; }
+.ab :where(h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote, fieldset, legend, pre) { margin: 0; padding: 0; border: 0; min-width: 0; }
+.ab :where(h1, h2, h3) { text-wrap: balance; }
+.ab :where(p, li) { text-wrap: pretty; }
+.ab [hidden] { display: none; }
+.ab :focus-visible { outline: 3px solid var(--ab-focus); outline-offset: 3px; }
+
+.ab { display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; padding: 24px max(40px, calc((100% - 1160px) / 2)); }
+.ab-top { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.ab-brand { color: inherit; font: 500 1.625rem/1 var(--ab-serif); letter-spacing: -0.02em; text-decoration: none; }
+.ab-link { padding-block: 12px; color: inherit; font-weight: 500; text-underline-offset: 4px; }
+.ab-link:hover { color: var(--ab-peach); }
+
+.ab-main { display: grid; justify-items: center; padding-top: clamp(24px, 6svh, 64px); text-align: center; }
+.ab-title { font: 400 clamp(3rem, 1.2rem + 6vw, 6rem)/0.98 var(--ab-serif); letter-spacing: -0.045em; overflow-wrap: break-word; text-wrap: balance; }
+.ab-lede { margin-top: 12px; color: var(--ab-soft); font-size: 1.1875rem; }
+.ab-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; width: 100%; max-width: 760px; margin-top: 28px; padding: 8px; border-radius: 14px; background: var(--ab-peach); color: var(--ab-dark); }
+.ab-form:focus-within { outline: 3px solid var(--ab-ink); outline-offset: 3px; }
+.ab-form input { min-width: 0; height: 56px; padding: 0 16px; border: 0; border-radius: 8px; background: transparent; color: inherit; font: 500 1.25rem/1 var(--ab-font); }
+.ab-form input:focus-visible { outline: none; }
+.ab-form input::placeholder { color: var(--ab-mid); opacity: 1; }
+.ab-ask { min-height: 56px; padding: 0 28px; border: 0; border-radius: 8px; background: var(--ab-dark); color: var(--ab-peach); font: 600 1.125rem/1 var(--ab-font); white-space: nowrap; cursor: pointer; }
+.ab-ask:hover { background: var(--ab-mid); color: var(--ab-ink); }
+.ab-ask:focus-visible { outline-color: var(--ab-dark); outline-offset: -7px; }
+.ab-ask:active { transform: translateY(1px); }
+.ab-starts { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 28px; margin-top: 12px; }
+.ab-start { min-height: 44px; padding: 0; border: 0; background: transparent; color: var(--ab-soft); font: 500 1.0625rem/1.2 var(--ab-font); text-decoration: underline; text-decoration-color: var(--ab-line); text-decoration-thickness: 2px; text-underline-offset: 6px; cursor: pointer; }
+.ab-start:hover { color: var(--ab-ink); text-decoration-color: var(--ab-peach); }
+.ab:not([data-js]) .ab-starts { display: none; }
+
+.ab-pages { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-self: end; margin-top: 32px; border-top: 1px solid var(--ab-line); }
+.ab-page { min-height: 208px; padding-block: 24px; }
+.ab-page + .ab-page { padding-left: 48px; border-left: 1px solid var(--ab-line); }
+.ab-page:first-child { padding-right: 48px; }
+.ab-page h2 { color: var(--ab-soft); font: 500 1rem/1.4 var(--ab-font); }
+.ab-answer { margin-top: 12px; font: 400 clamp(1.5rem, 1.1rem + 1vw, 2rem)/1.22 var(--ab-serif); letter-spacing: -0.015em; }
+.ab-answer span { transition: opacity 0.3s ease-out; }
+.ab-answer span[data-wait] { opacity: 0; }
+.ab-clause { margin-top: 12px; color: var(--ab-soft); font: 400 1.1875rem/1.45 var(--ab-serif); }
+.ab-clause mark { background: transparent; color: var(--ab-ink); text-decoration: underline; text-decoration-color: var(--ab-peach); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.ab-foot { padding-top: 12px; border-top: 1px solid var(--ab-line); color: var(--ab-soft); font-size: 0.9375rem; }
+.ab-hear { position: absolute; top: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 767px) {
+  .ab { padding: 12px 20px 24px; }
+  .ab-main { justify-items: stretch; padding-top: 32px; text-align: left; }
+  .ab-title { font-size: clamp(2.875rem, 14.5vw, 5rem); }
+  .ab-form { grid-template-columns: minmax(0, 1fr); margin-top: 24px; }
+  .ab-form input { padding-inline: 12px; font-size: 1.125rem; }
+  .ab-starts { flex-direction: column; align-items: flex-start; }
+  .ab-pages { grid-template-columns: minmax(0, 1fr); margin-top: 24px; }
+  .ab-page { min-height: 0; }
+  .ab-page:first-child { min-height: 200px; padding-right: 0; }
+  .ab-page + .ab-page { padding-left: 0; border: 0; border-top: 1px solid var(--ab-line); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ab-answer span { transition: none; }
+  .ab-ask:active { transform: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="ab" aria-labelledby="ab-title">
+    <div class="ab-top">
+      <a class="ab-brand" href="#">Clause</a>
+      <a class="ab-link" href="#">Add your lease</a>
+    </div>
+    <div class="ab-main">
+      <h1 class="ab-title" id="ab-title">Ask your lease anything.</h1>
+      <p class="ab-lede">Plain answers, with the clause they came from.</p>
+      <form class="ab-form" data-form>
+        <input type="text" aria-label="Your question" placeholder="Type a question" maxlength="120" value="Can I keep a cat?" data-q>
+        <button class="ab-ask" type="submit" data-primary>Ask</button>
+      </form>
+      <div class="ab-starts">
+        <button class="ab-start" type="button">Can I keep a cat?</button>
+        <button class="ab-start" type="button">Who fixes the boiler?</button>
+        <button class="ab-start" type="button">What if I leave early?</button>
+      </div>
+    </div>
+    <div class="ab-pages">
+      <div class="ab-page">
+        <h2>Answer</h2>
+        <p class="ab-answer" data-answer>Yes, one cat is fine, as long as you tell the landlord in writing first. A second pet needs their agreement.</p>
+      </div>
+      <div class="ab-page">
+        <h2 data-number>Clause 9, pets</h2>
+        <p class="ab-clause" data-clause>The tenant may keep <mark>one cat or small dog</mark> after giving written notice. Any further animal requires the consent of the landlord.</p>
+      </div>
+    </div>
+    <p class="ab-foot">Reading a sample lease. Not legal advice.</p>
+    <p class="ab-hear" role="status" data-hear></p>
+  </section>
+</main>
+<script>
+(() => {
+  const root = document.querySelector('.ab');
+  const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
+  root.dataset.js = '';
+
+  // Each entry is one clause of the sample lease. Square brackets mark the words that answer the question.
+  const LEASE = [
+    { about: /\b(cat|cats|dog|dogs|pet|pets|animal)/, title: 'Clause 9, pets', text: 'The tenant may keep [one cat or small dog] after giving written notice. Any further animal requires the consent of the landlord.', say: 'Yes, one cat is fine, as long as you tell the landlord in writing first. A second pet needs their agreement.' },
+    { about: /\b(boiler|fix|fixes|repair|repairs|broken|leak|heating|mould|damp)/, title: 'Clause 6, repairs', text: 'The landlord shall repair the heating, plumbing and structure [within 14 days of written notice], unless the damage was caused by the tenant.', say: 'Your landlord does. Write to them, and they have 14 days to repair it, unless you caused the damage.' },
+    { about: /\b(leave|leaving|early|break|notice|move out|end)/, title: 'Clause 12, ending early', text: 'After the first six months the tenant may end this agreement by giving [two months of written notice], with no further charge.', say: 'After the first six months you can go. Give two months of notice in writing, and there is nothing extra to pay.' },
+    { about: /\b(deposit|money back|deduct|deductions)/, title: 'Clause 4, deposit', text: 'The deposit shall be returned [within ten days] of the end of the tenancy, less the cost of damage beyond fair wear.', say: 'You get it back within ten days of moving out. They can only take off the cost of real damage, not normal wear.' },
+    { about: /\b(guest|guests|friend|friends|stay|sublet|airbnb|visitor)/, title: 'Clause 10, guests', text: 'Guests may stay for [up to 21 nights in any year]. The property may not be let to others for payment.', say: 'Friends can stay for up to 21 nights a year. You cannot rent the place out to anyone for money.' },
+    { about: /\b(paint|painting|decorate|walls?|hang|shelf|shelves|nail|nails)/, title: 'Clause 7, decorating', text: 'The tenant may decorate, provided the walls are [returned to their original colour] before the tenancy ends.', say: 'Paint any colour you like. You only have to put the walls back to the original colour before you leave.' },
+  ];
+  const NONE = { title: 'No matching clause', text: 'This sample lease covers the deposit, repairs, decorating, pets, guests and ending early.', say: 'The lease does not say. Ask your landlord, and get the reply in writing.' };
+  const q = $('[data-q]'), answer = $('[data-answer]'), clause = $('[data-clause]'), hear = $('[data-hear]');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  let timer;
+
+  function ask() {
+    const text = q.value.trim().toLowerCase();
+    if (!text) { hear.textContent = 'Type a question first.'; q.placeholder = 'Type a question first'; q.focus(); return; }
+    const hit = LEASE.find((c) => c.about.test(text)) || NONE;
+    clearInterval(timer);
+    $('[data-number]').textContent = hit.title;
+    clause.replaceChildren(...hit.text.split(/[[\]]/).map((part, i) => {
+      if (i % 2 === 0) return part;
+      const mark = document.createElement('mark');
+      mark.textContent = part;
+      return mark;
+    }));
+    // Every word is placed at once and then faded in, so the page never jumps.
+    const words = hit.say.split(' ').map((w) => {
+      const s = document.createElement('span');
+      s.textContent = w;
+      if (!still.matches) s.dataset.wait = '';
+      return s;
+    });
+    answer.replaceChildren(...words.flatMap((w) => [w, ' ']));
+    hear.textContent = `${hit.say} ${hit.title}.`;
+    if (still.matches) return;
+    let i = 0;
+    timer = setInterval(() => {
+      delete words[i++].dataset.wait;
+      if (i === words.length) clearInterval(timer);
+    }, 35);
+  }
+
+  $('[data-form]').addEventListener('submit', (e) => { e.preventDefault(); ask(); });
+  $$('.ab-start').forEach((b) => b.addEventListener('click', () => { q.value = b.textContent; ask(); }));
+})();
+</script>
+</body>
+</html>

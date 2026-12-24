@@ -1,0 +1,116 @@
+=== meta
+{ dir: 'feature-sections/15-view-as', p: 'va', title: 'View As', brand: 'Cabinet', style: 'One document, four readers', diff: 'easy', genre: 'editorial',
+  summary: 'Choose who is reading and the same quote blacks out the lines that person may not see.',
+  interaction: 'Switch between you, the client, the accountant and anyone with the link.',
+  fonts: ['STIX Two Text:wght@400;500;700'],
+  sig: 'privacy shown as thick black bars on a real document',
+  crit: 'P5 H5 E5 S5 R5 V4 · weakest: V, a page of text is quiet; the bars change its look completely with each reader',
+  doc: {
+    what: 'Build a feature section for Cabinet, a fictional app for sharing documents. Its feature is that every line can have its own readers. The section shows one kitchen quote and lets visitors choose who is reading; whatever that person may not see is blacked out on the spot.',
+    comp: 'Two columns. The left one, five parts of twelve, holds the headline and, at the bottom, the four readers as large lines and one sentence about the chosen one. The right one, seven parts, holds the document as a white sheet that runs off the bottom edge of the section. On phones the readers come first, two by two, then the sheet.',
+    art: 'A saturated leaf green field, near-black type and a white sheet. STIX Two Text, a serif made for documents, 500 for the headline and 400 for the sheet. The bars are solid near-black, the height of the text. No shadows, lock icons, badges or avatars.',
+    inter: 'Choosing a reader covers or uncovers each line in 250ms, the bar growing from the left. The sentence says how many of the nine details that reader can see, counted from the document. Default: you, who sees everything.',
+    acc: 'The readers are radio buttons, so arrow keys work. A covered detail is hidden from screen readers and replaced by the word "hidden". The count is status text. Reduced motion covers the lines at once. With scripting off, the full document is shown. In a real product the hidden text must never be sent to the browser at all; this is a demonstration.',
+    content: 'Headline: "Same page. Different eyes." A sample quote for a kitchen with nine details, each marked with the readers who may see it. Readers: "You", "Your client", "Your accountant", "Anyone with the link".',
+    accept: ['The count equals the number of uncovered details for all four readers.', 'Covered text cannot be read, selected or found by a screen reader.', 'The sheet does not change height when the reader changes.', 'Arrow keys move between readers.', 'The sheet stays readable at 320px.'] } }
+=== css
+:root {
+  --va-bg: oklch(73% 0.165 148);
+  --va-ink: oklch(17% 0.03 150);
+  --va-paper: oklch(99% 0.004 150);
+  --va-line: oklch(84% 0.012 150);
+  --va-rule: oklch(57% 0.13 149);
+  --va-focus: var(--va-ink);
+  --va-font: "STIX Two Text", Georgia, serif;
+}
+
+.va { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; padding-inline: max(48px, calc((100vi - 1560px) / 2)); font-size: 1.1875rem; }
+.va-side { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; padding-block: 48px 36px; }
+.va-title { max-width: 8ch; font-size: clamp(3rem, 0.8rem + 4.7vw, 6.25rem); font-weight: 500; line-height: 1.02; letter-spacing: -0.045em; overflow-wrap: break-word; }
+.va-who { position: relative; display: flex; align-items: center; min-height: 56px; border-top: 1px solid var(--va-rule); font-size: 1.5rem; cursor: pointer; }
+.va-who input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.va-who:hover { text-decoration: underline; text-underline-offset: 6px; }
+.va-who:has(:checked) { font-weight: 700; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 8px; }
+.va-who:has(:focus-visible) { outline: 3px solid var(--va-focus); outline-offset: 3px; }
+.va-told { min-height: 2.9em; margin-top: 12px; }
+
+.va-sheet { align-self: end; padding: 40px 48px; margin-top: 48px; background: var(--va-paper); }
+.va-sheet h3 { font-size: clamp(1.75rem, 1.2rem + 1.4vw, 2.5rem); font-weight: 500; line-height: 1.1; letter-spacing: -0.03em; }
+.va-sheet dl { margin-top: 24px; }
+.va-sheet dl > div { display: grid; grid-template-columns: minmax(0, 9em) minmax(0, 1fr); align-items: center; gap: 16px; min-height: 56px; border-top: 1px solid var(--va-line); }
+.va-sheet dd { justify-self: start; }
+.va-val { position: relative; display: inline-block; padding: 2px 4px; margin-left: -4px; }
+.va-val::after { content: ""; position: absolute; inset: 0; background: var(--va-ink); transform: scaleX(0); transform-origin: left; transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
+.va-val[data-off] { user-select: none; }
+.va-val[data-off]::after { transform: none; }
+.va-note { padding-top: 16px; border-top: 1px solid var(--va-line); font-size: 1rem; }
+.va-quiet { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.va:not([data-js]) :is(.va-readers, .va-told) { display: none; }
+
+@media (max-width: 899px) {
+  .va { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-inline: 16px; }
+  .va-side { gap: 24px; padding: 32px 4px 0; }
+  .va-title { font-size: clamp(3rem, 15vw, 5.5rem); }
+  .va-readers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; }
+  .va-who { font-size: 1.125rem; }
+  .va-sheet { margin-top: 0; padding: 24px 20px; }
+  .va-sheet dl > div { grid-template-columns: minmax(0, 6.2em) minmax(0, 1fr); gap: 12px; min-height: 52px; padding-block: 4px; font-size: 1.0625rem; line-height: 1.3; }
+}
+@media (prefers-reduced-motion: reduce) { .va-val::after { transition: none; } }
+=== html
+<section class="va" aria-labelledby="va-title">
+  <div class="va-side">
+    <h2 class="va-title" id="va-title">Same page. Different eyes.</h2>
+    <div>
+      <div class="va-readers" role="radiogroup" aria-label="Who is reading">
+        <label class="va-who"><input type="radio" name="va-who" value="you" checked>You</label>
+        <label class="va-who"><input type="radio" name="va-who" value="client">Your client</label>
+        <label class="va-who"><input type="radio" name="va-who" value="money">Your accountant</label>
+        <label class="va-who"><input type="radio" name="va-who" value="link">Anyone with the link</label>
+      </div>
+      <p class="va-told" role="status" data-told>You see all nine details. Choose another reader.</p>
+    </div>
+  </div>
+  <div class="va-sheet">
+    <h3>Kitchen for 12 Elm Street</h3>
+    <dl>
+      <div><dt>Drawn by</dt><dd><span class="va-val" data-see="client money link">Alder Joinery</span></dd></div>
+      <div><dt>Worktop</dt><dd><span class="va-val" data-see="client link">Oiled ash, 40 mm</span></dd></div>
+      <div><dt>Doors</dt><dd><span class="va-val" data-see="client link">Eleven, painted sage</span></dd></div>
+      <div><dt>Client</dt><dd><span class="va-val" data-see="client money">Priya and Tom Nair</span></dd></div>
+      <div><dt>Price</dt><dd><span class="va-val" data-see="client money">$18,400</span></dd></div>
+      <div><dt>Our cost</dt><dd><span class="va-val" data-see="money">$12,150</span></dd></div>
+      <div><dt>First payment</dt><dd><span class="va-val" data-see="client money">$6,000, paid in March</span></dd></div>
+      <div><dt>Door code</dt><dd><span class="va-val" data-see="client">4471, side gate</span></dd></div>
+      <div><dt>Note to self</dt><dd><span class="va-val" data-see="">The dog bites. Bring biscuits.</span></dd></div>
+    </dl>
+    <p class="va-note">A sample quote. No real people or prices.</p>
+  </div>
+</section>
+=== js
+const values = $$('.va-val').map((el) => ({ el, text: el.textContent, see: ['you', ...el.dataset.see.split(' ')] }));
+const COUNT = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
+const LINES = {
+  you: (n) => `You see all ${n} details. Choose another reader.`,
+  client: (n) => `Your client sees ${n} of nine. Not what it costs you, and not the note about the dog.`,
+  money: (n) => `Your accountant sees ${n} of nine: the names and the money, nothing about doors.`,
+  link: (n) => `A stranger with the link sees ${n} of nine. Enough to admire the kitchen.`,
+};
+$('.va-readers').addEventListener('change', (e) => {
+  const who = e.target.value;
+  let seen = 0;
+  for (const { el, text, see } of values) {
+    const ok = see.includes(who);
+    seen += ok;
+    el.toggleAttribute('data-off', !ok);
+    const words = document.createElement('span');
+    words.textContent = text;
+    if (ok) { el.replaceChildren(text); continue; }
+    words.setAttribute('aria-hidden', 'true');
+    const quiet = document.createElement('span');
+    quiet.className = 'va-quiet';
+    quiet.textContent = 'hidden';
+    el.replaceChildren(words, quiet);
+  }
+  $('[data-told]').textContent = LINES[who](COUNT[seen]);
+});

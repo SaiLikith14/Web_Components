@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Parcel Studio · Foldworks</title>
+<style>
+@font-face {
+  font-family: DM;
+  src: url('../assets/dm.woff2') format('woff2');
+  font-weight: 100 1000;
+  font-display: swap;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: #191711;
+  background: #ff6324;
+  font:
+    16px DM,
+    Arial,
+    sans-serif;
+}
+main {
+  position: relative;
+  isolation: isolate;
+  min-height: max(580px, 100svh);
+  padding: 5vh 5vw;
+  display: grid;
+  grid-template-columns: 39% 61%;
+  grid-template-rows: auto 1fr 1fr auto;
+  background: radial-gradient(ellipse at 76% 47%, #ff9349, #ff6729 48%, #ff591f);
+  align-items: center;
+}
+header,
+footer,
+.brand,
+.result,
+.fields,
+button {
+  display: flex;
+  align-items: center;
+}
+header,
+footer {
+  grid-column: 1/-1;
+  justify-content: space-between;
+  font:
+    600 14px 'Courier New',
+    monospace;
+}
+.brand {
+  font:
+    900 clamp(22px, 2.3vw, 36px) DM,
+    Arial,
+    sans-serif;
+  letter-spacing: -0.065em;
+  gap: 9px;
+}
+.brand svg {
+  width: 1.36em;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+button {
+  gap: 9px;
+  cursor: pointer;
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+button svg {
+  width: 18px;
+  height: 18px;
+}
+.title {
+  align-self: end;
+  margin: 0 0 26px;
+}
+h1 {
+  font:
+    1000 clamp(55px, min(8.3vw, 14.3vh), 165px)/0.88 DM,
+    Arial,
+    sans-serif;
+  letter-spacing: -0.057em;
+  margin: 0 0 0.24em;
+  text-transform: uppercase;
+}
+p {
+  margin: 0;
+  font-size: clamp(15px, 1.4vw, 22px);
+  max-width: 20em;
+  font-weight: 570;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+.controls {
+  align-self: start;
+}
+.fields {
+  gap: 10px;
+  max-width: 390px;
+}
+label {
+  font:
+    600 13px 'Courier New',
+    monospace;
+  flex: 1;
+  min-width: 0;
+}
+input {
+  cursor: text;
+  display: block;
+  width: 100%;
+  font:
+    720 clamp(20px, 2vw, 30px) DM,
+    Arial,
+    sans-serif;
+  padding: 8px 10px;
+  border: 1.6px solid currentColor;
+  border-radius: 5px;
+  margin-top: 6px;
+  font-variant-numeric: tabular-nums;
+}
+#fold {
+  background: #191711;
+  color: #fff6d6;
+  font-size: clamp(16px, 1.25vw, 22px);
+  font-weight: 690;
+  padding: 17px 24px;
+  margin-top: 24px;
+  border-radius: 5px;
+  gap: 26px;
+}
+#fold:hover {
+  background: #33271e;
+}
+#fold svg {
+  width: 22px;
+  height: 22px;
+}
+.scene {
+  grid-area: 2/2/4/3;
+  position: relative;
+  align-self: stretch;
+}
+canvas {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+footer {
+  border-top: 1.6px solid #20170dbf;
+  padding-top: 19px;
+}
+.result {
+  gap: clamp(22px, 5vw, 82px);
+}
+.result span {
+  white-space: nowrap;
+}
+output {
+  font-weight: 790;
+}
+.brandmark {
+  width: 96px;
+  height: 22px;
+  background: repeating-linear-gradient(
+    90deg,
+    #191711 0 1px,
+    transparent 1px 4px,
+    #191711 4px 6px,
+    transparent 6px 8px,
+    #191711 8px 12px,
+    transparent 12px 13px
+  );
+}
+@media (max-width: 910px) {
+  header,
+  footer,
+  label {
+    font-size: 12px;
+  }
+  .result {
+    gap: 18px;
+  }
+  .brandmark {
+    width: 60px;
+  }
+  .fields {
+    gap: 6px;
+  }
+}
+@media (max-width: 745px), (max-aspect-ratio: 9/10) {
+  main {
+    grid-template-columns: 100%;
+    grid-template-rows: auto auto 1fr auto auto;
+    padding: 23px 5vw;
+    min-height: 100svh;
+  }
+  header {
+    grid-row: 1;
+  }
+  .title {
+    grid-row: 2;
+    margin: 26px 0 0;
+  }
+  h1 {
+    font-size: clamp(33px, 11vw, 78px);
+    margin-bottom: 0.28em;
+    white-space: nowrap;
+  }
+  h1 br {
+    display: none;
+  }
+  p {
+    font-size: 14px;
+    max-width: 100%;
+  }
+  .scene {
+    grid-area: 3/1/4/2;
+    min-height: min(85vw, 385px);
+  }
+  .controls {
+    grid-row: 4;
+  }
+  .fields {
+    max-width: none;
+  }
+  #fold {
+    margin-top: 15px;
+    padding: 13px 18px;
+    width: 100%;
+    justify-content: center;
+  }
+  footer {
+    grid-row: 5;
+    margin-top: 20px;
+    padding-top: 13px;
+  }
+  .brandmark {
+    display: none;
+  }
+  .result {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px 14px;
+    width: 100%;
+    font-size: 12px;
+  }
+  .result span:first-child {
+    grid-column: 1/-1;
+  }
+  input {
+    padding: 6px 8px;
+  }
+}
+</style>
+</head>
+<body>
+<main>
+ <header>
+  <div class="brand"><svg viewBox="0 0 40 36" aria-hidden="true"><path fill="currentColor" d="M2 8L20 0L38 8L20 16ZM2 11L18 19V36L2 27ZM22 19L38 11V18L22 26ZM22 29L38 21V27L22 36Z"/></svg>Foldworks</div>
+  <button id="reset"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" aria-hidden="true"><path d="M4 3v7h7M4 10a8.5 8.5 0 1 1 1 7"/></svg>Reset size</button>
+ </header>
+ <div class="title"><h1>Flat to <br>fitted.</h1><p>Enter your product dimensions. We’ll add 1 cm of padding on every side.</p></div>
+ <section class="controls" aria-label="Product dimensions in centimeters">
+  <div class="fields">
+   <label>Length (cm)<input id="length" type="number" min="5" max="90" value="30"></label>
+   <label>Width (cm)<input id="width" type="number" min="5" max="75" value="22"></label>
+   <label>Height (cm)<input id="height" type="number" min="3" max="50" value="12"></label>
+  </div>
+  <button id="fold" aria-pressed="false"><span>Fold my box</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 7l10-5 10 5v10l-10 5-10-5ZM12 22V12L2 7m10 5L22 7M7 4.5l10 5V14"/></svg></button>
+ </section>
+ <div class="scene"><canvas role="img" aria-label="A flat die-cut kraft parcel template with folding lines"></canvas></div>
+ <footer>
+   <div class="result" aria-live="polite">
+     <span>Box <output id="size"></output></span>
+     <span>Volume <output id="vol"></output></span>
+     <span>Sample cost <output id="cost"></output></span>
+   </div>
+   <span class="brandmark"></span>
+ </footer>
+</main>
+<script>
+const $ = (s) => document.querySelector(s),
+  canvas = $('canvas'),
+  ctx = canvas.getContext('2d')
+const dims = Array.from(document.querySelectorAll('input')),
+  fold = $('#fold')
+const reduce = matchMedia('(prefers-reduced-motion: reduce)')
+const clamp = (n, min = 0, max = 1) => Math.max(min, Math.min(n, max))
+let l,
+  w,
+  h,
+  closed = false,
+  t = 0,
+  request,
+  viewW,
+  viewH,
+  dpr
+const paper = document.createElement('canvas')
+paper.width = paper.height = 200
+const grain = paper.getContext('2d')
+for (let i = 0; i < 4200; i++) {
+  grain.fillStyle = i % 3 ? '#34130024' : '#fff7b455'
+  grain.fillRect((Math.sin(i * 31) + 1) * 100, (Math.sin(i * 7.654) + 1) * 100, (i % 3) + 0.5, 1)
+}
+const texture = ctx.createPattern(paper, 'repeat')
+const project = (x, y, z) => [x * 0.92 - y * 0.69, x * 0.39 + y * 0.52 - z * 0.94]
+const point = (p, v, u = 1) => p.map((x, i) => x + v[i] * u)
+function paint(progress) {
+  t = progress
+  const tilt = (clamp(t * 1.45) * Math.PI) / 2,
+    lid = ((clamp(t * 1.45) + clamp((t - 0.55) / 0.45)) * Math.PI) / 2
+  const co = Math.cos(tilt),
+    si = Math.sin(tilt),
+    flap = Math.min(4, 0.28 * w)
+  const across = [1, 0, 0],
+    along = [0, 1, 0],
+    back = [0, -co, si],
+    cover = [0, -Math.cos(lid), Math.sin(lid)]
+  const lidStart = point([0, 0, 0], back, h),
+    tuck = point(lidStart, cover, w)
+  const tuckAngle = lid + (Math.PI / 2) * clamp((t - 0.84) / 0.16)
+  const faces = [
+    // corner, width and length axes, panel dimensions, fill, artwork
+    [[0, 0, 0], across, along, l, w, '#ddb077', 'base'],
+    [[0, 0, 0], across, back, l, h, '#af7346', 'back'],
+    [[0, 0, 0], [-co, 0, si], along, h, w, '#d99b60', 'left'],
+    [[l, 0, 0], [co, 0, si], along, h, w, '#b37a44', 'right'],
+    [[0, w, 0], across, [0, co, si], l, h, '#ca9051', 'front'],
+    [tuck, across, [0, -Math.cos(tuckAngle), Math.sin(tuckAngle)], l, flap, '#b7733a', 'tab'],
+    [lidStart, across, cover, l, w, '#deb177', 'lid'],
+  ]
+  const mapped = faces.map(([p, u, v, a, b]) =>
+    [p, point(p, u, a), point(point(p, u, a), v, b), point(p, v, b)].map((q) => project(...q)),
+  )
+  const xs = mapped.flat().map((p) => p[0]),
+    ys = mapped.flat().map((p) => p[1])
+  const left = Math.min(...xs),
+    top = Math.min(...ys),
+    right = Math.max(...xs),
+    bottom = Math.max(...ys)
+  const k = Math.min((viewW * 0.876) / (right - left), (viewH * 0.825) / (bottom - top))
+  const ox = (viewW - (left + right) * k) / 2,
+    oy = (viewH - (top + bottom) * k) / 2
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+  ctx.clearRect(0, 0, viewW, viewH)
+  function flat(p) {
+    return [ox + p[0] * k, oy + p[1] * k]
+  }
+  function line(a, b, color, width, dashed = false) {
+    ctx.beginPath()
+    ctx.moveTo(...a)
+    ctx.lineTo(...b)
+    ctx.strokeStyle = color
+    ctx.lineWidth = width
+    ctx.setLineDash(dashed ? [5, 4] : [])
+    ctx.stroke()
+    ctx.setLineDash([])
+  }
+  // Cast the flat panels and their moving hinges onto the work surface.
+  for (const corners of mapped) {
+    ctx.beginPath()
+    corners.forEach((a, i) => {
+      const [x, y] = flat(a)
+      ctx[i ? 'lineTo' : 'moveTo'](x + 4, y + 7)
+    })
+    ctx.closePath()
+    ctx.shadowColor = '#74320675'
+    ctx.shadowBlur = 13 * dpr
+    ctx.fillStyle = '#63261069'
+    ctx.fill()
+    ctx.shadowBlur = 0
+  }
+  for (let i = 0; i < faces.length; i++) {
+    const [, , , a, b, color, name] = faces[i],
+      p = mapped[i].map(flat)
+    ctx.beginPath()
+    p.forEach((q, j) => ctx[j ? 'lineTo' : 'moveTo'](...q))
+    ctx.closePath()
+    ctx.fillStyle = color
+    ctx.fill()
+    ctx.fillStyle = texture
+    ctx.fill()
+    ctx.strokeStyle = '#573218'
+    ctx.lineWidth = 1.3
+    ctx.stroke()
+    if (i !== 0) line(p[0], name === 'left' || name === 'right' ? p[3] : p[1], '#f0ce8a', 1.1, true)
+    if (name === 'base' && t < 0.6) {
+      ctx.beginPath()
+      p.forEach((q, j) => ctx[j ? 'lineTo' : 'moveTo'](...q))
+      ctx.closePath()
+      ctx.strokeStyle = '#3c2719'
+      ctx.setLineDash([5, 4])
+      ctx.stroke()
+      ctx.setLineDash([])
+    }
+    if (name !== 'base' && name !== 'front' && name !== 'lid' && name !== 'right') continue
+    ctx.save()
+    const [u, v] = [p[1].map((n, j) => (n - p[0][j]) / a), p[3].map((n, j) => (n - p[0][j]) / b)]
+    ctx.transform(u[0], u[1], v[0], v[1], ...p[0])
+    ctx.translate(a / 2, b / 2)
+    if ((name === 'lid' && t < 0.69) || (name === 'front' && t > 0.42)) ctx.scale(1, -1)
+    ctx.fillStyle = '#281e12'
+    ctx.textAlign = 'center'
+    if (name === 'lid' || name === 'base') {
+      const s = Math.min(a / 34, b / 20)
+      ctx.scale(s, s)
+      if (name === 'base') {
+        ctx.fillStyle = '#fce9c8'
+        ctx.fillRect(-11, -6, 22, 12)
+        ctx.fillStyle = '#241811'
+        ctx.textAlign = 'left'
+        ctx.font = 'bold 2px Courier New'
+        ctx.fillText('FW • 01', -9, -2.7)
+        ctx.fillRect(6, -5, 4, 3)
+        ctx.font = 'bold 1.3px Courier New'
+        ctx.fillText(l + ' × ' + w + ' × ' + h + ' CM', -9, -0.5)
+        for (let j = 0; j < 49; j++) ctx.fillRect(-9 + j * 0.38, 1, 0.08 + ((j * 3) % 7) * 0.032, 3.8)
+      } else {
+        ctx.font = '1000 5.1px DM, Arial'
+        ctx.fillText('Foldworks', 0, 1.7)
+        ctx.font = 'bold 1.14px Courier New'
+        ctx.fillText('MADE TO MEASURE', 0, 4.5)
+      }
+    } else {
+      const s = Math.min(a / 25, b / 11)
+      ctx.scale(s, s)
+      if (name === 'front') {
+        ctx.font = '900 6px Arial'
+        ctx.fillText('↑↑', -7, 1.8)
+        ctx.font = 'bold 1.6px Courier New'
+        ctx.fillText('THIS SIDE UP', 4, 1)
+      } else {
+        for (let j = 0; j < 10; j++) {
+          ctx.beginPath()
+          const px = -11 + j * 2
+          ctx.moveTo(px, -3)
+          ctx.lineTo(px + 1, -3)
+          ctx.lineTo(px + 3, 3)
+          ctx.lineTo(px + 2, 3)
+          ctx.fill()
+        }
+      }
+    }
+    ctx.restore()
+  }
+  if (t === 0 || t === 1) {
+    function measure(i, j, m, label) {
+      const a = flat(mapped[i][j]),
+        b = flat(mapped[i][m])
+      let dx = b[0] - a[0],
+        dy = b[1] - a[1]
+      const d = Math.hypot(dx, dy)
+      if (d < 52) return
+      const nx = -dy / d,
+        ny = dx / d
+      const dir = nx * (a[0] - viewW / 2) + ny * (a[1] - viewH / 2) > 0 ? 1 : -1
+      ctx.save()
+      ctx.translate((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
+      ctx.rotate(Math.atan2(dy, dx))
+      ctx.translate(0, dir * 14)
+      line([-d / 2, 0], [d / 2, 0], '#25180d', 1)
+      for (const x of [-d / 2, d / 2]) line([x, -4], [x, 4], '#25180d', 1)
+      ctx.translate(0, dir * 11)
+      if (dx < 0) ctx.rotate(Math.PI)
+      ctx.fillStyle = '#231305'
+      ctx.font = 'bold ' + (viewW < 440 ? 11 : 14) + 'px Courier New'
+      ctx.textAlign = 'center'
+      ctx.textBaseline = 'middle'
+      ctx.fillText(label + ' cm', 0, 0)
+      ctx.restore()
+    }
+    if (t === 0) {
+      measure(5, 3, 2, l)
+      measure(2, 1, 2, w)
+      measure(4, 1, 2, h)
+    } else {
+      measure(4, 0, 1, l)
+      measure(3, 0, 3, w)
+      measure(4, 0, 3, h)
+    }
+  }
+}
+function sync() {
+  ;[l, w, h] = dims.map((d) => clamp(Math.round(+d.value), +d.min, +d.max) + 2)
+  $('#size').value = [l, w, h].join(' × ') + ' cm'
+  $('#vol').value = ((l * w * h) / 1000).toFixed(1) + ' L'
+  $('#cost').value =
+    '$' + (0.52 + 0.00024 * (2 * l * w + 2 * h * (l + w) + l * Math.min(4, 0.28 * w))).toFixed(2)
+  paint(t)
+}
+function setFold(state, instant = false) {
+  closed = state
+  const target = +closed,
+    start = t,
+    began = performance.now()
+  cancelAnimationFrame(request)
+  fold.setAttribute('aria-pressed', closed)
+  $('#fold span').textContent = closed ? 'Unfold template' : 'Fold my box'
+  canvas.setAttribute(
+    'aria-label',
+    closed
+      ? 'Folded parcel, ' + $('#size').value
+      : 'A flat die-cut kraft parcel template with folding lines',
+  )
+  if (reduce.matches || instant) return paint(target)
+  function frame(now) {
+    const p = clamp((now - began) / 910)
+    paint(start + (target - start) * p * p * (3 - 2 * p))
+    if (p < 1) request = requestAnimationFrame(frame)
+  }
+  request = requestAnimationFrame(frame)
+}
+function resize() {
+  dpr = Math.min(2, devicePixelRatio)
+  viewW = canvas.clientWidth
+  viewH = canvas.clientHeight
+  canvas.width = Math.round(viewW * dpr)
+  canvas.height = Math.round(viewH * dpr)
+  sync()
+}
+for (const d of dims) {
+  d.oninput = () => {
+    if (d.value && d.validity.valid) sync()
+  }
+  d.onchange = () => {
+    d.value = clamp(Math.round(+d.value), +d.min, +d.max)
+    sync()
+  }
+}
+fold.onclick = () => setFold(!closed)
+$('#reset').onclick = () => {
+  dims.forEach((d) => (d.value = d.defaultValue))
+  sync()
+  setFold(false, true)
+}
+resize()
+new ResizeObserver(resize).observe(canvas)
+document.fonts.ready.then(sync)
+</script>
+</body>
+</html>

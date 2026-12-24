@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A perfumer's footer with a brass monogram that draws itself in, an appointment link and three boutiques with addresses and sample hours.">
+<title>Monogram footer for Maison Verrier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@400;500&display=swap">
+<style>
+/* Hallmark · footer · custom · component scope · signature: an interlaced M and V monogram whose brushed brass strokes draw themselves in once on a bottle-green field */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V5 · weakest: E, three boutiques in a row felt like a list, so one is chosen at a time and its details fade in slowly beneath */
+
+:root {
+  --mn-field: oklch(0.27 0.05 165);
+  --mn-field-low: oklch(0.235 0.045 165);
+  --mn-brass: oklch(0.8 0.09 84);
+  --mn-brass-light: oklch(0.9 0.06 90);
+  --mn-brass-dark: oklch(0.66 0.085 78);
+  --mn-ivory: oklch(0.95 0.018 92);
+  --mn-ivory-muted: oklch(0.82 0.022 110);
+  --mn-page: oklch(0.96 0.012 95);
+  --mn-page-ink: oklch(0.42 0.03 165);
+  --mn-font-display: "Cormorant Garamond", Garamond, serif;
+  --mn-font-text: "Jost", system-ui, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--mn-page);
+  font-family: var(--mn-font-text);
+}
+.demo-page { padding: 48px 24px; color: var(--mn-page-ink); text-align: center; }
+.demo-page p { margin: 0; font-size: 1.375rem; line-height: 1.4; text-wrap: balance; }
+
+.mn {
+  margin-top: auto;
+  background: var(--mn-field);
+  color: var(--mn-ivory);
+  font-family: var(--mn-font-text);
+  font-size: 16px;
+  line-height: 1.6;
+}
+.mn *, .mn *::before, .mn *::after { box-sizing: border-box; }
+
+.mn-wrap {
+  max-width: 960px;
+  margin-inline: auto;
+  padding: 80px clamp(20px, 5vw, 64px) 40px;
+  text-align: center;
+}
+
+/* Monogram */
+.mn-mono { display: block; width: clamp(120px, 16vw, 168px); height: auto; margin: 0 auto; }
+.mn-mono .mn-line {
+  fill: none;
+  stroke: url(#mn-brass);
+  stroke-linecap: square;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 0;
+  animation: mn-draw 2400ms cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+.mn-mono .mn-ring { stroke-width: 1; animation-duration: 2800ms; }
+.mn-mono .mn-m { stroke-width: 3; animation-delay: 300ms; }
+.mn-mono .mn-v { stroke-width: 3; animation-delay: 900ms; }
+.mn-mono .mn-serif { stroke-width: 1.5; animation-delay: 1700ms; animation-duration: 900ms; }
+.mn-stop-a { stop-color: var(--mn-brass-dark); }
+.mn-stop-b { stop-color: var(--mn-brass-light); }
+.mn-stop-c { stop-color: var(--mn-brass); }
+@keyframes mn-draw {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+
+.mn-name { margin: 20px 0 0; font-family: var(--mn-font-display); font-size: 28px; font-weight: 600; line-height: 1.2; color: var(--mn-brass); }
+.mn-line-copy {
+  margin: 24px auto 0;
+  max-width: 22ch;
+  font-family: var(--mn-font-display);
+  font-weight: 400;
+  font-size: clamp(32px, 4.4vw, 52px);
+  line-height: 1.1;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+.mn-book {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  margin-top: 32px;
+  padding: 0 32px;
+  border: 1px solid var(--mn-brass);
+  color: var(--mn-brass);
+  text-decoration: none;
+  white-space: nowrap;
+  font-weight: 500;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.mn-book::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--mn-brass);
+  opacity: 0;
+  transform: scaleX(0.6);
+  transition: opacity 400ms ease, transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mn-book:hover::before { opacity: 0.14; transform: scaleX(1); }
+.mn-book:active::before { opacity: 0.26; transform: scaleX(1); }
+.mn-book:active { color: var(--mn-brass-light); }
+.mn-book:focus-visible { outline: 2px solid var(--mn-brass-light); outline-offset: 4px; }
+
+.mn-rule {
+  height: 1px;
+  margin: 64px 0 40px;
+  background: linear-gradient(90deg, transparent, var(--mn-brass-dark) 20%, var(--mn-brass-light) 50%, var(--mn-brass-dark) 80%, transparent);
+  border: 0;
+}
+
+/* Boutiques */
+.mn-boutiques h2.mn-head { margin: 0 0 16px; font-size: 16px; font-weight: 500; color: var(--mn-ivory-muted); text-wrap: balance; }
+.mn-picker { display: flex; justify-content: center; gap: 8px 40px; flex-wrap: wrap; }
+.mn-pick {
+  appearance: none;
+  position: relative;
+  min-height: 56px;
+  padding: 4px 4px 12px;
+  border: 0;
+  background: transparent;
+  color: var(--mn-ivory-muted);
+  font-family: var(--mn-font-display);
+  font-size: clamp(26px, 3vw, 34px);
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.mn-pick::after {
+  content: "";
+  position: absolute;
+  left: 20%;
+  right: 20%;
+  bottom: 4px;
+  height: 1px;
+  background: var(--mn-brass);
+  transform: scaleX(0);
+  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mn-pick:hover { color: var(--mn-ivory); }
+.mn-pick:hover::after { transform: scaleX(0.5); }
+.mn-pick[aria-pressed="true"] { color: var(--mn-brass); }
+.mn-pick[aria-pressed="true"]::after { transform: scaleX(1); }
+.mn-pick:active { transform: translateY(1px); }
+.mn-pick:focus-visible { outline: 2px solid var(--mn-brass-light); outline-offset: 2px; }
+.mn-pick:disabled { color: var(--mn-ivory-muted); background: var(--mn-field-low); cursor: not-allowed; }
+
+.mn-shops { display: grid; gap: 32px; margin-top: 24px; }
+.mn-shop h3 { margin: 0 0 8px; font-family: var(--mn-font-display); font-size: 28px; font-weight: 500; line-height: 1.2; color: var(--mn-brass); }
+.mn-shop address { font-style: normal; }
+.mn-hours { margin: 12px 0 0; color: var(--mn-ivory-muted); }
+.mn-hours span { display: block; }
+.mn-tel {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--mn-ivory);
+  text-decoration: underline;
+  text-decoration-color: var(--mn-brass-dark);
+  text-underline-offset: 6px;
+  white-space: nowrap;
+}
+.mn-tel:hover { text-decoration-color: var(--mn-brass-light); }
+.mn-tel:active { color: var(--mn-brass); }
+.mn-tel:focus-visible { outline: 2px solid var(--mn-brass-light); outline-offset: 2px; }
+
+.mn.is-picking .mn-shops { margin-top: 16px; }
+.mn.is-picking .mn-shop h3 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.mn-shop.is-fading { animation: mn-fade 900ms cubic-bezier(0.4, 0, 0.2, 1) both; }
+@keyframes mn-fade {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Base */
+.mn-base { margin-top: 64px; display: grid; gap: 16px; justify-items: center; }
+.mn-nav ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 28px; margin: 0; padding: 0; list-style: none; }
+.mn-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--mn-ivory);
+  text-decoration: none;
+  white-space: nowrap;
+  border-bottom: 1px solid transparent;
+}
+.mn-nav a:hover { border-bottom-color: var(--mn-brass); }
+.mn-nav a:active { color: var(--mn-brass); }
+.mn-nav a:focus-visible { outline: 2px solid var(--mn-brass-light); outline-offset: 2px; }
+.mn-legal { margin: 0; font-size: 14px; color: var(--mn-ivory-muted); }
+
+@media (min-width: 760px) {
+  .mn-shops { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .mn.is-picking .mn-shops { grid-template-columns: minmax(0, 1fr); }
+  .mn-hours span { display: inline; }
+  .mn-hours span + span::before { content: "; "; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mn-mono .mn-line { animation: none; }
+  .mn-shop.is-fading { animation: none; }
+  .mn-book::before, .mn-pick::after { transition: none; }
+}
+</style>
+</head>
+<body>
+<!-- sample page: start. It stands in for your own page; delete it, and the .demo-page rules in the CSS. -->
+<main class="demo-page">
+  <p>Every bottle is filled by hand in the workshop behind the shop.</p>
+</main>
+<!-- sample page: end -->
+
+<footer class="mn">
+  <div class="mn-wrap">
+    <svg class="mn-mono" viewBox="0 0 200 200" role="img" aria-label="Maison Verrier monogram">
+      <defs>
+        <linearGradient id="mn-brass" x1="0" y1="0" x2="1" y2="1">
+          <stop class="mn-stop-a" offset="0"/>
+          <stop class="mn-stop-b" offset="0.45"/>
+          <stop class="mn-stop-c" offset="0.6"/>
+          <stop class="mn-stop-a" offset="1"/>
+        </linearGradient>
+      </defs>
+      <circle class="mn-line mn-ring" cx="100" cy="100" r="94" pathLength="100"/>
+      <path class="mn-line mn-m" pathLength="100" d="M52 146 V58 L100 126 L148 58 V146"/>
+      <path class="mn-line mn-v" pathLength="100" d="M34 56 L100 172 L166 56"/>
+      <path class="mn-line mn-serif" pathLength="100" d="M40 146 H64 M136 146 H160 M24 56 H46 M154 56 H176"/>
+    </svg>
+    <p class="mn-name">Maison Verrier</p>
+    <p class="mn-line-copy">Fragrance composed by hand, worn close to the skin.</p>
+    <a class="mn-book" href="#appointment">Book an appointment</a>
+
+    <hr class="mn-rule">
+
+    <section class="mn-boutiques" aria-labelledby="mn-boutiques-head">
+      <h2 class="mn-head" id="mn-boutiques-head">Our boutiques</h2>
+      <div class="mn-picker" role="group" aria-label="Choose a boutique" data-mn-picker hidden>
+        <button class="mn-pick" type="button" aria-pressed="true" aria-controls="mn-paris" data-shop="mn-paris">Paris</button>
+        <button class="mn-pick" type="button" aria-pressed="false" aria-controls="mn-geneva" data-shop="mn-geneva" tabindex="-1">Geneva</button>
+        <button class="mn-pick" type="button" aria-pressed="false" aria-controls="mn-kyoto" data-shop="mn-kyoto" tabindex="-1">Kyoto</button>
+      </div>
+      <div class="mn-shops" aria-live="polite">
+        <div class="mn-shop" id="mn-paris">
+          <h3>Paris</h3>
+          <address>14 rue des Flacons, 75003 Paris</address>
+          <p class="mn-hours">Sample hours: <span>Tuesday to Saturday, 11:00 to 19:00</span><span>Sunday and Monday by appointment</span></p>
+          <a class="mn-tel" href="tel:+33100000000">+33 1 00 00 00 00</a>
+        </div>
+        <div class="mn-shop" id="mn-geneva">
+          <h3>Geneva</h3>
+          <address>9 quai des Essences, 1204 Genève</address>
+          <p class="mn-hours">Sample hours: <span>Monday to Friday, 10:00 to 18:30</span><span>Saturday, 10:00 to 17:00</span></p>
+          <a class="mn-tel" href="tel:+41220000000">+41 22 000 00 00</a>
+        </div>
+        <div class="mn-shop" id="mn-kyoto">
+          <h3>Kyoto</h3>
+          <address>Sanjō-dōri 3-12, Nakagyō-ku, Kyoto</address>
+          <p class="mn-hours">Sample hours: <span>Wednesday to Monday, 11:00 to 18:00</span><span>Tuesday closed</span></p>
+          <a class="mn-tel" href="tel:+81750000000">+81 75 000 0000</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="mn-base">
+      <nav class="mn-nav" aria-label="Footer">
+        <ul>
+          <li><a href="#fragrances">Fragrances</a></li>
+          <li><a href="#house">The house</a></li>
+          <li><a href="#care">Care and refills</a></li>
+          <li><a href="#instagram">Instagram</a></li>
+        </ul>
+      </nav>
+      <p class="mn-legal">© 2026 Maison Verrier, a fictional demo house.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.querySelector('.mn');
+  if (!root) return;
+  var picker = root.querySelector('[data-mn-picker]');
+  var picks = Array.prototype.slice.call(root.querySelectorAll('.mn-pick'));
+  var shops = Array.prototype.slice.call(root.querySelectorAll('.mn-shop'));
+
+  function choose(btn, focus) {
+    var id = btn.getAttribute('data-shop');
+    picks.forEach(function (b) {
+      var on = b === btn;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+    });
+    shops.forEach(function (s) {
+      var show = s.id === id;
+      if (show && s.hidden) {
+        s.hidden = false;
+        s.classList.remove('is-fading');
+        void s.getBoundingClientRect();
+        s.classList.add('is-fading');
+      } else if (!show) {
+        s.hidden = true;
+      }
+    });
+    if (focus) btn.focus();
+  }
+
+  picker.addEventListener('click', function (e) {
+    var b = e.target.closest('.mn-pick');
+    if (b) choose(b, false);
+  });
+  picker.addEventListener('keydown', function (e) {
+    var i = picks.indexOf(document.activeElement);
+    if (i < 0) return;
+    var n = null;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') n = picks[(i + 1) % picks.length];
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') n = picks[(i - 1 + picks.length) % picks.length];
+    else if (e.key === 'Home') n = picks[0];
+    else if (e.key === 'End') n = picks[picks.length - 1];
+    if (!n) return;
+    e.preventDefault();
+    choose(n, true);
+  });
+
+  // Enhance: all three boutiques start visible; the picker appears once the script runs.
+  picker.hidden = false;
+  root.classList.add('is-picking');
+  shops.forEach(function (s) { s.hidden = s.id !== 'mn-paris'; });
+})();
+</script>
+</body>
+</html>

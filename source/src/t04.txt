@@ -1,0 +1,184 @@
+=== meta
+{ dir: 'cta-sections/04-qr-handoff', p: 'qr', title: 'QR Handoff', brand: 'Pocket Choir', style: 'Scan to continue on a phone', diff: 'advanced', genre: 'modern-minimal',
+  summary: 'An app download section with a real QR code that redraws for the voice you sing.',
+  interaction: 'Choose a voice and the code redraws. On phones the code gives way to a direct button.',
+  fonts: ['Parkinsans:wght@400;500;700'],
+  sig: 'a working QR code, drawn by the page and as tall as the section',
+  crit: 'P5 H5 E5 S5 R5 V4 · weakest: S, the code is a familiar object; its scale and the live redraw make it the picture',
+  live: 'It listens and tells you when you drift · one voice is always chosen, so the link for the app always works',
+  doc: {
+    what: 'Build a call to action for Pocket Choir, a fictional app that teaches people to sing in harmony. On a computer the visitor needs the app on another device, so the section is mostly a QR code. It is drawn by the page itself, and it changes with the voice the visitor picks, so the app opens on the right part.',
+    comp: 'Two halves on desktop. On the left are the headline, one sentence, four voices to choose from and the copy button. On the right, a square code fills the height of the section with a clear border around it, and the link it holds is written underneath. On touch screens the code moves to the end and a direct button to the app comes first.',
+    art: 'Light periwinkle field, deep ink, and a pale square behind the code. The chosen voice is filled with ink. Parkinsans at 700 for the headline and 500 for the controls. The modules of the code are plain squares in one path; never round them, tint them or put a logo in the middle, because it has to scan.',
+    inter: 'The voices are Soprano, Alto, Tenor and Bass. Choosing one changes the link, redraws the code and wipes it in from top to bottom in 420ms. The page contains a small QR encoder: byte mode, versions 1 to 5, error correction level L, with all eight masks scored by the standard rules. "Copy the link" copies the same address and says so.',
+    acc: 'The voices are radio buttons. The code is an image with a label that says where it leads, and the link is also there as text, so nobody depends on a camera. The result of copying is announced. If copying is blocked, the link is selected instead. With reduced motion the code changes at once. With scripting off, the link remains.',
+    content: 'Headline: "Point your phone here. Then sing." Line: "Pocket Choir listens and tells you when you drift." Link: `https://pocketchoir.example/alto`. Phone button: "Open the app". The app is invented, so the link leads nowhere real.',
+    accept: ['The code decodes to exactly the link written under it, for all four voices.', 'There are at least four modules of clear space around the code.', 'Touch screens show the direct button before the code.', 'Copying gives the link for the chosen voice.', 'The code stays dark on light in every theme.'] } }
+=== css
+:root {
+  --qr-bg: oklch(83% 0.075 278);
+  --qr-ink: oklch(22% 0.07 280);
+  --qr-lift: oklch(34% 0.1 280);
+  --qr-paper: oklch(98.5% 0.008 280);
+  --qr-focus: var(--qr-ink);
+  --qr-font: "Parkinsans", "Segoe UI", sans-serif;
+}
+
+.qr { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: stretch; gap: clamp(32px, 5vw, 96px); padding: 40px max(40px, calc((100% - 1480px) / 2)); }
+.qr-side { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; min-width: 0; }
+.qr-title { max-width: 9ch; font-size: clamp(2.75rem, 1rem + 5.4vw, 6.25rem); font-weight: 700; line-height: 0.96; letter-spacing: -0.055em; overflow-wrap: break-word; }
+.qr-line { max-width: 30ch; margin-top: 24px; font-size: 1.375rem; line-height: 1.35; }
+.qr-voices { display: flex; flex-wrap: wrap; gap: 8px; }
+.qr-voices legend { padding-bottom: 12px; font-weight: 500; }
+.qr-voices label { position: relative; display: grid; place-items: center; min-height: 52px; padding: 0 20px; border: 2px solid var(--qr-ink); border-radius: 8px; font-weight: 500; cursor: pointer; }
+.qr-voices label:hover { background: var(--qr-paper); }
+.qr-voices label:has(:checked) { background: var(--qr-ink); color: var(--qr-paper); }
+.qr-voices label:has(:focus-visible) { outline: 3px solid var(--qr-focus); outline-offset: 3px; }
+.qr-voices input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.qr-act { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 24px; }
+.qr-go { display: inline-grid; place-items: center; min-height: 60px; padding: 0 28px; border: 0; border-radius: 8px; background: var(--qr-ink); color: var(--qr-paper); font: 700 1.125rem/1 var(--qr-font); text-decoration: none; white-space: nowrap; cursor: pointer; }
+.qr-go:hover { background: var(--qr-lift); }
+.qr-go:active { transform: translateY(1px); }
+.qr-open { display: none; }
+
+.qr-code { display: flex; flex-direction: column; gap: 12px; }
+.qr-box { width: min(48vw, 100svh - 160px, 700px); aspect-ratio: 1; border-radius: 12px; background: var(--qr-paper); }
+.qr-box svg { display: block; width: 100%; height: 100%; fill: var(--qr-ink); }
+.qr-box svg[data-new] { animation: qr-wipe 420ms cubic-bezier(0.3, 0.8, 0.3, 1); }
+.qr-link { font-weight: 500; overflow-wrap: anywhere; user-select: all; }
+@keyframes qr-wipe { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+
+@media (max-width: 859px) {
+  .qr { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 32px 20px; }
+  .qr-title { font-size: clamp(2.75rem, 13vw, 5rem); }
+  .qr-line { font-size: 1.1875rem; }
+  .qr-box { width: 100%; max-width: 420px; }
+}
+@media (max-width: 859px), (pointer: coarse) {
+  .qr-open { display: inline-grid; }
+  .qr-copy { background: none; box-shadow: inset 0 0 0 2px var(--qr-ink); color: var(--qr-ink); }
+  .qr-copy:hover { background: var(--qr-paper); }
+}
+@media (max-width: 479px) {
+  .qr-voices label { flex: 1 0 40%; }
+  .qr-go { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .qr-box svg[data-new] { animation: none; }
+}
+=== html
+<section class="qr" aria-labelledby="qr-title">
+  <div class="qr-side">
+    <div>
+      <h2 class="qr-title" id="qr-title">Point your phone here. Then sing.</h2>
+      <p class="qr-line">Pocket Choir plays the other three parts. It listens and tells you when you drift.</p>
+    </div>
+    <div>
+      <fieldset class="qr-voices" data-voices>
+        <legend>Which part do you sing?</legend>
+        <label><input type="radio" name="qr-voice" value="soprano">Soprano</label>
+        <label><input type="radio" name="qr-voice" value="alto" checked>Alto</label>
+        <label><input type="radio" name="qr-voice" value="tenor">Tenor</label>
+        <label><input type="radio" name="qr-voice" value="bass">Bass</label>
+      </fieldset>
+      <div class="qr-act">
+        <a class="qr-go qr-open" href="#" data-open>Open the app</a>
+        <button class="qr-go qr-copy" type="button" data-copy data-primary>Copy the link instead</button>
+        <p role="status" data-say></p>
+      </div>
+    </div>
+  </div>
+  <div class="qr-code">
+    <div class="qr-box" data-box></div>
+    <p class="qr-link" data-link>https://pocketchoir.example/alto</p>
+  </div>
+</section>
+=== js
+// A small QR encoder: byte mode, error correction L, versions 1 to 5 (up to 106 characters).
+const DATA = [19, 34, 55, 80, 108], CHECK = [7, 10, 15, 20, 26];
+const EXP = [], LOG = [];
+for (let i = 0, x = 1; i < 255; i++) { EXP[i] = x; LOG[x] = i; x = x & 128 ? (x << 1) ^ 285 : x << 1; }
+const mul = (a, b) => (a && b ? EXP[(LOG[a] + LOG[b]) % 255] : 0);
+const MASKS = [(r, c) => (r + c) % 2, (r) => r % 2, (r, c) => c % 3, (r, c) => (r + c) % 3, (r, c) => ((r >> 1) + Math.floor(c / 3)) % 2,
+  (r, c) => ((r * c) % 2) + ((r * c) % 3), (r, c) => (((r * c) % 2) + ((r * c) % 3)) % 2, (r, c) => (((r + c) % 2) + ((r * c) % 3)) % 2];
+
+function encode(text) {
+  const bytes = [...new TextEncoder().encode(text)], v = DATA.findIndex((n) => bytes.length <= n - 2);
+  if (v < 0) throw new Error('The link is too long for this code');
+  // Mode, length, text, end mark and padding
+  let bits = '0100' + bytes.length.toString(2).padStart(8, '0') + bytes.map((b) => b.toString(2).padStart(8, '0')).join('') + '0000';
+  bits = bits.padEnd(Math.ceil(bits.length / 8) * 8, '0');
+  const code = bits.match(/.{8}/g).map((b) => parseInt(b, 2)).slice(0, DATA[v]);
+  for (let i = 0; code.length < DATA[v]; i++) code.push(i % 2 ? 17 : 236);
+  // Reed-Solomon check bytes
+  let gen = [1];
+  for (let i = 0; i < CHECK[v]; i++) gen = [...gen, 0].map((g, j) => g ^ mul(gen[j - 1] || 0, EXP[i]));
+  const rest = [...code, ...Array(CHECK[v]).fill(0)];
+  for (let i = 0; i < code.length; i++) { const lead = rest[i]; gen.forEach((g, j) => { rest[i + j] ^= mul(g, lead); }); }
+  const all = [...code, ...rest.slice(code.length)].map((b) => b.toString(2).padStart(8, '0')).join('');
+
+  // Fixed patterns. "held" marks the cells that data may not use.
+  const n = 21 + v * 4, grid = Array.from({ length: n }, () => Array(n).fill(0)), held = grid.map((r) => [...r]);
+  const set = (r, c, on) => { if (r >= 0 && c >= 0 && r < n && c < n) { grid[r][c] = on ? 1 : 0; held[r][c] = 1; } };
+  for (const [r, c] of [[3, 3], [3, n - 4], [n - 4, 3]]) for (let i = -4; i < 5; i++) for (let j = -4; j < 5; j++) { const far = Math.max(Math.abs(i), Math.abs(j)); set(r + i, c + j, far !== 2 && far !== 4); }
+  if (v) for (let i = -2; i < 3; i++) for (let j = -2; j < 3; j++) set(n - 7 + i, n - 7 + j, Math.max(Math.abs(i), Math.abs(j)) !== 1);
+  for (let i = 8; i < n - 8; i++) { set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
+  const format = (mask) => {
+    const info = (1 << 3) | mask;
+    let rem = info << 10;
+    for (let i = 14; i > 9; i--) if (rem & (1 << i)) rem ^= 1335 << (i - 10);
+    const f = ((info << 10) | rem) ^ 21522, bit = (i) => (f >> i) & 1;
+    for (let i = 0; i < 15; i++) {
+      set(i < 6 ? i : i < 8 ? i + 1 : n - 15 + i, 8, bit(i));
+      set(8, i < 8 ? n - 1 - i : i < 9 ? 7 : 14 - i, bit(i));
+    }
+    set(n - 8, 8, 1);
+  };
+  format(0);
+  // Data runs up and down in pairs of columns from the bottom right.
+  const cells = [];
+  for (let c = n - 1, up = true; c > 0; c -= 2, up = !up) {
+    if (c === 6) c--;
+    for (let i = 0; i < n; i++) for (const x of [c, c - 1]) { const r = up ? n - 1 - i : i; if (!held[r][x]) cells.push([r, x]); }
+  }
+  // Try all eight masks and keep the calmest one.
+  let best = null;
+  MASKS.forEach((mask, m) => {
+    cells.forEach(([r, c], i) => { grid[r][c] = Number(all[i] || 0) ^ (mask(r, c) === 0 ? 1 : 0); });
+    format(m);
+    let score = 0, dark = 0;
+    const lines = [...grid.map((r) => r.join('')), ...grid.map((_, c) => grid.map((r) => r[c]).join(''))];
+    for (const l of lines) {
+      for (const run of l.match(/0{5,}|1{5,}/g) || []) score += run.length - 2;
+      for (let i = 0; i < n - 10; i++) if (/^(10111010000|00001011101)$/.test(l.slice(i, i + 11))) score += 40;
+    }
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+      dark += grid[r][c];
+      if (r && c && grid[r][c] === grid[r - 1][c] && grid[r][c] === grid[r][c - 1] && grid[r][c] === grid[r - 1][c - 1]) score += 3;
+    }
+    score += Math.floor(Math.abs((dark * 100) / n / n - 50) / 5) * 10;
+    if (!best || score < best.score) best = { score, grid: grid.map((r) => [...r]) };
+  });
+  return best.grid;
+}
+
+const link = $('[data-link]'), say = $('[data-say]');
+function draw(fresh) {
+  const voice = $('input:checked').value, url = `https://pocketchoir.example/${voice}`, grid = encode(url), n = grid.length;
+  const path = grid.flatMap((r, y) => r.map((on, x) => (on ? `M${x} ${y}h1v1h-1z` : ''))).join('');
+  $('[data-box]').innerHTML = `<svg viewBox="-4 -4 ${n + 8} ${n + 8}" role="img" aria-label="QR code that opens Pocket Choir for ${voice}" shape-rendering="crispEdges"${fresh ? ' data-new' : ''}><path d="${path}"/></svg>`;
+  link.textContent = url;
+  say.textContent = '';
+}
+$('[data-voices]').addEventListener('change', () => draw(true));
+$('[data-copy]').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(link.textContent);
+    say.textContent = 'Copied. Paste it to yourself.';
+  } catch {
+    getSelection().selectAllChildren(link);
+    say.textContent = 'The link is selected. Copy it from there.';
+  }
+});
+$('[data-open]').addEventListener('click', (e) => { e.preventDefault(); say.textContent = 'This is a demo, so there is no app to open.'; });
+draw();

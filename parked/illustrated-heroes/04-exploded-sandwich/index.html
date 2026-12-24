@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stacks: stack it your way</title>
+<meta name="description" content="A pop-art hero for a sandwich counter: ten floating layers you can pluck out, add back and squash, with a menu card that keeps the total.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · hero · custom · component scope · signature: a ten-layer pop-art sandwich that floats apart, loses any layer you tap and squashes flat with a comic burst */
+/* Hallmark · pre-emit critique: P5 H4 E5 S5 R4 V5 · weakest: R, ten layers and ten rows compete on small screens; the menu card moves under the sandwich and the squash button stays above it */
+:root {
+  --es-pink: oklch(66% 0.235 2);
+  --es-pink-lit: oklch(72% 0.205 2);
+  --es-pink-deep: oklch(56% 0.225 4);
+  --es-ink: oklch(19% 0.03 340);
+  --es-cream: oklch(96.5% 0.035 92);
+  --es-cream-dim: oklch(89% 0.05 88);
+  --es-soft: oklch(42% 0.04 350);
+  --es-mustard: oklch(85% 0.17 88);
+  --es-mustard-deep: oklch(72% 0.165 70);
+  --es-white: oklch(99.5% 0.005 90);
+  --es-bun: oklch(74% 0.145 66);
+  --es-bun-top: oklch(64% 0.15 54);
+  --es-bun-dark: oklch(47% 0.125 46);
+  --es-bun-lit: oklch(85% 0.115 78);
+  --es-crumb: oklch(93% 0.06 88);
+  --es-crumb-dim: oklch(83% 0.085 80);
+  --es-seed: oklch(94% 0.06 92);
+  --es-leaf: oklch(74% 0.19 134);
+  --es-leaf-lit: oklch(87% 0.17 125);
+  --es-leaf-dark: oklch(52% 0.15 142);
+  --es-tomato: oklch(61% 0.225 28);
+  --es-tomato-lit: oklch(71% 0.19 33);
+  --es-tomato-dark: oklch(46% 0.18 26);
+  --es-gel: oklch(78% 0.16 62);
+  --es-onion: oklch(48% 0.16 345);
+  --es-onion-lit: oklch(91% 0.045 340);
+  --es-onion-mid: oklch(76% 0.11 345);
+  --es-cheese: oklch(82% 0.17 76);
+  --es-cheese-lit: oklch(90% 0.14 88);
+  --es-cheese-dark: oklch(67% 0.175 56);
+  --es-bacon: oklch(50% 0.165 28);
+  --es-bacon-dark: oklch(35% 0.115 28);
+  --es-bacon-fat: oklch(87% 0.075 50);
+  --es-yolk: oklch(80% 0.17 74);
+  --es-yolk-dark: oklch(66% 0.185 52);
+  --es-egg-dim: oklch(84% 0.035 230);
+  --es-pickle: oklch(73% 0.15 122);
+  --es-pickle-lit: oklch(87% 0.12 116);
+  --es-pickle-dark: oklch(46% 0.105 134);
+  --es-ham: oklch(77% 0.12 14);
+  --es-ham-lit: oklch(87% 0.075 18);
+  --es-ham-dark: oklch(61% 0.165 14);
+  --es-font-display: "Bowlby One", "Arial Black", Impact, sans-serif;
+  --es-font: "Outfit", "Segoe UI", system-ui, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body { background: var(--es-pink); -webkit-font-smoothing: antialiased; }
+main { overflow: clip; }
+
+.es {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.42fr) minmax(0, 296px);
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-areas: "top top top" "copy stage card";
+  column-gap: 16px;
+  box-sizing: border-box;
+  max-width: 1560px;
+  min-height: 100svh;
+  margin-inline: auto;
+  padding: 24px clamp(20px, 3.4vw, 56px);
+  color: var(--es-ink);
+  font: 500 1.0625rem/1.45 var(--es-font);
+}
+.es *, .es *::before, .es *::after { box-sizing: border-box; }
+.es :where(h1, h2, p, ul, li) { margin: 0; padding: 0; }
+.es :where(h1, h2) { text-wrap: balance; }
+.es :where(ul) { list-style: none; }
+.es [hidden] { display: none; }
+.es :focus-visible { outline: 3px solid var(--es-ink); outline-offset: 3px; box-shadow: 0 0 0 3px var(--es-white); }
+
+/* Field: sunburst and halftone, wider than the measure so 1920 is filled */
+.es-field {
+  position: absolute;
+  z-index: -2;
+  inset: 0 calc(50% - 50vi);
+  overflow: hidden;
+  background: var(--es-pink);
+  pointer-events: none;
+}
+.es-rays {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: 2600px;
+  height: 2600px;
+  margin: -1300px 0 0 -1300px;
+  background:
+    radial-gradient(circle, var(--es-pink-lit) 0 210px, transparent 640px),
+    repeating-conic-gradient(from 4deg, var(--es-pink-lit) 0 7.5deg, var(--es-pink) 7.5deg 15deg);
+}
+.es-dots { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* Top row */
+.es-top { grid-area: top; display: flex; align-items: center; justify-content: space-between; min-height: 48px; }
+.es-brand { display: flex; align-items: center; gap: 12px; font: 400 1.5rem/1 var(--es-font-display); letter-spacing: -0.01em; }
+.es-brand svg { width: 44px; height: 44px; }
+.es-reset {
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 44px; padding: 0 12px;
+  border: 0; border-radius: 999px; background: transparent; color: inherit;
+  font: 600 1rem/1 var(--es-font); white-space: nowrap; cursor: pointer;
+}
+.es-reset svg { width: 20px; height: 20px; }
+.es-reset:hover { background: var(--es-cream); }
+
+/* Words */
+.es-copy { grid-area: copy; align-self: center; position: relative; z-index: 3; padding-bottom: 32px; container-type: inline-size; }
+.es-title {
+  color: var(--es-cream);
+  font: 400 clamp(3rem, 25cqi, 8rem)/0.95 var(--es-font-display);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  /* Round outline, then the same ring pushed down and right for the extrusion */
+  text-shadow: 0.066em 0em 0 var(--es-ink), 0.061em 0.025em 0 var(--es-ink), 0.047em 0.047em 0 var(--es-ink), 0.025em 0.061em 0 var(--es-ink), 0em 0.066em 0 var(--es-ink), -0.025em 0.061em 0 var(--es-ink), -0.047em 0.047em 0 var(--es-ink), -0.061em 0.025em 0 var(--es-ink), -0.066em 0em 0 var(--es-ink), -0.061em -0.025em 0 var(--es-ink), -0.047em -0.047em 0 var(--es-ink), -0.025em -0.061em 0 var(--es-ink), 0em -0.066em 0 var(--es-ink), 0.025em -0.061em 0 var(--es-ink), 0.047em -0.047em 0 var(--es-ink), 0.061em -0.025em 0 var(--es-ink), 0.106em 0.045em 0 var(--es-ink), 0.087em 0.092em 0 var(--es-ink), 0.04em 0.111em 0 var(--es-ink), -0.007em 0.092em 0 var(--es-ink), -0.026em 0.045em 0 var(--es-ink), -0.007em -0.002em 0 var(--es-ink), 0.04em -0.021em 0 var(--es-ink), 0.087em -0.002em 0 var(--es-ink), 0.146em 0.09em 0 var(--es-ink), 0.137em 0.123em 0 var(--es-ink), 0.113em 0.147em 0 var(--es-ink), 0.08em 0.156em 0 var(--es-ink), 0.047em 0.147em 0 var(--es-ink), 0.023em 0.123em 0 var(--es-ink), 0.014em 0.09em 0 var(--es-ink), 0.023em 0.057em 0 var(--es-ink), 0.047em 0.033em 0 var(--es-ink), 0.08em 0.024em 0 var(--es-ink), 0.113em 0.033em 0 var(--es-ink), 0.137em 0.057em 0 var(--es-ink);
+  transform: rotate(-3deg);
+  transform-origin: 0 60%;
+}
+.es-title span { display: block; white-space: nowrap; }
+.es-title span:nth-child(2) { color: var(--es-mustard); }
+.es-lede { max-width: 25ch; margin-top: 32px; font-size: 1.25rem; font-weight: 600; line-height: 1.35; }
+.es-acts { display: flex; flex-wrap: wrap; gap: 16px 12px; margin-top: 28px; }
+.es-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 56px; padding: 0 24px;
+  border: 4px solid var(--es-ink); border-radius: 16px;
+  background: var(--es-cream); color: var(--es-ink);
+  font: 700 1.0625rem/1 var(--es-font); white-space: nowrap; cursor: pointer;
+  box-shadow: 0 6px 0 var(--es-ink);
+  transition: transform 90ms ease-out;
+}
+.es-btn svg { width: 22px; height: 22px; flex: none; }
+.es-btn:hover { background: var(--es-white); }
+.es-btn:active { transform: translateY(4px); }
+.es-btn:disabled { background: var(--es-cream-dim); color: var(--es-soft); cursor: not-allowed; }
+.es-btn--main:not(:disabled) { background: var(--es-mustard); }
+.es-btn--main { font: 400 1.25rem/1 var(--es-font-display); }
+.es-btn--main:not(:disabled):hover { background: var(--es-cheese-lit); }
+
+/* The sandwich */
+.es-stage { grid-area: stage; position: relative; z-index: 2; min-width: 0; min-height: 560px; margin: -56px -8px -16px; }
+.es-layer {
+  position: absolute;
+  left: 50%; top: 0;
+  width: calc(var(--es-u, 0.9) * 720px);
+  height: calc(var(--es-u, 0.9) * 320px);
+  margin-left: calc(var(--es-u, 0.9) * -360px);
+  overflow: visible;
+  pointer-events: none;
+  will-change: transform;
+}
+.es-layer .es-hit { pointer-events: auto; cursor: pointer; }
+.es-bob { animation: es-bob 3.6s ease-in-out infinite alternate; animation-delay: calc(var(--es-i) * -0.83s); }
+.es-stage.is-squashed .es-bob { animation-play-state: paused; }
+@keyframes es-bob { from { transform: translateY(-3.5px); } to { transform: translateY(3.5px); } }
+.es-layer.is-hot .es-hit { transform: translateY(-5px); }
+.es-hit { transition: transform 160ms cubic-bezier(0.3, 1.8, 0.5, 1); }
+.es-bits, .es-floor { position: absolute; left: 50%; top: 0; overflow: visible; pointer-events: none; }
+.es[data-js] .es-burst {
+  position: absolute; left: 50%; top: 0; z-index: 30;
+  width: calc(var(--es-u, 0.9) * 430px); overflow: visible; pointer-events: none;
+  opacity: 0; transform: translate(-50%, 0) scale(0.2) rotate(-24deg);
+}
+.es[data-js] .es-stage.is-squashed .es-burst {
+  opacity: 1; transform: translate(-50%, 0) scale(1) rotate(-7deg);
+  transition: transform 420ms cubic-bezier(0.2, 1.9, 0.4, 1) 140ms, opacity 60ms linear 140ms;
+}
+.es-burst text { font-family: var(--es-font-display); }
+
+/* Menu card */
+.es-card { grid-area: card; align-self: center; position: relative; z-index: 3; padding: 28px 24px 24px; transform: rotate(1.6deg); }
+.es-card-bg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.es-card > :not(.es-card-bg) { position: relative; }
+.es:not([data-js]) .es-card { background: var(--es-cream); border: 4px solid var(--es-ink); }
+.es-card-title { font: 400 1.5rem/1.1 var(--es-font-display); }
+.es-list { margin-top: 12px; }
+.es-row {
+  display: grid; grid-template-columns: 24px auto minmax(8px, 1fr) auto; align-items: center; gap: 8px;
+  width: 100%; min-height: 40px; padding: 0 4px;
+  border: 0; border-radius: 8px; background: transparent; color: var(--es-ink);
+  font: 500 1.0625rem/1 var(--es-font); text-align: start; cursor: pointer;
+}
+.es-row > i { align-self: end; margin-bottom: 12px; border-bottom: 2px dotted var(--es-soft); }
+.es-row > span:last-child { font-variant-numeric: tabular-nums; }
+.es-tick { width: 24px; height: 24px; }
+.es-tick rect { fill: var(--es-white); stroke: var(--es-ink); stroke-width: 2.5; }
+.es-tick path { fill: none; stroke: var(--es-ink); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 26; transition: stroke-dashoffset 180ms ease-out; }
+.es-row[aria-pressed="true"] .es-tick rect { fill: var(--es-mustard); }
+.es-row[aria-pressed="false"] .es-tick path { stroke-dashoffset: 26; }
+.es-row[aria-pressed="false"] { color: var(--es-soft); }
+.es-row[aria-pressed="false"] > span { text-decoration: line-through; text-decoration-thickness: 2px; }
+.es-row:hover, .es-row.is-hot { background: var(--es-cream-dim); }
+.es-row:focus-visible { outline-offset: -2px; box-shadow: none; }
+.es-total { display: flex; align-items: baseline; justify-content: space-between; margin-top: 12px; padding: 16px 4px 0; border-top: 4px solid var(--es-ink); }
+.es-total span:first-child { font-size: 1rem; font-weight: 600; }
+.es-sum { font: 400 2rem/1 var(--es-font-display); font-variant-numeric: tabular-nums; }
+.es-sample { padding: 4px 4px 0; color: var(--es-soft); font-size: 0.9375rem; }
+
+.es-sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (min-width: 1700px) {
+  .es { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 320px); }
+}
+@media (max-width: 1140px) {
+  .es-bits { display: none; }
+  .es { grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.3fr) minmax(0, 264px); column-gap: 8px; }
+  .es-card { padding: 24px 16px 20px; }
+  .es-btn { padding: 0 16px; }
+}
+@media (max-width: 960px) {
+  .es {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas: "top" "copy" "stage" "card";
+    padding: 12px 16px 48px;
+  }
+  .es-copy { padding: 16px 0 0; text-align: center; }
+  .es-title { font-size: min(20cqi, 7rem); transform-origin: 50% 50%; }
+  .es-title span { display: inline; }
+  .es-title { word-spacing: -0.04em; }
+  .es-lede { max-width: 32ch; margin: 20px auto 0; font-size: 1.125rem; }
+  .es-acts { justify-content: center; margin-top: 16px; gap: 12px; }
+  .es-stage { min-height: 0; height: min(122vw, 860px); margin: 12px -16px 0; }
+  .es-rays { top: 44%; }
+  .es-card { justify-self: center; width: min(100%, 420px); margin-top: 24px; padding: 32px 28px 28px; }
+  .es-row { min-height: 46px; }
+  .es-row > i { margin-bottom: 16px; }
+}
+@media (max-width: 430px) {
+  .es-brand { font-size: 1.25rem; }
+  .es-brand svg { width: 36px; height: 36px; }
+  .es-btn { min-height: 52px; padding: 0 16px; font-size: 1rem; }
+  .es-btn--main { font-size: 1.0625rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .es-bob { animation: none; }
+  .es-hit, .es-btn, .es-tick path { transition: none; }
+  .es[data-js] .es-stage.is-squashed .es-burst { transition: none; }
+  .es-btn:active { transform: none; }
+}
+</style>
+</head>
+<body>
+<main>
+<section class="es" aria-labelledby="es-title">
+  <div class="es-field" aria-hidden="true">
+    <div class="es-rays"></div>
+    <svg class="es-dots" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"></svg>
+  </div>
+
+  <div class="es-top">
+    <div class="es-brand">
+      <svg viewBox="0 0 44 44" aria-hidden="true" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+        <path style="fill:var(--es-bun)" d="M5 17C5 8 13 4 22 4s17 4 17 13Z"/>
+        <path style="fill:var(--es-leaf)" d="M3 21q4-4 7.600 0t7.600 0 7.600 0 7.600 0 7.600 0l-2 6H5Z"/>
+        <path style="fill:var(--es-tomato)" d="M6 27h32v5H6z"/>
+        <path style="fill:var(--es-bun)" d="M5 32h34v3a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5Z"/>
+      </svg>
+      Stacks
+    </div>
+    <button class="es-reset" type="button" data-es-reset>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v6h6M4.500 10a8 8 0 1 1-.6 5"/></svg>
+      Put it all back
+    </button>
+  </div>
+
+  <div class="es-copy">
+    <h1 class="es-title" id="es-title"><span>Stack</span> <span>it your</span> <span>way.</span></h1>
+    <p class="es-lede">Tap a layer to pluck it out. Tap its name to drop it back in.</p>
+    <div class="es-acts">
+      <button class="es-btn es-btn--main" type="button" data-primary data-es-squash aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 1.500v7M8.500 5.500 12 9l3.500-3.500M12 22.500v-7M8.500 18.500 12 15l3.500 3.500M3 12h18"/></svg>
+        <span data-es-squash-label>Squash it</span>
+      </button>
+      <button class="es-btn" type="button" data-es-copy><span data-es-copy-label>Copy my order</span></button>
+    </div>
+  </div>
+
+  <div class="es-stage" data-es-stage aria-hidden="true"></div>
+
+  <div class="es-card">
+    <svg class="es-card-bg" aria-hidden="true"><path style="fill:var(--es-ink)" transform="translate(7 9)"/><path style="fill:var(--es-cream);stroke:var(--es-ink);stroke-width:4;stroke-linejoin:round"/></svg>
+    <h2 class="es-card-title">What’s in it</h2>
+    <ul class="es-list" data-es-list>
+      <li>Sesame lid</li><li>Butter lettuce</li><li>Beef tomato</li><li>Red onion</li><li>Cheddar</li>
+      <li>Smoked bacon</li><li>Fried egg</li><li>Dill pickles</li><li>Honey ham</li><li>Mustard heel</li>
+    </ul>
+    <p class="es-total"><span data-es-count>10 layers</span><span class="es-sum" data-es-sum></span></p>
+    <p class="es-sample">Sample prices, made-up counter</p>
+  </div>
+  <p class="es-sr" role="status" aria-live="polite" data-es-live></p>
+</section>
+</main>
+
+<script>
+(() => {
+  const root = document.querySelector('.es');
+  const $ = (s) => root.querySelector(s);
+  const stage = $('[data-es-stage]');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* ---------- Drawing kit: ink outlines, flat colour, halftone shade ---------- */
+  let seed = 7;
+  const rnd = (a = 1, b) => { seed = (seed * 16807) % 2147483647; const t = (seed - 1) / 2147483646; return b === undefined ? t * a : a + t * (b - a); };
+  const f1 = (n) => Math.round(n * 10) / 10;
+  const each = (n, fn) => Array.from({ length: n }, (_, i) => fn(i)).join('');
+  const col = (c) => (c === 'none' ? 'none' : `var(--es-${c})`);
+  // A shape: path data, fill, outline width, outline colour
+  const sh = (d, fill, w = 5.5, line = 'ink', more = '') =>
+    `<path d="${d}" style="fill:${col(fill)};${w ? `stroke:${col(line)};stroke-width:${w};stroke-linejoin:round;stroke-linecap:round;` : ''}${more}"/>`;
+  const ell = (x, y, a, b) => `M${f1(x - a)},${f1(y)}a${a},${b} 0 1,0 ${2 * a},0a${a},${b} 0 1,0 ${-2 * a},0z`;
+  // Front wall of a disc, h tall
+  const wall = (x, y, a, b, h) => `M${x - a},${y}v${h}a${a},${b} 0 0,0 ${2 * a},0v${-h}a${a},${b} 0 0,1 ${-2 * a},0z`;
+  // Smooth closed curve through points
+  const loop = (p) => {
+    const n = p.length;
+    let d = `M${f1(p[0][0])},${f1(p[0][1])}`;
+    for (let i = 0; i < n; i++) {
+      const a = p[(i - 1 + n) % n], b = p[i], c = p[(i + 1) % n], e = p[(i + 2) % n];
+      d += `C${f1(b[0] + (c[0] - a[0]) / 6)},${f1(b[1] + (c[1] - a[1]) / 6)} ${f1(c[0] - (e[0] - b[0]) / 6)},${f1(c[1] - (e[1] - b[1]) / 6)} ${f1(c[0])},${f1(c[1])}`;
+    }
+    return d + 'z';
+  };
+  let ids = 0;
+  const clipTo = (d, inner) => { const id = `es-c${ids++}`; return `<clipPath id="${id}"><path d="${d}"/></clipPath><g clip-path="url(#${id})">${inner}</g>`; };
+  // Halftone: a 45 degree screen whose dots grow with shade(x, y) from 0 to 1
+  const dots = (x0, y0, x1, y1, shade, s = 8.5) => {
+    let d = '';
+    const h = s / 2;
+    for (let j = 0, y = y0; y <= y1; y += h, j++) for (let x = x0 + (j % 2 ? h : 0); x <= x1; x += s) {
+      const r = Math.min(1, Math.max(0, shade(x, y))) * s * 0.56;
+      if (r > 0.7) d += `M${f1(x - r)},${f1(y)}a${f1(r)},${f1(r)} 0 1,0 ${f1(2 * r)},0a${f1(r)},${f1(r)} 0 1,0 ${f1(-2 * r)},0`;
+    }
+    return d;
+  };
+  const tone = (d, box, shade, colour, s) => clipTo(d, sh(dots(...box, shade, s), colour, 0));
+
+  /* ---------- The ten layers. Light comes from the upper left. ---------- */
+  const lid = () => {
+    const body = 'M-262,-14C-276,-104 -160,-162 0,-162C160,-162 276,-104 262,-14C256,22 134,42 0,42C-134,42 -256,22 -262,-14Z';
+    let seeds = '';
+    const rows = [[-138, 5, 62], [-114, 8, 128], [-86, 10, 180], [-56, 11, 212], [-26, 11, 232]];
+    rows.forEach(([y, n, half], r) => {
+      for (let i = 0; i < n; i++) {
+        const t = (i + (r % 2 ? 0.5 : 0.2) + rnd(-0.16, 0.16)) / n * 2 - 1;
+        if (Math.abs(t) > 0.97) continue;
+        const x = t * half, yy = y + t * t * 22 + rnd(-5, 5), sq = 0.62 + 0.38 * (1 - Math.abs(t));
+        seeds += `<g transform="translate(${f1(x)} ${f1(yy)}) rotate(${f1(t * 62 + rnd(-24, 24))}) scale(${f1(sq * 10) / 10} 1)">`
+          + sh('M2,-7C9,2 7,10 2,10C-4,10 -5,2 2,-7Z', 'bun-dark', 0) + sh('M0,-10C7,-1 6,8 0,8C-6,8 -7,-1 0,-10Z', 'seed', 2.6) + sh('M-1.500,-2Q-3,2 -1.500,4', 'none', 1.8, 'white') + '</g>';
+      }
+    });
+    return sh(body, 'bun')
+      + clipTo(body,
+        sh('M-290,-52C-200,-22 190,-20 290,-56V-200H-290Z', 'bun-top', 0)
+        + sh('M-262,-6C-180,36 180,36 262,-6L270,60H-270Z', 'bun-lit', 0)
+        + sh('M-258,14C-150,46 150,46 258,14L262,60H-262Z', 'crumb', 0)
+        + sh(dots(-280, -170, 290, 60, (x, y) => (x * 0.92 + y * 0.95 - 26) / 210 + (y > 4 ? -0.35 : 0)), 'bun-dark', 0)
+        + sh('M236,-10C250,-76 186,-126 118,-142', 'none', 7, 'bun-lit', 'opacity:.85;'))
+      + sh('M-222,-62C-206,-110 -150,-138 -98,-146C-82,-148 -80,-134 -94,-129C-140,-114 -178,-92 -196,-52C-202,-38 -226,-46 -222,-62Z', 'white', 0)
+      + sh(ell(-212, -26, 9, 11), 'white', 0)
+      + seeds + sh(body, 'none', 6.5);
+  };
+
+  const lettuce = () => {
+    // Even steps along the rim, so the frill keeps one rhythm round the narrow ends
+    const N = 50, rim = [];
+    let run = 0;
+    for (let i = 0, px = 1, py = 0; i <= 720; i++) { const a = i / 720 * 6.28319, x = Math.cos(a), y = Math.sin(a) * 0.17; run += Math.hypot(x - px, y - py); rim.push([a, run]); px = x; py = y; }
+    const angles = Array.from({ length: N }, (_, i) => rim.find((r) => r[1] >= i / N * run)[0]);
+    const ring = (k, amp, dy) => loop(angles.map((a, i) => {
+      const out = i % 2 ? 1 : -1, front = Math.sin(a), side = Math.abs(Math.cos(a));
+      return [Math.cos(a) * k + 3 * Math.sin(i * 2.3), front * k * 0.135 + dy + 14 * side ** 6 + (1 - side ** 10) * (out * amp * (front > 0 ? 1.25 : -0.55) + 3.5 * Math.sin(i * 1.7))];
+    }));
+    const edge = ring(278, 11, 4), inner = ring(236, 6, -3);
+    let ribs = '', curl = '';
+    for (let i = 0; i < 26; i++) {
+      const a = (i + 0.5) / 26 * Math.PI * 2, c = Math.cos(a), s = Math.sin(a);
+      ribs += `M${f1(c * 60)},${f1(s * 8)}Q${f1(c * 160 + 8)},${f1(s * 20 + 5)} ${f1(c * 252)},${f1(s * 33 + 1)}`;
+      if (s > -0.2) curl += `M${f1(c * 262 - 6)},${f1(s * 36 + 12)}q6,-9 13,-2`;
+    }
+    return sh(edge, 'leaf-dark')
+      + clipTo(edge, sh(ring(270, 9, -3), 'leaf', 0) + sh(ribs, 'none', 3, 'leaf-lit')
+        + sh(dots(-290, -50, 300, 60, (x, y) => (x + 60) / 420 - (y + 10) / 90), 'leaf-dark', 0, 'ink', 'opacity:.9;')
+        + sh(inner, 'none', 3.2, 'leaf-dark')
+        + sh('M-236,4C-222,-16 -166,-28 -112,-33', 'none', 9, 'leaf-lit') + sh('M-226,18C-190,34 -150,36 -120,40', 'none', 6, 'leaf-lit'))
+      + clipTo(edge, sh(curl, 'none', 3)) + sh(edge, 'none', 5.5);
+  };
+
+  const slice = (x, y, a, b, h, turn) => {
+    let cells = '', pips = '';
+    for (let i = 0; i < 7; i++) {
+      const t = turn + i / 7 * Math.PI * 2;
+      const at = (r, w) => [x + Math.cos(t + w) * r * (a - 18), y + Math.sin(t + w) * r * (b - 4)];
+      cells += loop([at(0.3, -0.14), at(0.62, -0.33), at(0.92, -0.26), at(0.96, 0), at(0.92, 0.26), at(0.62, 0.33), at(0.3, 0.14)]);
+      [[0.56, -0.16], [0.74, 0.1], [0.84, -0.12]].forEach(([r, w]) => { const p = at(r, w); pips += ell(p[0], p[1], 4.2, 2.4); });
+    }
+    const top = ell(x, y, a, b);
+    return sh(wall(x, y, a, b, h), 'tomato-dark') + clipTo(wall(x, y, a, b, h), sh(`M${x - a},${y + h * 0.35}a${a},${b} 0 0,0 ${2 * a},0`, 'none', 4, 'tomato-lit') )
+      + sh(top, 'tomato') + sh(ell(x, y, a - 9, b - 3), 'tomato-lit', 0)
+      + sh(cells, 'gel', 2.4, 'tomato-dark') + sh(pips, 'seed', 1.2, 'tomato-dark')
+      + tone(top, [x - a, y - b, x + a, y + b], (px, py) => (px - x) / a * 0.75 - (py - y) / b * 0.35, 'tomato-dark', 7)
+      + sh(`M${x - a * 0.83},${y - 1}Q${x - a * 0.66},${y - b * 0.72} ${x - a * 0.26},${y - b * 0.86}`, 'none', 5.5, 'white');
+  };
+  const tomato = () => slice(-4, -14, 134, 25, 17, 0.3) + slice(-139, 2, 130, 26, 19, 0.9) + slice(138, 6, 130, 26, 19, 0.1);
+
+  const onion = () => {
+    const hoop = (x, y, a, b) => {
+      const e = (dy, k = 0) => ell(x, y + dy, a + k, b + k * 0.5);
+      return sh(e(9), 'none', 19) + sh(e(9), 'none', 9, 'onion') + sh(e(0), 'none', 19) + sh(e(0), 'none', 10.5, 'onion')
+        + sh(e(-1, -1), 'none', 7, 'onion-lit') + sh(e(-1, -1.5), 'none', 1.8, 'onion-mid')
+        + sh(`M${x - a * 0.92},${y - b * 0.42}Q${x - a * 0.7},${y - b * 0.86} ${x - a * 0.36},${y - b * 0.96}`, 'none', 3.6, 'white');
+    };
+    return hoop(40, -13, 118, 20) + hoop(40, -11, 80, 12) + hoop(-150, -4, 112, 22) + hoop(-150, -3, 76, 13) + hoop(-150, -2, 40, 6)
+      + hoop(158, 1, 108, 21) + hoop(158, 2, 72, 12) + hoop(158, 3, 36, 5.5) + hoop(6, 10, 116, 20) + hoop(6, 11, 78, 11) + hoop(6, 12, 40, 5);
+  };
+
+  const cheese = () => {
+    const top = 'M-286,30C-250,2 -130,-34 0,-42C130,-34 250,0 286,32C240,28 210,32 172,38C150,42 146,62 134,62C122,62 124,44 108,44C74,44 40,50 22,60C10,68 -10,68 -20,60C-46,46 -88,42 -120,40C-160,38 -240,24 -286,30Z';
+    const under = 'M-286,30C-240,24 -160,38 -120,40C-88,42 -46,46 -20,60C-10,68 10,68 22,60C40,50 74,44 108,44C124,44 122,62 134,62C146,62 150,42 172,38C210,32 240,28 286,32L284,44C240,40 216,44 184,51C164,56 152,76 134,76C116,76 116,58 102,58C78,58 46,63 26,74C10,83 -12,82 -24,73C-50,59 -90,55 -122,53C-164,50 -240,38 -284,42Z';
+    return sh(under, 'cheese-dark') + sh(top, 'cheese')
+      + clipTo(top, sh(dots(-290, -50, 290, 92, (x, y) => (x + 30) / 380 - y / 170), 'cheese-dark', 0, 'ink', 'opacity:.85;')
+        + sh('M-262,27C-216,4 -110,-22 -20,-31', 'none', 8, 'cheese-lit') + sh('M-60,41Q-26,46 -8,57', 'none', 7, 'white'))
+      + sh('M-232,14Q-200,0 -168,-8', 'none', 6, 'white') + sh('M-150,-13l14,-3', 'none', 6, 'white') + sh(top, 'none', 5.5);
+  };
+
+  const rasher = (y, tilt, phase, x0 = -278, x1 = 278) => {
+    const N = 40, wave = (t) => y + tilt * (t - 0.5) + 8.5 * Math.sin(t * 17 + phase) + 2.5 * Math.sin(t * 31 + phase);
+    const line = (off, wob = 0) => Array.from({ length: N + 1 }, (_, i) => { const t = i / N; return [x0 + (x1 - x0) * t, wave(t) + off + wob * Math.sin(t * 23 + off)]; });
+    const band = (a, b, wob) => { const p = line(a, wob), q = line(b, wob).reverse(); return 'M' + p.concat(q).map(([x, yy]) => `${f1(x)},${f1(yy)}`).join('L') + 'Z'; };
+    const whole = band(-15, 15);
+    return sh(band(-8, 23), 'bacon-dark') + sh(whole, 'bacon')
+      + clipTo(whole, sh(band(-9.5, -4, 1.4), 'bacon-fat', 0) + sh(band(1, 9, 2), 'bacon-fat', 0) + sh(band(11.5, 14), 'bacon-dark', 0)
+        + sh(dots(x0, y - 40, x1, y + 45, (x, yy) => Math.cos((x - x0) / (x1 - x0) * 17 + phase + 0.5) * -0.62 + x / 1500), 'bacon-dark', 0, 'ink', 'opacity:.8;')
+        + each(8, (i) => { const t = (i + 0.35) / 8; return sh(`M${f1(x0 + (x1 - x0) * t)},${f1(wave(t) - 10)}q9,-3 18,-1`, 'none', 3.6, 'white'); }))
+      + sh(whole, 'none', 5.5);
+  };
+  const bacon = () => rasher(-20, 8, 0.4, -256, 268) + rasher(0, -8, 2.2, -280, 262) + rasher(21, 6, 4.1, -262, 284);
+
+  const egg = () => {
+    const rim = [[-268, 6], [-246, -20], [-184, -24], [-140, -40], [-60, -36], [10, -46], [96, -36], [164, -42], [232, -22], [276, 0], [262, 24], [206, 30], [170, 48], [96, 42], [40, 58], [-24, 46], [-92, 54], [-150, 38], [-226, 36]];
+    const top = loop(rim), base = loop(rim.map(([x, y]) => [x * 1.006, y + 11]));
+    const yolk = 'M-52,6C-54,-40 -6,-62 38,-62C84,-62 130,-40 128,6C126,30 84,38 38,38C-8,38 -50,30 -52,6Z';
+    let crisp = '';
+    for (let i = 0; i < 34; i++) { const a = i / 34 * 6.283; crisp += ell(Math.cos(a) * rnd(228, 248), Math.sin(a) * rnd(32, 38) + 4, f1(rnd(2, 5)), f1(rnd(1.2, 2.4))); }
+    return sh(base, 'bun') + sh(top, 'white')
+      + clipTo(top, sh(crisp, 'bun', 0) + sh(dots(-280, -50, 290, 66, (x, y) => (x + 10) / 330 - y / 110), 'egg-dim', 0)
+        + sh('M-68,20C-40,56 110,58 146,16', 'none', 9, 'egg-dim') + sh('M-222,-2C-200,-14 -170,-14 -150,-24', 'none', 5, 'egg-dim') + sh('M-196,22q26,8 52,6', 'none', 4, 'egg-dim'))
+      + sh(top, 'none', 5.5) + sh(yolk, 'yolk') + tone(yolk, [-60, -70, 136, 44], (x, y) => (x - 38) / 120 + (y + 14) / 90, 'yolk-dark', 7)
+      + sh('M-32,-8C-26,-36 2,-48 24,-50C36,-50 34,-40 24,-37C4,-32 -12,-22 -16,-6C-19,4 -34,2 -32,-8Z', 'white', 0) + sh(ell(-22, 14, 5, 5), 'white', 0) + sh(yolk, 'none', 5.5);
+  };
+
+  const chip = (x, y, a, b, turn) => {
+    const crinkle = (k, dy = 0) => loop(Array.from({ length: 36 }, (_, i) => { const t = i / 36 * 6.2832, o = i % 2 ? 1 : 0.945; return [x + Math.cos(t) * a * k * o, y + dy + Math.sin(t) * b * k * (o + (o === 1 ? 0.03 : -0.03))]; }));
+    let pips = '';
+    for (let i = 0; i < 9; i++) { const t = turn + i / 9 * 6.283; pips += `<g transform="translate(${f1(x + Math.cos(t) * a * 0.47)} ${f1(y + Math.sin(t) * b * 0.47)}) rotate(${f1(Math.atan2(Math.sin(t) * b, Math.cos(t) * a) * 57.3)})">${sh('M-6,0Q0,-3.500 6,0Q0,3.500 -6,0Z', 'seed', 1.6, 'pickle-dark')}</g>`; }
+    return sh(crinkle(1, 14), 'pickle-dark') + sh(each(9, (i) => { const t = 0.3 + i / 9 * 2.6; return `M${f1(x + Math.cos(t) * a)},${f1(y + Math.sin(t) * b + 3)}v9`; }), 'none', 2.6, 'pickle')
+      + sh(crinkle(1), 'pickle') + sh(crinkle(0.84), 'pickle-lit', 0) + sh(ell(x, y, a * 0.66, b * 0.66), 'none', 2, 'pickle')
+      + pips + tone(crinkle(1), [x - a, y - b, x + a, y + b], (px, py) => (px - x) / a * 0.62 - (py - y) / b * 0.3, 'pickle', 7)
+      + sh(`M${x - a * 0.78},${y - b * 0.18}Q${x - a * 0.6},${y - b * 0.66} ${x - a * 0.2},${y - b * 0.76}`, 'none', 4.5, 'white') + sh(crinkle(1), 'none', 5);
+  };
+  const pickles = () => chip(-92, -14, 80, 18, 0.2) + chip(84, -15, 80, 18, 0.8) + chip(-192, 3, 80, 20, 0.5) + chip(196, 3, 80, 20, 0.1) + chip(2, 10, 84, 21, 0.6);
+
+  const ham = () => {
+    const fold = (x, y, w, h, flip) => {
+      const s = flip ? -1 : 1, X = (v) => f1(x + v * s * w), Y = (v) => f1(y + v * h);
+      const d = `M${X(-1)},${Y(0.2)}C${X(-1.08)},${Y(-0.7)} ${X(-0.3)},${Y(-1.12)} ${X(0.2)},${Y(-0.92)}C${X(0.86)},${Y(-0.7)} ${X(1.1)},${Y(-0.1)} ${X(0.98)},${Y(0.42)}C${X(0.84)},${Y(1)} ${X(0.2)},${Y(1.08)} ${X(-0.32)},${Y(0.98)}C${X(-0.8)},${Y(0.88)} ${X(-0.98)},${Y(0.7)} ${X(-1)},${Y(0.2)}Z`;
+      const lip = `M${X(-1)},${Y(0.2)}C${X(-0.92)},${Y(-0.34)} ${X(-0.3)},${Y(-0.56)} ${X(0.18)},${Y(-0.36)}C${X(0.62)},${Y(-0.16)} ${X(0.66)},${Y(0.3)} ${X(0.24)},${Y(0.36)}C${X(-0.06)},${Y(0.4)} ${X(-0.14)},${Y(0.1)} ${X(0.08)},${Y(0.02)}`;
+      return sh(d, 'ham') + clipTo(d, sh(`M${X(-1)},${Y(0.2)}C${X(-0.92)},${Y(-0.34)} ${X(-0.3)},${Y(-0.56)} ${X(0.18)},${Y(-0.36)}Q${X(0.5)},${Y(-0.26)} ${X(0.86)},${Y(-0.5)}L${X(0.3)},${Y(-1.4)}L${X(-1.4)},${Y(-1.4)}Z`, 'ham-lit', 0)
+        + sh(dots(x - w * 1.2, y - h * 1.2, x + w * 1.2, y + h * 1.2, (px, py) => (px - x) / w * 0.55 + (py - y) / h * 0.42), 'ham-dark', 0))
+        + sh(lip, 'none', 4.5) + sh(`M${X(-0.86)},${Y(0.5)}C${X(-0.5)},${Y(0.82)} ${X(0.3)},${Y(0.9)} ${X(0.78)},${Y(0.52)}`, 'none', 4, 'white') + sh(d, 'none', 5.5);
+    };
+    return fold(-120, -16, 62, 22) + fold(6, -18, 66, 22, 1) + fold(128, -16, 64, 22)
+      + fold(-206, 2, 68, 25) + fold(210, 3, 68, 25, 1) + fold(-88, 10, 72, 26, 1) + fold(100, 11, 72, 26) + fold(8, 17, 64, 23);
+  };
+
+  const heel = () => {
+    const side = 'M-258,-46C-268,-10 -256,22 -226,32C-150,52 150,52 226,32C256,22 268,-10 258,-46Z', top = ell(0, -46, 258, 36);
+    let holes = '';
+    for (let i = 0; i < 54; i++) { const a = rnd(6.283), r = Math.sqrt(rnd(0.05, 1)); holes += ell(Math.cos(a) * r * 236, -46 + Math.sin(a) * r * 29, f1(rnd(2, 7)), f1(rnd(1.2, 3))); }
+    const sauce = 'M-214,-52C-196,-74 -110,-72 -70,-68C-20,-80 60,-78 110,-68C170,-74 226,-60 222,-46C226,-36 206,-30 190,-26C182,-22 184,-2 172,-2C160,-2 162,-20 148,-22C110,-26 90,-18 70,-16C58,-14 62,18 48,18C34,18 40,-10 26,-14C-10,-20 -60,-10 -96,-18C-112,-20 -108,2 -120,2C-132,2 -128,-20 -146,-24C-190,-28 -226,-38 -214,-52Z';
+    return sh(side, 'bun') + clipTo(side, sh('M-280,14C-160,40 160,40 280,14V70H-280Z', 'bun-top', 0) + sh('M-262,-20C-160,8 160,8 262,-20', 'none', 8, 'bun-lit')
+        + sh(dots(-270, -46, 280, 56, (x, y) => (x - 10) / 260 + (y + 4) / 90), 'bun-dark', 0))
+      + sh(top, 'crumb') + clipTo(top, sh(holes, 'crumb-dim', 0) + sh(dots(-260, -86, 262, -8, (x, y) => x / 360 - (y + 46) / 60), 'crumb-dim', 0)) + sh(top, 'none', 5.5)
+      + sh('M-240,6Q-234,18 -214,22', 'none', 7, 'white')
+      + sh(sauce, 'mustard') + tone(sauce, [-220, -84, 230, 22], (x, y) => x / 330 + (y + 40) / 150, 'mustard-deep', 7)
+      + sh('M-186,-54C-168,-64 -130,-64 -100,-62', 'none', 6, 'white') + sh('M-76,-60l14,-1', 'none', 6, 'white') + sh('M44,-6v12', 'none', 5, 'white') + sh('M-122,-14v6', 'none', 4.5, 'white') + sh(sauce, 'none', 5);
+  };
+
+  // up: distance to the next layer when floating. sat: the same when squashed. Prices are sample cents.
+  const LAYERS = [
+    { name: 'Sesame lid', cents: 150, up: 0, sat: 0, tilt: -2.4, art: lid },
+    { name: 'Butter lettuce', cents: 60, up: 88, sat: 25, tilt: 1.8, art: lettuce },
+    { name: 'Beef tomato', cents: 80, up: 74, sat: 25, tilt: -1.4, art: tomato },
+    { name: 'Red onion', cents: 40, up: 70, sat: 19, tilt: 2, art: onion },
+    { name: 'Cheddar', cents: 90, up: 72, sat: 12, tilt: -1.6, art: cheese },
+    { name: 'Smoked bacon', cents: 170, up: 78, sat: 27, tilt: 1.6, art: bacon },
+    { name: 'Fried egg', cents: 120, up: 82, sat: 28, tilt: -1.8, art: egg },
+    { name: 'Dill pickles', cents: 50, up: 76, sat: 24, tilt: 1.5, art: pickles },
+    { name: 'Honey ham', cents: 190, up: 68, sat: 32, tilt: -1.2, art: ham },
+    { name: 'Mustard heel', cents: 150, up: 90, sat: 60, tilt: 0.8, art: heel },
+  ];
+  const TALL = 944;   // drawing units from the top of the stage to the floor
+  const FLOOR = 868;  // where the heel rests
+
+  /* ---------- Build the stage ---------- */
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = (cls, box, html) => { const s = document.createElementNS(NS, 'svg'); s.setAttribute('class', cls); s.setAttribute('viewBox', box); s.innerHTML = html; stage.append(s); return s; };
+  const floor = svg('es-floor', '-360 -60 720 120', sh(dots(-330, -44, 330, 44, (x, y) => 1.15 * (1 - (x * x) / 96000 - (y * y) / 1500), 9), 'ink', 0));
+  const crumbs = svg('es-bits', '-360 0 720 900', (() => {
+    const drop = (x, y, s, r) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${sh('M0,-16C10,0 11,12 0,12C-11,12 -10,0 0,-16Z', 'white', 4)}${sh('M4,2Q5,8 0,8', 'none', 3, 'egg-dim')}</g>`;
+    const seedy = (x, y, r) => `<g transform="translate(${x} ${y}) rotate(${r})">${sh('M0,-10C7,-1 6,8 0,8C-6,8 -7,-1 0,-10Z', 'seed', 3.4)}</g>`;
+    const bit = (x, y, r, c) => `<g transform="translate(${x} ${y}) rotate(${r})">${sh('M-9,-5L4,-9L10,3L-3,9Z', c, 3.6)}</g>`;
+    return drop(-318, 268, 1, 24) + drop(286, 212, 1, -20) + drop(-332, 470, 0.7, 10) + drop(290, 604, 0.8, -30) + seedy(-300, 96, 40) + seedy(300, 60, -30) + seedy(270, 26, 70)
+      + seedy(-330, 172, 110) + bit(-322, 372, 10, 'leaf') + bit(292, 442, 40, 'tomato') + bit(-318, 590, 60, 'bacon') + bit(294, 676, 15, 'bun') + bit(-326, 700, 34, 'bun-lit') + bit(-300, 806, 20, 'pickle');
+  })());
+  // Bottom layer first, so each one covers the layer below it
+  const parts = LAYERS.map((l, i) => ({ ...l, i, on: true, x: 0, y: 0, r: 0, o: 1, k: 0, vx: 0, vy: 0, vr: 0, vk: 0 }));
+  [...parts].reverse().forEach((p) => {
+    p.el = svg('es-layer', '-360 -200 720 320', `<g class="es-bob" style="--es-i:${p.i}"><g class="es-hit">${p.art()}</g></g>`);
+    p.hit = p.el.querySelector('.es-hit');
+    p.hit.addEventListener('click', () => toggle(p, true));
+    p.hit.addEventListener('pointerenter', () => hot(p, true));
+    p.hit.addEventListener('pointerleave', () => hot(p, false));
+  });
+  const burst = svg('es-burst', '-215 -110 430 220', (() => {
+    const spikes = (k) => 'M' + Array.from({ length: 32 }, (_, i) => { const a = i / 32 * 6.2832, r = (i % 2 ? 0.7 : 1) * k; return `${f1(Math.cos(a) * 208 * r)},${f1(Math.sin(a) * 104 * r)}`; }).join('L') + 'Z';
+    const word = (dx, dy, st) => `<text x="${dx}" y="${19 + dy}" text-anchor="middle" font-size="54" style="${st}">Squish!</text>`;
+    return `<g transform="translate(7 8)">${sh(spikes(1), 'ink', 6)}</g>` + sh(spikes(1), 'mustard', 6) + sh(spikes(0.84), 'cream', 0)
+      + tone(spikes(0.84), [-200, -100, 200, 100], (x, y) => (x + y * 1.6 - 20) / 260, 'mustard', 9)
+      + word(4, 5, 'fill:var(--es-ink);stroke:var(--es-ink);stroke-width:10;stroke-linejoin:round') + word(0, 0, 'fill:var(--es-tomato);stroke:var(--es-ink);stroke-width:8;stroke-linejoin:round;paint-order:stroke');
+  })());
+
+  /* ---------- Menu card ---------- */
+  const money = (c) => `$${(c / 100).toFixed(2)}`;
+  const list = $('[data-es-list]');
+  list.innerHTML = parts.map((p) => `<li><button class="es-row" type="button" aria-pressed="true"><svg class="es-tick" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6"/><path d="M6.500 12.500l4 4 7.500-9"/></svg><span>${p.name}</span><i></i><span>${money(p.cents)}</span></button></li>`).join('');
+  list.querySelectorAll('.es-row').forEach((b, i) => {
+    const p = parts[i];
+    p.row = b;
+    b.addEventListener('click', () => toggle(p));
+    b.addEventListener('pointerenter', () => hot(p, true));
+    b.addEventListener('pointerleave', () => hot(p, false));
+    b.addEventListener('focus', () => hot(p, true));
+    b.addEventListener('blur', () => hot(p, false));
+  });
+  const hot = (p, on) => { p.row.classList.toggle('is-hot', on); p.el.classList.toggle('is-hot', on && p.on && !squashed); };
+
+  const card = $('.es-card'), scallop = card.querySelectorAll('.es-card-bg path');
+  const drawCard = () => {
+    const w = card.offsetWidth, h = card.offsetHeight, nx = Math.max(6, Math.round(w / 26)), ny = Math.max(8, Math.round(h / 26)), sx = w / nx, sy = h / ny;
+    const d = `M0,0${`a${sx / 2},${sx / 2.6} 0 0,1 ${sx},0`.repeat(nx)}${`a${sy / 2.6},${sy / 2} 0 0,1 0,${sy}`.repeat(ny)}${`a${sx / 2},${sx / 2.6} 0 0,1 ${-sx},0`.repeat(nx)}${`a${sy / 2.6},${sy / 2} 0 0,1 0,${-sy}`.repeat(ny)}z`;
+    scallop.forEach((p) => p.setAttribute('d', d));
+  };
+
+  /* ---------- State, layout and springs ---------- */
+  let squashed = false, u = 0.9, raf = 0, last = 0;
+  const live = $('[data-es-live]'), sum = $('[data-es-sum]'), count = $('[data-es-count]');
+  let liveTimer = 0;
+  const say = (t) => { clearTimeout(liveTimer); liveTimer = setTimeout(() => { live.textContent = t; }, 250); };
+  const inOrder = () => parts.filter((p) => p.on);
+  const total = () => inOrder().reduce((s, p) => s + p.cents, 0);
+
+  const aim = () => {
+    let y = squashed ? FLOOR - 96 : FLOOR;
+    for (let i = parts.length - 1; i >= 0; i--) {
+      const p = parts[i], side = i % 2 ? -1 : 1;
+      p.tk = squashed ? 1 : 0;
+      if (p.on) {
+        // Each layer is drawn around its own middle; the heel and lid carry their own height
+        p.tx = 0; p.ty = y; p.tr = squashed ? p.tilt * 0.35 : p.tilt; p.to = 1;
+        y -= squashed ? p.sat : p.up;
+      } else { p.tx = side * 430; p.ty = y - 70; p.tr = side * 32; p.to = 0; }
+    }
+  };
+  const paint = () => {
+    const lift = Math.min(1, Math.max(0, parts[9].on ? parts[9].k : squashed ? 1 : 0));
+    for (const p of parts) {
+      const sx = 1 + 0.075 * p.k, sy = 1 - 0.1 * p.k;
+      p.el.style.transform = `translate3d(${f1(p.x * u)}px, ${f1((p.y - 200) * u)}px, 0) rotate(${p.r.toFixed(2)}deg) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`;
+      p.el.style.opacity = p.o.toFixed(2);
+      p.hit.style.pointerEvents = p.on ? '' : 'none';
+    }
+    const top = Math.min(...parts.filter((p) => p.on).map((p) => p.ty - (p.i ? 60 : 170)), FLOOR - 120);
+    burst.style.top = `${Math.max(8, (top - 190) * u)}px`;
+    crumbs.style.opacity = 1 - lift;
+    floor.style.transform = `translateY(${f1(-96 * u * lift)}px) scale(${(1 + 0.08 * lift).toFixed(3)})`;
+  };
+  const snap = () => { for (const p of parts) { p.x = p.tx; p.y = p.ty; p.r = p.tr; p.o = p.to; p.k = p.tk; p.vx = p.vy = p.vr = p.vk = 0; } paint(); };
+  const tick = (now) => {
+    const dt = Math.min(0.032, (now - last) / 1000 || 0.016);
+    last = now;
+    let busy = false;
+    for (let n = 0; n < 2; n++) for (const p of parts) {
+      const h = dt / 2, stiff = p.on ? 210 : 70, damp = p.on ? 13.5 : 13;
+      const step = (v, vel, to, k, c) => { p[vel] += (k * (p[to] - p[v]) - c * p[vel]) * h; p[v] += p[vel] * h; if (Math.abs(p[to] - p[v]) > 0.05 || Math.abs(p[vel]) > 0.4) busy = true; };
+      step('x', 'vx', 'tx', stiff * 0.7, damp * 1.15); step('y', 'vy', 'ty', stiff - p.i * 5, damp); step('r', 'vr', 'tr', 120, 11); step('k', 'vk', 'tk', 320, 12);
+      p.o += (p.to - p.o) * Math.min(1, h * (p.on ? 16 : 6));
+      if (Math.abs(p.to - p.o) > 0.01) busy = true; else p.o = p.to;
+    }
+    paint();
+    raf = busy ? requestAnimationFrame(tick) : 0;
+    if (!busy) snap();
+  };
+  const go = () => {
+    aim();
+    if (still.matches) { cancelAnimationFrame(raf); raf = 0; snap(); return; }
+    if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
+  };
+
+  const squashBtn = $('[data-es-squash]'), squashLabel = $('[data-es-squash-label]');
+  const refresh = () => {
+    const n = inOrder().length;
+    parts.forEach((p) => p.row.setAttribute('aria-pressed', p.on));
+    sum.textContent = money(total());
+    count.textContent = `${n} ${n === 1 ? 'layer' : 'layers'}`;
+    squashBtn.setAttribute('aria-pressed', squashed);
+    squashBtn.disabled = !n;
+    squashLabel.textContent = squashed ? 'Un-squash' : 'Squash it';
+    stage.classList.toggle('is-squashed', squashed);
+  };
+  function toggle(p, fromArt) {
+    p.on = !p.on;
+    if (!p.on) { p.vy = -420; p.vx = (p.i % 2 ? -1 : 1) * 260; } else if (!raf) { p.x = p.tx; }
+    hot(p, false);
+    if (!fromArt && p.on) hot(p, true);
+    if (!inOrder().length) squashed = false;
+    refresh(); go();
+    say(`${p.name} ${p.on ? 'added' : 'taken out'}. Total ${money(total())}.`);
+  }
+  squashBtn.addEventListener('click', () => {
+    squashed = !squashed;
+    refresh(); go();
+    say(squashed ? `Squashed. ${inOrder().length} layers, ${money(total())}.` : 'The layers float apart again.');
+  });
+  $('[data-es-reset]').addEventListener('click', () => {
+    parts.forEach((p) => { p.on = true; });
+    squashed = false; refresh(); go(); say(`All ten layers are back. Total ${money(total())}.`);
+  });
+
+  const copyLabel = $('[data-es-copy-label]');
+  let copyTimer = 0;
+  $('[data-es-copy]').addEventListener('click', async () => {
+    const on = inOrder();
+    const text = on.length
+      ? `My Stacks order, top to bottom:\n${on.map((p) => `- ${p.name}, ${money(p.cents)}`).join('\n')}\nTotal: ${money(total())} (sample prices)`
+      : 'My Stacks order: just the plate, please.';
+    let ok = true;
+    try { await navigator.clipboard.writeText(text); } catch {
+      const t = document.createElement('textarea');
+      t.value = text; t.className = 'es-sr'; root.append(t); t.select();
+      ok = document.execCommand('copy'); t.remove();
+      $('[data-es-copy]').focus({ preventScroll: true });
+    }
+    copyLabel.textContent = ok ? 'Order copied' : 'Copy failed';
+    say(ok ? 'Order copied to the clipboard.' : 'Your browser blocked copying.');
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(() => { copyLabel.textContent = 'Copy my order'; }, 1800);
+  });
+
+  /* ---------- Field halftone and sizing ---------- */
+  $('.es-dots').innerHTML = sh(dots(0, 0, 1600, 1000, (x, y) => Math.max((x * 0.55 + y - 1180) / 620, (560 - x * 0.62 - y) / 640), 20), 'pink-deep', 0);
+  const size = () => {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    u = Math.min(h / TALL, w / 604);
+    stage.style.setProperty('--es-u', u);
+    for (const s of [floor, crumbs]) { s.style.width = `${720 * u}px`; s.style.marginLeft = `${-360 * u}px`; }
+    floor.style.height = `${120 * u}px`; floor.style.top = `${(FLOOR + 32 - 60 + 14) * u}px`;
+    crumbs.style.height = `${900 * u}px`;
+    drawCard(); paint();
+  };
+  root.setAttribute('data-js', '');
+  refresh(); aim(); snap(); size();
+  new ResizeObserver(size).observe(stage);
+  new ResizeObserver(drawCard).observe(card);
+})();
+</script>
+</body>
+</html>

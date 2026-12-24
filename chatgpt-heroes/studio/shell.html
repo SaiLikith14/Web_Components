@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A collection of interactive hero sections with standalone HTML and AI prompts.">
+<title>Foldkit — Hero sections</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpath fill='%235741fd' d='M1 12 18 2h17L18 12zm0 12 17-10h17L18 24zm0 12V26h17z'/%3E%3C/svg%3E">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<div id="library">
+<header><div class="wrap topbar">
+<a class="logo" href="#" aria-label="Foldkit home">
+<svg width="33" height="34" viewBox="0 0 36 36" aria-hidden="true"><path fill="#5141f7" d="M1 12 18 2h17L18 12z"/><path fill="#958aff" d="M1 12l17 10.5V12z"/><path fill="#543ff6" d="M1 24 18 14h17L18 24z"/><path fill="#3321bb" d="M1 35V24h17z"/></svg>Foldkit</a>
+<nav aria-label="Collections">
+<button id="all" aria-pressed="true"><i data-icon="grid"></i>Explore</button>
+<button id="saved" aria-pressed="false"><i data-icon="bookmark"></i>Saved<span id="numSaved"></span></button>
+</nav>
+<div class="space"></div>
+<button id="guide" aria-label="How it works"><i data-icon="book"></i><span>How it works</span></button>
+<button id="theme" class="icon" aria-label="Enable dark mode"></button>
+</div></header>
+<main class="wrap">
+<div class="intro"><div>
+<h1><span id="heading">Hero sections</span><span id="count" aria-live="polite"></span></h1>
+<p id="subtitle">Open a design to try it and copy the AI prompt or code for free.</p></div>
+<label class="search"><i data-icon="search"></i><input id="search" type="search" placeholder="Search by name, style or interaction" aria-label="Search heroes" autocomplete="off"><kbd>Ctrl K</kbd></label>
+</div>
+<div class="controls">
+<div id="filters" role="group" aria-label="Filter by style"></div>
+<div class="space"></div>
+<div class="sort"><i data-icon="sort"></i><select aria-label="Sort heroes" id="sort"><option value="featured">Featured</option><option value="az">Name A–Z</option><option value="za">Name Z–A</option></select><i data-icon="down"></i></div>
+<div class="density" role="group" aria-label="Grid layout">
+<button class="icon" id="dense" aria-label="Compact grid" title="Compact grid" aria-pressed="true"><i data-icon="dense"></i></button>
+<button class="icon" id="large" aria-label="Large grid" title="Large grid" aria-pressed="false"><i data-icon="grid"></i></button>
+</div>
+</div>
+<div class="results" id="cards"></div>
+<div id="empty" hidden><div id="blankIcon"></div><h2></h2><p></p><button class="solid">Browse all heroes</button></div>
+<footer><span>Foldkit</span><button id="backTop">Back to top <i data-icon="up"></i></button></footer>
+</main></div>
+<main id="viewer" hidden>
+<header class="bar">
+<a href="#" id="back" aria-label="Back to library"><i data-icon="back"></i><span>All heroes</span></a>
+<h1 id="heroTitle"></h1>
+<div class="arrows"><button id="prev" class="icon" aria-label="Previous hero" title="Previous hero"><i data-icon="left"></i></button><button id="next" class="icon" aria-label="Next hero" title="Next hero"><i data-icon="right"></i></button></div>
+<div class="space"></div>
+<button id="mark" class="icon save"><i data-icon="bookmark"></i></button>
+<button id="download" class="plain" aria-label="Download standalone HTML" title="Download HTML"><i data-icon="download"></i><span>Download HTML</span></button>
+</header>
+<div class="toolrow">
+<div class="tabs" role="tablist" aria-label="Hero views">
+<button role="tab" id="previewTab" data-view="preview" aria-controls="workspace"><i data-icon="eye"></i>Preview</button>
+<button role="tab" id="promptTab" data-view="prompt" aria-controls="workspace"><i data-icon="spark"></i>Prompt</button>
+<button role="tab" id="codeTab" data-view="code" aria-controls="workspace"><i data-icon="code"></i>Code</button>
+</div>
+<div class="actions" id="previewActions">
+<div class="devices" role="group" aria-label="Preview width">
+<button class="icon" data-device="desktop" title="Desktop" aria-label="Desktop"><i data-icon="desktop"></i></button>
+<button class="icon" data-device="tablet" title="Tablet" aria-label="Tablet"><i data-icon="tablet"></i></button>
+<button class="icon" data-device="mobile" title="Mobile" aria-label="Mobile"><i data-icon="mobile"></i></button>
+</div>
+<button id="replay" class="icon" aria-label="Restart hero" title="Restart"><i data-icon="reset"></i></button>
+<button id="expand" class="icon" aria-label="Enter fullscreen" title="Fullscreen"><i data-icon="expand"></i></button>
+</div>
+<button class="solid" id="copySource" hidden><i data-icon="copy"></i><span>Copy prompt</span></button>
+</div>
+<div id="workspace" role="tabpanel">
+<div id="preview">
+<div id="stage"><iframe id="frame" title="Hero preview" allow="clipboard-write; fullscreen"></iframe></div>
+<div id="tips"><i data-icon="hand"></i><span id="hint"></span></div>
+</div>
+<div id="source" hidden>
+<aside>
+<button id="resume" aria-label="Return to interactive preview"><img alt=""><span><i data-icon="eye"></i>Live preview</span></button>
+<h2 id="sourceTitle"></h2>
+<p id="sourceHint"></p>
+<div id="tags"></div>
+</aside>
+<section class="reader">
+<div class="filebar"><i id="fileIcon"></i><h2 id="fileName"></h2><span id="explain"></span><button id="embed" hidden><i data-icon="code"></i>Embed</button></div>
+<div id="content" tabindex="0"></div>
+</section>
+</div>
+</div>
+</main>
+<dialog id="embedDialog" aria-labelledby="embedTitle">
+<div class="dialogbar"><h2 id="embedTitle">Add to your website</h2><form method="dialog"><button class="icon" aria-label="Close"><i data-icon="close"></i></button></form></div>
+<div class="embedBody">
+<p>Download <strong id="embedName"></strong> and place it beside your webpage. The file includes its images, fonts and scripts.</p>
+<p>Paste this snippet into your page where the hero should appear. Adjust the file path and height to suit your layout.</p>
+<textarea id="snippet" rows="6" readonly spellcheck="false" aria-label="HTML embed snippet"></textarea>
+<div><button class="plain" id="embedDownload">Download HTML</button><button class="solid" id="copyEmbed">Copy embed</button></div>
+<span id="embedNote" role="status"></span>
+</div>
+</dialog>
+<dialog id="help" aria-labelledby="helpTitle">
+<div class="dialogbar"><h2 id="helpTitle">How to use Foldkit</h2><form method="dialog"><button class="icon" aria-label="Close"><i data-icon="close"></i></button></form></div>
+<div class="steps">
+<section><i data-icon="eye"></i><div><h3>Try a hero</h3><p>Open any design. Switch between desktop, tablet and mobile or go fullscreen to try the interaction.</p></div></section>
+<section><i data-icon="spark"></i><div><h3>Build with an AI agent</h3><p>Choose Prompt and copy the instructions into your coding agent. For an exact match, attach the downloaded HTML too.</p></div></section>
+<section><i data-icon="code"></i><div><h3>Use the code directly</h3><p>Choose Code to inspect or copy the source. Select Embed for a snippet that keeps the hero’s styles separate from your existing site.</p></div></section>
+</div>
+</dialog>
+<div id="notice" role="status" aria-live="polite"></div>
+<script id="catalog" type="application/json">/*CATALOG*/</script>
+<script>/*APP*/</script>
+</body></html>

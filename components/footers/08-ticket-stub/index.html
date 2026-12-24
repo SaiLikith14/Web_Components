@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ticket Stub footer for Northside Hall, a music venue</title>
+<meta name="description" content="A footer built as a perforated concert ticket: three sample listings, a box office stub you can tear off, and directions underneath.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · footer · custom · component scope · genre: playful · posture: committed · signature: the box office stub tears off along a real perforation and falls past the footer edge, leaving directions on the floor */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V5 · weakest: R, a ticket invites ornament; kept to one red frame, one perforation and two punches, no fake barcode or serial */
+:root {
+  --tk-page: oklch(97% 0.006 250);
+  --tk-field: oklch(26% 0.008 250);
+  --tk-field-ink: oklch(94% 0.025 165);
+  --tk-field-ink-2: oklch(80% 0.02 165);
+  --tk-stock: oklch(93% 0.045 165);
+  --tk-red: oklch(51% 0.2 27);
+  --tk-red-deep: oklch(42% 0.17 27);
+  --tk-ink: oklch(21% 0.012 165);
+  --tk-ink-2: oklch(35% 0.02 165);
+  --tk-shadow: oklch(15% 0.01 250 / 0.45);
+  --tk-font-display: "Anton", Impact, "Arial Narrow", sans-serif;
+  --tk-font-text: "Courier Prime", "Courier New", ui-monospace, monospace;
+  --tk-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --tk-drop: cubic-bezier(0.55, 0, 0.35, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; overflow-x: clip; }
+body {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--tk-page);
+  color: var(--tk-ink);
+  font-family: var(--tk-font-text);
+}
+.demo-page { width: 100%; max-width: 1280px; margin: 0 auto; padding: 64px 24px; }
+.demo-page p { margin: 0; color: var(--tk-ink-2); font-size: 1.375rem; line-height: 1.4; text-wrap: balance; }
+
+/* Footer field */
+.tk {
+  margin-top: auto;
+  overflow: clip;
+  background: var(--tk-field);
+  color: var(--tk-field-ink);
+  font-family: var(--tk-font-text);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.tk ::selection { background: var(--tk-red); color: var(--tk-stock); }
+.tk-inner { max-width: 1280px; margin: 0 auto; padding: 48px 16px 48px; }
+.tk-top {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 40px;
+}
+.tk-nav ul, .tk-social ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 24px; }
+.tk-top a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--tk-field-ink);
+  text-decoration: none;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: border-color 160ms var(--tk-ease);
+}
+.tk-top a:hover { border-bottom-color: currentColor; }
+.tk-top a:active { color: var(--tk-field-ink-2); }
+.tk-top a:focus-visible, .tk-door a:focus-visible { outline: 2px solid var(--tk-field-ink); outline-offset: 4px; transition: none; }
+.tk-legal { margin: 0; color: var(--tk-field-ink-2); font-size: 0.9375rem; }
+
+/* The ticket */
+.tk-ticket {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.tk-main {
+  position: relative;
+  background: var(--tk-stock);
+  color: var(--tk-ink);
+  border-radius: 12px 12px 0 0;
+  padding: 32px 24px 24px;
+}
+.tk-main::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 2px solid var(--tk-red);
+  border-radius: 6px;
+  pointer-events: none;
+}
+.tk-head { display: grid; gap: 8px; margin-bottom: 24px; }
+.tk-name {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: break-word;
+  font-family: var(--tk-font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  color: var(--tk-red);
+  font-size: clamp(2.75rem, 1.6rem + 5vw, 6rem);
+  line-height: 1.02;
+  text-wrap: balance;
+}
+.tk-admit { margin: 0; font-weight: 700; font-size: 1rem; }
+.tk-sample { margin: 0; font-size: 0.875rem; color: var(--tk-ink-2); }
+.tk-shows { list-style: none; margin: 0; padding: 0; border-top: 2px dashed var(--tk-ink-2); }
+.tk-show {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "date buy" "act act" "meta meta";
+  gap: 4px 16px;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 2px dashed var(--tk-ink-2);
+}
+.tk-date {
+  grid-area: date;
+  font-family: var(--tk-font-display);
+  color: var(--tk-red);
+  font-size: 1.75rem;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+.tk-act { grid-area: act; margin: 0; font-weight: 700; font-size: 1.125rem; line-height: 1.3; }
+.tk-meta { grid-area: meta; margin: 0; color: var(--tk-ink-2); font-size: 0.9375rem; }
+.tk-buy {
+  grid-area: buy;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  padding: 0 20px;
+  border: 2px solid var(--tk-red);
+  border-radius: 4px;
+  color: var(--tk-red);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 160ms var(--tk-ease), color 160ms var(--tk-ease);
+}
+.tk-buy:hover { background: var(--tk-red); color: var(--tk-stock); }
+.tk-buy:active { background: var(--tk-red-deep); border-color: var(--tk-red-deep); color: var(--tk-stock); }
+.tk-buy:focus-visible, .tk-tear:focus-visible { outline: 2px solid var(--tk-ink); outline-offset: 3px; transition: none; }
+
+.tk [hidden] { display: none; }
+.tk-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 24px; }
+.tk-tear {
+  height: 44px;
+  padding: 0 20px;
+  border: 2px solid var(--tk-ink);
+  border-radius: 4px;
+  background: var(--tk-ink);
+  color: var(--tk-stock);
+  font: inherit;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 160ms var(--tk-ease), color 160ms var(--tk-ease);
+}
+.tk-tear:hover { background: var(--tk-stock); color: var(--tk-ink); }
+.tk-tear:active { background: var(--tk-ink-2); color: var(--tk-stock); }
+.tk-tear:disabled { opacity: 0.5; cursor: not-allowed; }
+.tk-hint { margin: 0; font-size: 0.875rem; color: var(--tk-ink-2); }
+
+/* Stub slot: the stub sits over the door */
+.tk-slot { position: relative; display: grid; }
+.tk-stub {
+  position: relative;
+  z-index: 1;
+  background: var(--tk-stock);
+  color: var(--tk-ink);
+  border-top: 3px dashed var(--tk-ink-2);
+  border-radius: 0 0 12px 12px;
+  padding: 32px 24px;
+  transform-origin: 50% 0;
+  transition: transform 700ms var(--tk-drop), opacity 300ms var(--tk-ease);
+}
+.tk-stub h3 {
+  margin: 0 0 12px;
+  font-family: var(--tk-font-display);
+  font-weight: 400;
+  color: var(--tk-red);
+  font-size: 2rem;
+  line-height: 1.05;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.tk-stub p, .tk-stub address { margin: 0 0 12px; font-style: normal; }
+.tk-stub p:last-child { margin-bottom: 0; }
+.tk-hours { font-weight: 700; }
+/* Punched semicircles at both ends of the perforation */
+.tk-slot::before, .tk-slot::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--tk-field);
+  top: -16px;
+  pointer-events: none;
+}
+.tk-slot::before { left: -16px; }
+.tk-slot::after { right: -16px; }
+
+.tk-door { padding: 32px 8px 0; }
+.tk-door-line {
+  margin: 0 0 8px;
+  font-family: var(--tk-font-display);
+  color: var(--tk-field-ink);
+  font-size: clamp(2rem, 1.4rem + 2vw, 3.25rem);
+  line-height: 1.02;
+  text-transform: uppercase;
+  text-wrap: balance;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.tk-door a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--tk-field-ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  white-space: nowrap;
+}
+.tk-door a:hover { text-decoration-thickness: 3px; }
+.tk-door a:active { color: var(--tk-field-ink-2); }
+.tk-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Scripted: stack the door beneath the stub */
+.tk.is-js .tk-slot > * { grid-area: 1 / 1; }
+.tk.is-js .tk-door { align-self: start; padding: 24px 24px 0; }
+.tk.is-js .tk-stub { cursor: grab; touch-action: pan-y; user-select: none; }
+.tk.is-js .tk-stub.is-dragging { cursor: grabbing; transition: none; }
+.tk.is-js .tk-stub.is-dragging,
+.tk.is-torn .tk-stub { box-shadow: 0 16px 24px var(--tk-shadow); }
+.tk.is-torn .tk-stub { transform: translate(6%, 68%) rotate(-6deg); pointer-events: none; }
+
+@media (min-width: 900px) {
+  .tk-inner { padding: 64px 48px 56px; }
+  .tk-top { grid-template-columns: minmax(0, 1fr) auto; align-items: center; margin-bottom: 48px; }
+  .tk-side { display: flex; align-items: center; gap: 32px; }
+  .tk-ticket { grid-template-columns: minmax(0, 1fr) minmax(280px, 30%); }
+  .tk-main { border-radius: 12px 0 0 12px; padding: 48px 56px 40px; }
+  .tk-main::before { inset: 12px; }
+  .tk-head { grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 8px 32px; margin-bottom: 32px; }
+  .tk-head-note { text-align: right; padding-bottom: 12px; }
+  .tk-show {
+    grid-template-columns: 9.5rem minmax(0, 1fr) auto;
+    grid-template-areas: "date act buy" "date meta buy";
+    gap: 0 24px;
+    padding: 16px 0;
+  }
+  .tk-date { font-size: 2rem; }
+  .tk-stub {
+    border-top: 0;
+    border-left: 3px dashed var(--tk-ink-2);
+    border-radius: 0 12px 12px 0;
+    padding: 48px 40px;
+    transform-origin: 0 0;
+  }
+  .tk-stub h3 { font-size: 2.5rem; text-wrap: balance; }
+  .tk-slot::before { left: -16px; top: -16px; }
+  .tk-slot::after { left: -16px; right: auto; top: auto; bottom: -16px; }
+  .tk.is-js .tk-door { padding: 48px 40px 0; }
+  .tk.is-torn .tk-stub { transform: translate(14%, 62%) rotate(9deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tk-top a, .tk-buy, .tk-tear, .tk-stub { transition: none; }
+  .tk.is-torn .tk-stub { transform: none; opacity: 0; }
+}
+</style>
+</head>
+<body>
+<!-- sample page: start. It stands in for your own page; delete it, and the .demo-page rules in the CSS. -->
+<main class="demo-page">
+  <p>Doors open an hour before the first band. Bring a coat, the queue is outside.</p>
+</main>
+<!-- sample page: end -->
+
+<footer class="tk">
+  <div class="tk-inner">
+    <div class="tk-top">
+      <nav class="tk-nav" aria-label="Footer">
+        <ul>
+          <li><a href="#whats-on">What’s on</a></li>
+          <li><a href="#hire">Hire the hall</a></li>
+          <li><a href="#access">Access</a></li>
+          <li><a href="#membership">Membership</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="tk-side">
+        <nav class="tk-social" aria-label="Social">
+          <ul>
+            <li><a href="#instagram">Instagram</a></li>
+            <li><a href="#bandcamp">Bandcamp</a></li>
+          </ul>
+        </nav>
+        <p class="tk-legal">© 2026 Northside Hall</p>
+      </div>
+    </div>
+
+    <div class="tk-ticket">
+      <div class="tk-main">
+        <div class="tk-head">
+          <h2 class="tk-name">Northside Hall</h2>
+          <div class="tk-head-note">
+            <p class="tk-admit">Admit one</p>
+            <p class="tk-sample">Sample listings</p>
+          </div>
+        </div>
+        <ol class="tk-shows">
+          <li class="tk-show">
+            <span class="tk-date">Fri 15 Jan</span>
+            <p class="tk-act">The Lantern Choir</p>
+            <p class="tk-meta">Folk, all ages. Doors 19:00</p>
+            <a class="tk-buy" href="#tickets-lantern-choir" aria-label="Tickets for The Lantern Choir, Friday 15 January">Tickets</a>
+          </li>
+          <li class="tk-show">
+            <span class="tk-date">Sat 23 Jan</span>
+            <p class="tk-act">Mira Okafor Quartet</p>
+            <p class="tk-meta">Jazz, seated. Doors 19:30</p>
+            <a class="tk-buy" href="#tickets-mira-okafor" aria-label="Tickets for Mira Okafor Quartet, Saturday 23 January">Tickets</a>
+          </li>
+          <li class="tk-show">
+            <span class="tk-date">Thu 4 Feb</span>
+            <p class="tk-act">Low Tide Static</p>
+            <p class="tk-meta">Indie, standing. Doors 20:00</p>
+            <a class="tk-buy" href="#tickets-low-tide-static" aria-label="Tickets for Low Tide Static, Thursday 4 February">Tickets</a>
+          </li>
+        </ol>
+        <div class="tk-controls" hidden>
+          <button class="tk-tear" type="button" aria-controls="tk-stub">Tear stub</button>
+          <p class="tk-hint">or drag the stub sideways</p>
+        </div>
+      </div>
+
+      <div class="tk-slot">
+        <div class="tk-stub" id="tk-stub">
+          <h3>Box office</h3>
+          <p class="tk-hours">Tue to Sat, 12:00 to 18:00<br>Show nights until last entry</p>
+          <address>3 Foundry Lane<br>Leeds LS7 2QT</address>
+          <p class="tk-sample">Sample hours</p>
+        </div>
+        <div class="tk-door">
+          <p class="tk-door-line">See you at the door</p>
+          <a href="#directions">Get directions</a>
+        </div>
+      </div>
+    </div>
+    <p class="tk-status" aria-live="polite"></p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const root = document.querySelector('.tk');
+  if (!root) return;
+  const stub = root.querySelector('.tk-stub');
+  const door = root.querySelector('.tk-door');
+  const controls = root.querySelector('.tk-controls');
+  const btn = root.querySelector('.tk-tear');
+  const status = root.querySelector('.tk-status');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const THRESHOLD = 72;
+  let torn = false;
+
+  root.classList.add('is-js');
+  controls.hidden = false;
+  door.inert = true;
+
+  const setTorn = (next, announce) => {
+    torn = next;
+    root.classList.toggle('is-torn', torn);
+    door.inert = !torn;
+    btn.textContent = torn ? 'Reattach' : 'Tear stub';
+    if (announce) status.textContent = torn ? 'Stub torn off. See you at the door.' : 'Stub reattached.';
+  };
+  btn.addEventListener('click', () => setTorn(!torn, true));
+
+  // Drag the stub away from the perforation.
+  let start = null;
+  let dx = 0;
+  stub.addEventListener('pointerdown', (e) => {
+    if (torn || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    start = e.clientX;
+    dx = 0;
+    stub.setPointerCapture(e.pointerId);
+    stub.classList.add('is-dragging');
+  });
+  stub.addEventListener('pointermove', (e) => {
+    if (start === null) return;
+    dx = Math.max(0, e.clientX - start);
+    const turn = reduce.matches ? 0 : Math.min(dx * 0.05, 9);
+    stub.style.transform = 'translate(' + dx + 'px, ' + (dx * 0.12).toFixed(1) + 'px) rotate(' + turn.toFixed(2) + 'deg)';
+  });
+  const end = () => {
+    if (start === null) return;
+    start = null;
+    stub.classList.remove('is-dragging');
+    stub.style.transform = '';
+    if (dx > THRESHOLD) setTorn(true, true);
+    dx = 0;
+  };
+  stub.addEventListener('pointerup', end);
+  stub.addEventListener('pointercancel', end);
+  stub.addEventListener('lostpointercapture', end);
+})();
+</script>
+</body>
+</html>

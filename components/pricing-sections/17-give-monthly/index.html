@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Give Monthly donation picker for River Commons Trust</title>
+<meta name="description" content="A donation section for a river conservation charity: monthly or one-time, four amounts with their sample impact, a custom amount and a summary.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · pricing · custom · component scope · signature: every amount is written as the stretch of river it pays for, and the gift is restated as one plain sentence you can read back */
+/* Hallmark · pre-emit critique: P4 H5 E5 S4 R4 V4 · weakest: S, donation pickers share a shape; the drawn river, serif amounts and the read-back sentence make it read like a page from the trust's own report */
+:root {
+  --gm-paper: oklch(98.5% 0.005 120);
+  --gm-ink: oklch(23% 0.03 215);
+  --gm-muted: oklch(42% 0.03 210);
+  --gm-rule: oklch(85% 0.02 190);
+  --gm-river: oklch(44% 0.08 200);
+  --gm-river-soft: oklch(94% 0.03 195);
+  --gm-river-light: oklch(72% 0.07 200);
+  --gm-reed: oklch(52% 0.1 135);
+  --gm-reed-soft: oklch(93% 0.04 130);
+  --gm-on-river: oklch(98.5% 0.01 195);
+  --gm-page: oklch(96.5% 0.008 150);
+  --gm-font-display: "Lora", Georgia, serif;
+  --gm-font: "Hind", "Segoe UI", system-ui, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--gm-page);
+  color: var(--gm-ink);
+  font-family: var(--gm-font);
+  -webkit-font-smoothing: antialiased;
+}
+
+.gm {
+  padding: 72px 24px 96px;
+  background: var(--gm-paper);
+  color: var(--gm-ink);
+  font-family: var(--gm-font);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+}
+.gm *, .gm *::before, .gm *::after { box-sizing: border-box; }
+.gm :where(h2, p, fieldset) { margin: 0; }
+.gm h2 { text-wrap: balance; }
+.gm :where(fieldset) { padding: 0; border: 0; min-width: 0; }
+.gm :where(a) { color: inherit; }
+.gm :focus-visible { outline: 3px solid var(--gm-river); outline-offset: 2px; }
+
+.gm-wrap {
+  max-width: 1160px;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 48px 80px;
+  align-items: start;
+}
+
+/* Story column */
+.gm-title {
+  font-family: var(--gm-font-display);
+  font-size: clamp(2.25rem, 1.4rem + 2.6vw, 3.75rem);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+.gm-lede { max-width: 38ch; margin-top: 20px; color: var(--gm-muted); }
+.gm-river { display: block; width: 100%; max-width: 440px; height: auto; margin-top: 40px; }
+.gm-river .gm-w1 { color: var(--gm-river); }
+.gm-river .gm-w2 { color: var(--gm-river-light); }
+.gm-river .gm-r { color: var(--gm-reed); }
+.gm-sample { margin-top: 16px; color: var(--gm-muted); font-size: 0.9375rem; }
+
+/* Picker column */
+.gm-pick { padding-top: 8px; }
+.gm:not([data-js]) .gm-freq, .gm:not([data-js]) .gm-own, .gm:not([data-js]) .gm-aid, .gm:not([data-js]) .gm-tile input { display: none; }
+.gm[data-js] .gm-static { display: none; }
+.gm-static { margin-bottom: 20px; font-weight: 600; }
+
+.gm-freq legend, .gm-amounts legend { float: left; width: 100%; padding: 0; margin-bottom: 12px; font-weight: 600; }
+.gm-tabs { clear: both; display: flex; gap: 32px; border-bottom: 1px solid var(--gm-rule); }
+.gm-tabs label { position: relative; display: block; }
+.gm-tabs input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.gm-tabs span {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  font-family: var(--gm-font-display);
+  font-size: 1.375rem;
+  font-weight: 500;
+  color: var(--gm-muted);
+  white-space: nowrap;
+}
+.gm-tabs span::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 3px;
+  background: var(--gm-river);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 220ms cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+.gm-tabs input:hover + span { color: var(--gm-ink); }
+.gm-tabs input:checked + span { color: var(--gm-ink); }
+.gm-tabs input:checked + span::after { transform: none; }
+.gm-tabs input:focus-visible + span { outline: 3px solid var(--gm-river); outline-offset: 2px; }
+
+.gm-amounts { margin-top: 32px; }
+.gm-grid { clear: both; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.gm-tile {
+  position: relative;
+  display: block;
+  min-height: 112px;
+  padding: 16px 20px;
+  border: 1px solid var(--gm-rule);
+  border-radius: 4px;
+  background: var(--gm-paper);
+  isolation: isolate;
+  cursor: pointer;
+}
+.gm-tile input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.gm-tile::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: 0;
+  border-radius: 4px;
+  background: var(--gm-river);
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+.gm-tile > span { position: relative; z-index: 1; display: block; pointer-events: none; }
+.gm-tile:hover { border-color: var(--gm-river); }
+.gm-tile:has(input:checked)::before { opacity: 1; }
+.gm-tile:has(input:checked) > span { color: var(--gm-on-river); }
+.gm-tile:has(input:focus-visible) { outline: 3px solid var(--gm-river); outline-offset: 3px; }
+.gm-amt { font-family: var(--gm-font-display); font-size: 2.25rem; font-weight: 600; line-height: 1.05; font-variant-numeric: lining-nums; }
+.gm-does { margin-top: 4px; font-size: 0.9375rem; line-height: 1.35; }
+.gm-note { margin-top: 12px; color: var(--gm-muted); font-size: 0.875rem; }
+
+.gm-own { margin-top: 24px; }
+.gm-own label { display: block; font-weight: 600; }
+.gm-field {
+  display: flex;
+  align-items: center;
+  max-width: 280px;
+  margin-top: 8px;
+  border-bottom: 2px solid var(--gm-ink);
+}
+.gm-field:focus-within { border-bottom-color: var(--gm-river); box-shadow: 0 2px 0 var(--gm-river); }
+.gm-field span { font-family: var(--gm-font-display); font-size: 1.75rem; }
+.gm-input {
+  flex: 1;
+  min-width: 0;
+  min-height: 52px;
+  padding: 0 8px;
+  border: 0;
+  background: transparent;
+  color: var(--gm-ink);
+  font: 500 1.75rem/1 var(--gm-font-display);
+}
+.gm .gm-input:focus-visible { outline: none; }
+.gm-input::placeholder { color: var(--gm-muted); }
+.gm-input[aria-invalid="true"] { color: var(--gm-river); }
+.gm-input:disabled { color: var(--gm-muted); cursor: not-allowed; }
+.gm-error { margin-top: 8px; color: var(--gm-river); font-weight: 600; }
+.gm-error:empty { display: none; }
+
+.gm-aid {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-top: 24px;
+  padding: 16px;
+  border-radius: 4px;
+  background: var(--gm-reed-soft);
+  cursor: pointer;
+}
+.gm-aid input {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--gm-river);
+  cursor: pointer;
+}
+.gm-aid strong { display: block; font-weight: 600; }
+.gm-aid small { display: block; color: var(--gm-muted); font-size: 0.875rem; }
+
+.gm-sum {
+  margin-top: 32px;
+  padding: 24px 0 0;
+  border-top: 2px solid var(--gm-ink);
+  font-family: var(--gm-font-display);
+  font-size: 1.375rem;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.gm-go { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 20px; }
+.gm-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--gm-river);
+  color: var(--gm-on-river);
+  font: 600 1.0625rem/1 var(--gm-font);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.gm-cta[aria-disabled="true"] { background: var(--gm-river-soft); color: var(--gm-ink); box-shadow: inset 0 0 0 2px var(--gm-river-light); cursor: not-allowed; }
+.gm-cta:hover { background: var(--gm-ink); color: var(--gm-paper); }
+.gm-cta[aria-disabled="true"]:hover { background: var(--gm-river-soft); color: var(--gm-ink); }
+.gm-cta:active { transform: translateY(1px); }
+.gm-cta[aria-disabled="true"]:active { transform: none; }
+.gm-demo { color: var(--gm-muted); font-size: 0.9375rem; }
+
+.gm-tick { animation: gm-tick 240ms ease; }
+@keyframes gm-tick { from { opacity: 0.3; } to { opacity: 1; } }
+
+.gm-sr {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+@media (max-width: 959px) {
+  .gm-wrap { grid-template-columns: minmax(0, 1fr); }
+  .gm-river { max-width: 360px; margin-top: 24px; }
+}
+@media (max-width: 599px) {
+  .gm { padding: 48px 16px 64px; }
+  .gm-river { display: none; }
+  .gm-tile { min-height: 120px; padding: 12px 16px; }
+  .gm-amt { font-size: 1.875rem; }
+  .gm-field { max-width: none; }
+  .gm-sum { font-size: 1.25rem; }
+  .gm-cta { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gm-tabs span::after, .gm-tile::before { transition: none; }
+  .gm-tick { animation: none; }
+  .gm-cta:active { transform: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="gm" aria-labelledby="gm-title">
+    <div class="gm-wrap">
+      <div>
+        <h2 class="gm-title" id="gm-title">Keep the river running clear, month after month</h2>
+        <p class="gm-lede">River Commons Trust plants banks, tests water and clears reed beds along forty miles of river. A small monthly gift lets us plan the work a season ahead.</p>
+        <svg class="gm-river" viewBox="0 0 440 200" aria-hidden="true" focusable="false">
+          <path class="gm-w1" d="M0 120c40-18 80-18 120 0s80 18 120 0 80-18 120 0 60-14 80-8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+          <path class="gm-w2" d="M0 146c40-14 80-14 120 0s80 14 120 0 80-14 120 0 60-10 80-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+          <path class="gm-w2" d="M20 170c36-10 72-10 108 0s72 10 108 0 72-10 108 0 50-8 76-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <path class="gm-r" d="M300 106c-2-30 2-58 10-84M314 106c0-24 6-46 16-64M326 108c4-20 12-36 24-48M288 108c-6-22-8-44-4-66" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+          <path class="gm-r" d="M40 104c-2-20 0-40 6-58M52 106c2-16 8-30 16-40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <p class="gm-sample">Sample amounts in US dollars. Impacts are sample estimates.</p>
+      </div>
+
+      <form class="gm-pick" action="#" aria-label="Choose your gift">
+        <p class="gm-static">Showing a $25 monthly gift.</p>
+
+        <fieldset class="gm-freq">
+          <legend>How would you like to give?</legend>
+          <div class="gm-tabs">
+            <label><input type="radio" name="gm-freq" value="monthly" checked><span>Monthly</span></label>
+            <label><input type="radio" name="gm-freq" value="once"><span>One time</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="gm-amounts">
+          <legend>Choose an amount</legend>
+          <div class="gm-grid">
+            <label class="gm-tile"><input type="radio" name="gm-amount" value="1000"><span class="gm-amt" data-gm-amt="1000">$10</span><span class="gm-does" data-gm-does="1000">plants 5 metres of riverbank</span></label>
+            <label class="gm-tile"><input type="radio" name="gm-amount" value="2500" checked><span class="gm-amt" data-gm-amt="2500">$25</span><span class="gm-does" data-gm-does="2500">tests the water at 5 points</span></label>
+            <label class="gm-tile"><input type="radio" name="gm-amount" value="5000"><span class="gm-amt" data-gm-amt="5000">$50</span><span class="gm-does" data-gm-does="5000">funds 2 hours of warden patrols</span></label>
+            <label class="gm-tile"><input type="radio" name="gm-amount" value="10000"><span class="gm-amt" data-gm-amt="10000">$100</span><span class="gm-does" data-gm-does="10000">restores 4 square metres of reed bed</span></label>
+          </div>
+          <p class="gm-note">Sample costs: $2 a metre of bank, $5 a water test, $25 a patrol hour, $25 a square metre of reed bed.</p>
+        </fieldset>
+
+        <div class="gm-own">
+          <label for="gm-other">Or another amount</label>
+          <div class="gm-field">
+            <span aria-hidden="true">$</span>
+            <input class="gm-input" id="gm-other" type="text" inputmode="decimal" autocomplete="off" placeholder="35" aria-describedby="gm-error">
+          </div>
+          <p class="gm-error" id="gm-error"></p>
+        </div>
+
+        <label class="gm-aid">
+          <input type="checkbox" name="gm-aid">
+          <span><strong>Add 25% at no cost to you</strong><small>An example tax-relief scheme, shown for illustration only.</small></span>
+        </label>
+
+        <p class="gm-sum" data-gm-sum>You’re giving $25 every month, $300 over a year. Each month that tests the water at 5 points.</p>
+
+        <div class="gm-go">
+          <button class="gm-cta" type="submit" aria-disabled="true" aria-describedby="gm-demo">Continue to payment</button>
+          <p class="gm-demo" id="gm-demo">Demo: payment is switched off here.</p>
+        </div>
+        <p class="gm-sr" role="status" aria-live="polite" data-gm-live></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const root = document.querySelector('.gm');
+  if (!root) return;
+
+  // calc:start
+  // Sample impact rates. Each preset has its own kind of work; a custom amount uses the
+  // kind of the largest preset it reaches (or the first) and scales proportionally.
+  const IMPACTS = [
+    { from: 0, unit: 200, whole: false, say: (q, n) => 'plants ' + q + ' ' + (n === 1 ? 'metre' : 'metres') + ' of riverbank' },
+    { from: 2500, unit: 500, whole: true, say: (q, n) => 'tests the water at ' + q + ' ' + (n === 1 ? 'point' : 'points') },
+    { from: 5000, unit: 2500, whole: false, say: (q, n) => 'funds ' + q + ' ' + (n === 1 ? 'hour' : 'hours') + ' of warden patrols' },
+    { from: 10000, unit: 2500, whole: false, say: (q, n) => 'restores ' + q + ' square ' + (n === 1 ? 'metre' : 'metres') + ' of reed bed' },
+  ];
+  const TOP_UP = 0.25;
+  const MIN_CENTS = 100;
+  const MAX_CENTS = 5000000;
+  const qty = (cents, impact) => {
+    const exact = cents / impact.unit;
+    if (impact.whole || exact >= 10) return Math.floor(exact);
+    return Math.floor(exact * 10 + 1e-9) / 10;
+  };
+  const impactOf = (cents, kindCents) => {
+    const kind = IMPACTS.filter((i) => i.from <= kindCents).pop();
+    const n = qty(cents, kind);
+    const q = new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 }).format(n);
+    return kind.say(q, n);
+  };
+  const received = (cents, topUp) => (topUp ? Math.round(cents * (1 + TOP_UP)) : cents);
+  const parseAmount = (raw) => {
+    const s = String(raw).replace(/[$,\s]/g, '');
+    if (s === '') return { empty: true };
+    if (!/^\d+(\.\d{1,2})?$/.test(s)) return { error: 'Please use numbers only, like 35 or 35.50.' };
+    const cents = Math.round(Number(s) * 100);
+    if (cents < MIN_CENTS) return { error: 'The smallest gift we can take is $1.' };
+    if (cents > MAX_CENTS) return { error: 'For gifts over $50,000, please call us.' };
+    return { cents };
+  };
+  // calc:end
+
+  root.setAttribute('data-js', '');
+
+  const fmt = (cents) => new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'USD',
+    minimumFractionDigits: cents % 100 ? 2 : 0,
+    maximumFractionDigits: 2,
+  }).format(cents / 100);
+
+  const form = root.querySelector('.gm-pick');
+  const amountRadios = root.querySelectorAll('input[name="gm-amount"]');
+  const freqRadios = root.querySelectorAll('input[name="gm-freq"]');
+  const other = root.querySelector('.gm-input');
+  const error = root.querySelector('.gm-error');
+  const aid = root.querySelector('input[name="gm-aid"]');
+  const sum = root.querySelector('[data-gm-sum]');
+  const cta = root.querySelector('.gm-cta');
+  const demo = root.querySelector('.gm-demo');
+  const live = root.querySelector('[data-gm-live]');
+
+  root.querySelectorAll('[data-gm-amt]').forEach((el) => { el.textContent = fmt(Number(el.dataset.gmAmt)); });
+  root.querySelectorAll('[data-gm-does]').forEach((el) => {
+    const c = Number(el.dataset.gmDoes);
+    el.textContent = impactOf(c, c);
+  });
+
+  let cents = 2500;
+  let monthly = true;
+  let liveTimer = 0;
+
+  const sentence = () => {
+    if (!cents) return 'Choose an amount above, or type your own.';
+    const gets = received(cents, aid.checked);
+    const does = impactOf(gets, cents);
+    let text = monthly
+      ? 'You’re giving ' + fmt(cents) + ' every month, ' + fmt(cents * 12) + ' over a year.'
+      : 'You’re giving ' + fmt(cents) + ' once.';
+    if (aid.checked) {
+      text += ' With the example 25% added, the trust receives ' + fmt(gets) + (monthly ? ' a month' : '') + '.';
+    }
+    text += monthly ? ' Each month that ' + does + '.' : ' That ' + does + '.';
+    return text;
+  };
+
+  const render = (announce) => {
+    const text = sentence();
+    if (sum.textContent !== text) {
+      sum.textContent = text;
+      sum.classList.remove('gm-tick');
+      void sum.offsetWidth;
+      sum.classList.add('gm-tick');
+    }
+    if (!announce) return;
+    window.clearTimeout(liveTimer);
+    liveTimer = window.setTimeout(() => { live.textContent = text; }, 300);
+  };
+
+  amountRadios.forEach((r) => r.addEventListener('change', () => {
+    if (!r.checked) return;
+    cents = Number(r.value);
+    other.value = '';
+    other.removeAttribute('aria-invalid');
+    error.textContent = '';
+    render(true);
+  }));
+
+  freqRadios.forEach((r) => r.addEventListener('change', () => {
+    if (!r.checked) return;
+    monthly = r.value === 'monthly';
+    render(true);
+  }));
+
+  aid.addEventListener('change', () => render(true));
+
+  other.addEventListener('input', () => {
+    const res = parseAmount(other.value);
+    if (res.empty) {
+      other.removeAttribute('aria-invalid');
+      error.textContent = '';
+      const checked = root.querySelector('input[name="gm-amount"]:checked');
+      cents = checked ? Number(checked.value) : 0;
+    } else if (res.error) {
+      other.setAttribute('aria-invalid', 'true');
+      error.textContent = res.error;
+      amountRadios.forEach((r) => { r.checked = false; });
+      cents = 0;
+    } else {
+      other.removeAttribute('aria-invalid');
+      error.textContent = '';
+      amountRadios.forEach((r) => { r.checked = false; });
+      cents = res.cents;
+    }
+    render(true);
+  });
+
+  const blocked = () => {
+    demo.textContent = 'Demo: payment is switched off, nothing was sent.';
+    live.textContent = demo.textContent;
+  };
+  form.addEventListener('submit', (e) => { e.preventDefault(); blocked(); });
+  cta.addEventListener('click', (e) => { e.preventDefault(); blocked(); });
+
+  render(false);
+})();
+</script>
+</body>
+</html>

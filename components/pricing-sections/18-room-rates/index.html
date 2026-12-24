@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Room Rates pricing for The Larch Inn</title>
+<meta name="description" content="A country inn's room rates: three room tabs, a strip of sample nightly rates for the next seven nights, and a stay total with optional breakfast.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · pricing · custom · component scope · signature: a week of nights laid out like a register page, where your stay lights up in brass across the dates and the total adds itself underneath */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V4 · weakest: S, room tabs over a date strip is a known booking shape; the inn's register voice, the vertical serif tabs and the brass-lit nights give it a place */
+:root {
+  --rr-birch: oklch(97% 0.008 95);
+  --rr-birch-2: oklch(93.5% 0.014 95);
+  --rr-forest: oklch(32% 0.065 155);
+  --rr-forest-2: oklch(26% 0.055 155);
+  --rr-ink: oklch(24% 0.035 155);
+  --rr-ink-soft: oklch(42% 0.03 155);
+  --rr-rule: oklch(80% 0.02 120);
+  --rr-brass: oklch(70% 0.11 78);
+  --rr-brass-wash: oklch(90% 0.055 85);
+  --rr-on-forest: oklch(97% 0.008 95);
+  --rr-on-forest-soft: oklch(86% 0.02 120);
+  --rr-font-display: "DM Serif Display", Georgia, serif;
+  --rr-font-text: "DM Sans", "Segoe UI", system-ui, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--rr-birch);
+  color: var(--rr-ink);
+  font-family: var(--rr-font-text);
+  -webkit-font-smoothing: antialiased;
+}
+main { flex: 1; }
+
+.rr {
+  padding: 40px 16px 56px;
+  color: var(--rr-ink);
+  background: var(--rr-birch);
+  font-family: var(--rr-font-text);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.rr *, .rr *::before, .rr *::after { box-sizing: border-box; }
+.rr :where(h2, h3, p, ul, dl, dd) { margin: 0; }
+.rr :where(ul) { padding: 0; list-style: none; }
+.rr :where(a) { color: inherit; }
+.rr :focus-visible { outline: 2px solid var(--rr-forest); outline-offset: 3px; }
+
+.rr-wrap { max-width: 1200px; margin-inline: auto; display: grid; gap: 32px; }
+
+/* Intro and room tabs */
+.rr-side { display: grid; gap: 24px; align-content: start; }
+.rr-intro { display: grid; gap: 20px; }
+.rr-intro h2 {
+  font-family: var(--rr-font-display);
+  font-weight: 400;
+  font-size: clamp(2.5rem, 1.7rem + 3vw, 4.25rem);
+  line-height: 1;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+.rr-sprig { width: 56px; height: 56px; color: var(--rr-brass); }
+.rr-lede { font-size: 1.125rem; color: var(--rr-ink-soft); max-width: 34ch; }
+.rr-sample { font-size: 0.9375rem; color: var(--rr-ink-soft); }
+
+.rr-tabs { display: none; }
+.rr[data-js] .rr-tabs { display: grid; border-top: 1px solid var(--rr-ink); }
+.rr-tab {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  align-content: center;
+  column-gap: 16px;
+  width: 100%;
+  min-height: 56px;
+  padding: 8px 16px;
+  border: 0;
+  border-bottom: 1px solid var(--rr-rule);
+  border-radius: 0;
+  background: transparent;
+  color: var(--rr-ink);
+  font: inherit;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.rr-tab-name { font-family: var(--rr-font-display); font-size: 1.25rem; line-height: 1.2; }
+.rr-tab-from { font-size: 0.875rem; color: var(--rr-ink-soft); }
+.rr-tab:hover { background: var(--rr-birch-2); }
+.rr-tab[aria-selected="true"] { background: var(--rr-forest); color: var(--rr-on-forest); }
+.rr-tab[aria-selected="true"] { box-shadow: inset 4px 0 0 var(--rr-brass); }
+.rr-tab[aria-selected="true"] .rr-tab-from { color: var(--rr-on-forest-soft); }
+.rr-tab:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Room panels */
+.rr-main { display: grid; gap: 32px; min-width: 0; }
+.rr-rooms { display: grid; gap: 32px; }
+.rr-room { display: grid; gap: 12px; padding-top: 16px; border-top: 1px solid var(--rr-ink); }
+.rr-room[hidden] { display: none; }
+.rr-room h3 { font-family: var(--rr-font-display); font-weight: 400; font-size: 2rem; line-height: 1.1; }
+.rr-room-desc { max-width: 52ch; }
+.rr-rates { display: flex; flex-wrap: wrap; gap: 8px 32px; }
+.rr-rates div { display: grid; }
+.rr-rates dt { font-size: 0.9375rem; color: var(--rr-ink-soft); }
+.rr-rates dd { font-family: var(--rr-font-display); font-size: 1.75rem; line-height: 1.15; font-variant-numeric: lining-nums; }
+.rr[data-js] .rr-room.is-in { animation: rr-in 300ms ease-out; }
+@keyframes rr-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* Planner: week strip, nights, breakfast, total */
+.rr-plan { display: none; gap: 20px; }
+.rr[data-js] .rr-plan { display: grid; }
+.rr-plan-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; }
+.rr-plan-head h3 { font-family: var(--rr-font-display); font-weight: 400; font-size: 1.5rem; line-height: 1.2; }
+.rr-plan-note { font-size: 0.9375rem; color: var(--rr-ink-soft); }
+
+.rr-stripwrap { overflow-x: auto; margin-inline: -4px; padding: 4px; }
+.rr-strip {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(46px, 1fr));
+  border: 1px solid var(--rr-forest);
+  border-radius: 4px;
+  min-width: 322px;
+}
+.rr-night {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0;
+  padding: 8px 4px 12px;
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+}
+.rr-night + .rr-night { border-left: 1px solid var(--rr-rule); }
+.rr-night input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.rr-dow { font-size: 0.875rem; color: var(--rr-ink-soft); }
+.rr-day { font-family: var(--rr-font-display); font-size: 1.75rem; line-height: 1.1; }
+.rr-rate { font-size: 0.875rem; font-weight: 700; }
+.rr-night:hover { background: var(--rr-birch-2); }
+.rr-night.is-in { background: var(--rr-brass-wash); box-shadow: inset 0 -4px 0 var(--rr-brass); }
+.rr-night:has(input:checked) { background: var(--rr-forest); color: var(--rr-on-forest); box-shadow: inset 0 -4px 0 var(--rr-brass); }
+.rr-night:has(input:checked) .rr-dow { color: var(--rr-on-forest-soft); }
+.rr-night:has(input:focus-visible) { outline: 2px solid var(--rr-forest); outline-offset: 2px; z-index: 1; }
+
+.rr-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; }
+.rr-nights { display: flex; align-items: center; gap: 12px; }
+.rr-nights label { font-weight: 500; white-space: nowrap; }
+.rr-step { display: inline-flex; border: 1px solid var(--rr-forest); border-radius: 4px; }
+.rr-step button {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--rr-ink);
+  font: 500 1.375rem/1 var(--rr-font-text);
+  cursor: pointer;
+}
+.rr-step button:hover { background: var(--rr-birch-2); }
+.rr-step button:disabled { color: var(--rr-ink-soft); opacity: 0.45; cursor: not-allowed; background: transparent; }
+.rr-step input {
+  width: 52px;
+  height: 44px;
+  border: 0;
+  border-inline: 1px solid var(--rr-forest);
+  background: var(--rr-birch);
+  color: var(--rr-ink);
+  font: 700 1.125rem/1 var(--rr-font-text);
+  text-align: center;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+.rr-step input::-webkit-outer-spin-button,
+.rr-step input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.rr-step :focus-visible { outline-offset: -3px; }
+
+.rr-check { position: relative; display: inline-flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; }
+.rr-check input { position: absolute; left: 0; top: 50%; width: 24px; height: 24px; margin: -12px 0 0; opacity: 0; cursor: pointer; }
+.rr-box { width: 24px; height: 24px; flex: none; border: 1.5px solid var(--rr-forest); border-radius: 4px; display: grid; place-items: center; }
+.rr-box svg { width: 14px; height: 14px; color: var(--rr-on-forest); opacity: 0; }
+.rr-check input:checked + .rr-box { background: var(--rr-forest); }
+.rr-check input:checked + .rr-box svg { opacity: 1; }
+.rr-check input:focus-visible + .rr-box { outline: 2px solid var(--rr-forest); outline-offset: 3px; }
+
+.rr-sum { display: grid; gap: 16px; padding-top: 16px; border-top: 1px solid var(--rr-ink); }
+.rr-dates { font-weight: 500; }
+.rr-lines { display: grid; gap: 4px; font-variant-numeric: tabular-nums; }
+.rr-lines li { display: flex; justify-content: space-between; gap: 16px; color: var(--rr-ink-soft); }
+.rr-lines li span:last-child { color: var(--rr-ink); }
+.rr-total { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.rr-total-amount { font-family: var(--rr-font-display); font-size: 2.5rem; line-height: 1; font-variant-numeric: lining-nums; }
+.rr-total-amount.is-new { animation: rr-in 240ms ease-out; }
+.rr-btn {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: 4px;
+  background: var(--rr-forest);
+  color: var(--rr-on-forest);
+  font: 700 1rem/1.2 var(--rr-font-text);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.rr-btn:hover { background: var(--rr-forest-2); }
+.rr-btn:active { transform: translateY(1px); }
+.rr-btn-quiet { background: transparent; color: var(--rr-forest); border: 1px solid var(--rr-forest); }
+.rr-btn-quiet:hover { background: var(--rr-birch-2); }
+.rr[data-js] .rr-room .rr-act { display: none; }
+
+.rr-sr {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+@media (min-width: 768px) {
+  .rr { padding: 56px 24px 64px; }
+  .rr-sum { grid-template-columns: minmax(0, 1fr) auto; align-items: end; column-gap: 32px; }
+  .rr-dates, .rr-lines { grid-column: 1; }
+  .rr-total { grid-column: 2; grid-row: 1 / span 2; flex-direction: column; align-items: flex-end; gap: 4px; }
+  .rr-btn { grid-column: 2; justify-self: end; }
+}
+
+@media (min-width: 1024px) {
+  .rr-wrap { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 64px; }
+  .rr-side { position: sticky; top: 40px; align-self: start; }
+  .rr-tab { min-height: 72px; padding: 12px 16px; }
+  .rr-tab-name { font-size: 1.75rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rr[data-js] .rr-room.is-in, .rr-total-amount.is-new { animation: none; }
+  .rr-btn:active { transform: none; }
+}
+</style>
+</head>
+<body>
+<main>
+<section class="rr" aria-labelledby="rr-title">
+  <div class="rr-wrap">
+    <div class="rr-side">
+      <div class="rr-intro">
+        <svg class="rr-sprig" viewBox="0 0 56 56" aria-hidden="true" focusable="false"><path d="M28 52V6M28 14l-9-6M28 14l9-6M28 24l-12-7M28 24l12-7M28 34l-14-7M28 34l14-7M28 44l-15-6M28 44l15-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <h2 id="rr-title">Rooms at The Larch Inn</h2>
+        <p class="rr-lede">Three rooms under one old roof. Pick a room and a night to see what a stay would cost.</p>
+        <p class="rr-sample">Sample rates in US dollars, not live availability.</p>
+      </div>
+      <div class="rr-tabs" data-rr-tabs></div>
+    </div>
+
+    <div class="rr-main">
+      <div class="rr-rooms">
+        <article class="rr-room" id="rr-room-cosy" data-rr-room="cosy" aria-labelledby="rr-h-cosy">
+          <h3 id="rr-h-cosy">Cosy double</h3>
+          <p class="rr-room-desc">Under the eaves, with a small double bed, a reading lamp and a window onto the lane.</p>
+          <dl class="rr-rates">
+            <div><dt>Sunday to Thursday</dt><dd data-rr-weekday>$145</dd></div>
+            <div><dt>Friday and Saturday</dt><dd data-rr-weekend>$185</dd></div>
+          </dl>
+          <p class="rr-act"><a class="rr-btn rr-btn-quiet" href="#book-cosy">Book the Cosy double</a></p>
+        </article>
+        <article class="rr-room" id="rr-room-garden" data-rr-room="garden" aria-labelledby="rr-h-garden">
+          <h3 id="rr-h-garden">Garden room</h3>
+          <p class="rr-room-desc">A king bed and doors that open onto the walled garden. Recommended if you want quiet mornings outside.</p>
+          <dl class="rr-rates">
+            <div><dt>Sunday to Thursday</dt><dd data-rr-weekday>$180</dd></div>
+            <div><dt>Friday and Saturday</dt><dd data-rr-weekend>$230</dd></div>
+          </dl>
+          <p class="rr-act"><a class="rr-btn rr-btn-quiet" href="#book-garden">Book the Garden room</a></p>
+        </article>
+        <article class="rr-room" id="rr-room-loft" data-rr-room="loft" aria-labelledby="rr-h-loft">
+          <h3 id="rr-h-loft">Loft suite</h3>
+          <p class="rr-room-desc">The whole top floor: a bedroom, a sitting room with a stove, and views over the larch wood.</p>
+          <dl class="rr-rates">
+            <div><dt>Sunday to Thursday</dt><dd data-rr-weekday>$260</dd></div>
+            <div><dt>Friday and Saturday</dt><dd data-rr-weekend>$320</dd></div>
+          </dl>
+          <p class="rr-act"><a class="rr-btn rr-btn-quiet" href="#book-loft">Book the Loft suite</a></p>
+        </article>
+      </div>
+
+      <div class="rr-plan" role="group" aria-labelledby="rr-plan-title">
+        <div class="rr-plan-head">
+          <h3 id="rr-plan-title" data-rr-plan-title>Plan a stay</h3>
+          <p class="rr-plan-note" data-rr-plan-note>The strip starts tonight. Choose the night you arrive.</p>
+        </div>
+        <div class="rr-stripwrap">
+          <div class="rr-strip" role="radiogroup" aria-label="Check-in night" data-rr-strip></div>
+        </div>
+        <div class="rr-controls">
+          <div class="rr-nights">
+            <label for="rr-n">Nights</label>
+            <span class="rr-step">
+              <button type="button" data-rr-step="-1" aria-label="One night fewer">&minus;</button>
+              <input id="rr-n" type="number" inputmode="numeric" min="1" max="7" step="1" value="2" data-rr-n>
+              <button type="button" data-rr-step="1" aria-label="One night more">+</button>
+            </span>
+          </div>
+          <label class="rr-check">
+            <input type="checkbox" data-rr-breakfast>
+            <span class="rr-box" aria-hidden="true"><svg viewBox="0 0 14 14" focusable="false"><path d="m2 7.5 3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span data-rr-bfast-label>Breakfast for two, $36 a morning</span>
+          </label>
+        </div>
+        <div class="rr-sum">
+          <p class="rr-dates" data-rr-dates>2 nights</p>
+          <ul class="rr-lines" data-rr-lines></ul>
+          <p class="rr-total"><span>Stay total</span><span class="rr-total-amount" data-rr-total>$0</span></p>
+          <a class="rr-btn" href="#book" data-rr-book>Book the Cosy double</a>
+        </div>
+      </div>
+    </div>
+    <p class="rr-sr" role="status" aria-live="polite" data-rr-live></p>
+  </div>
+</section>
+</main>
+
+<script>
+(() => {
+  const root = document.querySelector('.rr');
+  if (!root) return;
+  root.setAttribute('data-js', '');
+
+  // Sample rates in US dollars. Weekend nights are Friday and Saturday.
+  const ROOMS = {
+    cosy: { name: 'Cosy double', weekday: 145, weekend: 185 },
+    garden: { name: 'Garden room', weekday: 180, weekend: 230 },
+    loft: { name: 'Loft suite', weekday: 260, weekend: 320 },
+  };
+  const ORDER = ['cosy', 'garden', 'loft'];
+  const WEEKEND_NIGHTS = [5, 6];
+  const BREAKFAST_PER_PERSON = 18;
+  const GUESTS = 2;
+  const STRIP_NIGHTS = 7;
+
+  const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+  const isWeekend = (d) => WEEKEND_NIGHTS.includes(d.getDay());
+  const rateOn = (id, d) => (isWeekend(d) ? ROOMS[id].weekend : ROOMS[id].weekday);
+  const maxNights = (startIndex) => STRIP_NIGHTS - startIndex;
+  const stay = (id, start, count, breakfast) => {
+    const nights = [];
+    for (let i = 0; i < count; i += 1) {
+      const date = addDays(start, i);
+      nights.push({ date, rate: rateOn(id, date), weekend: isWeekend(date) });
+    }
+    const roomTotal = nights.reduce((s, n) => s + n.rate, 0);
+    const bfast = breakfast ? BREAKFAST_PER_PERSON * GUESTS * count : 0;
+    return {
+      nights,
+      weekdayCount: nights.filter((n) => !n.weekend).length,
+      weekendCount: nights.filter((n) => n.weekend).length,
+      roomTotal,
+      breakfast: bfast,
+      total: roomTotal + bfast,
+      checkout: addDays(start, count),
+    };
+  };
+
+  const fmt = {};
+  const money = (n) => {
+    const whole = Math.abs(n - Math.round(n)) < 0.005;
+    const key = whole ? 'w' : 'c';
+    if (!fmt[key]) {
+      fmt[key] = new Intl.NumberFormat('en-US', {
+        style: 'currency', currency: 'USD',
+        minimumFractionDigits: whole ? 0 : 2, maximumFractionDigits: whole ? 0 : 2,
+      });
+    }
+    return fmt[key].format(whole ? Math.round(n) : n);
+  };
+  const dow = new Intl.DateTimeFormat('en-US', { weekday: 'short' });
+  const dayNum = new Intl.DateTimeFormat('en-US', { day: 'numeric' });
+  const shortDate = new Intl.DateTimeFormat('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+  const longDate = new Intl.DateTimeFormat('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+  const plural = (n, one, many) => n + ' ' + (n === 1 ? one : many);
+
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const state = { room: 'cosy', start: 0, nights: 2, breakfast: false };
+
+  // Rates in the room panels and tab labels come from the data.
+  ORDER.forEach((id) => {
+    const panel = root.querySelector('[data-rr-room="' + id + '"]');
+    panel.querySelector('[data-rr-weekday]').textContent = money(ROOMS[id].weekday);
+    panel.querySelector('[data-rr-weekend]').textContent = money(ROOMS[id].weekend);
+  });
+  root.querySelector('[data-rr-bfast-label]').textContent =
+    'Breakfast for two, ' + money(BREAKFAST_PER_PERSON * GUESTS) + ' a morning';
+
+  // Tabs: built by the script so the no-script page simply lists every room.
+  const tablist = root.querySelector('[data-rr-tabs]');
+  tablist.setAttribute('role', 'tablist');
+  tablist.setAttribute('aria-label', 'Room types');
+  tablist.setAttribute('aria-orientation', 'vertical');
+  const tabs = ORDER.map((id) => {
+    const panel = root.querySelector('[data-rr-room="' + id + '"]');
+    const tab = document.createElement('button');
+    tab.type = 'button';
+    tab.className = 'rr-tab';
+    tab.id = 'rr-tab-' + id;
+    tab.setAttribute('role', 'tab');
+    tab.setAttribute('aria-controls', panel.id);
+    const name = document.createElement('span');
+    name.className = 'rr-tab-name';
+    name.textContent = ROOMS[id].name;
+    const from = document.createElement('span');
+    from.className = 'rr-tab-from';
+    from.textContent = 'from ' + money(ROOMS[id].weekday) + ' a night';
+    tab.append(name, from);
+    tablist.append(tab);
+    panel.setAttribute('role', 'tabpanel');
+    panel.setAttribute('aria-labelledby', tab.id);
+    panel.setAttribute('tabindex', '0');
+    return tab;
+  });
+
+  // Week strip: tonight and the six nights after.
+  const strip = root.querySelector('[data-rr-strip]');
+  const cells = [];
+  for (let i = 0; i < STRIP_NIGHTS; i += 1) {
+    const date = addDays(today, i);
+    const label = document.createElement('label');
+    label.className = 'rr-night';
+    const input = document.createElement('input');
+    input.type = 'radio';
+    input.name = 'rr-in';
+    input.value = String(i);
+    const a = document.createElement('span');
+    a.className = 'rr-dow';
+    a.textContent = dow.format(date);
+    const b = document.createElement('span');
+    b.className = 'rr-day';
+    b.textContent = dayNum.format(date);
+    const c = document.createElement('span');
+    c.className = 'rr-rate';
+    label.append(input, a, b, c);
+    strip.append(label);
+    cells.push({ date, label, input, rate: c });
+  }
+
+  const nInput = root.querySelector('[data-rr-n]');
+  const minus = root.querySelector('[data-rr-step="-1"]');
+  const plus = root.querySelector('[data-rr-step="1"]');
+  const bfast = root.querySelector('[data-rr-breakfast]');
+  const planTitle = root.querySelector('[data-rr-plan-title]');
+  const planNote = root.querySelector('[data-rr-plan-note]');
+  const datesEl = root.querySelector('[data-rr-dates]');
+  const linesEl = root.querySelector('[data-rr-lines]');
+  const totalEl = root.querySelector('[data-rr-total]');
+  const book = root.querySelector('[data-rr-book]');
+  const live = root.querySelector('[data-rr-live]');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  let liveTimer = 0;
+  const announce = (text) => {
+    window.clearTimeout(liveTimer);
+    liveTimer = window.setTimeout(() => { live.textContent = text; }, 300);
+  };
+
+  const line = (label, amount) => {
+    const li = document.createElement('li');
+    const a = document.createElement('span');
+    a.textContent = label;
+    const b = document.createElement('span');
+    b.textContent = money(amount);
+    li.append(a, b);
+    return li;
+  };
+
+  const render = (speak) => {
+    const id = state.room;
+    const max = maxNights(state.start);
+    state.nights = Math.min(Math.max(1, state.nights), max);
+    const s = stay(id, cells[state.start].date, state.nights, state.breakfast);
+
+    tabs.forEach((tab, i) => {
+      const on = ORDER[i] === id;
+      tab.setAttribute('aria-selected', String(on));
+      tab.tabIndex = on ? 0 : -1;
+      const panel = document.getElementById(tab.getAttribute('aria-controls'));
+      const wasHidden = panel.hidden;
+      panel.hidden = !on;
+      if (on && wasHidden && speak && !reduce.matches) {
+        panel.classList.remove('is-in');
+        void panel.offsetWidth;
+        panel.classList.add('is-in');
+      }
+    });
+
+    cells.forEach((cell, i) => {
+      const rate = rateOn(id, cell.date);
+      cell.rate.textContent = money(rate);
+      cell.input.checked = i === state.start;
+      cell.input.setAttribute('aria-label', (i === 0 ? 'Tonight, ' : '') + longDate.format(cell.date) + ', ' + money(rate) + (isWeekend(cell.date) ? ', weekend rate' : ''));
+      cell.label.classList.toggle('is-in', i > state.start && i < state.start + state.nights);
+    });
+
+    nInput.max = String(max);
+    nInput.value = String(state.nights);
+    minus.disabled = state.nights <= 1;
+    plus.disabled = state.nights >= max;
+
+    const name = ROOMS[id].name;
+    planTitle.textContent = 'Plan a stay in the ' + name;
+    planNote.textContent = max < STRIP_NIGHTS
+      ? 'Up to ' + plural(max, 'night', 'nights') + ' from this date in the sample week.'
+      : 'The strip starts tonight. Choose the night you arrive.';
+    datesEl.textContent = plural(state.nights, 'night', 'nights') + ', ' +
+      shortDate.format(cells[state.start].date) + ' to ' + shortDate.format(s.checkout);
+
+    linesEl.textContent = '';
+    if (s.weekdayCount) linesEl.append(line(plural(s.weekdayCount, 'weeknight', 'weeknights') + ' at ' + money(ROOMS[id].weekday), s.weekdayCount * ROOMS[id].weekday));
+    if (s.weekendCount) linesEl.append(line(plural(s.weekendCount, 'weekend night', 'weekend nights') + ' at ' + money(ROOMS[id].weekend), s.weekendCount * ROOMS[id].weekend));
+    if (s.breakfast) linesEl.append(line('Breakfast for two, ' + plural(state.nights, 'morning', 'mornings'), s.breakfast));
+
+    const total = money(s.total);
+    if (speak && totalEl.textContent !== total && !reduce.matches) {
+      totalEl.classList.remove('is-new');
+      void totalEl.offsetWidth;
+      totalEl.classList.add('is-new');
+    }
+    totalEl.textContent = total;
+    book.textContent = 'Book the ' + name;
+    book.setAttribute('href', '#book-' + id);
+
+    if (speak) {
+      announce(name + ', ' + plural(state.nights, 'night', 'nights') + ' from ' + longDate.format(cells[state.start].date) +
+        (state.breakfast ? ' with breakfast' : '') + ': total ' + total + '.');
+    }
+  };
+
+  // Tabs pattern: click, arrows (both axes), Home and End; selection follows focus.
+  const select = (i, focus) => {
+    state.room = ORDER[i];
+    render(true);
+    if (focus) tabs[i].focus();
+  };
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => select(i, false));
+    tab.addEventListener('keydown', (e) => {
+      let next = null;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') next = (i + 1) % tabs.length;
+      else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
+      else if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = tabs.length - 1;
+      if (next === null) return;
+      e.preventDefault();
+      select(next, true);
+    });
+  });
+
+  cells.forEach((cell, i) => {
+    cell.input.addEventListener('change', () => {
+      if (!cell.input.checked) return;
+      state.start = i;
+      render(true);
+    });
+  });
+
+  const stepTo = (n) => { state.nights = n; render(true); };
+  minus.addEventListener('click', () => { stepTo(state.nights - 1); if (minus.disabled) nInput.focus(); });
+  plus.addEventListener('click', () => { stepTo(state.nights + 1); if (plus.disabled) nInput.focus(); });
+  nInput.addEventListener('change', () => {
+    const v = Math.round(Number(nInput.value));
+    stepTo(Number.isFinite(v) ? v : 1);
+  });
+  bfast.addEventListener('change', () => { state.breakfast = bfast.checked; render(true); });
+
+  render(false);
+})();
+</script>
+</body>
+</html>

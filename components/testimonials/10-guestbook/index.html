@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guestbook testimonials for The Larch Inn</title>
+<meta name="description" content="A testimonial section for a country inn: an open guestbook drawn in CSS, with handwritten sample entries, page turns and a form to sign it for the visit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600&family=Homemade+Apple&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · testimonials · custom · component scope · signature: the inn's own guestbook lying open on green leather, handwritten entries, a ribbon marker, and a page that really turns */
+/* Hallmark · pre-emit critique: P4 H4 E5 S4 R5 V5 · weakest: S, handwriting is slow to read; entries stay short, the script is set large with generous leading, and names and towns repeat in the Garamond UI face */
+:root {
+  --gb-desk: oklch(25% 0.045 155);
+  --gb-cover: oklch(35% 0.06 152);
+  --gb-cover-edge: oklch(29% 0.05 152);
+  --gb-on-cover: oklch(95% 0.015 140);
+  --gb-on-cover-muted: oklch(85% 0.03 140);
+  --gb-stitch: oklch(62% 0.05 145);
+  --gb-paper: oklch(98.6% 0.004 240);
+  --gb-paper-shade: oklch(90.5% 0.01 240);
+  --gb-paper-edge: oklch(84% 0.012 240);
+  --gb-ink: oklch(35% 0.06 55);
+  --gb-ink-soft: oklch(45% 0.045 55);
+  --gb-ribbon: oklch(44% 0.13 25);
+  --gb-shadow: oklch(15% 0.03 155 / 0.45);
+  --gb-shade: oklch(30% 0.03 55 / 0.3);
+  --gb-error: oklch(84% 0.09 40);
+  --gb-font-hand: "Homemade Apple", "Segoe Script", cursive;
+  --gb-font-ui: "EB Garamond", Garamond, Georgia, serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--gb-desk);
+  color: var(--gb-on-cover);
+  font-family: var(--gb-font-ui);
+  -webkit-font-smoothing: antialiased;
+}
+
+.gb {
+  padding: 64px 24px 96px;
+  background: var(--gb-desk);
+  color: var(--gb-on-cover);
+  font-family: var(--gb-font-ui);
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+.gb *, .gb *::before, .gb *::after { box-sizing: border-box; }
+.gb :where(h2, h3, p, figure, blockquote) { margin: 0; }
+.gb :where(h2, h3) { text-wrap: balance; }
+.gb :focus-visible { outline: 3px solid var(--gb-on-cover); outline-offset: 3px; }
+
+.gb-wrap {
+  max-width: 1240px;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  grid-template-areas: "head reader" "form reader";
+  grid-template-rows: auto 1fr;
+  gap: 40px 64px;
+  align-items: start;
+}
+.gb-head { grid-area: head; container-type: inline-size; }
+.gb-reader { grid-area: reader; min-width: 0; }
+.gb-form { grid-area: form; }
+
+.gb-title {
+  font-size: min(clamp(2.25rem, 1.6rem + 2.2vw, 3.5rem), 15cqi);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+.gb-lede { margin-top: 16px; max-width: 34ch; color: var(--gb-on-cover-muted); font-size: 1.1875rem; }
+.gb-sample { margin-top: 16px; max-width: 38ch; color: var(--gb-on-cover-muted); font-size: 1rem; }
+
+/* The book */
+.gb-book {
+  position: relative;
+  padding: 12px 12px 24px;
+  border-radius: 14px;
+  background: var(--gb-cover);
+  box-shadow: 0 24px 48px -16px var(--gb-shadow), inset 0 -6px 0 var(--gb-cover-edge);
+}
+.gb-book::before {
+  content: "";
+  position: absolute;
+  inset: 6px 6px 12px;
+  border: 1px dashed var(--gb-stitch);
+  border-radius: 10px;
+  pointer-events: none;
+}
+.gb-book:focus-visible { outline-offset: 4px; }
+.gb-pages { position: relative; display: grid; gap: 24px; perspective: 2600px; }
+.gb[data-js] .gb-pages { gap: 0; }
+
+.gb-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.gb[data-js] .gb-spread { grid-area: 1 / 1; visibility: hidden; }
+.gb[data-js] .gb-spread.is-active { visibility: visible; }
+.gb-spread.is-entering { animation: gb-fade 260ms ease both; }
+.gb-spread.is-entering.is-back { animation-name: gb-fade-back; }
+
+.gb-page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 32px 32px 56px;
+  background: var(--gb-paper);
+  color: var(--gb-ink);
+  box-shadow: 0 2px 0 var(--gb-paper-shade), 0 4px 0 var(--gb-paper-edge);
+}
+.gb-left {
+  border-radius: 6px 0 0 6px;
+  background-image: linear-gradient(to left, var(--gb-paper-shade), var(--gb-paper) 48px);
+}
+.gb-right {
+  border-radius: 0 6px 6px 0;
+  background-image: linear-gradient(to right, var(--gb-paper-shade), var(--gb-paper) 48px);
+}
+.gb-folio {
+  position: absolute;
+  bottom: 20px;
+  color: var(--gb-ink-soft);
+  font-size: 0.9375rem;
+  font-variant-numeric: oldstyle-nums;
+}
+.gb-left .gb-folio { left: 32px; }
+.gb-right .gb-folio { right: 32px; }
+
+.gb-entry { display: grid; gap: 8px; }
+.gb-date { color: var(--gb-ink-soft); font-size: 0.9375rem; }
+.gb-entry blockquote p {
+  font-family: var(--gb-font-hand);
+  font-size: 0.96rem;
+  line-height: 2.05;
+  overflow-wrap: break-word;
+}
+.gb-entry figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.gb-name { font-family: var(--gb-font-hand); font-size: 0.875rem; line-height: 1.9; }
+.gb-town { color: var(--gb-ink-soft); font-size: 0.9375rem; }
+
+.gb-sprig { width: 88px; height: 64px; margin-top: auto; align-self: flex-end; color: var(--gb-ink-soft); }
+
+.gb-yours { display: grid; gap: 8px; }
+.gb:not([data-js]) .gb-yours { display: none; }
+.gb-yours[hidden], .gb-error[hidden] { display: none; }
+.gb-space {
+  padding: 16px 0;
+  border-top: 1px dashed var(--gb-paper-edge);
+  border-bottom: 1px dashed var(--gb-paper-edge);
+  color: var(--gb-ink-soft);
+  font-size: 0.9375rem;
+}
+.gb-yours.is-new { animation: gb-ink 700ms ease both; }
+
+.gb-ribbon {
+  position: absolute;
+  z-index: 2;
+  top: -6px;
+  left: calc(50% - 7px);
+  width: 14px;
+  height: calc(100% + 40px);
+  background: var(--gb-ribbon);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 12px), 0 100%);
+  pointer-events: none;
+}
+
+/* Turning leaf, built by the script from clones of the pages */
+.gb-stay, .gb-leaf { position: absolute; top: 0; bottom: 0; width: 50%; }
+.gb-stay { z-index: 1; }
+.gb-leaf { z-index: 3; transform-style: preserve-3d; }
+.gb-stay.is-left, .gb-leaf.is-left { left: 0; }
+.gb-stay.is-right, .gb-leaf.is-right { left: 50%; }
+.gb-leaf.is-right { transform-origin: left center; }
+.gb-leaf.is-left { transform-origin: right center; }
+.gb-face { position: absolute; inset: 0; backface-visibility: hidden; }
+.gb-back { transform: rotateY(180deg); }
+.gb-face-shade { position: absolute; inset: 0; background: var(--gb-shade); opacity: 0; pointer-events: none; }
+
+.gb-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 48px;
+}
+.gb:not([data-js]) .gb-controls { display: none; }
+.gb-count { color: var(--gb-on-cover-muted); font-size: 1.0625rem; font-variant-numeric: lining-nums; text-align: center; }
+
+.gb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 20px;
+  border: 1px solid var(--gb-on-cover-muted);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--gb-on-cover);
+  font: 500 1.0625rem/1 var(--gb-font-ui);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.gb-btn:hover { background: var(--gb-cover); }
+.gb-btn:active { transform: translateY(1px); }
+.gb-btn:disabled { border-color: var(--gb-cover); color: var(--gb-on-cover-muted); background: transparent; cursor: not-allowed; opacity: 0.6; }
+.gb-btn:disabled:active { transform: none; }
+
+/* Form */
+.gb-form { display: grid; gap: 16px; max-width: 520px; padding-top: 32px; border-top: 1px solid var(--gb-cover); }
+.gb:not([data-js]) .gb-form { display: none; }
+.gb-form h3 { font-size: 1.625rem; font-weight: 500; line-height: 1.15; }
+.gb-form-note { color: var(--gb-on-cover-muted); font-size: 1rem; }
+.gb-field { display: grid; gap: 8px; font-size: 1.0625rem; }
+.gb-opt { color: var(--gb-on-cover-muted); }
+.gb-field input, .gb-field textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 16px;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: var(--gb-paper);
+  color: var(--gb-ink);
+  font: 400 1.0625rem/1.4 var(--gb-font-ui);
+}
+.gb-field textarea { resize: vertical; min-height: 96px; }
+.gb-field input:hover, .gb-field textarea:hover { border-color: var(--gb-paper-edge); }
+.gb-field input:focus-visible, .gb-field textarea:focus-visible { outline: 3px solid var(--gb-on-cover); outline-offset: 2px; }
+.gb-field [aria-invalid="true"] { border-color: var(--gb-error); }
+.gb-error { color: var(--gb-error); font-size: 1rem; }
+.gb-submit {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--gb-paper);
+  color: var(--gb-desk);
+  font: 600 1.0625rem/1 var(--gb-font-ui);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.gb-submit:hover { background: var(--gb-on-cover-muted); }
+.gb-submit:active { transform: translateY(1px); }
+.gb-submit:focus-visible { outline-offset: 3px; }
+.gb-status { min-height: 1.5em; color: var(--gb-on-cover); font-size: 1rem; }
+
+.gb-sr {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+@keyframes gb-fade { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: none; } }
+@keyframes gb-fade-back { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: none; } }
+@keyframes gb-ink { from { opacity: 0; } to { opacity: 1; } }
+
+@media (max-width: 1023px) {
+  .gb-wrap {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "head" "reader" "form";
+    grid-template-rows: auto;
+  }
+  .gb-title { font-size: min(clamp(2.25rem, 1.6rem + 2.2vw, 3.5rem), 10cqi); }
+  .gb-lede, .gb-sample { max-width: 52ch; }
+  .gb-form { border-top: 0; padding-top: 0; }
+}
+@media (max-width: 719px) {
+  .gb { padding: 48px 16px 64px; }
+  .gb-title { font-size: min(clamp(2.25rem, 1.6rem + 2.2vw, 3.5rem), 13cqi); }
+  .gb-book { padding: 8px 8px 20px; }
+  .gb-spread { grid-template-columns: minmax(0, 1fr); }
+  .gb-page { padding: 24px 20px 52px; gap: 24px; }
+  .gb-left {
+    border-radius: 6px 6px 0 0;
+    background-image: linear-gradient(to top, var(--gb-paper-shade), var(--gb-paper) 32px);
+  }
+  .gb-right {
+    border-radius: 0 0 6px 6px;
+    background-image: linear-gradient(to bottom, var(--gb-paper-shade), var(--gb-paper) 32px);
+  }
+  .gb-left .gb-folio { left: 20px; }
+  .gb-right .gb-folio { right: 20px; }
+  .gb-ribbon { left: auto; right: 13px; width: 12px; }
+  .gb-controls { gap: 8px; }
+  .gb-btn { padding: 0 16px; }
+  .gb-count { font-size: 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gb-spread.is-entering, .gb-spread.is-entering.is-back { animation: gb-ink 200ms ease both; }
+  .gb-yours.is-new { animation: none; }
+  .gb-btn:active, .gb-submit:active { transform: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="gb" aria-labelledby="gb-title">
+    <div class="gb-wrap">
+      <div class="gb-head">
+        <h2 class="gb-title" id="gb-title">What guests wrote on their way out</h2>
+        <p class="gb-lede">The book on the hall table at The Larch Inn. Turn the pages, then add a line of your own.</p>
+        <p class="gb-sample">Sample entries for a fictional inn.</p>
+      </div>
+
+      <div class="gb-reader" data-gb-reader>
+        <div class="gb-book" role="region" aria-label="Guestbook, use the arrow keys to turn the pages" data-gb-book>
+          <div class="gb-pages" data-gb-pages>
+
+            <div class="gb-spread is-active" role="group" aria-label="Pages 1 and 2 of 6" data-gb-spread>
+              <div class="gb-page gb-left">
+                <figure class="gb-entry">
+                  <p class="gb-date">3 March</p>
+                  <blockquote><p>Came for one night to break the drive north and stayed three. The fire in the snug was lit before we’d even thought to ask.</p></blockquote>
+                  <figcaption><span class="gb-name">Hattie and Joel Brennan</span><span class="gb-town">Wexley Green</span></figcaption>
+                </figure>
+                <figure class="gb-entry">
+                  <p class="gb-date">9 March</p>
+                  <blockquote><p>Muddy boots, muddy dog, and nobody blinked. Biscuit has decided the hearth rug is his now.</p></blockquote>
+                  <figcaption><span class="gb-name">Tomasz Wilde</span><span class="gb-town">Fennick</span></figcaption>
+                </figure>
+                <p class="gb-folio">1</p>
+              </div>
+              <div class="gb-page gb-right">
+                <figure class="gb-entry">
+                  <p class="gb-date">21 March</p>
+                  <blockquote><p>We got engaged on the hill behind the inn and came back soaked through. Maren found us towels and something fizzy.</p></blockquote>
+                  <figcaption><span class="gb-name">Priya Castellane and Owen Hale</span><span class="gb-town">Brightwater</span></figcaption>
+                </figure>
+                <figure class="gb-entry">
+                  <p class="gb-date">2 April</p>
+                  <blockquote><p>Best kipper I’ve had since my grandmother’s kitchen. I asked for the recipe and was told, very kindly, no.</p></blockquote>
+                  <figcaption><span class="gb-name">Gordon Ashworth-Reid</span><span class="gb-town">Little Selby</span></figcaption>
+                </figure>
+                <p class="gb-folio">2</p>
+              </div>
+            </div>
+
+            <div class="gb-spread" role="group" aria-label="Pages 3 and 4 of 6" data-gb-spread>
+              <div class="gb-page gb-left">
+                <figure class="gb-entry">
+                  <p class="gb-date">18 April</p>
+                  <blockquote><p>Quiet room at the back, exactly as promised. I wrote the last chapter of my thesis in the window seat.</p></blockquote>
+                  <figcaption><span class="gb-name">Ines Halloran</span><span class="gb-town">Carrow</span></figcaption>
+                </figure>
+                <figure class="gb-entry">
+                  <p class="gb-date">30 April</p>
+                  <blockquote><p>The children want to know if the owl in the barn is on staff. If so, please give him a raise.</p></blockquote>
+                  <figcaption><span class="gb-name">Thandi Mbeki-Strand</span><span class="gb-town">Oldmere</span></figcaption>
+                </figure>
+                <p class="gb-folio">3</p>
+              </div>
+              <div class="gb-page gb-right">
+                <figure class="gb-entry">
+                  <p class="gb-date">11 May</p>
+                  <blockquote><p>My late husband and I stayed here years ago. The beams are the same, and so is the welcome. I cried a little, the good kind.</p></blockquote>
+                  <figcaption><span class="gb-name">Margaret Penhallow</span><span class="gb-town">Tresk Bay</span></figcaption>
+                </figure>
+                <svg class="gb-sprig" viewBox="0 0 88 64" aria-hidden="true" focusable="false"><path d="M6 58C26 48 46 34 82 6M24 49c-2-8 1-15 8-19M24 49c8 2 15-1 19-7M40 38c-1-8 3-14 10-17M40 38c8 1 14-3 17-9M56 26c0-7 4-12 11-14M56 26c7 0 12-4 14-10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                <p class="gb-folio">4</p>
+              </div>
+            </div>
+
+            <div class="gb-spread" role="group" aria-label="Pages 5 and 6 of 6" data-gb-spread>
+              <div class="gb-page gb-left">
+                <figure class="gb-entry">
+                  <p class="gb-date">24 May</p>
+                  <blockquote><p>Walked the ridge path in the rain and came back to a pot of tea and dry socks warming on the radiator. Small kindness, big difference.</p></blockquote>
+                  <figcaption><span class="gb-name">Femi Adeyemi-Clark</span><span class="gb-town">Hollins Cross</span></figcaption>
+                </figure>
+                <figure class="gb-entry">
+                  <p class="gb-date">6 June</p>
+                  <blockquote><p>Three generations, one long table, and not a single phone out. That alone was worth the trip.</p></blockquote>
+                  <figcaption><span class="gb-name">Rosa Delacourt</span><span class="gb-town">Ashgrove</span></figcaption>
+                </figure>
+                <p class="gb-folio">5</p>
+              </div>
+              <div class="gb-page gb-right">
+                <figure class="gb-entry">
+                  <p class="gb-date">15 June</p>
+                  <blockquote><p>Left a piece of my heart under the doormat. Also my reading glasses. Please post the glasses.</p></blockquote>
+                  <figcaption><span class="gb-name">Bernard Okafor-Lyle</span><span class="gb-town">Stennet</span></figcaption>
+                </figure>
+                <div class="gb-yours" data-gb-yours>
+                  <p class="gb-space">This space is kept for your entry.</p>
+                </div>
+                <p class="gb-folio">6</p>
+              </div>
+            </div>
+
+          </div>
+          <span class="gb-ribbon" aria-hidden="true"></span>
+        </div>
+
+        <div class="gb-controls">
+          <button class="gb-btn" type="button" data-gb-prev>Turn back</button>
+          <p class="gb-count" data-gb-count>Pages 1 and 2 of 6</p>
+          <button class="gb-btn" type="button" data-gb-next>Turn the page</button>
+        </div>
+        <p class="gb-sr" aria-live="polite" data-gb-live></p>
+      </div>
+
+      <form class="gb-form" action="#" novalidate data-gb-form>
+        <h3>Sign the guestbook</h3>
+        <p class="gb-form-note">Your entry joins page 6 for this visit only. Nothing is sent anywhere.</p>
+        <label class="gb-field">Your name
+          <input type="text" name="name" maxlength="40" autocomplete="name" aria-describedby="gb-error">
+        </label>
+        <label class="gb-field"><span>Where you’re from <span class="gb-opt">(optional)</span></span>
+          <input type="text" name="town" maxlength="40" autocomplete="address-level2">
+        </label>
+        <label class="gb-field">A line for the book
+          <textarea name="note" rows="3" maxlength="180" aria-describedby="gb-error"></textarea>
+        </label>
+        <p class="gb-error" id="gb-error" hidden></p>
+        <button class="gb-submit" type="submit">Sign the book</button>
+        <p class="gb-status" role="status" data-gb-status></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const root = document.querySelector('.gb');
+  if (!root) return;
+  const spreads = Array.from(root.querySelectorAll('[data-gb-spread]'));
+  const pagesEl = root.querySelector('[data-gb-pages]');
+  const reader = root.querySelector('[data-gb-reader]');
+  const book = root.querySelector('[data-gb-book]');
+  const prevBtn = root.querySelector('[data-gb-prev]');
+  const nextBtn = root.querySelector('[data-gb-next]');
+  const count = root.querySelector('[data-gb-count]');
+  const live = root.querySelector('[data-gb-live]');
+  const form = root.querySelector('[data-gb-form]');
+  const yours = root.querySelector('[data-gb-yours]');
+  if (!spreads.length || !pagesEl) return;
+
+  root.setAttribute('data-js', '');
+  book.tabIndex = 0;
+
+  const wide = window.matchMedia('(min-width: 720px)');
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const total = spreads.length * 2;
+  let current = 0;
+  let busy = false;
+
+  const label = (i) => 'Pages ' + (i * 2 + 1) + ' and ' + (i * 2 + 2) + ' of ' + total;
+
+  const setActive = (i) => {
+    current = i;
+    spreads.forEach((s, j) => s.classList.toggle('is-active', j === i));
+    count.textContent = label(i);
+    prevBtn.disabled = i === 0;
+    nextBtn.disabled = i === spreads.length - 1;
+  };
+
+  const announce = () => { live.textContent = label(current); };
+
+  const copyPage = (page) => {
+    const copy = page.cloneNode(true);
+    copy.querySelectorAll('[id]').forEach((el) => el.removeAttribute('id'));
+    return copy;
+  };
+  const pageOf = (i, side) => spreads[i].querySelector(side === 'left' ? '.gb-left' : '.gb-right');
+
+  const fadeTo = (to, back) => {
+    setActive(to);
+    const s = spreads[to];
+    s.classList.remove('is-entering', 'is-back');
+    void s.offsetWidth;
+    s.classList.add('is-entering');
+    if (back) s.classList.add('is-back');
+    s.addEventListener('animationend', () => s.classList.remove('is-entering', 'is-back'), { once: true });
+  };
+
+  const turnTo = (to) => {
+    if (busy || to === current || to < 0 || to >= spreads.length) return;
+    const from = current;
+    const forward = to > from;
+    if (!wide.matches || still.matches || typeof Element.prototype.animate !== 'function') {
+      fadeTo(to, !forward);
+      announce();
+      return;
+    }
+    busy = true;
+    const stay = copyPage(pageOf(from, forward ? 'left' : 'right'));
+    stay.classList.add('gb-stay', forward ? 'is-left' : 'is-right');
+    stay.setAttribute('aria-hidden', 'true');
+
+    const leaf = document.createElement('div');
+    leaf.className = 'gb-leaf ' + (forward ? 'is-right' : 'is-left');
+    leaf.setAttribute('aria-hidden', 'true');
+    const front = copyPage(pageOf(from, forward ? 'right' : 'left'));
+    const back = copyPage(pageOf(to, forward ? 'left' : 'right'));
+    front.classList.add('gb-face');
+    back.classList.add('gb-face', 'gb-back');
+    const shadeFront = document.createElement('span');
+    const shadeBack = document.createElement('span');
+    shadeFront.className = shadeBack.className = 'gb-face-shade';
+    front.append(shadeFront);
+    back.append(shadeBack);
+    leaf.append(front, back);
+    pagesEl.append(stay, leaf);
+
+    setActive(to);
+    const timing = { duration: 900, easing: 'cubic-bezier(0.45, 0.05, 0.25, 1)', fill: 'both' };
+    const turn = leaf.animate([
+      { transform: 'rotateY(0deg)' },
+      { transform: 'rotateY(' + (forward ? -180 : 180) + 'deg)' },
+    ], timing);
+    shadeFront.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450, easing: 'ease-in', fill: 'both' });
+    shadeBack.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 450, delay: 450, easing: 'ease-out', fill: 'both' });
+    const done = () => {
+      stay.remove();
+      leaf.remove();
+      busy = false;
+      announce();
+    };
+    turn.addEventListener('finish', done);
+    turn.addEventListener('cancel', done);
+  };
+
+  prevBtn.addEventListener('click', () => turnTo(current - 1));
+  nextBtn.addEventListener('click', () => turnTo(current + 1));
+  reader.addEventListener('keydown', (e) => {
+    const map = { ArrowRight: current + 1, ArrowLeft: current - 1, Home: 0, End: spreads.length - 1 };
+    if (!(e.key in map)) return;
+    e.preventDefault();
+    turnTo(map[e.key]);
+  });
+
+  // Sign the guestbook: kept in this page only, never sent.
+  const nameIn = form.elements.namedItem('name');
+  const townIn = form.elements.namedItem('town');
+  const noteIn = form.elements.namedItem('note');
+  const errorEl = form.querySelector('.gb-error');
+  const status = form.querySelector('[data-gb-status]');
+  const dateFmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long' });
+
+  const make = (tag, cls, text) => {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (text) el.textContent = text;
+    return el;
+  };
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = nameIn.value.trim();
+    const town = townIn.value.trim();
+    const note = noteIn.value.trim();
+    nameIn.setAttribute('aria-invalid', name ? 'false' : 'true');
+    noteIn.setAttribute('aria-invalid', note ? 'false' : 'true');
+    if (!name || !note) {
+      errorEl.textContent = !name && !note ? 'Add your name and a line for the book.' : !name ? 'Add your name so the inn knows who wrote it.' : 'Add a line for the book.';
+      errorEl.hidden = false;
+      status.textContent = '';
+      (!name ? nameIn : noteIn).focus();
+      return;
+    }
+    errorEl.hidden = true;
+    errorEl.textContent = '';
+
+    const fig = make('figure', 'gb-entry');
+    const quote = make('blockquote');
+    quote.append(make('p', '', note));
+    const cap = make('figcaption');
+    cap.append(make('span', 'gb-name', name));
+    if (town) cap.append(make('span', 'gb-town', town));
+    fig.append(make('p', 'gb-date', dateFmt.format(new Date())), quote, cap);
+    yours.replaceChildren(fig);
+    yours.classList.remove('is-new');
+    void yours.offsetWidth;
+    yours.classList.add('is-new');
+
+    status.textContent = 'Added to page 6 for this visit only. Demo: nothing was sent.';
+    if (current !== spreads.length - 1) turnTo(spreads.length - 1);
+  });
+
+  setActive(0);
+})();
+</script>
+</body>
+</html>

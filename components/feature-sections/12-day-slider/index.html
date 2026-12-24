@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day Slider features for Thaw</title>
+<meta name="description" content="Drag through a winter day and see what a smart thermostat does, and why, at every minute.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@400;600;800&amp;display=swap" rel="stylesheet">
+<style>
+/* Hallmark · features · custom · component scope · signature: the whole section warms from blue to orange with the house */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: none stands out; the curve is drawn from the same numbers as the reading, so they cannot disagree */
+:root {
+  --dy-cold: oklch(84% 0.065 235);
+  --dy-hot: oklch(76% 0.165 52);
+  --dy-bg: oklch(76% 0.165 52);
+  --dy-ink: oklch(18% 0.025 40);
+  --dy-focus: var(--dy-ink);
+  --dy-font: "Afacad Flux", "Segoe UI", system-ui, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body { background: var(--dy-bg); color: var(--dy-ink); font-family: var(--dy-font); -webkit-font-smoothing: antialiased; }
+
+.dy { box-sizing: border-box; min-height: min(100svh, 900px); background: var(--dy-bg); color: var(--dy-ink); font-family: var(--dy-font); font-size: 1.0625rem; line-height: 1.45; }
+.dy *, .dy *::before, .dy *::after { box-sizing: border-box; }
+.dy :where(h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote, fieldset, legend, pre) { margin: 0; padding: 0; border: 0; min-width: 0; }
+.dy :where(h1, h2, h3) { text-wrap: balance; }
+.dy :where(p, li) { text-wrap: pretty; }
+.dy [hidden] { display: none; }
+.dy :focus-visible { outline: 3px solid var(--dy-focus); outline-offset: 3px; }
+.dy :is(button, summary):active { translate: 0 1px; }
+.dy button:disabled { cursor: default; translate: none; }
+
+.dy { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; background: color-mix(in oklab, var(--dy-cold), var(--dy-hot) calc(var(--heat, 1) * 100%)); }
+.dy-title, .dy-now { padding-inline: max(40px, calc((100vi - 1640px) / 2)); }
+.dy-title { max-width: none; padding-top: 32px; font-size: clamp(2rem, 1rem + 2.1vw, 3.25rem); font-weight: 600; line-height: 1.02; letter-spacing: -0.03em; }
+.dy-title span { display: block; }
+.dy-now { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; align-self: center; gap: 24px 56px; }
+.dy-temp { min-width: 2.2em; font-size: clamp(9rem, 1rem + 22vw, 25rem); font-weight: 800; line-height: 0.74; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dy-say { max-width: 23em; min-height: 7.8em; font-size: clamp(1.25rem, 1rem + 0.75vw, 1.75rem); line-height: 1.25; }
+.dy-time { font-size: 1.6em; font-weight: 600; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+
+.dy-day { position: relative; margin-top: 24px; overflow-x: clip; }
+.dy-curve { position: relative; height: clamp(110px, 19vh, 170px); }
+.dy-curve svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.dy-mark { position: absolute; left: 0; right: 0; top: -16px; bottom: 0; transform: translateX(calc(var(--at, 0.8) * 100%)); pointer-events: none; }
+.dy-mark::before { content: ""; position: absolute; left: -2px; top: 0; bottom: 0; width: 4px; background: var(--dy-ink); }
+.dy-mark::after { content: ""; position: absolute; left: -12px; top: -8px; width: 24px; height: 24px; border-radius: 50%; background: var(--dy-ink); }
+.dy-range { position: absolute; inset: -24px 0 0; width: 100%; height: calc(100% + 24px); margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.dy-range:focus-visible ~ .dy-mark::after { outline: 3px solid var(--dy-focus); outline-offset: 4px; }
+.dy-hours { position: relative; height: 56px; margin-top: -1px; background: var(--dy-ink); color: color-mix(in oklab, var(--dy-cold), var(--dy-hot) calc(var(--heat, 1) * 100%)); }
+.dy-hours button { position: absolute; left: calc(var(--h) / 24 * 100%); top: 4px; min-width: 52px; min-height: 48px; padding: 0; transform: translateX(-50%); border: 0; background: transparent; color: inherit; font: 600 1.0625rem/1 var(--dy-font); white-space: nowrap; cursor: pointer; }
+.dy-hours button:hover { text-decoration: underline; text-underline-offset: 5px; }
+.dy-hours button[aria-pressed="true"] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 7px; }
+.dy-hours button:focus-visible { outline-color: currentColor; outline-offset: -4px; }
+.dy-foot { margin-top: -1px; padding: 1px 40px 12px; background: var(--dy-ink); color: var(--dy-cold); color: color-mix(in oklab, var(--dy-cold), var(--dy-hot) calc(var(--heat, 1) * 100%)); font-size: 0.875rem; text-align: center; }
+
+@media (max-width: 799px) {
+  .dy-title, .dy-now { padding-inline: 20px; }
+  .dy-now { grid-template-columns: minmax(0, 1fr); align-self: end; padding-top: 32px; }
+  .dy-temp { font-size: clamp(7.75rem, 40vw, 18rem); }
+  .dy-say { min-height: 9.6em; }
+  .dy-hours button { min-width: 48px; font-size: 1rem; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="dy" aria-labelledby="dy-title">
+    <h2 class="dy-title" id="dy-title"><span>Warm when you are home.</span> <span>Quiet when you are not.</span></h2>
+    <div class="dy-now">
+      <p class="dy-temp" data-temp>20.5°</p>
+      <div class="dy-say" aria-live="polite">
+        <p class="dy-time" data-time>19:00</p>
+        <p data-text>Everyone is in. It holds one steady temperature instead of rushing up and down.</p>
+      </div>
+    </div>
+    <div class="dy-day">
+      <div class="dy-curve">
+        <svg viewBox="0 0 1440 100" preserveAspectRatio="none" fill="currentColor" aria-hidden="true"><path data-curve d="M0 100V88H360L420 34H510L600 74H960L1050 25H1320L1410 88H1440V100Z"/></svg>
+        <input class="dy-range" type="range" min="0" max="1440" step="10" value="1140" aria-label="Time of day" data-range>
+        <div class="dy-mark"></div>
+      </div>
+      <div class="dy-hours" role="group" aria-label="Jump to">
+        <button type="button" data-go="180" style="--h:3">3:00</button>
+        <button type="button" data-go="420" style="--h:7">7:00</button>
+        <button type="button" data-go="720" style="--h:12">12:00</button>
+        <button type="button" data-go="1020" style="--h:17">17:00</button>
+        <button type="button" data-go="1320" style="--h:22">22:00</button>
+      </div>
+      <p class="dy-foot">A sample day in a fictional home.</p>
+    </div>
+  </section>
+</main>
+<script>
+(() => {
+  const root = document.querySelector('.dy');
+  const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
+  root.dataset.js = '';
+
+  // Minutes after midnight and degrees. The curve, the reading and the colour all come from these.
+  const DAY = [[0, 16], [360, 16], [420, 20], [510, 20], [600, 17], [960, 17], [1050, 20.5], [1320, 20.5], [1410, 16], [1440, 16]];
+  const SAY = [
+    [0, 'You are asleep. It lets the house cool slowly and listens for frost.'],
+    [360, 'The alarm is set for seven, so it starts now. It has learned that your house takes an hour.'],
+    [420, 'You are up. The kitchen and the bathroom are warm, and the spare room is not.'],
+    [510, 'The last phone has left the house. It turns down by itself.'],
+    [960, 'Someone is twenty minutes away. The rooms you use first start to warm.'],
+    [1050, 'Everyone is in. It holds one steady temperature instead of rushing up and down.'],
+    [1320, 'Lights are going out. It stops heating early and uses the warmth already in the walls.'],
+  ];
+  const range = $('[data-range]'), low = Math.min(...DAY.map((d) => d[1])), high = Math.max(...DAY.map((d) => d[1]));
+  const clock = (m) => `${Math.floor(m / 60) % 24}:${String(m % 60).padStart(2, '0')}`;
+
+  function warmth(m) {
+    const i = Math.max(1, DAY.findIndex((d) => d[0] >= m)), [a, from] = DAY[i - 1], [b, to] = DAY[i];
+    return from + ((to - from) * (m - a)) / (b - a);
+  }
+  let line = -1;
+  function show() {
+    const m = Number(range.value), t = warmth(m), time = clock(m), now = SAY.findLastIndex((s) => s[0] <= m);
+    root.style.setProperty('--heat', ((t - low) / (high - low)).toFixed(3));
+    root.style.setProperty('--at', m / 1440);
+    $('[data-temp]').textContent = `${t.toFixed(1)}°`;
+    $('[data-time]').textContent = time;
+    range.setAttribute('aria-valuetext', `${time}, ${t.toFixed(1)} degrees`);
+    if (now !== line) { line = now; $('[data-text]').textContent = SAY[now][1]; }
+    $$('[data-go]').forEach((b) => b.setAttribute('aria-pressed', Number(b.dataset.go) === m));
+  }
+  $('[data-curve]').setAttribute('d', `M0 100${DAY.map(([m, t]) => `L${m} ${(88 - ((t - low) / (high - low)) * 66).toFixed(1)}`).join('')}V100Z`);
+  range.addEventListener('input', show);
+  $$('[data-go]').forEach((b) => b.addEventListener('click', () => { range.value = b.dataset.go; show(); }));
+  show();
+})();
+</script>
+</body>
+</html>

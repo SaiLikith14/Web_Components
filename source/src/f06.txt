@@ -1,0 +1,96 @@
+=== meta
+{ dir: 'feature-sections/06-sticky-walkthrough', p: 'sw', title: 'Sticky Walkthrough', brand: 'Wayside', style: 'Scroll story with pinned photos', diff: 'medium', genre: 'playful',
+  summary: 'Scroll through a day in a camper van while each new photo slides over the last one.',
+  interaction: 'Scroll, or press Drive, Cook, Brew or Sleep to jump to that part of the day.',
+  fonts: ['Caprasimo', 'Asap:wght@400;500;600'],
+  sig: 'full-height photos that pile up like slides while the words move past',
+  min: '100svh',
+  crit: 'P5 H5 E4 S5 R5 V5 · weakest: E, pinned photos are a known pattern; here it is pure layout with no scroll code to break',
+  live: 'Four sentences and four links · every link always leads somewhere, so nothing is ever switched off',
+  doc: {
+    what: 'Build a feature section for Wayside, a fictional camper van rental. Four things the van does are told as one day: drive, cook, brew, sleep. The words scroll past on the left while full-height photos pile up on the right, each sliding over the one before. It should feel like leafing through holiday slides.',
+    comp: 'Two halves. The left half has four blocks of text, each as tall as the screen; the first one also holds the headline. The right half holds four photos, each as tall as the screen and pinned to the top as you scroll. A row of four links is pinned over the bottom of the photos. This section is taller than the screen on purpose. On phones each photo sits above its own text in a 4:5 frame, and the links are left out.',
+    art: 'Deep forest green with buttery yellow text. Caprasimo, a soft and heavy serif from the age of the van, for the headline and the four words, and Asap for the sentences. Photos have no frames, corners or captions. The links are a solid yellow strip with green text.',
+    inter: 'The pinning is plain CSS: every photo starts in its own row and reaches to the end of the grid, with position sticky. A small observer marks which part is on screen, so the matching link is filled in. Pressing a link scrolls to that part.',
+    acc: 'The reading order is photo, then its text, for each part. The links are real anchors in a labelled nav, with aria-current on the active one. Smooth scrolling is only used when motion is welcome. With scripting off, the pinning and the links still work.',
+    content: 'Headline: "One key. Four rooms." Parts: "Drive", "Cook", "Brew", "Sleep", each with two short sentences about the van. The company is fictional and the photos show different vans, so replace them with photos of the real one.',
+    accept: ['Each photo is fully covered by the next one, never half.', 'The active link matches the text on screen.', 'Pressing a link lands with its text in view.', 'The section works with scripting off.', 'On a phone every photo is next to its own text.'] } }
+=== css
+:root {
+  --sw-bg: oklch(29% 0.055 155);
+  --sw-ink: oklch(91% 0.105 95);
+  --sw-over: oklch(97% 0.05 98);
+  --sw-focus: var(--sw-ink);
+  --sw-font: "Asap", "Segoe UI", system-ui, sans-serif;
+  --sw-font-display: "Caprasimo", Georgia, serif;
+}
+@media (prefers-reduced-motion: no-preference) { html:has(.sw) { scroll-behavior: smooth; } }
+
+/* The rows are named here so that -1 means the end of the fourth one. */
+.sw { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(4, auto); }
+.sw-pic { grid-column: 2; grid-row: var(--n) / -1; position: sticky; top: 0; align-self: start; height: 100svh; background: var(--sw-bg); }
+.sw-pic img { width: 100%; height: 100%; object-fit: cover; }
+.sw-step { grid-column: 1; grid-row: var(--n); display: flex; flex-direction: column; justify-content: center; min-height: 100svh; padding: 48px 48px 48px max(48px, calc((100vi - 1560px) / 2)); }
+.sw-step:has(.sw-title) { justify-content: space-between; }
+.sw-title { max-width: 8ch; font: 400 clamp(3rem, 0.6rem + 5vw, 6.5rem)/0.98 var(--sw-font-display); letter-spacing: -0.025em; overflow-wrap: break-word; }
+.sw-step h3 { font: 400 clamp(2.5rem, 1rem + 3vw, 4.5rem)/1 var(--sw-font-display); letter-spacing: -0.02em; }
+.sw-step p { max-width: 27ch; margin-top: 16px; font-size: clamp(1.25rem, 1rem + 0.6vw, 1.625rem); line-height: 1.36; }
+
+.sw-nav { grid-column: 2; grid-row: 1 / -1; position: sticky; bottom: 24px; z-index: 1; align-self: end; justify-self: center; display: flex; margin-bottom: 24px; background: var(--sw-ink); color: var(--sw-bg); }
+.sw-nav a { display: grid; place-items: center; min-width: 88px; min-height: 52px; padding: 0 20px; color: inherit; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.sw-nav a:hover { background: var(--sw-over); }
+.sw-nav a[aria-current] { background: var(--sw-bg); color: var(--sw-ink); outline: 2px solid var(--sw-ink); outline-offset: -2px; }
+.sw-nav a:focus-visible { outline: 3px solid var(--sw-bg); outline-offset: -8px; }
+.sw-nav a[aria-current]:focus-visible { outline-color: var(--sw-ink); }
+.sw-by { grid-column: 1; padding: 0 48px 24px max(48px, calc((100vi - 1560px) / 2)); font-size: 0.875rem; }
+.sw-by a { color: inherit; }
+
+@media (max-width: 799px) {
+  .sw { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .sw-pic, .sw-step, .sw-by { grid-column: 1; grid-row: auto; }
+  .sw-pic { position: static; height: auto; aspect-ratio: 5 / 4; }
+  .sw-nav { display: none; }
+  .sw-step { min-height: 0; padding: 28px 20px 48px; }
+  .sw-step:has(.sw-title) { display: contents; }
+  .sw-title { order: -2; padding: 40px 20px 28px; font-size: clamp(3rem, 15vw, 5.5rem); }
+  .sw-lead { order: -1; }
+  .sw-first { padding: 28px 20px 48px; }
+  .sw-by { padding: 0 20px 24px; }
+}
+=== html
+<section class="sw" aria-labelledby="sw-title">
+  <div class="sw-step" id="sw-drive" style="--n:1">
+    <h2 class="sw-title" id="sw-title">One key. Four rooms.</h2>
+    <div class="sw-first">
+      <h3>Drive</h3>
+      <p>It parks where a car parks and needs an ordinary licence. The bed stays made while you do it.</p>
+    </div>
+  </div>
+  <div class="sw-pic sw-lead" style="--n:1">{{img:f06-van:0:1500}}</div>
+  <div class="sw-pic" style="--n:2">{{img:f06-van:1:1500}}</div>
+  <div class="sw-step" id="sw-cook" style="--n:2">
+    <h3>Cook</h3>
+    <p>Slide the door back and the worktop is outside. Two rings, a deep sink and a drawer of sharp knives.</p>
+  </div>
+  <div class="sw-pic" style="--n:3">{{img:f06-van:2:1500}}</div>
+  <div class="sw-step" id="sw-brew" style="--n:3">
+    <h3>Brew</h3>
+    <p>There is a coffee pot, four enamel mugs and enough gas for two weeks of slow mornings.</p>
+  </div>
+  <div class="sw-pic" style="--n:4">{{img:f06-van:3:1500}}</div>
+  <div class="sw-step" id="sw-sleep" style="--n:4">
+    <h3>Sleep</h3>
+    <p>A real mattress, wool blankets and blackout blinds. Or leave the back doors open and skip the blinds.</p>
+  </div>
+  <nav class="sw-nav" aria-label="Parts of the day">
+    <a href="#sw-drive" aria-current="true">Drive</a><a href="#sw-cook">Cook</a><a href="#sw-brew">Brew</a><a href="#sw-sleep">Sleep</a>
+  </nav>
+  <p class="sw-by">{{credit:f06-van}}</p>
+</section>
+=== js
+const links = $$('.sw-nav a');
+const seen = new IntersectionObserver((all) => all.forEach((x) => {
+  if (!x.isIntersecting) return;
+  links.forEach((a) => (a.hash === '#' + x.target.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+}), { rootMargin: '-50% 0px -50% 0px' });
+$$('.sw-step').forEach((s) => seen.observe(s));

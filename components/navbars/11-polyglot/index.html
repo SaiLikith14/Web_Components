@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polyglot navbar for Kettle &amp; Co</title>
+<meta name="description" content="A tea merchant's header with a language switcher that re-labels every link, note and button live in English, Spanish, German and Japanese.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · navbar · custom · component scope · nav: two-band shop header, a tea-tin label wordmark straddling the language band and the link row, bag on the right · footer: none · signature: the wordmark is a brass-ruled tin label that hangs across both bands, and every word on it changes language live */
+/* Hallmark · pre-emit critique: P4 H4 E5 S5 R4 V4 · weakest: R, German and Spanish labels run a third longer than English, so the link row uses tight 12px cells and the links move into the sheet below 960px rather than wrapping */
+:root {
+  --pg-leaf: oklch(37% 0.075 150);
+  --pg-leaf-deep: oklch(30% 0.06 150);
+  --pg-paper: oklch(98.6% 0.004 120);
+  --pg-paper-2: oklch(95.5% 0.012 125);
+  --pg-ink: oklch(24% 0.03 150);
+  --pg-ink-soft: oklch(42% 0.03 150);
+  --pg-brass: oklch(56% 0.1 78);
+  --pg-brass-light: oklch(82% 0.09 85);
+  --pg-on-leaf: oklch(96.5% 0.012 120);
+  --pg-rule: oklch(88% 0.015 130);
+  --pg-shadow: oklch(24% 0.03 150 / 0.16);
+  --pg-scrim: oklch(20% 0.03 150 / 0.45);
+  --pg-font: "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+  --pg-font-jp: "Noto Sans JP", "Noto Sans", "Hiragino Sans", sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--pg-paper);
+  color: var(--pg-ink);
+  font-family: var(--pg-font);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Header */
+.pg {
+  position: relative;
+  z-index: 30;
+  background: var(--pg-paper);
+  color: var(--pg-ink);
+  font-family: var(--pg-font);
+  font-size: 1rem;
+  line-height: 1.45;
+  border-bottom: 1px solid var(--pg-rule);
+}
+.pg:lang(ja) { font-family: var(--pg-font-jp); }
+.pg [lang="ja"] { font-family: var(--pg-font-jp); }
+.pg *, .pg *::before, .pg *::after { box-sizing: border-box; }
+.pg :where(p, ul) { margin: 0; }
+.pg ul { padding: 0; list-style: none; }
+.pg :where(a) { color: inherit; text-decoration: none; }
+.pg a:focus-visible,
+.pg button:focus-visible,
+.pg [role="listbox"]:focus-visible {
+  outline: 2px solid var(--pg-ink);
+  outline-offset: 2px;
+}
+.pg-links a:active, .pg-tag:active { color: var(--pg-ink-soft); }
+.pg button:active { transform: translateY(1px); }
+.pg button:disabled { opacity: 0.5; cursor: not-allowed; }
+.pg svg { display: block; flex: none; }
+.pg-sr {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+.pg-skip {
+  position: absolute;
+  top: 8px;
+  left: 16px;
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  background: var(--pg-ink);
+  color: var(--pg-paper);
+  font-weight: 700;
+  white-space: nowrap;
+  transform: translateY(-200%);
+}
+.pg-skip:focus, .pg-skip:focus-visible { transform: none; outline-color: var(--pg-brass); }
+
+.pg-wrap {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: 16px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: "tag band" "tag main";
+  column-gap: 16px;
+}
+
+/* Band */
+.pg-band {
+  grid-area: band;
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 16px;
+  min-height: 44px;
+  padding-block: 4px;
+  color: var(--pg-on-leaf);
+  font-size: 0.8125rem;
+}
+.pg-band::before {
+  content: "";
+  position: absolute;
+  inset: 0 -100vmax;
+  z-index: -1;
+  background: var(--pg-leaf);
+}
+.pg-band a:focus-visible,
+.pg-band button:focus-visible { outline-color: var(--pg-on-leaf); outline-offset: -2px; }
+.pg-ship { text-wrap: pretty; }
+
+.pg-lang-links { display: flex; flex-wrap: wrap; }
+.pg-lang-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 8px;
+  color: var(--pg-on-leaf);
+  white-space: nowrap;
+}
+.pg-lang-links a:hover { text-decoration: underline; text-underline-offset: 0.3em; }
+.pg-lang-links a[aria-current] { font-weight: 700; text-decoration: underline; text-decoration-color: var(--pg-brass-light); text-underline-offset: 0.3em; }
+.pg[data-js] .pg-lang-links { display: none; }
+
+.pg-lang { display: none; position: relative; }
+.pg-lang-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  color: var(--pg-on-leaf);
+  font: inherit;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.pg-lang-btn:hover .pg-lang-name { text-decoration: underline; text-underline-offset: 0.3em; }
+.pg-lang-btn svg { width: 16px; height: 16px; }
+.pg-lang-btn .pg-chev { width: 12px; height: 12px; transition: transform 200ms ease-out; }
+.pg[data-lang-open] .pg-lang-btn .pg-chev { transform: rotate(180deg); }
+
+.pg-lang-list {
+  display: none;
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 40;
+  min-width: 200px;
+  padding: 4px;
+  background: var(--pg-paper);
+  color: var(--pg-ink);
+  border: 1px solid var(--pg-brass);
+  box-shadow: 0 16px 32px -16px var(--pg-shadow);
+  font-size: 0.9375rem;
+}
+.pg[data-lang-open] .pg-lang-list { display: block; animation: pg-pop 180ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.pg-lang-list [role="option"] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 44px;
+  padding: 0 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.pg-lang-list [role="option"].is-active { background: var(--pg-paper-2); box-shadow: inset 2px 0 0 var(--pg-leaf); }
+.pg-lang-list [role="option"][aria-selected="true"] { font-weight: 700; }
+.pg-tick { width: 16px; height: 16px; color: var(--pg-leaf); visibility: hidden; }
+[aria-selected="true"] > .pg-tick,
+[aria-pressed="true"] > .pg-tick { visibility: visible; }
+@keyframes pg-pop {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* The tin label */
+.pg-tag {
+  grid-area: tag;
+  position: relative;
+  z-index: 2;
+  align-self: stretch;
+  margin-bottom: -16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 12px 16px;
+  background: var(--pg-paper);
+  color: var(--pg-ink);
+  border: 1px solid var(--pg-brass);
+  box-shadow: inset 0 0 0 4px var(--pg-paper), inset 0 0 0 5px var(--pg-brass), 0 8px 16px -12px var(--pg-shadow);
+  text-align: center;
+}
+.pg-tag svg { width: 24px; height: 24px; color: var(--pg-leaf); }
+.pg-word { font-weight: 700; font-size: 1.125rem; line-height: 1.1; letter-spacing: -0.01em; white-space: nowrap; }
+.pg-tagline { font-size: 0.75rem; line-height: 1.2; color: var(--pg-ink-soft); max-width: 12em; text-wrap: balance; }
+.pg-tag:hover .pg-word { color: var(--pg-leaf); }
+
+/* Main row */
+.pg-main {
+  grid-area: main;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0 8px;
+  min-height: 64px;
+}
+.pg-nav { flex: 1 1 100%; order: 2; }
+.pg-links { display: flex; flex-wrap: wrap; }
+.pg-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  font-weight: 500;
+  font-size: 0.9375rem;
+  white-space: nowrap;
+}
+.pg-links a:hover { color: var(--pg-leaf); text-decoration: underline; text-underline-offset: 0.35em; }
+.pg-links a[aria-current="page"] {
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--pg-brass);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+}
+.pg-sheet-head, .pg-sheet-lang, .pg-menu-btn, .pg-scrim { display: none; }
+
+.pg-bag,
+.pg-menu-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--pg-ink);
+  background: var(--pg-paper);
+  color: var(--pg-ink);
+  font: inherit;
+  font-weight: 500;
+  font-size: 0.9375rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.pg-bag:hover,
+.pg-menu-btn:hover { background: var(--pg-paper-2); }
+.pg-bag svg, .pg-menu-btn svg { width: 18px; height: 18px; }
+.pg-menu-btn { display: none; }
+.pg-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 4px;
+  background: var(--pg-leaf);
+  color: var(--pg-on-leaf);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Under 960px with scripting: the links and languages live in a sheet */
+@media (max-width: 959px) {
+  .pg-bag .pg-bag-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .pg[data-js] .pg-menu-btn { display: inline-flex; }
+  .pg[data-js] .pg-scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 3;
+    background: var(--pg-scrim);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 260ms ease-out;
+  }
+  .pg[data-js]:not([data-menu-shown]) .pg-scrim { visibility: hidden; }
+  .pg[data-js][data-menu] .pg-scrim { opacity: 1; pointer-events: auto; }
+
+  .pg[data-js] .pg-nav {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 4;
+    width: min(360px, 100%);
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 0 24px 32px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--pg-paper);
+    box-shadow: 0 0 32px var(--pg-shadow);
+    transform: translateX(100%);
+    transition: transform 320ms cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  .pg[data-js]:not([data-menu-shown]) .pg-nav { visibility: hidden; }
+  .pg[data-js][data-menu] .pg-nav { transform: none; }
+
+  .pg[data-js] .pg-sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 64px;
+    margin-inline: -24px;
+    padding: 0 16px 0 24px;
+    border-bottom: 1px solid var(--pg-rule);
+  }
+  .pg-sheet-title { font-weight: 700; font-size: 1.125rem; }
+  .pg-close {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid var(--pg-rule);
+    background: var(--pg-paper);
+    color: var(--pg-ink);
+    font: inherit;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .pg-close:hover { border-color: var(--pg-ink-soft); }
+  .pg-close svg { width: 14px; height: 14px; }
+
+  .pg[data-js] .pg-links { flex-direction: column; flex-wrap: nowrap; }
+  .pg[data-js] .pg-links li { border-bottom: 1px solid var(--pg-rule); }
+  .pg[data-js] .pg-links a { display: flex; min-height: 56px; padding: 0 4px; font-size: 1.375rem; }
+  .pg[data-js] .pg-links a:focus-visible { outline-offset: -2px; }
+
+  .pg[data-js] .pg-sheet-lang { display: grid; gap: 8px; }
+  .pg-sheet-lang-label { font-size: 0.875rem; font-weight: 500; color: var(--pg-ink-soft); }
+  .pg-sheet-lang-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .pg-sheet-lang button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 48px;
+    padding: 0 12px;
+    border: 1px solid var(--pg-rule);
+    background: var(--pg-paper);
+    color: var(--pg-ink);
+    font: inherit;
+    font-size: 0.9375rem;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .pg-sheet-lang button:hover { border-color: var(--pg-ink-soft); }
+  .pg-sheet-lang button[aria-pressed="true"] { border-color: var(--pg-leaf); box-shadow: inset 0 0 0 1px var(--pg-leaf); font-weight: 700; }
+}
+
+@media (min-width: 640px) {
+  .pg-wrap { padding-inline: 24px; column-gap: 24px; }
+  .pg-tag { padding: 16px 24px; }
+  .pg-word { font-size: 1.25rem; }
+}
+
+@media (min-width: 960px) {
+  .pg-wrap { padding-inline: 40px; column-gap: 32px; }
+  .pg-band { flex-wrap: nowrap; }
+  .pg[data-js] .pg-lang { display: block; }
+  .pg-main { flex-wrap: nowrap; justify-content: space-between; min-height: 72px; }
+  .pg-nav { flex: 1 1 auto; order: 0; margin-left: -12px; }
+  .pg-links { flex-wrap: nowrap; }
+  .pg-tag { margin-bottom: -20px; padding: 16px 28px; }
+  .pg-word { font-size: 1.375rem; }
+  .pg-tag svg { width: 28px; height: 28px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pg[data-js] .pg-nav,
+  .pg[data-js] .pg-scrim,
+  .pg-lang-btn .pg-chev { transition: none; }
+  .pg[data-lang-open] .pg-lang-list { animation: none; }
+  .pg button:active { transform: none; }
+}
+
+/* sample page: start. It stands in for your own page; delete up to "sample page: end". */
+.demo-page { width: 100%; box-sizing: border-box; }
+.demo-page *, .demo-page *::after { box-sizing: border-box; }
+.demo-page:focus { outline: none; }
+.demo-page :where(h1, h2, p, ul, figure, table) { margin: 0; padding: 0; list-style: none; min-width: 0; }
+.demo-page :where(h1, h2) { overflow-wrap: break-word; text-wrap: balance; }
+.demo-page :where(img) { display: block; width: 100%; object-fit: cover; }
+.demo-page :where(a) { color: inherit; text-underline-offset: 4px; }
+.demo-page :where(a, button, [tabindex="0"]):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.demo-page { max-width: none; margin-inline: auto; padding: 0 0 96px; }
+@media (min-width: 768px) { .demo-page { padding: 0 0 128px; } }
+.demo-garden { height: clamp(320px, 56vh, 620px); }
+.demo-in { max-width: 1240px; margin-inline: auto; padding: 48px 16px 0; }
+.demo-in h1 { max-width: 16ch; font-size: clamp(2.5rem, 1.4rem + 4.4vw, 5rem); font-weight: 700; line-height: 1; letter-spacing: -0.035em; }
+.demo-in h1 + p { max-width: 36em; margin-top: 20px; color: var(--pg-ink-soft); font-size: 1.1875rem; line-height: 1.5; }
+.demo-teas { display: grid; gap: 40px 24px; margin-top: 56px; }
+.demo-teas img { aspect-ratio: 3 / 2; }
+.demo-teas h2 { margin-top: 16px; font-size: 1.25rem; font-weight: 700; }
+.demo-teas p { margin-top: 4px; color: var(--pg-ink-soft); }
+@media (min-width: 768px) {
+  .demo-in { padding: 64px 24px 0; }
+  .demo-teas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.demo-credit { margin-top: 48px; font-size: 0.9375rem; line-height: 1.6; }
+/* sample page: end */
+</style>
+</head>
+<body>
+<header class="pg" lang="en">
+  <a class="pg-skip" href="#main" data-i18n="skip">Skip to main content</a>
+
+  <div class="pg-wrap">
+    <a class="pg-tag" href="#home">
+      <svg viewBox="0 0 28 28" aria-hidden="true" focusable="false"><path d="M6 21C6 11 12 5 23 5c0 11-6 17-16 17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/><path d="M6 22 17 11" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>
+      <span class="pg-word">Kettle &amp; Co</span>
+      <span class="pg-tagline" data-i18n="tagline">Tea merchants</span>
+    </a>
+
+    <div class="pg-band">
+      <p class="pg-ship" data-i18n="ship">Tea ships from our Rotterdam warehouse within two working days</p>
+
+      <ul class="pg-lang-links" aria-label="Language">
+        <li><a href="?lang=en" hreflang="en" lang="en" aria-current="true">English</a></li>
+        <li><a href="?lang=es" hreflang="es" lang="es">Español</a></li>
+        <li><a href="?lang=de" hreflang="de" lang="de">Deutsch</a></li>
+        <li><a href="?lang=ja" hreflang="ja" lang="ja">日本語</a></li>
+      </ul>
+
+      <div class="pg-lang">
+        <span class="pg-sr" id="pg-lang-label" data-i18n="language">Language</span>
+        <button class="pg-lang-btn" id="pg-lang-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="pg-lang-list" aria-labelledby="pg-lang-label pg-lang-btn">
+          <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.25"/><path d="M1.75 8h12.5M8 1.75c1.8 1.7 2.7 3.8 2.7 6.25S9.8 12.55 8 14.25C6.2 12.55 5.3 10.45 5.3 8S6.2 3.45 8 1.75Z" fill="none" stroke="currentColor" stroke-width="1.25"/></svg>
+          <span class="pg-lang-name">English</span>
+          <svg class="pg-chev" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 4.5 6 7.5l3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="pg-lang-list" id="pg-lang-list" role="listbox" tabindex="-1" aria-labelledby="pg-lang-label">
+          <li role="option" id="pg-opt-en" data-lang="en" lang="en" aria-selected="true">English<svg class="pg-tick" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3 8.5 3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></li>
+          <li role="option" id="pg-opt-es" data-lang="es" lang="es" aria-selected="false">Español<svg class="pg-tick" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3 8.5 3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></li>
+          <li role="option" id="pg-opt-de" data-lang="de" lang="de" aria-selected="false">Deutsch<svg class="pg-tick" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3 8.5 3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></li>
+          <li role="option" id="pg-opt-ja" data-lang="ja" lang="ja" aria-selected="false">日本語<svg class="pg-tick" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3 8.5 3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pg-main">
+      <nav class="pg-nav" id="pg-nav" aria-label="Main">
+        <div class="pg-sheet-head">
+          <p class="pg-sheet-title" data-i18n="menu">Menu</p>
+          <button class="pg-close" type="button">
+            <svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M2.5 2.5l9 9M11.5 2.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <span data-i18n="close">Close</span>
+          </button>
+        </div>
+        <ul class="pg-links">
+          <li><a href="#teas" aria-current="page" data-i18n="teas">Teas</a></li>
+          <li><a href="#teaware" data-i18n="teaware">Teaware</a></li>
+          <li><a href="#gifts" data-i18n="gifts">Gifts</a></li>
+          <li><a href="#gardens" data-i18n="gardens">Our gardens</a></li>
+          <li><a href="#journal" data-i18n="journal">Journal</a></li>
+        </ul>
+        <div class="pg-sheet-lang" role="group" aria-labelledby="pg-sheet-lang-label">
+          <p class="pg-sheet-lang-label" id="pg-sheet-lang-label" data-i18n="language">Language</p>
+          <div class="pg-sheet-lang-grid">
+            <button type="button" data-lang="en" lang="en" aria-pressed="true">English<svg class="pg-tick" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3 8.5 3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button type="button" data-lang="es" lang="es" aria-pressed="false">Español<svg class="pg-tick" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3 8.5 3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button type="button" data-lang="de" lang="de" aria-pressed="false">Deutsch<svg class="pg-tick" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3 8.5 3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button type="button" data-lang="ja" lang="ja" aria-pressed="false">日本語<svg class="pg-tick" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3 8.5 3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+        </div>
+      </nav>
+
+      <a class="pg-bag" href="#bag">
+        <svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M3.5 6.5h11l-.8 9h-9.4l-.8-9Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M6.5 6.5V5a2.5 2.5 0 0 1 5 0v1.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        <span class="pg-bag-label" data-i18n="bag">Bag</span>
+        <span class="pg-count">0</span><span class="pg-sr"> </span><span class="pg-sr" data-i18n="items">items</span>
+      </a>
+
+      <button class="pg-menu-btn" type="button" aria-expanded="false" aria-controls="pg-nav">
+        <svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M2.5 5h13M2.5 9h13M2.5 13h13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span data-i18n="menu">Menu</span>
+      </button>
+    </div>
+  </div>
+
+  <p class="pg-sr" role="status" aria-live="polite"></p>
+  <div class="pg-scrim" aria-hidden="true"></div>
+</header>
+
+<!-- sample page: start. Everything up to "sample page: end" stands in for your own page; delete it, and the matching block in the CSS. -->
+<main class="demo-page" id="main" tabindex="-1">
+  <img src="https://images.unsplash.com/photo-1593335663758-4da70281a917?w=2000&amp;q=80&amp;auto=format&amp;fit=crop" alt="Diagonal rows of dense green tea bushes covering a plantation hillside" class="demo-garden">
+  <div class="demo-in">
+    <h1>Tea from gardens we have walked</h1>
+    <p>Small lots, bought from the growers and packed the week they land.</p>
+    <ul class="demo-teas">
+      <li><img src="https://images.unsplash.com/photo-1636895109157-689d0ed6f14b?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Tea poured from a glass pot into a small white cup" style="object-position: 58% 60%"><h2>Morning Terrace</h2><p>Black tea, bright and malty, €9 for 100 g</p></li>
+      <li><img src="https://images.unsplash.com/photo-1433891248364-3ce993ff0e92?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Close up of loose dried black tea leaves filling the frame"><h2>First Rain</h2><p>Green tea, soft and grassy, €12 for 100 g</p></li>
+    </ul>
+  <p class="demo-credit">Sample teas and prices. This page stays in English; the header changes language. Photos on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a> by <a href="https://unsplash.com/@coileain?utm_source=component_library&amp;utm_medium=referral">Colin Roe</a>, <a href="https://unsplash.com/@gniggli?utm_source=component_library&amp;utm_medium=referral">Georg Niggli</a> and <a href="https://unsplash.com/@og?utm_source=component_library&amp;utm_medium=referral">Oleg Guijinsky</a>.</p>
+  </div>
+</main>
+<!-- sample page: end -->
+
+<script>
+(() => {
+  const root = document.querySelector('.pg');
+  if (!root) return;
+  root.setAttribute('data-js', '');
+
+  const DICT = {
+    en: { name: 'English', skip: 'Skip to main content', tagline: 'Tea merchants', ship: 'Tea ships from our Rotterdam warehouse within two working days', language: 'Language', teas: 'Teas', teaware: 'Teaware', gifts: 'Gifts', gardens: 'Our gardens', journal: 'Journal', bag: 'Bag', items: 'items', menu: 'Menu', close: 'Close', changed: 'Language changed to English' },
+    es: { name: 'Español', skip: 'Saltar al contenido', tagline: 'Comerciantes de té', ship: 'El té sale de nuestro almacén de Róterdam en dos días laborables', language: 'Idioma', teas: 'Tés', teaware: 'Teteras y tazas', gifts: 'Regalos', gardens: 'Nuestros jardines', journal: 'Diario', bag: 'Cesta', items: 'artículos', menu: 'Menú', close: 'Cerrar', changed: 'Idioma cambiado a español' },
+    de: { name: 'Deutsch', skip: 'Zum Inhalt springen', tagline: 'Teehändler', ship: 'Tee verlässt unser Lager in Rotterdam innerhalb von zwei Werktagen', language: 'Sprache', teas: 'Tees', teaware: 'Teegeschirr', gifts: 'Geschenke', gardens: 'Unsere Gärten', journal: 'Journal', bag: 'Korb', items: 'Artikel', menu: 'Menü', close: 'Schließen', changed: 'Sprache auf Deutsch umgestellt' },
+    ja: { name: '日本語', skip: '本文へスキップ', tagline: '茶商', ship: 'ロッテルダムの倉庫から2営業日以内に発送します', language: '言語', teas: 'お茶', teaware: '茶器', gifts: 'ギフト', gardens: '私たちの茶園', journal: '読みもの', bag: 'カート', items: '点', menu: 'メニュー', close: '閉じる', changed: '言語を日本語に変更しました' }
+  };
+  const KEY = 'kettle-co-lang';
+
+  const status = root.querySelector('[role="status"]');
+  const langBtn = root.querySelector('.pg-lang-btn');
+  const langName = root.querySelector('.pg-lang-name');
+  const langWrap = root.querySelector('.pg-lang');
+  const listbox = root.querySelector('.pg-lang-list');
+  const options = Array.from(listbox.querySelectorAll('[role="option"]'));
+  const sheetLangs = Array.from(root.querySelectorAll('.pg-sheet-lang button'));
+  const nav = root.querySelector('.pg-nav');
+  const menuBtn = root.querySelector('.pg-menu-btn');
+  const closeBtn = root.querySelector('.pg-close');
+  const scrim = root.querySelector('.pg-scrim');
+  const desk = window.matchMedia('(min-width: 960px)');
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  let current = 'en';
+  const setLang = (code, announce) => {
+    const d = DICT[code];
+    if (!d) return;
+    current = code;
+    root.setAttribute('lang', code);
+    root.querySelectorAll('[data-i18n]').forEach((el) => {
+      const text = d[el.getAttribute('data-i18n')];
+      if (typeof text === 'string') el.textContent = text;
+    });
+    langName.textContent = d.name;
+    langName.setAttribute('lang', code);
+    options.forEach((o) => o.setAttribute('aria-selected', String(o.dataset.lang === code)));
+    sheetLangs.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === code)));
+    try { window.localStorage.setItem(KEY, code); } catch (err) { /* storage unavailable */ }
+    if (announce) {
+      status.textContent = '';
+      window.setTimeout(() => { status.textContent = d.changed; }, 60);
+    }
+  };
+  try {
+    const saved = window.localStorage.getItem(KEY);
+    if (saved && DICT[saved]) setLang(saved, false);
+  } catch (err) { /* storage unavailable */ }
+
+  // Language listbox (960px and up).
+  let lbOpen = false;
+  let active = 0;
+  const setActive = (i) => {
+    active = (i + options.length) % options.length;
+    options.forEach((o, j) => o.classList.toggle('is-active', j === active));
+    listbox.setAttribute('aria-activedescendant', options[active].id);
+  };
+  const openList = (from) => {
+    lbOpen = true;
+    root.setAttribute('data-lang-open', '');
+    langBtn.setAttribute('aria-expanded', 'true');
+    const sel = Math.max(0, options.findIndex((o) => o.dataset.lang === current));
+    setActive(from === 'last' ? options.length - 1 : sel);
+    listbox.focus();
+  };
+  const closeList = (focusButton) => {
+    if (!lbOpen) return;
+    lbOpen = false;
+    root.removeAttribute('data-lang-open');
+    langBtn.setAttribute('aria-expanded', 'false');
+    listbox.removeAttribute('aria-activedescendant');
+    if (focusButton) langBtn.focus();
+  };
+  const choose = (i) => {
+    const code = options[i].dataset.lang;
+    if (code !== current) setLang(code, true);
+    closeList(true);
+  };
+
+  langBtn.addEventListener('click', () => { if (lbOpen) closeList(true); else openList(); });
+  langBtn.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      openList(event.key === 'ArrowUp' ? 'last' : null);
+    }
+  });
+  listbox.addEventListener('keydown', (event) => {
+    switch (event.key) {
+      case 'ArrowDown': event.preventDefault(); setActive(active + 1); break;
+      case 'ArrowUp': event.preventDefault(); setActive(active - 1); break;
+      case 'Home': event.preventDefault(); setActive(0); break;
+      case 'End': event.preventDefault(); setActive(options.length - 1); break;
+      case 'Enter':
+      case ' ': event.preventDefault(); choose(active); break;
+      case 'Escape': event.preventDefault(); event.stopPropagation(); closeList(true); break;
+      case 'Tab': closeList(false); break;
+      default: {
+        const ch = event.key.length === 1 ? event.key.toLowerCase() : '';
+        if (!ch) break;
+        const hit = options.findIndex((o, j) => j !== active && o.textContent.trim().toLowerCase().startsWith(ch));
+        if (hit !== -1) setActive(hit);
+      }
+    }
+  });
+  options.forEach((o, i) => {
+    o.addEventListener('pointermove', () => { if (active !== i) setActive(i); });
+    o.addEventListener('click', () => choose(i));
+  });
+  listbox.addEventListener('focusout', (event) => {
+    if (!langWrap.contains(event.relatedTarget)) closeList(false);
+  });
+  document.addEventListener('pointerdown', (event) => {
+    if (lbOpen && !langWrap.contains(event.target)) closeList(false);
+  });
+
+  sheetLangs.forEach((b) => b.addEventListener('click', () => {
+    if (b.dataset.lang !== current) setLang(b.dataset.lang, true);
+  }));
+
+  // Menu sheet (under 960px).
+  let menuOpen = false;
+  let hideTimer = 0;
+  let savedOverflow = '';
+  const lockScroll = (on) => {
+    const html = document.documentElement;
+    if (on) { savedOverflow = html.style.overflow; html.style.overflow = 'hidden'; }
+    else html.style.overflow = savedOverflow;
+  };
+  const setMenu = (open, returnFocus) => {
+    if (open === menuOpen) return;
+    menuOpen = open;
+    menuBtn.setAttribute('aria-expanded', String(open));
+    window.clearTimeout(hideTimer);
+    if (open) {
+      root.setAttribute('data-menu-shown', '');
+      void nav.offsetWidth;
+      root.setAttribute('data-menu', '');
+      lockScroll(true);
+      closeBtn.focus();
+    } else {
+      root.removeAttribute('data-menu');
+      lockScroll(false);
+      hideTimer = window.setTimeout(() => {
+        if (!menuOpen) root.removeAttribute('data-menu-shown');
+      }, still.matches ? 0 : 340);
+      if (returnFocus) menuBtn.focus();
+    }
+  };
+  menuBtn.addEventListener('click', () => setMenu(true, false));
+  closeBtn.addEventListener('click', () => setMenu(false, true));
+  scrim.addEventListener('click', () => setMenu(false, true));
+  nav.addEventListener('click', (event) => {
+    if (menuOpen && event.target.closest('a[href]')) setMenu(false, false);
+  });
+  nav.addEventListener('keydown', (event) => {
+    if (event.key !== 'Tab' || !menuOpen) return;
+    const items = Array.from(nav.querySelectorAll('a[href], button')).filter((el) => el.getClientRects().length > 0);
+    if (!items.length) return;
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menuOpen) {
+      event.preventDefault();
+      setMenu(false, true);
+    }
+  });
+  const onBreakpoint = () => {
+    closeList(false);
+    if (menuOpen) setMenu(false, false);
+    root.removeAttribute('data-menu-shown');
+  };
+  if (desk.addEventListener) desk.addEventListener('change', onBreakpoint);
+  else if (desk.addListener) desk.addListener(onBreakpoint);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bottom Bar call to action for Spoke</title>
+<meta name="description" content="A bike insurance bar docked at the foot of the screen that opens upward into a one-line quote.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@400;600;800&amp;display=swap" rel="stylesheet">
+<style>
+/* Hallmark · call to action · custom · component scope · signature: a bar that grows out of the bottom of the page instead of covering it */
+/* Hallmark · pre-emit critique: P5 H5 E5 S4 R5 V5 · weakest: S, bottom bars are often a nuisance; this one stays small, tells the price and leaves when asked */
+/* Hallmark · waive 26b · Cover for theft and crashes, from $4 a month · the bar always has a price for theft cover, so its button always has something to do */
+:root {
+  --bo-bg: oklch(24% 0.035 40);
+  --bo-ink: oklch(98.5% 0.008 85);
+  --bo-sky: oklch(88% 0.075 58);
+  --bo-blue: oklch(43% 0.2 262);
+  --bo-deep: oklch(35% 0.17 263);
+  --bo-pale: oklch(90% 0.045 262);
+  --bo-sun: oklch(86% 0.165 86);
+  --bo-lift: oklch(92% 0.12 90);
+  --bo-focus: var(--bo-ink);
+  --bo-font: "Mona Sans", "Segoe UI", sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body { background: var(--bo-bg); color: var(--bo-ink); font-family: var(--bo-font); -webkit-font-smoothing: antialiased; }
+
+.bo { box-sizing: border-box; min-height: min(100svh, 860px); background: var(--bo-bg); color: var(--bo-ink); font-family: var(--bo-font); font-size: 1.0625rem; line-height: 1.45; }
+.bo *, .bo *::before, .bo *::after { box-sizing: border-box; }
+.bo :where(h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote, fieldset, legend, pre) { margin: 0; padding: 0; border: 0; min-width: 0; }
+.bo :where(h1, h2, h3) { text-wrap: balance; }
+.bo :where(p, li) { text-wrap: pretty; }
+.bo [hidden] { display: none; }
+.bo :focus-visible { outline: 3px solid var(--bo-focus); outline-offset: 3px; }
+
+.bo { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); overflow: clip; background: var(--bo-sky); }
+.bo > img { order: 1; width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: 44% 60%; }
+.bo-page { display: flex; flex-direction: column; justify-content: space-between; gap: 24px; padding: clamp(28px, 3vw, 56px) 24px 136px max(40px, calc((100vi - 1560px) / 2)); color: var(--bo-bg); }
+.bo-title { font-size: clamp(3.25rem, 0.5rem + 6.6vw, 8rem); font-weight: 800; line-height: 0.94; letter-spacing: -0.045em; word-spacing: 0.06em; overflow-wrap: break-word; }
+.bo-credit { font-size: 0.875rem; }
+.bo-credit a { display: inline-block; padding-block: 8px; color: inherit; }
+
+.bo-dock { position: absolute; inset: auto 0 0; border-radius: 28px 28px 0 0; background: var(--bo-blue); }
+.bo-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 12px 20px; min-height: 104px; padding: 20px max(40px, calc((100% - 1560px) / 2)); }
+.bo-head { font-size: clamp(1.375rem, 1rem + 1.1vw, 2rem); font-weight: 800; line-height: 1.12; letter-spacing: -0.025em; }
+.bo-sub { margin-top: 4px; color: var(--bo-pale); }
+.bo-go { min-height: 60px; padding: 0 28px; border: 0; border-radius: 30px; background: var(--bo-sun); color: var(--bo-bg); font: 800 1.1875rem/1 var(--bo-font); letter-spacing: -0.02em; white-space: nowrap; cursor: pointer; }
+.bo-go:hover { background: var(--bo-lift); }
+.bo-go:active, .bo-x:active, .bo-tab:active { transform: translateY(1px); }
+.bo-x { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 24px; background: none; color: inherit; cursor: pointer; }
+.bo-x:hover { background: var(--bo-deep); }
+.bo-x svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; }
+
+.bo-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: end; gap: 24px clamp(32px, 6vw, 112px); padding: 8px max(40px, calc((100% - 1560px) / 2)) 32px; }
+.bo-price { font-weight: 600; font-size: 1.25rem; line-height: 1.2; }
+.bo-price b { display: block; font-size: clamp(6rem, 15vw, 15rem); font-weight: 800; line-height: 0.8; letter-spacing: -0.055em; font-variant-numeric: tabular-nums; }
+.bo-price span { display: block; margin-top: 36px; }
+.bo-form { display: grid; gap: 12px; }
+.bo-form > label { display: flex; justify-content: space-between; font-size: 1.25rem; font-weight: 600; }
+.bo-form input[type="range"] { width: 100%; height: 44px; margin: 0; accent-color: var(--bo-sun); cursor: pointer; }
+.bo-kinds { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+.bo-kinds label { display: flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; cursor: pointer; }
+.bo-kinds label:hover { text-decoration: underline; text-underline-offset: 4px; }
+.bo-kinds input { width: 22px; height: 22px; margin: 0; accent-color: var(--bo-sun); }
+.bo-act { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
+.bo-say { flex: 1 1 180px; color: var(--bo-pale); line-height: 1.35; }
+.bo[data-ready] .bo-dock[data-open], .bo[data-ready] .bo-dock:not([data-open]) .bo-bar { animation: bo-up 360ms cubic-bezier(0.2, 0.85, 0.25, 1); }
+@keyframes bo-up { from { transform: translateY(56px); } to { transform: none; } }
+.bo-tab { position: absolute; right: 24px; bottom: 0; min-height: 52px; padding: 0 24px; border: 0; border-radius: 20px 20px 0 0; background: var(--bo-blue); color: var(--bo-ink); font: 600 1.0625rem/1 var(--bo-font); white-space: nowrap; cursor: pointer; }
+.bo-tab:hover { background: var(--bo-deep); }
+
+@media (max-width: 799px) {
+  .bo { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(560px, 1fr); }
+  .bo-page { gap: 12px; padding: 28px 20px 12px; }
+  .bo > img { height: calc(100% - 160px); }
+  .bo-title { font-size: clamp(3.25rem, 17vw, 7rem); }
+  .bo-dock { border-radius: 24px 24px 0 0; }
+  .bo-bar { grid-template-columns: minmax(0, 1fr) auto; align-items: start; padding: 20px; }
+  .bo-bar .bo-go { grid-area: 2 / 1 / 3 / 3; }
+  .bo-x { margin: -8px -12px 0 0; }
+  .bo-panel { grid-template-columns: minmax(0, 1fr); padding: 0 20px 24px; }
+  .bo-price b { font-size: clamp(5rem, 26vw, 9rem); }
+  .bo-price span { margin-top: 20px; }
+}
+@media (max-width: 479px) {
+  .bo-panel .bo-go { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bo .bo-dock, .bo .bo-dock .bo-bar { animation: none !important; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="bo" aria-labelledby="bo-title">
+    <img src="https://images.unsplash.com/photo-1499115026740-47ec7a0d026e?w=2000&amp;q=80&amp;auto=format&amp;fit=crop" alt="Someone cycling through a city square with the sun setting behind them" style="object-position:50% 70%">
+    <div class="bo-page">
+      <p class="bo-title">Ride it like you own it.</p>
+      <p class="bo-credit">Photo by <a href="https://unsplash.com/@tobiasc?utm_source=component_library&amp;utm_medium=referral">Tobias Cornille</a> on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a></p>
+    </div>
+    <div class="bo-dock" role="region" aria-labelledby="bo-title" data-dock>
+      <div class="bo-bar">
+        <div>
+          <h2 class="bo-head" id="bo-title">Bike stolen? Get it back or get it paid.</h2>
+          <p class="bo-sub">Cover for theft and crashes, from $4 a month. Sample prices.</p>
+        </div>
+        <button class="bo-go" type="button" aria-expanded="false" aria-controls="bo-panel" data-open-it data-primary>See my price</button>
+        <button class="bo-x" type="button" aria-label="Put this away" data-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+      </div>
+      <form class="bo-panel" id="bo-panel" hidden data-panel>
+        <p class="bo-price"><b data-price>$8</b><span data-kind>a month for theft cover</span></p>
+        <div class="bo-form">
+          <label for="bo-value">What is your bike worth?<output for="bo-value" data-worth>$1,000</output></label>
+          <input id="bo-value" type="range" min="200" max="6000" step="100" value="1000" data-value>
+          <fieldset class="bo-kinds" aria-label="Cover" data-kinds>
+            <label><input type="radio" name="bo-kind" value="theft" checked>Theft</label>
+            <label><input type="radio" name="bo-kind" value="both">Theft and crashes</label>
+          </fieldset>
+          <div class="bo-act">
+            <button class="bo-go" type="submit" data-buy>Cover it for $8 a month</button>
+            <p class="bo-say" role="status" data-say></p>
+          </div>
+        </div>
+      </form>
+    </div>
+    <button class="bo-tab" type="button" hidden data-tab>Bike cover</button>
+  </section>
+</main>
+<script>
+(() => {
+  const root = document.querySelector('.bo');
+  const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
+  root.dataset.js = '';
+
+  const dock = $('[data-dock]'), panel = $('[data-panel]'), opener = $('[data-open-it]'), closer = $('[data-close]'), tab = $('[data-tab]'), value = $('[data-value]');
+  const money = (n) => `$${n.toLocaleString('en-US')}`;
+
+  function price() {
+    const both = $('[data-kinds] :checked').value === 'both', worth = Number(value.value);
+    // Sample rule: $2 plus 0.6 percent of the value, and half as much again with crash cover.
+    const month = Math.round((2 + worth * 0.006) * (both ? 1.5 : 1));
+    $('[data-price]').textContent = money(month);
+    $('[data-kind]').textContent = `a month for ${both ? 'theft and crash' : 'theft'} cover`;
+    $('[data-worth]').textContent = money(worth);
+    $('[data-buy]').textContent = `Cover it for ${money(month)} a month`;
+    $('[data-say]').textContent = '';
+    value.setAttribute('aria-valuetext', `${worth} dollars`);
+  }
+  function open(on) {
+    root.dataset.ready = '';
+    dock.toggleAttribute('data-open', on);
+    panel.hidden = !on;
+    opener.hidden = on;
+    opener.setAttribute('aria-expanded', on);
+    closer.setAttribute('aria-label', on ? 'Close the price' : 'Put this away');
+    (on ? value : opener).focus({ focusVisible: false, preventScroll: true });
+  }
+  opener.addEventListener('click', () => open(true));
+  closer.addEventListener('click', () => {
+    if (!panel.hidden) return open(false);
+    dock.hidden = true;
+    tab.hidden = false;
+    tab.focus({ focusVisible: false, preventScroll: true });
+  });
+  tab.addEventListener('click', () => {
+    dock.hidden = false;
+    tab.hidden = true;
+    opener.focus({ focusVisible: false, preventScroll: true });
+  });
+  dock.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) open(false); });
+  value.addEventListener('input', price);
+  $('[data-kinds]').addEventListener('change', price);
+  panel.addEventListener('submit', (e) => { e.preventDefault(); $('[data-say]').textContent = 'This is a demo, so your bike is not covered yet.'; });
+  price();
+
+  // Photos that drop on a shaky connection get two more tries.
+  const again = (img) => {
+    const n = Number(img.dataset.tries || 0);
+    if (n > 1) return;
+    img.dataset.tries = n + 1;
+    setTimeout(() => { img.src = img.src; }, 600 * (n + 1));
+  };
+  root.addEventListener('error', (e) => { if (e.target.tagName === 'IMG') again(e.target); }, true);
+  root.querySelectorAll('img').forEach((img) => { if (img.complete && !img.naturalWidth && img.src) again(img); });
+})();
+</script>
+</body>
+</html>

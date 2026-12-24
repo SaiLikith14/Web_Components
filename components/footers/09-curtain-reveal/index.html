@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vessel Films footer: Curtain Reveal</title>
+<meta name="description" content="A cinematic footer for a documentary studio: the page lifts like a curtain to reveal a dark, letterboxed sign-off that asks you to tell your story.">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · footer · custom · component scope · signature: the page lifts like a curtain off a letterboxed dark frame where "Tell us the story" rises into place */
+/* Hallmark · pre-emit critique: P5 H5 E4 S4 R4 V5 · weakest: E, the frame read flat once revealed, so a static film grain and a shadow cast by the lifting page give it depth */
+:root {
+  --cr-night: oklch(0.17 0.012 60);
+  --cr-bar: oklch(0.11 0.008 60);
+  --cr-text: oklch(0.94 0.015 80);
+  --cr-text-soft: oklch(0.76 0.015 75);
+  --cr-brass: oklch(0.76 0.075 80);
+  --cr-rule: oklch(0.34 0.012 60);
+  --cr-curtain: oklch(0.95 0.01 80);
+  --cr-curtain-ink: oklch(0.4 0.015 60);
+  --cr-shade: oklch(0.08 0.01 60 / 0.55);
+  --cr-font-display: "Big Shoulders Display", "Arial Narrow", sans-serif;
+  --cr-font-text: "Manrope", system-ui, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--cr-night);
+  color: var(--cr-text);
+  font-family: var(--cr-font-text);
+}
+/* The curtain is your own page. It needs its own background and a higher z-index than the footer. */
+.demo-page {
+  position: relative;
+  z-index: 1;
+  min-height: 130dvh;
+  padding: 48px 24px;
+  box-sizing: border-box;
+  background: var(--cr-curtain);
+  color: var(--cr-curtain-ink);
+  box-shadow: 0 32px 64px var(--cr-shade);
+}
+.demo-page p { max-width: 1360px; margin: 0 auto; font-size: 1.375rem; line-height: 1.4; text-wrap: balance; }
+.demo-page img { display: block; width: 100%; max-width: 1360px; height: 90dvh; margin: 32px auto 0; object-fit: cover; }
+.demo-page .demo-credit { margin-top: 16px; font-size: 0.9375rem; }
+.demo-credit a { color: inherit; }
+
+.cr {
+  margin-top: auto;
+  position: relative;
+  z-index: 0;
+  background: var(--cr-night);
+  color: var(--cr-text);
+  font-family: var(--cr-font-text);
+  isolation: isolate;
+}
+.cr *, .cr *::before, .cr *::after { box-sizing: border-box; }
+.cr__grain {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.07;
+  pointer-events: none;
+  z-index: -1;
+}
+.cr__bar {
+  display: block;
+  height: 16px;
+  background: var(--cr-bar);
+}
+.cr__frame {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 48px 20px 32px;
+}
+.cr__line {
+  margin: 0;
+  font-family: var(--cr-font-display);
+  font-weight: 800;
+  font-size: clamp(3.25rem, 15vw, 11rem);
+  line-height: 0.86;
+  overflow-wrap: break-word;
+  min-width: 0;
+  will-change: transform;
+}
+.cr__body {
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--cr-rule);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+}
+.cr__kicker {
+  margin: 0 0 8px;
+  font-size: 0.9375rem;
+  color: var(--cr-text-soft);
+}
+.cr__mail {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: clamp(1.25rem, 3vw, 2rem);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.cr__cities {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  font-size: 1.0625rem;
+}
+.cr__cities li { min-height: 24px; }
+
+.cr__base {
+  margin-top: 48px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 32px;
+}
+.cr__nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+}
+.cr__copy {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--cr-text-soft);
+}
+
+/* Links: brass on hover, underline drawn with a transform */
+.cr__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--cr-text);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.cr__nav .cr__link { font-size: 0.9375rem; font-weight: 500; }
+.cr__link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 8px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 320ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.cr__mail::after { transform: scaleX(1); opacity: 0.4; bottom: 4px; transition: transform 320ms cubic-bezier(0.2, 0.7, 0.2, 1), opacity 320ms ease; }
+.cr__link:hover,
+.cr__link:focus-visible { color: var(--cr-brass); }
+.cr__link:hover::after,
+.cr__link:focus-visible::after { transform: scaleX(1); opacity: 1; }
+.cr__link:active { opacity: 0.7; }
+.cr__link:focus-visible {
+  outline: 2px solid var(--cr-brass);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+@media (min-width: 768px) {
+  .cr__bar { height: 24px; }
+  .cr__frame { padding: 64px 40px 40px; }
+  .cr__body {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: end;
+  }
+}
+
+@media (min-width: 1200px) {
+  .cr__bar { height: 32px; }
+  .cr__frame { padding: 80px 48px 48px; }
+  .cr__line { font-size: clamp(3.25rem, 11.5vw, 11rem); }
+}
+
+/* The curtain: only when the footer fits on screen. The script also drops it if the footer is taller than the viewport. */
+@media (min-width: 768px) and (min-height: 640px) {
+  .cr {
+    position: sticky;
+    bottom: 0;
+  }
+  .cr.cr--static { position: relative; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cr__link::after,
+  .cr__mail::after { transition: none; }
+  .cr__line { transform: none; will-change: auto; }
+}
+</style>
+</head>
+<body>
+<!-- sample page: start. It stands in for your own page; delete it, and the .demo-page rules in the CSS. -->
+<main class="demo-page">
+  <p>The Salt Road is in cinemas this spring.</p>
+  <img src="https://images.unsplash.com/photo-1565214975484-3cfa9e56f914?w=2000&amp;q=80&amp;auto=format&amp;fit=crop" alt="Foaming wave on dark teal sea seen from above">
+  <p class="demo-credit">Photo on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a> by <a href="https://unsplash.com/@unstable_affliction?utm_source=component_library&amp;utm_medium=referral">Ivan Bandura</a>.</p>
+</main>
+<!-- sample page: end -->
+
+<footer class="cr">
+  <svg class="cr__grain" aria-hidden="true" focusable="false">
+    <filter id="cr-grain-filter">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#cr-grain-filter)"/>
+  </svg>
+  <span class="cr__bar" aria-hidden="true"></span>
+
+  <div class="cr__frame">
+    <h2 class="cr__line" data-cr-line>Tell us the story</h2>
+
+    <div class="cr__body">
+      <div>
+        <p class="cr__kicker">Commissions and co-productions</p>
+        <a class="cr__link cr__mail" href="mailto:story@vesselfilms.example">story@vesselfilms.example</a>
+      </div>
+      <div>
+        <p class="cr__kicker" id="cr-studios">Studios</p>
+        <ul class="cr__cities" aria-labelledby="cr-studios">
+          <li>London</li>
+          <li>Lagos</li>
+          <li>Montréal</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="cr__base">
+      <nav class="cr__nav" aria-label="Vessel Films">
+        <ul>
+          <li><a class="cr__link" href="#films">Films</a></li>
+          <li><a class="cr__link" href="#process">Process</a></li>
+          <li><a class="cr__link" href="#press">Press</a></li>
+          <li><a class="cr__link" href="#vimeo">Vimeo</a></li>
+          <li><a class="cr__link" href="#instagram">Instagram</a></li>
+        </ul>
+      </nav>
+      <p class="cr__copy">&copy; 2026 Vessel Films Ltd</p>
+    </div>
+  </div>
+
+  <span class="cr__bar" aria-hidden="true"></span>
+</footer>
+
+<script>
+(function () {
+  var root = document.querySelector('.cr');
+  if (!root) return;
+  var line = root.querySelector('[data-cr-line]');
+  var curtain = root.previousElementSibling;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var roomy = window.matchMedia('(min-width: 768px) and (min-height: 640px)');
+  var queued = false;
+  var RISE = 40;
+
+  function update() {
+    queued = false;
+    var fits = root.offsetHeight <= window.innerHeight - 24;
+    var isStatic = !roomy.matches || !fits;
+    root.classList.toggle('cr--static', isStatic);
+    if (isStatic || reduce.matches || !curtain || !line) {
+      if (line) line.style.transform = '';
+      return;
+    }
+    var revealed = window.innerHeight - curtain.getBoundingClientRect().bottom;
+    var progress = Math.min(1, Math.max(0, revealed / root.offsetHeight));
+    line.style.transform = 'translate3d(0, ' + ((1 - progress) * RISE).toFixed(1) + 'px, 0)';
+  }
+
+  function request() {
+    if (queued) return;
+    queued = true;
+    window.requestAnimationFrame(update);
+  }
+
+  window.addEventListener('scroll', request, { passive: true });
+  window.addEventListener('resize', request);
+  if (reduce.addEventListener) reduce.addEventListener('change', request);
+  update();
+})();
+</script>
+</body>
+</html>

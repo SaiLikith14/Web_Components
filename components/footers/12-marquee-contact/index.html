@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marquee Contact footer for Brightside</title>
+<meta name="description" content="A footer led by a giant scrolling band of the studio email address; click the band to copy it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;700;800&display=swap" rel="stylesheet">
+<noscript><style>.mq .mq-js-hint { display: none; } .mq .mq-band { cursor: default; }</style></noscript>
+<style>
+/* Hallmark · footer · custom · component scope · signature: a tilted orange band scrolls the studio address at poster size, and the whole band is the copy button */
+/* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V5 · weakest: E, moving text is hard to read and to stop; it pauses on hover and focus, has a no-script pause switch, and goes static under reduced motion */
+:root {
+  --mq-page: oklch(95% 0.008 80);
+  --mq-page-ink: oklch(42% 0.01 60);
+  --mq-field: oklch(25% 0.008 50);
+  --mq-text: oklch(95% 0.008 80);
+  --mq-text-dim: oklch(80% 0.01 70);
+  --mq-rule: oklch(42% 0.01 50);
+  --mq-band: oklch(70% 0.2 42);
+  --mq-band-press: oklch(64% 0.2 40);
+  --mq-band-ink: oklch(21% 0.01 50);
+  --mq-font: "Unbounded", "Arial Black", system-ui, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--mq-page);
+  color: var(--mq-page-ink);
+  font-family: var(--mq-font);
+  -webkit-font-smoothing: antialiased;
+}
+.demo-page { padding: 48px 16px; max-width: 1280px; margin-inline: auto; width: 100%; box-sizing: border-box; }
+.demo-page p { margin: 0; font-size: 1.375rem; line-height: 1.4; text-wrap: balance; }
+
+/* Footer */
+.mq {
+  margin-top: auto;
+  background: var(--mq-field);
+  color: var(--mq-text);
+  font-family: var(--mq-font);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  overflow: clip;
+}
+.mq *, .mq *::before, .mq *::after { box-sizing: border-box; }
+.mq ::selection { background: var(--mq-band); color: var(--mq-band-ink); }
+.mq p, .mq ul { margin: 0; }
+.mq ul { padding: 0; list-style: none; }
+.mq a { color: var(--mq-text); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.mq a:hover { color: var(--mq-band); }
+.mq a:focus-visible { outline: 2px solid var(--mq-text); outline-offset: 3px; border-radius: 2px; }
+
+.mq-wrap { max-width: 1280px; margin-inline: auto; padding-inline: 16px; }
+.mq-top { display: grid; gap: 12px; padding-block: 48px 32px; }
+.mq-head {
+  margin: 0;
+  font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  max-width: 20ch;
+  overflow-wrap: break-word;
+  min-width: 0;
+  text-wrap: balance;
+}
+.mq-hint { color: var(--mq-text-dim); max-width: 48ch; }
+
+/* The band */
+.mq-stage { padding-block: 24px; overflow: clip; }
+.mq-band {
+  display: block;
+  position: relative;
+  width: calc(100% + 64px);
+  margin-inline-start: -32px;
+  padding: 20px 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--mq-band);
+  color: var(--mq-band-ink);
+  font: inherit;
+  text-align: start;
+  white-space: nowrap;
+  cursor: copy;
+  overflow: hidden;
+  transform: rotate(-2deg);
+  container-type: inline-size;
+}
+.mq-band:active { background: var(--mq-band-press); }
+.mq-band:focus-visible { outline: 3px solid var(--mq-band-ink); outline-offset: -10px; }
+.mq-track { display: flex; width: max-content; animation: mq-scroll 36s linear infinite; }
+.mq-band:hover .mq-track,
+.mq-band:focus .mq-track,
+.mq:has(.mq-pause:checked) .mq-track { animation-play-state: paused; }
+.mq-group { display: flex; align-items: center; }
+.mq-email {
+  font-size: clamp(3rem, 1.6rem + 6.4vw, 8.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.mq-star { width: 0.5em; height: 0.5em; margin-inline: 0.45em; font-size: clamp(3rem, 1.6rem + 6.4vw, 8.5rem); flex: none; }
+@keyframes mq-scroll { to { transform: translateX(-50%); } }
+
+.mq-flag { display: none; }
+.mq[data-js] .mq-flag {
+  display: block;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  padding: 8px 20px;
+  border-radius: 999px;
+  background: var(--mq-band-ink);
+  color: var(--mq-text);
+  font-size: 1rem;
+  font-weight: 700;
+  opacity: 0;
+  transform: translate(-50%, -50%) rotate(2deg) scale(0.92);
+  transition: opacity 180ms ease-out, transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  pointer-events: none;
+}
+.mq[data-js] .mq-band.is-flagged .mq-flag { opacity: 1; transform: translate(-50%, -50%) rotate(2deg) scale(1); }
+
+/* Controls row */
+.mq-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; padding-block: 24px 48px; }
+.mq-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0 20px 0 16px;
+  border: 1px solid var(--mq-rule);
+  border-radius: 999px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.mq-toggle:hover { border-color: var(--mq-text-dim); }
+.mq-pause {
+  appearance: none;
+  display: grid;
+  place-content: center;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  border: 1.5px solid var(--mq-text);
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+}
+.mq-pause::before {
+  content: "";
+  width: 10px;
+  height: 5px;
+  border-left: 2px solid var(--mq-band-ink);
+  border-bottom: 2px solid var(--mq-band-ink);
+  transform: translateY(-1px) rotate(-45deg);
+  opacity: 0;
+}
+.mq-pause:checked { background: var(--mq-band); border-color: var(--mq-band); }
+.mq-pause:checked::before { opacity: 1; }
+.mq-pause:focus-visible { outline: 2px solid var(--mq-text); outline-offset: 4px; }
+.mq-pause:active { transform: scale(0.94); }
+.mq-pause:disabled { opacity: 0.5; cursor: not-allowed; }
+.mq-status { min-height: 1lh; color: var(--mq-text-dim); }
+
+/* Base row */
+.mq-base {
+  display: grid;
+  gap: 16px;
+  padding-block: 24px 32px;
+  border-top: 1px solid var(--mq-rule);
+  color: var(--mq-text-dim);
+}
+.mq-mark { color: var(--mq-text); font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; }
+.mq-social ul { display: flex; flex-wrap: wrap; column-gap: 24px; }
+.mq-social a { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; }
+
+.mq-sr {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+@media (min-width: 768px) {
+  .mq-wrap { padding-inline: 32px; }
+  .mq-top { padding-block: 64px 40px; }
+  .mq-band { padding: 28px 0; }
+  .mq-base { grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 32px; row-gap: 8px; }
+  .mq-social ul { justify-content: flex-end; }
+  .mq-base p:last-child { justify-self: end; }
+}
+@media (min-width: 1024px) {
+  .mq-stage { padding-block: 40px; }
+}
+@media (min-width: 1280px) {
+  .mq-wrap { padding-inline: 48px; }
+  .mq-top { padding-block: 96px 48px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mq-track { animation: none; width: auto; justify-content: center; }
+  .mq-group + .mq-group, .mq-star { display: none; }
+  .mq-email { font-size: clamp(1rem, 4.2cqi, 8.5rem); white-space: normal; overflow-wrap: anywhere; }
+  .mq-band { padding-inline: 48px; text-align: center; }
+  .mq-flag { transition: none; }
+  .mq-pause:active { transform: none; }
+  .mq-toggle { display: none; }
+}
+</style>
+</head>
+<body>
+<!-- sample page: start. It stands in for your own page; delete it, and the .demo-page rules in the CSS. -->
+<main class="demo-page">
+  <p>Have something in mind? We would like to hear it early.</p>
+</main>
+<!-- sample page: end -->
+
+<footer class="mq">
+  <div class="mq-wrap">
+    <div class="mq-top">
+      <h2 class="mq-head">Have a project in mind? Say hello.</h2>
+      <p class="mq-hint" id="mq-hint"><span class="mq-js-hint">Click the orange band to copy our address. </span>Or write from your mail app: <a href="mailto:hello@brightside.studio">hello@brightside.studio</a></p>
+    </div>
+  </div>
+
+  <div class="mq-stage">
+    <button class="mq-band" type="button" data-email="hello@brightside.studio" aria-describedby="mq-hint">
+      <span class="mq-sr">Copy the email address hello@brightside.studio</span>
+      <span class="mq-track" aria-hidden="true">
+        <span class="mq-group">
+          <span class="mq-email">hello@brightside.studio</span>
+          <svg class="mq-star" viewBox="0 0 20 20" focusable="false"><path fill="currentColor" d="M10 0l2.2 6.6L19 4.2l-4.3 5.8L19 15.8l-6.8-2.4L10 20l-2.2-6.6L1 15.8l4.3-5.8L1 4.2l6.8 2.4z"/></svg>
+        </span>
+        <span class="mq-group">
+          <span class="mq-email">hello@brightside.studio</span>
+          <svg class="mq-star" viewBox="0 0 20 20" focusable="false"><path fill="currentColor" d="M10 0l2.2 6.6L19 4.2l-4.3 5.8L19 15.8l-6.8-2.4L10 20l-2.2-6.6L1 15.8l4.3-5.8L1 4.2l6.8 2.4z"/></svg>
+        </span>
+      </span>
+      <span class="mq-flag" aria-hidden="true">Copied</span>
+    </button>
+  </div>
+
+  <div class="mq-wrap">
+    <div class="mq-controls">
+      <label class="mq-toggle"><input class="mq-pause" type="checkbox" name="pause"><span>Pause motion</span></label>
+      <p class="mq-status" role="status" aria-live="polite"></p>
+    </div>
+
+    <div class="mq-base">
+      <p class="mq-mark">Brightside</p>
+      <nav class="mq-social" aria-label="Social">
+        <ul>
+          <li><a href="#instagram">Instagram</a></li>
+          <li><a href="#arena">Are.na</a></li>
+          <li><a href="#linkedin">LinkedIn</a></li>
+          <li><a href="#vimeo">Vimeo</a></li>
+        </ul>
+      </nav>
+      <p>Studio in Bristol, UK</p>
+      <p>&copy; 2026 Brightside Studio Ltd.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const root = document.querySelector('.mq');
+  if (!root) return;
+  const band = root.querySelector('.mq-band');
+  const flag = root.querySelector('.mq-flag');
+  const status = root.querySelector('.mq-status');
+  const email = band.dataset.email || '';
+  let flagTimer = 0;
+  root.setAttribute('data-js', '');
+
+  const fallbackCopy = (text) => {
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.className = 'mq-sr';
+    document.body.append(area);
+    area.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+    area.remove();
+    band.focus({ preventScroll: true });
+    return ok;
+  };
+
+  const copy = async (text) => {
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch (err) {
+        return fallbackCopy(text);
+      }
+    }
+    return fallbackCopy(text);
+  };
+
+  const say = (message) => {
+    status.textContent = '';
+    window.setTimeout(() => { status.textContent = message; }, 60);
+  };
+
+  band.addEventListener('click', async () => {
+    const ok = await copy(email);
+    flag.textContent = ok ? 'Copied' : 'Use the link above';
+    say(ok ? 'Copied ' + email + ' to your clipboard.' : 'Copying is blocked here. Use the email link above instead.');
+    band.classList.add('is-flagged');
+    window.clearTimeout(flagTimer);
+    flagTimer = window.setTimeout(() => band.classList.remove('is-flagged'), 1800);
+  });
+})();
+</script>
+</body>
+</html>

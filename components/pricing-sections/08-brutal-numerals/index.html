@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brutal Numerals pricing section for Bunker</title>
+<meta name="description" content="Server hosting plans as concrete slabs with giant price numerals that roll over when you switch region.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · pricing · custom · component scope · signature: three concrete slabs sized by the machine inside them, each carrying a price numeral so big it is the slab, which rolls over digit by digit when you move the region */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V5 · weakest: E, brutal can tip into noise; one orange for the chosen region, the recommended band and the inverted numerals keeps it to a single loud note */
+/* Hallmark · dismissed 46a · "10% less" is not a claim, the script derives it from the sample Virginia rate of 0.9 and the section labels regional rates as sample */
+:root {
+  --bn-concrete: oklch(83% 0.006 95);
+  --bn-concrete-deep: oklch(76% 0.007 95);
+  --bn-speck: oklch(70% 0.008 95 / 0.55);
+  --bn-black: oklch(16% 0.004 95);
+  --bn-ink: oklch(16% 0.004 95);
+  --bn-ink-soft: oklch(34% 0.006 95);
+  --bn-orange: oklch(72% 0.19 48);
+  --bn-orange-deep: oklch(64% 0.19 45);
+  --bn-font-num: "Bebas Neue", "Impact", "Arial Narrow", sans-serif;
+  --bn-font: "Archivo", "Arial", sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--bn-concrete);
+  color: var(--bn-ink);
+  font-family: var(--bn-font);
+  -webkit-font-smoothing: antialiased;
+}
+
+.bn {
+  padding: 48px 16px 64px;
+  font-family: var(--bn-font);
+  font-size: 1rem;
+  line-height: 1.45;
+  color: var(--bn-ink);
+}
+.bn *, .bn *::before, .bn *::after { box-sizing: border-box; }
+.bn :where(h2, h3, p, dl, dd) { margin: 0; }
+.bn h2, .bn h3 { text-wrap: balance; }
+.bn :where(a) { color: inherit; }
+.bn :focus-visible { outline: 4px solid var(--bn-black); outline-offset: 2px; }
+
+.bn-wrap { max-width: 1240px; margin-inline: auto; }
+
+.bn-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 24px 48px;
+  margin-bottom: 32px;
+}
+.bn-title {
+  font-weight: 900;
+  font-stretch: 125%;
+  font-variation-settings: "wdth" 125;
+  font-size: clamp(2.5rem, 5vw + 0.5rem, 5rem);
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+.bn-intro { max-width: 46ch; margin-top: 16px; font-size: 1.125rem; }
+.bn-sample { margin-top: 8px; font-size: 0.875rem; color: var(--bn-ink-soft); }
+
+/* Region picker */
+.bn-region { margin: 0; padding: 0; border: 0; min-width: 0; }
+.bn-region legend { padding: 0; margin-bottom: 8px; font-weight: 700; }
+.bn-regions { display: flex; border: 4px solid var(--bn-black); }
+.bn-opt {
+  position: relative;
+  display: grid;
+  grid-template-columns: 16px auto;
+  align-items: center;
+  column-gap: 12px;
+  min-height: 64px;
+  padding: 8px 20px 8px 16px;
+  background: var(--bn-concrete);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.bn-opt + .bn-opt { border-left: 4px solid var(--bn-black); }
+.bn-opt input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.bn-box { width: 16px; height: 16px; border: 3px solid var(--bn-black); grid-row: span 2; }
+.bn-city { font-weight: 800; font-size: 1.0625rem; line-height: 1.2; }
+.bn-mult { font-size: 0.875rem; line-height: 1.2; color: var(--bn-ink-soft); }
+.bn-opt:hover { background: var(--bn-concrete-deep); }
+.bn-opt:has(input:checked) { background: var(--bn-orange); }
+.bn-opt:has(input:checked) .bn-box { background: var(--bn-black); }
+.bn-opt:has(input:checked) .bn-mult { color: var(--bn-ink); }
+.bn-opt:has(input:focus-visible) { outline: 4px solid var(--bn-black); outline-offset: -10px; }
+.bn-opt:has(input:disabled) { cursor: default; }
+
+/* Slabs: a concrete wall split into three, widths follow the machine size */
+.bn-slabs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1.45fr);
+  gap: 4px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  border: 4px solid var(--bn-black);
+  background: var(--bn-black);
+}
+.bn-slab {
+  --bn-fg: var(--bn-ink);
+  --bn-soft: var(--bn-ink-soft);
+  --bn-num: var(--bn-ink);
+  --bn-btn-bg: var(--bn-black);
+  --bn-btn-fg: var(--bn-concrete);
+  --bn-btn-shadow: var(--bn-orange);
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  color: var(--bn-fg);
+  background:
+    radial-gradient(circle, var(--bn-speck) 0 1px, transparent 1.5px) 0 0 / 7px 7px,
+    radial-gradient(circle, var(--bn-speck) 0 1px, transparent 1.5px) 3px 4px / 11px 11px,
+    var(--bn-concrete);
+}
+.bn-slab:hover,
+.bn-slab:focus-within {
+  --bn-fg: var(--bn-concrete);
+  --bn-soft: var(--bn-concrete-deep);
+  --bn-num: var(--bn-orange);
+  --bn-btn-bg: var(--bn-orange);
+  --bn-btn-fg: var(--bn-black);
+  --bn-btn-shadow: var(--bn-concrete);
+  background: var(--bn-black);
+}
+.bn-band {
+  padding: 12px 24px;
+  border-bottom: 4px solid var(--bn-black);
+  background: var(--bn-orange);
+  color: var(--bn-black);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+}
+.bn-inner { display: grid; gap: 24px; flex: 1; align-content: start; padding: 24px; }
+.bn-name { font-weight: 900; font-stretch: 112%; font-variation-settings: "wdth" 112; font-size: 1.75rem; line-height: 1; }
+
+.bn-price { min-width: 0; }
+.bn-vis { display: flex; align-items: flex-start; gap: 4px; color: var(--bn-num); }
+.bn-cur { font-family: var(--bn-font-num); font-size: clamp(2rem, 9cqi, 3.5rem); line-height: 1; padding-top: 0.2em; }
+.bn-num {
+  position: relative;
+  display: inline-flex;
+  overflow: hidden;
+  font-family: var(--bn-font-num);
+  font-size: clamp(5rem, 34cqi, 13.5rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 0.9;
+  padding-top: 0.06em;
+  white-space: nowrap;
+  min-width: 0;
+}
+.bn-d { display: inline-block; }
+.bn-num.is-rolling .bn-d { animation: bn-in 460ms cubic-bezier(0.2, 0.9, 0.2, 1) both; animation-delay: calc(var(--bn-i, 0) * 45ms); }
+.bn-old { position: absolute; inset: 0.06em 0 0 0; display: inline-flex; }
+.bn-old .bn-d { animation: bn-out 360ms cubic-bezier(0.6, 0, 0.8, 0.4) both; animation-delay: calc(var(--bn-i, 0) * 45ms); }
+@keyframes bn-in { from { transform: translateY(105%); } to { transform: translateY(0); } }
+@keyframes bn-out { from { transform: translateY(0); } to { transform: translateY(-105%); } }
+.bn-per { margin-top: 8px; font-weight: 700; color: var(--bn-fg); }
+.bn-hour { color: var(--bn-soft); font-size: 0.9375rem; }
+
+.bn-specs { display: grid; grid-template-columns: auto minmax(0, 1fr); border-top: 3px solid var(--bn-fg); }
+.bn-specs dt, .bn-specs dd { padding: 8px 0; border-bottom: 2px solid var(--bn-fg); }
+.bn-specs dt { padding-right: 24px; color: var(--bn-soft); }
+.bn-specs dd { font-weight: 800; text-align: right; font-variant-numeric: tabular-nums; }
+
+.bn-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: start;
+  justify-self: start;
+  min-height: 52px;
+  padding: 0 24px;
+  border: 3px solid var(--bn-btn-bg);
+  background: var(--bn-btn-bg);
+  color: var(--bn-btn-fg);
+  font: 800 1.0625rem/1 var(--bn-font);
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 4px 4px 0 var(--bn-btn-shadow);
+  transition: transform 90ms steps(2);
+}
+.bn-btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--bn-btn-shadow); }
+.bn-btn:active { transform: translate(4px, 4px); box-shadow: none; }
+.bn-slab .bn-btn:focus-visible { outline-color: var(--bn-fg); }
+.bn-foot { margin-top: auto; padding: 0 24px 24px; }
+
+.bn-sr {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+/* Wide slabs put the numeral beside the specs */
+@container (min-width: 560px) {
+  .bn-inner { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: 40px; }
+  .bn-name, .bn-price { grid-column: 1; }
+  .bn-specs { grid-column: 2; grid-row: 1 / span 2; align-self: start; }
+  .bn-num { font-size: clamp(5rem, 20cqi, 12rem); }
+}
+
+@media (max-width: 999px) {
+  .bn-slabs { grid-template-columns: minmax(0, 1fr); }
+  .bn-head { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 559px) {
+  .bn { padding: 40px 16px 56px; }
+  .bn-regions { flex-direction: column; }
+  .bn-opt + .bn-opt { border-left: 0; border-top: 4px solid var(--bn-black); }
+  .bn-inner { padding: 20px; }
+  .bn-band { padding: 12px 20px; }
+  .bn-foot { padding: 0 20px 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bn-num.is-rolling .bn-d, .bn-old .bn-d { animation: none; }
+  .bn-old { display: none; }
+  .bn-btn { transition: none; }
+  .bn-btn:hover, .bn-btn:active { transform: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="bn" aria-labelledby="bn-title">
+    <div class="bn-wrap">
+      <div class="bn-head">
+        <div>
+          <h2 class="bn-title" id="bn-title">Rent the metal</h2>
+          <p class="bn-intro">Three plain servers, billed by the month. Transfer is in the price. Pick where the box lives and the numbers follow.</p>
+          <p class="bn-sample" data-bn-note>Sample prices in US dollars a month, before tax. Regional rates are sample.</p>
+        </div>
+        <fieldset class="bn-region">
+          <legend>Region</legend>
+          <div class="bn-regions">
+            <label class="bn-opt">
+              <input type="radio" name="bn-region" value="fra" checked disabled>
+              <span class="bn-box" aria-hidden="true"></span>
+              <span class="bn-city">Frankfurt</span>
+              <span class="bn-mult" data-bn-mult="fra">Base rate</span>
+            </label>
+            <label class="bn-opt">
+              <input type="radio" name="bn-region" value="iad" disabled>
+              <span class="bn-box" aria-hidden="true"></span>
+              <span class="bn-city">Virginia</span>
+              <span class="bn-mult" data-bn-mult="iad">10% less</span>
+            </label>
+            <label class="bn-opt">
+              <input type="radio" name="bn-region" value="sin" disabled>
+              <span class="bn-box" aria-hidden="true"></span>
+              <span class="bn-city">Singapore</span>
+              <span class="bn-mult" data-bn-mult="sin">15% more</span>
+            </label>
+          </div>
+        </fieldset>
+      </div>
+
+      <ul class="bn-slabs">
+        <li class="bn-slab" data-bn-plan="pit">
+          <div class="bn-inner">
+            <h3 class="bn-name">Pit</h3>
+            <div class="bn-price">
+              <p class="bn-sr" data-bn-sr>$6.00 a month</p>
+              <p class="bn-vis" aria-hidden="true"><span class="bn-cur" data-bn-cur>$</span><span class="bn-num" data-bn-num>6.00</span></p>
+              <p class="bn-per">a month</p>
+              <p class="bn-hour" data-bn-hour>About $0.0082 an hour over 730 hours</p>
+            </div>
+            <dl class="bn-specs">
+              <dt>vCPU</dt><dd>1</dd>
+              <dt>RAM</dt><dd>2 GB</dd>
+              <dt>Storage</dt><dd>40 GB NVMe</dd>
+              <dt>Transfer</dt><dd>1 TB</dd>
+            </dl>
+          </div>
+          <div class="bn-foot"><a class="bn-btn" href="#deploy-pit">Deploy a Pit</a></div>
+        </li>
+        <li class="bn-slab" data-bn-plan="vault">
+          <p class="bn-band">Recommended for a production app that keeps its database on the same box.</p>
+          <div class="bn-inner">
+            <h3 class="bn-name">Vault</h3>
+            <div class="bn-price">
+              <p class="bn-sr" data-bn-sr>$24.00 a month</p>
+              <p class="bn-vis" aria-hidden="true"><span class="bn-cur" data-bn-cur>$</span><span class="bn-num" data-bn-num>24.00</span></p>
+              <p class="bn-per">a month</p>
+              <p class="bn-hour" data-bn-hour>About $0.0329 an hour over 730 hours</p>
+            </div>
+            <dl class="bn-specs">
+              <dt>vCPU</dt><dd>4</dd>
+              <dt>RAM</dt><dd>8 GB</dd>
+              <dt>Storage</dt><dd>160 GB NVMe</dd>
+              <dt>Transfer</dt><dd>4 TB</dd>
+            </dl>
+          </div>
+          <div class="bn-foot"><a class="bn-btn" href="#deploy-vault">Deploy a Vault</a></div>
+        </li>
+        <li class="bn-slab" data-bn-plan="silo">
+          <div class="bn-inner">
+            <h3 class="bn-name">Silo</h3>
+            <div class="bn-price">
+              <p class="bn-sr" data-bn-sr>$96.00 a month</p>
+              <p class="bn-vis" aria-hidden="true"><span class="bn-cur" data-bn-cur>$</span><span class="bn-num" data-bn-num>96.00</span></p>
+              <p class="bn-per">a month</p>
+              <p class="bn-hour" data-bn-hour>About $0.1315 an hour over 730 hours</p>
+            </div>
+            <dl class="bn-specs">
+              <dt>vCPU</dt><dd>16</dd>
+              <dt>RAM</dt><dd>32 GB</dd>
+              <dt>Storage</dt><dd>640 GB NVMe</dd>
+              <dt>Transfer</dt><dd>10 TB</dd>
+            </dl>
+          </div>
+          <div class="bn-foot"><a class="bn-btn" href="#deploy-silo">Deploy a Silo</a></div>
+        </li>
+      </ul>
+      <p class="bn-sr" aria-live="polite" data-bn-live></p>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const root = document.querySelector('.bn');
+  if (!root) return;
+  root.setAttribute('data-js', '');
+
+  // Pricing data and arithmetic. Every derived figure is computed from these sample numbers.
+  const HOURS_A_MONTH = 730;
+  const PLANS = { pit: { name: 'Pit', base: 6 }, vault: { name: 'Vault', base: 24 }, silo: { name: 'Silo', base: 96 } };
+  const REGIONS = {
+    fra: { name: 'Frankfurt', rate: 1 },
+    iad: { name: 'Virginia', rate: 0.9 },
+    sin: { name: 'Singapore', rate: 1.15 },
+  };
+  const cents = (n) => Math.round(n * 100) / 100;
+  const monthly = (plan, region) => cents(PLANS[plan].base * REGIONS[region].rate);
+  const hourly = (plan, region) => Math.round((monthly(plan, region) / HOURS_A_MONTH) * 10000) / 10000;
+  const money = (n, digits) => new Intl.NumberFormat('en-US', {
+    style: 'currency', currency: 'USD', minimumFractionDigits: digits, maximumFractionDigits: digits,
+  }).format(n);
+  const rateLabel = (rate) => {
+    if (rate === 1) return 'Base rate';
+    const pct = Math.round(Math.abs(rate - 1) * 100);
+    return pct + '% ' + (rate < 1 ? 'less' : 'more');
+  };
+  // End of pricing arithmetic
+
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const live = root.querySelector('[data-bn-live]');
+  let timer = 0;
+  const announce = (text) => {
+    window.clearTimeout(timer);
+    timer = window.setTimeout(() => { live.textContent = text; }, 300);
+  };
+
+  Object.keys(REGIONS).forEach((k) => {
+    const el = root.querySelector('[data-bn-mult="' + k + '"]');
+    if (el) el.textContent = rateLabel(REGIONS[k].rate);
+  });
+
+  const digits = (host, text) => {
+    host.textContent = '';
+    [...text].forEach((ch, i) => {
+      const d = document.createElement('span');
+      d.className = 'bn-d';
+      d.style.setProperty('--bn-i', String(i));
+      d.textContent = ch;
+      host.append(d);
+    });
+  };
+
+  const parts = (n) => {
+    const p = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2 }).formatToParts(n);
+    return {
+      cur: p.filter((x) => x.type === 'currency').map((x) => x.value).join(''),
+      num: p.filter((x) => x.type !== 'currency').map((x) => x.value).join(''),
+    };
+  };
+
+  const slabs = [...root.querySelectorAll('[data-bn-plan]')].map((el) => ({
+    el,
+    plan: el.getAttribute('data-bn-plan'),
+    sr: el.querySelector('[data-bn-sr]'),
+    cur: el.querySelector('[data-bn-cur]'),
+    num: el.querySelector('[data-bn-num]'),
+    hour: el.querySelector('[data-bn-hour]'),
+  }));
+
+  const roll = (host, text) => {
+    const old = host.querySelector('.bn-old');
+    if (old) old.remove();
+    const prev = host.textContent;
+    if (prev === text) return;
+    if (reduce.matches) { digits(host, text); return; }
+    digits(host, text);
+    host.classList.remove('is-rolling');
+    void host.offsetWidth;
+    host.classList.add('is-rolling');
+    const layer = document.createElement('span');
+    layer.className = 'bn-old';
+    digits(layer, prev);
+    host.append(layer);
+    window.setTimeout(() => { if (layer.isConnected) layer.remove(); }, 900);
+  };
+
+  const render = (region, animate) => {
+    slabs.forEach((s) => {
+      const m = monthly(s.plan, region);
+      const p = parts(m);
+      s.cur.textContent = p.cur;
+      if (animate) roll(s.num, p.num); else digits(s.num, p.num);
+      s.sr.textContent = money(m, 2) + ' a month';
+      s.hour.textContent = 'About ' + money(hourly(s.plan, region), 4) + ' an hour over ' + HOURS_A_MONTH + ' hours';
+    });
+    if (animate) {
+      announce(REGIONS[region].name + ' selected. ' + slabs.map((s) => PLANS[s.plan].name + ' ' + money(monthly(s.plan, region), 2)).join(', ') + ' a month.');
+    }
+  };
+
+  const radios = [...root.querySelectorAll('input[name="bn-region"]')];
+  radios.forEach((r) => {
+    r.disabled = false;
+    r.addEventListener('change', () => { if (r.checked) render(r.value, true); });
+  });
+  const start = radios.find((r) => r.checked);
+  render(start ? start.value : 'fra', false);
+})();
+</script>
+</body>
+</html>

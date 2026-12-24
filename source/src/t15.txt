@@ -1,0 +1,122 @@
+=== meta
+{ dir: 'cta-sections/15-install-line', p: 'in', title: 'Install Line', brand: 'Tarn', style: 'One giant command', diff: 'easy', genre: 'modern-minimal',
+  summary: 'A developer tool section where the call to action is the install command, set as large as it fits.',
+  interaction: 'It picks the command for your system. Switch system, then press the command to copy it.',
+  fonts: ['Reddit Mono:wght@400;500;700'],
+  sig: 'the command is the button, and it fills the page',
+  crit: 'P5 H5 E5 S5 R5 V4 · weakest: V, one typeface and two colours; the size of the command does the rest',
+  live: 'Free and open source. It keeps your backups in plain folders · one system is always chosen, so there is always a command for plain folders to copy',
+  doc: {
+    what: 'Build a call to action for Tarn, a fictional command-line backup tool. Developers do not want a button that leads to a page that shows a command. They want the command. So the command is the button: it fills the section and copies itself when pressed.',
+    comp: 'The headline is at the top left with the choice of system at the top right. The command takes the middle, broken at its natural spaces into two or three giant lines, starting with a prompt sign. A bar along the bottom holds what the press will do on the left and what to run next on the right. On phones the systems sit under the headline and the command keeps the same breaks.',
+    art: 'Very dark pine and one sharp lime. Reddit Mono everywhere, at 700 for the command, 500 for the headline and 400 for the rest. The whole command area turns lime with dark text when hovered or copied. No fake terminal window, no three coloured dots, no typing animation, no glow.',
+    inter: 'The page guesses the visitor\'s system and picks Mac, Windows or Linux. Pressing a system swaps the command. Pressing the command copies it, turns the area lime, and changes the bar to "Copied. Paste it in your terminal." for as long as the pointer stays, then goes back after a few seconds. The font size follows the longest word, so nothing ever breaks in the middle.',
+    acc: 'The command is a real button named "Copy: brew install tarn". The systems are radio buttons, so arrow keys work. The result is announced. If the clipboard is blocked, the text is selected instead. Both colour pairs are above 7:1. The colour change is instant under reduced motion. With scripting off, the Mac command shows as text that can be selected.',
+    content: 'Headline: "Back up in one line." Line: "Free and open source. It keeps your backups in plain folders." Commands: `brew install tarn`, `winget install tarn`, `curl -fsSL tarn.example/install | sh`. Next step: `tarn keep ~/work`. The tool does not exist, so the commands are samples.',
+    accept: ['The copied text is exactly the command shown, on one line.', 'The guess is right on Windows, Mac and Linux.', 'No word of a command breaks at 320px.', 'The copied state clears itself.', 'The command is visible at 1280 by 800.'] } }
+=== css
+:root {
+  --in-bg: oklch(22% 0.042 165);
+  --in-ink: oklch(90% 0.19 122);
+  --in-soft: oklch(80% 0.075 135);
+  --in-line: oklch(40% 0.06 160);
+  --in-focus: var(--in-ink);
+  --in-font: "Reddit Mono", ui-monospace, Consolas, monospace;
+}
+
+.in { --side: max(36px, calc((100vi - 1640px) / 2)); display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; }
+.in-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 40px; padding: 28px var(--side) 24px; }
+.in-title { font-size: clamp(1.75rem, 1.2rem + 1.7vw, 3rem); font-weight: 500; line-height: 1.1; letter-spacing: -0.045em; overflow-wrap: break-word; }
+.in-line { margin-top: 8px; color: var(--in-soft); letter-spacing: -0.02em; }
+.in-kinds { display: flex; gap: 4px; }
+.in-kinds label { position: relative; display: grid; place-items: center; min-height: 48px; padding: 0 20px; font-weight: 500; cursor: pointer; }
+.in-kinds label:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.in-kinds label:has(:checked) { background: var(--in-ink); color: var(--in-bg); }
+.in-kinds label:has(:focus-visible) { outline: 3px solid var(--in-focus); outline-offset: 3px; }
+.in-kinds input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+
+.in-cmd { display: grid; align-content: center; width: 100%; padding: 24px var(--side); border: 0; border-block: 2px solid var(--in-line); background: var(--in-bg); color: var(--in-ink); font: 700 min(calc((100vi - 72px) * var(--fit, 0.13)), 15rem)/1 var(--in-font); letter-spacing: -0.075em; text-align: left; cursor: pointer; transition: background-color 120ms, color 120ms; -webkit-tap-highlight-color: transparent; }
+.in-cmd span { display: block; white-space: nowrap; }
+.in-cmd:hover, .in-cmd[data-done] { background: var(--in-ink); color: var(--in-bg); }
+.in-cmd:active span { transform: translateY(2px); }
+.in-cmd:focus-visible { outline: 4px solid currentColor; outline-offset: -12px; }
+
+.in-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 40px; padding: 20px var(--side) 24px; font-size: 1.125rem; letter-spacing: -0.02em; }
+.in-foot code { font: 700 1em/1 var(--in-font); color: var(--in-ink); white-space: nowrap; }
+.in-next { color: var(--in-soft); }
+
+@media (max-width: 799px) {
+  .in { --side: 20px; }
+  .in-top { padding-block: 28px 20px; }
+  .in-kinds { width: 100%; }
+  .in-kinds label { flex: 1; padding: 0 8px; }
+  .in-cmd { font-size: min(calc((100vi - 40px) * var(--fit, 0.13)), 9rem); line-height: 1.12; }
+  .in-foot { font-size: 1.0625rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .in-cmd { transition: none; }
+}
+=== html
+<section class="in" aria-labelledby="in-title">
+  <div class="in-top">
+    <div>
+      <h2 class="in-title" id="in-title">Back up in one line.</h2>
+      <p class="in-line">Free and open source. It keeps your backups in plain folders.</p>
+    </div>
+    <fieldset class="in-kinds" aria-label="Your system" data-kinds>
+      <label><input type="radio" name="in-os" value="mac" checked>Mac</label>
+      <label><input type="radio" name="in-os" value="windows">Windows</label>
+      <label><input type="radio" name="in-os" value="linux">Linux</label>
+    </fieldset>
+  </div>
+  <button class="in-cmd" type="button" aria-label="Copy: brew install tarn" data-primary><span>brew</span><span>install</span><span>tarn</span></button>
+  <div class="in-foot">
+    <p role="status" data-say>Press the command to copy it.</p>
+    <p class="in-next">Then run <code>tarn keep ~/work</code> Sample tool.</p>
+  </div>
+</section>
+=== js
+// Each command is written as the lines it should break into.
+const COMMANDS = {
+  mac: ['brew', 'install', 'tarn'],
+  windows: ['winget', 'install', 'tarn'],
+  linux: ['curl -fsSL', 'tarn.example', '/install | sh'],
+};
+const WIDE = { mac: ['brew install', 'tarn'], windows: ['winget install', 'tarn'], linux: ['curl -fsSL', 'tarn.example', '/install | sh'] };
+const button = $('[data-primary]'), say = $('[data-say]'), narrow = matchMedia('(max-width: 799px)');
+let timer;
+const os = () => $('[data-kinds] :checked').value;
+const text = () => (os() === 'linux' ? 'curl -fsSL tarn.example/install | sh' : COMMANDS[os()].join(' '));
+
+function write() {
+  const lines = (narrow.matches ? COMMANDS : WIDE)[os()];
+  button.replaceChildren(...lines.map((l) => Object.assign(document.createElement('span'), { textContent: l })));
+  // One letter of Reddit Mono, with this spacing, is about 0.53 of the font size wide.
+  button.style.setProperty('--fit', (1 / (Math.max(...lines.map((l) => l.length)) * 0.53)).toFixed(4));
+  button.setAttribute('aria-label', `Copy: ${text()}`);
+  clear();
+}
+function clear() {
+  clearTimeout(timer);
+  button.removeAttribute('data-done');
+  say.textContent = 'Press the command to copy it.';
+}
+button.addEventListener('click', async () => {
+  clearTimeout(timer);
+  try {
+    await navigator.clipboard.writeText(text());
+    button.dataset.done = '';
+    say.textContent = 'Copied. Paste it in your terminal.';
+  } catch {
+    getSelection().selectAllChildren(button);
+    say.textContent = 'The command is selected. Copy it from there.';
+  }
+  timer = setTimeout(clear, 5000);
+});
+$('[data-kinds]').addEventListener('change', write);
+narrow.addEventListener('change', write);
+
+const agent = navigator.userAgent;
+const guess = /Windows/.test(agent) ? 'windows' : /Linux|X11|CrOS/.test(agent) && !/Android/.test(agent) ? 'linux' : 'mac';
+$(`[value="${guess}"]`).checked = true;
+write();

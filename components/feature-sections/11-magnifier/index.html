@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magnifier features for Ninefold</title>
+<meta name="description" content="Pass a magnifier over three jumpers and read how the one under the glass was knitted.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Wittgenstein:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+/* Hallmark · features · custom · component scope · signature: a round glass that shows real stitches at almost three times the size */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R4 V5 · weakest: R, a pointer effect fails on touch; the glass has its own handle to drag and three buttons do the same job */
+:root {
+  --mg-bg: oklch(23% 0.03 50);
+  --mg-ink: oklch(94% 0.025 85);
+  --mg-line: oklch(45% 0.04 55);
+  --mg-over: oklch(31% 0.035 50);
+  --mg-focus: var(--mg-ink);
+  --mg-font: "Wittgenstein", Georgia, serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body { background: var(--mg-bg); color: var(--mg-ink); font-family: var(--mg-font); -webkit-font-smoothing: antialiased; }
+
+.mg { box-sizing: border-box; min-height: min(100svh, 900px); background: var(--mg-bg); color: var(--mg-ink); font-family: var(--mg-font); font-size: 1.0625rem; line-height: 1.45; }
+.mg *, .mg *::before, .mg *::after { box-sizing: border-box; }
+.mg :where(h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote, fieldset, legend, pre) { margin: 0; padding: 0; border: 0; min-width: 0; }
+.mg :where(h1, h2, h3) { text-wrap: balance; }
+.mg :where(p, li) { text-wrap: pretty; }
+.mg [hidden] { display: none; }
+.mg :focus-visible { outline: 3px solid var(--mg-focus); outline-offset: 3px; }
+.mg :is(button, summary):active { translate: 0 1px; }
+.mg button:disabled { cursor: default; translate: none; }
+
+.mg { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); font-size: 1.125rem; }
+.mg-text { display: grid; grid-template-rows: auto 1fr auto; gap: 32px; padding: 48px 40px 36px max(40px, calc((100vi - 1720px) / 2)); }
+.mg-title { font-size: clamp(2.75rem, 0.8rem + 3.6vw, 5rem); font-weight: 500; line-height: 0.98; letter-spacing: -0.04em; overflow-wrap: break-word; }
+.mg-say { align-self: end; min-height: 11em; }
+.mg-say h3 { font-size: 1.75rem; font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; }
+.mg-say p { margin-top: 12px; line-height: 1.5; }
+.mg-go { display: flex; flex-direction: column; }
+.mg-go button { min-height: 52px; padding: 0; border: 0; border-top: 1px solid var(--mg-line); background: transparent; color: inherit; font: 400 1.25rem/1 var(--mg-font); text-align: left; cursor: pointer; }
+.mg-go button:hover { background: var(--mg-over); }
+.mg-go button[aria-pressed="true"] { font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; }
+
+.mg-view { position: relative; min-height: 420px; overflow: clip; background: var(--mg-line); cursor: none; }
+.mg-view > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.mg-glass { position: absolute; left: 0; top: 0; z-index: 1; width: var(--d); height: var(--d); padding: 0; overflow: hidden; border: 0; border-radius: 50%; background: var(--mg-bg); --d: 280px; transform: translate(calc(var(--x) * 1px - 50%), calc(var(--y) * 1px - 50%)); cursor: none; touch-action: none; }
+.mg-glass::after { content: ""; position: absolute; inset: 0; border: 6px solid var(--mg-ink); border-radius: 50%; }
+.mg-glass:active { translate: none !important; }
+.mg-glass img { position: absolute; left: 0; top: 0; width: calc(var(--w) * var(--zoom) * 1px); height: calc(var(--h) * var(--zoom) * 1px); max-width: none; object-fit: cover; transform: translate(calc(var(--d) / 2 - var(--x) * var(--zoom) * 1px), calc(var(--d) / 2 - var(--y) * var(--zoom) * 1px)); pointer-events: none; }
+.mg-glass:focus-visible { outline-offset: 5px; }
+.mg-by { position: absolute; right: 0; bottom: 0; padding: 4px 12px; background: var(--mg-bg); font-size: 0.875rem; cursor: auto; }
+.mg-by a { color: inherit; }
+.mg:not([data-js]) :is(.mg-glass, .mg-go) { display: none; }
+
+@media (max-width: 899px) {
+  .mg { grid-template-columns: minmax(0, 1fr); }
+  .mg-text { display: contents; }
+  .mg-title { order: 1; padding: 36px 20px 24px; font-size: clamp(2.75rem, 13vw, 5rem); }
+  .mg-view { order: 2; min-height: 0; aspect-ratio: 1; }
+  .mg-glass { --d: 200px; }
+  .mg-go { order: 3; padding: 0 20px; }
+  .mg-go button:first-child { border-top: 0; }
+  .mg-say { order: 4; min-height: 11em; padding: 12px 20px 28px; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="mg" aria-labelledby="mg-title">
+    <div class="mg-text">
+      <h2 class="mg-title" id="mg-title">Look closer. We did.</h2>
+      <div class="mg-say" aria-live="polite" aria-atomic="true">
+        <h3 data-name>Ivory, half fisherman rib</h3>
+        <p data-text>Every second stitch is knitted into the row below. It takes twice the wool and traps twice the air, so one layer is enough.</p>
+      </div>
+      <div class="mg-go" role="group" aria-label="Move the glass to">
+        <button type="button" data-to="0" aria-pressed="false">Mustard</button>
+        <button type="button" data-to="1" aria-pressed="true">Ivory</button>
+        <button type="button" data-to="2" aria-pressed="false">Acorn</button>
+      </div>
+    </div>
+    <div class="mg-view" data-view>
+      <img src="https://images.unsplash.com/photo-1634901581982-6b408cf4226a?w=2000&amp;q=80&amp;auto=format&amp;fit=crop" alt="Three ribbed jumpers side by side: mustard, ivory and brown">
+      <button class="mg-glass" type="button" aria-label="Magnifier. Move it with the arrow keys." data-glass><img src="https://images.unsplash.com/photo-1634901581982-6b408cf4226a?w=3600&amp;q=80&amp;auto=format&amp;fit=crop" alt="Three ribbed jumpers side by side: mustard, ivory and brown" aria-hidden="true"></button>
+      <p class="mg-by">Photo on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a> by <a href="https://unsplash.com/@kate_gliz?utm_source=component_library&amp;utm_medium=referral">Kateryna Hliznitsova</a>.</p>
+    </div>
+  </section>
+</main>
+<script>
+(() => {
+  const root = document.querySelector('.mg');
+  const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
+  root.dataset.js = '';
+
+  // to: where each jumper ends across the photo, 0 to 1. at: where its button puts the glass.
+  const KNITS = [
+    { to: 0.4, at: [0.2, 0.62], name: 'Mustard, wide rib', text: 'Two stitches forward, two back, on thick needles. The ribs pull in when you wash it, so the shape comes back each time.' },
+    { to: 0.69, at: [0.53, 0.34], name: 'Ivory, half fisherman rib', text: 'Every second stitch is knitted into the row below. It takes twice the wool and traps twice the air, so one layer is enough.' },
+    { to: Infinity, at: [0.82, 0.62], name: 'Acorn, cotton rib', text: 'The same rib in heavy cotton for people who find wool itchy. It is linked by hand at the cuff, so there is no seam to rub.' },
+  ];
+  const ZOOM = 2.6, view = $('[data-view]'), glass = $('[data-glass]'), photo = view.querySelector('img');
+  let x = 0, y = 0, on = 1, size = [0, 0], held = false;
+
+  // Which part of the photo, 0 to 1, is at this point of the frame? The photo is cropped like object-fit: cover.
+  function across(px) {
+    const ratio = photo.naturalWidth / photo.naturalHeight || 1.5, wide = Math.max(size[0], size[1] * ratio);
+    return (px + (wide - size[0]) / 2) / wide;
+  }
+  function place(nx, ny) {
+    x = Math.min(size[0], Math.max(0, nx));
+    y = Math.min(size[1], Math.max(0, ny));
+    view.style.setProperty('--x', x);
+    view.style.setProperty('--y', y);
+    const at = across(x), now = KNITS.findIndex((k) => at <= k.to);
+    if (now === on) return;
+    on = now;
+    $('[data-name]').textContent = KNITS[on].name;
+    $('[data-text]').textContent = KNITS[on].text;
+    $$('[data-to]').forEach((b, i) => b.setAttribute('aria-pressed', i === on));
+  }
+  function jump(i) {
+    const ratio = photo.naturalWidth / photo.naturalHeight || 1.5, wide = Math.max(size[0], size[1] * ratio);
+    place(KNITS[i].at[0] * wide - (wide - size[0]) / 2, KNITS[i].at[1] * size[1]);
+  }
+  function measure() {
+    const was = size;
+    size = [view.clientWidth, view.clientHeight];
+    view.style.setProperty('--w', size[0]);
+    view.style.setProperty('--h', size[1]);
+    view.style.setProperty('--zoom', ZOOM);
+    if (was[0]) place((x / was[0]) * size[0], (y / was[1]) * size[1]); else jump(1);
+  }
+  const follow = (e) => { const r = view.getBoundingClientRect(); place(e.clientX - r.left, e.clientY - r.top); };
+  view.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' || held) follow(e); });
+  glass.addEventListener('pointerdown', (e) => { held = true; glass.setPointerCapture(e.pointerId); });
+  ['pointerup', 'pointercancel'].forEach((t) => glass.addEventListener(t, () => { held = false; }));
+  glass.addEventListener('keydown', (e) => {
+    const step = { ArrowLeft: [-24, 0], ArrowRight: [24, 0], ArrowUp: [0, -24], ArrowDown: [0, 24] }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    place(x + step[0], y + step[1]);
+  });
+  $$('[data-to]').forEach((b, i) => b.addEventListener('click', () => jump(i)));
+  measure();
+  new ResizeObserver(measure).observe(view);
+
+  // Photos that drop on a shaky connection get two more tries.
+  const again = (img) => {
+    const n = Number(img.dataset.tries || 0);
+    if (n > 1) return;
+    img.dataset.tries = n + 1;
+    setTimeout(() => { img.src = img.src; }, 600 * (n + 1));
+  };
+  root.addEventListener('error', (e) => { if (e.target.tagName === 'IMG') again(e.target); }, true);
+  root.querySelectorAll('img').forEach((img) => { if (img.complete && !img.naturalWidth && img.src) again(img); });
+})();
+</script>
+</body>
+</html>

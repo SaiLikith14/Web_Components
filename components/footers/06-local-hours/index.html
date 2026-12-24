@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A restaurant footer with weekly hours and a scrubber that previews any hour of the day in Lisbon time.">
+<title>Local Hours footer for Ostra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..600&family=Instrument+Serif&display=swap">
+<style>
+/* Hallmark · footer · custom · component scope · signature: a 24-hour tide scrubber that walks a sun and moon across the horizon and turns the footer sky from day to night */
+/* Hallmark · pre-emit critique: P4 H4 E5 S5 R4 V5 · weakest: R, the hours table crowded at 390px, so each service drops to its own line on narrow screens */
+
+:root {
+  --lh-page: oklch(0.975 0.008 205);
+  --lh-page-ink: oklch(0.46 0.03 205);
+  --lh-sky-dawn: oklch(0.87 0.045 205);
+  --lh-sky-day: oklch(0.95 0.025 205);
+  --lh-sky-late: oklch(0.89 0.055 205);
+  --lh-sky-dusk: oklch(0.38 0.07 205);
+  --lh-sky-night: oklch(0.26 0.055 205);
+  --lh-sky-deep: oklch(0.19 0.04 205);
+  --lh-teal-ink: oklch(0.29 0.065 205);
+  --lh-teal-muted: oklch(0.4 0.06 205);
+  --lh-foam: oklch(0.97 0.015 200);
+  --lh-foam-muted: oklch(0.85 0.03 200);
+  --lh-font-display: "Instrument Serif", Georgia, serif;
+  --lh-font-text: "Instrument Sans", system-ui, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--lh-page);
+  font-family: var(--lh-font-text);
+}
+.demo-page { padding: 48px 24px; color: var(--lh-page-ink); font-size: 16px; text-align: center; }
+.demo-page p { margin: 0; font-size: 1.375rem; line-height: 1.4; text-wrap: balance; }
+
+.lh {
+  --lh-ink: var(--lh-teal-ink);
+  --lh-muted: var(--lh-teal-muted);
+  --lh-ground: var(--lh-sky-day);
+  --lh-r: 104px;
+  --lh-disc: 24px;
+  position: relative;
+  isolation: isolate;
+  margin-top: auto;
+  color: var(--lh-ink);
+  font-family: var(--lh-font-text);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.lh.is-night {
+  --lh-ink: var(--lh-foam);
+  --lh-muted: var(--lh-foam-muted);
+  --lh-ground: var(--lh-sky-night);
+}
+.lh *, .lh *::before, .lh *::after { box-sizing: border-box; }
+
+/* Sky: stacked layers on one hue, crossfaded with opacity */
+.lh-sky { position: absolute; inset: 0; z-index: -1; }
+.lh-layer { position: absolute; inset: 0; opacity: 0; transition: opacity 700ms cubic-bezier(0.4, 0, 0.2, 1); }
+.lh-layer.is-on { opacity: 1; }
+.lh-layer--dawn { background: var(--lh-sky-dawn); }
+.lh-layer--day { background: var(--lh-sky-day); }
+.lh-layer--late { background: var(--lh-sky-late); }
+.lh-layer--dusk { background: var(--lh-sky-dusk); }
+.lh-layer--night { background: var(--lh-sky-night); }
+.lh-layer--deep { background: var(--lh-sky-deep); }
+
+.lh-wrap {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: 0 clamp(20px, 5vw, 64px) 32px;
+}
+
+/* Horizon band: sun and moon ride one arm that pivots at the waterline */
+.lh-horizon {
+  position: relative;
+  height: calc(var(--lh-r) + var(--lh-disc) + 24px);
+  overflow: hidden;
+}
+.lh-track {
+  position: absolute;
+  left: calc(50% - var(--lh-r));
+  bottom: calc(-1 * var(--lh-r));
+  width: calc(2 * var(--lh-r));
+  height: calc(2 * var(--lh-r));
+  border: 1px dashed currentColor;
+  border-radius: 50%;
+  opacity: 0.35;
+}
+.lh-arm {
+  position: absolute;
+  left: calc(50% - var(--lh-disc) / 2);
+  bottom: calc(-1 * var(--lh-r) - var(--lh-disc) / 2);
+  width: var(--lh-disc);
+  height: calc(2 * var(--lh-r) + var(--lh-disc));
+  transform: rotate(var(--lh-angle, 30deg));
+  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.lh-sun, .lh-moon {
+  position: absolute;
+  left: 0;
+  width: var(--lh-disc);
+  height: var(--lh-disc);
+  border-radius: 50%;
+}
+.lh-sun { top: 0; background: currentColor; }
+.lh-moon { bottom: 0; border: 2px solid currentColor; }
+.lh-sea {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+.lh-clock {
+  position: absolute;
+  left: 0;
+  top: 24px;
+  margin: 0;
+  font-size: 15px;
+  color: var(--lh-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.lh-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+  padding-top: 32px;
+}
+
+.lh-mark {
+  margin: 0;
+  font-family: var(--lh-font-display);
+  font-weight: 400;
+  font-size: clamp(72px, 14vw, 168px);
+  line-height: 0.85;
+  letter-spacing: -0.02em;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+.lh-where { margin: 12px 0 0; color: var(--lh-muted); }
+
+.lh-status { margin: 32px 0 0; max-width: 32ch; }
+.lh-state {
+  display: block;
+  font-family: var(--lh-font-display);
+  font-size: clamp(32px, 4vw, 44px);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  text-wrap: balance;
+}
+.lh-detail { display: block; margin-top: 4px; color: var(--lh-muted); }
+
+.lh-scrub { margin-top: 24px; max-width: 520px; }
+.lh-scrub-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.lh-scrub label { font-size: 15px; }
+.lh-scrub output { font-variant-numeric: tabular-nums; font-size: 15px; color: var(--lh-muted); }
+.lh-range {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.lh-range::-webkit-slider-runnable-track { height: 8px; background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat; }
+.lh-range::-moz-range-track { height: 8px; background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat; }
+.lh-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  margin-top: -8px;
+  border-radius: 50%;
+  border: 0;
+  background: currentColor;
+}
+.lh-range::-moz-range-thumb { width: 24px; height: 24px; border: 0; border-radius: 50%; background: currentColor; }
+.lh-range:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 4px; }
+.lh-ticks {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  color: var(--lh-muted);
+  font-variant-numeric: tabular-nums;
+}
+.lh-now {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 12px;
+  padding: 0 20px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 120ms ease;
+}
+.lh-now:hover { background: var(--lh-ink); color: var(--lh-ground); }
+.lh-now:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.lh-now[aria-pressed="true"] { background: var(--lh-ink); color: var(--lh-ground); }
+.lh-now:active { transform: translateY(1px); }
+.lh-now:disabled { background: transparent; color: var(--lh-muted); border-style: dashed; cursor: not-allowed; }
+.lh-range:active { cursor: grabbing; }
+
+/* Hours */
+.lh-hours h2 { margin: 0 0 12px; font-size: 15px; font-weight: 600; text-wrap: balance; }
+.lh-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.lh-table th, .lh-table td {
+  padding: 12px 0;
+  border-top: 1px solid color-mix(in oklch, currentColor 28%, transparent);
+  text-align: left;
+  vertical-align: top;
+  font-weight: 400;
+}
+.lh-table tr:last-child th, .lh-table tr:last-child td { border-bottom: 1px solid color-mix(in oklch, currentColor 28%, transparent); }
+.lh-table th { width: 40%; padding-right: 16px; }
+.lh-table td span { display: block; }
+.lh-table .is-closed { color: var(--lh-muted); }
+.lh-table tr.is-today th, .lh-table tr.is-today td { font-weight: 600; }
+.lh-table tr.is-today th { box-shadow: inset 3px 0 0 currentColor; padding-left: 12px; }
+
+/* Base row */
+.lh-base {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid color-mix(in oklch, currentColor 28%, transparent);
+}
+.lh-base address { font-style: normal; }
+.lh-reserve {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: 44px;
+  padding: 0 24px;
+  border-radius: 999px;
+  background: var(--lh-ink);
+  color: var(--lh-ground);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 200ms ease;
+}
+.lh-reserve:hover { transform: translateY(-2px); }
+.lh-reserve:active { transform: translateY(0); }
+.lh-reserve:focus-visible { outline: 2px solid var(--lh-ink); outline-offset: 3px; }
+.lh-nav ul { display: flex; flex-wrap: wrap; gap: 0 24px; margin: 0; padding: 0; list-style: none; }
+.lh-nav a, .lh-base address a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  text-decoration-color: color-mix(in oklch, currentColor 40%, transparent);
+  white-space: nowrap;
+}
+.lh-nav a:hover, .lh-base address a:hover { text-decoration-color: currentColor; }
+.lh-nav a:focus-visible, .lh-base address a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 2px; }
+.lh-legal { margin: 0; font-size: 14px; color: var(--lh-muted); }
+
+@media (min-width: 720px) {
+  .lh { --lh-r: 128px; --lh-disc: 28px; }
+  .lh-grid { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 48px; }
+  .lh-base { grid-template-columns: auto auto minmax(0, 1fr); align-items: center; gap: 24px 40px; }
+  .lh-legal { grid-column: 1 / -1; }
+}
+@media (min-width: 1100px) {
+  .lh { --lh-r: 148px; }
+  .lh-grid { gap: 96px; }
+  .lh-table td span { display: inline; }
+  .lh-table td span + span::before { content: ", "; }
+  .lh-base { grid-template-columns: auto auto minmax(0, 1fr) auto; }
+  .lh-nav ul { justify-content: flex-end; }
+  .lh-legal { grid-column: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lh-layer, .lh-arm, .lh-now, .lh-reserve { transition: none; }
+  .lh-reserve:hover { transform: none; }
+}
+</style>
+</head>
+<body>
+<!-- sample page: start. It stands in for your own page; delete it, and the .demo-page rules in the CSS. -->
+<main class="demo-page">
+  <p>The menu changes with the boats. Ask us what came in this morning.</p>
+</main>
+<!-- sample page: end -->
+
+<footer class="lh">
+  <div class="lh-sky" aria-hidden="true">
+    <div class="lh-layer lh-layer--dawn" data-stop="dawn"></div>
+    <div class="lh-layer lh-layer--day is-on" data-stop="day"></div>
+    <div class="lh-layer lh-layer--late" data-stop="late"></div>
+    <div class="lh-layer lh-layer--dusk" data-stop="dusk"></div>
+    <div class="lh-layer lh-layer--night" data-stop="night"></div>
+    <div class="lh-layer lh-layer--deep" data-stop="deep"></div>
+  </div>
+
+  <div class="lh-wrap">
+    <div class="lh-horizon" aria-hidden="true">
+      <p class="lh-clock" data-lh-clock>Lisbon time</p>
+      <div class="lh-track"></div>
+      <div class="lh-arm" data-lh-arm>
+        <span class="lh-sun"></span>
+        <span class="lh-moon"></span>
+      </div>
+      <svg class="lh-sea" viewBox="0 0 1200 16" preserveAspectRatio="none" focusable="false">
+        <path vector-effect="non-scaling-stroke" d="M0 9 C 50 3, 100 3, 150 9 S 250 15, 300 9 S 400 3, 450 9 S 550 15, 600 9 S 700 3, 750 9 S 850 15, 900 9 S 1000 3, 1050 9 S 1150 15, 1200 9"/>
+      </svg>
+    </div>
+
+    <div class="lh-grid">
+      <div class="lh-lead">
+        <p class="lh-mark">Ostra</p>
+        <p class="lh-where">Seafood and white wine by the river in Lisbon.</p>
+
+        <p class="lh-status" aria-live="polite" data-lh-status>
+          <span class="lh-state">Lisbon hours</span>
+          <span class="lh-detail">The full week is listed here, in Lisbon time.</span>
+        </p>
+
+        <div class="lh-scrub" data-lh-scrub hidden>
+          <div class="lh-scrub-head">
+            <label for="lh-hour">Preview an hour today</label>
+            <output for="lh-hour" data-lh-out>12:00</output>
+          </div>
+          <input class="lh-range" id="lh-hour" type="range" min="0" max="23.5" step="0.5" value="12">
+          <ul class="lh-ticks" aria-hidden="true">
+            <li>00</li><li>06</li><li>12</li><li>18</li><li>24</li>
+          </ul>
+          <button class="lh-now" type="button" data-lh-now aria-pressed="true">Now</button>
+        </div>
+      </div>
+
+      <div class="lh-hours">
+        <h2>Sample hours, Lisbon time</h2>
+        <table class="lh-table">
+          <tbody>
+            <tr data-day="0"><th scope="row">Monday</th><td class="is-closed">Closed</td></tr>
+            <tr data-day="1"><th scope="row">Tuesday</th><td><span>18:30 to 23:00</span></td></tr>
+            <tr data-day="2"><th scope="row">Wednesday</th><td><span>18:30 to 23:00</span></td></tr>
+            <tr data-day="3"><th scope="row">Thursday</th><td><span>12:30 to 15:00</span><span>18:30 to 23:00</span></td></tr>
+            <tr data-day="4"><th scope="row">Friday</th><td><span>12:30 to 15:00</span><span>18:30 to midnight</span></td></tr>
+            <tr data-day="5"><th scope="row">Saturday</th><td><span>12:30 to midnight</span></td></tr>
+            <tr data-day="6"><th scope="row">Sunday</th><td><span>12:30 to 17:00</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="lh-base">
+      <address>Travessa do Mexilhão 9, 1200-418 Lisboa<br><a href="tel:+351210000000">+351 210 000 000</a></address>
+      <a class="lh-reserve" href="#reserve">Reserve a table</a>
+      <nav class="lh-nav" aria-label="Footer">
+        <ul>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#wine">Wine list</a></li>
+          <li><a href="#private">Private dining</a></li>
+          <li><a href="#instagram">Instagram</a></li>
+        </ul>
+      </nav>
+      <p class="lh-legal">© 2026 Ostra, a fictional demo brand.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.querySelector('.lh');
+  if (!root) return;
+
+  // Sample hours in minutes from midnight, Monday first. 1440 means midnight.
+  var HOURS = [
+    [],
+    [[1110, 1380]],
+    [[1110, 1380]],
+    [[750, 900], [1110, 1380]],
+    [[750, 900], [1110, 1440]],
+    [[750, 1440]],
+    [[750, 1020]]
+  ];
+  var DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+  var SHORT = { Mon: 0, Tue: 1, Wed: 2, Thu: 3, Fri: 4, Sat: 5, Sun: 6 };
+
+  var statusEl = root.querySelector('[data-lh-status]');
+  var stateEl = statusEl.querySelector('.lh-state');
+  var detailEl = statusEl.querySelector('.lh-detail');
+  var scrub = root.querySelector('[data-lh-scrub]');
+  var range = root.querySelector('#lh-hour');
+  var out = root.querySelector('[data-lh-out]');
+  var nowBtn = root.querySelector('[data-lh-now]');
+  var clock = root.querySelector('[data-lh-clock]');
+  var arm = root.querySelector('[data-lh-arm]');
+  var layers = root.querySelectorAll('.lh-layer');
+  var rows = root.querySelectorAll('.lh-table tr[data-day]');
+
+  var parts;
+  try {
+    parts = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Europe/Lisbon', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+    });
+  } catch (e) {
+    return;
+  }
+
+  var previewing = false;
+  var angle = null;
+
+  function lisbonNow() {
+    var o = {};
+    parts.formatToParts(new Date()).forEach(function (p) { o[p.type] = p.value; });
+    return { day: SHORT[o.weekday] || 0, min: (parseInt(o.hour, 10) % 24) * 60 + parseInt(o.minute, 10) };
+  }
+
+  function hhmm(min) {
+    if (min >= 1440) return 'midnight';
+    var h = Math.floor(min / 60), m = Math.round(min % 60);
+    return (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m;
+  }
+
+  function statusAt(day, min) {
+    var today = HOURS[day];
+    for (var i = 0; i < today.length; i++) {
+      if (min >= today[i][0] && min < today[i][1]) return { open: true, until: today[i][1] };
+    }
+    for (var d = 0; d < 8; d++) {
+      var list = HOURS[(day + d) % 7];
+      for (var j = 0; j < list.length; j++) {
+        if (d > 0 || list[j][0] > min) return { open: false, ahead: d, at: list[j][0], day: (day + d) % 7 };
+      }
+    }
+    return { open: false, ahead: -1 };
+  }
+
+  function whenText(s) {
+    if (s.ahead === 0) return 'opens at ' + hhmm(s.at) + ' today';
+    if (s.ahead === 1) return 'opens tomorrow at ' + hhmm(s.at);
+    return 'opens ' + DAYS[s.day] + ' at ' + hhmm(s.at);
+  }
+
+  function stopFor(hour) {
+    var h = Math.floor(hour);
+    if (h >= 2 && h < 5) return 'deep';
+    if (h >= 6 && h < 8) return 'dawn';
+    if (h >= 8 && h < 16) return 'day';
+    if (h >= 16 && h < 19) return 'late';
+    if (h >= 19 && h < 21) return 'dusk';
+    return 'night';
+  }
+
+  function paintSky(hour) {
+    var stop = stopFor(hour);
+    for (var i = 0; i < layers.length; i++) {
+      layers[i].classList.toggle('is-on', layers[i].getAttribute('data-stop') === stop);
+    }
+    root.classList.toggle('is-night', stop === 'dusk' || stop === 'night' || stop === 'deep');
+    // Sun on one end of the arm, moon on the other. Keep rotation on the shortest path.
+    var target = (hour - 12) * 15;
+    if (angle === null) angle = target;
+    else {
+      var delta = ((target - angle) % 360 + 540) % 360 - 180;
+      angle += delta;
+    }
+    arm.style.setProperty('--lh-angle', angle + 'deg');
+  }
+
+  function render() {
+    var now = lisbonNow();
+    clock.textContent = 'Lisbon ' + hhmm(now.min);
+    rows.forEach(function (row) {
+      var isToday = Number(row.getAttribute('data-day')) === now.day;
+      row.classList.toggle('is-today', isToday);
+      if (isToday) row.setAttribute('aria-current', 'date');
+      else row.removeAttribute('aria-current');
+    });
+
+    var min, s;
+    if (previewing) {
+      min = Math.round(parseFloat(range.value) * 60);
+      s = statusAt(now.day, min);
+      stateEl.textContent = (s.open ? 'Open' : 'Closed') + ' at ' + hhmm(min);
+      detailEl.textContent = s.open ? 'Until ' + hhmm(s.until) + ' today' : capital(whenText(s));
+    } else {
+      min = now.min;
+      s = statusAt(now.day, min);
+      stateEl.textContent = s.open ? 'Open now' : 'Closed now';
+      detailEl.textContent = s.open ? 'Until ' + hhmm(s.until) + ', Lisbon time' : capital(whenText(s)) + ', Lisbon time';
+      range.value = String(Math.round(min / 30) / 2 > 23.5 ? 23.5 : Math.round(min / 30) / 2);
+    }
+    out.textContent = hhmm(Math.round(parseFloat(range.value) * 60));
+    range.setAttribute('aria-valuetext', out.textContent + ', ' + (statusAt(now.day, Math.round(parseFloat(range.value) * 60)).open ? 'open' : 'closed'));
+    nowBtn.setAttribute('aria-pressed', previewing ? 'false' : 'true');
+    paintSky(min / 60);
+  }
+
+  function capital(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
+
+  range.addEventListener('input', function () { previewing = true; render(); });
+  nowBtn.addEventListener('click', function () { previewing = false; render(); });
+
+  scrub.hidden = false;
+  render();
+  setInterval(function () { render(); }, 30000);
+})();
+</script>
+</body>
+</html>

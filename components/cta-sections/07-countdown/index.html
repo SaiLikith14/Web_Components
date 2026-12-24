@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Countdown call to action for Low Sun</title>
+<meta name="description" content="A festival countdown with one giant number, four units to count in, and a real calendar file.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=League+Gothic&amp;family=League+Spartan:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+/* Hallmark · call to action · custom · component scope · signature: one number as large as the page allows, counting in the unit you choose */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V4 · weakest: S, countdowns are common; a single honest number at this size is not */
+/* Hallmark · waive 26b · Gates open at 2pm on 1 June · the date is always in the future, so the calendar button for the gates always works */
+:root {
+  --cw-bg: oklch(68% 0.2 12);
+  --cw-ink: oklch(19% 0.06 350);
+  --cw-lift: oklch(31% 0.09 355);
+  --cw-pale: oklch(95% 0.03 15);
+  --cw-focus: var(--cw-ink);
+  --cw-font: "League Spartan", "Segoe UI", sans-serif;
+  --cw-tall: "League Gothic", Impact, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body { background: var(--cw-bg); color: var(--cw-ink); font-family: var(--cw-font); -webkit-font-smoothing: antialiased; }
+
+.cw { box-sizing: border-box; min-height: min(100svh, 860px); background: var(--cw-bg); color: var(--cw-ink); font-family: var(--cw-font); font-size: 1.0625rem; line-height: 1.45; }
+.cw *, .cw *::before, .cw *::after { box-sizing: border-box; }
+.cw :where(h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote, fieldset, legend, pre) { margin: 0; padding: 0; border: 0; min-width: 0; }
+.cw :where(h1, h2, h3) { text-wrap: balance; }
+.cw :where(p, li) { text-wrap: pretty; }
+.cw [hidden] { display: none; }
+.cw :focus-visible { outline: 3px solid var(--cw-focus); outline-offset: 3px; }
+
+.cw { display: grid; grid-template-rows: auto auto 1fr; gap: 20px; padding: 36px max(32px, calc((100% - 1620px) / 2)) 0; }
+.cw-top, .cw-mid { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 40px; }
+.cw-title { font-size: clamp(1.75rem, 1.1rem + 2.1vw, 3.25rem); font-weight: 700; line-height: 1; letter-spacing: -0.045em; overflow-wrap: break-word; font-variant-numeric: tabular-nums; }
+.cw-units { display: flex; gap: 4px 24px; }
+.cw-units label { position: relative; display: grid; place-items: center; min-height: 48px; font-size: 1.25rem; font-weight: 600; cursor: pointer; }
+.cw-units label:hover, .cw-units label:has(:checked) { text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 8px; }
+.cw-units input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.cw-units label:has(:focus-visible) { outline: 3px solid var(--cw-focus); outline-offset: 6px; }
+.cw-facts { font-size: 1.25rem; line-height: 1.3; }
+.cw-act { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
+.cw-go { min-height: 60px; padding: 4px 28px 0; border: 0; border-radius: 30px; background: var(--cw-ink); color: var(--cw-pale); font: 700 1.25rem/1 var(--cw-font); letter-spacing: -0.02em; white-space: nowrap; cursor: pointer; }
+.cw-go:hover { background: var(--cw-lift); }
+.cw-go:active { transform: translateY(1px); }
+
+.cw-stage { display: grid; place-items: end center; min-height: 0; overflow: clip; container-type: size; }
+.cw-num { font: 400 calc(var(--size, 40) * 1px)/0.74 var(--cw-tall); letter-spacing: -0.02em; white-space: nowrap; font-variant-numeric: tabular-nums; transform-origin: 50% 100%; }
+/* Commas hang below the digits, so numbers that have them stand a little higher. */
+.cw-num[data-comma] { padding-bottom: 0.15em; }
+.cw-num[data-in] { animation: cw-up 380ms cubic-bezier(0.2, 0.9, 0.3, 1); }
+@keyframes cw-up { from { transform: translateY(60%); } to { transform: none; } }
+
+@media (max-width: 799px) {
+  .cw { padding: 28px 20px 0; }
+  .cw-title { font-size: clamp(2rem, 10vw, 3.25rem); }
+  .cw-units { width: 100%; justify-content: space-between; }
+  .cw-units label { font-size: 1.125rem; }
+  .cw-stage { min-height: 300px; }
+}
+@media (max-width: 479px) {
+  .cw-go { width: 100%; }
+  .cw-act { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cw-num[data-in] { animation: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="cw" aria-labelledby="cw-title">
+    <div class="cw-top">
+      <h2 class="cw-title" id="cw-title" data-title>Low Sun starts on 1 June.</h2>
+      <fieldset class="cw-units" aria-label="Count in" data-units>
+        <label><input type="radio" name="cw-unit" value="days" checked>Days</label>
+        <label><input type="radio" name="cw-unit" value="hours">Hours</label>
+        <label><input type="radio" name="cw-unit" value="minutes">Minutes</label>
+        <label><input type="radio" name="cw-unit" value="seconds">Seconds</label>
+      </fieldset>
+    </div>
+    <div class="cw-mid">
+      <p class="cw-facts">1 to 3 June, Harbour Field.<br>Gates open at 2pm on 1 June. Sample festival.</p>
+      <div class="cw-act">
+        <p role="status" data-say></p>
+        <button class="cw-go" type="button" data-primary>Put it in my calendar</button>
+      </div>
+    </div>
+    <div class="cw-stage" data-stage aria-hidden="true"><p class="cw-num" data-num></p></div>
+  </section>
+</main>
+<script>
+(() => {
+  const root = document.querySelector('.cw');
+  const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
+  root.dataset.js = '';
+
+  const SIZE = { days: 864e5, hours: 36e5, minutes: 6e4, seconds: 1e3 };
+  const num = $('[data-num]'), stage = $('[data-stage]');
+  // The next 1 June at 2pm, so the demo never runs out.
+  const now = new Date();
+  let gates = new Date(now.getFullYear(), 5, 1, 14);
+  if (gates <= now) gates = new Date(now.getFullYear() + 1, 5, 1, 14);
+
+  let digits = 0;
+  function fit() {
+    // Measured with zeros, the widest digit, so the number never outgrows its space while it counts.
+    const real = num.textContent;
+    num.textContent = real.replace(/\d/g, '0');
+    num.style.setProperty('--size', 100);
+    const w = num.offsetWidth || 1;
+    num.textContent = real;
+    // League Gothic digits stand 0.72 of the font size tall.
+    num.style.setProperty('--size', Math.min((stage.clientWidth / w) * 99, stage.clientHeight / (real.includes(',') ? 0.9 : 0.75)));
+  }
+  function tick() {
+    const unit = $('input:checked').value, n = Math.ceil((gates - Date.now()) / SIZE[unit]);
+    num.textContent = n.toLocaleString('en-US');
+    num.toggleAttribute('data-comma', n > 999);
+    $('[data-title]').textContent = `Low Sun is ${num.textContent} ${n === 1 ? unit.slice(0, -1) : unit} away.`;
+    if (num.textContent.length !== digits) { digits = num.textContent.length; fit(); }
+  }
+  $('[data-units]').addEventListener('change', () => {
+    tick();
+    num.removeAttribute('data-in');
+    void num.offsetWidth; // Restart the slide
+    num.dataset.in = '';
+  });
+  $('[data-primary]').addEventListener('click', () => {
+    const y = gates.getFullYear();
+    const file = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Low Sun//Demo//EN', 'BEGIN:VEVENT', `UID:low-sun-${y}@lowsun.example`, `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g, '')}`,
+      `DTSTART:${y}0601T140000`, `DTEND:${y}0603T230000`, 'SUMMARY:Low Sun', 'LOCATION:Harbour Field', 'DESCRIPTION:Gates open at 2pm. Sample festival.',
+      'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Low Sun is a week away', 'TRIGGER:-P7D', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([file], { type: 'text/calendar' }));
+    a.download = 'low-sun.ics';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    $('[data-say]').textContent = 'Saved. Open the file to add it.';
+  });
+  tick();
+  setInterval(tick, 1000);
+  new ResizeObserver(fit).observe(stage);
+  document.fonts.ready.then(fit);
+  document.fonts.load('100px "League Gothic"').then(fit);
+})();
+</script>
+</body>
+</html>

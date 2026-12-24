@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sticky Wall testimonials for Kanbo</title>
+<meta name="description" content="A testimonials section drawn as a whiteboard of sticky notes: drag the notes around, move them with the arrow keys, or tidy them into a grid.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · testimonials · custom · component scope · signature: a framed whiteboard of tilted sticky notes in marker handwriting that you can push around by hand or arrow keys, then tidy into a grid */
+/* Hallmark · pre-emit critique: P5 H4 E5 S4 R4 V5 · weakest: S, four note colours can turn into confetti; each colour appears at most twice, the board stays near-white and only the marker ink carries the type */
+:root {
+  --sw-wall: oklch(91% 0.008 250);
+  --sw-board: oklch(98.5% 0.003 240);
+  --sw-frame: oklch(80% 0.01 250);
+  --sw-frame-edge: oklch(64% 0.012 250);
+  --sw-ink: oklch(22% 0.012 260);
+  --sw-muted: oklch(40% 0.015 260);
+  --sw-marker-blue: oklch(47% 0.17 258);
+  --sw-yellow: oklch(93% 0.12 98);
+  --sw-pink: oklch(88% 0.075 2);
+  --sw-mint: oklch(91% 0.075 168);
+  --sw-blue: oklch(88% 0.06 235);
+  --sw-strip: oklch(99.5% 0.002 90);
+  --sw-tape: oklch(97% 0.015 95 / 0.62);
+  --sw-shadow: oklch(28% 0.02 260 / 0.16);
+  --sw-shadow-lift: oklch(28% 0.02 260 / 0.26);
+  --sw-font-note: "Patrick Hand", "Segoe Print", "Comic Sans MS", cursive;
+  --sw-font-ui: "Nunito Sans", "Segoe UI", system-ui, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--sw-wall);
+  color: var(--sw-ink);
+  font-family: var(--sw-font-ui);
+  -webkit-font-smoothing: antialiased;
+}
+
+.sw {
+  padding: 48px 24px 80px;
+  background: var(--sw-wall);
+  color: var(--sw-ink);
+  font-family: var(--sw-font-ui);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.sw *, .sw *::before, .sw *::after { box-sizing: border-box; }
+.sw :where(h2, p, ul, blockquote, figure) { margin: 0; }
+.sw :where(ul) { padding: 0; list-style: none; }
+.sw :where(h2) { text-wrap: balance; }
+.sw :focus-visible { outline: 3px solid var(--sw-marker-blue); outline-offset: 4px; }
+
+.sw-wrap { max-width: 1200px; margin-inline: auto; }
+
+/* The board: an aluminium frame around a near-white surface */
+.sw-board {
+  position: relative;
+  padding: 40px 40px 56px;
+  border: 12px solid var(--sw-frame);
+  border-radius: 14px;
+  background: var(--sw-board);
+  box-shadow: inset 0 0 0 1px var(--sw-frame-edge), 0 1px 0 1px var(--sw-frame-edge);
+}
+
+.sw-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px 40px;
+  align-items: end;
+  margin-bottom: 40px;
+}
+.sw-headline { container-type: inline-size; min-width: 0; }
+.sw-title {
+  max-width: 16ch;
+  font-family: var(--sw-font-note);
+  font-size: min(clamp(2.5rem, 1.7rem + 3vw, 4.5rem), 13cqi);
+  font-weight: 400;
+  line-height: 0.98;
+  overflow-wrap: break-word;
+  min-width: 0;
+  text-wrap: balance;
+}
+.sw-underline {
+  display: block;
+  width: min(320px, 70%);
+  height: 16px;
+  margin-top: 4px;
+  color: var(--sw-marker-blue);
+}
+.sw-sample { max-width: 52ch; margin-top: 16px; color: var(--sw-muted); font-size: 0.9375rem; }
+
+.sw-tools { display: grid; justify-items: end; gap: 8px; text-align: right; }
+.sw:not([data-js]) .sw-tools { display: none; }
+.sw-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 20px;
+  border: 2px solid var(--sw-ink);
+  border-radius: 999px;
+  background: var(--sw-strip);
+  color: var(--sw-ink);
+  font: 800 1rem/1 var(--sw-font-ui);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.sw-btn svg { width: 18px; height: 18px; }
+.sw-btn:hover { background: var(--sw-yellow); }
+.sw-btn:active { transform: translateY(1px); }
+.sw-btn:disabled { border-color: var(--sw-muted); color: var(--sw-muted); cursor: not-allowed; }
+.sw-hint { max-width: 30ch; color: var(--sw-muted); font-size: 0.875rem; }
+
+/* Notes sit on a grid (the tidy layout); tilt and offsets scatter them */
+.sw-notes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 40px 36px;
+  align-items: start;
+}
+.sw-item { display: grid; min-width: 0; }
+.sw-note {
+  --sw-x: 0px;
+  --sw-y: 0px;
+  --sw-k: 1;
+  --sw-s: 1;
+  position: relative;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-height: 248px;
+  padding: 32px 24px 0;
+  background: var(--sw-yellow);
+  color: var(--sw-ink);
+  box-shadow: 0 1px 1px var(--sw-shadow), 0 10px 18px -12px var(--sw-shadow);
+  transform:
+    translate(calc(var(--sw-dx, 0px) + var(--sw-x)), calc(var(--sw-dy, 0px) + var(--sw-y)))
+    rotate(calc(var(--sw-r, 0deg) * var(--sw-k)))
+    scale(var(--sw-s));
+  transition: transform 360ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.sw-note::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  box-shadow: 0 22px 32px -16px var(--sw-shadow-lift);
+  opacity: 0;
+  transition: opacity 200ms ease;
+  pointer-events: none;
+}
+.sw-note--pink { background: var(--sw-pink); }
+.sw-note--mint { background: var(--sw-mint); }
+.sw-note--blue { background: var(--sw-blue); }
+
+.sw-item:nth-child(1) .sw-note { --sw-r: -3deg; --sw-dx: -8px; --sw-dy: 8px; }
+.sw-item:nth-child(2) .sw-note { --sw-r: 2.2deg; --sw-dx: 12px; --sw-dy: -8px; }
+.sw-item:nth-child(3) .sw-note { --sw-r: -1.4deg; --sw-dx: -4px; --sw-dy: 20px; }
+.sw-item:nth-child(4) .sw-note { --sw-r: 2.8deg; --sw-dx: 16px; --sw-dy: 4px; }
+.sw-item:nth-child(5) .sw-note { --sw-r: -2deg; --sw-dx: -12px; --sw-dy: -4px; }
+.sw-item:nth-child(6) .sw-note { --sw-r: 1.6deg; --sw-dx: 4px; --sw-dy: 16px; }
+.sw.is-tidy .sw-note { --sw-r: 0deg; --sw-dx: 0px; --sw-dy: 0px; }
+
+.sw[data-js] .sw-note { cursor: grab; }
+.sw[data-js] .sw-note:hover, .sw[data-js] .sw-note:focus-visible { --sw-k: 0.35; }
+.sw[data-js] .sw-note.is-lifted { --sw-k: 0; --sw-s: 1.03; cursor: grabbing; transition: none; }
+.sw-note.is-lifted::after { opacity: 1; }
+.sw-note.is-moving { transition: none; }
+.sw-note:focus-visible { outline-offset: 6px; }
+
+.sw-tape {
+  position: absolute;
+  top: -12px;
+  left: calc(50% - 40px);
+  width: 80px;
+  height: 28px;
+  background: var(--sw-tape);
+  box-shadow: 0 1px 0 var(--sw-shadow);
+  transform: rotate(-4deg);
+}
+.sw[data-js] .sw-tape { touch-action: none; }
+.sw[data-js] .sw-tape::before { content: ""; position: absolute; inset: -10px -8px; }
+.sw-item:nth-child(even) .sw-tape { transform: rotate(5deg); }
+
+.sw-quote {
+  font-family: var(--sw-font-note);
+  font-size: 1.375rem;
+  line-height: 1.25;
+}
+.sw-strip {
+  display: grid;
+  gap: 0;
+  margin: 24px -12px -12px;
+  padding: 8px 12px;
+  background: var(--sw-strip);
+  box-shadow: 0 1px 2px var(--sw-shadow);
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+.sw-item:nth-child(odd) .sw-strip { transform: rotate(-1deg); }
+.sw-item:nth-child(even) .sw-strip { transform: rotate(0.8deg); }
+.sw-name { font-weight: 800; }
+.sw-role { color: var(--sw-muted); }
+
+/* Marker tray along the bottom edge of the frame */
+.sw-tray {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: -12px;
+  height: 14px;
+  border-radius: 0 0 6px 6px;
+  background: var(--sw-frame-edge);
+  pointer-events: none;
+}
+.sw-marker {
+  position: absolute;
+  bottom: 12px;
+  width: 112px;
+  height: 16px;
+  border-radius: 4px 8px 8px 4px;
+  background: var(--sw-ink);
+}
+.sw-marker::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 2px;
+  bottom: 2px;
+  width: 32px;
+  border-radius: 4px 0 0 4px;
+  background: var(--sw-strip);
+  opacity: 0.18;
+}
+.sw-marker--a { right: 18%; transform: rotate(-1deg); }
+.sw-marker--b { right: calc(18% + 128px); width: 104px; background: var(--sw-marker-blue); transform: rotate(1.5deg); }
+
+.sw-sr {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+@media (max-width: 959px) {
+  .sw-board { padding: 32px 28px 48px; }
+  .sw-notes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 28px; }
+}
+@media (max-width: 719px) {
+  .sw-head { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .sw-tools { justify-items: start; text-align: left; }
+}
+@media (max-width: 599px) {
+  .sw { padding: 32px 12px 64px; }
+  .sw-board { padding: 28px 16px 40px; border-width: 8px; }
+  .sw-head { margin-bottom: 32px; }
+  .sw-notes { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .sw-note { width: min(100%, 340px); min-height: 0; padding: 28px 20px 0; }
+  .sw-item:nth-child(odd) .sw-note { justify-self: start; }
+  .sw-item:nth-child(even) .sw-note { justify-self: end; }
+  .sw-item:nth-child(n) .sw-note { --sw-dx: 0px; }
+  .sw-quote { font-size: 1.25rem; }
+  .sw-marker { width: 80px; }
+  .sw-marker--b { right: calc(18% + 92px); width: 72px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sw-note, .sw-note::after { transition: none; }
+  .sw[data-js] .sw-note:hover, .sw[data-js] .sw-note:focus-visible { --sw-k: 1; }
+  .sw[data-js] .sw-note.is-lifted { --sw-k: 1; --sw-s: 1; }
+  .sw-btn:active { transform: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="sw" aria-labelledby="sw-title">
+    <div class="sw-wrap">
+      <div class="sw-board">
+        <div class="sw-head">
+          <div class="sw-headline">
+            <h2 class="sw-title" id="sw-title">What Kanbo teams scribbled on our board</h2>
+            <svg class="sw-underline" viewBox="0 0 320 16" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M4 10c52-6 110-8 170-5 44 2 90 1 142-4" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
+            <p class="sw-sample">Sample quotes for a fictional brand.</p>
+          </div>
+          <div class="sw-tools">
+            <button class="sw-btn" type="button" data-sw-tidy>
+              <svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M2 2h6v6H2zM10 2h6v6h-6zM2 10h6v6H2zM10 10h6v6h-6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+              <span data-sw-tidy-label>Tidy up</span>
+            </button>
+            <p class="sw-hint" id="sw-hint">Drag a note by its tape or body, or select it and use the arrow keys. Notes stay put until you close this tab.</p>
+          </div>
+        </div>
+
+        <ul class="sw-notes" role="list" data-sw-area>
+          <li class="sw-item">
+            <figure class="sw-note" data-sw-note>
+              <span class="sw-tape" aria-hidden="true"></span>
+              <blockquote class="sw-quote"><p>“We moved Monday stand-up onto the board. By week three nobody asked for the meeting back; they just read the Doing column on the way in.”</p></blockquote>
+              <figcaption class="sw-strip"><span class="sw-name">Ines Okafor</span><span class="sw-role">Studio lead, Paper Kite Design</span></figcaption>
+            </figure>
+          </li>
+          <li class="sw-item">
+            <figure class="sw-note sw-note--pink" data-sw-note>
+              <span class="sw-tape" aria-hidden="true"></span>
+              <blockquote class="sw-quote"><p>“Our print job sat in Blocked for two days, glaring at everyone, until someone finally rang the supplier. That lane earns its keep.”</p></blockquote>
+              <figcaption class="sw-strip"><span class="sw-name">Tomasz Wierzbicki</span><span class="sw-role">Production manager, Halvard Print Co.</span></figcaption>
+            </figure>
+          </li>
+          <li class="sw-item">
+            <figure class="sw-note sw-note--mint" data-sw-note>
+              <span class="sw-tape" aria-hidden="true"></span>
+              <blockquote class="sw-quote"><p>“I plan kitchen prep on my phone at six in the morning. Dragging cards with flour on my thumbs works better than it has any right to.”</p></blockquote>
+              <figcaption class="sw-strip"><span class="sw-name">Renata Alves</span><span class="sw-role">Head chef, Casa Lume</span></figcaption>
+            </figure>
+          </li>
+          <li class="sw-item">
+            <figure class="sw-note sw-note--blue" data-sw-note>
+              <span class="sw-tape" aria-hidden="true"></span>
+              <blockquote class="sw-quote"><p>“Volunteers ignore email. They don’t ignore a printout by the door, so every Friday our board goes on paper.”</p></blockquote>
+              <figcaption class="sw-strip"><span class="sw-name">Duncan Mbeki</span><span class="sw-role">Volunteer coordinator, Riverside Food Share</span></figcaption>
+            </figure>
+          </li>
+          <li class="sw-item">
+            <figure class="sw-note" data-sw-note>
+              <span class="sw-tape" aria-hidden="true"></span>
+              <blockquote class="sw-quote"><p>“My dad calls every app ‘the computer thing’. He now runs the farm shop rota himself, and my phone has gone very quiet.”</p></blockquote>
+              <figcaption class="sw-strip"><span class="sw-name">Priya Ramaswamy</span><span class="sw-role">Co-owner, Hollow Oak Farm Shop</span></figcaption>
+            </figure>
+          </li>
+          <li class="sw-item">
+            <figure class="sw-note sw-note--pink" data-sw-note>
+              <span class="sw-tape" aria-hidden="true"></span>
+              <blockquote class="sw-quote"><p>“Archiving the Someday column felt like clearing out a garage. Months later, nobody has gone looking for a single card.”</p></blockquote>
+              <figcaption class="sw-strip"><span class="sw-name">Jonah Feld</span><span class="sw-role">Product designer, Ottoline Games</span></figcaption>
+            </figure>
+          </li>
+        </ul>
+
+        <div class="sw-tray" aria-hidden="true"><span class="sw-marker sw-marker--b"></span><span class="sw-marker sw-marker--a"></span></div>
+      </div>
+      <p class="sw-sr" role="status" aria-live="polite" data-sw-live></p>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const root = document.querySelector('.sw');
+  if (!root) return;
+  root.setAttribute('data-js', '');
+
+  const area = root.querySelector('[data-sw-area]');
+  const notes = Array.from(root.querySelectorAll('[data-sw-note]'));
+  const tidyBtn = root.querySelector('[data-sw-tidy]');
+  const tidyLabel = root.querySelector('[data-sw-tidy-label]');
+  const live = root.querySelector('[data-sw-live]');
+  const KEY = 'sw-kanbo-board';
+  const STEP = 16;
+  const BIG_STEP = 64;
+
+  let tidy = false;
+  let moved = false;
+  let zTop = 1;
+  const pos = notes.map(() => ({ x: 0, y: 0 }));
+
+  notes.forEach((note) => {
+    note.tabIndex = 0;
+    note.setAttribute('aria-describedby', 'sw-hint');
+    note.setAttribute('aria-roledescription', 'movable note');
+  });
+
+  const apply = (i) => {
+    notes[i].style.setProperty('--sw-x', pos[i].x + 'px');
+    notes[i].style.setProperty('--sw-y', pos[i].y + 'px');
+  };
+
+  // Keep a note inside the notes area, measured from where it would sit with no offset.
+  const clamp = (i, x, y) => {
+    const box = area.getBoundingClientRect();
+    const r = notes[i].getBoundingClientRect();
+    const base = {
+      left: r.left - pos[i].x,
+      right: r.right - pos[i].x,
+      top: r.top - pos[i].y,
+      bottom: r.bottom - pos[i].y,
+    };
+    const pad = 8;
+    const minX = box.left - pad - base.left;
+    const maxX = box.right + pad - base.right;
+    const minY = box.top - pad - base.top;
+    const maxY = box.bottom + pad - base.bottom;
+    return {
+      x: Math.round(Math.min(Math.max(x, Math.min(minX, 0)), Math.max(maxX, 0))),
+      y: Math.round(Math.min(Math.max(y, Math.min(minY, 0)), Math.max(maxY, 0))),
+    };
+  };
+
+  const save = () => {
+    try { sessionStorage.setItem(KEY, JSON.stringify({ tidy, moved, pos })); } catch (e) { /* storage off: positions last until reload */ }
+  };
+
+  const syncButton = () => {
+    tidyLabel.textContent = tidy && !moved ? 'Mess it up again' : 'Tidy up';
+  };
+
+  const raise = (note) => { zTop += 1; note.style.zIndex = String(zTop); };
+
+  const setMoved = () => {
+    if (!moved) { moved = true; syncButton(); }
+  };
+
+  // Pointer dragging: mouse and pen anywhere on the note, touch by the tape so the page still scrolls.
+  let drag = null;
+  notes.forEach((note, i) => {
+    note.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0) return;
+      if (e.pointerType === 'touch' && !e.target.closest('.sw-tape')) return;
+      e.preventDefault();
+      note.focus({ preventScroll: true });
+      raise(note);
+      drag = { i, id: e.pointerId, sx: e.clientX, sy: e.clientY, x: pos[i].x, y: pos[i].y };
+      note.setPointerCapture(e.pointerId);
+      note.classList.add('is-lifted');
+    });
+    note.addEventListener('pointermove', (e) => {
+      if (!drag || drag.i !== i || drag.id !== e.pointerId) return;
+      const next = clamp(i, drag.x + e.clientX - drag.sx, drag.y + e.clientY - drag.sy);
+      pos[i] = next;
+      apply(i);
+    });
+    const end = (e) => {
+      if (!drag || drag.i !== i || drag.id !== e.pointerId) return;
+      note.classList.remove('is-lifted');
+      if (pos[i].x !== drag.x || pos[i].y !== drag.y) { setMoved(); save(); }
+      drag = null;
+    };
+    note.addEventListener('pointerup', end);
+    note.addEventListener('pointercancel', end);
+
+    note.addEventListener('keydown', (e) => {
+      const step = e.shiftKey ? BIG_STEP : STEP;
+      let dx = 0;
+      let dy = 0;
+      if (e.key === 'ArrowLeft') dx = -step;
+      else if (e.key === 'ArrowRight') dx = step;
+      else if (e.key === 'ArrowUp') dy = -step;
+      else if (e.key === 'ArrowDown') dy = step;
+      else return;
+      e.preventDefault();
+      raise(note);
+      note.classList.add('is-moving');
+      pos[i] = clamp(i, pos[i].x + dx, pos[i].y + dy);
+      apply(i);
+      window.requestAnimationFrame(() => note.classList.remove('is-moving'));
+      setMoved();
+      save();
+    });
+  });
+
+  tidyBtn.addEventListener('click', () => {
+    if (tidy && !moved) {
+      tidy = false;
+      live.textContent = 'Notes scattered again.';
+    } else {
+      tidy = true;
+      live.textContent = 'Notes tidied into a grid.';
+    }
+    moved = false;
+    pos.forEach((p, i) => { p.x = 0; p.y = 0; apply(i); });
+    root.classList.toggle('is-tidy', tidy);
+    syncButton();
+    save();
+  });
+
+  // Keep notes on the board when the layout changes width.
+  let resizeTimer = 0;
+  window.addEventListener('resize', () => {
+    window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(() => {
+      notes.forEach((note, i) => {
+        note.classList.add('is-moving');
+        pos[i] = clamp(i, pos[i].x, pos[i].y);
+        apply(i);
+        window.requestAnimationFrame(() => note.classList.remove('is-moving'));
+      });
+      save();
+    }, 150);
+  });
+
+  // Restore this tab's positions, if any.
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(KEY) || 'null');
+    if (saved && Array.isArray(saved.pos) && saved.pos.length === notes.length) {
+      tidy = !!saved.tidy;
+      moved = !!saved.moved;
+      root.classList.toggle('is-tidy', tidy);
+      saved.pos.forEach((p, i) => {
+        pos[i] = { x: Number(p.x) || 0, y: Number(p.y) || 0 };
+        notes[i].classList.add('is-moving');
+        apply(i);
+      });
+      window.requestAnimationFrame(() => {
+        notes.forEach((note, i) => { pos[i] = clamp(i, pos[i].x, pos[i].y); apply(i); });
+        window.requestAnimationFrame(() => notes.forEach((note) => note.classList.remove('is-moving')));
+      });
+    }
+  } catch (e) { /* ignore unreadable storage */ }
+
+  syncButton();
+})();
+</script>
+</body>
+</html>

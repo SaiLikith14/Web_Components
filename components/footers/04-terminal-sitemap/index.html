@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terminal Sitemap footer for Patchwork</title>
+<meta name="description" content="A footer set as a terminal pane: the sitemap is ls output and a live prompt answers a handful of commands.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<noscript><style>.ts .ts-live { display: none; }</style></noscript>
+<style>
+/* Hallmark · footer · custom · component scope · signature: the sitemap is real ls output, and the prompt under it answers six commands with a block caret that tracks the cursor */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V5 · weakest: E, a drawn caret can drift from the text; it is positioned in ch units on the mono face so it sits exactly on the cursor */
+:root {
+  --ts-page: oklch(21% 0.014 60);
+  --ts-page-ink: oklch(74% 0.03 72);
+  --ts-field: oklch(16.5% 0.016 55);
+  --ts-pane: oklch(19.5% 0.02 58);
+  --ts-rule: oklch(36% 0.04 64);
+  --ts-amber: oklch(83% 0.14 75);
+  --ts-amber-dim: oklch(70% 0.085 70);
+  --ts-amber-ink: oklch(18% 0.02 55);
+  --ts-error: oklch(77% 0.12 42);
+  --ts-font: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--ts-page);
+  color: var(--ts-page-ink);
+  font-family: var(--ts-font);
+  -webkit-font-smoothing: antialiased;
+}
+.demo-page { padding: 48px 16px; max-width: 1200px; margin-inline: auto; width: 100%; box-sizing: border-box; }
+.demo-page p { margin: 0; font-size: 1.375rem; line-height: 1.4; text-wrap: balance; }
+
+/* Footer */
+.ts {
+  margin-top: auto;
+  background: var(--ts-field);
+  color: var(--ts-amber);
+  font-family: var(--ts-font);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  border-top: 1px solid var(--ts-rule);
+}
+.ts *, .ts *::before, .ts *::after { box-sizing: border-box; }
+.ts ::selection { background: var(--ts-amber); color: var(--ts-amber-ink); }
+.ts p, .ts ul, .ts dl, .ts dd { margin: 0; }
+.ts ul { padding: 0; list-style: none; }
+
+.ts-wrap {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: 48px 16px 32px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+}
+.ts-intro { display: grid; gap: 12px; align-content: start; }
+.ts-mark {
+  font-size: clamp(2.25rem, 1.6rem + 2.4vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+.ts-tag { color: var(--ts-amber-dim); max-width: 32ch; }
+.ts-legal { color: var(--ts-amber-dim); font-size: 0.875rem; display: grid; gap: 4px; }
+
+/* The pane */
+.ts-main { display: grid; gap: 16px; min-width: 0; }
+.ts-pane {
+  background: var(--ts-pane);
+  border: 1px solid var(--ts-rule);
+  border-radius: 8px;
+  padding: 16px;
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.ts-cmdline { color: var(--ts-amber); }
+.ts-ps1 { color: var(--ts-amber-dim); }
+.ts-ls ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 16px;
+  margin-bottom: 8px;
+}
+.ts-ls a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 8px;
+  margin-inline-start: -8px;
+  color: var(--ts-amber);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  border-radius: 4px;
+}
+.ts-ls a.ts-file { color: var(--ts-amber-dim); font-weight: 400; }
+.ts-ls a:hover { background: var(--ts-amber); color: var(--ts-amber-ink); }
+.ts a:focus-visible,
+.ts button:focus-visible {
+  outline: 2px solid var(--ts-amber);
+  outline-offset: 2px;
+}
+
+/* Output printed by commands */
+.ts-out { display: grid; gap: 12px; }
+.ts-entry { display: grid; gap: 4px; }
+.ts-o { white-space: pre-wrap; overflow-wrap: break-word; }
+.ts-dim { color: var(--ts-amber-dim); }
+.ts-err { color: var(--ts-error); }
+.ts-out a { color: var(--ts-amber); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+.ts-out a:hover { background: var(--ts-amber); color: var(--ts-amber-ink); text-decoration: none; }
+.ts-help { display: grid; grid-template-columns: 11ch minmax(0, 1fr); column-gap: 8px; padding-inline-start: 16px; }
+.ts-help dt { color: var(--ts-amber); }
+.ts-help dd { color: var(--ts-amber-dim); }
+.ts-log-row { display: grid; grid-template-columns: 7ch 7ch minmax(0, 1fr); column-gap: 8px; padding-inline-start: 16px; }
+.ts-log-row span:nth-child(-n + 2) { color: var(--ts-amber-dim); }
+
+/* Live prompt */
+.ts-prompt { display: flex; align-items: center; gap: 8px; }
+.ts-prompt label { color: var(--ts-amber-dim); }
+.ts-field { position: relative; flex: 1; min-width: 0; font-size: 1rem; }
+.ts-input {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ts-amber);
+  caret-color: transparent;
+  font: inherit;
+  font-size: 1rem;
+  letter-spacing: 0;
+}
+.ts-input::placeholder { color: var(--ts-amber-dim); opacity: 1; }
+.ts-input:focus-visible { outline: 2px solid var(--ts-amber); outline-offset: 4px; }
+.ts-input:disabled { color: var(--ts-amber-dim); cursor: not-allowed; }
+.ts-caret {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 1ch;
+  height: 1.3em;
+  margin-top: -0.65em;
+  background: var(--ts-amber);
+  mix-blend-mode: difference;
+  pointer-events: none;
+  opacity: 0.45;
+  transform: translateX(calc(var(--ts-col, 0) * 1ch));
+}
+.ts-field:focus-within .ts-caret { opacity: 1; animation: ts-blink 1.1s steps(1, end) infinite; }
+.ts-field.is-typing .ts-caret { animation: none; }
+@keyframes ts-blink { 50% { opacity: 0; } }
+
+/* Command chips for touch */
+.ts-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.ts-chips p { flex-basis: 100%; color: var(--ts-amber-dim); font-size: 0.875rem; }
+.ts-chip {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--ts-rule);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ts-amber);
+  font: inherit;
+  font-size: 0.9375rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.ts-chip:hover { background: var(--ts-amber); border-color: var(--ts-amber); color: var(--ts-amber-ink); }
+.ts-chip:active { transform: translateY(1px); }
+.ts-chip:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.ts-sr {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+@media (min-width: 560px) {
+  .ts-ls ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 768px) {
+  .ts-wrap { padding: 64px 32px 40px; gap: 40px; }
+  .ts-pane { padding: 24px; }
+}
+@media (min-width: 1024px) {
+  .ts-wrap {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    grid-template-areas: "intro main" "legal main";
+    grid-template-rows: auto 1fr;
+    column-gap: 48px;
+    row-gap: 32px;
+    padding: 80px 48px 64px;
+  }
+  .ts-intro { grid-area: intro; }
+  .ts-main { grid-area: main; }
+  .ts-legal { grid-area: legal; align-self: end; }
+  .ts-pane { padding: 32px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ts-field:focus-within .ts-caret { animation: none; opacity: 1; }
+  .ts-chip:active { transform: none; }
+}
+</style>
+</head>
+<body>
+<!-- sample page: start. It stands in for your own page; delete it, and the .demo-page rules in the CSS. -->
+<main class="demo-page">
+  <p>That is the last page of the docs. The rest is in the source.</p>
+</main>
+<!-- sample page: end -->
+
+<footer class="ts">
+  <div class="ts-wrap">
+    <div class="ts-intro">
+      <p class="ts-mark">patchwork</p>
+      <p class="ts-tag">Release notes, stitched from your commits.</p>
+    </div>
+
+    <div class="ts-main">
+      <div class="ts-pane">
+        <p class="ts-cmdline"><span class="ts-ps1" aria-hidden="true">$ </span>ls ./site</p>
+        <nav class="ts-ls" aria-label="Site map">
+          <ul>
+            <li><a href="#docs">docs/</a></li>
+            <li><a href="#install">install/</a></li>
+            <li><a href="#guides">guides/</a></li>
+            <li><a href="#changelog">changelog/</a></li>
+            <li><a href="#plugins">plugins/</a></li>
+            <li><a href="#community">community/</a></li>
+            <li><a href="#status">status/</a></li>
+            <li><a href="#contact">contact/</a></li>
+          </ul>
+        </nav>
+        <p class="ts-cmdline"><span class="ts-ps1" aria-hidden="true">$ </span>ls ./elsewhere</p>
+        <nav class="ts-ls" aria-label="Elsewhere">
+          <ul>
+            <li><a class="ts-file" href="#github">github</a></li>
+            <li><a class="ts-file" href="#discord">discord</a></li>
+            <li><a class="ts-file" href="#mastodon">mastodon</a></li>
+            <li><a class="ts-file" href="#rss">rss.xml</a></li>
+          </ul>
+        </nav>
+
+        <div class="ts-out" role="log" aria-label="Command output"></div>
+
+        <form class="ts-prompt ts-live" autocomplete="off">
+          <label for="ts-cmd"><span aria-hidden="true">$</span><span class="ts-sr">Type a command, for example help, then press Enter</span></label>
+          <div class="ts-field">
+            <input class="ts-input" id="ts-cmd" name="cmd" type="text" maxlength="24" placeholder="type help" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="go">
+            <span class="ts-caret" aria-hidden="true"></span>
+          </div>
+        </form>
+      </div>
+
+      <div class="ts-chips ts-live" role="group" aria-labelledby="ts-chips-label">
+        <p id="ts-chips-label">Run a command</p>
+        <button class="ts-chip" type="button" data-cmd="help">help</button>
+        <button class="ts-chip" type="button" data-cmd="docs">docs</button>
+        <button class="ts-chip" type="button" data-cmd="changelog">changelog</button>
+        <button class="ts-chip" type="button" data-cmd="contact">contact</button>
+        <button class="ts-chip" type="button" data-cmd="top">top</button>
+        <button class="ts-chip" type="button" data-cmd="clear">clear</button>
+      </div>
+    </div>
+
+    <div class="ts-legal">
+      <p>&copy; 2026 Patchwork contributors.</p>
+      <p>Released under the MIT licence.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const root = document.querySelector('.ts');
+  if (!root) return;
+  const form = root.querySelector('.ts-prompt');
+  const input = root.querySelector('.ts-input');
+  const field = root.querySelector('.ts-field');
+  const out = root.querySelector('.ts-out');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const COMMANDS = ['help', 'docs', 'changelog', 'contact', 'top', 'clear'];
+  const MAX_ENTRIES = 3;
+  const history = [];
+  let recall = 0;
+  let typingTimer = 0;
+
+  const make = (tag, cls, text) => {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text != null) node.textContent = text;
+    return node;
+  };
+  const link = (href, text) => {
+    const a = make('a', '', text);
+    a.href = href;
+    return a;
+  };
+  const line = (parts, cls) => {
+    const p = make('p', 'ts-o' + (cls ? ' ' + cls : ''));
+    parts.forEach((part) => p.append(part));
+    return p;
+  };
+
+  const outputs = {
+    help() {
+      const list = make('dl', 'ts-help');
+      [
+        ['help', 'list these commands'],
+        ['docs', 'find the guides and reference'],
+        ['changelog', 'print recent releases'],
+        ['contact', 'reach the maintainers'],
+        ['top', 'scroll back to the top'],
+        ['clear', 'empty this pane'],
+      ].forEach(([name, what]) => list.append(make('dt', '', name), make('dd', '', what)));
+      return [
+        line(['Commands you can run here:']),
+        list,
+        line(['Tab completes a command. Up and down recall earlier ones.'], 'ts-dim'),
+      ];
+    },
+    docs() {
+      return [
+        line(['The reference lives in ', link('#docs', 'docs/'), '.']),
+        line(['New here? Start with ', link('#install', 'install/'), ', then ', link('#guides', 'guides/'), '.'], 'ts-dim'),
+      ];
+    },
+    changelog() {
+      const rows = [
+        ['2.4.0', 'Dec 12', 'stitch reads .patchrc from the repo root'],
+        ['2.3.2', 'Nov 28', 'empty merge commits no longer crash'],
+        ['2.3.0', 'Nov 03', 'new --since flag for partial notes'],
+      ].map((cells) => {
+        const row = make('p', 'ts-o ts-log-row');
+        cells.forEach((c) => row.append(make('span', '', c)));
+        return row;
+      });
+      return [
+        line(['Sample changelog, latest three:'], 'ts-dim'),
+        ...rows,
+        line(['Full history in ', link('#changelog', 'changelog/'), '.'], 'ts-dim'),
+      ];
+    },
+    contact() {
+      return [
+        line(['Write to ', link('mailto:maintainers@patchwork-cli.dev', 'maintainers@patchwork-cli.dev')]),
+        line(['Bugs and ideas go to ', link('#github', 'github'), '; chat happens on ', link('#discord', 'discord'), '.'], 'ts-dim'),
+      ];
+    },
+    top() {
+      window.scrollTo({ top: 0, behavior: reduce.matches ? 'auto' : 'smooth' });
+      return [line(['Scrolling back to the top of the page.'], 'ts-dim')];
+    },
+  };
+
+  const run = (raw) => {
+    const typed = raw.trim();
+    const cmd = typed.toLowerCase();
+    if (!cmd) return;
+    if (history[history.length - 1] !== cmd) history.push(cmd);
+    recall = history.length;
+    if (cmd === 'clear') {
+      out.replaceChildren();
+      return;
+    }
+    const entry = make('div', 'ts-entry');
+    const echo = make('p', 'ts-o');
+    const ps = make('span', 'ts-ps1', '$ ');
+    ps.setAttribute('aria-hidden', 'true');
+    echo.append(ps, typed);
+    entry.append(echo);
+    if (Object.prototype.hasOwnProperty.call(outputs, cmd)) {
+      entry.append(...outputs[cmd]());
+    } else {
+      const shown = typed.length > 16 ? typed.slice(0, 16) + '...' : typed;
+      entry.append(line(['patchwork: "' + shown + '" is not a command here. Type help to see the list.'], 'ts-err'));
+    }
+    out.append(entry);
+    while (out.children.length > MAX_ENTRIES) out.firstElementChild.remove();
+  };
+
+  const syncCaret = () => {
+    const pos = input.selectionStart == null ? input.value.length : input.selectionStart;
+    field.style.setProperty('--ts-col', String(pos));
+  };
+  const setValue = (value) => {
+    input.value = value;
+    input.setSelectionRange(value.length, value.length);
+    syncCaret();
+  };
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    run(input.value);
+    setValue('');
+  });
+
+  input.addEventListener('keydown', (event) => {
+    if (event.key === 'Tab' && !event.shiftKey && !event.altKey && !event.ctrlKey && !event.metaKey) {
+      const value = input.value.trim().toLowerCase();
+      if (!value) return;
+      const matches = COMMANDS.filter((c) => c.startsWith(value));
+      if (matches.length === 1 && matches[0] !== value) {
+        event.preventDefault();
+        setValue(matches[0]);
+      } else if (matches.length > 1) {
+        event.preventDefault();
+        const entry = make('div', 'ts-entry');
+        entry.append(line([matches.join('   ')], 'ts-dim'));
+        out.append(entry);
+        while (out.children.length > MAX_ENTRIES) out.firstElementChild.remove();
+      }
+      return;
+    }
+    if (event.key === 'ArrowUp' && history.length) {
+      event.preventDefault();
+      recall = Math.max(0, recall - 1);
+      setValue(history[recall]);
+    } else if (event.key === 'ArrowDown' && history.length) {
+      event.preventDefault();
+      recall = Math.min(history.length, recall + 1);
+      setValue(history[recall] || '');
+    }
+  });
+
+  input.addEventListener('input', () => {
+    field.classList.add('is-typing');
+    window.clearTimeout(typingTimer);
+    typingTimer = window.setTimeout(() => field.classList.remove('is-typing'), 600);
+    syncCaret();
+  });
+  ['keyup', 'click', 'select', 'focus'].forEach((type) => input.addEventListener(type, syncCaret));
+  document.addEventListener('selectionchange', () => {
+    if (document.activeElement === input) syncCaret();
+  });
+
+  root.querySelectorAll('.ts-chip').forEach((chip) => {
+    chip.addEventListener('click', () => run(chip.dataset.cmd || ''));
+  });
+
+  syncCaret();
+})();
+</script>
+</body>
+</html>

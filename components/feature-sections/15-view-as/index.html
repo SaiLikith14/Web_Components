@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>View As features for Cabinet</title>
+<meta name="description" content="Choose who is reading and the same quote blacks out the lines that person may not see.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+/* Hallmark · features · custom · component scope · signature: privacy shown as thick black bars on a real document */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V4 · weakest: V, a page of text is quiet; the bars change its look completely with each reader */
+:root {
+  --va-bg: oklch(73% 0.165 148);
+  --va-ink: oklch(17% 0.03 150);
+  --va-paper: oklch(99% 0.004 150);
+  --va-line: oklch(84% 0.012 150);
+  --va-rule: oklch(57% 0.13 149);
+  --va-focus: var(--va-ink);
+  --va-font: "STIX Two Text", Georgia, serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body { background: var(--va-bg); color: var(--va-ink); font-family: var(--va-font); -webkit-font-smoothing: antialiased; }
+
+.va { box-sizing: border-box; min-height: min(100svh, 900px); background: var(--va-bg); color: var(--va-ink); font-family: var(--va-font); font-size: 1.0625rem; line-height: 1.45; }
+.va *, .va *::before, .va *::after { box-sizing: border-box; }
+.va :where(h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote, fieldset, legend, pre) { margin: 0; padding: 0; border: 0; min-width: 0; }
+.va :where(h1, h2, h3) { text-wrap: balance; }
+.va :where(p, li) { text-wrap: pretty; }
+.va [hidden] { display: none; }
+.va :focus-visible { outline: 3px solid var(--va-focus); outline-offset: 3px; }
+.va :is(button, summary):active { translate: 0 1px; }
+.va button:disabled { cursor: default; translate: none; }
+
+.va { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; padding-inline: max(48px, calc((100vi - 1560px) / 2)); font-size: 1.1875rem; }
+.va-side { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; padding-block: 48px 36px; }
+.va-title { max-width: 8ch; font-size: clamp(3rem, 0.8rem + 4.7vw, 6.25rem); font-weight: 500; line-height: 1.02; letter-spacing: -0.045em; overflow-wrap: break-word; }
+.va-who { position: relative; display: flex; align-items: center; min-height: 56px; border-top: 1px solid var(--va-rule); font-size: 1.5rem; cursor: pointer; }
+.va-who input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.va-who:hover { text-decoration: underline; text-underline-offset: 6px; }
+.va-who:has(:checked) { font-weight: 700; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 8px; }
+.va-who:has(:focus-visible) { outline: 3px solid var(--va-focus); outline-offset: 3px; }
+.va-told { min-height: 2.9em; margin-top: 12px; }
+
+.va-sheet { align-self: end; padding: 40px 48px; margin-top: 48px; background: var(--va-paper); }
+.va-sheet h3 { font-size: clamp(1.75rem, 1.2rem + 1.4vw, 2.5rem); font-weight: 500; line-height: 1.1; letter-spacing: -0.03em; }
+.va-sheet dl { margin-top: 24px; }
+.va-sheet dl > div { display: grid; grid-template-columns: minmax(0, 9em) minmax(0, 1fr); align-items: center; gap: 16px; min-height: 56px; border-top: 1px solid var(--va-line); }
+.va-sheet dd { justify-self: start; }
+.va-val { position: relative; display: inline-block; padding: 2px 4px; margin-left: -4px; }
+.va-val::after { content: ""; position: absolute; inset: 0; background: var(--va-ink); transform: scaleX(0); transform-origin: left; transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
+.va-val[data-off] { user-select: none; }
+.va-val[data-off]::after { transform: none; }
+.va-note { padding-top: 16px; border-top: 1px solid var(--va-line); font-size: 1rem; }
+.va-quiet { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.va:not([data-js]) :is(.va-readers, .va-told) { display: none; }
+
+@media (max-width: 899px) {
+  .va { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-inline: 16px; }
+  .va-side { gap: 24px; padding: 32px 4px 0; }
+  .va-title { font-size: clamp(3rem, 15vw, 5.5rem); }
+  .va-readers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; }
+  .va-who { font-size: 1.125rem; }
+  .va-sheet { margin-top: 0; padding: 24px 20px; }
+  .va-sheet dl > div { grid-template-columns: minmax(0, 6.2em) minmax(0, 1fr); gap: 12px; min-height: 52px; padding-block: 4px; font-size: 1.0625rem; line-height: 1.3; }
+}
+@media (prefers-reduced-motion: reduce) { .va-val::after { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="va" aria-labelledby="va-title">
+    <div class="va-side">
+      <h2 class="va-title" id="va-title">Same page. Different eyes.</h2>
+      <div>
+        <div class="va-readers" role="radiogroup" aria-label="Who is reading">
+          <label class="va-who"><input type="radio" name="va-who" value="you" checked>You</label>
+          <label class="va-who"><input type="radio" name="va-who" value="client">Your client</label>
+          <label class="va-who"><input type="radio" name="va-who" value="money">Your accountant</label>
+          <label class="va-who"><input type="radio" name="va-who" value="link">Anyone with the link</label>
+        </div>
+        <p class="va-told" role="status" data-told>You see all nine details. Choose another reader.</p>
+      </div>
+    </div>
+    <div class="va-sheet">
+      <h3>Kitchen for 12 Elm Street</h3>
+      <dl>
+        <div><dt>Drawn by</dt><dd><span class="va-val" data-see="client money link">Alder Joinery</span></dd></div>
+        <div><dt>Worktop</dt><dd><span class="va-val" data-see="client link">Oiled ash, 40 mm</span></dd></div>
+        <div><dt>Doors</dt><dd><span class="va-val" data-see="client link">Eleven, painted sage</span></dd></div>
+        <div><dt>Client</dt><dd><span class="va-val" data-see="client money">Priya and Tom Nair</span></dd></div>
+        <div><dt>Price</dt><dd><span class="va-val" data-see="client money">$18,400</span></dd></div>
+        <div><dt>Our cost</dt><dd><span class="va-val" data-see="money">$12,150</span></dd></div>
+        <div><dt>First payment</dt><dd><span class="va-val" data-see="client money">$6,000, paid in March</span></dd></div>
+        <div><dt>Door code</dt><dd><span class="va-val" data-see="client">4471, side gate</span></dd></div>
+        <div><dt>Note to self</dt><dd><span class="va-val" data-see="">The dog bites. Bring biscuits.</span></dd></div>
+      </dl>
+      <p class="va-note">A sample quote. No real people or prices.</p>
+    </div>
+  </section>
+</main>
+<script>
+(() => {
+  const root = document.querySelector('.va');
+  const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
+  root.dataset.js = '';
+
+  const values = $$('.va-val').map((el) => ({ el, text: el.textContent, see: ['you', ...el.dataset.see.split(' ')] }));
+  const COUNT = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
+  const LINES = {
+    you: (n) => `You see all ${n} details. Choose another reader.`,
+    client: (n) => `Your client sees ${n} of nine. Not what it costs you, and not the note about the dog.`,
+    money: (n) => `Your accountant sees ${n} of nine: the names and the money, nothing about doors.`,
+    link: (n) => `A stranger with the link sees ${n} of nine. Enough to admire the kitchen.`,
+  };
+  $('.va-readers').addEventListener('change', (e) => {
+    const who = e.target.value;
+    let seen = 0;
+    for (const { el, text, see } of values) {
+      const ok = see.includes(who);
+      seen += ok;
+      el.toggleAttribute('data-off', !ok);
+      const words = document.createElement('span');
+      words.textContent = text;
+      if (ok) { el.replaceChildren(text); continue; }
+      words.setAttribute('aria-hidden', 'true');
+      const quiet = document.createElement('span');
+      quiet.className = 'va-quiet';
+      quiet.textContent = 'hidden';
+      el.replaceChildren(words, quiet);
+    }
+    $('[data-told]').textContent = LINES[who](COUNT[seen]);
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan Finder pricing for Shelfwise</title>
+<meta name="description" content="A guided pricing section for a small-shop inventory tool: answer three short questions and the plan that fits lights up with its reasons.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inclusive+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · pricing · custom · component scope · signature: three plain questions beside a plan column where the fitting plan lights up and lists, in your own answers, why it fits */
+/* Hallmark · pre-emit critique: P4 H4 E5 S5 R4 V4 · weakest: V, mint on white can go bland; the numbered questions, the deep green lit plan and the reasons list carry the weight */
+:root {
+  --pf-mint: oklch(95.5% 0.035 165);
+  --pf-mint-strong: oklch(90% 0.07 163);
+  --pf-white: oklch(99.5% 0.003 165);
+  --pf-ink: oklch(24% 0.03 170);
+  --pf-muted: oklch(41% 0.03 170);
+  --pf-rule: oklch(84% 0.035 165);
+  --pf-green: oklch(42% 0.1 158);
+  --pf-on-green: oklch(99% 0.01 158);
+  --pf-font: "Inclusive Sans", "Segoe UI", system-ui, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--pf-mint);
+  color: var(--pf-ink);
+  font-family: var(--pf-font);
+  -webkit-font-smoothing: antialiased;
+}
+
+.pf {
+  padding: 64px 24px 96px;
+  background: var(--pf-mint);
+  color: var(--pf-ink);
+  font-family: var(--pf-font);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.pf *, .pf *::before, .pf *::after { box-sizing: border-box; }
+.pf :where(h2, h3, p, ul, ol, fieldset) { margin: 0; }
+.pf h2, .pf h3 { text-wrap: balance; }
+.pf ul, .pf ol { padding: 0; list-style: none; }
+.pf :where(fieldset) { padding: 0; border: 0; min-width: 0; }
+.pf :where(a) { color: inherit; }
+.pf :focus-visible { outline: 3px solid var(--pf-green); outline-offset: 2px; }
+
+.pf-wrap {
+  max-width: 1160px;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 48px 64px;
+  align-items: start;
+}
+
+.pf-title {
+  font-size: clamp(2rem, 1.3rem + 2.2vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+.pf-lede { max-width: 40ch; margin-top: 12px; color: var(--pf-muted); font-size: 1.0625rem; }
+
+/* Questions */
+.pf-quiz { margin-top: 32px; }
+.pf:not([data-js]) .pf-quiz { display: none; }
+.pf[data-js] .pf-static { display: none; }
+.pf-static { max-width: 44ch; margin-top: 24px; font-size: 1.0625rem; }
+
+.pf-q {
+  padding: 20px 0;
+  border-top: 1px solid var(--pf-rule);
+}
+.pf-q:last-of-type { border-bottom: 1px solid var(--pf-rule); }
+.pf-num {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--pf-green);
+  border-radius: 50%;
+  color: var(--pf-green);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.pf-q.is-answered .pf-num { background: var(--pf-green); color: var(--pf-on-green); }
+.pf-q legend {
+  float: left;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 0 12px;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.pf-opts { clear: both; display: flex; flex-wrap: wrap; gap: 8px; padding-left: 56px; }
+.pf-opt { position: relative; display: block; }
+.pf-opt input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.pf-opt span {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 2px solid var(--pf-ink);
+  border-radius: 999px;
+  background: var(--pf-white);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.pf-opt input:hover + span { background: var(--pf-mint-strong); }
+.pf-opt input:active + span { transform: translateY(1px); }
+.pf-opt input:checked + span { background: var(--pf-green); border-color: var(--pf-green); color: var(--pf-on-green); }
+.pf-opt input:focus-visible + span { outline: 3px solid var(--pf-green); outline-offset: 2px; }
+
+.pf-after { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-top: 20px; }
+.pf-result { font-size: 1rem; }
+.pf-result strong { font-weight: 700; }
+.pf-clear {
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  color: var(--pf-ink);
+  font: 600 0.9375rem/1 var(--pf-font);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.pf-clear:hover { color: var(--pf-green); }
+.pf-clear:disabled { color: var(--pf-muted); text-decoration: none; cursor: not-allowed; }
+
+/* Plan column */
+.pf-side { display: grid; gap: 16px; }
+.pf-sample { color: var(--pf-muted); font-size: 0.875rem; }
+.pf-plans { display: grid; gap: 12px; }
+.pf-plan {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "head price" "feat act" "why why";
+  gap: 12px 24px;
+  padding: 24px;
+  border: 1px solid var(--pf-rule);
+  border-radius: 16px;
+  background: var(--pf-white);
+  scroll-margin-top: 24px;
+}
+.pf-plan::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border: 3px solid var(--pf-green);
+  border-radius: 16px;
+  background: var(--pf-mint-strong);
+  opacity: 0;
+  transition: opacity 240ms ease;
+}
+.pf-plan.is-rec::before { opacity: 1; }
+.pf-plan.is-dim { opacity: 0.86; }
+
+.pf-head { grid-area: head; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.pf-tag { flex-basis: 100%; }
+.pf-head h3 { font-size: 1.5rem; font-weight: 700; line-height: 1.1; }
+.pf-tag { margin-top: 0; color: var(--pf-muted); font-size: 0.9375rem; }
+.pf-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--pf-green);
+  color: var(--pf-on-green);
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.pf-price { grid-area: price; text-align: right; }
+.pf-amount { display: block; font-size: 2.25rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.pf-per { display: block; margin-top: 4px; color: var(--pf-muted); font-size: 0.875rem; white-space: nowrap; }
+
+.pf-feat { grid-area: feat; display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 0.9375rem; align-self: center; }
+.pf-feat li { position: relative; padding-left: 16px; }
+.pf-feat li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--pf-green);
+}
+
+.pf-act { grid-area: act; align-self: end; }
+.pf-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 20px;
+  border: 2px solid var(--pf-green);
+  border-radius: 999px;
+  color: var(--pf-green);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.pf .pf-cta:hover { background: var(--pf-mint); }
+.pf .pf-cta:active { transform: translateY(1px); }
+.pf .pf-plan.is-rec .pf-cta { background: var(--pf-green); color: var(--pf-on-green); }
+.pf .pf-plan.is-rec .pf-cta:hover { background: var(--pf-ink); border-color: var(--pf-ink); }
+
+.pf-why { grid-area: why; padding-top: 12px; border-top: 1px solid var(--pf-rule); }
+.pf-why-title { font-size: 0.9375rem; font-weight: 700; }
+.pf-why ul { margin-top: 4px; }
+.pf-why li { position: relative; padding-left: 24px; font-size: 0.9375rem; }
+.pf-why li + li { margin-top: 4px; }
+.pf-why svg { position: absolute; left: 0; top: 4px; width: 16px; height: 16px; color: var(--pf-green); }
+.pf-plan.is-rec .pf-why { animation: pf-in 260ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+@keyframes pf-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+
+.pf-all {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  color: var(--pf-ink);
+  font: 600 1rem/1 var(--pf-font);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.pf-all svg { width: 16px; height: 16px; transition: transform 180ms ease; }
+.pf-all[aria-expanded="true"] svg { transform: rotate(180deg); }
+.pf-all:hover { color: var(--pf-green); }
+.pf-all:active { transform: translateY(1px); }
+
+.pf-sr {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+.pf .pf-plan[hidden], .pf .pf-why[hidden], .pf .pf-all[hidden], .pf .pf-badge[hidden] { display: none; }
+
+@media (max-width: 959px) {
+  .pf-wrap { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 599px) {
+  .pf { padding: 48px 16px 64px; }
+  .pf-q legend { gap: 12px; }
+  .pf-num { width: 32px; height: 32px; }
+  .pf-opts { padding-left: 0; }
+  .pf-plan {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "head" "price" "feat" "why" "act";
+    padding: 20px;
+  }
+  .pf-price { text-align: left; display: flex; align-items: baseline; gap: 8px; }
+  .pf-per { margin-top: 0; }
+  .pf-feat { flex-direction: column; }
+  .pf-act .pf-cta { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-plan::before, .pf-all svg { transition: none; }
+  .pf-plan.is-rec .pf-why { animation: none; }
+  .pf-opt input:active + span, .pf .pf-cta:active, .pf-all:active { transform: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="pf" aria-labelledby="pf-title">
+    <div class="pf-wrap">
+      <div>
+        <h2 class="pf-title" id="pf-title">Three questions, one plan that fits your shop</h2>
+        <p class="pf-lede">Answer what you know. The plan that covers it lights up, with the reasons in plain words.</p>
+
+        <p class="pf-static">Corner suits a single shop. Market adds online stock sync, purchase orders and up to 3 shops. Chain has no shop limit.</p>
+
+        <form class="pf-quiz" action="#" aria-label="Plan finder questions">
+          <fieldset class="pf-q" data-pf-q="locations">
+            <legend><span class="pf-num" aria-hidden="true">1</span><span>How many locations do you run?</span></legend>
+            <div class="pf-opts">
+              <label class="pf-opt"><input type="radio" name="pf-locations" value="0"><span>One shop</span></label>
+              <label class="pf-opt"><input type="radio" name="pf-locations" value="1"><span>2 or 3</span></label>
+              <label class="pf-opt"><input type="radio" name="pf-locations" value="2"><span>4 or more</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="pf-q" data-pf-q="online">
+            <legend><span class="pf-num" aria-hidden="true">2</span><span>Do you sell online too?</span></legend>
+            <div class="pf-opts">
+              <label class="pf-opt"><input type="radio" name="pf-online" value="yes"><span>Yes</span></label>
+              <label class="pf-opt"><input type="radio" name="pf-online" value="no"><span>No</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="pf-q" data-pf-q="orders">
+            <legend><span class="pf-num" aria-hidden="true">3</span><span>Do you need purchase orders?</span></legend>
+            <div class="pf-opts">
+              <label class="pf-opt"><input type="radio" name="pf-orders" value="yes"><span>Yes</span></label>
+              <label class="pf-opt"><input type="radio" name="pf-orders" value="no"><span>No</span></label>
+            </div>
+          </fieldset>
+          <div class="pf-after">
+            <p class="pf-result" data-pf-result>Answer any question to get a suggestion.</p>
+            <button class="pf-clear" type="reset" disabled>Clear answers</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="pf-side">
+        <p class="pf-sample">Sample prices in US dollars a month, billed monthly.</p>
+        <ol class="pf-plans" id="pf-plans">
+          <li class="pf-plan" id="pf-corner" data-pf-plan="corner">
+            <div class="pf-head">
+              <h3>Corner</h3>
+              <span class="pf-badge" hidden>Fits your answers</span>
+              <p class="pf-tag">Count, label and reorder for one shop.</p>
+            </div>
+            <p class="pf-price"><span class="pf-amount" data-pf-price="1900">$19</span><span class="pf-per">a month</span></p>
+            <ul class="pf-feat">
+              <li>One location</li>
+              <li>Barcode stock counts</li>
+              <li>Low-stock alerts</li>
+            </ul>
+            <div class="pf-why" hidden></div>
+            <div class="pf-act"><a class="pf-cta" href="#trial-corner">Try Corner free</a></div>
+          </li>
+          <li class="pf-plan" id="pf-market" data-pf-plan="market">
+            <div class="pf-head">
+              <h3>Market</h3>
+              <span class="pf-badge" hidden>Fits your answers</span>
+              <p class="pf-tag">For shops that also sell on the web.</p>
+            </div>
+            <p class="pf-price"><span class="pf-amount" data-pf-price="4900">$49</span><span class="pf-per">a month</span></p>
+            <ul class="pf-feat">
+              <li>Up to 3 locations</li>
+              <li>Online store sync</li>
+              <li>Purchase orders</li>
+            </ul>
+            <div class="pf-why" hidden></div>
+            <div class="pf-act"><a class="pf-cta" href="#trial-market">Try Market free</a></div>
+          </li>
+          <li class="pf-plan" id="pf-chain" data-pf-plan="chain">
+            <div class="pf-head">
+              <h3>Chain</h3>
+              <span class="pf-badge" hidden>Fits your answers</span>
+              <p class="pf-tag">For groups of shops sharing one stock.</p>
+            </div>
+            <p class="pf-price"><span class="pf-amount" data-pf-price="11900">$119</span><span class="pf-per">a month</span></p>
+            <ul class="pf-feat">
+              <li>Unlimited locations</li>
+              <li>Transfers between shops</li>
+              <li>Order approvals</li>
+            </ul>
+            <div class="pf-why" hidden></div>
+            <div class="pf-act"><a class="pf-cta" href="#trial-chain">Try Chain free</a></div>
+          </li>
+        </ol>
+        <button class="pf-all" type="button" aria-expanded="false" aria-controls="pf-plans" hidden>
+          <span>Show all plans</span>
+          <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 6 4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <p class="pf-sr" role="status" aria-live="polite" data-pf-live></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const root = document.querySelector('.pf');
+  if (!root) return;
+
+  // calc:start
+  // Plans in order of level. Prices are sample monthly prices in cents.
+  const PLANS = [
+    { id: 'corner', name: 'Corner', price: 1900 },
+    { id: 'market', name: 'Market', price: 4900 },
+    { id: 'chain', name: 'Chain', price: 11900 },
+  ];
+  // answers: { locations: 0|1|2|null, online: 'yes'|'no'|null, orders: 'yes'|'no'|null }
+  const recommend = (answers) => {
+    const given = ['locations', 'online', 'orders'].filter((k) => answers[k] !== null && answers[k] !== undefined);
+    if (!given.length) return null;
+    let level = 0;
+    if (answers.locations !== null && answers.locations !== undefined) level = Math.max(level, Number(answers.locations));
+    if (answers.online === 'yes') level = Math.max(level, 1);
+    if (answers.orders === 'yes') level = Math.max(level, 1);
+    const plan = PLANS[level];
+    const reasons = [];
+    if (answers.locations !== null && answers.locations !== undefined) {
+      reasons.push(['One shop fits every plan', 'Market covers up to 3 shops', 'Chain has no limit on shops'][Number(answers.locations)]);
+    }
+    if (answers.online === 'yes') reasons.push(level === 1 ? 'Online store sync starts on Market' : 'Chain keeps your web shop in sync');
+    if (answers.online === 'no') reasons.push('You can skip online store sync');
+    if (answers.orders === 'yes') reasons.push(level === 1 ? 'Purchase orders start on Market' : 'Chain adds approvals to purchase orders');
+    if (answers.orders === 'no') reasons.push('You can skip purchase orders');
+    const extra = plan.price - PLANS[0].price;
+    return { plan, level, reasons, given: given.length, extra };
+  };
+  // calc:end
+
+  root.setAttribute('data-js', '');
+
+  const fmt = (cents) => new Intl.NumberFormat('en-US', {
+    style: 'currency', currency: 'USD', maximumFractionDigits: cents % 100 ? 2 : 0,
+  }).format(cents / 100);
+
+  const form = root.querySelector('.pf-quiz');
+  const clearBtn = root.querySelector('.pf-clear');
+  const result = root.querySelector('[data-pf-result]');
+  const allBtn = root.querySelector('.pf-all');
+  const live = root.querySelector('[data-pf-live]');
+  const planEls = Array.from(root.querySelectorAll('[data-pf-plan]'));
+  const TICK = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3 8.5 3 3 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  root.querySelectorAll('[data-pf-price]').forEach((el) => { el.textContent = fmt(Number(el.dataset.pfPrice)); });
+
+  let showAll = false;
+  let lastRec = '';
+  let liveTimer = 0;
+
+  const read = () => {
+    const pick = (name) => {
+      const el = form.querySelector('input[name="' + name + '"]:checked');
+      return el ? el.value : null;
+    };
+    return { locations: pick('pf-locations'), online: pick('pf-online'), orders: pick('pf-orders') };
+  };
+
+  const render = () => {
+    const answers = read();
+    const rec = recommend(answers);
+    root.querySelectorAll('[data-pf-q]').forEach((q) => {
+      q.classList.toggle('is-answered', !!q.querySelector('input:checked'));
+    });
+    clearBtn.disabled = !rec;
+
+    planEls.forEach((el) => {
+      const isRec = !!rec && rec.plan.id === el.dataset.pfPlan;
+      const why = el.querySelector('.pf-why');
+      el.classList.toggle('is-rec', isRec);
+      el.classList.toggle('is-dim', !!rec && !isRec);
+      el.querySelector('.pf-badge').hidden = !isRec;
+      el.hidden = !!rec && !isRec && !showAll;
+      if (isRec) {
+        const cost = rec.extra > 0
+          ? fmt(rec.extra) + ' a month more than Corner'
+          : 'The lowest price we offer';
+        why.innerHTML = '';
+        const title = document.createElement('p');
+        title.className = 'pf-why-title';
+        title.textContent = 'Why this plan';
+        const list = document.createElement('ul');
+        rec.reasons.concat(cost).forEach((text) => {
+          const li = document.createElement('li');
+          li.innerHTML = TICK;
+          li.append(document.createTextNode(text));
+          list.append(li);
+        });
+        why.append(title, list);
+        why.hidden = false;
+      } else {
+        why.hidden = true;
+        why.textContent = '';
+      }
+    });
+
+    allBtn.hidden = !rec;
+    allBtn.setAttribute('aria-expanded', showAll ? 'true' : 'false');
+    allBtn.firstElementChild.textContent = showAll ? 'Show only the suggestion' : 'Show all 3 plans';
+
+    result.textContent = '';
+    if (rec) {
+      const strong = document.createElement('strong');
+      const link = document.createElement('a');
+      link.href = '#pf-' + rec.plan.id;
+      link.textContent = rec.plan.name;
+      strong.append(link);
+      result.append('Suggested: ', strong, ', from ' + rec.given + ' of 3 answers.');
+    } else {
+      result.textContent = 'Answer any question to get a suggestion.';
+    }
+
+    const key = rec ? rec.plan.id + rec.reasons.join() : 'none';
+    if (key !== lastRec) {
+      lastRec = key;
+      window.clearTimeout(liveTimer);
+      liveTimer = window.setTimeout(() => {
+        live.textContent = rec
+          ? 'Suggested plan: ' + rec.plan.name + ', ' + fmt(rec.plan.price) + ' a month. ' + rec.reasons.join('. ') + '.'
+          : 'All plans shown.';
+      }, 300);
+    }
+  };
+
+  form.addEventListener('change', render);
+  form.addEventListener('submit', (e) => e.preventDefault());
+  form.addEventListener('reset', () => {
+    showAll = false;
+    window.setTimeout(() => {
+      render();
+      const first = form.querySelector('input');
+      if (first) first.focus();
+    }, 0);
+  });
+  allBtn.addEventListener('click', () => {
+    showAll = !showAll;
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

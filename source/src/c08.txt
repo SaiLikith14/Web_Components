@@ -1,0 +1,98 @@
+=== meta
+{ dir: 'cards/08-hover-reveal-grid', p: 'hr', title: 'Hover Reveal Grid', brand: 'Handmade Mondays', style: 'Sliding class details', diff: 'easy', genre: 'editorial',
+  summary: 'Six evening classes as calm photo cards, with date, price and a booking button that slide up.',
+  interaction: 'Point at or focus a class to slide up its details, then hold a place and watch the count.',
+  fonts: ['Zilla Slab:wght@400;500;600;700'],
+  sig: 'every photo is a close view of hands at work, and the details slide up like a drawer under a workbench',
+  crit: 'P5 H5 E5 S5 R5 V4 · weakest: V, hover panels are everywhere; this one never hides the name, works by touch and does something real',
+  live: 'Hold a place · a held place can always be let go again, so the button never needs to be switched off',
+  doc: {
+    what: 'Build a grid of six evening classes for Handmade Mondays, a fictional craft studio. At rest each card is a dark, warm photo of hands at work with the name of the class below it. Pointing at a card slides up a drawer with the date, the price, the places left and a button.',
+    comp: 'A headline on the left and one sentence on the right, then a grid of three columns by two rows. Cards are 4:5. The name of the class sits on a solid strip at the bottom of the photo and is the top edge of the drawer. On tablets there are two columns. On phones there is one column of cards at 5:4 and the details are always open underneath.',
+    art: 'An ochre field with near-black text. The photos are dark and lit from the side, so they look like windows in the wall. Strips and drawers are near-black with warm white text, and the button is ochre. Set everything in Zilla Slab, 600 for the headline and names. Corners are square. No icons, no shadows.',
+    inter: 'The drawer moves up with `transform` in 320 milliseconds when a card is pointed at or anything inside it has focus. Pressing "Hold a place" lowers the number of places and changes the button to "Let it go", which gives the place back.',
+    acc: 'Every card is an `article` with a heading. The button is always in the tab order, and focusing it opens the drawer. Touch screens never need hover, because the details are open. The count is a status region. Reduced motion shows the drawer at once. With scripting off, everything except the button can be used.',
+    content: 'Headline: "Make something on a Monday." Six classes: throwing bowls, hand planes, glass beads, loom weaving, leather and silver. Each has a sample date, a sample price and a number of places. Credit the photographers.',
+    accept: ['The name of the class is visible at rest and when open.', 'The drawer opens with the keyboard.', 'Nothing depends on hover on a touch screen.', 'The count and the button always agree.', 'Text on the drawer reaches 4.5 to 1.'] } }
+=== css
+:root {
+  --hr-bg: oklch(77% 0.14 78);
+  --hr-ink: oklch(18% 0.02 60);
+  --hr-soft: oklch(31% 0.045 65);
+  --hr-dark: oklch(17% 0.015 55);
+  --hr-paper: oklch(95% 0.02 85);
+  --hr-dim: oklch(82% 0.03 80);
+  --hr-focus: var(--hr-ink);
+  --hr-font: "Zilla Slab", Rockwell, Georgia, serif;
+}
+
+.hr { padding: 64px max(32px, calc((100% - 1320px) / 2)) 32px; font-size: 1.125rem; }
+.hr-head { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 16px 48px; align-items: end; }
+.hr-title { max-width: 9em; font-size: clamp(2.75rem, 1rem + 5vw, 5.5rem); font-weight: 600; line-height: 0.92; letter-spacing: -0.045em; overflow-wrap: break-word; }
+.hr-lede { font-size: 1.3125rem; line-height: 1.35; }
+.hr-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 40px; list-style: none; }
+.hr-card { position: relative; aspect-ratio: 4 / 5; background: var(--hr-dark); color: var(--hr-paper); overflow: hidden; }
+.hr-card > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hr-drawer { position: absolute; inset: auto 0 0; padding: 0 20px 20px; background: var(--hr-dark); color: var(--hr-paper); }
+.hr-drawer h3 { display: flex; align-items: center; min-height: 64px; font-size: 1.625rem; font-weight: 600; line-height: 1.1; letter-spacing: -0.025em; }
+.hr-drawer dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 16px; }
+.hr-drawer dt { color: var(--hr-dim); }
+.hr-drawer dd { font-weight: 500; text-align: right; }
+.hr-book { width: 100%; min-height: 52px; margin-top: 16px; border: 0; border-radius: 0; background: var(--hr-bg); color: var(--hr-ink); font: 600 1.1875rem/1 var(--hr-font); cursor: pointer; }
+.hr-book:hover { background: var(--hr-paper); }
+.hr-book:active { transform: translateY(1px); }
+.hr-book:focus-visible { outline-color: var(--hr-paper); outline-offset: 2px; }
+.hr-book[aria-pressed="true"] { background: var(--hr-dark); color: var(--hr-paper); box-shadow: inset 0 0 0 2px var(--hr-bg); }
+.hr:not([data-js]) .hr-book { display: none; }
+.hr-credit { margin-top: 32px; color: var(--hr-soft); font-size: 0.9375rem; }
+.hr-credit a { color: inherit; text-underline-offset: 3px; }
+.hr-credit a:hover { color: var(--hr-ink); }
+
+@media (hover: hover) and (min-width: 600px) {
+  .hr[data-js] .hr-drawer { transform: translateY(calc(100% - 64px)); transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .hr[data-js] .hr-card:is(:hover, :focus-within) .hr-drawer { transform: none; }
+}
+@media (max-width: 999px) {
+  .hr-head { grid-template-columns: minmax(0, 1fr); }
+  .hr-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+@media (max-width: 599px) {
+  .hr { padding: 40px 16px 24px; }
+  .hr-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 24px; }
+  .hr-card { aspect-ratio: auto; }
+  .hr-card > img { height: auto; aspect-ratio: 5 / 4; }
+  .hr-drawer { position: static; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hr[data-js] .hr-drawer { transition: none; }
+  .hr-book:active { transform: none; }
+}
+=== html
+<section class="hr" aria-labelledby="hr-title">
+  <div class="hr-head">
+    <h2 class="hr-title" id="hr-title">Make something on a Monday</h2>
+    <p class="hr-lede">Two hours, six people, all tools ready. You take home whatever survives.</p>
+  </div>
+  <ul class="hr-grid">
+    <li><article class="hr-card">{{img:08-crafts:0:900}}<div class="hr-drawer"><h3>Throw a bowl</h3><dl><dt>When</dt><dd>4 May, 18:30</dd><dt>Price</dt><dd>$48</dd><dt>Places</dt><dd role="status" data-left>3 left</dd></dl><button class="hr-book" type="button" aria-pressed="false" aria-label="Hold a place, Throw a bowl">Hold a place</button></div></article></li>
+    <li><article class="hr-card">{{img:08-crafts:1:900}}<div class="hr-drawer"><h3>Plane a curve</h3><dl><dt>When</dt><dd>11 May, 18:30</dd><dt>Price</dt><dd>$56</dd><dt>Places</dt><dd role="status" data-left>5 left</dd></dl><button class="hr-book" type="button" aria-pressed="false" aria-label="Hold a place, Plane a curve">Hold a place</button></div></article></li>
+    <li><article class="hr-card">{{img:08-crafts:2:900}}<div class="hr-drawer"><h3>Melt glass beads</h3><dl><dt>When</dt><dd>18 May, 18:30</dd><dt>Price</dt><dd>$64</dd><dt>Places</dt><dd role="status" data-left>1 left</dd></dl><button class="hr-book" type="button" aria-pressed="false" aria-label="Hold a place, Melt glass beads">Hold a place</button></div></article></li>
+    <li><article class="hr-card">{{img:08-crafts:3:900:loading="lazy"}}<div class="hr-drawer"><h3>Weave on a loom</h3><dl><dt>When</dt><dd>25 May, 18:30</dd><dt>Price</dt><dd>$48</dd><dt>Places</dt><dd role="status" data-left>4 left</dd></dl><button class="hr-book" type="button" aria-pressed="false" aria-label="Hold a place, Weave on a loom">Hold a place</button></div></article></li>
+    <li><article class="hr-card">{{img:08-crafts:4:900:loading="lazy"}}<div class="hr-drawer"><h3>Stitch a wallet</h3><dl><dt>When</dt><dd>1 June, 18:30</dd><dt>Price</dt><dd>$52</dd><dt>Places</dt><dd role="status" data-left>2 left</dd></dl><button class="hr-book" type="button" aria-pressed="false" aria-label="Hold a place, Stitch a wallet">Hold a place</button></div></article></li>
+    <li><article class="hr-card">{{img:08-crafts:5:900:loading="lazy"}}<div class="hr-drawer"><h3>Solder a ring</h3><dl><dt>When</dt><dd>8 June, 18:30</dd><dt>Price</dt><dd>$72</dd><dt>Places</dt><dd role="status" data-left>6 left</dd></dl><button class="hr-book" type="button" aria-pressed="false" aria-label="Hold a place, Solder a ring">Hold a place</button></div></article></li>
+  </ul>
+  <p class="hr-credit">Sample classes, dates and prices. {{credit:08-crafts}}</p>
+</section>
+=== js
+$$('.hr-card').forEach((card) => {
+  const left = card.querySelector('[data-left]'), book = card.querySelector('.hr-book'), name = card.querySelector('h3').textContent;
+  let places = parseInt(left.textContent, 10);
+  book.addEventListener('click', () => {
+    const held = book.getAttribute('aria-pressed') !== 'true';
+    places += held ? -1 : 1;
+    book.setAttribute('aria-pressed', held);
+    book.textContent = held ? 'Let it go' : 'Hold a place';
+    book.setAttribute('aria-label', `${book.textContent}, ${name}`);
+    left.textContent = places ? `${places} left` : 'You have the last one';
+  });
+});

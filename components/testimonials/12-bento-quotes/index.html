@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bento Quotes testimonials for Stacklet</title>
+<meta name="description" content="Sample quotes in a bento grid of varied tiles. Filter by role and the matching quotes slide into the lead tiles while the rest dim.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · testimonials · custom · component scope · signature: a bento of quotes where the tile sizes belong to the slots, so filtering by role slides the matching voices into the big deep-mint lead tile */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4 · weakest: E, bento grids are common; the slots-own-the-size rule means every filter produces a new, complete composition rather than a dimmed mosaic with holes */
+/* Hallmark · waive 26b · the four role chips are toggle buttons that are always available, nothing is ever disabled · every Stacklet role filter has at least two quotes behind it, so no chip ever needs a disabled look */
+:root {
+  --bq-mint: oklch(94.5% 0.04 172);
+  --bq-line: oklch(80% 0.06 172);
+  --bq-white: oklch(99.6% 0.004 172);
+  --bq-ink: oklch(23% 0.03 200);
+  --bq-muted: oklch(42% 0.03 190);
+  --bq-deep: oklch(40% 0.085 172);
+  --bq-deep-ink: oklch(30% 0.07 172);
+  --bq-on-deep: oklch(98.5% 0.01 172);
+  --bq-on-deep-soft: oklch(90% 0.035 172);
+  --bq-font: "DM Sans", "Segoe UI", system-ui, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--bq-mint);
+  color: var(--bq-ink);
+  font-family: var(--bq-font);
+  -webkit-font-smoothing: antialiased;
+}
+
+.bq {
+  padding: 80px 24px 112px;
+  background: var(--bq-mint);
+  color: var(--bq-ink);
+  font-family: var(--bq-font);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.bq *, .bq *::before, .bq *::after { box-sizing: border-box; }
+.bq :where(h2, p, ol, figure, blockquote) { margin: 0; }
+.bq :where(ol) { padding: 0; list-style: none; }
+.bq :where(h2) { text-wrap: balance; }
+.bq :focus-visible { outline: 3px solid var(--bq-deep); outline-offset: 3px; }
+
+.bq-wrap { max-width: 1200px; margin-inline: auto; }
+
+.bq-head {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 24px 64px;
+  align-items: end;
+  margin-bottom: 40px;
+}
+.bq-copy { container-type: inline-size; }
+.bq-title {
+  font-size: min(clamp(2.25rem, 1.2rem + 3.2vw, 4.25rem), 12cqi);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+.bq-lede { max-width: 44ch; margin-top: 20px; font-size: 1.125rem; color: var(--bq-muted); }
+.bq-side { display: grid; gap: 16px; justify-items: start; }
+.bq-sample { max-width: 40ch; font-size: 0.9375rem; color: var(--bq-muted); }
+.bq-sample strong { color: var(--bq-ink); }
+
+.bq-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.bq:not([data-js]) .bq-filters { display: none; }
+.bq-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--bq-line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--bq-ink);
+  font: 600 0.9375rem/1 var(--bq-font);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.bq-chip:hover { border-color: var(--bq-ink); }
+.bq-chip:active { transform: translateY(1px); }
+.bq-chip[aria-pressed="true"] { border-color: var(--bq-ink); background: var(--bq-ink); color: var(--bq-white); }
+
+/* Grid: sizes belong to the slot, not the quote */
+.bq-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-auto-rows: minmax(132px, auto);
+  gap: 16px;
+}
+.bq-tile {
+  position: relative;
+  isolation: isolate;
+  grid-column: span 2;
+  padding: 24px;
+  border-radius: 20px;
+  color: var(--bq-ink);
+}
+.bq-fig { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 24px; height: 100%; }
+.bq-tile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--bq-white);
+  transition: opacity 260ms ease;
+}
+.bq-tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 1px dashed var(--bq-line);
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 260ms ease;
+}
+.bq-grid > .bq-tile:nth-child(1) { grid-column: span 4; grid-row: span 2; padding: 40px; color: var(--bq-on-deep); }
+.bq-grid > .bq-tile:nth-child(1)::before { background: var(--bq-deep); }
+.bq-grid > .bq-tile:nth-child(2) { grid-row: span 2; }
+.bq-grid > .bq-tile:nth-child(3),
+.bq-grid > .bq-tile:nth-child(4) { grid-column: span 3; }
+
+.bq-quote { font-size: 1.0625rem; line-height: 1.5; }
+.bq-grid > .bq-tile:nth-child(1) .bq-quote {
+  align-self: center;
+  max-width: 30ch;
+  font-size: clamp(1.5rem, 1rem + 1.4vw, 2.25rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.bq-grid > .bq-tile:nth-child(2) .bq-quote { font-size: 1.25rem; line-height: 1.4; }
+
+.bq-who { display: flex; align-items: center; gap: 12px; font-size: 0.9375rem; line-height: 1.35; }
+.bq-mono {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 2px solid var(--bq-ink);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+.bq-name { display: block; font-weight: 700; }
+.bq-role { display: block; color: var(--bq-muted); }
+.bq-grid > .bq-tile:nth-child(1) .bq-mono { border-color: var(--bq-on-deep); }
+.bq-grid > .bq-tile:nth-child(1) .bq-role { color: var(--bq-on-deep-soft); }
+
+/* Dimmed: the tile gives up its white ground; text stays readable */
+.bq-tile.is-dim { color: var(--bq-muted); }
+.bq-tile.is-dim::before { opacity: 0; }
+.bq-tile.is-dim::after { opacity: 1; }
+.bq-tile.is-dim .bq-mono { border-color: var(--bq-line); }
+.bq-tile.is-moving { transition: transform 480ms cubic-bezier(0.2, 0.75, 0.2, 1); }
+
+.bq-sr {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+@media (max-width: 1023px) {
+  .bq { padding: 64px 24px 88px; }
+  .bq-head { grid-template-columns: minmax(0, 1fr); }
+  .bq-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .bq-grid > .bq-tile:nth-child(1) { grid-column: span 4; grid-row: span 1; padding: 32px; }
+  .bq-grid > .bq-tile:nth-child(3),
+  .bq-grid > .bq-tile:nth-child(4) { grid-column: span 2; }
+  .bq-grid > .bq-tile:nth-child(7) { grid-column: span 4; }
+}
+@media (max-width: 639px) {
+  .bq { padding: 48px 16px 72px; }
+  .bq-grid { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; gap: 12px; }
+  .bq-grid > .bq-tile:nth-child(n) { grid-column: auto; grid-row: auto; }
+  .bq-grid > .bq-tile:nth-child(1) { padding: 24px; }
+  .bq-tile { padding: 20px; }
+  .bq-filters { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bq-tile::before, .bq-tile::after { transition: none; }
+  .bq-tile.is-moving { transition: none; }
+  .bq-chip:active { transform: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="bq" aria-labelledby="bq-title">
+    <div class="bq-wrap">
+      <div class="bq-head">
+        <div class="bq-copy">
+          <h2 class="bq-title" id="bq-title">What changed once deploys got boring</h2>
+          <p class="bq-lede">Engineers, designers and founders on the day Stacklet stopped being something they had to think about.</p>
+        </div>
+        <div class="bq-side">
+          <p class="bq-sample">Sample quotes for a fictional brand.</p>
+          <div class="bq-filters" role="group" aria-label="Show quotes from">
+            <button class="bq-chip" type="button" aria-pressed="true" data-bq-filter="all">All</button>
+            <button class="bq-chip" type="button" aria-pressed="false" data-bq-filter="engineer">Engineers</button>
+            <button class="bq-chip" type="button" aria-pressed="false" data-bq-filter="designer">Designers</button>
+            <button class="bq-chip" type="button" aria-pressed="false" data-bq-filter="founder">Founders</button>
+          </div>
+        </div>
+      </div>
+
+      <ol class="bq-grid" data-bq-grid aria-label="Sample quotes">
+        <li class="bq-tile" data-bq-role="engineer">
+          <figure class="bq-fig">
+            <blockquote class="bq-quote"><p>Preview environments for every pull request ended our Tuesday ritual of asking who broke staging. Staging is just main now, and nobody argues about it.</p></blockquote>
+            <figcaption class="bq-who"><span class="bq-mono" aria-hidden="true">JF</span><span><span class="bq-name">Jonah Feld</span><span class="bq-role">Staff engineer, Quarry Labs</span></span></figcaption>
+          </figure>
+        </li>
+        <li class="bq-tile" data-bq-role="founder">
+          <figure class="bq-fig">
+            <blockquote class="bq-quote"><p>We are four people. Nobody here wanted to be the one who knows the servers, and with Stacklet nobody has to be.</p></blockquote>
+            <figcaption class="bq-who"><span class="bq-mono" aria-hidden="true">KM</span><span><span class="bq-name">Kofi Mensah</span><span class="bq-role">Co-founder, Parcel Pigeon</span></span></figcaption>
+          </figure>
+        </li>
+        <li class="bq-tile" data-bq-role="designer">
+          <figure class="bq-fig">
+            <blockquote class="bq-quote"><p>I send a link to a working build instead of a screen recording. Spacing gets fixed in the review, not two sprints later.</p></blockquote>
+            <figcaption class="bq-who"><span class="bq-mono" aria-hidden="true">SA</span><span><span class="bq-name">Sofía Allende</span><span class="bq-role">Product designer, Brightmoss</span></span></figcaption>
+          </figure>
+        </li>
+        <li class="bq-tile" data-bq-role="engineer">
+          <figure class="bq-fig">
+            <blockquote class="bq-quote"><p>I rolled back a bad migration from my phone at a wedding. One tap, the logs right there, and I was back before the speeches.</p></blockquote>
+            <figcaption class="bq-who"><span class="bq-mono" aria-hidden="true">AN</span><span><span class="bq-name">Amara Nwosu</span><span class="bq-role">Backend engineer, Tidewell Health</span></span></figcaption>
+          </figure>
+        </li>
+        <li class="bq-tile" data-bq-role="founder">
+          <figure class="bq-fig">
+            <blockquote class="bq-quote"><p>Our first investor demo ran on a preview link I made ten minutes before the call. It held up through every click.</p></blockquote>
+            <figcaption class="bq-who"><span class="bq-mono" aria-hidden="true">HL</span><span><span class="bq-name">Hedda Lund</span><span class="bq-role">Founder, Fjord Ledger</span></span></figcaption>
+          </figure>
+        </li>
+        <li class="bq-tile" data-bq-role="designer">
+          <figure class="bq-fig">
+            <blockquote class="bq-quote"><p>First copy change I’ve shipped myself. Edited the string, opened the preview, asked for a review. Done before lunch.</p></blockquote>
+            <figcaption class="bq-who"><span class="bq-mono" aria-hidden="true">NH</span><span><span class="bq-name">Nell Hargreave</span><span class="bq-role">Design lead, Oyster Bay Books</span></span></figcaption>
+          </figure>
+        </li>
+        <li class="bq-tile" data-bq-role="engineer">
+          <figure class="bq-fig">
+            <blockquote class="bq-quote"><p>Log search understands our request IDs. That alone made on-call feel less like guesswork at three in the morning.</p></blockquote>
+            <figcaption class="bq-who"><span class="bq-mono" aria-hidden="true">RT</span><span><span class="bq-name">Rui Tanaka</span><span class="bq-role">Reliability lead, Polder Freight</span></span></figcaption>
+          </figure>
+        </li>
+      </ol>
+      <p class="bq-sr" role="status" aria-live="polite" data-bq-live></p>
+    </div>
+  </section>
+</main>
+<script>
+(() => {
+  const root = document.querySelector('.bq');
+  if (!root) return;
+  root.setAttribute('data-js', '');
+
+  const grid = root.querySelector('[data-bq-grid]');
+  const chips = Array.from(root.querySelectorAll('[data-bq-filter]'));
+  const live = root.querySelector('[data-bq-live]');
+  const tiles = Array.from(grid.children);
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const names = { engineer: 'engineers', designer: 'designers', founder: 'founders' };
+
+  // FLIP: record where each tile is, reorder, then slide each one from its old spot.
+  const reorder = (ordered) => {
+    const before = new Map(tiles.map((t) => [t, t.getBoundingClientRect()]));
+    ordered.forEach((t) => grid.append(t));
+    if (reduce.matches) return;
+    tiles.forEach((t) => {
+      const a = before.get(t);
+      const b = t.getBoundingClientRect();
+      const dx = a.left - b.left;
+      const dy = a.top - b.top;
+      if (!dx && !dy) return;
+      t.classList.remove('is-moving');
+      t.style.transform = 'translate(' + dx + 'px, ' + dy + 'px)';
+    });
+    grid.getBoundingClientRect();
+    tiles.forEach((t) => {
+      if (!t.style.transform) return;
+      t.classList.add('is-moving');
+      t.style.transform = '';
+    });
+  };
+
+  grid.addEventListener('transitionend', (e) => {
+    if (e.propertyName === 'transform' && e.target.classList) e.target.classList.remove('is-moving');
+  });
+
+  const apply = (filter) => {
+    chips.forEach((c) => c.setAttribute('aria-pressed', c.dataset.bqFilter === filter ? 'true' : 'false'));
+    const match = (t) => filter === 'all' || t.dataset.bqRole === filter;
+    const ordered = tiles.filter(match).concat(tiles.filter((t) => !match(t)));
+    reorder(ordered);
+    tiles.forEach((t) => t.classList.toggle('is-dim', !match(t)));
+    const shown = tiles.filter(match).length;
+    live.textContent = filter === 'all'
+      ? 'All ' + tiles.length + ' sample quotes shown.'
+      : shown + ' quotes from ' + names[filter] + ' moved to the front. ' + (tiles.length - shown) + ' others dimmed.';
+  };
+
+  chips.forEach((c) => c.addEventListener('click', () => apply(c.dataset.bqFilter)));
+})();
+</script>
+</body>
+</html>

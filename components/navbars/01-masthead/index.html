@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Masthead navbar for The Northern Review</title>
+<meta name="description" content="A newspaper masthead navbar with a dateline, a centred name, a section row with a sliding red rule, and a slim sticky bar that condenses on scroll.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Libre+Franklin:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · navbar · custom · component scope · nav: newspaper masthead with dateline, centred name and a section row that condenses into a sticky strip · footer: none · signature: one red rule that slides under the section you point at and settles back under the one you are reading */
+/* Hallmark · pre-emit critique: P5 H4 E5 S5 R4 V4 · weakest: R, seven sections are tight at 768px, so the condensed name falls back to a short mark below 1180px and the row becomes a Sections list under 768px */
+:root {
+  --ms-paper: oklch(94.6% 0.005 250);
+  --ms-paper-deep: oklch(90.5% 0.006 250);
+  --ms-ink: oklch(18% 0.01 262);
+  --ms-ink-soft: oklch(39% 0.01 262);
+  --ms-rule: oklch(80% 0.008 255);
+  --ms-red: oklch(51% 0.2 27);
+  --ms-shadow: oklch(18% 0.01 262 / 0.18);
+  --ms-font-display: "Libre Caslon Text", "Iowan Old Style", Georgia, serif;
+  --ms-font-ui: "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
+}
+
+html { scroll-padding-top: 72px; }
+html, body { margin: 0; overflow-x: clip; }
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--ms-paper);
+  color: var(--ms-ink);
+  font-family: var(--ms-font-ui);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Masthead */
+.ms {
+  position: relative;
+  z-index: 20;
+  background: var(--ms-paper);
+  color: var(--ms-ink);
+  font-family: var(--ms-font-ui);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.ms[data-js] { position: sticky; top: calc(var(--ms-lift, 0px) * -1); }
+.ms *, .ms *::before, .ms *::after { box-sizing: border-box; }
+.ms :where(p, ul) { margin: 0; }
+.ms ul { padding: 0; list-style: none; }
+.ms :where(a) { color: inherit; text-decoration: none; }
+.ms a:focus-visible,
+.ms button:focus-visible {
+  outline: 2px solid var(--ms-ink);
+  outline-offset: 2px;
+}
+
+.ms-wrap {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+.ms-skip {
+  position: absolute;
+  top: 8px;
+  left: 16px;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  background: var(--ms-ink);
+  color: var(--ms-paper);
+  font-weight: 600;
+  white-space: nowrap;
+  transform: translateY(-200%);
+}
+.ms .ms-skip { color: var(--ms-paper); }
+.ms-skip:focus,
+.ms-skip:focus-visible { transform: none; outline-color: var(--ms-red); }
+
+/* Dateline */
+.ms-top { border-bottom: 1px solid var(--ms-rule); font-size: 0.8125rem; }
+.ms-top-in {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 16px;
+  min-height: 44px;
+}
+.ms-dateline { display: flex; flex-wrap: wrap; column-gap: 16px; color: var(--ms-ink-soft); padding-block: 4px; }
+.ms-account { display: flex; align-items: center; gap: 4px; }
+.ms-account a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 8px;
+  white-space: nowrap;
+}
+.ms-account a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+.ms-account .ms-sub { font-weight: 600; }
+
+/* The name */
+.ms-mast { padding-block: 20px 16px; text-align: center; }
+.ms-name {
+  font-family: var(--ms-font-display);
+  font-weight: 700;
+  font-size: clamp(1.875rem, 0.9rem + 4.4vw, 5.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  min-width: 0;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+.ms-name a { display: inline-block; }
+.ms-motto {
+  margin-top: 8px;
+  font-family: var(--ms-font-display);
+  font-style: italic;
+  font-size: 0.9375rem;
+  color: var(--ms-ink-soft);
+  text-wrap: balance;
+}
+
+/* Section strip: the part that stays when the masthead condenses */
+.ms-strip {
+  position: relative;
+  background: var(--ms-paper);
+  border-top: 4px double var(--ms-ink);
+  border-bottom: 1px solid var(--ms-ink);
+}
+.ms[data-condensed] .ms-strip { box-shadow: 0 12px 16px -12px var(--ms-shadow); }
+.ms-strip-in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 48px;
+}
+
+.ms-mini,
+.ms-mini-sub { display: none; }
+.ms-mini {
+  font-family: var(--ms-font-display);
+  font-weight: 700;
+  font-size: 1.125rem;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.ms-mini-short { display: none; }
+.ms-mini-sub {
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-decoration-color: var(--ms-red);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+.ms[data-js] .ms-mini,
+.ms[data-js] .ms-mini-sub {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  opacity: 0;
+  transform: translateY(4px);
+  pointer-events: none;
+  transition: opacity 200ms ease-out, transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.ms[data-condensed] .ms-mini,
+.ms[data-condensed] .ms-mini-sub { opacity: 1; transform: none; pointer-events: auto; }
+
+.ms-nav { position: relative; min-width: 0; }
+.ms-toggle { display: none; }
+
+.ms-list { display: flex; flex-wrap: wrap; justify-content: center; }
+.ms-list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  font-weight: 500;
+  font-size: 0.9375rem;
+  white-space: nowrap;
+}
+.ms-list a[aria-current="page"] { font-weight: 600; }
+.ms:not([data-js]) .ms-list a[aria-current="page"] { box-shadow: inset 0 -3px 0 var(--ms-red); }
+.ms-list a:hover { color: var(--ms-ink); }
+.ms-list a:active,
+.ms-account a:active,
+.ms-name a:active { color: var(--ms-ink-soft); }
+.ms button:active { transform: translateY(1px); }
+.ms button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.ms-bar { display: none; }
+
+/* Mobile: Sections button opens a full-width list */
+@media (max-width: 767px) {
+  .ms-dateline { flex-direction: column; row-gap: 0; line-height: 1.35; }
+  .ms-mini { font-size: 1rem; }
+  .ms-nav { order: -1; }
+  .ms[data-js] .ms-mini-sub { display: none; }
+  .ms[data-js] .ms-strip-in { min-height: 52px; }
+  .ms[data-js] .ms-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    padding: 0 12px 0 0;
+    border: 0;
+    background: none;
+    color: var(--ms-ink);
+    font: inherit;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .ms-toggle-icon { position: relative; width: 20px; height: 14px; flex: none; }
+  .ms-toggle-icon span {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: currentColor;
+    transition: transform 200ms ease-out, opacity 150ms ease-out;
+  }
+  .ms-toggle-icon span:nth-child(1) { top: 0; }
+  .ms-toggle-icon span:nth-child(2) { top: 6px; }
+  .ms-toggle-icon span:nth-child(3) { top: 12px; }
+  .ms[data-open] .ms-toggle-icon span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+  .ms[data-open] .ms-toggle-icon span:nth-child(2) { opacity: 0; }
+  .ms[data-open] .ms-toggle-icon span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+  .ms:not([data-js]) .ms-strip-in { justify-content: center; padding-block: 4px; }
+
+  .ms-nav { position: static; }
+  .ms[data-js] .ms-list {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    max-height: calc(100dvh - 64px);
+    overflow-y: auto;
+    padding: 8px 16px 24px;
+    background: var(--ms-paper);
+    border-bottom: 1px solid var(--ms-ink);
+    box-shadow: 0 16px 24px -16px var(--ms-shadow);
+  }
+  .ms[data-js][data-open] .ms-list { display: flex; animation: ms-drop 220ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .ms[data-js] .ms-list li { border-bottom: 1px solid var(--ms-rule); }
+  .ms[data-js] .ms-list li:last-child { border-bottom: 0; }
+  .ms[data-js] .ms-list a {
+    display: flex;
+    width: 100%;
+    min-height: 52px;
+    padding: 0 0 0 16px;
+    font-family: var(--ms-font-display);
+    font-size: 1.375rem;
+    font-weight: 400;
+  }
+  .ms[data-js] .ms-list a[aria-current="page"] { font-weight: 700; box-shadow: inset 3px 0 0 var(--ms-red); }
+  .ms[data-js] .ms-list a:hover { background: var(--ms-paper-deep); }
+}
+@keyframes ms-drop {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Tablet and desktop: centred section row with the sliding rule */
+@media (min-width: 768px) {
+  .ms-wrap { padding-inline: 24px; }
+  .ms-mast { padding-block: 32px 20px; }
+  .ms-motto { margin-top: 12px; }
+  .ms-strip-in {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 16px;
+  }
+  .ms-mini { justify-self: start; }
+  .ms-mini-sub { justify-self: end; }
+  .ms-nav { grid-column: 2; }
+  .ms-mini-full { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .ms-mini-short { display: inline; }
+  .ms-list { flex-wrap: nowrap; position: relative; }
+  .ms-list a { min-height: 48px; }
+  .ms[data-js] .ms-bar {
+    display: block;
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 100px;
+    height: 3px;
+    background: var(--ms-red);
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+    pointer-events: none;
+  }
+  .ms[data-ready] .ms-bar { transition: transform 340ms cubic-bezier(0.22, 0.9, 0.24, 1); }
+}
+@media (min-width: 1180px) {
+  .ms-wrap { padding-inline: 40px; }
+  .ms-mini-full { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
+  .ms-mini-short { display: none; }
+  .ms-list a { padding: 0 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ms[data-ready] .ms-bar,
+  .ms[data-js] .ms-mini,
+  .ms[data-js] .ms-mini-sub,
+  .ms-toggle-icon span { transition: none; }
+  .ms[data-js][data-open] .ms-list { animation: none; }
+  .ms button:active { transform: none; }
+}
+
+/* sample page: start. It stands in for your own page; delete up to "sample page: end". */
+.demo-page { width: 100%; box-sizing: border-box; }
+.demo-page *, .demo-page *::after { box-sizing: border-box; }
+.demo-page:focus { outline: none; }
+.demo-page :where(h1, h2, p, ul, figure, table) { margin: 0; padding: 0; list-style: none; min-width: 0; }
+.demo-page :where(h1, h2) { overflow-wrap: break-word; text-wrap: balance; }
+.demo-page :where(img) { display: block; width: 100%; object-fit: cover; }
+.demo-page :where(a) { color: inherit; text-underline-offset: 4px; }
+.demo-page :where(a, button, [tabindex="0"]):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.demo-page { max-width: 1240px; margin-inline: auto; padding: 32px 16px 96px; }
+@media (min-width: 768px) { .demo-page { padding: 48px 24px 128px; } }
+.demo-front { display: grid; gap: 40px 32px; }
+.demo-story h1, .demo-story h2 { font-family: var(--ms-font-display); font-weight: 400; letter-spacing: -0.02em; }
+.demo-story h1 { margin-top: 20px; font-size: clamp(2.25rem, 1.4rem + 2.8vw, 3.75rem); line-height: 1.04; }
+.demo-story h2 { font-size: 1.5rem; line-height: 1.2; }
+.demo-story img + h2 { margin-top: 16px; }
+.demo-story p { margin-top: 12px; color: var(--ms-ink-soft); font-size: 1.0625rem; line-height: 1.5; }
+.demo-lead img { aspect-ratio: 3 / 2; }
+.demo-side, .demo-more { display: grid; gap: 32px; align-content: start; }
+.demo-side img { aspect-ratio: 3 / 2; }
+.demo-more { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--ms-rule); }
+.demo-read { display: grid; gap: 24px; margin-top: 64px; }
+.demo-read img { aspect-ratio: 16 / 9; }
+@media (min-width: 768px) {
+  .demo-front { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  .demo-more { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .demo-read { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); align-items: end; }
+}
+.demo-credit { margin-top: 48px; font-size: 0.9375rem; line-height: 1.6; }
+/* sample page: end */
+</style>
+</head>
+<body>
+<header class="ms">
+  <a class="ms-skip" href="#main">Skip to main content</a>
+
+  <div class="ms-top">
+    <div class="ms-wrap ms-top-in">
+      <p class="ms-dateline">
+        <time class="ms-date">This week’s edition</time>
+        <span>Issue 2,417 (sample)</span>
+      </p>
+      <p class="ms-account">
+        <a class="ms-sub" href="#subscribe">Subscribe</a>
+        <a href="#sign-in">Sign in</a>
+      </p>
+    </div>
+  </div>
+
+  <div class="ms-wrap ms-mast">
+    <p class="ms-name"><a href="#home">The Northern Review</a></p>
+    <p class="ms-motto">Independent news and criticism, every Friday</p>
+  </div>
+
+  <div class="ms-strip">
+    <div class="ms-wrap ms-strip-in">
+      <a class="ms-mini" href="#home" data-ms-mini><span class="ms-mini-full">The Northern Review</span><span class="ms-mini-short" aria-hidden="true">TNR</span></a>
+      <nav class="ms-nav" aria-label="Main">
+        <button class="ms-toggle" type="button" aria-expanded="false" aria-controls="ms-list">
+          <span class="ms-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+          Sections
+        </button>
+        <ul class="ms-list" id="ms-list">
+          <li><a href="#world">World</a></li>
+          <li><a href="#politics">Politics</a></li>
+          <li><a href="#culture" aria-current="page">Culture</a></li>
+          <li><a href="#books">Books</a></li>
+          <li><a href="#science">Science</a></li>
+          <li><a href="#opinion">Opinion</a></li>
+          <li><a href="#letters">Letters</a></li>
+        </ul>
+        <span class="ms-bar" aria-hidden="true"></span>
+      </nav>
+      <a class="ms-mini-sub" href="#subscribe" data-ms-mini>Subscribe</a>
+    </div>
+  </div>
+</header>
+
+<!-- sample page: start. Everything up to "sample page: end" stands in for your own page; delete it, and the matching block in the CSS. -->
+<main class="demo-page" id="main" tabindex="-1">
+  <div class="demo-front">
+    <article class="demo-story demo-lead">
+      <img src="https://images.unsplash.com/photo-1767076375923-afcbc92bc5a3?w=1600&amp;q=80&amp;auto=format&amp;fit=crop" alt="Green northern lights over a snowy mountain and a small lit fishing village" style="object-position: 60% 60%">
+      <h1>The village that turned its street lamps off</h1>
+      <p>One dark winter brought back the northern lights, and then a queue for the only café.</p>
+    </article>
+    <div class="demo-side">
+      <article class="demo-story">
+        <img src="https://images.unsplash.com/photo-1593186344142-ef775a6e596f?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="Red and white mountain train below snow-covered peaks" style="object-position: 55% 50%">
+        <h2>The slow train over the pass gets another year</h2>
+        <p>Passengers wrote four hundred letters. The minister read them on board.</p>
+      </article>
+      <article class="demo-story">
+        <img src="https://images.unsplash.com/photo-1503095396549-807759245b35?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="Three performers in silhouette in front of glowing red stage curtains" style="object-position: 50% 60%">
+        <h2>Three understudies and one opening night</h2>
+      </article>
+    </div>
+  </div>
+  <div class="demo-more">
+    <article class="demo-story"><h2>Why the harbour is painting its cranes again</h2><p>The colour was chosen by the people who climb them.</p></article>
+    <article class="demo-story"><h2>A school that starts at ten</h2><p>Teachers arrive at eight. The quiet is the point.</p></article>
+    <article class="demo-story"><h2>The ferry captain who draws every island</h2><p>Forty years of notebooks go on show this week.</p></article>
+  </div>
+  <article class="demo-story demo-read">
+    <div><h2>The weekend read: a city seen from the water</h2><p>Six commuters who row to work explain why they will not go back.</p></div>
+    <img src="https://images.unsplash.com/photo-1759222973482-3c0d90dd8549?w=1400&amp;q=80&amp;auto=format&amp;fit=crop" alt="Waterfront skyline reflected in still water at dusk" style="object-position: 55% 55%">
+  </article>
+  <p class="demo-credit">Sample stories. Photos on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a> by <a href="https://unsplash.com/@kiselstone?utm_source=component_library&amp;utm_medium=referral">Keith Häsler</a>, <a href="https://unsplash.com/@pioterek62?utm_source=component_library&amp;utm_medium=referral">Piotr Guzik</a>, <a href="https://unsplash.com/@kyleunderscorehead?utm_source=component_library&amp;utm_medium=referral">Kyle Head</a> and <a href="https://unsplash.com/@cityofgoldcoast?utm_source=component_library&amp;utm_medium=referral">City of Gold Coast</a>.</p>
+</main>
+<!-- sample page: end -->
+
+<script>
+(() => {
+  const root = document.querySelector('.ms');
+  if (!root) return;
+  root.setAttribute('data-js', '');
+
+  const strip = root.querySelector('.ms-strip');
+  const nav = root.querySelector('.ms-nav');
+  const list = root.querySelector('.ms-list');
+  const bar = root.querySelector('.ms-bar');
+  const toggle = root.querySelector('.ms-toggle');
+  const links = Array.from(list.querySelectorAll('a'));
+  const minis = Array.from(root.querySelectorAll('[data-ms-mini]'));
+  const current = list.querySelector('a[aria-current="page"]') || links[0];
+  const desk = window.matchMedia('(min-width: 768px)');
+
+  // Dateline: today's date, in the reader's own clock.
+  const date = root.querySelector('.ms-date');
+  if (date) {
+    const now = new Date();
+    const pad = (n) => String(n).padStart(2, '0');
+    try {
+      date.textContent = new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(now);
+      date.setAttribute('datetime', now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate()));
+    } catch (err) { /* keep the fallback text */ }
+  }
+
+  // The red rule: one element, moved with translateX and scaleX.
+  let shown = current;
+  let backTimer = 0;
+  const place = (link) => {
+    if (!link) return;
+    shown = link;
+    if (!desk.matches) return;
+    const lr = link.getBoundingClientRect();
+    const ur = nav.getBoundingClientRect();
+    const cs = window.getComputedStyle(link);
+    const pl = parseFloat(cs.paddingLeft) || 0;
+    const pr = parseFloat(cs.paddingRight) || 0;
+    const x = lr.left - ur.left + pl;
+    const w = Math.max(lr.width - pl - pr, 8);
+    bar.style.transform = 'translateX(' + x.toFixed(2) + 'px) scaleX(' + (w / 100).toFixed(4) + ')';
+  };
+  const settle = (delay) => {
+    window.clearTimeout(backTimer);
+    backTimer = window.setTimeout(() => place(current), delay);
+  };
+
+  list.addEventListener('pointerover', (event) => {
+    const link = event.target.closest('a');
+    if (!link) return;
+    window.clearTimeout(backTimer);
+    place(link);
+  });
+  list.addEventListener('pointerleave', () => settle(160));
+  list.addEventListener('focusin', (event) => {
+    const link = event.target.closest('a');
+    if (!link) return;
+    window.clearTimeout(backTimer);
+    place(link);
+  });
+  list.addEventListener('focusout', (event) => {
+    if (!list.contains(event.relatedTarget)) settle(0);
+  });
+
+  // Sticky: the header sticks with a negative top, so only the section strip stays in view.
+  let lift = 0;
+  let condensed = false;
+  const measure = () => {
+    lift = strip.offsetTop;
+    root.style.setProperty('--ms-lift', lift + 'px');
+    place(shown);
+    check();
+  };
+  const setCondensed = (on) => {
+    if (on === condensed) return;
+    condensed = on;
+    root.toggleAttribute('data-condensed', on);
+    minis.forEach((el) => { el.inert = !on; });
+  };
+  const check = () => {
+    const top = root.getBoundingClientRect().top;
+    setCondensed(lift > 0 && top <= -lift + 2);
+  };
+  minis.forEach((el) => { el.inert = true; });
+
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(() => { ticking = false; check(); });
+  }, { passive: true });
+
+  if ('ResizeObserver' in window) new ResizeObserver(measure).observe(root);
+  else window.addEventListener('resize', measure);
+  measure();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+  window.requestAnimationFrame(() => { root.setAttribute('data-ready', ''); });
+
+  // Mobile: the Sections disclosure.
+  const isOpen = () => root.hasAttribute('data-open');
+  const setOpen = (open, returnFocus) => {
+    root.toggleAttribute('data-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    if (!open && returnFocus) toggle.focus();
+  };
+  toggle.addEventListener('click', () => setOpen(!isOpen(), false));
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && isOpen()) {
+      event.preventDefault();
+      setOpen(false, true);
+    }
+  });
+  document.addEventListener('pointerdown', (event) => {
+    if (isOpen() && !strip.contains(event.target)) setOpen(false, false);
+  });
+  list.addEventListener('click', (event) => {
+    if (event.target.closest('a') && isOpen()) setOpen(false, false);
+  });
+  const onBreakpoint = () => {
+    if (desk.matches && isOpen()) setOpen(false, false);
+    place(shown);
+  };
+  if (desk.addEventListener) desk.addEventListener('change', onBreakpoint);
+  else if (desk.addListener) desk.addListener(onBreakpoint);
+})();
+</script>
+</body>
+</html>

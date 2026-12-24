@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice Notes testimonials for Murmur</title>
+<meta name="description" content="Sample testimonials set as voice-note bubbles: open one to read its transcript while a simulated playback sweeps the waveform.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · testimonials · custom · component scope · signature: voice-note bubbles whose waveform fills while the transcript lights up word by word, like a message being played back */
+/* Hallmark · pre-emit critique: P4 H4 E5 S4 R4 V5 · weakest: S, five white bubbles can read as a list; alternating sides, bubble tails and the plum waveform sweep give the column a conversational rhythm */
+/* Hallmark · waive 26b · no control here is ever disabled, the only buttons are the five transcript toggles · each Murmur voice note can always be opened or closed, so a disabled style would describe a state this section never enters */
+:root {
+  --vn-paper: oklch(95.5% 0.025 310);
+  --vn-paper-deep: oklch(91.5% 0.04 312);
+  --vn-white: oklch(99.6% 0.004 310);
+  --vn-ink: oklch(26% 0.07 330);
+  --vn-muted: oklch(44% 0.07 330);
+  --vn-wave: oklch(84% 0.05 315);
+  --vn-plum: oklch(41% 0.14 335);
+  --vn-plum-deep: oklch(32% 0.12 335);
+  --vn-on-plum: oklch(98.5% 0.01 330);
+  --vn-word: oklch(89% 0.07 320);
+  --vn-font: "Figtree", "Segoe UI", system-ui, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--vn-paper);
+  color: var(--vn-ink);
+  font-family: var(--vn-font);
+  -webkit-font-smoothing: antialiased;
+}
+
+.vn {
+  padding: 80px 24px 112px;
+  background: var(--vn-paper);
+  color: var(--vn-ink);
+  font-family: var(--vn-font);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.vn *, .vn *::before, .vn *::after { box-sizing: border-box; }
+.vn :where(h2, p, ol, figure, blockquote) { margin: 0; }
+.vn :where(ol) { padding: 0; list-style: none; }
+.vn :where(h2) { text-wrap: balance; }
+.vn :focus-visible { outline: 3px solid var(--vn-plum); outline-offset: 3px; }
+
+.vn-wrap {
+  max-width: 1160px;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: 48px 80px;
+  align-items: start;
+}
+
+.vn-intro { position: sticky; top: 40px; container-type: inline-size; }
+.vn-title {
+  font-size: min(clamp(2.25rem, 1.3rem + 2.8vw, 3.75rem), 15cqi);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+.vn-lede { max-width: 34ch; margin-top: 20px; font-size: 1.125rem; }
+.vn-notice {
+  max-width: 36ch;
+  margin-top: 32px;
+  padding-top: 16px;
+  border-top: 2px solid var(--vn-plum);
+  color: var(--vn-muted);
+  font-size: 0.9375rem;
+}
+.vn-notice + .vn-notice { margin-top: 12px; padding-top: 0; border-top: 0; }
+.vn-notice strong { color: var(--vn-ink); font-weight: 700; }
+
+/* Notes column */
+.vn-notes { display: grid; gap: 40px; }
+.vn-note { width: min(100%, 540px); justify-self: start; }
+.vn-note:nth-child(even) { justify-self: end; }
+
+.vn-bubble {
+  display: grid;
+  gap: 16px;
+  padding: 20px 20px 20px;
+  border-radius: 28px 28px 28px 6px;
+  background: var(--vn-white);
+  box-shadow: 0 1px 0 var(--vn-paper-deep), 0 12px 24px -16px var(--vn-plum-deep);
+}
+.vn-note:nth-child(even) .vn-bubble { border-radius: 28px 28px 6px 28px; }
+
+.vn-wave { position: relative; height: 48px; }
+.vn-wave svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.vn-wave-base { color: var(--vn-wave); }
+.vn-wave-fill { color: var(--vn-plum); clip-path: inset(0 100% 0 0); }
+.vn-note.is-done .vn-wave-fill { clip-path: inset(0 0 0 0); }
+
+.vn-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+.vn-play {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--vn-plum);
+  color: var(--vn-on-plum);
+  font: 700 0.9375rem/1 var(--vn-font);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.vn-play:hover { background: var(--vn-plum-deep); }
+.vn-play:active { transform: translateY(1px); }
+.vn-icon { display: grid; place-items: center; width: 16px; height: 16px; }
+.vn-icon svg { width: 16px; height: 16px; }
+.vn-icon .vn-i-stop { display: none; }
+.vn-play[aria-expanded="true"] .vn-i-play { display: none; }
+.vn-play[aria-expanded="true"] .vn-i-stop { display: block; }
+.vn:not([data-js]) .vn-play { display: none; }
+
+.vn-meta { display: flex; align-items: baseline; gap: 12px; color: var(--vn-muted); font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+.vn-sim { font-size: 0.875rem; }
+.vn-sim[hidden] { display: none; }
+.vn-time { font-weight: 600; color: var(--vn-ink); }
+
+.vn-transcript { padding: 4px 4px 4px; font-size: 1.125rem; line-height: 1.6; }
+.vn-transcript[hidden] { display: none; }
+.vn-transcript p { max-width: 46ch; }
+.vn[data-js] .vn-transcript .vn-w { color: var(--vn-muted); border-radius: 4px; }
+.vn[data-js] .vn-transcript .vn-w.is-said { color: var(--vn-ink); }
+.vn[data-js] .vn-transcript .vn-w.is-now { color: var(--vn-ink); background: var(--vn-word); box-shadow: 0 0 0 2px var(--vn-word); }
+.vn-transcript-in { animation: vn-in 220ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+@keyframes vn-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+
+.vn-cap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+  padding-left: 4px;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+.vn-note:nth-child(even) .vn-cap { flex-direction: row-reverse; text-align: right; padding: 0 4px 0 0; }
+.vn-avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid var(--vn-plum);
+  color: var(--vn-plum);
+  font-weight: 800;
+  font-size: 0.875rem;
+}
+.vn-note:nth-child(3n+2) .vn-avatar { background: var(--vn-plum); color: var(--vn-on-plum); }
+.vn-note:nth-child(3n) .vn-avatar { background: var(--vn-paper-deep); }
+.vn-name { display: block; font-weight: 700; }
+.vn-role { display: block; color: var(--vn-muted); }
+
+.vn-sr {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+@media (max-width: 959px) {
+  .vn { padding: 64px 24px 88px; }
+  .vn-wrap { grid-template-columns: minmax(0, 1fr); }
+  .vn-intro { position: static; }
+  .vn-note { width: min(100%, 600px); }
+}
+@media (max-width: 599px) {
+  .vn { padding: 48px 16px 72px; }
+  .vn-notes { gap: 32px; }
+  .vn-note { width: 100%; }
+  .vn-bubble { padding: 16px; }
+  .vn-transcript { font-size: 1.0625rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vn-transcript-in { animation: none; }
+  .vn-play:active { transform: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="vn" aria-labelledby="vn-title">
+    <div class="vn-wrap">
+      <div class="vn-intro">
+        <h2 class="vn-title" id="vn-title">Voice notes from people who host with Murmur</h2>
+        <p class="vn-lede">Five hosts and producers, talking about the moment it clicked. Open a note to read along.</p>
+        <p class="vn-notice"><strong>Sample voice notes for a fictional brand.</strong> The people and shows are invented. Replace them with real hosts’ words, used with permission.</p>
+        <p class="vn-notice">Transcripts only in this demo: there is no audio, and playback is simulated.</p>
+      </div>
+
+      <ol class="vn-notes">
+        <li class="vn-note" data-vn-seconds="11">
+          <figure>
+            <div class="vn-bubble">
+              <div class="vn-wave" aria-hidden="true">
+                <svg viewBox="0 0 200 48" preserveAspectRatio="none" focusable="false"><g fill="currentColor"><rect x="1" y="21.0" width="3" height="6" rx="1.5"/><rect x="6" y="18.0" width="3" height="12" rx="1.5"/><rect x="11" y="20.0" width="3" height="8" rx="1.5"/><rect x="16" y="16.5" width="3" height="15" rx="1.5"/><rect x="21" y="14.5" width="3" height="19" rx="1.5"/><rect x="26" y="19.5" width="3" height="9" rx="1.5"/><rect x="31" y="18.0" width="3" height="12" rx="1.5"/><rect x="36" y="12.0" width="3" height="24" rx="1.5"/><rect x="41" y="10.5" width="3" height="27" rx="1.5"/><rect x="46" y="8.5" width="3" height="31" rx="1.5"/><rect x="51" y="17.0" width="3" height="14" rx="1.5"/><rect x="56" y="17.5" width="3" height="13" rx="1.5"/><rect x="61" y="13.0" width="3" height="22" rx="1.5"/><rect x="66" y="6.5" width="3" height="35" rx="1.5"/><rect x="71" y="5.0" width="3" height="38" rx="1.5"/><rect x="76" y="14.5" width="3" height="19" rx="1.5"/><rect x="81" y="5.5" width="3" height="37" rx="1.5"/><rect x="86" y="5.0" width="3" height="38" rx="1.5"/><rect x="91" y="15.5" width="3" height="17" rx="1.5"/><rect x="96" y="12.5" width="3" height="23" rx="1.5"/><rect x="101" y="3.5" width="3" height="41" rx="1.5"/><rect x="106" y="9.5" width="3" height="29" rx="1.5"/><rect x="111" y="5.5" width="3" height="37" rx="1.5"/><rect x="116" y="13.0" width="3" height="22" rx="1.5"/><rect x="121" y="17.5" width="3" height="13" rx="1.5"/><rect x="126" y="4.0" width="3" height="40" rx="1.5"/><rect x="131" y="17.0" width="3" height="14" rx="1.5"/><rect x="136" y="5.0" width="3" height="38" rx="1.5"/><rect x="141" y="8.5" width="3" height="31" rx="1.5"/><rect x="146" y="17.5" width="3" height="13" rx="1.5"/><rect x="151" y="18.0" width="3" height="12" rx="1.5"/><rect x="156" y="9.0" width="3" height="30" rx="1.5"/><rect x="161" y="9.5" width="3" height="29" rx="1.5"/><rect x="166" y="17.5" width="3" height="13" rx="1.5"/><rect x="171" y="10.0" width="3" height="28" rx="1.5"/><rect x="176" y="19.5" width="3" height="9" rx="1.5"/><rect x="181" y="15.5" width="3" height="17" rx="1.5"/><rect x="186" y="19.5" width="3" height="9" rx="1.5"/><rect x="191" y="21.0" width="3" height="6" rx="1.5"/><rect x="196" y="20.5" width="3" height="7" rx="1.5"/></g></svg>
+              </div>
+              <div class="vn-bar">
+                <button class="vn-play" type="button" aria-expanded="false" aria-controls="vn-t1">
+                  <span class="vn-icon" aria-hidden="true">
+                    <svg class="vn-i-play" viewBox="0 0 14 14" focusable="false"><path d="M3.5 1.8v10.4L12 7z" fill="currentColor"/></svg>
+                    <svg class="vn-i-stop" viewBox="0 0 14 14" focusable="false"><path d="M3 2h3v10H3zM8 2h3v10H8z" fill="currentColor"/></svg>
+                  </span>
+                  <span class="vn-label">Read transcript</span>
+                </button>
+                <p class="vn-meta"><span class="vn-sim" hidden>Simulated playback</span><span class="vn-time"><span class="vn-sr">Length </span><span data-vn-clock>0:11</span></span></p>
+              </div>
+              <blockquote class="vn-transcript" id="vn-t1">
+                <p>So I hit publish at two minutes to midnight, and the episode was live in my own podcast app before I’d even brushed my teeth. That has never happened to me before.</p>
+              </blockquote>
+            </div>
+            <figcaption class="vn-cap">
+              <span class="vn-avatar" aria-hidden="true">AF</span>
+              <span><span class="vn-name">Ana Ferreira</span><span class="vn-role">Host of Small Rooms, Low Ceiling Audio</span></span>
+            </figcaption>
+          </figure>
+        </li>
+
+        <li class="vn-note" data-vn-seconds="9">
+          <figure>
+            <div class="vn-bubble">
+              <div class="vn-wave" aria-hidden="true">
+                <svg viewBox="0 0 200 48" preserveAspectRatio="none" focusable="false"><g fill="currentColor"><rect x="1" y="21.0" width="3" height="6" rx="1.5"/><rect x="6" y="19.5" width="3" height="9" rx="1.5"/><rect x="11" y="17.5" width="3" height="13" rx="1.5"/><rect x="16" y="12.0" width="3" height="24" rx="1.5"/><rect x="21" y="18.0" width="3" height="12" rx="1.5"/><rect x="26" y="17.0" width="3" height="14" rx="1.5"/><rect x="31" y="11.5" width="3" height="25" rx="1.5"/><rect x="36" y="13.5" width="3" height="21" rx="1.5"/><rect x="41" y="12.0" width="3" height="24" rx="1.5"/><rect x="46" y="13.0" width="3" height="22" rx="1.5"/><rect x="51" y="14.0" width="3" height="20" rx="1.5"/><rect x="56" y="11.5" width="3" height="25" rx="1.5"/><rect x="61" y="19.0" width="3" height="10" rx="1.5"/><rect x="66" y="16.5" width="3" height="15" rx="1.5"/><rect x="71" y="18.0" width="3" height="12" rx="1.5"/><rect x="76" y="8.5" width="3" height="31" rx="1.5"/><rect x="81" y="3.5" width="3" height="41" rx="1.5"/><rect x="86" y="9.0" width="3" height="30" rx="1.5"/><rect x="91" y="12.5" width="3" height="23" rx="1.5"/><rect x="96" y="4.5" width="3" height="39" rx="1.5"/><rect x="101" y="11.5" width="3" height="25" rx="1.5"/><rect x="106" y="16.0" width="3" height="16" rx="1.5"/><rect x="111" y="3.5" width="3" height="41" rx="1.5"/><rect x="116" y="9.0" width="3" height="30" rx="1.5"/><rect x="121" y="16.0" width="3" height="16" rx="1.5"/><rect x="126" y="17.5" width="3" height="13" rx="1.5"/><rect x="131" y="18.5" width="3" height="11" rx="1.5"/><rect x="136" y="13.5" width="3" height="21" rx="1.5"/><rect x="141" y="17.5" width="3" height="13" rx="1.5"/><rect x="146" y="17.5" width="3" height="13" rx="1.5"/><rect x="151" y="13.5" width="3" height="21" rx="1.5"/><rect x="156" y="10.0" width="3" height="28" rx="1.5"/><rect x="161" y="16.0" width="3" height="16" rx="1.5"/><rect x="166" y="10.5" width="3" height="27" rx="1.5"/><rect x="171" y="16.5" width="3" height="15" rx="1.5"/><rect x="176" y="11.0" width="3" height="26" rx="1.5"/><rect x="181" y="12.0" width="3" height="24" rx="1.5"/><rect x="186" y="16.0" width="3" height="16" rx="1.5"/><rect x="191" y="20.5" width="3" height="7" rx="1.5"/><rect x="196" y="17.5" width="3" height="13" rx="1.5"/></g></svg>
+              </div>
+              <div class="vn-bar">
+                <button class="vn-play" type="button" aria-expanded="false" aria-controls="vn-t2">
+                  <span class="vn-icon" aria-hidden="true">
+                    <svg class="vn-i-play" viewBox="0 0 14 14" focusable="false"><path d="M3.5 1.8v10.4L12 7z" fill="currentColor"/></svg>
+                    <svg class="vn-i-stop" viewBox="0 0 14 14" focusable="false"><path d="M3 2h3v10H3zM8 2h3v10H8z" fill="currentColor"/></svg>
+                  </span>
+                  <span class="vn-label">Read transcript</span>
+                </button>
+                <p class="vn-meta"><span class="vn-sim" hidden>Simulated playback</span><span class="vn-time"><span class="vn-sr">Length </span><span data-vn-clock>0:09</span></span></p>
+              </div>
+              <blockquote class="vn-transcript" id="vn-t2">
+                <p>Okay, quick one. The chapter markers. I dragged them straight onto the waveform, and my co-host finally stopped asking me where the sponsor read starts.</p>
+              </blockquote>
+            </div>
+            <figcaption class="vn-cap">
+              <span class="vn-avatar" aria-hidden="true">KA</span>
+              <span><span class="vn-name">Kwame Asante</span><span class="vn-role">Producer, Northfield Story Company</span></span>
+            </figcaption>
+          </figure>
+        </li>
+
+        <li class="vn-note" data-vn-seconds="10">
+          <figure>
+            <div class="vn-bubble">
+              <div class="vn-wave" aria-hidden="true">
+                <svg viewBox="0 0 200 48" preserveAspectRatio="none" focusable="false"><g fill="currentColor"><rect x="1" y="21.0" width="3" height="6" rx="1.5"/><rect x="6" y="13.5" width="3" height="21" rx="1.5"/><rect x="11" y="15.0" width="3" height="18" rx="1.5"/><rect x="16" y="17.0" width="3" height="14" rx="1.5"/><rect x="21" y="11.0" width="3" height="26" rx="1.5"/><rect x="26" y="14.5" width="3" height="19" rx="1.5"/><rect x="31" y="16.5" width="3" height="15" rx="1.5"/><rect x="36" y="15.5" width="3" height="17" rx="1.5"/><rect x="41" y="13.5" width="3" height="21" rx="1.5"/><rect x="46" y="17.5" width="3" height="13" rx="1.5"/><rect x="51" y="11.5" width="3" height="25" rx="1.5"/><rect x="56" y="6.0" width="3" height="36" rx="1.5"/><rect x="61" y="10.0" width="3" height="28" rx="1.5"/><rect x="66" y="11.0" width="3" height="26" rx="1.5"/><rect x="71" y="15.0" width="3" height="18" rx="1.5"/><rect x="76" y="18.0" width="3" height="12" rx="1.5"/><rect x="81" y="18.0" width="3" height="12" rx="1.5"/><rect x="86" y="13.0" width="3" height="22" rx="1.5"/><rect x="91" y="9.5" width="3" height="29" rx="1.5"/><rect x="96" y="13.0" width="3" height="22" rx="1.5"/><rect x="101" y="3.5" width="3" height="41" rx="1.5"/><rect x="106" y="5.5" width="3" height="37" rx="1.5"/><rect x="111" y="18.0" width="3" height="12" rx="1.5"/><rect x="116" y="5.0" width="3" height="38" rx="1.5"/><rect x="121" y="15.0" width="3" height="18" rx="1.5"/><rect x="126" y="16.0" width="3" height="16" rx="1.5"/><rect x="131" y="4.5" width="3" height="39" rx="1.5"/><rect x="136" y="7.5" width="3" height="33" rx="1.5"/><rect x="141" y="12.5" width="3" height="23" rx="1.5"/><rect x="146" y="17.0" width="3" height="14" rx="1.5"/><rect x="151" y="9.5" width="3" height="29" rx="1.5"/><rect x="156" y="10.5" width="3" height="27" rx="1.5"/><rect x="161" y="10.5" width="3" height="27" rx="1.5"/><rect x="166" y="15.5" width="3" height="17" rx="1.5"/><rect x="171" y="12.0" width="3" height="24" rx="1.5"/><rect x="176" y="13.0" width="3" height="22" rx="1.5"/><rect x="181" y="18.0" width="3" height="12" rx="1.5"/><rect x="186" y="13.0" width="3" height="22" rx="1.5"/><rect x="191" y="19.5" width="3" height="9" rx="1.5"/><rect x="196" y="21.0" width="3" height="6" rx="1.5"/></g></svg>
+              </div>
+              <div class="vn-bar">
+                <button class="vn-play" type="button" aria-expanded="false" aria-controls="vn-t3">
+                  <span class="vn-icon" aria-hidden="true">
+                    <svg class="vn-i-play" viewBox="0 0 14 14" focusable="false"><path d="M3.5 1.8v10.4L12 7z" fill="currentColor"/></svg>
+                    <svg class="vn-i-stop" viewBox="0 0 14 14" focusable="false"><path d="M3 2h3v10H3zM8 2h3v10H8z" fill="currentColor"/></svg>
+                  </span>
+                  <span class="vn-label">Read transcript</span>
+                </button>
+                <p class="vn-meta"><span class="vn-sim" hidden>Simulated playback</span><span class="vn-time"><span class="vn-sr">Length </span><span data-vn-clock>0:10</span></span></p>
+              </div>
+              <blockquote class="vn-transcript" id="vn-t3">
+                <p>I cut a cough out of the interview by deleting the word in the transcript, and the audio just followed it. I laughed out loud on the train.</p>
+              </blockquote>
+            </div>
+            <figcaption class="vn-cap">
+              <span class="vn-avatar" aria-hidden="true">LV</span>
+              <span><span class="vn-name">Lotte de Vries</span><span class="vn-role">Host of The Allotment Hour, Greenhouse Talk</span></span>
+            </figcaption>
+          </figure>
+        </li>
+
+        <li class="vn-note" data-vn-seconds="12">
+          <figure>
+            <div class="vn-bubble">
+              <div class="vn-wave" aria-hidden="true">
+                <svg viewBox="0 0 200 48" preserveAspectRatio="none" focusable="false"><g fill="currentColor"><rect x="1" y="21.0" width="3" height="6" rx="1.5"/><rect x="6" y="15.5" width="3" height="17" rx="1.5"/><rect x="11" y="12.5" width="3" height="23" rx="1.5"/><rect x="16" y="12.5" width="3" height="23" rx="1.5"/><rect x="21" y="14.0" width="3" height="20" rx="1.5"/><rect x="26" y="12.0" width="3" height="24" rx="1.5"/><rect x="31" y="10.5" width="3" height="27" rx="1.5"/><rect x="36" y="17.0" width="3" height="14" rx="1.5"/><rect x="41" y="14.5" width="3" height="19" rx="1.5"/><rect x="46" y="8.5" width="3" height="31" rx="1.5"/><rect x="51" y="8.5" width="3" height="31" rx="1.5"/><rect x="56" y="15.0" width="3" height="18" rx="1.5"/><rect x="61" y="16.0" width="3" height="16" rx="1.5"/><rect x="66" y="6.0" width="3" height="36" rx="1.5"/><rect x="71" y="12.0" width="3" height="24" rx="1.5"/><rect x="76" y="12.0" width="3" height="24" rx="1.5"/><rect x="81" y="16.5" width="3" height="15" rx="1.5"/><rect x="86" y="17.0" width="3" height="14" rx="1.5"/><rect x="91" y="6.0" width="3" height="36" rx="1.5"/><rect x="96" y="5.0" width="3" height="38" rx="1.5"/><rect x="101" y="11.5" width="3" height="25" rx="1.5"/><rect x="106" y="12.0" width="3" height="24" rx="1.5"/><rect x="111" y="15.5" width="3" height="17" rx="1.5"/><rect x="116" y="17.0" width="3" height="14" rx="1.5"/><rect x="121" y="13.5" width="3" height="21" rx="1.5"/><rect x="126" y="14.0" width="3" height="20" rx="1.5"/><rect x="131" y="5.5" width="3" height="37" rx="1.5"/><rect x="136" y="16.0" width="3" height="16" rx="1.5"/><rect x="141" y="7.5" width="3" height="33" rx="1.5"/><rect x="146" y="17.0" width="3" height="14" rx="1.5"/><rect x="151" y="19.0" width="3" height="10" rx="1.5"/><rect x="156" y="11.5" width="3" height="25" rx="1.5"/><rect x="161" y="17.0" width="3" height="14" rx="1.5"/><rect x="166" y="20.0" width="3" height="8" rx="1.5"/><rect x="171" y="18.5" width="3" height="11" rx="1.5"/><rect x="176" y="14.5" width="3" height="19" rx="1.5"/><rect x="181" y="14.5" width="3" height="19" rx="1.5"/><rect x="186" y="18.5" width="3" height="11" rx="1.5"/><rect x="191" y="18.5" width="3" height="11" rx="1.5"/><rect x="196" y="18.0" width="3" height="12" rx="1.5"/></g></svg>
+              </div>
+              <div class="vn-bar">
+                <button class="vn-play" type="button" aria-expanded="false" aria-controls="vn-t4">
+                  <span class="vn-icon" aria-hidden="true">
+                    <svg class="vn-i-play" viewBox="0 0 14 14" focusable="false"><path d="M3.5 1.8v10.4L12 7z" fill="currentColor"/></svg>
+                    <svg class="vn-i-stop" viewBox="0 0 14 14" focusable="false"><path d="M3 2h3v10H3zM8 2h3v10H8z" fill="currentColor"/></svg>
+                  </span>
+                  <span class="vn-label">Read transcript</span>
+                </button>
+                <p class="vn-meta"><span class="vn-sim" hidden>Simulated playback</span><span class="vn-time"><span class="vn-sr">Length </span><span data-vn-clock>0:12</span></span></p>
+              </div>
+              <blockquote class="vn-transcript" id="vn-t4">
+                <p>We moved the whole back catalogue across on a Sunday afternoon. Feeds, artwork, the lot. On Monday morning nobody noticed a thing, which is exactly what I wanted.</p>
+              </blockquote>
+            </div>
+            <figcaption class="vn-cap">
+              <span class="vn-avatar" aria-hidden="true">SW</span>
+              <span><span class="vn-name">Sam Whitlock</span><span class="vn-role">Producer, Kettle Hill Radio</span></span>
+            </figcaption>
+          </figure>
+        </li>
+
+        <li class="vn-note" data-vn-seconds="8">
+          <figure>
+            <div class="vn-bubble">
+              <div class="vn-wave" aria-hidden="true">
+                <svg viewBox="0 0 200 48" preserveAspectRatio="none" focusable="false"><g fill="currentColor"><rect x="1" y="21.0" width="3" height="6" rx="1.5"/><rect x="6" y="17.5" width="3" height="13" rx="1.5"/><rect x="11" y="18.5" width="3" height="11" rx="1.5"/><rect x="16" y="17.0" width="3" height="14" rx="1.5"/><rect x="21" y="17.5" width="3" height="13" rx="1.5"/><rect x="26" y="20.0" width="3" height="8" rx="1.5"/><rect x="31" y="15.5" width="3" height="17" rx="1.5"/><rect x="36" y="19.0" width="3" height="10" rx="1.5"/><rect x="41" y="16.0" width="3" height="16" rx="1.5"/><rect x="46" y="13.0" width="3" height="22" rx="1.5"/><rect x="51" y="5.5" width="3" height="37" rx="1.5"/><rect x="56" y="9.5" width="3" height="29" rx="1.5"/><rect x="61" y="7.0" width="3" height="34" rx="1.5"/><rect x="66" y="15.5" width="3" height="17" rx="1.5"/><rect x="71" y="9.0" width="3" height="30" rx="1.5"/><rect x="76" y="6.0" width="3" height="36" rx="1.5"/><rect x="81" y="15.0" width="3" height="18" rx="1.5"/><rect x="86" y="5.0" width="3" height="38" rx="1.5"/><rect x="91" y="3.0" width="3" height="42" rx="1.5"/><rect x="96" y="14.0" width="3" height="20" rx="1.5"/><rect x="101" y="3.5" width="3" height="41" rx="1.5"/><rect x="106" y="18.5" width="3" height="11" rx="1.5"/><rect x="111" y="13.5" width="3" height="21" rx="1.5"/><rect x="116" y="13.0" width="3" height="22" rx="1.5"/><rect x="121" y="12.5" width="3" height="23" rx="1.5"/><rect x="126" y="12.5" width="3" height="23" rx="1.5"/><rect x="131" y="7.0" width="3" height="34" rx="1.5"/><rect x="136" y="9.5" width="3" height="29" rx="1.5"/><rect x="141" y="17.0" width="3" height="14" rx="1.5"/><rect x="146" y="16.5" width="3" height="15" rx="1.5"/><rect x="151" y="15.0" width="3" height="18" rx="1.5"/><rect x="156" y="12.5" width="3" height="23" rx="1.5"/><rect x="161" y="11.5" width="3" height="25" rx="1.5"/><rect x="166" y="13.0" width="3" height="22" rx="1.5"/><rect x="171" y="14.5" width="3" height="19" rx="1.5"/><rect x="176" y="16.0" width="3" height="16" rx="1.5"/><rect x="181" y="20.5" width="3" height="7" rx="1.5"/><rect x="186" y="15.0" width="3" height="18" rx="1.5"/><rect x="191" y="17.0" width="3" height="14" rx="1.5"/><rect x="196" y="15.0" width="3" height="18" rx="1.5"/></g></svg>
+              </div>
+              <div class="vn-bar">
+                <button class="vn-play" type="button" aria-expanded="false" aria-controls="vn-t5">
+                  <span class="vn-icon" aria-hidden="true">
+                    <svg class="vn-i-play" viewBox="0 0 14 14" focusable="false"><path d="M3.5 1.8v10.4L12 7z" fill="currentColor"/></svg>
+                    <svg class="vn-i-stop" viewBox="0 0 14 14" focusable="false"><path d="M3 2h3v10H3zM8 2h3v10H8z" fill="currentColor"/></svg>
+                  </span>
+                  <span class="vn-label">Read transcript</span>
+                </button>
+                <p class="vn-meta"><span class="vn-sim" hidden>Simulated playback</span><span class="vn-time"><span class="vn-sr">Length </span><span data-vn-clock>0:08</span></span></p>
+              </div>
+              <blockquote class="vn-transcript" id="vn-t5">
+                <p>My guest recorded from a hotel bathroom in Porto. The noise clean-up kept her voice and lost the extractor fan.</p>
+              </blockquote>
+            </div>
+            <figcaption class="vn-cap">
+              <span class="vn-avatar" aria-hidden="true">MP</span>
+              <span><span class="vn-name">Mira Patel</span><span class="vn-role">Host of Second Draft, Paper Lantern Shows</span></span>
+            </figcaption>
+          </figure>
+        </li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const root = document.querySelector('.vn');
+  if (!root) return;
+  root.setAttribute('data-js', '');
+
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const notes = Array.from(root.querySelectorAll('.vn-note'));
+  const clock = (s) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+
+  const state = notes.map((note) => {
+    const button = note.querySelector('.vn-play');
+    const label = note.querySelector('.vn-label');
+    const quote = note.querySelector('.vn-transcript');
+    const para = quote.querySelector('p');
+    const sim = note.querySelector('.vn-sim');
+    const time = note.querySelector('[data-vn-clock]');
+    const wave = note.querySelector('.vn-wave');
+    const base = wave.querySelector('svg');
+    const seconds = Number(note.dataset.vnSeconds) || 10;
+
+    // Second copy of the waveform: the plum layer that the playback reveals.
+    base.classList.add('vn-wave-base');
+    const fill = base.cloneNode(true);
+    fill.classList.remove('vn-wave-base');
+    fill.classList.add('vn-wave-fill');
+    wave.append(fill);
+
+    // Wrap each word so the playback can light them in turn.
+    const text = para.textContent.trim();
+    para.textContent = '';
+    const words = [];
+    text.split(/(\s+)/).forEach((part) => {
+      if (!part) return;
+      if (/^\s+$/.test(part)) { para.append(document.createTextNode(' ')); return; }
+      const span = document.createElement('span');
+      span.className = 'vn-w';
+      span.textContent = part;
+      para.append(span);
+      words.push(span);
+    });
+
+    quote.hidden = true;
+    return { note, button, label, quote, sim, time, fill, words, seconds, raf: 0, open: false };
+  });
+
+  const paint = (s, progress) => {
+    const p = Math.min(1, Math.max(0, progress));
+    s.fill.style.clipPath = 'inset(0 ' + ((1 - p) * 100).toFixed(2) + '% 0 0)';
+    const said = Math.floor(p * s.words.length);
+    s.words.forEach((w, i) => {
+      w.classList.toggle('is-said', i < said || p >= 1);
+      w.classList.toggle('is-now', i === said && p < 1);
+    });
+    s.time.textContent = p >= 1 ? clock(s.seconds) : clock(p * s.seconds) + ' of ' + clock(s.seconds);
+  };
+
+  const close = (s) => {
+    window.cancelAnimationFrame(s.raf);
+    s.open = false;
+    s.note.classList.remove('is-done');
+    s.button.setAttribute('aria-expanded', 'false');
+    s.label.textContent = 'Read transcript';
+    s.quote.hidden = true;
+    s.quote.classList.remove('vn-transcript-in');
+    s.sim.hidden = true;
+    s.fill.style.clipPath = '';
+    s.words.forEach((w) => w.classList.remove('is-said', 'is-now'));
+    s.time.textContent = clock(s.seconds);
+  };
+
+  const open = (s) => {
+    state.forEach((other) => { if (other !== s && other.open) close(other); });
+    s.open = true;
+    s.button.setAttribute('aria-expanded', 'true');
+    s.label.textContent = 'Hide transcript';
+    s.quote.hidden = false;
+    s.sim.hidden = false;
+
+    if (reduce.matches) {
+      paint(s, 1);
+      s.note.classList.add('is-done');
+      return;
+    }
+    s.quote.classList.add('vn-transcript-in');
+    const start = performance.now();
+    const step = (now) => {
+      if (!s.open) return;
+      const progress = (now - start) / (s.seconds * 1000);
+      paint(s, progress);
+      if (progress < 1) {
+        s.raf = window.requestAnimationFrame(step);
+      } else {
+        s.note.classList.add('is-done');
+      }
+    };
+    paint(s, 0);
+    s.raf = window.requestAnimationFrame(step);
+  };
+
+  state.forEach((s) => {
+    s.button.addEventListener('click', () => { if (s.open) close(s); else open(s); });
+  });
+
+  root.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const current = state.find((s) => s.open);
+    if (!current) return;
+    close(current);
+    current.button.focus();
+  });
+})();
+</script>
+</body>
+</html>

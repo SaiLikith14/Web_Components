@@ -1,0 +1,1084 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mega Menu navbar for Atelier Nord</title>
+<meta name="description" content="A two-tier furniture retail header whose departments open full-width mega panels with three link columns and a drawn featured piece, and a drill-down menu on mobile.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Mulish:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · navbar · custom · component scope · nav: two-tier retail header, utility band over wordmark, departments and actions, each department opening a full-width mega panel · footer: none · signature: every department panel ends in a drawn elevation of one piece, like a page from the maker's catalogue */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V5 · weakest: E, six departments with three columns each is a lot of links, so each panel leads with one Gloock title and a single featured piece to give the eye somewhere to rest */
+:root {
+  --mm-paper: oklch(98.1% 0.005 95);
+  --mm-panel: oklch(96.2% 0.009 95);
+  --mm-ink: oklch(31% 0.05 122);
+  --mm-ink-soft: oklch(44% 0.035 118);
+  --mm-oak: oklch(50% 0.075 62);
+  --mm-oak-pale: oklch(88% 0.035 75);
+  --mm-olive-pale: oklch(91% 0.03 115);
+  --mm-rule: oklch(87.5% 0.014 100);
+  --mm-on-ink: oklch(96.5% 0.008 95);
+  --mm-shadow: oklch(28% 0.04 120 / 0.14);
+  --mm-scrim: oklch(28% 0.04 120 / 0.32);
+  --mm-font-display: "Gloock", "Iowan Old Style", Georgia, serif;
+  --mm-font-text: "Mulish", "Helvetica Neue", Arial, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--mm-paper);
+  color: var(--mm-ink);
+  font-family: var(--mm-font-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Header */
+.mm {
+  position: relative;
+  z-index: 30;
+  color: var(--mm-ink);
+  font-family: var(--mm-font-text);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.mm *, .mm *::before, .mm *::after { box-sizing: border-box; }
+.mm :where(p, ul, h2, h3) { margin: 0; }
+.mm ul { padding: 0; list-style: none; }
+.mm :where(a) { color: inherit; text-decoration: none; }
+.mm a:focus-visible,
+.mm button:focus-visible,
+.mm summary:focus-visible {
+  outline: 2px solid var(--mm-ink);
+  outline-offset: 2px;
+}
+.mm-main a:active, .mm summary:active { color: var(--mm-ink-soft); }
+.mm-feature.is-ink a:active { color: var(--mm-on-ink); }
+.mm button:active { transform: translateY(1px); }
+.mm button:disabled { opacity: 0.5; cursor: not-allowed; }
+.mm svg { display: block; flex: none; }
+
+.mm-wrap {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+.mm-sr {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+.mm-skip {
+  position: absolute;
+  top: 8px;
+  left: 16px;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  background: var(--mm-paper);
+  color: var(--mm-ink);
+  font-weight: 700;
+  white-space: nowrap;
+  transform: translateY(-200%);
+}
+.mm-skip:focus, .mm-skip:focus-visible { transform: none; }
+
+/* Utility band */
+.mm-utility { background: var(--mm-ink); color: var(--mm-on-ink); font-size: 0.8125rem; }
+.mm-utility-in {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 44px;
+}
+.mm-note { display: none; }
+.mm-util-links { display: flex; flex-wrap: wrap; justify-content: center; }
+.mm-util-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 8px;
+  white-space: nowrap;
+}
+.mm-util-links a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+.mm-utility a:focus-visible { outline-color: var(--mm-on-ink); outline-offset: -4px; }
+
+/* Main row */
+.mm-main {
+  position: relative;
+  background: var(--mm-paper);
+  border-bottom: 1px solid var(--mm-rule);
+}
+.mm-main-in {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 16px;
+  min-height: 64px;
+}
+.mm-word {
+  grid-column: 2;
+  grid-row: 1;
+  font-family: var(--mm-font-display);
+  font-size: 1.5rem;
+  line-height: 1;
+  white-space: nowrap;
+  padding-block: 8px;
+}
+.mm-actions { grid-column: 3; grid-row: 1; justify-self: end; display: flex; align-items: center; }
+.mm-act {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  justify-content: center;
+  padding: 0 8px;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  white-space: nowrap;
+}
+.mm-act svg { width: 22px; height: 22px; }
+.mm-act:hover .mm-act-label { text-decoration: underline; text-underline-offset: 0.25em; }
+.mm-act-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.mm-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 4px;
+  border-radius: 10px;
+  background: var(--mm-oak);
+  color: var(--mm-on-ink);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.mm-menu-btn { display: none; }
+.mm-drawer-head, .mm-back { display: none; }
+.mm-scrim { display: none; }
+
+/* Departments: shared */
+.mm-nav { grid-column: 1 / -1; min-width: 0; }
+.mm-dept > summary { list-style: none; cursor: pointer; }
+.mm-dept > summary::-webkit-details-marker { display: none; }
+.mm-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 56px;
+  padding: 0 4px;
+  font-family: var(--mm-font-display);
+  font-size: 1.375rem;
+  white-space: nowrap;
+}
+.mm-chev { width: 16px; height: 16px; transform: rotate(-90deg); color: var(--mm-ink-soft); }
+.mm-depts > li { border-top: 1px solid var(--mm-rule); }
+.mm-depts a[aria-current="page"] { font-weight: 700; text-decoration: underline; text-decoration-color: var(--mm-oak); text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
+
+/* Panel content */
+.mm-panel-in { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; padding-block: 8px 32px; }
+.mm-panel-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 24px; }
+.mm-panel-title { font-family: var(--mm-font-display); font-weight: 400; font-size: 1.75rem; line-height: 1.1; text-wrap: balance; }
+.mm h2, .mm h3 { text-wrap: balance; }
+.mm-all {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-decoration-color: var(--mm-oak);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+.mm-all:hover { text-decoration-thickness: 2px; }
+.mm-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.mm-col h3 { margin-bottom: 4px; font-size: 0.875rem; font-weight: 600; color: var(--mm-ink-soft); }
+.mm-col a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 1rem;
+}
+.mm-col a:hover { color: var(--mm-oak); }
+
+.mm-feature {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  padding: 24px;
+  background: var(--mm-olive-pale);
+}
+.mm-feature.is-oak { background: var(--mm-oak-pale); }
+.mm-feature.is-ink { background: var(--mm-ink); color: var(--mm-on-ink); }
+.mm-feature.is-ink .mm-feature-note { color: var(--mm-on-ink); }
+.mm-feature.is-ink a:focus-visible { outline-color: var(--mm-on-ink); }
+.mm-figure { color: var(--mm-oak); margin: 0 0 8px; }
+.mm-feature.is-ink .mm-figure { color: var(--mm-oak-pale); }
+.mm-figure svg { width: 100%; height: auto; max-height: 168px; }
+.mm-figure .mm-solid { fill: currentColor; }
+.mm-figure .mm-line { fill: none; stroke: currentColor; stroke-width: 7; stroke-linecap: round; }
+.mm-figure .mm-cord { stroke-width: 3; }
+.mm-figure .mm-ground { fill: none; stroke: currentColor; stroke-width: 2; opacity: 0.45; }
+.mm-feature-name { font-family: var(--mm-font-display); font-size: 1.25rem; line-height: 1.2; }
+.mm-feature-note { font-size: 0.875rem; color: var(--mm-ink-soft); }
+.mm-feature a {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+/* Mobile and tablet: drawer with drill-down (with scripting) */
+@media (max-width: 1023px) {
+  .mm-nav { grid-row: 2; padding-bottom: 16px; }
+  .mm-panel { padding-inline: 4px; }
+  .mm-panel .mm-wrap { padding-inline: 0; }
+  .mm[data-js] .mm-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+
+  .mm[data-js] .mm-menu-btn {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 8px 0 0;
+    border: 0;
+    background: none;
+    color: var(--mm-ink);
+    font: inherit;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .mm-menu-btn svg { width: 22px; height: 22px; }
+
+  .mm[data-js] .mm-scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: var(--mm-scrim);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 280ms ease-out;
+  }
+  .mm[data-js][data-menu-shown] .mm-scrim { z-index: 1; }
+  .mm[data-js][data-menu] .mm-scrim { opacity: 1; pointer-events: auto; }
+
+  .mm[data-js] .mm-nav {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 2;
+    width: min(400px, 100%);
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    background: var(--mm-paper);
+    box-shadow: 0 0 32px var(--mm-shadow);
+    overflow: hidden;
+    transform: translateX(-100%);
+    transition: transform 320ms cubic-bezier(0.32, 0.72, 0, 1);
+  }
+  .mm[data-js]:not([data-menu-shown]) .mm-nav { visibility: hidden; }
+  .mm[data-js][data-menu] .mm-nav { transform: none; }
+
+  .mm[data-js] .mm-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 64px;
+    padding: 0 16px 0 24px;
+    border-bottom: 1px solid var(--mm-rule);
+    flex: none;
+  }
+  .mm-drawer-title { font-family: var(--mm-font-display); font-size: 1.375rem; }
+  .mm-close {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid var(--mm-rule);
+    background: var(--mm-paper);
+    color: var(--mm-ink);
+    font: inherit;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .mm-close:hover { border-color: var(--mm-ink-soft); }
+  .mm-close svg { width: 16px; height: 16px; }
+
+  .mm[data-js] .mm-depts { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 8px 24px 32px; }
+  .mm[data-js] .mm-depts > li:first-child { border-top: 0; }
+  .mm[data-js] .mm a:focus-visible,
+  .mm[data-js] .mm-nav summary:focus-visible { outline-offset: -2px; }
+
+  .mm[data-js] .mm-panel {
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 8px 24px 32px;
+    background: var(--mm-paper);
+  }
+  .mm[data-js] .mm-dept[open] > .mm-panel { animation: mm-drill 280ms cubic-bezier(0.32, 0.72, 0, 1); }
+  .mm[data-js] .mm-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    margin-bottom: 8px;
+    padding: 0 12px 0 0;
+    border: 0;
+    background: none;
+    color: var(--mm-ink-soft);
+    font: inherit;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .mm[data-js] .mm-back:hover { color: var(--mm-ink); }
+  .mm-back svg { width: 16px; height: 16px; transform: rotate(90deg); }
+}
+@keyframes mm-drill {
+  from { transform: translateX(100%); }
+  to { transform: none; }
+}
+
+@media (min-width: 640px) {
+  .mm-wrap { padding-inline: 24px; }
+  .mm-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* Desktop: inline departments and full-width mega panels */
+@media (min-width: 1024px) {
+  .mm-wrap { padding-inline: 40px; }
+  .mm-utility-in { justify-content: space-between; }
+  .mm-note { display: block; color: var(--mm-on-ink); }
+  .mm-main-in {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    column-gap: 32px;
+    min-height: 72px;
+  }
+  .mm-word { grid-column: 1; font-size: 1.625rem; }
+  .mm-nav { grid-column: 2; grid-row: 1; align-self: stretch; padding: 0; }
+  .mm-depts { display: flex; justify-content: center; height: 100%; }
+  .mm-depts > li { border-top: 0; display: flex; }
+  .mm-trigger {
+    position: relative;
+    width: auto;
+    min-height: 72px;
+    padding: 0 12px;
+    gap: 8px;
+    font-family: var(--mm-font-text);
+    font-weight: 500;
+    font-size: 0.9375rem;
+  }
+  .mm-trigger::after {
+    content: "";
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: -1px;
+    height: 2px;
+    background: var(--mm-ink);
+    transform: scaleX(0);
+    transition: transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .mm-trigger:hover::after,
+  .mm-dept[open] > .mm-trigger::after { transform: scaleX(1); }
+  .mm-dept.is-current > .mm-trigger::after { transform: scaleX(1); background: var(--mm-oak); }
+  .mm-dept.is-current[open] > .mm-trigger::after { background: var(--mm-ink); }
+  .mm-chev { transform: none; transition: transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .mm-dept[open] .mm-chev { transform: rotate(180deg); }
+
+  .mm-panel {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--mm-panel);
+    border-top: 1px solid var(--mm-rule);
+    border-bottom: 1px solid var(--mm-rule);
+    box-shadow: 0 24px 32px -24px var(--mm-shadow);
+  }
+  .mm[data-js] .mm-dept[open] > .mm-panel { animation: mm-in 240ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .mm[data-js][data-switching] .mm-dept[open] > .mm-panel { animation: none; }
+  .mm-panel-in {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.35fr);
+    column-gap: 40px;
+    row-gap: 24px;
+    padding-block: 40px 48px;
+  }
+  .mm-panel-head { grid-column: 1 / 4; }
+  .mm-panel-title { font-size: 2rem; }
+  .mm-cols { grid-column: 1 / 4; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 40px; }
+  .mm-feature { grid-column: 4; grid-row: 1 / 3; }
+
+  .mm[data-js] .mm-scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: var(--mm-scrim);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 240ms ease-out;
+  }
+  .mm[data-js][data-panel] .mm-scrim { opacity: 1; pointer-events: auto; }
+}
+@keyframes mm-in {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: none; }
+}
+@media (min-width: 1180px) {
+  .mm-act-label { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
+  .mm-actions { gap: 8px; }
+  .mm-trigger { padding: 0 16px; }
+  .mm-trigger::after { left: 16px; right: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mm[data-js] .mm-nav,
+  .mm[data-js] .mm-scrim,
+  .mm-trigger::after,
+  .mm-chev { transition: none; }
+  .mm[data-js] .mm-dept[open] > .mm-panel { animation: none; }
+  .mm button:active { transform: none; }
+}
+
+/* sample page: start. It stands in for your own page; delete up to "sample page: end". */
+.demo-page { width: 100%; box-sizing: border-box; }
+.demo-page *, .demo-page *::after { box-sizing: border-box; }
+.demo-page:focus { outline: none; }
+.demo-page :where(h1, h2, p, ul, figure, table) { margin: 0; padding: 0; list-style: none; min-width: 0; }
+.demo-page :where(h1, h2) { overflow-wrap: break-word; text-wrap: balance; }
+.demo-page :where(img) { display: block; width: 100%; object-fit: cover; }
+.demo-page :where(a) { color: inherit; text-underline-offset: 4px; }
+.demo-page :where(a, button, [tabindex="0"]):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.demo-page { max-width: 1320px; margin-inline: auto; padding: 0 16px 96px; }
+@media (min-width: 768px) { .demo-page { padding: 0 24px 128px; } }
+.demo-room { display: grid; gap: 24px; }
+.demo-room img { aspect-ratio: 4 / 3; }
+.demo-room h1 { font-family: var(--mm-font-display); font-size: clamp(2.5rem, 1.2rem + 4.4vw, 4.75rem); font-weight: 400; line-height: 1; letter-spacing: -0.02em; }
+.demo-room p { margin-top: 20px; color: var(--mm-ink-soft); font-size: 1.125rem; line-height: 1.5; }
+.demo-goods { display: grid; gap: 40px 24px; margin-top: 64px; }
+.demo-goods img { aspect-ratio: 4 / 5; }
+.demo-goods h2 { margin-top: 16px; font-size: 1.125rem; font-weight: 600; }
+.demo-goods p { margin-top: 4px; color: var(--mm-ink-soft); }
+@media (min-width: 768px) {
+  .demo-room { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 40px; align-items: end; }
+  .demo-room img { aspect-ratio: 3 / 2; }
+  .demo-goods { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); margin-top: 96px; }
+  .demo-goods img { aspect-ratio: auto; height: 520px; }
+}
+.demo-credit { margin-top: 48px; font-size: 0.9375rem; line-height: 1.6; }
+/* sample page: end */
+</style>
+</head>
+<body>
+<header class="mm">
+  <a class="mm-skip" href="#main">Skip to main content</a>
+
+  <div class="mm-utility">
+    <div class="mm-wrap mm-utility-in">
+      <p class="mm-note">Made to order in Trondheim, delivered across Europe</p>
+      <ul class="mm-util-links">
+        <li><a href="#showrooms">Find a showroom</a></li>
+        <li><a href="#trade">Trade programme</a></li>
+        <li><a href="#account">Account</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="mm-main">
+    <div class="mm-wrap mm-main-in">
+      <button class="mm-menu-btn" type="button" aria-expanded="false" aria-controls="mm-nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7h18M3 12h18M3 17h12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>
+        Menu
+      </button>
+
+      <a class="mm-word" href="#home">Atelier Nord</a>
+
+      <nav class="mm-nav" id="mm-nav" aria-label="Main">
+        <div class="mm-drawer-head">
+          <p class="mm-drawer-title">Atelier Nord</p>
+          <button class="mm-close" type="button">
+            <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 3l10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>
+            Close
+          </button>
+        </div>
+
+        <ul class="mm-depts">
+          <li>
+            <details class="mm-dept is-current" name="mm-dept">
+              <summary class="mm-trigger">Living<svg class="mm-chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+              <div class="mm-panel">
+                <div class="mm-wrap mm-panel-in">
+                  <button class="mm-back" type="button"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>All departments</button>
+                  <div class="mm-panel-head">
+                    <h2 class="mm-panel-title">Living</h2>
+                    <a class="mm-all" href="#living">Shop all living</a>
+                  </div>
+                  <div class="mm-cols">
+                    <div class="mm-col">
+                      <h3>Seating</h3>
+                      <ul>
+                        <li><a href="#sofas" aria-current="page">Sofas</a></li>
+                        <li><a href="#lounge-chairs">Lounge chairs</a></li>
+                        <li><a href="#footstools">Footstools</a></li>
+                        <li><a href="#daybeds">Daybeds</a></li>
+                      </ul>
+                    </div>
+                    <div class="mm-col">
+                      <h3>Tables</h3>
+                      <ul>
+                        <li><a href="#coffee-tables">Coffee tables</a></li>
+                        <li><a href="#side-tables">Side tables</a></li>
+                        <li><a href="#consoles">Consoles</a></li>
+                      </ul>
+                    </div>
+                    <div class="mm-col">
+                      <h3>Storage</h3>
+                      <ul>
+                        <li><a href="#sideboards">Sideboards</a></li>
+                        <li><a href="#shelving">Shelving</a></li>
+                        <li><a href="#media-units">Media units</a></li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="mm-feature">
+                    <figure class="mm-figure">
+                      <svg viewBox="0 0 240 172" role="img" aria-label="Side view of the Fjell lounge chair">
+                        <rect class="mm-solid" x="60" y="34" width="26" height="86" rx="12" transform="rotate(-14 73 77)"/>
+                        <rect class="mm-solid" x="80" y="98" width="110" height="26" rx="12"/>
+                        <rect class="mm-solid" x="80" y="78" width="112" height="8" rx="4"/>
+                        <path class="mm-line" d="M98 124 86 158M176 124l12 34M186 86v38"/>
+                        <path class="mm-ground" d="M24 164h192"/>
+                      </svg>
+                    </figure>
+                    <p class="mm-feature-name">The Fjell lounge chair</p>
+                    <p class="mm-feature-note">Oiled oak and undyed wool</p>
+                    <a href="#fjell">Meet the Fjell chair</a>
+                  </div>
+                </div>
+              </div>
+            </details>
+          </li>
+
+          <li>
+            <details class="mm-dept" name="mm-dept">
+              <summary class="mm-trigger">Dining<svg class="mm-chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+              <div class="mm-panel">
+                <div class="mm-wrap mm-panel-in">
+                  <button class="mm-back" type="button"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>All departments</button>
+                  <div class="mm-panel-head">
+                    <h2 class="mm-panel-title">Dining</h2>
+                    <a class="mm-all" href="#dining">Shop all dining</a>
+                  </div>
+                  <div class="mm-cols">
+                    <div class="mm-col">
+                      <h3>Tables</h3>
+                      <ul>
+                        <li><a href="#dining-tables">Dining tables</a></li>
+                        <li><a href="#extending-tables">Extending tables</a></li>
+                        <li><a href="#benches">Benches</a></li>
+                      </ul>
+                    </div>
+                    <div class="mm-col">
+                      <h3>Chairs</h3>
+                      <ul>
+                        <li><a href="#dining-chairs">Dining chairs</a></li>
+                        <li><a href="#armchairs">Carver chairs</a></li>
+                        <li><a href="#bar-stools">Bar stools</a></li>
+                      </ul>
+                    </div>
+                    <div class="mm-col">
+                      <h3>Serving</h3>
+                      <ul>
+                        <li><a href="#buffets">Buffets</a></li>
+                        <li><a href="#trolleys">Trolleys</a></li>
+                        <li><a href="#linen">Table linen</a></li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="mm-feature is-oak">
+                    <figure class="mm-figure">
+                      <svg viewBox="0 0 240 172" role="img" aria-label="Front view of the Lune dining chair">
+                        <rect class="mm-solid" x="84" y="16" width="72" height="12" rx="6"/>
+                        <rect class="mm-solid" x="84" y="16" width="10" height="144" rx="5"/>
+                        <rect class="mm-solid" x="146" y="16" width="10" height="144" rx="5"/>
+                        <rect class="mm-solid" x="102" y="36" width="8" height="54" rx="4"/>
+                        <rect class="mm-solid" x="116" y="36" width="8" height="54" rx="4"/>
+                        <rect class="mm-solid" x="130" y="36" width="8" height="54" rx="4"/>
+                        <rect class="mm-solid" x="74" y="96" width="92" height="14" rx="7"/>
+                        <path class="mm-ground" d="M24 164h192"/>
+                      </svg>
+                    </figure>
+                    <p class="mm-feature-name">The Lune dining chair</p>
+                    <p class="mm-feature-note">Steam-bent ash, paper cord seat</p>
+                    <a href="#lune">Meet the Lune chair</a>
+                  </div>
+                </div>
+              </div>
+            </details>
+          </li>
+
+          <li>
+            <details class="mm-dept" name="mm-dept">
+              <summary class="mm-trigger">Bedroom<svg class="mm-chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+              <div class="mm-panel">
+                <div class="mm-wrap mm-panel-in">
+                  <button class="mm-back" type="button"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>All departments</button>
+                  <div class="mm-panel-head">
+                    <h2 class="mm-panel-title">Bedroom</h2>
+                    <a class="mm-all" href="#bedroom">Shop all bedroom</a>
+                  </div>
+                  <div class="mm-cols">
+                    <div class="mm-col">
+                      <h3>Beds</h3>
+                      <ul>
+                        <li><a href="#bed-frames">Bed frames</a></li>
+                        <li><a href="#headboards">Headboards</a></li>
+                        <li><a href="#bedside-tables">Bedside tables</a></li>
+                      </ul>
+                    </div>
+                    <div class="mm-col">
+                      <h3>Storage</h3>
+                      <ul>
+                        <li><a href="#wardrobes">Wardrobes</a></li>
+                        <li><a href="#dressers">Dressers</a></li>
+                        <li><a href="#blanket-chests">Blanket chests</a></li>
+                      </ul>
+                    </div>
+                    <div class="mm-col">
+                      <h3>Textiles</h3>
+                      <ul>
+                        <li><a href="#throws">Throws</a></li>
+                        <li><a href="#cushions">Cushions</a></li>
+                        <li><a href="#bed-linen">Bed linen</a></li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="mm-feature">
+                    <figure class="mm-figure">
+                      <svg viewBox="0 0 240 172" role="img" aria-label="Side view of the Vinter bed">
+                        <rect class="mm-solid" x="30" y="44" width="16" height="114" rx="6"/>
+                        <rect class="mm-solid" x="56" y="82" width="44" height="14" rx="7"/>
+                        <rect class="mm-solid" x="46" y="96" width="166" height="22" rx="8"/>
+                        <rect class="mm-solid" x="46" y="118" width="170" height="12" rx="4"/>
+                        <rect class="mm-solid" x="204" y="92" width="12" height="38" rx="5"/>
+                        <path class="mm-line" d="M60 130v28M200 130v28"/>
+                        <path class="mm-ground" d="M18 164h204"/>
+                      </svg>
+                    </figure>
+                    <p class="mm-feature-name">The Vinter bed</p>
+                    <p class="mm-feature-note">Solid oak on a low platform</p>
+                    <a href="#vinter">Meet the Vinter bed</a>
+                  </div>
+                </div>
+              </div>
+            </details>
+          </li>
+
+          <li>
+            <details class="mm-dept" name="mm-dept">
+              <summary class="mm-trigger">Lighting<svg class="mm-chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+              <div class="mm-panel">
+                <div class="mm-wrap mm-panel-in">
+                  <button class="mm-back" type="button"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>All departments</button>
+                  <div class="mm-panel-head">
+                    <h2 class="mm-panel-title">Lighting</h2>
+                    <a class="mm-all" href="#lighting">Shop all lighting</a>
+                  </div>
+                  <div class="mm-cols">
+                    <div class="mm-col">
+                      <h3>Ceiling</h3>
+                      <ul>
+                        <li><a href="#pendants">Pendants</a></li>
+                        <li><a href="#chandeliers">Chandeliers</a></li>
+                      </ul>
+                    </div>
+                    <div class="mm-col">
+                      <h3>Table and floor</h3>
+                      <ul>
+                        <li><a href="#table-lamps">Table lamps</a></li>
+                        <li><a href="#floor-lamps">Floor lamps</a></li>
+                        <li><a href="#reading-lights">Reading lights</a></li>
+                      </ul>
+                    </div>
+                    <div class="mm-col">
+                      <h3>Wall</h3>
+                      <ul>
+                        <li><a href="#sconces">Sconces</a></li>
+                        <li><a href="#picture-lights">Picture lights</a></li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="mm-feature is-ink">
+                    <figure class="mm-figure">
+                      <svg viewBox="0 0 240 172" role="img" aria-label="The Skjerm pendant, a dome shade on a long cord">
+                        <path class="mm-line mm-cord" d="M120 4v58"/>
+                        <path class="mm-solid" d="M70 112c0-28 22-50 50-50s50 22 50 50Z"/>
+                        <rect class="mm-solid" x="64" y="110" width="112" height="8" rx="4"/>
+                        <circle class="mm-solid" cx="120" cy="130" r="9"/>
+                      </svg>
+                    </figure>
+                    <p class="mm-feature-name">The Skjerm pendant</p>
+                    <p class="mm-feature-note">Spun brass on a linen cord</p>
+                    <a href="#skjerm">Meet the Skjerm pendant</a>
+                  </div>
+                </div>
+              </div>
+            </details>
+          </li>
+
+          <li>
+            <details class="mm-dept" name="mm-dept">
+              <summary class="mm-trigger">Outdoor<svg class="mm-chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+              <div class="mm-panel">
+                <div class="mm-wrap mm-panel-in">
+                  <button class="mm-back" type="button"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>All departments</button>
+                  <div class="mm-panel-head">
+                    <h2 class="mm-panel-title">Outdoor</h2>
+                    <a class="mm-all" href="#outdoor">Shop all outdoor</a>
+                  </div>
+                  <div class="mm-cols">
+                    <div class="mm-col">
+                      <h3>Seating</h3>
+                      <ul>
+                        <li><a href="#garden-chairs">Garden chairs</a></li>
+                        <li><a href="#garden-benches">Benches</a></li>
+                        <li><a href="#loungers">Loungers</a></li>
+                      </ul>
+                    </div>
+                    <div class="mm-col">
+                      <h3>Tables</h3>
+                      <ul>
+                        <li><a href="#garden-dining">Dining tables</a></li>
+                        <li><a href="#garden-side">Side tables</a></li>
+                      </ul>
+                    </div>
+                    <div class="mm-col">
+                      <h3>Care</h3>
+                      <ul>
+                        <li><a href="#oils">Wood oils</a></li>
+                        <li><a href="#covers">Covers</a></li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="mm-feature is-oak">
+                    <figure class="mm-figure">
+                      <svg viewBox="0 0 240 172" role="img" aria-label="Front view of the Brygge bench">
+                        <rect class="mm-solid" x="24" y="88" width="192" height="10" rx="5"/>
+                        <rect class="mm-solid" x="24" y="102" width="192" height="10" rx="5"/>
+                        <path class="mm-line" d="M48 112v46M192 112v46M48 140h144"/>
+                        <path class="mm-ground" d="M14 164h212"/>
+                      </svg>
+                    </figure>
+                    <p class="mm-feature-name">The Brygge bench</p>
+                    <p class="mm-feature-note">Thermo-treated pine, left to silver</p>
+                    <a href="#brygge">Meet the Brygge bench</a>
+                  </div>
+                </div>
+              </div>
+            </details>
+          </li>
+
+          <li><a class="mm-trigger" href="#journal">Journal</a></li>
+        </ul>
+      </nav>
+
+      <div class="mm-actions">
+        <a class="mm-act" href="#search">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="m15.5 15.5 5 5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>
+          <span class="mm-act-label">Search</span>
+        </a>
+        <a class="mm-act" href="#bag">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 8h14l-1 12H6L5 8Z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.75"/></svg>
+          <span class="mm-act-label">Bag</span>
+          <span class="mm-count">0<span class="mm-sr"> items</span></span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="mm-scrim" aria-hidden="true"></div>
+</header>
+
+<!-- sample page: start. Everything up to "sample page: end" stands in for your own page; delete it, and the matching block in the CSS. -->
+<main class="demo-page" id="main" tabindex="-1">
+  <div class="demo-room">
+    <img src="https://images.unsplash.com/photo-1781249144411-e6495e75e889?w=1800&amp;q=80&amp;auto=format&amp;fit=crop" alt="Living room with a grey sofa, a red armchair and a large window">
+    <div><h1>Furniture for rooms people use</h1><p>Oak, wool and linen, made to be sat on, leaned on and handed down.</p></div>
+  </div>
+  <ul class="demo-goods">
+    <li><img src="https://images.unsplash.com/photo-1603204077067-65ee7573cf3f?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Wooden armchair with cream cushions in a warm, pale room" style="object-position: 60% 50%"><h2>Havn armchair</h2><p>Oiled oak and wool, £640</p></li>
+    <li><img src="https://images.unsplash.com/photo-1605194004886-56d82f482d53?w=1000&amp;q=80&amp;auto=format&amp;fit=crop" alt="Lit red floor lamp beside a white chair against a pale blue wall" style="object-position: 20% 40%"><h2>Lykt floor lamp</h2><p>Painted steel, £210</p></li>
+  </ul>
+  <p class="demo-credit">Sample products and prices. Photos on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a> by <a href="https://unsplash.com/@iistyle?utm_source=component_library&amp;utm_medium=referral">Irena Oze</a>, <a href="https://unsplash.com/@jonathanborba?utm_source=component_library&amp;utm_medium=referral">Jonathan Borba</a> and <a href="https://unsplash.com/@georgebakos?utm_source=component_library&amp;utm_medium=referral">George Bakos</a>.</p>
+</main>
+<!-- sample page: end -->
+
+<script>
+(() => {
+  const root = document.querySelector('.mm');
+  if (!root) return;
+  root.setAttribute('data-js', '');
+
+  const main = root.querySelector('.mm-main');
+  const nav = root.querySelector('.mm-nav');
+  const menuBtn = root.querySelector('.mm-menu-btn');
+  const closeBtn = root.querySelector('.mm-close');
+  const scrim = root.querySelector('.mm-scrim');
+  const depts = Array.from(root.querySelectorAll('.mm-dept'));
+  const triggers = Array.from(root.querySelectorAll('.mm-trigger'));
+  const desk = window.matchMedia('(min-width: 1024px)');
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  const summaryOf = (d) => d.querySelector('summary');
+  let openDept = null;
+  let openedBy = null;
+  let enterTimer = 0;
+  let leaveTimer = 0;
+  let menuOpen = false;
+  let hideTimer = 0;
+
+  const clearTimers = () => {
+    window.clearTimeout(enterTimer);
+    window.clearTimeout(leaveTimer);
+  };
+
+  // Mobile drill-down: everything behind the open panel leaves the tab order.
+  const enterDrill = (d) => {
+    depts.forEach((other) => { if (other !== d) other.parentElement.inert = true; });
+    triggers.forEach((t) => { if (t.tagName === 'A') t.parentElement.inert = true; });
+    summaryOf(d).setAttribute('tabindex', '-1');
+    const back = d.querySelector('.mm-back');
+    if (back) back.focus();
+  };
+  const leaveDrill = () => {
+    root.querySelectorAll('.mm-depts > li').forEach((li) => { li.inert = false; });
+    depts.forEach((d) => summaryOf(d).removeAttribute('tabindex'));
+  };
+
+  const openPanel = (d, how) => {
+    clearTimers();
+    const switching = !!openDept && openDept !== d;
+    root.toggleAttribute('data-switching', switching);
+    if (switching) openDept.open = false;
+    d.open = true;
+    openDept = d;
+    openedBy = how;
+    if (desk.matches) root.setAttribute('data-panel', '');
+    else enterDrill(d);
+  };
+  const closePanel = (returnFocus) => {
+    clearTimers();
+    if (!openDept) return;
+    const d = openDept;
+    d.open = false;
+    openDept = null;
+    openedBy = null;
+    root.removeAttribute('data-panel');
+    root.removeAttribute('data-switching');
+    leaveDrill();
+    if (returnFocus) summaryOf(d).focus();
+  };
+
+  depts.forEach((d) => {
+    const summary = summaryOf(d);
+    const li = d.parentElement;
+
+    summary.addEventListener('click', (event) => {
+      event.preventDefault();
+      if (openDept === d) {
+        if (openedBy === 'hover' && desk.matches) { openedBy = 'click'; return; }
+        closePanel(false);
+      } else {
+        openPanel(d, 'click');
+      }
+    });
+
+    // Hover intent: a short delay before the first panel, none when moving between panels.
+    li.addEventListener('pointerenter', (event) => {
+      if (event.pointerType !== 'mouse' || !desk.matches) return;
+      window.clearTimeout(leaveTimer);
+      if (openDept === d) return;
+      window.clearTimeout(enterTimer);
+      enterTimer = window.setTimeout(() => openPanel(d, 'hover'), openDept ? 0 : 160);
+    });
+    li.addEventListener('pointerleave', (event) => {
+      if (event.pointerType !== 'mouse' || !desk.matches) return;
+      window.clearTimeout(enterTimer);
+      if (openDept === d && openedBy === 'hover') {
+        leaveTimer = window.setTimeout(() => closePanel(false), 260);
+      }
+    });
+
+    d.addEventListener('focusout', (event) => {
+      if (!desk.matches || openDept !== d) return;
+      const to = event.relatedTarget;
+      if (to && !d.contains(to)) closePanel(false);
+    });
+
+    const back = d.querySelector('.mm-back');
+    if (back) back.addEventListener('click', () => closePanel(true));
+
+    // Keep state honest if the browser opens a panel itself (find in page).
+    d.addEventListener('toggle', () => {
+      if (d.open && openDept !== d) {
+        if (openDept) openDept.open = false;
+        openDept = d;
+        openedBy = 'click';
+        if (desk.matches) root.setAttribute('data-panel', '');
+      } else if (!d.open && openDept === d) {
+        openDept = null;
+        root.removeAttribute('data-panel');
+        leaveDrill();
+      }
+    });
+  });
+
+  // Arrow keys move between departments; an open panel follows the focus.
+  nav.addEventListener('keydown', (event) => {
+    if (!desk.matches) return;
+    const key = event.key;
+    if (key !== 'ArrowRight' && key !== 'ArrowLeft' && key !== 'ArrowDown') return;
+    let idx = triggers.indexOf(event.target);
+    if (idx === -1 && openDept && openDept.contains(event.target) && key !== 'ArrowDown') {
+      idx = triggers.indexOf(summaryOf(openDept));
+    }
+    if (idx === -1) return;
+    const trigger = triggers[idx];
+    if (key === 'ArrowDown') {
+      if (trigger.tagName !== 'SUMMARY' || event.target !== trigger) return;
+      event.preventDefault();
+      const d = trigger.parentElement;
+      if (openDept !== d) openPanel(d, 'click');
+      const first = d.querySelector('.mm-panel a');
+      if (first) first.focus();
+      return;
+    }
+    event.preventDefault();
+    const step = key === 'ArrowRight' ? 1 : -1;
+    const next = triggers[(idx + step + triggers.length) % triggers.length];
+    const wasOpen = !!openDept;
+    next.focus();
+    if (wasOpen) {
+      if (next.tagName === 'SUMMARY') openPanel(next.parentElement, 'click');
+      else closePanel(false);
+    }
+  });
+
+  document.addEventListener('pointerdown', (event) => {
+    if (desk.matches && openDept && !main.contains(event.target)) closePanel(false);
+  });
+
+  // Mobile drawer.
+  let savedOverflow = '';
+  const lockScroll = (on) => {
+    const html = document.documentElement;
+    if (on) { savedOverflow = html.style.overflow; html.style.overflow = 'hidden'; }
+    else html.style.overflow = savedOverflow;
+  };
+  const setMenu = (open, returnFocus) => {
+    if (open === menuOpen) return;
+    menuOpen = open;
+    menuBtn.setAttribute('aria-expanded', String(open));
+    window.clearTimeout(hideTimer);
+    if (open) {
+      root.setAttribute('data-menu-shown', '');
+      void nav.offsetWidth;
+      root.setAttribute('data-menu', '');
+      lockScroll(true);
+      closeBtn.focus();
+    } else {
+      closePanel(false);
+      root.removeAttribute('data-menu');
+      lockScroll(false);
+      hideTimer = window.setTimeout(() => {
+        if (!menuOpen) root.removeAttribute('data-menu-shown');
+      }, still.matches ? 0 : 340);
+      if (returnFocus) menuBtn.focus();
+    }
+  };
+  menuBtn.addEventListener('click', () => setMenu(!menuOpen, false));
+  closeBtn.addEventListener('click', () => setMenu(false, true));
+  scrim.addEventListener('click', () => {
+    if (menuOpen) setMenu(false, true);
+    else closePanel(false);
+  });
+
+  // Focus stays inside the open drawer.
+  nav.addEventListener('keydown', (event) => {
+    if (event.key !== 'Tab' || !menuOpen || desk.matches) return;
+    const items = Array.from(nav.querySelectorAll('a[href], button, summary')).filter((el) =>
+      !el.closest('[inert]') && el.getAttribute('tabindex') !== '-1' && el.getClientRects().length > 0);
+    if (!items.length) return;
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    if (openDept) {
+      event.preventDefault();
+      closePanel(openedBy !== 'hover' || openDept.contains(document.activeElement));
+    }
+    else if (menuOpen) { event.preventDefault(); setMenu(false, true); }
+  });
+
+  nav.addEventListener('click', (event) => {
+    const link = event.target.closest('a[href]');
+    if (!link) return;
+    if (menuOpen) setMenu(false, false);
+    else closePanel(false);
+  });
+
+  const onBreakpoint = () => {
+    closePanel(false);
+    if (menuOpen) setMenu(false, false);
+    root.removeAttribute('data-menu-shown');
+  };
+  if (desk.addEventListener) desk.addEventListener('change', onBreakpoint);
+  else if (desk.addListener) desk.addListener(onBreakpoint);
+})();
+</script>
+</body>
+</html>

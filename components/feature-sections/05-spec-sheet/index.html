@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spec Sheet features for Ledge</title>
+<meta name="description" content="A tent on a canyon rim above five huge numbers that switch between metric and US units.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@500;700;800&amp;family=Saira:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+/* Hallmark · features · custom · component scope · signature: five figures as tall as a hand, worked out live from one set of measurements */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R4 V5 · weakest: R, five numbers in a row get small on phones; there they stack as full-width rows */
+:root {
+  --sz-bg: oklch(27% 0.065 32);
+  --sz-ink: oklch(85% 0.165 88);
+  --sz-line: oklch(45% 0.085 34);
+  --sz-white: oklch(98% 0.005 90);
+  --sz-shade: oklch(24% 0.09 255);
+  --sz-focus: var(--sz-ink);
+  --sz-font: "Saira", "Segoe UI", system-ui, sans-serif;
+  --sz-font-display: "Saira Extra Condensed", "Arial Narrow", sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body { background: var(--sz-bg); color: var(--sz-ink); font-family: var(--sz-font); -webkit-font-smoothing: antialiased; }
+
+.sz { box-sizing: border-box; min-height: min(100svh, 900px); background: var(--sz-bg); color: var(--sz-ink); font-family: var(--sz-font); font-size: 1.0625rem; line-height: 1.45; }
+.sz *, .sz *::before, .sz *::after { box-sizing: border-box; }
+.sz :where(h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote, fieldset, legend, pre) { margin: 0; padding: 0; border: 0; min-width: 0; }
+.sz :where(h1, h2, h3) { text-wrap: balance; }
+.sz :where(p, li) { text-wrap: pretty; }
+.sz [hidden] { display: none; }
+.sz :focus-visible { outline: 3px solid var(--sz-focus); outline-offset: 3px; }
+.sz :is(button, summary):active { translate: 0 1px; }
+.sz button:disabled { cursor: default; translate: none; }
+
+.sz { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+.sz > * { padding-inline: max(32px, calc((100vi - 1720px) / 2)); }
+.sz-photo { position: relative; display: flex; align-items: flex-start; justify-content: space-between; gap: 32px; min-height: 420px; padding-block: 32px; color: var(--sz-white); --sz-focus: var(--sz-white); }
+.sz-photo > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.sz-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, var(--sz-shade), transparent 88%); opacity: 0.86; }
+.sz-photo > :not(img) { position: relative; z-index: 1; }
+.sz-title { max-width: 13ch; font: 800 clamp(3.25rem, 1rem + 5.2vw, 7rem)/0.88 var(--sz-font-display); letter-spacing: -0.02em; overflow-wrap: break-word; }
+.sz-units { display: flex; flex: none; border: 2px solid var(--sz-white); background: var(--sz-shade); }
+.sz-unit { position: relative; }
+.sz-unit input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.sz-unit span { display: grid; place-items: center; min-width: 88px; min-height: 48px; padding: 0 16px; font-weight: 500; }
+.sz-unit input:hover + span { text-decoration: underline; text-underline-offset: 4px; }
+.sz-unit input:checked + span { background: var(--sz-white); color: var(--sz-bg); text-decoration: none; }
+.sz-unit input:focus-visible + span { outline: 3px solid var(--sz-white); outline-offset: 4px; }
+
+.sz-band { padding-block: 24px 16px; color: var(--sz-ink); }
+.sz-specs { display: grid; grid-template-columns: repeat(5, minmax(0, auto)); justify-content: space-between; }
+.sz-spec { min-width: 0; padding: 0 20px; border-left: 1px solid var(--sz-line); }
+.sz-spec:first-child { padding-left: 0; border-left: 0; }
+.sz-spec dt { font-weight: 500; }
+.sz-num { display: block; overflow: clip; height: 0.98em; font: 800 clamp(5rem, 1rem + 9.2vw, 11.5rem)/0.98 var(--sz-font-display); letter-spacing: -0.025em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sz-num > span { display: block; }
+.sz-num small { margin-left: 0.12em; font-size: 0.34em; font-weight: 700; letter-spacing: 0; }
+.sz-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; margin-top: 16px; font-size: 0.875rem; }
+.sz-foot a { color: inherit; }
+.sz-quiet { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.sz:not([data-js]) .sz-units { display: none; }
+
+@media (max-width: 899px) {
+  .sz > * { padding-inline: 20px; }
+  .sz-photo { flex-direction: column; min-height: min(118vw, 640px); padding-block: 28px 20px; }
+  .sz-photo > img { object-position: 74% 70% !important; }
+  .sz-title { font-size: clamp(3.25rem, 14.5vw, 6rem); }
+  .sz-units { margin-top: auto; }
+  .sz-specs { grid-template-columns: minmax(0, 1fr); }
+  .sz-spec { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; border-left: 0; border-top: 1px solid var(--sz-line); }
+  .sz-spec:first-child { border-top: 0; }
+  .sz-num { font-size: clamp(4rem, 18vw, 7rem); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sz-num[data-roll] > span { animation: sz-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i) * 60ms) backwards; }
+  @keyframes sz-in { from { transform: translateY(100%); } }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="sz" aria-labelledby="sz-title">
+    <div class="sz-photo">
+      <img src="https://images.unsplash.com/photo-1727640826445-1672a9c4da75?w=2400&amp;q=80&amp;auto=format&amp;fit=crop" alt="Small yellow tent on red earth at the rim of a canyon, under a deep blue sky" style="object-position:60% 78%" fetchpriority="high">
+      <h2 class="sz-title" id="sz-title">Small enough to forget. Big enough to sit up in.</h2>
+      <div class="sz-units" role="radiogroup" aria-label="Units">
+        <label class="sz-unit"><input type="radio" name="sz-unit" value="metric" checked><span>Metric</span></label>
+        <label class="sz-unit"><input type="radio" name="sz-unit" value="us"><span>US</span></label>
+      </div>
+    </div>
+    <div class="sz-band">
+      <dl class="sz-specs">
+        <div class="sz-spec"><dt>Weight</dt><dd class="sz-num" data-g="1240" style="--i:0"><span>1.24<small>kg</small></span></dd></div>
+        <div class="sz-spec"><dt>Packed length</dt><dd class="sz-num" data-cm="38" style="--i:1"><span>38<small>cm</small></span></dd></div>
+        <div class="sz-spec"><dt>Height inside</dt><dd class="sz-num" data-cm="102" style="--i:2"><span>102<small>cm</small></span></dd></div>
+        <div class="sz-spec"><dt>Floor length</dt><dd class="sz-num" data-cm="221" style="--i:3"><span>221<small>cm</small></span></dd></div>
+        <div class="sz-spec"><dt>Time to pitch</dt><dd class="sz-num"><span>4<small>min</small></span></dd></div>
+      </dl>
+      <div class="sz-foot"><p>Ledge One. Sample figures.</p><p>Photo on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a> by <a href="https://unsplash.com/@koreandirtbag?utm_source=component_library&amp;utm_medium=referral">Chaewool Kim</a>.</p></div>
+      <p class="sz-quiet" role="status" data-told></p>
+    </div>
+  </section>
+</main>
+<script>
+(() => {
+  const root = document.querySelector('.sz');
+  const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
+  root.dataset.js = '';
+
+  const nums = $$('.sz-num');
+  $('.sz-units').addEventListener('change', (e) => {
+    const us = e.target.value === 'us';
+    for (const n of nums) {
+      const { g, cm } = n.dataset;
+      if (!g && !cm) continue;
+      const [value, unit] = g ? (us ? [(g / 453.592).toFixed(1), 'lb'] : [(g / 1000).toFixed(2), 'kg']) : us ? [Math.round(cm / 2.54), 'in'] : [cm, 'cm'];
+      const line = document.createElement('span'), small = document.createElement('small');
+      small.textContent = unit;
+      line.append(value, small);
+      n.replaceChildren(line);
+      n.dataset.roll = '';
+    }
+    $('[data-told]').textContent = us ? 'Figures are now in pounds and inches.' : 'Figures are now in kilograms and centimetres.';
+  });
+
+  // Photos that drop on a shaky connection get two more tries.
+  const again = (img) => {
+    const n = Number(img.dataset.tries || 0);
+    if (n > 1) return;
+    img.dataset.tries = n + 1;
+    setTimeout(() => { img.src = img.src; }, 600 * (n + 1));
+  };
+  root.addEventListener('error', (e) => { if (e.target.tagName === 'IMG') again(e.target); }, true);
+  root.querySelectorAll('img').forEach((img) => { if (img.complete && !img.naturalWidth && img.src) again(img); });
+})();
+</script>
+</body>
+</html>

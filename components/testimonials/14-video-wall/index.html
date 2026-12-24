@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video Wall testimonials for Reel Kitchen</title>
+<meta name="description" content="A video testimonial wall for a fictional cooking class platform: colour-framed clips with initials and lengths that open a transcript dialog.">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · testimonials · custom · component scope · signature: a dark kitchen-cinema wall of real food photographs, each a clip with its opening words, opening onto a video slot and the full transcript */
+/* Hallmark · pre-emit critique: P4 H4 E5 S4 R4 V5 · weakest: S, a grid of tiles can feel like any media grid; uneven spans and one low, warm light across all six photos hold it together */
+:root {
+  --vw-night: oklch(18% 0.008 60);
+  --vw-panel: oklch(23% 0.01 60);
+  --vw-text: oklch(95% 0.012 80);
+  --vw-muted: oklch(76% 0.015 70);
+  --vw-line: oklch(38% 0.012 60);
+  --vw-ink: oklch(19% 0.01 60);
+  --vw-orange: oklch(72% 0.17 52);
+  --vw-scrim: oklch(12% 0.008 60 / 0.82);
+  --vw-font: "Outfit", "Segoe UI", system-ui, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--vw-night);
+  color: var(--vw-text);
+  font-family: var(--vw-font);
+  -webkit-font-smoothing: antialiased;
+}
+
+.vw {
+  padding: 80px 24px 96px;
+  background: var(--vw-night);
+  color: var(--vw-text);
+  font-family: var(--vw-font);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.vw *, .vw *::before, .vw *::after { box-sizing: border-box; }
+.vw :where(h2, h3) { margin: 0; text-wrap: balance; }
+.vw :where(p, blockquote, figure, ul) { margin: 0; }
+.vw :where(ul) { padding: 0; list-style: none; }
+.vw :where(button) { font: inherit; }
+.vw :focus-visible { outline: 3px solid var(--vw-orange); outline-offset: 3px; }
+
+.vw-wrap { max-width: 1240px; margin-inline: auto; }
+.vw-head {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: end;
+  gap: 16px 48px;
+  container-type: inline-size;
+}
+.vw-title {
+  max-width: 15ch;
+  font-size: min(clamp(2.25rem, 1.5rem + 2.6vw, 4rem), 12cqi);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+.vw-side { display: grid; gap: 12px; }
+.vw-lede { font-size: 1.125rem; }
+.vw-sample a { color: inherit; }
+.vw-sample { color: var(--vw-muted); font-size: 0.875rem; }
+
+/* The wall */
+.vw-wall {
+  margin-top: 48px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: minmax(232px, auto);
+  grid-auto-flow: dense;
+  gap: 16px;
+}
+.vw-wall > li { display: grid; min-width: 0; }
+.vw-wall > .is-feature { grid-column: span 2; grid-row: span 2; }
+.vw-wall > .is-tall { grid-row: span 2; }
+.vw-wall > .is-wide { grid-column: span 2; }
+
+.vw-tile {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 16px;
+  padding: 20px;
+  border-radius: 12px;
+  min-width: 0;
+  min-height: 264px;
+  overflow: hidden;
+  background: var(--vw-panel);
+}
+.vw-tile > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.vw-tile::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(to top, oklch(from var(--vw-night) l c h / 0.94), oklch(from var(--vw-night) l c h / 0.8) 45%, oklch(from var(--vw-night) l c h / 0) 85%); }
+.vw-tile > :not(img) { position: relative; z-index: 2; }
+
+.vw-top { display: flex; align-items: start; justify-content: flex-end; gap: 12px; }
+.vw-len {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--vw-night);
+  color: var(--vw-text);
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.vw-quote { align-self: end; }
+.vw-quote p { font-size: 1.1875rem; font-weight: 500; line-height: 1.3; text-wrap: pretty; }
+.vw-quote .vw-more { margin-top: 8px; font-size: 1rem; font-weight: 400; }
+.vw[data-js] .vw-tile .vw-more { display: none; }
+.is-feature .vw-quote p:first-child { max-width: 22ch; font-size: clamp(1.375rem, 1rem + 1.2vw, 2rem); line-height: 1.2; letter-spacing: -0.015em; }
+.vw-cap { display: grid; font-size: 0.9375rem; line-height: 1.35; }
+.vw-name { font-weight: 600; }
+
+/* Open control, only with scripting */
+.vw-open {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  flex: none;
+  border: 0;
+  border-radius: 50%;
+  background: var(--vw-night);
+  color: var(--vw-text);
+  cursor: pointer;
+}
+.vw-open svg { width: 18px; height: 18px; margin-left: 2px; transition: transform 200ms ease; }
+/* The open control stretches over the whole tile; it never takes a transform, so the stretch stays anchored to the tile. */
+.vw-open::after { content: ""; position: absolute; inset: 0; border-radius: 12px; }
+.vw-open:focus-visible { outline: none; }
+.vw-open:focus-visible::after { outline: 3px solid var(--vw-text); outline-offset: 3px; }
+.vw-open:hover { background: var(--vw-text); color: var(--vw-ink); }
+.vw-open:hover svg { transform: scale(1.15); }
+.vw-open:active svg { transform: scale(0.9); }
+.vw-open:disabled { background: var(--vw-line); color: var(--vw-muted); cursor: not-allowed; }
+.vw-meta { display: flex; align-items: center; gap: 8px; }
+.vw:not([data-js]) .vw-open { display: none; }
+
+/* Dialog */
+.vw-dialog {
+  width: min(1000px, 100% - 32px);
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  border: 1px solid var(--vw-line);
+  border-radius: 16px;
+  background: var(--vw-panel);
+  color: var(--vw-text);
+  font-family: var(--vw-font);
+  overscroll-behavior: contain;
+}
+.vw-dialog::backdrop { background: var(--vw-scrim); }
+.vw-dialog[open] { animation: vw-pop 260ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+.vw-dialog[open]::backdrop { animation: vw-fade 260ms ease; }
+@keyframes vw-pop { from { opacity: 0; transform: translateY(12px) scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes vw-fade { from { opacity: 0; } to { opacity: 1; } }
+
+.vw-d {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  grid-template-areas: "bar bar" "slot copy" "slot nav";
+  grid-template-rows: auto 1fr auto;
+  gap: 24px 32px;
+  padding: 24px;
+}
+.vw-d-bar { grid-area: bar; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.vw-d-count { color: var(--vw-muted); font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
+.vw-close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--vw-line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--vw-text);
+  cursor: pointer;
+}
+.vw-close svg { width: 18px; height: 18px; }
+.vw-close:hover { background: var(--vw-text); color: var(--vw-ink); }
+.vw-close:active { transform: scale(0.94); }
+
+.vw-slot {
+  grid-area: slot;
+  position: relative;
+  display: grid;
+  align-content: end;
+  gap: 4px;
+  aspect-ratio: 4 / 5;
+  padding: 16px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--vw-night);
+}
+.vw-slot > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.vw-slot-note {
+  position: relative;
+  justify-self: start;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: var(--vw-night);
+  color: var(--vw-text);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+.vw-slot-note strong { display: block; font-size: 1.0625rem; font-weight: 600; }
+
+.vw-copy { grid-area: copy; display: grid; gap: 16px; align-content: start; }
+.vw-d-title { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); font-weight: 600; line-height: 1.15; }
+.vw-d-label { color: var(--vw-muted); font-size: 0.9375rem; }
+.vw-d-figure { display: grid; gap: 16px; padding-top: 16px; border-top: 1px solid var(--vw-line); }
+.vw-d-figure .vw-quote p, .vw-d-figure .vw-quote .vw-more { font-size: clamp(1.1875rem, 1rem + 0.5vw, 1.4375rem); line-height: 1.45; }
+.vw-d-figure .vw-cap { color: var(--vw-muted); }
+.vw-d-figure .vw-name { color: var(--vw-text); }
+
+.vw-d-nav { grid-area: nav; display: flex; flex-wrap: wrap; gap: 8px; align-self: end; }
+.vw-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 20px;
+  border: 1px solid var(--vw-text);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--vw-text);
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.vw-step svg { width: 18px; height: 18px; }
+.vw-step:hover { background: var(--vw-orange); border-color: var(--vw-orange); color: var(--vw-ink); }
+.vw-step:active { transform: translateY(1px); }
+.vw-step:disabled, .vw-close:disabled { border-color: var(--vw-line); color: var(--vw-muted); cursor: not-allowed; }
+
+.vw-sr {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+@media (max-width: 959px) {
+  .vw-head { grid-template-columns: minmax(0, 1fr); }
+  .vw-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vw-d { grid-template-columns: minmax(0, 1fr); grid-template-areas: "bar" "slot" "copy" "nav"; grid-template-rows: none; }
+  .vw-slot { aspect-ratio: 16 / 9; }
+}
+@media (max-width: 599px) {
+  .vw { padding: 56px 16px 64px; }
+  .vw-wall { grid-template-columns: minmax(0, 1fr); grid-auto-rows: minmax(208px, auto); margin-top: 32px; }
+  .vw-wall > .is-feature, .vw-wall > .is-wide { grid-column: auto; }
+  .vw-wall > .is-feature, .vw-wall > .is-tall { grid-row: auto; }
+  .vw-dialog { width: calc(100% - 16px); max-height: calc(100dvh - 16px); }
+  .vw-d { padding: 16px; gap: 16px; }
+  .vw-slot { aspect-ratio: auto; min-height: 176px; padding: 16px; }
+  .vw-d-nav .vw-step { flex: 1; justify-content: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vw-open svg, .vw-open:hover svg, .vw-open:active svg { transition: none; transform: none; }
+  .vw-close:active, .vw-step:active { transform: none; }
+  .vw-dialog[open], .vw-dialog[open]::backdrop { animation: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="vw" aria-labelledby="vw-title">
+    <div class="vw-wrap">
+      <header class="vw-head">
+        <h2 class="vw-title" id="vw-title">First dinners, filmed in their own kitchens</h2>
+        <div class="vw-side">
+          <p class="vw-lede">Open a clip to hear about the class that changed their cooking.</p>
+          <p class="vw-sample">Sample clips for a fictional brand. Photos on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a> by <a href="https://unsplash.com/@vincentdoerig?utm_source=component_library&amp;utm_medium=referral">Vincent Dörig</a>, <a href="https://unsplash.com/@nilankakariyawasam?utm_source=component_library&amp;utm_medium=referral">Nilanka Kariyawasam</a>, <a href="https://unsplash.com/@uniqueton?utm_source=component_library&amp;utm_medium=referral">Anton</a>, <a href="https://unsplash.com/@filipp_roman_photography?utm_source=component_library&amp;utm_medium=referral">Filipp Romanovski</a>, <a href="https://unsplash.com/@sanketshah?utm_source=component_library&amp;utm_medium=referral">Sanket Shah</a> and <a href="https://unsplash.com/@jakubzerdzicki?utm_source=component_library&amp;utm_medium=referral">Jakub Żerdzicki</a>.</p>
+        </div>
+      </header>
+
+      <ul class="vw-wall">
+        <li class="is-feature">
+          <figure class="vw-tile" data-vw-length="1:12">
+            <img src="https://images.unsplash.com/photo-1642354571956-d77dfd9596bb?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Hands gathering fresh tagliatelle beside a pasta machine on a floury table" style="object-position: 50% 45%" draggable="false">
+            <div class="vw-top">
+              <div class="vw-meta">
+                <span class="vw-len"><span class="vw-sr">Sample clip length </span>1:12</span>
+                <button class="vw-open" type="button" aria-haspopup="dialog" aria-label="Open the clip and transcript from Dani Okafor">
+                  <svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 2.5v13L15 9Z"/></svg>
+                </button>
+              </div>
+            </div>
+            <blockquote class="vw-quote"><p>I’d never made pasta that didn’t come out of a box. On Sunday I fed my whole family.</p><p class="vw-more">Chef Ana had us feel the dough instead of timing it.</p></blockquote>
+            <figcaption class="vw-cap"><span class="vw-name">Dani Okafor</span><span>Night-shift nurse, St Brennan’s Hospital</span></figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure class="vw-tile" data-vw-length="0:48">
+            <img src="https://images.unsplash.com/photo-1655890193532-3f51318b23c0?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="Hands chopping onion, carrot and greens on a wooden board" style="object-position: 60% 55%" draggable="false">
+            <div class="vw-top">
+              <div class="vw-meta">
+                <span class="vw-len"><span class="vw-sr">Sample clip length </span>0:48</span>
+                <button class="vw-open" type="button" aria-haspopup="dialog" aria-label="Open the clip and transcript from Sam Whitlow">
+                  <svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 2.5v13L15 9Z"/></svg>
+                </button>
+              </div>
+            </div>
+            <blockquote class="vw-quote"><p>I can dice an onion without crying or bleeding now.</p><p class="vw-more">The knife skills class was forty minutes long, and my flatmates say it’s the biggest change in me all year.</p></blockquote>
+            <figcaption class="vw-cap"><span class="vw-name">Sam Whitlow</span><span>Junior accountant, Pell and Garner</span></figcaption>
+          </figure>
+        </li>
+        <li class="is-tall">
+          <figure class="vw-tile" data-vw-length="2:05">
+            <img src="https://images.unsplash.com/photo-1591374781716-ee4dd5616150?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="Round crusty loaf with a scored top in a black pot" draggable="false">
+            <div class="vw-top">
+              <div class="vw-meta">
+                <span class="vw-len"><span class="vw-sr">Sample clip length </span>2:05</span>
+                <button class="vw-open" type="button" aria-haspopup="dialog" aria-label="Open the clip and transcript from Ruth Abernathy">
+                  <svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 2.5v13L15 9Z"/></svg>
+                </button>
+              </div>
+            </div>
+            <blockquote class="vw-quote"><p>I paused the bread class eleven times and nobody sighed at me.</p><p class="vw-more">The loaf came out lopsided, and it was still the best thing I’ve ever baked.</p></blockquote>
+            <figcaption class="vw-cap"><span class="vw-name">Ruth Abernathy</span><span>Retired postwoman, Tweedside Sorting Office</span></figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure class="vw-tile" data-vw-length="0:54">
+            <img src="https://images.unsplash.com/photo-1710235951373-86fa84a05b39?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="Cherry tomatoes cooking in a black pan with a wooden spoon" style="object-position: 50% 45%" draggable="false">
+            <div class="vw-top">
+              <div class="vw-meta">
+                <span class="vw-len"><span class="vw-sr">Sample clip length </span>0:54</span>
+                <button class="vw-open" type="button" aria-haspopup="dialog" aria-label="Open the clip and transcript from Chloé Marchetti">
+                  <svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 2.5v13L15 9Z"/></svg>
+                </button>
+              </div>
+            </div>
+            <blockquote class="vw-quote"><p>It finally explained why my sauces kept splitting.</p><p class="vw-more">Too hot, too fast. Now they hold, and I’ve stopped buying them in a jar.</p></blockquote>
+            <figcaption class="vw-cap"><span class="vw-name">Chloé Marchetti</span><span>Florist, Petal and Stem</span></figcaption>
+          </figure>
+        </li>
+        <li class="is-wide">
+          <figure class="vw-tile" data-vw-length="1:30">
+            <img src="https://images.unsplash.com/photo-1596797038530-2c107229654b?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="Pan of curry topped with fresh coriander on a dark surface" style="object-position: 50% 45%" draggable="false">
+            <div class="vw-top">
+              <div class="vw-meta">
+                <span class="vw-len"><span class="vw-sr">Sample clip length </span>1:30</span>
+                <button class="vw-open" type="button" aria-haspopup="dialog" aria-label="Open the clip and transcript from Imran Qadir">
+                  <svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 2.5v13L15 9Z"/></svg>
+                </button>
+              </div>
+            </div>
+            <blockquote class="vw-quote"><p>Every Thursday my son in Toronto and I cook the curry class together.</p><p class="vw-more">Same pan, same spices, two kitchens, and finally a reason to call that isn’t bad news.</p></blockquote>
+            <figcaption class="vw-cap"><span class="vw-name">Imran Qadir</span><span>Bus driver, Northline Buses</span></figcaption>
+          </figure>
+        </li>
+        <li class="is-wide">
+          <figure class="vw-tile" data-vw-length="1:18">
+            <img src="https://images.unsplash.com/photo-1740506871748-e8dddf59524b?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="Crimped dumplings on a wooden board while hands fold more behind" style="object-position: 50% 60%" draggable="false">
+            <div class="vw-top">
+              <div class="vw-meta">
+                <span class="vw-len"><span class="vw-sr">Sample clip length </span>1:18</span>
+                <button class="vw-open" type="button" aria-haspopup="dialog" aria-label="Open the clip and transcript from Tunde Bakare">
+                  <svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 2.5v13L15 9Z"/></svg>
+                </button>
+              </div>
+            </div>
+            <blockquote class="vw-quote"><p>My daughter is eight, and she pleats dumplings neater than I do.</p><p class="vw-more">We did the class side by side. She has not let me forget it.</p></blockquote>
+            <figcaption class="vw-cap"><span class="vw-name">Tunde Bakare</span><span>Electrician, Bakare and Sons Electrical</span></figcaption>
+          </figure>
+        </li>
+      </ul>
+    </div>
+
+    <dialog class="vw-dialog" aria-labelledby="vw-d-title">
+      <div class="vw-d">
+        <div class="vw-d-bar">
+          <p class="vw-d-count" data-vw-count>Clip 1 of 6</p>
+          <button class="vw-close" type="button" aria-label="Close" data-vw-close>
+            <svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="m4 4 10 10M14 4 4 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+        <div class="vw-slot" data-vw-slot>
+          <img src="https://images.unsplash.com/photo-1642354571956-d77dfd9596bb?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="Hands gathering fresh tagliatelle beside a pasta machine on a floury table" style="object-position: 50% 45%" draggable="false">
+          <p class="vw-slot-note"><strong>Your customer’s video goes here</strong><span data-vw-len>1:12</span> sample clip</p>
+        </div>
+        <div class="vw-copy">
+          <h3 class="vw-d-title" id="vw-d-title" data-vw-title>Clip from Dani Okafor</h3>
+          <p class="vw-d-label">Full transcript</p>
+          <div class="vw-d-figure" data-vw-figure></div>
+        </div>
+        <div class="vw-d-nav">
+          <button class="vw-step" type="button" data-vw-step="-1">
+            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M16 10H4m5-5-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Previous clip</span>
+          </button>
+          <button class="vw-step" type="button" data-vw-step="1">
+            <span>Next clip</span>
+            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h12m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+        <p class="vw-sr" aria-live="polite" data-vw-live></p>
+      </div>
+    </dialog>
+  </section>
+</main>
+
+<script>
+(() => {
+  const root = document.querySelector('.vw');
+  if (!root) return;
+  const tiles = Array.from(root.querySelectorAll('.vw-tile'));
+  const dialog = root.querySelector('.vw-dialog');
+  if (!tiles.length || !dialog || typeof dialog.showModal !== 'function') return;
+
+  const d = {
+    count: dialog.querySelector('[data-vw-count]'),
+    slot: dialog.querySelector('[data-vw-slot]'),
+    len: dialog.querySelector('[data-vw-len]'),
+    title: dialog.querySelector('[data-vw-title]'),
+    figure: dialog.querySelector('[data-vw-figure]'),
+    live: dialog.querySelector('[data-vw-live]'),
+  };
+  let current = 0;
+
+  root.setAttribute('data-js', '');
+
+  const fill = (index, announce) => {
+    current = (index + tiles.length) % tiles.length;
+    const tile = tiles[current];
+    const name = tile.querySelector('.vw-name').textContent;
+    d.count.textContent = 'Clip ' + (current + 1) + ' of ' + tiles.length;
+    d.title.textContent = 'Clip from ' + name;
+    d.len.textContent = tile.dataset.vwLength + ' ';
+    d.slot.querySelector('img').replaceWith(tile.querySelector('img').cloneNode());
+    d.figure.replaceChildren(
+      tile.querySelector('.vw-quote').cloneNode(true),
+      tile.querySelector('.vw-cap').cloneNode(true)
+    );
+    if (announce) d.live.textContent = d.count.textContent + ': ' + name;
+  };
+
+  tiles.forEach((tile, i) => {
+    tile.querySelector('.vw-open').addEventListener('click', () => {
+      fill(i, false);
+      d.live.textContent = '';
+      dialog.showModal();
+    });
+  });
+
+  dialog.querySelectorAll('[data-vw-step]').forEach((btn) => {
+    btn.addEventListener('click', () => fill(current + Number(btn.dataset.vwStep), true));
+  });
+  dialog.querySelector('[data-vw-close]').addEventListener('click', () => dialog.close());
+
+  // A click on the backdrop lands on the dialog element itself.
+  dialog.addEventListener('click', (e) => {
+    if (e.target === dialog) dialog.close();
+  });
+  dialog.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); fill(current + 1, true); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); fill(current - 1, true); }
+  });
+  // Focus returns to the clip that was open last.
+  dialog.addEventListener('close', () => {
+    const btn = tiles[current].querySelector('.vw-open');
+    if (btn) btn.focus();
+  });
+})();
+</script>
+</body>
+</html>

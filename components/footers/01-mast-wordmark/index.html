@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mast Wordmark footer for Halden, an architecture studio</title>
+<meta name="description" content="A footer with a giant Halden wordmark cropped at its baseline that changes weight and width as each link is hovered or focused.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · footer · custom · component scope · genre: editorial · posture: restrained · signature: the Halden mast, cropped at its baseline, shifting weight and width as each link is touched */
+/* Hallmark · pre-emit critique: P4 H5 E4 S4 R5 V4 · weakest: S, a giant wordmark footer is common; each link now owns its own cut of the mast and a readout names the exact setting */
+:root {
+  --mw-page: oklch(97.5% 0.004 85);
+  --mw-paper: oklch(91.5% 0.008 80);
+  --mw-ink: oklch(25% 0.006 70);
+  --mw-ink-2: oklch(40% 0.007 70);
+  --mw-rule: oklch(76% 0.008 80);
+  --mw-font: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --mw-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; overflow-x: clip; }
+body {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--mw-page);
+  color: var(--mw-ink);
+  font-family: var(--mw-font);
+  -webkit-font-smoothing: antialiased;
+}
+.demo-page { width: 100%; max-width: 1360px; margin: 0 auto; padding: 64px 24px; }
+.demo-page p { margin: 0; color: var(--mw-ink-2); font-size: 1.375rem; line-height: 1.4; text-wrap: balance; }
+
+/* Footer */
+.mw {
+  margin-top: auto;
+  overflow: clip;
+  background: var(--mw-paper);
+  color: var(--mw-ink);
+  font-family: var(--mw-font);
+  font-variation-settings: "opsz" 16;
+  --mw-wght: 800;
+  --mw-wdth: 100;
+}
+.mw ::selection { background: var(--mw-ink); color: var(--mw-paper); }
+.mw-inner {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 80px 24px 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+}
+.mw-line {
+  margin: 0;
+  max-width: 30ch;
+  font-size: clamp(1.375rem, 1.1rem + 1vw, 2rem);
+  line-height: 1.2;
+  font-weight: 400;
+  font-variation-settings: "opsz" 32;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+.mw-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 24px;
+}
+.mw-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  color: var(--mw-ink);
+  text-decoration: none;
+  white-space: nowrap;
+  font-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.625rem);
+  font-weight: 500;
+  font-variation-settings: "opsz" 24;
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  transition: text-decoration-color 160ms var(--mw-ease);
+}
+.mw-link:hover { text-decoration-color: currentColor; }
+.mw-link:active { color: var(--mw-ink-2); }
+.mw-link:focus-visible,
+.mw-mail:focus-visible {
+  outline: 2px solid var(--mw-ink);
+  outline-offset: 4px;
+  border-radius: 2px;
+  transition: none;
+}
+.mw-meta {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--mw-rule);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.mw-addr { font-style: normal; color: var(--mw-ink); }
+.mw-mail {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--mw-ink);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  white-space: nowrap;
+  transition: text-decoration-color 160ms var(--mw-ease);
+}
+.mw-mail:hover { text-decoration-thickness: 2px; }
+.mw-mail:active { color: var(--mw-ink-2); }
+.mw-small { margin: 0; color: var(--mw-ink-2); font-size: 0.875rem; }
+.mw-readout { font-variant-numeric: tabular-nums; }
+
+/* The mast: one element, cropped by the footer's bottom edge */
+.mw-mast {
+  container-type: inline-size;
+  max-width: 1360px;
+  margin: 48px auto 0;
+  padding: 0 24px;
+  clip-path: inset(-100% 0 0 0);
+}
+.mw-word {
+  display: block;
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: break-word;
+  white-space: nowrap;
+  font-size: 27cqi;
+  line-height: 0.84;
+  letter-spacing: -0.035em;
+  font-weight: 800;
+  font-variation-settings: "wght" var(--mw-wght), "wdth" var(--mw-wdth), "opsz" 96;
+  transform: translateY(0.035em);
+  transition: font-variation-settings 700ms var(--mw-ease);
+  user-select: none;
+}
+@supports (text-box: trim-both cap alphabetic) {
+  .mw-word { line-height: 1; text-box: trim-both cap alphabetic; }
+}
+
+/* Each link owns a cut of the mast (CSS only, so it works without the script) */
+.mw:has(.mw-link[data-wght="800"][data-wdth="75"]:is(:hover, :focus-visible)) { --mw-wght: 800; --mw-wdth: 75; }
+.mw:has(.mw-link[data-wght="250"][data-wdth="100"]:is(:hover, :focus-visible)) { --mw-wght: 250; --mw-wdth: 100; }
+.mw:has(.mw-link[data-wght="200"][data-wdth="75"]:is(:hover, :focus-visible)) { --mw-wght: 200; --mw-wdth: 75; }
+.mw:has(.mw-link[data-wght="560"][data-wdth="86"]:is(:hover, :focus-visible)) { --mw-wght: 560; --mw-wdth: 86; }
+.mw:has(.mw-mail[data-wght="420"][data-wdth="75"]:is(:hover, :focus-visible)) { --mw-wght: 420; --mw-wdth: 75; }
+
+@media (min-width: 640px) {
+  .mw-inner { padding: 96px 40px 0; }
+  .mw-mast { padding: 0 40px; }
+  .mw-nav ul { grid-template-columns: repeat(4, max-content); gap: 0 40px; }
+  .mw-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 40px; }
+}
+@media (min-width: 1024px) {
+  .mw-inner {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 64px 32px;
+    padding: 128px 48px 0;
+  }
+  .mw-mast { padding: 0 48px; margin-top: 64px; }
+  .mw-line { grid-column: 1 / span 5; }
+  .mw-nav { grid-column: 7 / -1; align-self: end; }
+  .mw-nav ul { justify-content: space-between; gap: 0 24px; }
+  .mw-meta { grid-column: 1 / -1; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 32px; }
+  .mw-addr { grid-column: 1 / span 3; }
+  .mw-contact { grid-column: 4 / span 3; }
+  .mw-legal { grid-column: 7 / span 3; }
+  .mw-readout { grid-column: 10 / -1; text-align: right; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mw-word, .mw-link, .mw-mail { transition: none; }
+}
+</style>
+</head>
+<body>
+<!-- sample page: start. It stands in for your own page; delete it, and the .demo-page rules in the CSS. -->
+<main class="demo-page">
+  <p>New work goes up here when it is finished, and not before.</p>
+</main>
+<!-- sample page: end -->
+
+<footer class="mw">
+  <div class="mw-inner">
+    <p class="mw-line">Houses, schools and small public rooms, drawn in Aarhus since 2009.</p>
+    <nav class="mw-nav" aria-label="Footer">
+      <ul>
+        <li><a class="mw-link" href="#work" data-wght="800" data-wdth="75">Work</a></li>
+        <li><a class="mw-link" href="#studio" data-wght="250" data-wdth="100">Studio</a></li>
+        <li><a class="mw-link" href="#journal" data-wght="200" data-wdth="75">Journal</a></li>
+        <li><a class="mw-link" href="#contact" data-wght="560" data-wdth="86">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="mw-meta">
+      <address class="mw-addr">Mejlgade 41, second floor<br>8000 Aarhus C, Denmark</address>
+      <p class="mw-small mw-contact"><a class="mw-mail" href="mailto:studio@halden.example" data-wght="420" data-wdth="75">studio@halden.example</a></p>
+      <p class="mw-small mw-legal">© 2026 Halden Arkitekter</p>
+      <p class="mw-small mw-readout" aria-hidden="true">Mast at weight <span data-out="wght">800</span>, width <span data-out="wdth">100</span></p>
+    </div>
+  </div>
+  <div class="mw-mast" aria-hidden="true"><span class="mw-word">Halden</span></div>
+</footer>
+
+<script>
+(() => {
+  const root = document.querySelector('.mw');
+  if (!root) return;
+  const mast = root.querySelector('.mw-mast');
+  const word = root.querySelector('.mw-word');
+  const outW = root.querySelector('[data-out="wght"]');
+  const outD = root.querySelector('[data-out="wdth"]');
+  const idle = { wght: '800', wdth: '100' };
+
+  // Readout follows whichever link is hovered or focused.
+  const show = (el) => {
+    const src = el && el.dataset && el.dataset.wght ? el.dataset : idle;
+    outW.textContent = src.wght;
+    outD.textContent = src.wdth;
+  };
+  const targets = root.querySelectorAll('[data-wght]');
+  targets.forEach((el) => {
+    el.addEventListener('pointerenter', () => show(el));
+    el.addEventListener('pointerleave', () => show(document.activeElement && document.activeElement.closest && document.activeElement.closest('.mw [data-wght]')));
+    el.addEventListener('focus', () => { if (el.matches(':focus-visible')) show(el); });
+    el.addEventListener('blur', () => show(null));
+  });
+
+  // Fit the mast to the container width at its idle setting.
+  const probe = word.cloneNode(true);
+  probe.removeAttribute('class');
+  probe.className = 'mw-word';
+  Object.assign(probe.style, { position: 'absolute', visibility: 'hidden', left: '0', top: '0', fontSize: '100px', transition: 'none' });
+  probe.style.setProperty('--mw-wght', idle.wght);
+  probe.style.setProperty('--mw-wdth', idle.wdth);
+  mast.style.position = 'relative';
+  mast.appendChild(probe);
+  const fit = () => {
+    const styles = getComputedStyle(mast);
+    const avail = mast.clientWidth - parseFloat(styles.paddingLeft) - parseFloat(styles.paddingRight);
+    const w = probe.getBoundingClientRect().width;
+    if (w > 0 && avail > 0) word.style.fontSize = (avail / w * 100 * 0.995).toFixed(2) + 'px';
+  };
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  fit();
+  if ('ResizeObserver' in window) new ResizeObserver(fit).observe(mast);
+})();
+</script>
+</body>
+</html>

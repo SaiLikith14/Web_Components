@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time Dial call to action for Fernway</title>
+<meta name="description" content="Drag the day under a needle and the headline becomes the time you want to be called.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Besley:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+/* Hallmark · call to action · custom · component scope · signature: the headline is the setting: "Call me tomorrow at 10.30" */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: E, dragging is not obvious; the ruler runs off both sides and the hint says so */
+/* Hallmark · waive 26b · Fern calls you, so there is nothing to wait on hold for · the call always has a time, so the button that asks for it can always be pressed */
+:root {
+  --ti-bg: oklch(94% 0.03 128);
+  --ti-ink: oklch(25% 0.05 150);
+  --ti-soft: oklch(43% 0.05 150);
+  --ti-leaf: oklch(84% 0.13 128);
+  --ti-paper: oklch(98.5% 0.012 128);
+  --ti-err: oklch(45% 0.16 28);
+  --ti-focus: var(--ti-ink);
+  --ti-font: "Besley", Georgia, serif;
+  --ti-step: 22px;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body { background: var(--ti-bg); color: var(--ti-ink); font-family: var(--ti-font); -webkit-font-smoothing: antialiased; }
+
+.ti { box-sizing: border-box; min-height: min(100svh, 860px); background: var(--ti-bg); color: var(--ti-ink); font-family: var(--ti-font); font-size: 1.0625rem; line-height: 1.45; }
+.ti *, .ti *::before, .ti *::after { box-sizing: border-box; }
+.ti :where(h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote, fieldset, legend, pre) { margin: 0; padding: 0; border: 0; min-width: 0; }
+.ti :where(h1, h2, h3) { text-wrap: balance; }
+.ti :where(p, li) { text-wrap: pretty; }
+.ti [hidden] { display: none; }
+.ti :focus-visible { outline: 3px solid var(--ti-focus); outline-offset: 3px; }
+
+.ti { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+.ti-side { display: flex; flex-direction: column; justify-content: space-between; gap: 28px; padding: 48px 0 32px; min-width: 0; }
+.ti-side > :not(.ti-ruler) { margin-inline: max(40px, calc((100vi - 1560px) / 2)) 40px; }
+.ti-title { max-width: 11ch; font-size: clamp(2.75rem, 1.2rem + 5vw, 5.75rem); font-weight: 500; line-height: 0.98; letter-spacing: -0.04em; overflow-wrap: break-word; }
+.ti-title span { white-space: nowrap; }
+.ti-line { margin-top: 20px; font-size: 1.25rem; }
+.ti-days { display: flex; flex-wrap: wrap; gap: 8px; }
+.ti-days label { position: relative; display: grid; place-items: center; min-height: 48px; padding: 0 20px; border-radius: 24px; background: var(--ti-paper); font-weight: 500; cursor: pointer; }
+.ti-days label:hover, .ti-days label:has(:checked) { background: var(--ti-leaf); }
+.ti-days input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.ti-days label:has(:focus-visible) { outline: 3px solid var(--ti-focus); outline-offset: 3px; }
+
+.ti-ruler { position: relative; height: 104px; overflow: clip; border-block: 2px solid var(--ti-ink); }
+.ti-strip { position: absolute; inset: 0 auto 0 50%; display: flex; transition: transform 180ms ease-out; }
+.ti-ruler[data-drag] .ti-strip { transition: none; }
+.ti-tick { position: relative; flex: none; width: var(--ti-step); }
+.ti-tick::before { content: ""; position: absolute; left: -1px; top: 0; width: 2px; height: 18px; background: var(--ti-soft); }
+.ti-tick:nth-child(4n + 3)::before { height: 30px; }
+.ti-tick:nth-child(4n + 1)::before { height: 48px; background: var(--ti-ink); }
+.ti-tick b { position: absolute; left: 0; bottom: 12px; font-weight: 500; white-space: nowrap; transform: translateX(-50%); }
+.ti-needle { position: absolute; left: calc(50% - 3px); top: 0; width: 6px; height: 60px; border-radius: 0 0 3px 3px; background: var(--ti-err); }
+.ti-range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: grab; touch-action: pan-y; }
+.ti-ruler[data-drag] .ti-range { cursor: grabbing; }
+.ti-ruler:has(:focus-visible) { outline: 3px solid var(--ti-focus); outline-offset: -5px; }
+.ti:not([data-js]) .ti-range { opacity: 1; }
+
+.ti-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; align-items: end; max-width: 620px; }
+.ti-form label { grid-column: 1 / -1; font-weight: 500; }
+.ti-form input { width: 100%; min-height: 60px; padding: 0 16px; border: 2px solid var(--ti-ink); border-radius: 12px; background: var(--ti-paper); color: inherit; font: 500 1.125rem/1 var(--ti-font); }
+.ti-form input[aria-invalid] { border-color: var(--ti-err); }
+.ti-go { min-height: 60px; padding: 0 24px; border: 0; border-radius: 12px; background: var(--ti-ink); color: var(--ti-paper); font: 600 1.125rem/1 var(--ti-font); white-space: nowrap; cursor: pointer; }
+.ti-go:hover { background: var(--ti-soft); }
+.ti-go:active { transform: translateY(1px); }
+.ti-say { grid-column: 1 / -1; min-height: 24px; color: var(--ti-soft); }
+.ti-say[data-bad] { color: var(--ti-err); font-weight: 500; }
+
+.ti-photo { position: relative; min-height: 100%; background: var(--ti-soft); }
+.ti-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ti-photo figcaption { position: absolute; right: 0; bottom: 0; padding: 4px 12px; background: var(--ti-bg); font-size: 0.875rem; }
+.ti-photo a { display: inline-block; padding-block: 4px; color: inherit; }
+
+@media (max-width: 899px) {
+  .ti { grid-template-columns: minmax(0, 1fr); --ti-step: 18px; }
+  .ti-photo { order: -1; min-height: 220px; }
+  .ti-side { gap: 24px; padding: 28px 0 24px; }
+  .ti-side > :not(.ti-ruler) { margin-inline: 20px; }
+  .ti-title { font-size: clamp(2.5rem, 12.5vw, 4.5rem); }
+  .ti-line { margin-top: 12px; font-size: 1.125rem; }
+}
+@media (max-width: 559px) {
+  .ti-form { grid-template-columns: minmax(0, 1fr); }
+  .ti-days label { flex: 1; padding: 0 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ti-strip { transition: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="ti" aria-labelledby="ti-title">
+    <div class="ti-side">
+      <div>
+        <h2 class="ti-title" id="ti-title">Call me <span data-day>tomorrow</span> <span>at <span data-time>10.30</span>.</span></h2>
+        <p class="ti-line">Fern calls you, so there is nothing to wait on hold for.</p>
+      </div>
+      <fieldset class="ti-days" data-days aria-label="Day of the call"></fieldset>
+      <div class="ti-ruler" data-ruler>
+        <div class="ti-strip" data-strip aria-hidden="true"></div>
+        <span class="ti-needle" aria-hidden="true"></span>
+        <input class="ti-range" type="range" min="0" max="40" value="10" aria-label="Time of the call" data-range>
+      </div>
+      <form class="ti-form" novalidate data-form>
+        <label for="ti-phone">Your phone number</label>
+        <input id="ti-phone" type="tel" autocomplete="tel" aria-describedby="ti-say" data-phone>
+        <button class="ti-go" type="submit" data-primary>Ask Fern to call at <span data-time>10.30</span></button>
+        <p class="ti-say" id="ti-say" role="status" data-say>Drag the day until the needle sits on your time.</p>
+      </form>
+    </div>
+    <figure class="ti-photo">
+      <img src="https://images.unsplash.com/photo-1777297821463-ae53073f2740?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="A gravel path running under a leafy arch in a walled garden" style="object-position:50% 40%">
+      <figcaption>Photo by <a href="https://unsplash.com/@tanyabarrow?utm_source=component_library&amp;utm_medium=referral">T</a> on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a></figcaption>
+    </figure>
+  </section>
+</main>
+<script>
+(() => {
+  const root = document.querySelector('.ti');
+  const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
+  root.dataset.js = '';
+
+  const START = 8; // The ruler begins at 8am and moves in quarter hours.
+  const range = $('[data-range]'), ruler = $('[data-ruler]'), strip = $('[data-strip]'), phone = $('[data-phone]'), say = $('[data-say]');
+  const clock = (i) => {
+    const m = START * 60 + i * 15, h = Math.floor(m / 60);
+    return `${h > 12 ? h - 12 : h}.${String(m % 60).padStart(2, '0')}`;
+  };
+  const part = (i) => (START * 60 + i * 15 < 720 ? 'in the morning' : 'in the afternoon');
+
+  // The next three working days, counted from today.
+  const days = [], d = new Date();
+  while (days.length < 3) {
+    d.setDate(d.getDate() + 1);
+    if (d.getDay() % 6) days.push((d - new Date()) / 864e5 < 1.1 ? 'tomorrow' : 'on ' + d.toLocaleDateString('en-US', { weekday: 'long' }));
+  }
+  $('[data-days]').innerHTML = days.map((x, i) => {
+    const name = x.replace('on ', '');
+    return `<label><input type="radio" name="ti-day" value="${x}"${i ? '' : ' checked'}>${name[0].toUpperCase() + name.slice(1)}</label>`;
+  }).join('');
+  strip.innerHTML = Array.from({ length: 41 }, (_, i) => `<span class="ti-tick">${i % 4 ? '' : `<b>${clock(i).split('.')[0]}${i < 16 ? 'am' : 'pm'}</b>`}</span>`).join('');
+
+  const step = () => strip.firstChild.offsetWidth;
+  const place = (x) => { strip.style.transform = `translateX(${x}px)`; };
+  function write() {
+    const i = Number(range.value);
+    range.setAttribute('aria-valuetext', `${clock(i)} ${part(i)}`);
+    $$('[data-time]').forEach((t) => { t.textContent = clock(i); });
+    $('[data-day]').textContent = $('[name="ti-day"]:checked').value;
+  }
+  const settle = () => { write(); place(-range.value * step()); };
+
+  let from = null;
+  ruler.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    range.focus({ focusVisible: false });
+    from = { x: e.clientX, v: Number(range.value) };
+    ruler.setPointerCapture(e.pointerId);
+    ruler.dataset.drag = '';
+  });
+  ruler.addEventListener('pointermove', (e) => {
+    if (!from) return;
+    const at = Math.max(0, Math.min(40, from.v - (e.clientX - from.x) / step()));
+    range.value = Math.round(at);
+    write();
+    place(-at * step());
+  });
+  const drop = () => { if (!from) return; from = null; delete ruler.dataset.drag; settle(); };
+  ruler.addEventListener('pointerup', drop);
+  ruler.addEventListener('pointercancel', drop);
+  range.addEventListener('input', settle);
+  $('[data-days]').addEventListener('change', write);
+  addEventListener('resize', settle);
+
+  $('[data-form]').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const ok = phone.value.replace(/\D/g, '').length > 5;
+    phone.toggleAttribute('aria-invalid', !ok);
+    if (!ok) phone.setAttribute('aria-invalid', 'true');
+    say.toggleAttribute('data-bad', !ok);
+    say.textContent = ok ? `Fern will call ${$('[data-day]').textContent} at ${clock(range.value)}. Demo: nothing was sent.` : 'Add a phone number so Fern can reach you.';
+    if (!ok) phone.focus();
+  });
+  settle();
+
+  // Photos that drop on a shaky connection get two more tries.
+  const again = (img) => {
+    const n = Number(img.dataset.tries || 0);
+    if (n > 1) return;
+    img.dataset.tries = n + 1;
+    setTimeout(() => { img.src = img.src; }, 600 * (n + 1));
+  };
+  root.addEventListener('error', (e) => { if (e.target.tagName === 'IMG') again(e.target); }, true);
+  root.querySelectorAll('img').forEach((img) => { if (img.complete && !img.naturalWidth && img.src) again(img); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cart Drawer navbar for Grain bakery</title>
+<meta name="description" content="A two-tier bakery shop header under a scalloped awning edge, with search, a bag count that pops when you add something, and a right-side bag drawer with quantity steppers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400..800&family=Young+Serif&display=swap" rel="stylesheet">
+<noscript><style>.cd .cd-menu-btn, .cd .cd-bag, .demo-page .cd-add { display: none; }</style></noscript>
+<style>
+/* Hallmark · navbar · custom · component scope · nav: two-tier shop header (wordmark, search and bag over a link row) with a scalloped awning edge and a right-side bag drawer · footer: none · signature: the header hangs a scalloped paper edge like a bakery awning, and the bag count pops each time a loaf goes in */
+/* Hallmark · pre-emit critique: P4 H4 E5 S4 R5 V4 · weakest: S, a shop header is familiar furniture; the awning edge, the serif wordmark with a scored loaf, and a drawer that really adds, steps and totals make it Grain's own */
+:root {
+  --cd-flour: oklch(98.4% 0.007 85);
+  --cd-band: oklch(94.6% 0.02 78);
+  --cd-ink: oklch(27% 0.045 50);
+  --cd-crust: oklch(44% 0.085 55);
+  --cd-muted: oklch(47% 0.035 55);
+  --cd-rule: oklch(85% 0.03 70);
+  --cd-berry: oklch(49% 0.17 8);
+  --cd-berry-deep: oklch(41% 0.15 8);
+  --cd-on-berry: oklch(98.5% 0.006 85);
+  --cd-scrim: oklch(25% 0.04 50 / 0.45);
+  --cd-shadow: oklch(27% 0.045 50 / 0.18);
+  --cd-font-display: "Young Serif", Georgia, "Times New Roman", serif;
+  --cd-font: "Nunito Sans", "Segoe UI", "Helvetica Neue", sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--cd-flour);
+  color: var(--cd-muted);
+  font-family: var(--cd-font);
+  -webkit-font-smoothing: antialiased;
+}
+
+.cd-add {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1.5px solid var(--cd-ink);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--cd-ink);
+  font: inherit;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.cd-add:hover { background: var(--cd-ink); color: var(--cd-flour); }
+.cd-add:active { transform: translateY(1px); }
+.cd-add:focus-visible { outline: 2px solid var(--cd-berry); outline-offset: 2px; }
+.cd-add:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.cd-sr {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* Navbar */
+.cd {
+  position: relative;
+  z-index: 10;
+  background: var(--cd-band);
+  color: var(--cd-ink);
+  font-family: var(--cd-font);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+.cd::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 10px;
+  background: radial-gradient(circle at 10px 0, var(--cd-band) 9.5px, transparent 10px) 0 0 / 20px 10px repeat-x;
+  pointer-events: none;
+}
+.cd *, .cd *::before, .cd *::after { box-sizing: border-box; }
+.cd :where(ul, p) { margin: 0; padding: 0; list-style: none; }
+.cd :where(a) { color: inherit; text-decoration: none; }
+.cd a:focus-visible,
+.cd button:focus-visible,
+.cd input:focus-visible {
+  outline: 2px solid var(--cd-berry);
+  outline-offset: 2px;
+}
+
+.cd-skip {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 8px;
+  background: var(--cd-ink);
+  color: var(--cd-flour);
+  font-weight: 700;
+  white-space: nowrap;
+  transform: translateY(-200%);
+}
+.cd .cd-skip:focus-visible { transform: none; }
+
+.cd-bar {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: 8px 12px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.cd-mark {
+  grid-column: 2;
+  justify-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  font-family: var(--cd-font-display);
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--cd-crust);
+  white-space: nowrap;
+}
+.cd-mark svg { width: 34px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+
+.cd-menu-btn,
+.cd-bag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1.5px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--cd-ink);
+  font: inherit;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.cd-menu-btn { grid-column: 1; grid-row: 1; }
+.cd-bag { grid-column: 3; grid-row: 1; justify-self: end; border-color: var(--cd-ink); padding: 0 8px 0 16px; }
+.cd-menu-btn:hover { border-color: var(--cd-rule); }
+.cd-bag:hover { background: var(--cd-ink); color: var(--cd-flour); }
+.cd-menu-btn:active, .cd-bag:active { transform: translateY(1px); }
+.cd-menu-btn:disabled, .cd-bag:disabled { opacity: 0.5; cursor: not-allowed; }
+.cd-menu-btn svg, .cd-bag svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.cd-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--cd-berry);
+  color: var(--cd-on-berry);
+  font-size: 0.875rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.cd-count.is-pop { animation: cd-pop 420ms cubic-bezier(0.3, 1.6, 0.5, 1); }
+@keyframes cd-pop { 0% { transform: scale(1); } 35% { transform: scale(1.45); } 100% { transform: scale(1); } }
+
+/* Menu: search, links and hours; a panel on phones, spread across the bar on wide screens */
+.cd-menu {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 16px;
+  padding: 8px 4px 16px;
+}
+.cd[data-js] .cd-menu:not(.is-open) { display: none; }
+
+.cd-search { position: relative; display: flex; align-items: center; min-width: 0; }
+.cd-search input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 48px 0 16px;
+  border: 1.5px solid var(--cd-rule);
+  border-radius: 999px;
+  background: var(--cd-flour);
+  color: var(--cd-ink);
+  font: inherit;
+}
+.cd-search input::placeholder { color: var(--cd-muted); }
+.cd-search input:hover { border-color: var(--cd-crust); }
+.cd-search input:disabled { opacity: 0.5; cursor: not-allowed; }
+.cd-search button {
+  position: absolute;
+  right: 0;
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--cd-ink);
+  cursor: pointer;
+}
+.cd-search button:hover { color: var(--cd-berry); }
+.cd-search button:disabled { opacity: 0.5; cursor: not-allowed; }
+.cd-search svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; }
+
+.cd-links { display: grid; }
+.cd-links a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 4px;
+  border-bottom: 1px solid var(--cd-rule);
+  font-family: var(--cd-font-display);
+  font-size: 1.5rem;
+  white-space: nowrap;
+}
+.cd-links a:hover { color: var(--cd-berry); }
+.cd-links a[aria-current="page"] { color: var(--cd-berry); }
+.cd-hours { color: var(--cd-muted); font-size: 0.9375rem; }
+
+.cd-toast {
+  position: absolute;
+  top: calc(100% + 20px);
+  right: 16px;
+  max-width: calc(100% - 32px);
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--cd-ink);
+  color: var(--cd-flour);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  box-shadow: 0 8px 20px var(--cd-shadow);
+  pointer-events: none;
+}
+.cd-toast:empty { display: none; }
+.cd[data-js] .cd-toast { opacity: 0; transform: translateY(-8px); transition: opacity 200ms ease-out, transform 260ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+.cd[data-js] .cd-toast.is-shown { opacity: 1; transform: none; }
+
+/* Drawer */
+.cd-drawer {
+  inset: 0 0 0 auto;
+  width: min(440px, 100%);
+  max-width: 100%;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--cd-flour);
+  color: var(--cd-ink);
+  box-shadow: -12px 0 24px var(--cd-shadow);
+  transform: translateX(100%);
+  transition: transform 380ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+.cd-drawer.is-open { transform: none; }
+.cd-drawer::backdrop { background: var(--cd-scrim); opacity: 0; transition: opacity 300ms ease-out; }
+.cd-drawer.is-open::backdrop { opacity: 1; }
+.cd-sheet {
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+.cd-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 16px 16px 24px;
+  border-bottom: 1px solid var(--cd-rule);
+}
+.cd-sheet-head h2 { margin: 0; font-family: var(--cd-font-display); font-size: 1.75rem; font-weight: 400; text-wrap: balance; }
+.cd-close {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1.5px solid var(--cd-rule);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--cd-ink);
+  font: inherit;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.cd-close:hover { border-color: var(--cd-ink); }
+.cd-close:active { transform: translateY(1px); }
+.cd-close:disabled { opacity: 0.5; cursor: not-allowed; }
+.cd-items { overflow-y: auto; padding: 8px 24px; }
+.cd-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--cd-rule);
+}
+.cd-item h3 { margin: 0; font-size: 1.0625rem; font-weight: 700; }
+.cd-item-each { margin: 0; color: var(--cd-muted); font-size: 0.9375rem; }
+.cd-line { grid-column: 2; grid-row: 1; justify-self: end; font-weight: 700; font-variant-numeric: tabular-nums; }
+.cd-step {
+  grid-column: 1 / -1;
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  border: 1.5px solid var(--cd-rule);
+  border-radius: 999px;
+}
+.cd-step button {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--cd-ink);
+  cursor: pointer;
+}
+.cd-step button:hover { color: var(--cd-berry); }
+.cd-step button:active { transform: scale(0.92); }
+.cd-step button:disabled { opacity: 0.5; cursor: not-allowed; }
+.cd-step svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.cd-qty { min-width: 32px; text-align: center; font-weight: 800; font-variant-numeric: tabular-nums; }
+.cd-empty { margin: 0; padding: 32px 0; color: var(--cd-muted); }
+.cd-sheet-foot { display: grid; gap: 12px; padding: 16px 24px 24px; border-top: 1px solid var(--cd-rule); background: var(--cd-band); }
+.cd-sub { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; font-size: 1.125rem; font-weight: 700; }
+.cd-sub span:first-child { font-weight: 600; }
+.cd-checkout {
+  min-height: 52px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--cd-berry);
+  color: var(--cd-on-berry);
+  font: inherit;
+  font-size: 1.0625rem;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.cd-checkout:hover { background: var(--cd-berry-deep); }
+.cd-checkout:disabled { opacity: 0.5; cursor: not-allowed; }
+.cd-demo-note { margin: 0; color: var(--cd-muted); font-size: 0.9375rem; }
+
+@media (min-width: 600px) {
+  .cd-bar { padding: 8px 24px; }
+
+}
+
+/* Wide: two tiers, the menu spreads into the bar */
+@media (min-width: 860px) {
+  .cd-bar {
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 340px) auto;
+    grid-template-areas:
+      "mark search bag"
+      "nav nav hours";
+    column-gap: 24px;
+    row-gap: 0;
+    padding: 12px 32px 0;
+  }
+  .cd-menu-btn { display: none; }
+  .cd-mark { grid-area: mark; justify-self: start; font-size: 2.5rem; }
+  .cd-mark svg { width: 40px; height: 28px; }
+  .cd-bag { grid-area: bag; }
+  .cd-menu,
+  .cd[data-js] .cd-menu:not(.is-open) { display: contents; }
+  .cd-search { grid-area: search; }
+  .cd-links-nav {
+    grid-area: nav;
+    align-self: stretch;
+    margin-top: 12px;
+    border-top: 1px solid var(--cd-rule);
+  }
+  .cd-links { display: flex; gap: 32px; }
+  .cd-links a {
+    position: relative;
+    min-height: 52px;
+    padding: 0;
+    border: 0;
+    font-family: var(--cd-font);
+    font-size: 1rem;
+    font-weight: 700;
+  }
+  .cd-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 12px;
+    height: 2px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform 220ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .cd-links a:hover::after,
+  .cd-links a[aria-current="page"]::after { transform: scaleX(1); }
+  .cd-hours {
+    grid-area: hours;
+    justify-self: end;
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    margin-top: 12px;
+    border-top: 1px solid var(--cd-rule);
+    white-space: nowrap;
+  }
+  .cd-toast { right: 32px; }
+}
+
+@media (max-width: 599.98px) {
+  .cd-drawer { width: 100%; }
+  .cd-bag-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .cd-bag { padding: 0 8px 0 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cd-drawer, .cd-drawer::backdrop, .cd[data-js] .cd-toast, .cd-links a::after { transition: none; }
+  .cd-count.is-pop { animation: none; }
+  .cd-add:active, .cd-menu-btn:active, .cd-bag:active, .cd-close:active, .cd-step button:active { transform: none; }
+}
+
+/* sample page: start. It stands in for your own page; delete up to "sample page: end". */
+.demo-page { width: 100%; box-sizing: border-box; }
+.demo-page *, .demo-page *::after { box-sizing: border-box; }
+.demo-page:focus { outline: none; }
+.demo-page :where(h1, h2, p, ul, figure, table) { margin: 0; padding: 0; list-style: none; min-width: 0; }
+.demo-page :where(h1, h2) { overflow-wrap: break-word; text-wrap: balance; }
+.demo-page :where(img) { display: block; width: 100%; object-fit: cover; }
+.demo-page :where(a) { color: inherit; text-underline-offset: 4px; }
+.demo-page :where(a, button, [tabindex="0"]):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.demo-page { max-width: 1200px; margin-inline: auto; padding: 48px 16px 80px; }
+@media (min-width: 768px) { .demo-page { padding: 64px 32px 96px; } }
+.demo-page h1 { color: var(--cd-ink); font-family: var(--cd-font-display); font-size: clamp(2.5rem, 1.4rem + 4.4vw, 4.75rem); font-weight: 400; line-height: 1; letter-spacing: -0.02em; }
+.demo-goods { display: grid; gap: 40px 24px; margin-top: 32px; }
+.demo-goods li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 16px; color: var(--cd-ink); }
+.demo-goods img { grid-column: 1 / -1; aspect-ratio: 4 / 5; margin-bottom: 16px; border-radius: 8px; }
+.demo-goods h2 { font-family: var(--cd-font-display); font-size: 1.375rem; font-weight: 400; line-height: 1.2; }
+.demo-goods li p { grid-column: 1; color: var(--cd-muted); font-size: 1.0625rem; }
+.demo-goods .cd-add { grid-row: 2 / span 2; }
+@media (min-width: 768px) {
+  .demo-goods { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 40px; }
+}
+.demo-credit { margin-top: 48px; font-size: 0.9375rem; line-height: 1.6; }
+/* sample page: end */
+</style>
+</head>
+<body>
+<header class="cd">
+  <a class="cd-skip" href="#main">Skip to content</a>
+  <div class="cd-bar">
+    <button class="cd-menu-btn" type="button" aria-expanded="false" aria-controls="cd-menu">
+      <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 6h14M3 10h14M3 14h9"/></svg>
+      <span>Menu</span>
+    </button>
+
+    <a class="cd-mark" href="#main" aria-label="Grain, home">
+      <svg viewBox="0 0 40 28" aria-hidden="true" focusable="false"><path d="M4 18c0-7 7-13 16-13s16 6 16 13c0 3-3 5-6 5H10c-3 0-6-2-6-5Z"/><path d="M13 16l4-6M19 17l4-7M25 16l4-6"/></svg>
+      <span>Grain</span>
+    </a>
+
+    <div class="cd-menu" id="cd-menu">
+      <form class="cd-search" role="search" action="#" novalidate>
+        <label class="cd-sr" for="cd-q">Search the bakery</label>
+        <input id="cd-q" name="q" type="search" placeholder="Search breads and cakes" autocomplete="off">
+        <button type="submit" aria-label="Search"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4.5 4.5"/></svg></button>
+      </form>
+      <nav class="cd-links-nav" aria-label="Main">
+        <ul class="cd-links">
+          <li><a href="#breads" aria-current="page">Breads</a></li>
+          <li><a href="#pastries">Pastries</a></li>
+          <li><a href="#cakes">Cakes</a></li>
+          <li><a href="#visit">Visit</a></li>
+        </ul>
+      </nav>
+      <p class="cd-hours">Sample hours: open today 7:00 to 15:00</p>
+    </div>
+
+    <button class="cd-bag" type="button" aria-haspopup="dialog" aria-controls="cd-drawer" aria-label="Bag, 1 item">
+      <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 7h12l-1 10H5L4 7Z"/><path d="M7.5 7V5.5a2.5 2.5 0 0 1 5 0V7"/></svg>
+      <span class="cd-bag-label">Bag</span>
+      <span class="cd-count" aria-hidden="true">1</span>
+    </button>
+  </div>
+  <p class="cd-toast" role="status" aria-live="polite"></p>
+
+  <dialog class="cd-drawer" id="cd-drawer" aria-labelledby="cd-drawer-title">
+    <div class="cd-sheet">
+      <div class="cd-sheet-head">
+        <h2 id="cd-drawer-title">Your bag</h2>
+        <button class="cd-close" type="button">Close</button>
+      </div>
+      <div class="cd-items">
+        <ul class="cd-list" aria-label="Items in your bag"></ul>
+        <p class="cd-empty">Your bag is empty. Add something from the counter.</p>
+      </div>
+      <div class="cd-sheet-foot">
+        <p class="cd-sub"><span>Sample subtotal</span><span class="cd-total">£5.20</span></p>
+        <button class="cd-checkout" type="button" disabled aria-describedby="cd-demo-note">Checkout</button>
+        <p class="cd-demo-note" id="cd-demo-note">Checkout is switched off in this demo.</p>
+      </div>
+    </div>
+  </dialog>
+</header>
+
+<!-- sample page: start. Everything up to "sample page: end" stands in for your own page; delete it, and the matching block in the CSS. -->
+<main class="demo-page" id="main" tabindex="-1">
+  <h1>Out of the oven at seven</h1>
+  <ul class="demo-goods">
+    <li data-cd-id="sourdough" data-cd-name="Country sourdough" data-cd-price="5.20"><img src="https://images.unsplash.com/photo-1767065887348-6e76f3338c80?w=800&amp;q=80&amp;auto=format&amp;fit=crop" alt="Hands holding a sourdough loaf cut in half to show the open crumb" style="object-position: 50% 45%"><h2>Country sourdough</h2><p>£5.20</p><button class="cd-add" type="button">Add<span class="cd-sr"> Country sourdough</span></button></li>
+    <li data-cd-id="bun" data-cd-name="Raisin swirl" data-cd-price="3.40"><img src="https://images.unsplash.com/photo-1693407839053-04089e33b60d?w=800&amp;q=80&amp;auto=format&amp;fit=crop" alt="Glossy golden spiral buns with raisins lined up on a dark tray"><h2>Raisin swirl</h2><p>£3.40</p><button class="cd-add" type="button">Add<span class="cd-sr"> Raisin swirl</span></button></li>
+    <li data-cd-id="cake" data-cd-name="Burnt cheesecake" data-cd-price="4.10"><img src="https://images.unsplash.com/photo-1498654364264-5e856b6bb047?w=800&amp;q=80&amp;auto=format&amp;fit=crop" alt="Dark-topped baked cheesecake with one slice cut, on a wooden board" style="object-position: 68% 50%"><h2>Burnt cheesecake</h2><p>£4.10</p><button class="cd-add" type="button">Add<span class="cd-sr"> Burnt cheesecake</span></button></li>
+  </ul>
+  <p class="demo-credit">Sample products and prices. Photos on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a> by <a href="https://unsplash.com/@diegoarenasderodrigo?utm_source=component_library&amp;utm_medium=referral">Diego Arenas de Rodrigo</a>, <a href="https://unsplash.com/@andriezzo?utm_source=component_library&amp;utm_medium=referral">Andrea Riezzo</a> and <a href="https://unsplash.com/@mero_dnt?utm_source=component_library&amp;utm_medium=referral">Chinh Le Duc</a>.</p>
+</main>
+<!-- sample page: end -->
+
+<script>
+(() => {
+  const root = document.querySelector('.cd');
+  if (!root) return;
+  const menuBtn = root.querySelector('.cd-menu-btn');
+  const menu = root.querySelector('.cd-menu');
+  const bag = root.querySelector('.cd-bag');
+  const count = root.querySelector('.cd-count');
+  const toast = root.querySelector('.cd-toast');
+  const drawer = root.querySelector('.cd-drawer');
+  const list = root.querySelector('.cd-list');
+  const empty = root.querySelector('.cd-empty');
+  const total = root.querySelector('.cd-total');
+  const closeBtn = root.querySelector('.cd-close');
+  const search = root.querySelector('.cd-search');
+  const html = document.documentElement;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const money = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP' });
+
+  root.setAttribute('data-js', '');
+
+  // Products come from the page; the bag starts with one loaf.
+  const products = new Map();
+  document.querySelectorAll('[data-cd-id]').forEach((el) => {
+    products.set(el.dataset.cdId, { name: el.dataset.cdName, price: Number(el.dataset.cdPrice) });
+  });
+  const bagItems = new Map([['sourdough', 1]]);
+
+  const itemCount = () => [...bagItems.values()].reduce((a, b) => a + b, 0);
+  const plural = (n) => n + (n === 1 ? ' item' : ' items');
+
+  let toastTimer = 0;
+  const say = (text) => {
+    window.clearTimeout(toastTimer);
+    toast.textContent = text;
+    toast.classList.add('is-shown');
+    toastTimer = window.setTimeout(() => toast.classList.remove('is-shown'), 3200);
+  };
+
+  const pop = () => {
+    count.classList.remove('is-pop');
+    void count.offsetWidth;
+    count.classList.add('is-pop');
+  };
+
+  const ICON_MINUS = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10"/></svg>';
+  const ICON_PLUS = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M8 3v10"/></svg>';
+
+  const render = () => {
+    const n = itemCount();
+    count.textContent = String(n);
+    bag.setAttribute('aria-label', 'Bag, ' + plural(n));
+    list.textContent = '';
+    let sum = 0;
+    bagItems.forEach((qty, id) => {
+      const p = products.get(id);
+      if (!p) return;
+      sum += p.price * qty;
+      const li = document.createElement('li');
+      li.className = 'cd-item';
+      li.dataset.cdItem = id;
+      li.innerHTML =
+        '<div><h3></h3><p class="cd-item-each"></p></div>' +
+        '<span class="cd-line"></span>' +
+        '<div class="cd-step" role="group">' +
+        '<button type="button" data-cd-step="-1">' + ICON_MINUS + '</button>' +
+        '<span class="cd-qty"></span>' +
+        '<button type="button" data-cd-step="1">' + ICON_PLUS + '</button>' +
+        '</div>';
+      li.querySelector('h3').textContent = p.name;
+      li.querySelector('.cd-item-each').textContent = money.format(p.price) + ' each';
+      li.querySelector('.cd-line').textContent = money.format(p.price * qty);
+      li.querySelector('.cd-qty').textContent = String(qty);
+      li.querySelector('.cd-step').setAttribute('aria-label', 'Quantity of ' + p.name);
+      li.querySelector('[data-cd-step="-1"]').setAttribute('aria-label', 'Remove one ' + p.name);
+      li.querySelector('[data-cd-step="1"]').setAttribute('aria-label', 'Add one ' + p.name);
+      list.appendChild(li);
+    });
+    total.textContent = money.format(sum);
+    empty.hidden = n > 0;
+  };
+
+  // Add from the counter.
+  document.querySelectorAll('.cd-add').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.closest('[data-cd-id]').dataset.cdId;
+      bagItems.set(id, (bagItems.get(id) || 0) + 1);
+      render();
+      pop();
+      say(products.get(id).name + ' added. ' + plural(itemCount()) + ' in your bag.');
+    });
+  });
+
+  // Quantity steppers inside the drawer.
+  list.addEventListener('click', (event) => {
+    const btn = event.target.closest('[data-cd-step]');
+    if (!btn) return;
+    const li = btn.closest('[data-cd-item]');
+    const id = li.dataset.cdItem;
+    const step = Number(btn.dataset.cdStep);
+    const next = (bagItems.get(id) || 0) + step;
+    const index = [...list.children].indexOf(li);
+    const name = products.get(id).name;
+    if (next <= 0) bagItems.delete(id); else bagItems.set(id, next);
+    render();
+    if (step > 0) pop();
+    say(next <= 0 ? name + ' removed. ' + plural(itemCount()) + ' in your bag.' : name + ': ' + next + '. ' + plural(itemCount()) + ' in your bag.');
+    // Keep focus on the same control, or the nearest one if the row went away.
+    const row = list.querySelector('[data-cd-item="' + id + '"]');
+    if (row) row.querySelector('[data-cd-step="' + step + '"]').focus();
+    else {
+      const rows = list.children;
+      const target = rows[Math.min(index, rows.length - 1)];
+      (target ? target.querySelector('[data-cd-step="-1"]') : closeBtn).focus();
+    }
+  });
+
+  // Drawer.
+  let closing = 0;
+  const openDrawer = () => {
+    if (drawer.open) return;
+    window.clearTimeout(closing);
+    render();
+    closeMenu(false);
+    if (typeof drawer.showModal === 'function') drawer.showModal();
+    else drawer.setAttribute('open', '');
+    html.style.overflow = 'hidden';
+    closeBtn.focus();
+    window.requestAnimationFrame(() => window.requestAnimationFrame(() => drawer.classList.add('is-open')));
+  };
+  // Every way the dialog ends up closed runs through the close event.
+  const cleanUp = () => {
+    window.clearTimeout(closing);
+    drawer.classList.remove('is-open');
+    html.style.overflow = '';
+    bag.focus({ preventScroll: true });
+  };
+  const finishClose = () => {
+    if (typeof drawer.close === 'function') {
+      if (drawer.open) drawer.close();
+    } else {
+      drawer.removeAttribute('open');
+      cleanUp();
+    }
+  };
+  drawer.addEventListener('close', cleanUp);
+  const closeDrawer = () => {
+    if (!drawer.open || !drawer.classList.contains('is-open')) {
+      if (drawer.open) finishClose();
+      return;
+    }
+    drawer.classList.remove('is-open');
+    if (reduce.matches) finishClose();
+    else closing = window.setTimeout(finishClose, 400);
+  };
+  bag.addEventListener('click', openDrawer);
+  closeBtn.addEventListener('click', closeDrawer);
+  drawer.addEventListener('cancel', (event) => {
+    event.preventDefault();
+    closeDrawer();
+  });
+  drawer.addEventListener('click', (event) => {
+    if (event.target === drawer) closeDrawer();
+  });
+
+  // Phone menu: a disclosure under the bar.
+  const menuOpen = () => menu.classList.contains('is-open');
+  const openMenu = () => {
+    menu.classList.add('is-open');
+    menuBtn.setAttribute('aria-expanded', 'true');
+  };
+  const closeMenu = (restore) => {
+    if (!menuOpen()) return;
+    menu.classList.remove('is-open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    if (restore !== false) menuBtn.focus();
+  };
+  menuBtn.addEventListener('click', () => (menuOpen() ? closeMenu(false) : openMenu()));
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menuOpen() && !drawer.open) {
+      const fromMenu = menu.contains(document.activeElement);
+      closeMenu(fromMenu || document.activeElement === menuBtn);
+    }
+  });
+  document.addEventListener('click', (event) => {
+    if (menuOpen() && !menu.contains(event.target) && !menuBtn.contains(event.target)) closeMenu(false);
+  });
+  menu.addEventListener('click', (event) => {
+    if (event.target.closest('a[href]')) closeMenu(false);
+  });
+
+  // Search posts nowhere in the demo.
+  search.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const q = search.elements.q.value.trim();
+    say(q ? 'Demo: search is not connected, so nothing was searched for "' + q + '".' : 'Demo: type something to search.');
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

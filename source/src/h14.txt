@@ -1,0 +1,184 @@
+=== meta
+{ dir: 'hero-sections/14-front-page', p: 'fp', title: 'Front Page', brand: 'The Kerb', style: 'Tinted newsprint', diff: 'medium', genre: 'editorial',
+  summary: 'A newsletter hero that is simply today\'s issue, readable in full, with the subscribe form in the margin.',
+  interaction: 'Pick a story from the index to read it in place; subscribe from the margin at any point.',
+  fonts: ['Newsreader:opsz,wght@6..72,400;6..72,600;6..72,700', 'Libre Franklin:wght@400;500;600'],
+  sig: 'the issue itself is the pitch: a visitor can read all of it before giving an address',
+  crit: 'P5 H5 E5 S5 R5 V4 · weakest: V, newspaper layouts are familiar; here the page really is the product and every headline opens',
+  live: 'Read it every Friday · the address can be sent again at any time, and a wrong one gets a message instead',
+  doc: {
+    what: 'Build a hero for The Kerb, a fictional weekly newsletter about streets and small places. In place of a promise about the letter, the hero is the letter. The current issue is on the page, three stories long, readable from start to end. The subscribe form sits in the margin like a notice.',
+    comp: 'The name runs large across the top with the issue line under it. Below a heavy rule there are three columns split by thin vertical rules: an index of the three stories on the left, the open story in the middle and widest column, and the subscribe notice on the right. The story has a large headline and its text in two columns. On tablets the index becomes a row above the story. On phones the order is: name, headline sentence, subscribe form, index, story.',
+    art: 'Pale salmon newsprint, black ink and one deep blue for links and the button. Headlines and text are in Newsreader, 600 for headlines with tight spacing, and the name in 700. Labels and form are in Libre Franklin. Rules are 1px, with one of 4px under the name. No pictures, no fake paper texture and no cream.',
+    inter: 'The index is a set of three choices. Picking one replaces the story in the middle and moves the mark beside its title. The old text fades out and the new one fades in within 200 milliseconds. The form checks the address, answers in its place and says that nothing was sent.',
+    acc: 'The index follows the tabs pattern with arrow keys, and the story is its panel. The date is the last Friday before today and uses a `time` element. The field has a visible label, and its error is tied to it. Text is at least 17px. Reduced motion swaps stories at once. With scripting off, the first story is open and the other two follow it on the page.',
+    content: 'Name: "The Kerb". Main line: "A Friday letter about the street outside." Button: "Read it every Friday". Three short invented stories of 70 to 110 words each about a bench, a corner shop and a painted crossing. Say that it is a sample issue.',
+    accept: ['All three stories can be read in full without subscribing.', 'The main line, the field and the button are visible at 1280 by 800 without scrolling.', 'Arrow keys move through the index.', 'The story never runs under the fold at 1280 by 800.', 'With scripting off, all stories are on the page.'] } }
+=== css
+:root {
+  --fp-bg: oklch(88.5% 0.052 32);
+  --fp-ink: oklch(19% 0.015 30);
+  --fp-soft: oklch(36% 0.03 30);
+  --fp-line: oklch(66% 0.045 32);
+  --fp-blue: oklch(38% 0.15 262);
+  --fp-blue-deep: oklch(30% 0.12 262);
+  --fp-white: oklch(99% 0.006 32);
+  --fp-red: oklch(42% 0.17 28);
+  --fp-focus: var(--fp-blue);
+  --fp-serif: "Newsreader", Georgia, serif;
+  --fp-font: "Libre Franklin", "Segoe UI", system-ui, sans-serif;
+}
+
+.fp { display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; padding: 20px max(40px, calc((100% - 1360px) / 2)); font-size: 1rem; }
+.fp-mast { display: flex; align-items: end; justify-content: space-between; gap: 24px; padding-top: 12px; }
+.fp-name { color: inherit; font: 700 clamp(3.5rem, 1rem + 7.4vw, 8rem)/0.8 var(--fp-serif); letter-spacing: -0.06em; text-decoration: none; }
+.fp-line { display: flex; justify-content: space-between; gap: 24px; margin-top: 20px; padding-block: 8px; border-top: 4px solid var(--fp-ink); border-bottom: 1px solid var(--fp-line); font-weight: 500; }
+.fp-link { padding-block: 12px; color: inherit; font-weight: 500; text-underline-offset: 4px; }
+.fp-link:hover { color: var(--fp-blue); }
+
+.fp-page { display: grid; grid-template-columns: 220px minmax(0, 1fr) 300px; }
+.fp-page > * { min-width: 0; padding-block: 24px; }
+.fp-index { padding-right: 28px; }
+.fp-tab { display: block; width: 100%; min-height: 48px; padding: 12px 0; border: 0; border-bottom: 1px solid var(--fp-line); background: transparent; color: var(--fp-soft); font: 400 1.25rem/1.2 var(--fp-serif); letter-spacing: -0.01em; text-align: left; cursor: pointer; }
+.fp-tab:hover { color: var(--fp-blue); }
+.fp-tab[aria-selected="true"] { color: var(--fp-ink); font-weight: 700; }
+.fp:not([data-js]) .fp-index { visibility: hidden; }
+.fp-stories { padding-inline: 32px; border-inline: 1px solid var(--fp-line); }
+.fp-story { transition: opacity 0.18s ease-out; }
+.fp-story[data-wait] { opacity: 0; }
+.fp-story h2 { font: 600 clamp(2.25rem, 1rem + 3.3vw, 4.25rem)/0.94 var(--fp-serif); letter-spacing: -0.04em; }
+.fp-words { margin-top: 20px; columns: 2; column-gap: 28px; font: 400 clamp(1.1875rem, 0.95rem + 0.5vw, 1.4375rem)/1.38 var(--fp-serif); }
+.fp-words p + p { text-indent: 1.4em; }
+
+.fp-join { display: flex; flex-direction: column; padding-left: 32px; }
+.fp-main { font: 600 2.125rem/1.02 var(--fp-serif); letter-spacing: -0.035em; }
+.fp-lede { margin-top: 12px; color: var(--fp-soft); line-height: 1.4; }
+.fp-join label { margin-top: 24px; font-weight: 600; }
+.fp-join input { width: 100%; height: 52px; margin-top: 8px; padding: 0 12px; border: 1px solid var(--fp-ink); border-radius: 0; background: var(--fp-white); color: var(--fp-ink); font: 400 1.0625rem/1 var(--fp-font); }
+.fp-go { min-height: 52px; margin-top: 8px; padding: 0 16px; border: 0; border-radius: 0; background: var(--fp-blue); color: var(--fp-white); font: 600 1.0625rem/1 var(--fp-font); white-space: nowrap; cursor: pointer; }
+.fp-go:hover { background: var(--fp-blue-deep); }
+.fp-go:active { transform: translateY(1px); }
+.fp-error { margin-top: 8px; color: var(--fp-red); font-weight: 600; }
+.fp-say { margin-top: 12px; font-weight: 600; }
+.fp-foot { padding-top: 12px; border-top: 1px solid var(--fp-line); color: var(--fp-soft); font-size: 0.9375rem; }
+
+@media (max-width: 1099px) {
+  .fp-page { grid-template-columns: minmax(0, 1fr) 280px; }
+  .fp-index { display: flex; gap: 0 24px; grid-column: 1 / -1; padding: 8px 0; }
+  .fp-tab { flex: 1; border: 0; }
+  .fp-stories { padding-left: 0; border-left: 0; }
+  .fp-page > :not(.fp-index) { border-top: 1px solid var(--fp-line); }
+}
+@media (max-width: 767px) {
+  .fp { padding: 16px 20px 24px; }
+  .fp-mast .fp-link { display: none; }
+  .fp-name { font-size: clamp(3.5rem, 21vw, 8rem); }
+  .fp-page { display: flex; flex-direction: column; }
+  .fp-join { order: -1; padding-left: 0; border: 0; }
+  .fp-main { font-size: 2.25rem; }
+  .fp-index { flex-direction: column; border-top: 1px solid var(--fp-line); }
+  .fp-tab { border-bottom: 1px solid var(--fp-line); }
+  .fp-stories { padding-right: 0; border: 0; }
+  .fp-page > .fp-stories, .fp-page > .fp-join { border-top: 0; }
+  .fp-words { columns: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fp-story { transition: none; }
+  .fp-go:active { transform: none; }
+}
+=== html
+<section class="fp" aria-labelledby="fp-title">
+  <div class="fp-mast">
+    <a class="fp-name" href="#">The Kerb</a>
+    <a class="fp-link" href="#">Past letters</a>
+  </div>
+  <div class="fp-line"><time data-date>Friday</time><span>Sample issue</span></div>
+  <div class="fp-page">
+    <div class="fp-index" role="tablist" aria-label="In this issue" aria-orientation="vertical" data-tabs></div>
+    <div class="fp-stories">
+      <article class="fp-story">
+        <h2>The bench that faces the wrong way</h2>
+        <div class="fp-words">
+          <p>On Alder Road there is a bench with its back to the park. People assume it was a mistake. It looks at a bus stop, a dry cleaner and the side of a chapel.</p>
+          <p>Sit there on a weekday and you see why it stayed. The bus stop has no seat. The driver on the 14 knows to look across the road, and lifts one hand if you still have time to finish your coffee.</p>
+          <p>The council offered to turn it around in spring. Eleven people wrote back. All of them said no.</p>
+        </div>
+      </article>
+      <article class="fp-story">
+        <h2>A corner shop with two front doors</h2>
+        <div class="fp-words">
+          <p>Hanif’s shop sits on a corner so sharp that it has a door on each street. For years he locked the one on Mill Lane, because he could not watch both.</p>
+          <p>Then the road was dug up and nobody could reach the other side. He opened the Mill Lane door for a week, and met a whole street that had been walking past him to the supermarket.</p>
+          <p>The road is mended now. Both doors are open. He has moved the till to the middle and put it on wheels.</p>
+        </div>
+      </article>
+      <article class="fp-story">
+        <h2>Who paints the crossing at night</h2>
+        <div class="fp-words">
+          <p>Three times a year somebody repaints the crossing outside the school on Tern Street. The paint is good, the edges are straight, and the city says it is not them.</p>
+          <p>Parents have ideas. A father with a van. The art teacher. A retired road engineer who walks a very small dog at odd hours, and who changed the subject when I asked.</p>
+          <p>I went back at dawn on the first day of term. The stripes were still wet. There was one small paw print in the corner.</p>
+        </div>
+      </article>
+    </div>
+    <form class="fp-join" data-form novalidate>
+      <h1 class="fp-main" id="fp-title">A Friday letter about the street outside.</h1>
+      <p class="fp-lede">Three short stories. This issue is all here, so read it first.</p>
+      <label for="fp-mail">Your email</label>
+      <input id="fp-mail" type="email" autocomplete="email" aria-describedby="fp-error" data-mail>
+      <p class="fp-error" id="fp-error" hidden>Enter an address such as ana@mail.com.</p>
+      <button class="fp-go" type="submit" data-primary>Read it every Friday</button>
+      <p class="fp-say" role="status" data-say></p>
+    </form>
+  </div>
+  <p class="fp-foot">The places and people in this sample issue are invented.</p>
+</section>
+=== js
+const stories = $$('.fp-story'), list = $('[data-tabs]'), mail = $('[data-mail]'), error = $('#fp-error'), say = $('[data-say]');
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+let open = 0;
+
+// The letter is dated on the last Friday.
+const now = new Date();
+now.setDate(now.getDate() - ((now.getDay() + 2) % 7));
+$('[data-date]').dateTime = now.toLocaleDateString('en-CA');
+$('[data-date]').textContent = new Intl.DateTimeFormat('en', { weekday: 'long', day: 'numeric', month: 'long' }).format(now);
+
+const tabs = stories.map((story, i) => {
+  const tab = Object.assign(document.createElement('button'), { type: 'button', className: 'fp-tab', id: `fp-tab-${i}`, textContent: story.querySelector('h2').textContent });
+  tab.setAttribute('role', 'tab');
+  tab.setAttribute('aria-controls', `fp-story-${i}`);
+  story.id = `fp-story-${i}`;
+  story.setAttribute('role', 'tabpanel');
+  story.setAttribute('aria-labelledby', tab.id);
+  tab.addEventListener('click', () => read(i));
+  return tab;
+});
+list.append(...tabs);
+
+function read(i) {
+  open = i;
+  tabs.forEach((t, n) => { t.setAttribute('aria-selected', n === i); t.tabIndex = n === i ? 0 : -1; });
+  stories.forEach((s, n) => { s.hidden = n !== i; });
+  if (still.matches) return;
+  stories[i].dataset.wait = '';
+  requestAnimationFrame(() => requestAnimationFrame(() => { delete stories[i].dataset.wait; }));
+}
+list.addEventListener('keydown', (e) => {
+  const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+  if (!step) return;
+  e.preventDefault();
+  read((open + step + tabs.length) % tabs.length);
+  tabs[open].focus();
+});
+
+mail.addEventListener('input', () => { error.hidden = true; mail.removeAttribute('aria-invalid'); say.textContent = ''; });
+$('[data-form]').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const good = /^\S+@\S+\.\S{2,}$/.test(mail.value.trim());
+  error.hidden = good;
+  mail.setAttribute('aria-invalid', !good);
+  say.textContent = good ? 'See you on Friday. Demo: nothing was sent.' : '';
+  if (!good) mail.focus();
+});
+read(0);

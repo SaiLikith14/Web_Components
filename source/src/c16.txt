@@ -1,0 +1,115 @@
+=== meta
+{ dir: 'cards/16-marquee-rows', p: 'mr', title: 'Marquee Rows', brand: 'Second Walk', style: 'Two moving photo rows', diff: 'easy', genre: 'playful',
+  summary: 'Two rows of bright dog portraits drifting in opposite directions, with a pause button and a link for each dog.',
+  interaction: 'Point at or focus a row to stop it, or use the button to pause both.',
+  fonts: ['Bagel Fat One', 'Nunito Sans:wght@400;600;800'],
+  sig: 'every portrait has its own strong backdrop, so the two rows read as one moving colour chart',
+  crit: 'P5 H5 E5 S5 R5 V4 · weakest: V, marquees are common; these cards are big, slow, easy to stop and each one leads somewhere',
+  live: 'Pause · the rows can always be stopped or started, so the button is never switched off',
+  doc: {
+    what: 'Build two rows of portraits for Second Walk, a fictional dog rescue. Twelve dogs wait for a home. The rows drift slowly in opposite directions, like a parade, and stop as soon as somebody looks closer.',
+    comp: 'A slim head with a big headline on the left and a pause button on the right. The two rows below run from edge to edge and fill the rest of the screen, six dogs each. The cards are 4:5 photos. The name and age stand under each photo. The second row starts half a card later. On phones the cards are 190px wide.',
+    art: 'A white field and black text. The studio backdrops of the photos bring yellow, red, blue, turquoise, pink, orange and green, and neighbours never share a colour. Set the headline in Bagel Fat One and the rest in Nunito Sans. Cards have 20px corners. No borders and no shadows.',
+    inter: 'Each row moves with a linear `transform` animation, 60 seconds for one round. A row stops while the pointer is over it or a card inside has focus. The pause button stops both and changes to "Move again". The photos do not move on hover. The name gets an underline.',
+    acc: 'Moving content can always be paused, as WCAG 2.2.2 asks. The copies that close the loop are hidden from screen readers and from the tab order. Reduced motion replaces the movement with two rows that scroll sideways by hand. With scripting off, the rows also scroll by hand.',
+    content: 'Headline: "Twelve good dogs." Twelve sample names with an age, each with a link. Alt text describes the dog, never a breed you are not sure about. Credit the photographers.',
+    accept: ['The loop has no jump.', 'Pausing with the button survives moving the pointer away.', 'A focused card is always on the screen.', 'Two neighbours never have the same backdrop.', 'With reduced motion, nothing moves by itself.'] } }
+=== css
+:root {
+  --mr-bg: oklch(99.4% 0.005 95);
+  --mr-ink: oklch(16% 0.01 260);
+  --mr-soft: oklch(46% 0.01 260);
+  --mr-wait: oklch(88% 0.01 260);
+  --mr-focus: var(--mr-ink);
+  --mr-fat: "Bagel Fat One", "Arial Black", sans-serif;
+  --mr-font: "Nunito Sans", "Segoe UI", system-ui, sans-serif;
+}
+
+.mr { --mr-side: max(32px, calc((100% - 1400px) / 2)); --mr-w: clamp(190px, 28svh, 300px); display: grid; align-content: center; gap: 28px; padding-block: 32px 24px; }
+.mr-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding-inline: var(--mr-side); }
+.mr-title { font: 400 clamp(2.75rem, 1.2rem + 4.4vw, 5.25rem)/0.9 var(--mr-fat); letter-spacing: -0.03em; overflow-wrap: break-word; }
+.mr-stop { min-width: 148px; min-height: 52px; padding: 0 24px; border: 2px solid var(--mr-ink); border-radius: 26px; background: transparent; color: inherit; font: 800 1.0625rem/1 var(--mr-font); white-space: nowrap; cursor: pointer; }
+.mr-stop:hover { background: var(--mr-ink); color: var(--mr-bg); }
+.mr-stop:active { transform: scale(0.98); }
+.mr:not([data-js]) .mr-stop { display: none; }
+
+.mr-row { overflow-x: auto; scrollbar-width: none; }
+.mr-row::-webkit-scrollbar { display: none; }
+.mr-line { display: flex; width: max-content; padding-block: 4px; }
+.mr-set { display: flex; gap: 20px; padding-right: 20px; list-style: none; }
+.mr-card { display: block; width: var(--mr-w); border-radius: 20px; color: inherit; text-decoration: none; }
+.mr-card img { display: block; width: 100%; aspect-ratio: 4 / 5; border-radius: 20px; background: var(--mr-wait); object-fit: cover; }
+.mr-card p { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 8px 4px 0; }
+.mr-card b { font-size: 1.1875rem; font-weight: 800; letter-spacing: -0.02em; }
+.mr-card span { color: var(--mr-soft); }
+.mr-card:hover b { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; }
+.mr-credit { padding-inline: var(--mr-side); color: var(--mr-soft); font-size: 0.875rem; }
+.mr-credit a { color: inherit; text-underline-offset: 3px; }
+.mr-credit a:hover { color: var(--mr-ink); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .mr[data-js] .mr-row { overflow: hidden; }
+  .mr[data-js] .mr-line { animation: mr-drift 60s linear infinite; }
+  .mr[data-js] .mr-row + .mr-row .mr-line { animation-direction: reverse; animation-delay: -6s; }
+  .mr[data-js] .mr-row:is(:hover, :focus-within) .mr-line, .mr[data-stopped] .mr-line { animation-play-state: paused; }
+}
+@keyframes mr-drift { to { transform: translateX(-50%); } }
+
+@media (max-width: 599px) {
+  .mr { --mr-side: 16px; --mr-w: 190px; gap: 20px; }
+  .mr-set { gap: 12px; padding-right: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mr-stop { display: none; }
+}
+=== html
+<section class="mr" aria-labelledby="mr-title">
+  <div class="mr-head">
+    <h2 class="mr-title" id="mr-title">Twelve good dogs</h2>
+    <button class="mr-stop" type="button" data-stop>Pause</button>
+  </div>
+  <div class="mr-row"><div class="mr-line">
+    <ul class="mr-set" aria-label="Dogs, first row">
+      <li><a class="mr-card" href="#">{{img:16-dogs:0:640}}<p><b>Otis</b> <span>4 years</span></p></a></li>
+      <li><a class="mr-card" href="#">{{img:16-dogs:2:640}}<p><b>Marmalade</b> <span>6 years</span></p></a></li>
+      <li><a class="mr-card" href="#">{{img:16-dogs:8:640}}<p><b>Duchess</b> <span>2 years</span></p></a></li>
+      <li><a class="mr-card" href="#">{{img:16-dogs:9:640}}<p><b>Crouton</b> <span>1 year</span></p></a></li>
+      <li><a class="mr-card" href="#">{{img:16-dogs:4:640}}<p><b>Benny</b> <span>3 years</span></p></a></li>
+      <li><a class="mr-card" href="#">{{img:16-dogs:6:640}}<p><b>Domino</b> <span>5 years</span></p></a></li>
+    </ul>
+  </div></div>
+  <div class="mr-row"><div class="mr-line">
+    <ul class="mr-set" aria-label="Dogs, second row">
+      <li><a class="mr-card" href="#">{{img:16-dogs:3:640}}<p><b>Rusty</b> <span>7 years</span></p></a></li>
+      <li><a class="mr-card" href="#">{{img:16-dogs:1:640}}<p><b>Colette</b> <span>8 years</span></p></a></li>
+      <li><a class="mr-card" href="#">{{img:16-dogs:5:640}}<p><b>Echo</b> <span>2 years</span></p></a></li>
+      <li><a class="mr-card" href="#">{{img:16-dogs:10:640}}<p><b>Dumpling</b> <span>4 years</span></p></a></li>
+      <li><a class="mr-card" href="#">{{img:16-dogs:11:640}}<p><b>Moss</b> <span>9 years</span></p></a></li>
+      <li><a class="mr-card" href="#">{{img:16-dogs:7:640}}<p><b>Ember</b> <span>5 years</span></p></a></li>
+    </ul>
+  </div></div>
+  <p class="mr-credit">Sample names and ages. {{credit:16-dogs}}</p>
+</section>
+=== js
+const stop = $('[data-stop]');
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+
+// A second copy of each set closes the loop. It is left out when nothing moves.
+function copies() {
+  $$('.mr-line').forEach((line) => {
+    [...line.children].slice(1).forEach((el) => el.remove());
+    if (still.matches) return;
+    const copy = line.firstElementChild.cloneNode(true);
+    copy.setAttribute('aria-hidden', 'true');
+    copy.inert = true;
+    // Wide screens can show more than one set, so each half of the loop holds two.
+    line.append(copy, copy.cloneNode(true), copy.cloneNode(true));
+  });
+}
+still.addEventListener('change', copies);
+copies();
+
+stop.addEventListener('click', () => {
+  const off = root.toggleAttribute('data-stopped');
+  stop.textContent = off ? 'Move again' : 'Pause';
+});

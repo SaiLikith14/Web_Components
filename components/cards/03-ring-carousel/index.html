@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ring Carousel cards for Fourlegs</title>
+<meta name="description" content="Eight chairs on a 3D ring. Drag to spin it, and the chair in front shows its name and price.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · cards · custom · component scope · signature: you stand inside a ring of eight chair photos, spin it with your hand, and it settles on one */
+/* Hallmark · waive 26b · button.rc-arrow has no disabled state in use · the ring never ends, so neither arrow is ever disabled */
+/* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V5 · weakest: R, only one chair can be read at a time; the name and price sit outside the ring in large type and arrows step through every chair */
+:root {
+  --rc-field: oklch(25% 0.045 195);
+  --rc-deep: oklch(18% 0.035 195);
+  --rc-white: oklch(97% 0.008 190);
+  --rc-muted: oklch(80% 0.03 190);
+  --rc-line: oklch(55% 0.045 195);
+  --rc-orange: oklch(74% 0.17 50);
+  --rc-ink: oklch(18% 0.03 195);
+  --rc-display: "Unbounded", "Arial Black", system-ui, sans-serif;
+  --rc-font: "Figtree", "Segoe UI", system-ui, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body { background: var(--rc-field); color: var(--rc-white); font-family: var(--rc-font); -webkit-font-smoothing: antialiased; }
+
+.rc {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  min-height: 100svh;
+  padding: 40px 32px 24px;
+  background: var(--rc-field);
+  color: var(--rc-white);
+  font-family: var(--rc-font);
+  font-size: 1.0625rem;
+  line-height: 1.45;
+  overflow: clip;
+}
+.rc *, .rc *::before, .rc *::after { box-sizing: border-box; }
+.rc :where(h2, h3, p, ul) { margin: 0; padding: 0; }
+.rc :focus-visible { outline: 3px solid var(--rc-orange); outline-offset: 4px; }
+
+.rc-title { min-width: 0; font-family: var(--rc-display); font-size: clamp(1.75rem, 1rem + 2.6vw, 3.25rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.03em; text-align: center; overflow-wrap: break-word; text-wrap: balance; }
+
+.rc-stage { position: relative; min-height: 440px; margin-inline: -32px; perspective: 1600px; cursor: grab; touch-action: pan-y; user-select: none; }
+.rc-stage[data-drag] { cursor: grabbing; }
+.rc-ring { --rc-w: clamp(200px, 21vw, 300px); position: absolute; left: 50%; top: 50%; width: 0; height: 0; list-style: none; transform-style: preserve-3d; }
+.rc-card { position: absolute; left: calc(var(--rc-w) / -2); top: calc(var(--rc-w) * -0.7); width: var(--rc-w); aspect-ratio: 5 / 7; border-radius: 20px; background: var(--rc-deep); color: var(--rc-white); overflow: hidden; }
+.rc-card img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.rc-card::after { content: ""; position: absolute; inset: 0; background: var(--rc-deep); opacity: var(--rc-dim, 0); }
+
+.rc-info { display: grid; grid-template-columns: auto minmax(0, 420px) auto; gap: 24px; align-items: center; justify-content: center; }
+.rc-arrow { display: grid; place-items: center; width: 56px; height: 56px; padding: 0; border: 1px solid var(--rc-line); border-radius: 50%; background: transparent; color: inherit; cursor: pointer; }
+.rc-arrow svg { width: 22px; height: 22px; }
+.rc-arrow:hover { border-color: var(--rc-orange); background: var(--rc-orange); color: var(--rc-ink); }
+.rc-arrow:active { transform: scale(0.95); }
+.rc-now { display: grid; justify-items: center; gap: 8px; text-align: center; }
+.rc-now h3 { font-family: var(--rc-display); font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem); font-weight: 500; line-height: 1.15; }
+.rc-now p { color: var(--rc-muted); }
+.rc-buy { min-height: 48px; margin-top: 8px; padding: 0 28px; border: 0; border-radius: 999px; background: var(--rc-orange); color: var(--rc-ink); font: 600 1.0625rem/1 var(--rc-font); white-space: nowrap; cursor: pointer; }
+.rc-buy:hover { background: var(--rc-white); }
+.rc-buy:active { transform: translateY(1px); }
+.rc-credit { max-width: 100ch; margin: 24px auto 0; color: var(--rc-muted); font-size: 0.875rem; text-align: center; }
+.rc-credit a { color: inherit; text-underline-offset: 3px; }
+.rc-credit a:hover { color: var(--rc-white); }
+
+/* Without scripting: a scrolling row. */
+.rc:not([data-js]) .rc-stage { perspective: none; cursor: auto; overflow-x: auto; }
+.rc:not([data-js]) .rc-ring { position: static; display: flex; gap: 16px; width: max-content; height: auto; padding-block: 24px; }
+.rc:not([data-js]) .rc-card { position: relative; left: auto; top: auto; }
+.rc:not([data-js]) .rc-info { display: none; }
+
+@media (max-width: 767px) {
+  .rc { padding: 32px 16px 24px; }
+  .rc-stage { min-height: 400px; margin-inline: -16px; }
+  .rc-ring { --rc-w: min(220px, 58vw); }
+  .rc-info { gap: 8px; grid-template-columns: auto minmax(0, 1fr) auto; }
+  .rc-arrow { width: 48px; height: 48px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rc-arrow:active, .rc-buy:active { transform: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="rc" aria-labelledby="rc-title">
+    <h2 class="rc-title" id="rc-title">Take one for a spin</h2>
+    <div class="rc-stage" data-stage>
+      <ul class="rc-ring" data-ring>
+        <li class="rc-card" data-name="Ferry" data-note="Bent steel, orange seat" data-price="240"><img src="https://images.unsplash.com/photo-1599004831521-f9b1f81f5a84?w=800&amp;q=80&amp;auto=format&amp;fit=crop" alt="Chair with a pale wood back, orange seat and green steel legs" style="object-position:62% 70%"></li>
+        <li class="rc-card" data-name="Matinee" data-note="Folding beech and canvas" data-price="165"><img src="https://images.unsplash.com/photo-1717566111530-3dd7b85851fd?w=800&amp;q=80&amp;auto=format&amp;fit=crop" alt="Red folding director's chair on a dark green floor" style="object-position:50% 60%"></li>
+        <li class="rc-card" data-name="Blush" data-note="Black tube, slim seat" data-price="120"><img src="https://images.unsplash.com/photo-1676238963034-c25776ec63fb?w=800&amp;q=80&amp;auto=format&amp;fit=crop" alt="Small black chair against a pink wall" style="object-position:50% 100%"></li>
+        <li class="rc-card" data-name="Signal" data-note="Moulded shell, wire base" data-price="195"><img src="https://images.unsplash.com/photo-1647542508319-08907ff807cb?w=800&amp;q=80&amp;auto=format&amp;fit=crop" alt="Moulded shell chair lit red on one side and blue on the other" style="object-position:50% 50%"></li>
+        <li class="rc-card" data-name="Fold" data-note="One sheet, two bends" data-price="310"><img src="https://images.unsplash.com/photo-1651135094502-c8bb3bd1396d?w=800&amp;q=80&amp;auto=format&amp;fit=crop" alt="Deep blue chair made from one folded sheet" style="object-position:50% 80%"></li>
+        <li class="rc-card" data-name="Counter" data-note="Powder-coated bar stool" data-price="140"><img src="https://images.unsplash.com/photo-1573860826348-e9b0aed97763?w=800&amp;q=80&amp;auto=format&amp;fit=crop" alt="Tall red metal stool against a teal wall" style="object-position:50% 65%"></li>
+        <li class="rc-card" data-name="Biscuit" data-note="Curved ply, honey stain" data-price="180"><img src="https://images.unsplash.com/photo-1639690316629-4e851ff32423?w=800&amp;q=80&amp;auto=format&amp;fit=crop" alt="Honey-coloured stool back against a pale wall" style="object-position:50% 100%"></li>
+        <li class="rc-card" data-name="Ember" data-note="Moulded shell, dark base" data-price="195"><img src="https://images.unsplash.com/photo-1647542508326-d54862c4dfe8?w=800&amp;q=80&amp;auto=format&amp;fit=crop" alt="Moulded shell chair glowing amber with a green edge" style="object-position:55% 50%"></li>
+      </ul>
+    </div>
+    <div class="rc-info" data-info>
+      <button class="rc-arrow" type="button" data-step="-1" aria-label="Previous chair"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button>
+      <div class="rc-now">
+        <div aria-live="polite" aria-atomic="true"><h3 data-name>Ferry, $240</h3><p data-note>Bent steel, orange seat</p></div>
+        <button class="rc-buy" type="button" data-buy>Add to bag</button>
+      </div>
+      <button class="rc-arrow" type="button" data-step="1" aria-label="Next chair"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+    </div>
+    <p class="rc-credit">Sample products and prices. Photos on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a> by <a href="https://unsplash.com/@ranurte?utm_source=component_library&amp;utm_medium=referral">Ranurte</a>, <a href="https://unsplash.com/@asapbg?utm_source=component_library&amp;utm_medium=referral">Brayan Granados</a>, <a href="https://unsplash.com/@sam_badmaeva?utm_source=component_library&amp;utm_medium=referral">Sam Badmaeva</a>, <a href="https://unsplash.com/@mihaiteslariu0?utm_source=component_library&amp;utm_medium=referral">Teslariu Mihai</a>, <a href="https://unsplash.com/@kkalerry?utm_source=component_library&amp;utm_medium=referral">Klara Kulikova</a>, <a href="https://unsplash.com/@timmossholder?utm_source=component_library&amp;utm_medium=referral">Tim Mossholder</a> and <a href="https://unsplash.com/@breebuddy?utm_source=component_library&amp;utm_medium=referral">Bree Anne</a>.</p>
+  </section>
+</main>
+<script>
+(() => {
+  const root = document.querySelector('.rc');
+  const $ = (s) => root.querySelector(s);
+  const stage = $('[data-stage]'), ring = $('[data-ring]');
+  const cards = [...ring.children];
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const STEP = 360 / cards.length;
+  const bag = new Set();
+  let angle = 0, goal = 0, speed = 0, radius = 0, front = -1, drag = null, frame = 0;
+
+  function measure() {
+    const w = cards[0].offsetWidth;
+    radius = (w * 1.12) / 2 / Math.tan(Math.PI / cards.length);
+    // The viewer stands just outside the near side, so the far cards curve round them.
+    stage.style.perspective = `${radius * 4.5}px`;
+    cards.forEach((card, i) => { card.style.transform = `rotateY(${-i * STEP}deg) translateZ(${-radius}px)`; });
+    draw();
+  }
+  function draw() {
+    ring.style.transform = `translateZ(${radius}px) rotateY(${-angle}deg)`;
+    cards.forEach((card, i) => {
+      const away = Math.abs(((i * STEP + angle) % 360 + 540) % 360 - 180);
+      card.style.setProperty('--rc-dim', Math.min(0.45, away / 160).toFixed(3));
+      // Cards passing beside and behind the viewer fade away.
+      const seen = Math.min(1, Math.max(0, (112 - away) / 24));
+      card.style.opacity = seen.toFixed(3);
+      card.style.visibility = seen ? 'visible' : 'hidden';
+    });
+    const now = ((Math.round(-angle / STEP) % cards.length) + cards.length) % cards.length;
+    if (now !== front) { front = now; label(); }
+  }
+  function label() {
+    const { name, note, price } = cards[front].dataset;
+    $('.rc-now [data-name]').textContent = `${name}, $${price}`;
+    $('.rc-now [data-note]').textContent = note;
+    $('[data-buy]').textContent = bag.has(front) ? 'In your bag' : 'Add to bag';
+    cards.forEach((card, i) => card.setAttribute('aria-hidden', String(i !== front)));
+  }
+  function tick() {
+    if (!drag) {
+      // A damped spring toward the chair we are settling on.
+      speed = (speed + (goal - angle) * 0.022) * 0.84;
+      angle += speed;
+      if (Math.abs(goal - angle) < 0.03 && Math.abs(speed) < 0.03) { angle = goal; speed = 0; draw(); frame = 0; return; }
+    }
+    draw();
+    frame = requestAnimationFrame(tick);
+  }
+  const wake = () => { if (still.matches && !drag) { angle = goal; speed = 0; draw(); } else if (!frame) frame = requestAnimationFrame(tick); };
+  const step = (n) => { goal = Math.round(goal / STEP) * STEP - n * STEP; wake(); };
+
+  root.querySelectorAll('[data-step]').forEach((b) => b.addEventListener('click', () => step(Number(b.dataset.step))));
+  $('[data-info]').addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') step(1);
+    if (e.key === 'ArrowLeft') step(-1);
+  });
+  $('[data-buy]').addEventListener('click', () => { if (bag.has(front)) bag.delete(front); else bag.add(front); label(); });
+
+  stage.addEventListener('pointerdown', (e) => {
+    if (e.button) return;
+    drag = { id: e.pointerId, x: e.clientX, t: e.timeStamp, v: 0 };
+    stage.setPointerCapture(e.pointerId);
+    stage.setAttribute('data-drag', '');
+    wake();
+  });
+  stage.addEventListener('pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const turn = ((e.clientX - drag.x) / radius) * (180 / Math.PI);
+    drag.v = drag.v * 0.6 + (turn / Math.max(1, e.timeStamp - drag.t)) * 16 * 0.4;
+    drag.x = e.clientX; drag.t = e.timeStamp;
+    angle += turn;
+  });
+  const drop = (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    speed = e.timeStamp - drag.t > 80 ? 0 : drag.v;
+    drag = null;
+    stage.removeAttribute('data-drag');
+    goal = Math.round((angle + speed * 9) / STEP) * STEP;
+    wake();
+  };
+  stage.addEventListener('pointerup', drop);
+  stage.addEventListener('pointercancel', drop);
+
+  // Photos that drop on a shaky connection get two more tries.
+  const again = (img) => {
+    const n = Number(img.dataset.tries || 0);
+    if (n > 1) return;
+    img.dataset.tries = n + 1;
+    setTimeout(() => { img.src = img.src; }, 600 * (n + 1));
+  };
+  root.addEventListener('error', (e) => { if (e.target.tagName === 'IMG') again(e.target); }, true);
+  root.querySelectorAll('img').forEach((img) => { if (img.complete && !img.naturalWidth) again(img); });
+
+  root.dataset.js = '';
+  measure();
+  new ResizeObserver(measure).observe(stage);
+})();
+</script>
+</body>
+</html>

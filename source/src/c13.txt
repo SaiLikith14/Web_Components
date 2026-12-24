@@ -1,0 +1,152 @@
+=== meta
+{ dir: 'cards/13-drag-gallery', p: 'dg', title: 'Drag Gallery', brand: 'Fourteen Stems', style: 'Table of photos', diff: 'advanced', genre: 'editorial',
+  summary: 'Fourteen flower photos laid out on a table far larger than the screen, to wander in every direction.',
+  interaction: 'Drag or scroll the table in any direction, and press a flower to bring it to the middle.',
+  fonts: ['Young Serif', 'Karla:wght@400;500;600'],
+  sig: 'the headline lies on the table with the flowers, so it moves away when you start to look around',
+  crit: 'P5 H5 E5 S5 R4 V5 · weakest: R, a free table hides some photos at first; every edge shows part of the next one, and a button leads back',
+  live: 'Back to the middle · the table can be moved from any place, so the button always does something useful',
+  doc: {
+    what: 'Build a gallery for Fourteen Stems, a fictional flower photographer. Fourteen photos lie on a table that is much larger than the screen. The visitor starts in the middle, at the headline, and drags the table to find the rest.',
+    comp: 'The table is about 2600 by 1520 pixels and fills the whole section. The headline sits in its middle with photos around it on all sides, in three shapes and several sizes, with no overlaps and uneven gaps. A slim bar under the table has a short hint, a button back to the middle and the credit. On phones the same table is drawn at 62% of its size.',
+    art: 'A dusty pink field with dark wine text. Half of the photos have black backgrounds and half have bright ones, and they are mixed so that neither side of the table feels heavy. Set the headline in Young Serif and everything else in Karla. Photos have square corners, no frames and no shadows.',
+    inter: 'The table is a normal scroll area in both directions, so touch, wheels and trackpads work without help. A mouse can also drag it, one to one, and it glides on for a moment after letting go. Pressing a flower brings it to the middle, grows it by a fifth and fades the others. Pressing it again or dragging away brings them back.',
+    acc: 'The scroll area can take focus and moves with the arrow keys. Each photo is a button named after its flower, and focusing one scrolls it into view. Touch scrolling passes on to the page at the edges. Reduced motion jumps without gliding. With scripting off, the table can still be scrolled.',
+    content: 'Headline: "Go on, look around." Fourteen photos of single flowers and small bunches. Name only the flowers you are sure of and describe the rest by colour. Credit the photographer beside each photo.',
+    accept: ['The table opens with the headline in the middle.', 'Dragging never presses a photo by accident.', 'A pressed flower ends up in the middle, except near the edges of the table.', 'The page still scrolls on a phone from the edges of the table.', 'No photos overlap at any size.'] } }
+=== css
+:root {
+  --dg-bg: oklch(82% 0.065 8);
+  --dg-ink: oklch(26% 0.085 8);
+  --dg-soft: oklch(38% 0.085 8);
+  --dg-wait: oklch(60% 0.05 8);
+  --dg-focus: var(--dg-ink);
+  --dg-serif: "Young Serif", Georgia, serif;
+  --dg-font: "Karla", "Segoe UI", system-ui, sans-serif;
+}
+
+.dg { --u: 1px; display: grid; grid-template-rows: minmax(0, 1fr) auto; height: 100svh; min-height: 520px; }
+.dg-view { min-width: 0; overflow: auto; scrollbar-width: none; cursor: grab; }
+.dg-view::-webkit-scrollbar { display: none; }
+.dg-view:focus-visible { outline-offset: -3px; }
+.dg-view[data-drag] { cursor: grabbing; user-select: none; }
+.dg-table { position: relative; width: calc(2600 * var(--u)); height: calc(1520 * var(--u)); }
+.dg-title { position: absolute; left: calc(1080 * var(--u)); top: calc(560 * var(--u)); display: grid; place-content: center; width: calc(600 * var(--u)); height: calc(300 * var(--u)); font: 400 calc(104 * var(--u))/0.96 var(--dg-serif); letter-spacing: -0.04em; text-align: center; }
+.dg-item { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); transition: opacity 0.35s ease-out; }
+.dg-photo { display: block; width: 100%; padding: 0; border: 0; background: var(--dg-wait); cursor: inherit; transition: transform 0.4s cubic-bezier(0.2, 0.75, 0.2, 1); }
+.dg-photo img { display: block; width: 100%; aspect-ratio: var(--r, 1); object-fit: cover; pointer-events: none; user-select: none; }
+.dg-item p { display: flex; justify-content: space-between; gap: 12px; margin-top: 8px; font-size: 0.9375rem; line-height: 1.2; white-space: nowrap; }
+.dg-item b { font-weight: 600; }
+.dg-item a { color: var(--dg-soft); text-decoration: none; }
+.dg-item a:hover { color: var(--dg-ink); text-decoration: underline; text-underline-offset: 3px; }
+.dg-view[data-look] .dg-item:not([data-on]) { opacity: 0.28; }
+.dg-item[data-on] { z-index: 1; }
+.dg-item[data-on] .dg-photo { transform: scale(1.2); }
+.dg-item[data-on] p { opacity: 0; }
+
+.dg-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; padding: 8px 32px; border-top: 1px solid var(--dg-soft); }
+.dg-bar p { color: var(--dg-soft); }
+.dg-bar p a { color: inherit; text-underline-offset: 3px; }
+.dg-back { min-height: 48px; padding: 0 24px; border: 0; border-radius: 24px; background: var(--dg-ink); color: var(--dg-bg); font: 600 1.0625rem/1 var(--dg-font); white-space: nowrap; cursor: pointer; }
+.dg-back:hover { background: var(--dg-soft); }
+.dg-back:active { transform: scale(0.98); }
+.dg:not([data-js]) .dg-back { display: none; }
+
+@media (max-width: 767px) {
+  .dg { --u: 0.62px; }
+  .dg-item p { flex-direction: column; gap: 0; font-size: 0.875rem; }
+  .dg-item p a { overflow: hidden; text-overflow: ellipsis; }
+  .dg-bar { padding: 8px 16px; }
+  .dg-hint { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dg-item, .dg-photo { transition: none; }
+  .dg-back:active { transform: none; }
+}
+=== html
+<section class="dg" aria-labelledby="dg-title">
+  <div class="dg-view" tabindex="0" role="group" aria-label="Table of flower photos, scroll in any direction" data-view>
+    <div class="dg-table" data-table>
+      <h2 class="dg-title" id="dg-title">Go on,<br>look around</h2>
+      <figure class="dg-item" style="--x:740;--y:400;--w:300;--r:3/4"><button class="dg-photo" type="button" aria-label="Crimson rose">{{img:13-flowers:0:800}}</button><p><b>Rose</b>{{by:13-flowers:0}}</p></figure>
+      <figure class="dg-item" style="--x:1110;--y:180;--w:320"><button class="dg-photo" type="button" aria-label="Pale pink rose">{{img:13-flowers:4:800}}</button><p><b>Rose</b>{{by:13-flowers:4}}</p></figure>
+      <figure class="dg-item" style="--x:1480;--y:140;--w:300"><button class="dg-photo" type="button" aria-label="Irises in a vase">{{img:13-flowers:10:800}}</button><p><b>Iris</b>{{by:13-flowers:10}}</p></figure>
+      <figure class="dg-item" style="--x:1820;--y:480;--w:300;--r:3/4"><button class="dg-photo" type="button" aria-label="Dahlia">{{img:13-flowers:1:800}}</button><p><b>Dahlia</b>{{by:13-flowers:1}}</p></figure>
+      <figure class="dg-item" style="--x:1160;--y:900;--w:340"><button class="dg-photo" type="button" aria-label="Orange gerbera">{{img:13-flowers:5:800}}</button><p><b>Gerbera</b>{{by:13-flowers:5}}</p></figure>
+      <figure class="dg-item" style="--x:1530;--y:850;--w:260;--r:3/4"><button class="dg-photo" type="button" aria-label="Ivory parrot tulip">{{img:13-flowers:8:800}}</button><p><b>Tulip</b>{{by:13-flowers:8}}</p></figure>
+      <figure class="dg-item" style="--x:760;--y:870;--w:320"><button class="dg-photo" type="button" aria-label="Pink gerberas in a cone">{{img:13-flowers:11:800}}</button><p><b>Gerbera</b>{{by:13-flowers:11}}</p></figure>
+      <figure class="dg-item" style="--x:380;--y:240;--w:320;--r:2/3"><button class="dg-photo" type="button" aria-label="Red and yellow tulips">{{img:13-flowers:12:800}}</button><p><b>Tulip</b>{{by:13-flowers:12}}</p></figure>
+      <figure class="dg-item" style="--x:380;--y:800;--w:340"><button class="dg-photo" type="button" aria-label="Ruffled peach bloom">{{img:13-flowers:6:800}}</button><p><b>Ruffled peach</b>{{by:13-flowers:6}}</p></figure>
+      <figure class="dg-item" style="--x:100;--y:580;--w:240;--r:2/3"><button class="dg-photo" type="button" aria-label="Small white flower">{{img:13-flowers:3:800}}</button><p><b>Small white</b>{{by:13-flowers:3}}</p></figure>
+      <figure class="dg-item" style="--x:1840;--y:90;--w:300"><button class="dg-photo" type="button" aria-label="Cream chrysanthemum">{{img:13-flowers:7:800}}</button><p><b>Chrysanthemum</b>{{by:13-flowers:7}}</p></figure>
+      <figure class="dg-item" style="--x:1840;--y:960;--w:320"><button class="dg-photo" type="button" aria-label="Yellow chrysanthemums">{{img:13-flowers:9:800}}</button><p><b>Yellow, again</b>{{by:13-flowers:9}}</p></figure>
+      <figure class="dg-item" style="--x:2220;--y:480;--w:280;--r:2/3"><button class="dg-photo" type="button" aria-label="Yellow star-shaped bloom">{{img:13-flowers:2:800}}</button><p><b>Yellow star</b>{{by:13-flowers:2}}</p></figure>
+      <figure class="dg-item" style="--x:2240;--y:980;--w:260;--r:2/3"><button class="dg-photo" type="button" aria-label="Pink rose at dusk">{{img:13-flowers:13:800}}</button><p><b>Rose</b>{{by:13-flowers:13}}</p></figure>
+    </div>
+  </div>
+  <div class="dg-bar">
+    <p class="dg-hint">Drag the table, scroll it or use the arrow keys.</p>
+    <button class="dg-back" type="button" data-back>Back to the middle</button>
+    <p>Photos on {{unsplash}}</p>
+  </div>
+</section>
+=== js
+const view = $('[data-view]'), items = $$('.dg-item');
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+let drag = null, glide = 0;
+
+const smooth = () => (still.matches ? 'auto' : 'smooth');
+function center(el, behavior) {
+  const v = view.getBoundingClientRect(), b = el.getBoundingClientRect();
+  view.scrollBy({ left: b.left + b.width / 2 - v.left - v.width / 2, top: b.top + b.height / 2 - v.top - v.height / 2, behavior });
+}
+function look(item) {
+  items.forEach((el) => { el.toggleAttribute('data-on', el === item); el.querySelector('button').setAttribute('aria-pressed', el === item); });
+  view.toggleAttribute('data-look', !!item);
+}
+items.forEach((item) => item.querySelector('button').addEventListener('click', () => {
+  if (drag?.moved) return;
+  const on = item.hasAttribute('data-on');
+  look(on ? null : item);
+  if (!on) center(item.querySelector('button'), smooth());
+}));
+$('[data-back]').addEventListener('click', () => { cancelAnimationFrame(glide); look(null); center($('.dg-title'), smooth()); });
+
+// Touch and trackpads scroll the table by themselves. This adds dragging for a mouse.
+view.addEventListener('pointerdown', (e) => {
+  if (e.pointerType !== 'mouse' || e.button || e.target.closest('a')) return;
+  cancelAnimationFrame(glide);
+  drag = { id: e.pointerId, x: e.clientX, y: e.clientY, left: view.scrollLeft, top: view.scrollTop, vx: 0, vy: 0, t: e.timeStamp, moved: false };
+});
+addEventListener('pointermove', (e) => {
+  if (!drag || drag.done || e.pointerId !== drag.id) return;
+  const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+  if (!drag.moved && Math.hypot(dx, dy) < 6) return;
+  if (!drag.moved) { drag.moved = true; look(null); view.setAttribute('data-drag', ''); }
+  const dt = Math.max(1, e.timeStamp - drag.t), left = drag.left - dx, top = drag.top - dy;
+  drag.vx = drag.vx * 0.6 + ((left - view.scrollLeft) / dt) * 0.4;
+  drag.vy = drag.vy * 0.6 + ((top - view.scrollTop) / dt) * 0.4;
+  drag.t = e.timeStamp;
+  view.scrollTo(left, top);
+});
+function drop(e) {
+  if (!drag || drag.done || e.pointerId !== drag.id) return;
+  drag.done = true;
+  view.removeAttribute('data-drag');
+  let { vx, vy } = drag, then = performance.now();
+  const slide = (now) => {
+    const dt = Math.min(40, now - then), keep = Math.exp(-dt / 260);
+    then = now;
+    view.scrollBy(vx * dt, vy * dt);
+    vx *= keep;
+    vy *= keep;
+    if (Math.hypot(vx, vy) > 0.02) glide = requestAnimationFrame(slide);
+  };
+  if (drag.moved && !still.matches && e.timeStamp - drag.t < 80) glide = requestAnimationFrame(slide);
+  setTimeout(() => { if (drag?.done) drag = null; }, 0); // After the click that follows
+}
+addEventListener('pointerup', drop);
+addEventListener('pointercancel', drop);
+view.addEventListener('dragstart', (e) => e.preventDefault());
+view.addEventListener('wheel', () => cancelAnimationFrame(glide), { passive: true });
+center($('.dg-title'), 'auto');

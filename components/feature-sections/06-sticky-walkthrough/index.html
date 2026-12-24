@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sticky Walkthrough features for Wayside</title>
+<meta name="description" content="Scroll through a day in a camper van while each new photo slides over the last one.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Caprasimo&amp;family=Asap:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+/* Hallmark · features · custom · component scope · signature: full-height photos that pile up like slides while the words move past */
+/* Hallmark · pre-emit critique: P5 H5 E4 S5 R5 V5 · weakest: E, pinned photos are a known pattern; here it is pure layout with no scroll code to break */
+/* Hallmark · waive 26b · Four sentences and four links · every link always leads somewhere, so nothing is ever switched off */
+:root {
+  --sw-bg: oklch(29% 0.055 155);
+  --sw-ink: oklch(91% 0.105 95);
+  --sw-over: oklch(97% 0.05 98);
+  --sw-focus: var(--sw-ink);
+  --sw-font: "Asap", "Segoe UI", system-ui, sans-serif;
+  --sw-font-display: "Caprasimo", Georgia, serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body { background: var(--sw-bg); color: var(--sw-ink); font-family: var(--sw-font); -webkit-font-smoothing: antialiased; }
+
+.sw { box-sizing: border-box; min-height: 100svh; background: var(--sw-bg); color: var(--sw-ink); font-family: var(--sw-font); font-size: 1.0625rem; line-height: 1.45; }
+.sw *, .sw *::before, .sw *::after { box-sizing: border-box; }
+.sw :where(h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote, fieldset, legend, pre) { margin: 0; padding: 0; border: 0; min-width: 0; }
+.sw :where(h1, h2, h3) { text-wrap: balance; }
+.sw :where(p, li) { text-wrap: pretty; }
+.sw [hidden] { display: none; }
+.sw :focus-visible { outline: 3px solid var(--sw-focus); outline-offset: 3px; }
+.sw :is(button, summary):active { translate: 0 1px; }
+.sw button:disabled { cursor: default; translate: none; }
+
+@media (prefers-reduced-motion: no-preference) { html:has(.sw) { scroll-behavior: smooth; } }
+
+/* The rows are named here so that -1 means the end of the fourth one. */
+.sw { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(4, auto); }
+.sw-pic { grid-column: 2; grid-row: var(--n) / -1; position: sticky; top: 0; align-self: start; height: 100svh; background: var(--sw-bg); }
+.sw-pic img { width: 100%; height: 100%; object-fit: cover; }
+.sw-step { grid-column: 1; grid-row: var(--n); display: flex; flex-direction: column; justify-content: center; min-height: 100svh; padding: 48px 48px 48px max(48px, calc((100vi - 1560px) / 2)); }
+.sw-step:has(.sw-title) { justify-content: space-between; }
+.sw-title { max-width: 8ch; font: 400 clamp(3rem, 0.6rem + 5vw, 6.5rem)/0.98 var(--sw-font-display); letter-spacing: -0.025em; overflow-wrap: break-word; }
+.sw-step h3 { font: 400 clamp(2.5rem, 1rem + 3vw, 4.5rem)/1 var(--sw-font-display); letter-spacing: -0.02em; }
+.sw-step p { max-width: 27ch; margin-top: 16px; font-size: clamp(1.25rem, 1rem + 0.6vw, 1.625rem); line-height: 1.36; }
+
+.sw-nav { grid-column: 2; grid-row: 1 / -1; position: sticky; bottom: 24px; z-index: 1; align-self: end; justify-self: center; display: flex; margin-bottom: 24px; background: var(--sw-ink); color: var(--sw-bg); }
+.sw-nav a { display: grid; place-items: center; min-width: 88px; min-height: 52px; padding: 0 20px; color: inherit; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.sw-nav a:hover { background: var(--sw-over); }
+.sw-nav a[aria-current] { background: var(--sw-bg); color: var(--sw-ink); outline: 2px solid var(--sw-ink); outline-offset: -2px; }
+.sw-nav a:focus-visible { outline: 3px solid var(--sw-bg); outline-offset: -8px; }
+.sw-nav a[aria-current]:focus-visible { outline-color: var(--sw-ink); }
+.sw-by { grid-column: 1; padding: 0 48px 24px max(48px, calc((100vi - 1560px) / 2)); font-size: 0.875rem; }
+.sw-by a { color: inherit; }
+
+@media (max-width: 799px) {
+  .sw { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .sw-pic, .sw-step, .sw-by { grid-column: 1; grid-row: auto; }
+  .sw-pic { position: static; height: auto; aspect-ratio: 5 / 4; }
+  .sw-nav { display: none; }
+  .sw-step { min-height: 0; padding: 28px 20px 48px; }
+  .sw-step:has(.sw-title) { display: contents; }
+  .sw-title { order: -2; padding: 40px 20px 28px; font-size: clamp(3rem, 15vw, 5.5rem); }
+  .sw-lead { order: -1; }
+  .sw-first { padding: 28px 20px 48px; }
+  .sw-by { padding: 0 20px 24px; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="sw" aria-labelledby="sw-title">
+    <div class="sw-step" id="sw-drive" style="--n:1">
+      <h2 class="sw-title" id="sw-title">One key. Four rooms.</h2>
+      <div class="sw-first">
+        <h3>Drive</h3>
+        <p>It parks where a car parks and needs an ordinary licence. The bed stays made while you do it.</p>
+      </div>
+    </div>
+    <div class="sw-pic sw-lead" style="--n:1"><img src="https://images.unsplash.com/photo-1784870519359-ba501e34f3cd?w=1500&amp;q=80&amp;auto=format&amp;fit=crop" alt="White camper van on an empty road under heavy clouds" style="object-position:32% 60%"></div>
+    <div class="sw-pic" style="--n:2"><img src="https://images.unsplash.com/photo-1688053542901-b34a1c60f8e1?w=1500&amp;q=80&amp;auto=format&amp;fit=crop" alt="Wooden kitchen unit at the open side door of a van, with hills beyond" style="object-position:60% 50%"></div>
+    <div class="sw-step" id="sw-cook" style="--n:2">
+      <h3>Cook</h3>
+      <p>Slide the door back and the worktop is outside. Two rings, a deep sink and a drawer of sharp knives.</p>
+    </div>
+    <div class="sw-pic" style="--n:3"><img src="https://images.unsplash.com/photo-1754147840862-ea1c2759ec8a?w=1500&amp;q=80&amp;auto=format&amp;fit=crop" alt="Hand lifting a coffee pot off a camping stove beside a blue enamel mug"></div>
+    <div class="sw-step" id="sw-brew" style="--n:3">
+      <h3>Brew</h3>
+      <p>There is a coffee pot, four enamel mugs and enough gas for two weeks of slow mornings.</p>
+    </div>
+    <div class="sw-pic" style="--n:4"><img src="https://images.unsplash.com/photo-1510343513665-4527e381af08?w=1500&amp;q=80&amp;auto=format&amp;fit=crop" alt="View from a bed through open van doors to a dark forest and mountains"></div>
+    <div class="sw-step" id="sw-sleep" style="--n:4">
+      <h3>Sleep</h3>
+      <p>A real mattress, wool blankets and blackout blinds. Or leave the back doors open and skip the blinds.</p>
+    </div>
+    <nav class="sw-nav" aria-label="Parts of the day">
+      <a href="#sw-drive" aria-current="true">Drive</a><a href="#sw-cook">Cook</a><a href="#sw-brew">Brew</a><a href="#sw-sleep">Sleep</a>
+    </nav>
+    <p class="sw-by">Photos on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a> by <a href="https://unsplash.com/@abduzeedo?utm_source=component_library&amp;utm_medium=referral">Fabio Sasso</a>, <a href="https://unsplash.com/@leo_visions_?utm_source=component_library&amp;utm_medium=referral">Leo_Visions</a>, <a href="https://unsplash.com/@katjaano?utm_source=component_library&amp;utm_medium=referral">Katja Ano</a> and <a href="https://unsplash.com/@tslphoto?utm_source=component_library&amp;utm_medium=referral">Tyler Lillico</a>.</p>
+  </section>
+</main>
+<script>
+(() => {
+  const root = document.querySelector('.sw');
+  const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
+  root.dataset.js = '';
+
+  const links = $$('.sw-nav a');
+  const seen = new IntersectionObserver((all) => all.forEach((x) => {
+    if (!x.isIntersecting) return;
+    links.forEach((a) => (a.hash === '#' + x.target.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+  }), { rootMargin: '-50% 0px -50% 0px' });
+  $$('.sw-step').forEach((s) => seen.observe(s));
+
+  // Photos that drop on a shaky connection get two more tries.
+  const again = (img) => {
+    const n = Number(img.dataset.tries || 0);
+    if (n > 1) return;
+    img.dataset.tries = n + 1;
+    setTimeout(() => { img.src = img.src; }, 600 * (n + 1));
+  };
+  root.addEventListener('error', (e) => { if (e.target.tagName === 'IMG') again(e.target); }, true);
+  root.querySelectorAll('img').forEach((img) => { if (img.complete && !img.naturalWidth && img.src) again(img); });
+})();
+</script>
+</body>
+</html>

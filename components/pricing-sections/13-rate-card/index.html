@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rate Card pricing for Noor Haddad</title>
+<meta name="description" content="An independent brand designer's printed rate card: three fixed-price packages with week-by-week timeline bars, included work, deposits and a day rate.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,500;0,600;1,400&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · pricing · custom · component scope · signature: a printed rate card whose timeline bars are counted out in weeks, and a Compare switch that lines the three up on one shared scale */
+/* Hallmark · pre-emit critique: P4 H5 E5 S4 R4 V4 · weakest: S, a ruled price list is a familiar form; the week-counted bars and the shared-scale switch make the card about time as much as money */
+:root {
+  --rc-desk: oklch(93% 0.006 240);
+  --rc-paper: oklch(98.2% 0.004 240);
+  --rc-ink: oklch(23% 0.02 255);
+  --rc-ink-soft: oklch(43% 0.02 255);
+  --rc-pencil: oklch(78% 0.008 250);
+  --rc-pencil-2: oklch(88% 0.006 250);
+  --rc-blue: oklch(42% 0.13 258);
+  --rc-blue-2: oklch(34% 0.12 258);
+  --rc-blue-wash: oklch(94% 0.025 258);
+  --rc-on-blue: oklch(98.2% 0.004 240);
+  --rc-shadow: oklch(40% 0.02 250 / 0.14);
+  --rc-font-display: "Spectral", Georgia, serif;
+  --rc-font-text: "Work Sans", "Segoe UI", system-ui, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--rc-desk);
+  color: var(--rc-ink);
+  font-family: var(--rc-font-text);
+  -webkit-font-smoothing: antialiased;
+}
+main { flex: 1; }
+
+.rc {
+  padding: 32px 12px 56px;
+  color: var(--rc-ink);
+  font-family: var(--rc-font-text);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.rc *, .rc *::before, .rc *::after { box-sizing: border-box; }
+.rc :where(h2, h3, p, ul, dl, dd) { margin: 0; }
+.rc :where(ul) { padding: 0; list-style: none; }
+.rc :where(a) { color: inherit; }
+.rc :focus-visible { outline: 2px solid var(--rc-blue); outline-offset: 3px; }
+
+/* The printed card */
+.rc-sheet {
+  max-width: 1120px;
+  margin-inline: auto;
+  padding: 24px 20px 32px;
+  background: var(--rc-paper);
+  border: 1px solid var(--rc-pencil);
+  box-shadow: 0 1px 0 var(--rc-pencil-2), 0 24px 40px -24px var(--rc-shadow);
+}
+
+.rc-top {
+  display: grid;
+  gap: 20px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--rc-ink);
+}
+.rc-who { display: grid; gap: 4px; }
+.rc-name { font-family: var(--rc-font-display); font-style: italic; font-weight: 400; font-size: 1.5rem; line-height: 1.2; }
+.rc-role { color: var(--rc-ink-soft); }
+.rc-title { display: grid; gap: 20px; }
+.rc-title h2 {
+  font-family: var(--rc-font-display);
+  font-weight: 300;
+  font-size: clamp(2.5rem, 1.8rem + 2.8vw, 4rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+.rc-sample { color: var(--rc-ink-soft); font-size: 0.9375rem; }
+
+.rc-tools {
+  display: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rc-pencil);
+}
+.rc[data-js] .rc-tools { display: flex; }
+.rc-tools-note { color: var(--rc-ink-soft); font-size: 0.9375rem; }
+.rc-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 500 1rem/1.2 var(--rc-font-text);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.rc-track-ui { position: relative; width: 44px; height: 24px; border: 1.5px solid var(--rc-ink); border-radius: 999px; flex: none; }
+.rc-knob {
+  position: absolute; top: 3px; left: 3px; width: 15px; height: 15px; border-radius: 50%;
+  background: var(--rc-ink);
+  transition: transform 200ms cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+.rc-switch[aria-checked="true"] .rc-track-ui { background: var(--rc-blue); border-color: var(--rc-blue); }
+.rc-switch[aria-checked="true"] .rc-knob { transform: translateX(20px); background: var(--rc-on-blue); }
+.rc-switch:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Column heads (wide screens only) */
+.rc-heads { display: none; }
+
+/* Packages */
+.rc-pkgs { display: grid; }
+.rc-pkg {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 12px 16px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--rc-pencil);
+}
+.rc-num {
+  font-family: var(--rc-font-display);
+  font-weight: 300;
+  font-size: 2.25rem;
+  line-height: 1;
+  color: var(--rc-blue);
+  font-variant-numeric: lining-nums;
+}
+.rc-what { display: grid; gap: 8px; align-content: start; }
+.rc-pkg h3 { font-family: var(--rc-font-display); font-weight: 500; font-size: 1.625rem; line-height: 1.15; text-wrap: balance; }
+.rc-desc { color: var(--rc-ink-soft); }
+.rc-why { color: var(--rc-blue-2); font-size: 0.9375rem; font-weight: 500; }
+.rc-when, .rc-cost, .rc-inc { grid-column: 2; min-width: 0; }
+
+/* Timeline bar, counted in weeks */
+.rc-when { display: grid; gap: 8px; align-content: start; }
+.rc-dur { display: flex; justify-content: space-between; gap: 12px; font-size: 0.9375rem; }
+.rc-dur strong { font-weight: 600; }
+.rc-dur span { color: var(--rc-ink-soft); }
+.rc-lane { position: relative; padding: 4px 0; border-left: 1px solid var(--rc-ink); }
+.rc-bar {
+  --rc-scale: 1;
+  display: grid;
+  grid-template-columns: repeat(var(--rc-weeks, 4), minmax(0, 1fr));
+  gap: 2px;
+  height: 16px;
+  transform-origin: left center;
+  transition: transform 520ms cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+.rc-bar span { background: var(--rc-blue); }
+.rc-bar span:first-child { background: var(--rc-blue-2); }
+.rc[data-compare] .rc-bar { transform: scaleX(var(--rc-scale)); }
+.rc-ticks { display: none; justify-content: space-between; font-size: 0.8125rem; color: var(--rc-ink-soft); font-variant-numeric: tabular-nums; }
+.rc[data-compare] .rc-ticks { display: flex; }
+
+/* Price, deposit, action */
+.rc-cost { display: grid; gap: 4px; align-content: start; }
+.rc-price {
+  font-family: var(--rc-font-display);
+  font-weight: 500;
+  font-size: 2.25rem;
+  line-height: 1.05;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.rc-dep { font-size: 0.9375rem; color: var(--rc-ink-soft); }
+.rc-act { padding-top: 12px; }
+.rc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--rc-blue);
+  border-radius: 2px;
+  font: 500 0.9375rem/1.2 var(--rc-font-text);
+  text-decoration: none;
+  white-space: nowrap;
+  color: var(--rc-blue);
+  background: transparent;
+}
+.rc-btn:hover { background: var(--rc-blue-wash); }
+.rc-btn-primary { background: var(--rc-blue); color: var(--rc-on-blue); }
+.rc-btn-primary:hover { background: var(--rc-blue-2); border-color: var(--rc-blue-2); }
+.rc-btn:active { transform: translateY(1px); }
+
+/* What's included */
+.rc-inc summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-weight: 500;
+  cursor: pointer;
+  list-style: none;
+}
+.rc-inc summary::-webkit-details-marker { display: none; }
+.rc-inc summary::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform 200ms ease;
+}
+.rc-inc[open] summary::before { transform: rotate(45deg); }
+.rc-inc summary:hover { color: var(--rc-blue); }
+.rc-inc ul { display: grid; gap: 4px; padding: 4px 0 8px 16px; }
+.rc-inc li { position: relative; padding-left: 16px; color: var(--rc-ink-soft); }
+.rc-inc li::before { content: ""; position: absolute; left: 0; top: 0.75em; width: 8px; height: 1px; background: var(--rc-ink-soft); }
+
+/* Card foot: day rate and deposit terms */
+.rc-terms {
+  display: grid;
+  gap: 16px;
+  padding-top: 24px;
+}
+.rc-terms div { display: grid; gap: 4px; }
+.rc-terms dt { font-family: var(--rc-font-display); font-weight: 500; font-size: 1.25rem; }
+.rc-terms dd { color: var(--rc-ink-soft); }
+
+.rc-sr {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+@media (min-width: 768px) {
+  .rc { padding: 48px 24px 64px; }
+  .rc-sheet { padding: 32px 40px 40px; }
+  .rc-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: end; }
+  .rc-pkg { grid-template-columns: 48px minmax(0, 1.2fr) minmax(0, 1fr); }
+  .rc-what { grid-column: 2; grid-row: 1; }
+  .rc-cost { grid-column: 3; grid-row: 1; justify-items: end; text-align: right; }
+  .rc-when, .rc-inc { grid-column: 2 / -1; }
+  .rc-terms { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+}
+
+@media (min-width: 1100px) {
+  .rc-sheet { padding: 40px 56px 48px; }
+  .rc-heads {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1.25fr) minmax(0, 1.35fr) minmax(0, 0.9fr);
+    gap: 32px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--rc-pencil);
+    color: var(--rc-ink-soft);
+    font-size: 0.9375rem;
+  }
+  .rc-heads span:first-child { grid-column: 2; }
+  .rc-heads span:last-child { text-align: right; }
+  .rc-pkg { grid-template-columns: 56px minmax(0, 1.25fr) minmax(0, 1.35fr) minmax(0, 0.9fr); column-gap: 32px; padding: 32px 0 24px; }
+  .rc-what { grid-column: 2; }
+  .rc-when { grid-column: 3; grid-row: 1; padding-top: 8px; }
+  .rc-cost { grid-column: 4; grid-row: 1; }
+  .rc-inc { grid-column: 2 / -1; }
+  .rc-inc ul { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rc-bar, .rc-knob, .rc-inc summary::before { transition: none; }
+  .rc-btn:active { transform: none; }
+}
+</style>
+</head>
+<body>
+<main>
+<section class="rc" aria-labelledby="rc-title">
+  <div class="rc-sheet">
+    <div class="rc-top">
+      <div class="rc-who">
+        <p class="rc-name">Noor Haddad</p>
+        <p class="rc-role">Independent brand designer</p>
+      </div>
+      <div class="rc-title">
+        <h2 id="rc-title">Rate card for 2027</h2>
+        <p class="rc-sample">Fixed sample prices in US dollars. Timelines count from the kickoff call.</p>
+      </div>
+    </div>
+
+    <div class="rc-tools">
+      <button class="rc-switch" type="button" role="switch" aria-checked="false" data-rc-compare>
+        <span class="rc-track-ui" aria-hidden="true"><span class="rc-knob"></span></span>
+        <span>Compare timelines</span>
+      </button>
+      <p class="rc-tools-note" data-rc-note>Each bar shows its own weeks.</p>
+    </div>
+
+    <div class="rc-heads" aria-hidden="true">
+      <span>Package</span>
+      <span>Timeline</span>
+      <span>Price</span>
+    </div>
+
+    <div class="rc-pkgs">
+      <article class="rc-pkg" data-rc-pkg="starter" aria-labelledby="rc-p-starter">
+        <p class="rc-num" aria-hidden="true">1</p>
+        <div class="rc-what">
+          <h3 id="rc-p-starter">Starter identity</h3>
+          <p class="rc-desc">A wordmark, colours and type for a new venture finding its feet.</p>
+        </div>
+        <div class="rc-when">
+          <p class="rc-dur"><strong data-rc-weeks>3 weeks</strong><span data-rc-of></span></p>
+          <div class="rc-lane"><div class="rc-bar" data-rc-bar style="--rc-weeks: 3" aria-hidden="true"><span></span><span></span><span></span></div></div>
+          <p class="rc-ticks" aria-hidden="true" data-rc-ticks></p>
+        </div>
+        <div class="rc-cost">
+          <p class="rc-price" data-rc-price>$4,800</p>
+          <p class="rc-dep" data-rc-dep>$1,920 deposit, $2,880 on handover</p>
+          <p class="rc-act"><a class="rc-btn" href="mailto:studio@noorhaddad.example?subject=Enquiry%3A%20Starter%20identity">Enquire about this package</a></p>
+        </div>
+        <details class="rc-inc">
+          <summary>What’s included</summary>
+          <ul>
+            <li>One kickoff call and a short brief</li>
+            <li>Two wordmark routes, one refined</li>
+            <li>Colour and type pairing</li>
+            <li>A one-page usage sheet</li>
+            <li>Files for print and screen</li>
+            <li>One round of changes</li>
+          </ul>
+        </details>
+      </article>
+
+      <article class="rc-pkg" data-rc-pkg="full" aria-labelledby="rc-p-full">
+        <p class="rc-num" aria-hidden="true">2</p>
+        <div class="rc-what">
+          <h3 id="rc-p-full">Full identity</h3>
+          <p class="rc-desc">A complete visual system, with the rules to keep it consistent.</p>
+          <p class="rc-why">Recommended if you are launching a company and need more than a logo.</p>
+        </div>
+        <div class="rc-when">
+          <p class="rc-dur"><strong data-rc-weeks>7 weeks</strong><span data-rc-of></span></p>
+          <div class="rc-lane"><div class="rc-bar" data-rc-bar style="--rc-weeks: 7" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+          <p class="rc-ticks" aria-hidden="true" data-rc-ticks></p>
+        </div>
+        <div class="rc-cost">
+          <p class="rc-price" data-rc-price>$12,500</p>
+          <p class="rc-dep" data-rc-dep>$5,000 deposit, $7,500 on handover</p>
+          <p class="rc-act"><a class="rc-btn rc-btn-primary" href="mailto:studio@noorhaddad.example?subject=Enquiry%3A%20Full%20identity">Enquire about this package</a></p>
+        </div>
+        <details class="rc-inc">
+          <summary>What’s included</summary>
+          <ul>
+            <li>Research and a positioning workshop</li>
+            <li>Logo suite and monogram</li>
+            <li>Colour, type and grid system</li>
+            <li>Stationery and social templates</li>
+            <li>A 24-page brand guide</li>
+            <li>Two rounds of changes</li>
+          </ul>
+        </details>
+      </article>
+
+      <article class="rc-pkg" data-rc-pkg="web" aria-labelledby="rc-p-web">
+        <p class="rc-num" aria-hidden="true">3</p>
+        <div class="rc-what">
+          <h3 id="rc-p-web">Identity plus website</h3>
+          <p class="rc-desc">The full identity, carried into a designed and built marketing site.</p>
+        </div>
+        <div class="rc-when">
+          <p class="rc-dur"><strong data-rc-weeks>12 weeks</strong><span data-rc-of></span></p>
+          <div class="rc-lane"><div class="rc-bar" data-rc-bar style="--rc-weeks: 12" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+          <p class="rc-ticks" aria-hidden="true" data-rc-ticks></p>
+        </div>
+        <div class="rc-cost">
+          <p class="rc-price" data-rc-price>$21,000</p>
+          <p class="rc-dep" data-rc-dep>$8,400 deposit, $12,600 on handover</p>
+          <p class="rc-act"><a class="rc-btn" href="mailto:studio@noorhaddad.example?subject=Enquiry%3A%20Identity%20plus%20website">Enquire about this package</a></p>
+        </div>
+        <details class="rc-inc">
+          <summary>What’s included</summary>
+          <ul>
+            <li>Everything in Full identity</li>
+            <li>Site map and wireframes</li>
+            <li>Design for up to eight pages</li>
+            <li>Build on a simple editable CMS</li>
+            <li>Launch checks and a handover call</li>
+            <li>Thirty days of fixes after launch</li>
+          </ul>
+        </details>
+      </article>
+    </div>
+
+    <dl class="rc-terms">
+      <div><dt>Day rate</dt><dd data-rc-day>$750 a day for smaller jobs and changes after handover.</dd></div>
+      <div><dt>Deposit</dt><dd data-rc-depnote>40% to book a start date, the rest on handover.</dd></div>
+      <div><dt>Availability</dt><dd>Sample: next start dates from March 2027.</dd></div>
+    </dl>
+
+    <p class="rc-sr" role="status" aria-live="polite" data-rc-live></p>
+  </div>
+</section>
+</main>
+
+<script>
+(() => {
+  const root = document.querySelector('.rc');
+  if (!root) return;
+  root.setAttribute('data-js', '');
+
+  // Sample data in US dollars.
+  const PACKAGES = {
+    starter: { name: 'Starter identity', price: 4800, weeks: 3 },
+    full: { name: 'Full identity', price: 12500, weeks: 7 },
+    web: { name: 'Identity plus website', price: 21000, weeks: 12 },
+  };
+  const DEPOSIT = 0.4;
+  const DAY_RATE = 750;
+  const TICK_STEPS = 4;
+
+  const cents = (n) => Math.round(n * 100) / 100;
+  const split = (price) => {
+    const deposit = cents(price * DEPOSIT);
+    return { deposit, balance: cents(price - deposit) };
+  };
+  const maxWeeks = () => Math.max(...Object.values(PACKAGES).map((p) => p.weeks));
+  const scaleFor = (weeks, max) => weeks / max;
+  const ticks = (max, steps) => {
+    const out = [];
+    for (let i = 0; i <= steps; i += 1) out.push(Math.round((max * i) / steps));
+    return out;
+  };
+
+  const fmt = {};
+  const money = (n) => {
+    const whole = Math.abs(n - Math.round(n)) < 0.005;
+    const key = whole ? 'w' : 'c';
+    if (!fmt[key]) {
+      fmt[key] = new Intl.NumberFormat('en-US', {
+        style: 'currency', currency: 'USD',
+        minimumFractionDigits: whole ? 0 : 2, maximumFractionDigits: whole ? 0 : 2,
+      });
+    }
+    return fmt[key].format(whole ? Math.round(n) : n);
+  };
+  const weeksLabel = (n) => n + (n === 1 ? ' week' : ' weeks');
+
+  const max = maxWeeks();
+  const tickText = ticks(max, TICK_STEPS);
+
+  // Fill every figure and bar from the data.
+  Object.keys(PACKAGES).forEach((id) => {
+    const p = PACKAGES[id];
+    const el = root.querySelector('[data-rc-pkg="' + id + '"]');
+    const s = split(p.price);
+    el.querySelector('[data-rc-price]').textContent = money(p.price);
+    el.querySelector('[data-rc-dep]').textContent = money(s.deposit) + ' deposit, ' + money(s.balance) + ' on handover';
+    el.querySelector('[data-rc-weeks]').textContent = weeksLabel(p.weeks);
+    const bar = el.querySelector('[data-rc-bar]');
+    bar.style.setProperty('--rc-weeks', String(p.weeks));
+    bar.style.setProperty('--rc-scale', String(scaleFor(p.weeks, max)));
+    bar.textContent = '';
+    for (let i = 0; i < p.weeks; i += 1) bar.append(document.createElement('span'));
+    const tickRow = el.querySelector('[data-rc-ticks]');
+    tickRow.textContent = '';
+    tickText.forEach((t, i) => {
+      const span = document.createElement('span');
+      span.textContent = i === tickText.length - 1 ? t + ' wk' : String(t);
+      tickRow.append(span);
+    });
+  });
+  root.querySelector('[data-rc-day]').textContent = money(DAY_RATE) + ' a day for smaller jobs and changes after handover.';
+  root.querySelector('[data-rc-depnote]').textContent = Math.round(DEPOSIT * 100) + '% to book a start date, the rest on handover.';
+
+  const live = root.querySelector('[data-rc-live]');
+  let liveTimer = 0;
+  const announce = (text) => {
+    window.clearTimeout(liveTimer);
+    liveTimer = window.setTimeout(() => { live.textContent = text; }, 300);
+  };
+
+  // Compare: every bar on the longest package's week scale.
+  const sw = root.querySelector('[data-rc-compare]');
+  const note = root.querySelector('[data-rc-note]');
+  sw.addEventListener('click', () => {
+    const on = sw.getAttribute('aria-checked') !== 'true';
+    sw.setAttribute('aria-checked', String(on));
+    root.toggleAttribute('data-compare', on);
+    note.textContent = on ? 'All bars share one ' + max + '-week scale.' : 'Each bar shows its own weeks.';
+    root.querySelectorAll('[data-rc-of]').forEach((el) => { el.textContent = on ? 'of ' + max : ''; });
+    const parts = Object.values(PACKAGES).map((p) => p.name + ' ' + weeksLabel(p.weeks));
+    announce(on
+      ? 'Timelines on a shared ' + max + '-week scale: ' + parts.join(', ') + '.'
+      : 'Each timeline shown at its own length.');
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+# Class Packs pricing section
+
+Build the class pricing for Still Point, a yoga studio. Four passes (Drop-in, 5 classes, 10 classes, Unlimited monthly) are a row of round selectable chips. The chosen pass appears on a soft sage sheet as a grid of dots, one per class, beside its cost per class, its validity and a short note on what to bring. For Unlimited, the dots become thirty open rings, one per day, and a line says from how many classes a month it beats the best pack. It should feel calm, and make the arithmetic visible rather than sell.
+
+## Composition
+
+- `<section class="cp" aria-labelledby="cp-title">` inside `<main>`, 56px top and 72px bottom padding, content capped at 1160px.
+- Header: two columns from 900px. The h2 "Come as often as suits you" is on the left; the intro and "Sample prices in US dollars" are on the right, aligned to the bottom.
+- Chips: a `<fieldset>` with the legend "Choose a pass" and four equal columns (max 720px). Each chip is a circle (`clamp(64px, 12vw, 120px)`) holding 1, 5, 10 or the infinity sign, with the name and price centred below it.
+- Sheet: one panel with a 32px radius and 40px padding. From 900px it has two columns: the dot grid and its caption on the left; the name, the big cost per class, the total line, a `<dl>` (Valid for, What to bring) and one primary button on the right.
+- The dot grid is 10 fixed columns of 20px dots with a 12px gap (16px on phones, 14px at 320px). It reserves three rows, so switching passes never shifts the layout.
+
+## Art direction
+
+- Tokens with the `cp` prefix: sand oklch(94.5% 0.022 82), deep sand oklch(89% 0.03 80), sage oklch(90% 0.035 145), mid sage oklch(78% 0.05 148), deep sage oklch(52% 0.07 150), plum ink oklch(30% 0.075 335), soft plum oklch(42% 0.06 335), plum hover oklch(38% 0.09 335), text on plum oklch(96% 0.02 82).
+- Nunito. 800 for the h2 (`clamp(2.25rem, 3vw + 1rem, 3.5rem)`), the chip numerals and the 64px tabular cost per class; 700 for names and the button; 400 to 600 for body.
+- Chips at rest: deep sand with a 2px mid-sage ring. Selected: plum fill, a double ring (4px sand, then 2px plum) and an underlined name.
+- Dots are deep sage. Unlimited uses rings: transparent with a 3px inset shadow. Nothing is boxed inside the sheet; rows are split by 1px rules.
+
+## Interaction
+
+- Chips are native radios with the input visually hidden. Click, tap, or use the arrow keys. A disc scales to 1.04 on hover.
+- On change, the dots scale in from 0.2 with a fade (380ms, `cubic-bezier(0.3, 1.5, 0.5, 1)`, 28ms stagger).
+- Arithmetic from the sample prices ($22, $100, $180, $160 a month):
+  - Cost per class: $22, $20 and $18.
+  - Saving against the same number of drop-ins: $10 and $40.
+  - Unlimited break-even: `ceil(160 / 18) = 9` classes.
+  - Unlimited at 3 classes a week: `round(3 × 52 / 12) = 13` classes, so $12.31 each.
+- The button label and href follow the pass ("Book a drop-in", "Start unlimited").
+- One `aria-live="polite"` region announces the pass and its figures, debounced by 300ms.
+
+## Accessibility and fallbacks
+
+- The disc numerals are `aria-hidden`, so each radio is named by the pass and price. Unlimited shows "$160/mo" and says "$160 a month".
+- The focus ring is a 3px plum outline, 10px outside the disc so it clears the selected ring, and it appears instantly.
+- The dot grid is `aria-hidden`; its caption says the same thing in words.
+- Reduced motion: no dot stagger and no hover scale.
+- Without JavaScript: the radios ship `disabled` with 10 classes checked, and that sheet, with its ten dots, is in the markup.
+
+## Content
+
+Still Point, the passes, prices, validity and what-to-bring notes are sample content. The 30-day month and 3-a-week assumptions are stated in the copy. Keep the sample prices line.
+
+## Dependencies
+
+Google Fonts: Nunito (400, 600, 700, 800). No libraries.
+
+## Integrating into an existing codebase
+
+- React or Next.js: keep `PASSES` as data and the key in state, and derive figures with a pure `summary(key)`. Restart the dot animation by changing the list's `key`.
+- Vue: a `computed` summary, and `v-for` dots with `:style="{ '--cp-i': i }"`.
+- Plain HTML: paste as is and edit `PASSES`, `DAYS_IN_MONTH` and `CLASSES_A_WEEK`.
+- Map `--cp-*` onto your palette and keep every selector under `.cp`.
+
+## Acceptance checks
+
+- [ ] 10 classes shows "$18 a class" and "$180 for the pack, $40 less than ten drop-ins."
+- [ ] 5 classes shows $20 a class and $10 less than five drop-ins.
+- [ ] Unlimited shows thirty rings, "$12.31 a class at 3 a week" and "Worth it from 9 classes a month".
+- [ ] Arrow keys move between chips, and each change is announced once.
+- [ ] The selected chip is marked by fill, ring and underline, not colour alone.
+- [ ] Switching passes never shifts the content below.
+- [ ] At 320px the four chips fit on one row.
+- [ ] With scripting off, the default pass reads completely.

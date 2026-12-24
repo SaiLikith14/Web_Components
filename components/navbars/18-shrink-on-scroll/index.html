@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shrink on Scroll navbar for Casa Alba</title>
+<meta name="description" content="A transparent hotel nav over a sea-and-sand hero with a centred Bodoni wordmark and split links; after 80px of scroll it shrinks onto a solid ivory bar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..600&family=Red+Hat+Text:wght@400..600&display=swap" rel="stylesheet">
+<noscript><style>.sh .sh-menu-btn { display: none; }</style></noscript>
+<style>
+/* Hallmark · navbar · custom · component scope · nav: transparent bar over the hero with a centred wordmark between split link groups, condensing to a solid ivory bar after 80px of scroll · footer: none · signature: the Bodoni wordmark floats over a sea-and-sand field, then the whole bar draws in and settles on ivory like a hotel letterhead */
+/* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V5 · weakest: S, split links around a centred name is a known hotel shape; the scale-based shrink with an ivory bar that grows from the top edge, and a full-screen sea menu on phones, carry Casa Alba's calm */
+:root {
+  --sh-sea: oklch(33% 0.075 238);
+  --sh-sea-deep: oklch(27% 0.065 240);
+  --sh-sea-light: oklch(55% 0.075 222);
+  --sh-sand: oklch(87% 0.048 82);
+  --sh-ivory: oklch(97.6% 0.012 90);
+  --sh-ink: oklch(24% 0.03 245);
+  --sh-muted: oklch(45% 0.025 240);
+  --sh-on-sea-soft: oklch(87% 0.03 220);
+  --sh-rule: oklch(87% 0.02 85);
+  --sh-page-block: oklch(93.5% 0.014 85);
+  --sh-font-display: "Bodoni Moda", Didot, "Bodoni 72", Georgia, serif;
+  --sh-font: "Red Hat Text", "Segoe UI", "Helvetica Neue", sans-serif;
+}
+
+html { scroll-padding-top: 96px; }
+html, body { margin: 0; overflow-x: clip; }
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--sh-ivory);
+  color: var(--sh-muted);
+  font-family: var(--sh-font);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Navbar */
+.sh {
+  --sh-h: 72px;
+  --sh-bg-scale: 0.8333;
+  --sh-shift: -6px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  height: var(--sh-h);
+  color: var(--sh-ivory);
+  font-family: var(--sh-font);
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  transition: color 320ms ease-out;
+}
+.sh[data-js] { position: fixed; }
+.sh *, .sh *::before, .sh *::after { box-sizing: border-box; }
+.sh :where(ul, p) { margin: 0; padding: 0; list-style: none; }
+.sh :where(a) { color: inherit; text-decoration: none; }
+.sh a:focus-visible,
+.sh button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.sh-skip {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  background: var(--sh-ivory);
+  color: var(--sh-ink);
+  font-weight: 600;
+  white-space: nowrap;
+  transform: translateY(-200%);
+}
+.sh .sh-skip:focus-visible { transform: none; outline-color: var(--sh-ink); }
+
+/* The ivory bar grows down from the top edge once the page scrolls */
+.sh-bg { display: none; }
+.sh[data-js] .sh-bg {
+  display: block;
+  position: absolute;
+  inset: 0;
+  background: var(--sh-ivory);
+  border-bottom: 1px solid var(--sh-rule);
+  opacity: 0;
+  transform: scaleY(0.35);
+  transform-origin: 50% 0;
+  transition: opacity 320ms ease-out, transform 420ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.sh[data-scrolled] { color: var(--sh-ink); }
+.sh[data-scrolled] .sh-bg { opacity: 1; transform: scaleY(var(--sh-bg-scale)); }
+
+.sh-inner {
+  position: relative;
+  height: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding: 0 8px 0 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+}
+
+.sh-mark {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 0;
+  justify-self: start;
+  font-family: var(--sh-font-display);
+  font-size: 1.75rem;
+  font-weight: 500;
+  font-variation-settings: "opsz" 72;
+  line-height: 1;
+  white-space: nowrap;
+  transform-origin: 0 50%;
+  transition: transform 420ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.sh-menu-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transform-origin: 100% 50%;
+  transition: transform 420ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.sh-menu-btn:hover .sh-menu-lines span { transform: scaleX(0.7); }
+.sh-menu-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.sh-menu-btn:active .sh-menu-lines { transform: scaleX(0.85); }
+.sh-menu-lines { display: grid; gap: 8px; width: 24px; }
+.sh-menu-lines span { height: 1.5px; background: currentColor; transform-origin: 100% 50%; transition: transform 240ms ease-out; }
+.sh[data-scrolled] .sh-mark { transform: translateY(var(--sh-shift)) scale(0.88); }
+.sh[data-scrolled] .sh-menu-btn { transform: translateY(var(--sh-shift)) scale(0.92); }
+
+/* Links: a stacked list on phones, split around the wordmark from 960px */
+.sh-panel { grid-column: 1 / -1; }
+.sh-groups { display: flex; flex-wrap: wrap; column-gap: 24px; }
+.sh-links { display: flex; flex-wrap: wrap; column-gap: 24px; }
+.sh-links a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  white-space: nowrap;
+}
+.sh-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 10px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: 50% 50%;
+  transition: transform 260ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.sh-links a:hover::after,
+.sh-links a:focus-visible::after,
+.sh-links a[aria-current="page"]::after { transform: scaleX(1); }
+.sh-book {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 240ms ease-out, color 240ms ease-out;
+}
+.sh-book:hover { background: var(--sh-ivory); color: var(--sh-ink); border-color: var(--sh-ivory); }
+.sh-book:active { transform: translateY(1px); }
+.sh[data-scrolled] .sh-book { background: var(--sh-ink); color: var(--sh-ivory); border-color: var(--sh-ink); }
+.sh[data-scrolled] .sh-book:hover { background: var(--sh-sea); border-color: var(--sh-sea); }
+.sh-panel-foot { display: none; }
+
+/* Phones with scripting: a full-screen sea menu under the bar */
+.sh[data-js] .sh-panel {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  display: grid;
+  align-content: space-between;
+  gap: 40px;
+  padding: calc(var(--sh-h) + 32px) 24px 32px;
+  background: var(--sh-sea);
+  color: var(--sh-ivory);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 360ms ease-out;
+}
+.sh[data-js][data-menu] .sh-panel { opacity: 1; pointer-events: auto; }
+.sh[data-js] .sh-panel .sh-groups,
+.sh[data-js] .sh-panel .sh-links { display: grid; gap: 0; }
+.sh[data-js] .sh-panel .sh-links a {
+  min-height: 56px;
+  font-family: var(--sh-font-display);
+  font-size: clamp(2rem, 1.4rem + 3vw, 2.75rem);
+  font-variation-settings: "opsz" 72;
+  line-height: 1.1;
+}
+.sh[data-js] .sh-panel .sh-links a::after { bottom: 8px; }
+.sh[data-js] .sh-panel .sh-book {
+  justify-self: start;
+  margin-top: 24px;
+  min-height: 52px;
+  padding: 0 28px;
+  background: var(--sh-sand);
+  color: var(--sh-ink);
+  border-color: var(--sh-sand);
+}
+.sh[data-js] .sh-panel .sh-panel-foot { display: block; color: var(--sh-on-sea-soft); }
+.sh[data-js] .sh-panel .sh-panel-foot a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 0.3em; }
+.sh[data-js] .sh-panel li,
+.sh[data-js] .sh-panel .sh-book,
+.sh[data-js] .sh-panel .sh-panel-foot {
+  transform: translateY(16px);
+  transition: transform 520ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.sh[data-js][data-menu] .sh-panel li,
+.sh[data-js][data-menu] .sh-panel .sh-book,
+.sh[data-js][data-menu] .sh-panel .sh-panel-foot {
+  transform: none;
+  transition-delay: calc(80ms + var(--sh-i, 5) * 45ms);
+}
+.sh[data-menu] { color: var(--sh-ivory); }
+.sh[data-menu] .sh-bg { opacity: 0; }
+
+@media (min-width: 600px) {
+  .sh-inner { padding: 0 16px 0 32px; }
+  .sh-mark { font-size: 2rem; }
+  .sh[data-js] .sh-panel { padding-inline: 40px; }
+
+}
+
+/* Wide: split links around a centred wordmark; the whole inner row scales */
+@media (min-width: 960px) {
+  html { scroll-padding-top: 88px; }
+  .sh { --sh-h: 104px; --sh-bg-scale: 0.6923; --sh-shift: -16px; }
+  .sh-inner {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    padding: 0 40px;
+    gap: 32px;
+    transform-origin: 50% 50%;
+    transition: transform 420ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .sh[data-scrolled] .sh-inner { transform: translateY(var(--sh-shift)) scale(0.88); }
+  .sh[data-scrolled] .sh-mark,
+  .sh[data-scrolled] .sh-menu-btn { transform: none; }
+  .sh-menu-btn { display: none; }
+  .sh-mark { grid-column: 2; grid-row: 1; justify-self: center; font-size: 2.5rem; }
+  .sh-panel,
+  .sh-groups,
+  .sh[data-js] .sh-panel,
+  .sh[data-js] .sh-panel .sh-groups { display: contents; }
+  .sh[data-js] .sh-panel { color: inherit; pointer-events: auto; opacity: 1; }
+  .sh-links,
+  .sh[data-js] .sh-panel .sh-links { display: flex; flex-wrap: nowrap; gap: 32px; }
+  .sh-left { grid-column: 1; grid-row: 1; justify-self: start; }
+  .sh-right { grid-column: 3; grid-row: 1; justify-self: end; display: flex; align-items: center; gap: 32px; }
+  .sh[data-js] .sh-panel .sh-links a {
+    min-height: 44px;
+    font-family: var(--sh-font);
+    font-size: 0.9375rem;
+    font-variation-settings: normal;
+    line-height: 1.3;
+  }
+  .sh[data-js] .sh-panel .sh-links a::after { bottom: 10px; }
+  .sh[data-js] .sh-panel li,
+  .sh[data-js] .sh-panel .sh-book { transform: none; transition: none; }
+  .sh[data-js] .sh-panel .sh-book {
+    margin-top: 0;
+    min-height: 44px;
+    padding: 0 20px;
+    background: transparent;
+    color: inherit;
+    border-color: currentColor;
+    transition: background-color 240ms ease-out, color 240ms ease-out;
+  }
+  .sh[data-js] .sh-panel .sh-book:hover { background: var(--sh-ivory); color: var(--sh-ink); border-color: var(--sh-ivory); }
+  .sh[data-js][data-scrolled] .sh-panel .sh-book { background: var(--sh-ink); color: var(--sh-ivory); border-color: var(--sh-ink); }
+  .sh[data-js][data-scrolled] .sh-panel .sh-book:hover { background: var(--sh-sea); border-color: var(--sh-sea); }
+  .sh[data-js] .sh-panel .sh-panel-foot { display: none; }
+
+}
+
+/* Without scripting on phones, the links wrap under the wordmark over the hero */
+@media (max-width: 959.98px) {
+  .sh:not([data-js]) { height: auto; padding-bottom: 8px; }
+  .sh:not([data-js]) .sh-inner { height: auto; padding-top: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sh, .sh-bg, .sh-mark, .sh-menu-btn, .sh-inner, .sh-links a::after, .sh-book, .sh-menu-lines span,
+  .sh[data-js] .sh-panel,
+  .sh[data-js] .sh-panel li,
+  .sh[data-js] .sh-panel .sh-book,
+  .sh[data-js] .sh-panel .sh-panel-foot { transition: none; }
+  .sh[data-js][data-menu] .sh-panel li,
+  .sh[data-js][data-menu] .sh-panel .sh-book,
+  .sh[data-js][data-menu] .sh-panel .sh-panel-foot { transition-delay: 0s; }
+  .sh-book:active, .sh-menu-btn:active .sh-menu-lines { transform: none; }
+}
+
+/* sample page: start. It stands in for your own page; delete up to "sample page: end". */
+.demo-page { width: 100%; box-sizing: border-box; }
+.demo-page *, .demo-page *::after { box-sizing: border-box; }
+.demo-page:focus { outline: none; }
+.demo-page :where(h1, h2, p, ul, figure, table) { margin: 0; padding: 0; list-style: none; min-width: 0; }
+.demo-page :where(h1, h2) { overflow-wrap: break-word; text-wrap: balance; }
+.demo-page :where(img) { display: block; width: 100%; object-fit: cover; }
+.demo-page :where(a) { color: inherit; text-underline-offset: 4px; }
+.demo-page :where(a, button, [tabindex="0"]):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.demo-page { max-width: none; margin-inline: auto; padding: 0 0 96px; }
+@media (min-width: 768px) { .demo-page { padding: 0 0 128px; } }
+.demo-hero { position: relative; display: grid; align-items: end; min-height: 100svh; padding: 0 16px 48px; background: var(--sh-sea-deep); color: var(--sh-ivory); }
+.demo-hero img { position: absolute; inset: 0; height: 100%; }
+.demo-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, oklch(from var(--sh-sea-deep) l c h / 0.72), oklch(from var(--sh-sea-deep) l c h / 0.1) 32%, oklch(from var(--sh-sea-deep) l c h / 0.1) 48%, oklch(from var(--sh-sea-deep) l c h / 0.82)); }
+.demo-hero h1 { position: relative; z-index: 1; width: 100%; max-width: 1280px; margin-inline: auto; color: var(--sh-ivory); font-family: var(--sh-font-display); font-size: clamp(3rem, 1.4rem + 6.8vw, 7.5rem); font-weight: 400; line-height: 0.95; letter-spacing: -0.035em; }
+.demo-hero h1 span { display: block; max-width: 11ch; }
+.demo-stay { display: grid; gap: 48px 24px; max-width: 1280px; margin-inline: auto; padding: 72px 16px 0; }
+.demo-stay h2 { color: var(--sh-ink); font-family: var(--sh-font-display); font-size: clamp(2rem, 1.4rem + 2.6vw, 3.5rem); font-weight: 400; line-height: 1.05; letter-spacing: -0.02em; }
+.demo-stay p { margin-top: 20px; font-size: 1.1875rem; line-height: 1.6; }
+.demo-stay img { aspect-ratio: 4 / 5; }
+.demo-page > .demo-credit { max-width: 1280px; margin-inline: auto; padding-inline: 16px; }
+@media (min-width: 768px) {
+  .demo-hero { padding: 0 32px 64px; }
+  .demo-page > .demo-credit { padding-inline: 32px; }
+  .demo-stay { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 96px 64px; align-items: center; padding: 128px 32px 0; }
+  .demo-stay img { aspect-ratio: auto; height: 78vh; }
+  .demo-stay > :nth-child(3) { order: 1; }
+}
+.demo-credit { margin-top: 48px; font-size: 0.9375rem; line-height: 1.6; }
+/* sample page: end */
+</style>
+</head>
+<body>
+<header class="sh">
+  <a class="sh-skip" href="#main">Skip to content</a>
+  <div class="sh-bg" aria-hidden="true"></div>
+  <div class="sh-inner">
+    <a class="sh-mark" href="#main" aria-label="Casa Alba, home">Casa Alba</a>
+    <button class="sh-menu-btn" type="button" aria-expanded="false" aria-controls="sh-panel">
+      <span class="sh-menu-label">Menu</span>
+      <span class="sh-menu-lines" aria-hidden="true"><span></span><span></span></span>
+    </button>
+    <div class="sh-panel" id="sh-panel">
+      <nav class="sh-groups" aria-label="Main">
+        <ul class="sh-links sh-left">
+          <li style="--sh-i: 0"><a href="#rooms" aria-current="page">Rooms</a></li>
+          <li style="--sh-i: 1"><a href="#dining">Dining</a></li>
+          <li style="--sh-i: 2"><a href="#spa">Spa</a></li>
+        </ul>
+        <div class="sh-right">
+          <ul class="sh-links">
+            <li style="--sh-i: 3"><a href="#coast">The coast</a></li>
+            <li style="--sh-i: 4"><a href="#journal">Journal</a></li>
+          </ul>
+          <a class="sh-book" href="#book" style="--sh-i: 5">Book a stay</a>
+        </div>
+      </nav>
+      <p class="sh-panel-foot" style="--sh-i: 6">Reservations <a href="mailto:stay@casaalba.example">stay@casaalba.example</a></p>
+    </div>
+  </div>
+</header>
+
+<!-- sample page: start. Everything up to "sample page: end" stands in for your own page; delete it, and the matching block in the CSS. -->
+<main class="demo-page" id="main" tabindex="-1">
+  <div class="demo-hero"><img src="https://images.unsplash.com/photo-1604176514792-c6c92dfaaf6a?w=2200&amp;q=80&amp;auto=format&amp;fit=crop" alt="A row of sun chairs beside a pool, with a hillside town and the sea behind" style="object-position: 50% 78%"><h1><span>A white house above the sea</span></h1></div>
+  <div class="demo-stay">
+    <div><h2>Eleven rooms, no two alike</h2><p>Thick walls, cool floors and a window that frames the water. Breakfast comes when you wake up.</p></div>
+    <img src="https://images.unsplash.com/photo-1598994929617-4dd2dd417ec0?w=1400&amp;q=80&amp;auto=format&amp;fit=crop" alt="A sailing boat on a deep blue sea with hills behind, under a clear sky" style="object-position: 55% 55%">
+    <div><h2>Down ninety steps, a cove</h2><p>Take a towel and a peach. The boat leaves for the island at ten, and nobody minds if you miss it.</p></div>
+    <img src="https://images.unsplash.com/photo-1505142468610-359e7d316be0?w=1400&amp;q=80&amp;auto=format&amp;fit=crop" alt="Aerial view of a pale beach, white surf and turquoise water" style="object-position: 40% 50%">
+  </div>
+  <p class="demo-credit">A fictional hotel. Photos on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a> by <a href="https://unsplash.com/@betno?utm_source=component_library&amp;utm_medium=referral">Dominik Bednarz</a>, <a href="https://unsplash.com/@osilost?utm_source=component_library&amp;utm_medium=referral">Osman Yunus Bekcan</a> and <a href="https://unsplash.com/@sotti?utm_source=component_library&amp;utm_medium=referral">Shifaaz shamoon</a>.</p>
+</main>
+<!-- sample page: end -->
+
+<script>
+(() => {
+  const root = document.querySelector('.sh');
+  if (!root) return;
+  const btn = root.querySelector('.sh-menu-btn');
+  const label = root.querySelector('.sh-menu-label');
+  const panel = root.querySelector('.sh-panel');
+  const html = document.documentElement;
+  const wide = window.matchMedia('(min-width: 960px)');
+  const FOCUSABLE = 'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])';
+  const THRESHOLD = 80;
+
+  root.setAttribute('data-js', '');
+
+  // Shrink after 80px of scroll.
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    root.toggleAttribute('data-scrolled', window.scrollY > THRESHOLD);
+  };
+  window.addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(update);
+  }, { passive: true });
+  update();
+
+  // Phone menu: full screen, focus trapped, page scroll locked.
+  const isOpen = () => root.hasAttribute('data-menu');
+  const syncInert = () => { panel.inert = !wide.matches && !isOpen(); };
+  const open = () => {
+    if (isOpen()) return;
+    root.setAttribute('data-menu', '');
+    btn.setAttribute('aria-expanded', 'true');
+    label.textContent = 'Close';
+    syncInert();
+    html.style.overflow = 'hidden';
+    const first = panel.querySelector('a[href]');
+    if (first) first.focus({ preventScroll: true });
+  };
+  const close = (restore) => {
+    if (!isOpen()) return;
+    root.removeAttribute('data-menu');
+    btn.setAttribute('aria-expanded', 'false');
+    label.textContent = 'Menu';
+    syncInert();
+    html.style.overflow = '';
+    if (restore !== false) btn.focus({ preventScroll: true });
+  };
+
+  btn.addEventListener('click', () => (isOpen() ? close() : open()));
+  panel.addEventListener('click', (event) => {
+    if (event.target.closest('a[href]')) close(false);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (!isOpen()) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      close();
+      return;
+    }
+    if (event.key !== 'Tab') return;
+    const items = [btn, ...panel.querySelectorAll(FOCUSABLE)];
+    const first = items[0];
+    const last = items[items.length - 1];
+    const inside = items.includes(document.activeElement);
+    if (event.shiftKey && (document.activeElement === first || !inside)) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && (document.activeElement === last || !inside)) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+  wide.addEventListener('change', () => {
+    close(false);
+    syncInert();
+  });
+  syncInert();
+})();
+</script>
+</body>
+</html>

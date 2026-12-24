@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Everything connects: The Ordinary Museum</title>
+<meta name="description" content="A museum hero laid out on graph paper: put any two everyday objects on the tracing paper and a red pencil draws the line between them, with a note on what they share.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · hero · custom · component scope · signature: any two of eight finely drawn objects, set on tracing paper, are circled and joined by one red pencil line with a written note */
+/* Hallmark · pre-emit critique: P5 H4 E5 S5 R4 V5 · weakest: R, eight objects cannot keep their size on a phone; they shrink on the shelf and grow back to full size on the tracing paper */
+:root {
+  --mu-paper: oklch(96.2% 0.018 95);
+  --mu-paper-lit: oklch(98.2% 0.014 95);
+  --mu-paper-dim: oklch(89% 0.032 86);
+  --mu-grid: oklch(76% 0.055 205);
+  --mu-ink: oklch(25% 0.012 260);
+  --mu-soft: oklch(43% 0.014 260);
+  --mu-trace: oklch(98% 0.008 220);
+  --mu-red: oklch(55% 0.205 27);
+  --mu-red-dark: oklch(39% 0.15 26);
+  --mu-red-lit: oklch(72% 0.16 30);
+  --mu-tape: oklch(86% 0.085 88);
+  --mu-tag: oklch(91% 0.055 84);
+  --mu-shadow: oklch(27% 0.03 265);
+  --mu-white: oklch(99.5% 0.004 95);
+  --mu-brass: oklch(72% 0.12 82);
+  --mu-brass-lit: oklch(92% 0.09 94);
+  --mu-brass-mid: oklch(60% 0.115 74);
+  --mu-brass-dark: oklch(38% 0.075 66);
+  --mu-coral: oklch(74% 0.135 34);
+  --mu-coral-lit: oklch(92% 0.045 52);
+  --mu-coral-dark: oklch(53% 0.145 30);
+  --mu-clay: oklch(62% 0.115 45);
+  --mu-clay-lit: oklch(76% 0.095 52);
+  --mu-clay-dark: oklch(37% 0.075 38);
+  --mu-glaze: oklch(93% 0.022 100);
+  --mu-glaze-dim: oklch(72% 0.03 95);
+  --mu-blue: oklch(50% 0.115 246);
+  --mu-blue-lit: oklch(76% 0.085 236);
+  --mu-blue-dark: oklch(27% 0.075 256);
+  --mu-pod: oklch(53% 0.062 76);
+  --mu-pod-lit: oklch(74% 0.07 86);
+  --mu-pod-dark: oklch(27% 0.035 62);
+  --mu-seed: oklch(42% 0.05 118);
+  --mu-silver: oklch(80% 0.01 240);
+  --mu-silver-lit: oklch(97% 0.004 240);
+  --mu-silver-dark: oklch(46% 0.016 250);
+  --mu-glass: oklch(88% 0.028 215);
+  --mu-glass-dim: oklch(66% 0.045 220);
+  --mu-enamel: oklch(46% 0.092 166);
+  --mu-enamel-lit: oklch(68% 0.1 164);
+  --mu-enamel-dark: oklch(28% 0.06 170);
+  --mu-wood: oklch(74% 0.082 68);
+  --mu-wood-lit: oklch(87% 0.062 78);
+  --mu-wood-dark: oklch(47% 0.082 54);
+  --mu-font-display: "Gloock", "Playfair Display", Georgia, serif;
+  --mu-font: "Karla", "Segoe UI", system-ui, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body { background: var(--mu-paper); -webkit-font-smoothing: antialiased; }
+main { overflow: clip; }
+
+.mu {
+  --mu-s: min(15.8vi, 25svh, 256px);
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  max-width: 1600px;
+  min-height: 100svh;
+  margin-inline: auto;
+  color: var(--mu-ink);
+  font: 500 1.0625rem/1.45 var(--mu-font);
+}
+.mu *, .mu *::before, .mu *::after { box-sizing: border-box; }
+.mu :where(h1, h2, p, ul, li) { margin: 0; padding: 0; }
+.mu :where(h1, h2) { font-weight: 400; text-wrap: balance; }
+.mu :where(ul) { list-style: none; }
+.mu [hidden] { display: none; }
+.mu :focus-visible { outline: 3px solid var(--mu-red); outline-offset: 3px; }
+.mu-defs { position: absolute; width: 0; height: 0; }
+
+/* Graph paper, edge to edge */
+.mu-field { position: absolute; z-index: -3; inset: 0 calc(50% - 50vi); pointer-events: none; background: var(--mu-paper); }
+.mu-field::before {
+  content: ""; position: absolute; inset: 0; opacity: 0.85;
+  background:
+    linear-gradient(var(--mu-grid) 1.5px, transparent 1.5px) 0 23px / 80px 80px,
+    linear-gradient(90deg, var(--mu-grid) 1.5px, transparent 1.5px) 47px 0 / 80px 80px,
+    linear-gradient(color-mix(in oklch, var(--mu-grid) 46%, transparent) 1px, transparent 1px) 0 7px / 16px 16px,
+    linear-gradient(90deg, color-mix(in oklch, var(--mu-grid) 42%, transparent) 1px, transparent 1px) 15px 0 / 16px 16px;
+}
+.mu-field::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    radial-gradient(90% 80% at 22% 0%, var(--mu-paper-lit), transparent 70%),
+    linear-gradient(140deg, transparent 52%, color-mix(in oklch, var(--mu-wood-dark) 26%, transparent) 118%);
+  mix-blend-mode: multiply;
+}
+.mu-grain { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.22; mix-blend-mode: multiply; }
+
+/* Words */
+.mu-top { position: absolute; z-index: 1; left: 3.6%; top: 28px; display: flex; align-items: center; gap: 12px; font: 400 1.3125rem/1 var(--mu-font-display); }
+.mu-top svg { width: 36px; height: 36px; }
+.mu-copy { position: absolute; left: 3.6%; top: 14.2%; width: 36%; container-type: inline-size; }
+.mu-title { font: 400 min(20.4cqi, 13.4svh, 8.5rem)/0.98 var(--mu-font-display); letter-spacing: -0.022em; }
+.mu-title span { display: block; }
+.mu-lede { max-width: 33ch; margin-top: 20px; font-size: 1.1875rem; }
+.mu-acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.mu-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 52px; padding: 0 24px;
+  border: 2px solid var(--mu-ink); border-radius: 4px;
+  background: transparent; color: var(--mu-ink);
+  font: 700 1.0625rem/1 var(--mu-font); white-space: nowrap; cursor: pointer;
+}
+.mu-btn:hover { background: var(--mu-tag); }
+.mu-btn:active { transform: translateY(1px); }
+.mu-btn:disabled { border-color: var(--mu-soft); color: var(--mu-soft); background: transparent; cursor: not-allowed; }
+.mu-btn--main { background: var(--mu-red); border-color: var(--mu-red); color: var(--mu-white); }
+.mu-btn--main:hover { background: var(--mu-red-dark); border-color: var(--mu-red-dark); }
+
+/* Tracing paper */
+.mu-sheet {
+  --mu-spot: calc(var(--mu-s) * 1.02);
+  position: absolute; z-index: 0; left: 40.6%; top: 9.5%;
+  width: calc(var(--mu-s) * 2.52); height: calc(var(--mu-s) * 2.2);
+  transform: rotate(-1.3deg);
+}
+.mu-sheet-art { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.mu-line { position: absolute; z-index: 3; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.mu-line path { fill: none; stroke: var(--mu-red); stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.mu-line path:nth-child(1) { stroke-width: 2.6; }
+.mu-line path:nth-child(2) { stroke-width: 1.1; opacity: 0.55; }
+.mu-line.is-drawn path { stroke-dashoffset: 0; transition: stroke-dashoffset 1500ms cubic-bezier(0.45, 0.05, 0.4, 1) 260ms; }
+.mu-note { position: absolute; left: 9%; right: 9%; top: 60.5%; }
+.mu-note-title { font: 400 calc(var(--mu-s) * 0.158)/1.1 var(--mu-font-display); }
+.mu-note-text { max-width: 40ch; margin-top: 8px; font-size: max(1rem, calc(var(--mu-s) * 0.1)); line-height: 1.38; }
+.mu-note.is-new { animation: mu-in 420ms ease-out 1100ms backwards; }
+@keyframes mu-in { from { opacity: 0; transform: translateY(6px); } }
+.mu-pencil { position: absolute; z-index: 1; left: 25%; top: 96%; width: calc(var(--mu-s) * 1.72); overflow: visible; transform: rotate(-5deg); pointer-events: none; }
+
+/* The eight objects */
+.mu-item { position: absolute; width: var(--mu-s); height: var(--mu-s); left: calc(var(--mu-x) * 1%); top: calc(var(--mu-y) * 1%); }
+.mu-ghost { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.mu-ghost path { fill: none; stroke: var(--mu-soft); stroke-width: 1.4; stroke-dasharray: 5 5; opacity: 0.7; }
+.mu-ghost .mu-marks { stroke-dasharray: none; opacity: 0.5; }
+.mu-obj {
+  position: absolute; z-index: 2; inset: 0; width: 100%; height: 100%; padding: 0;
+  border: 0; border-radius: 50%; background: transparent; color: inherit; cursor: grab;
+  touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+  transition: transform 640ms cubic-bezier(0.25, 1.05, 0.35, 1.02);
+}
+.mu-obj.is-held { cursor: grabbing; transition: none; z-index: 9; }
+.mu-obj.is-moving { z-index: 8; }
+.mu-obj svg { display: block; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.mu-cast { fill: var(--mu-shadow); opacity: 0.34; transition: transform 260ms ease-out, opacity 260ms ease-out; }
+.mu-body { transition: transform 260ms cubic-bezier(0.3, 1.5, 0.5, 1); }
+.mu-obj:hover .mu-body, .mu-obj:focus-visible .mu-body { transform: translate(-2px, -4px); }
+.mu-obj:hover .mu-cast, .mu-obj:focus-visible .mu-cast { transform: translate(4px, 6px); opacity: 0.28; }
+.mu-obj.is-held .mu-body { transform: translate(-5px, -9px) scale(1.04); }
+.mu-obj.is-held .mu-cast { transform: translate(12px, 16px); opacity: 0.2; }
+.mu-needle { transform: rotate(28deg); transition: transform 1500ms cubic-bezier(0.2, 2.4, 0.4, 0.9); }
+.mu-obj[aria-pressed="true"] .mu-needle { transform: rotate(-14deg); }
+.mu-tag {
+  position: absolute; z-index: 1; left: 50%; top: calc(100% - 8px); transform: translateX(-50%) rotate(var(--mu-tilt, -1deg));
+  display: flex; align-items: center; gap: 8px; min-height: 28px; padding: 0 12px 0 8px;
+  background: var(--mu-tag); border-radius: 2px;
+  box-shadow: 2px 3px 0 color-mix(in oklch, var(--mu-shadow) 28%, transparent), inset 0 0 0 1px color-mix(in oklch, var(--mu-wood-dark) 34%, transparent);
+  font-size: 0.9375rem; font-weight: 600; line-height: 1; white-space: nowrap;
+}
+.mu-tag::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--mu-paper); box-shadow: inset 1px 1px 0 var(--mu-soft), 0 0 0 2px color-mix(in oklch, var(--mu-red) 70%, var(--mu-tag)); }
+
+.mu-sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Without the script the objects are a plain list of names */
+.mu:not([data-js]) .mu-item { position: static; width: auto; height: auto; }
+.mu:not([data-js]) .mu-tag { position: static; transform: none; }
+.mu:not([data-js]) .mu-shelf { position: absolute; left: 3.6%; bottom: 48px; display: flex; flex-wrap: wrap; gap: 12px; }
+
+@media (max-width: 1100px) and (min-width: 821px) {
+  .mu { min-height: max(100svh, 700px); --mu-s: min(16vi, 175px); }
+  .mu-lede { font-size: 1.0625rem; }
+  .mu-btn { padding: 0 16px; }
+}
+@media (max-width: 820px) {
+  .mu { --mu-s: min(38vi, 230px); display: grid; justify-items: center; align-content: start; gap: 20px; padding: 16px 16px 56px; }
+  .mu-top { position: static; justify-self: start; }
+  .mu-copy { position: static; width: 100%; text-align: center; }
+  .mu-title { font-size: min(17.6cqi, 6.5rem); }
+  .mu-lede { max-width: 34ch; margin: 12px auto 0; font-size: 1.0625rem; }
+  .mu-acts { justify-content: center; margin-top: 16px; }
+  .mu-sheet { position: relative; left: auto; top: auto; width: min(100%, 600px); height: calc(var(--mu-s) * 2.3); }
+  .mu-note { left: 7%; right: 7%; top: 59%; }
+  .mu-note-title { font-size: 1.375rem; }
+  .mu-note-text { font-size: 1.0625rem; }
+  .mu-pencil { left: 44%; top: 95%; width: 50%; }
+  .mu-shelf { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 52px 8px; width: min(100%, 600px); margin-top: 24px; }
+  .mu-item { position: relative; left: auto; top: auto; width: 100%; height: auto; aspect-ratio: 1; }
+  .mu-tag { width: max-content; max-width: 100%; padding: 4px 8px; font-size: 0.875rem; line-height: 1.15; text-align: center; white-space: normal; }
+  .mu-tag::before { display: none; }
+  .mu:not([data-js]) .mu-shelf { position: static; }
+}
+@media (max-width: 430px) {
+  .mu-top { font-size: 1.125rem; }
+  .mu-btn { padding: 0 16px; min-height: 48px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mu-obj, .mu-cast, .mu-body, .mu-needle { transition: none; }
+  .mu-line.is-drawn path { transition: none; }
+  .mu-note.is-new { animation: none; }
+  .mu-btn:active { transform: none; }
+}
+</style>
+</head>
+<body>
+<main>
+<section class="mu" aria-labelledby="mu-title">
+  <div class="mu-field" aria-hidden="true">
+    <svg class="mu-grain"><filter id="mu-fibre"><feTurbulence type="fractalNoise" baseFrequency="0.42 0.38" numOctaves="3" seed="4"/><feColorMatrix values="0 0 0 0 0.45  0 0 0 0 0.38  0 0 0 0 0.28  0 0 0 1.700 -0.78"/></filter><rect width="100%" height="100%" filter="url(#mu-fibre)"/></svg>
+  </div>
+  <svg class="mu-defs" aria-hidden="true"><defs data-mu-defs></defs></svg>
+
+  <div class="mu-top">
+    <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 13 18 4l15 9ZM6 31h24M8 13v14m6.700-14v14m6.600-14v14M28 13v14M4 27h28"/></svg>
+    The Ordinary Museum
+  </div>
+
+  <div class="mu-copy">
+    <h1 class="mu-title" id="mu-title"><span>Everything</span> <span>connects.</span></h1>
+    <p class="mu-lede">Put any two objects on the tracing paper to see what they share.</p>
+    <div class="mu-acts">
+      <button class="mu-btn mu-btn--main" type="button" data-primary data-mu-random>Surprise me</button>
+      <button class="mu-btn" type="button" data-mu-copy><span data-mu-copy-label>Copy the note</span></button>
+    </div>
+  </div>
+
+  <div class="mu-sheet" data-mu-sheet>
+    <svg class="mu-sheet-art" aria-hidden="true" data-mu-paper></svg>
+    <div class="mu-note" data-mu-note>
+      <h2 class="mu-note-title" data-mu-pair></h2>
+      <p class="mu-note-text" data-mu-text></p>
+    </div>
+    <svg class="mu-line" aria-hidden="true" data-mu-line><path pathLength="1"/><path pathLength="1"/></svg>
+    <svg class="mu-pencil" viewBox="0 0 320 40" aria-hidden="true" data-mu-pencil></svg>
+  </div>
+
+  <ul class="mu-shelf" data-mu-shelf>
+    <li class="mu-item"><span class="mu-tag">Brass key</span></li>
+    <li class="mu-item"><span class="mu-tag">Scallop shell</span></li>
+    <li class="mu-item"><span class="mu-tag">Clay cup</span></li>
+    <li class="mu-item"><span class="mu-tag">Ball of thread</span></li>
+    <li class="mu-item"><span class="mu-tag">Compass</span></li>
+    <li class="mu-item"><span class="mu-tag">Seed pod</span></li>
+    <li class="mu-item"><span class="mu-tag">Pocket mirror</span></li>
+    <li class="mu-item"><span class="mu-tag">Wooden spoon</span></li>
+  </ul>
+  <p class="mu-sr" role="status" aria-live="polite" data-mu-live></p>
+</section>
+</main>
+
+<script>
+(() => {
+  const root = document.querySelector('.mu');
+  const $ = (s) => root.querySelector(s);
+
+  /* ---------- Drawing kit. Every object fits a 220 unit box centred on 0,0; light comes from the upper left. ---------- */
+  let seed = 11;
+  const rnd = (a = 0, b = 1) => { seed = (seed * 16807) % 2147483647; return a + (b - a) * (seed - 1) / 2147483646; };
+  const f = (n) => Math.round(n * 10) / 10;
+  const each = (n, fn) => Array.from({ length: n }, (_, i) => fn(i)).join('');
+  const paint = (c) => (c[0] === '#' ? `url(${c})` : c === 'none' ? c : `var(--mu-${c})`);
+  const P = (d, fill, line = 'none', w = 0, more = '') => `<path d="${d}" style="fill:${paint(fill)};${w ? `stroke:${paint(line)};stroke-width:${w};stroke-linecap:round;stroke-linejoin:round;` : ''}${more}"/>`;
+  const L = (d, line, w, op = 1) => P(d, 'none', line, w, op < 1 ? `opacity:${op}` : '');
+  const E = (x, y, a, b = a) => `M${f(x - a)},${f(y)}a${f(a)},${f(b)} 0 1,0 ${f(2 * a)},0a${f(a)},${f(b)} 0 1,0 ${f(-2 * a)},0z`;
+  const R = (x, y, w, h) => `M${x},${y}h${w}v${h}h${-w}z`;
+  const G = (t, inner) => `<g transform="${t}">${inner}</g>`;
+  let clips = 0;
+  const within = (d, inner) => { const id = `mu-k${clips++}`; return `<clipPath id="${id}"><path d="${d}"/></clipPath><g clip-path="url(#${id})">${inner}</g>`; };
+  const pol = (x, y, r, deg, ry = r) => [x + r * Math.cos(deg * Math.PI / 180), y + ry * Math.sin(deg * Math.PI / 180)];
+
+  const stops = (s) => s.map(([o, c, a = 1]) => `<stop offset="${o}" style="stop-color:var(--mu-${c});stop-opacity:${a}"/>`).join('');
+  const lin = (id, x1, y1, x2, y2, s) => `<linearGradient id="mu-${id}" gradientUnits="userSpaceOnUse" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}">${stops(s)}</linearGradient>`;
+  const rad = (id, x, y, r, s) => `<radialGradient id="mu-${id}" gradientUnits="userSpaceOnUse" cx="${x}" cy="${y}" r="${r}">${stops(s)}</radialGradient>`;
+  $('[data-mu-defs]').innerHTML = [
+    lin('rod', 0, -6, 0, 6, [[0, 'brass-mid'], [0.22, 'brass-lit'], [0.42, 'brass'], [0.75, 'brass-mid'], [1, 'brass-dark']]),
+    lin('collar', 0, -11, 0, 11, [[0, 'brass-mid'], [0.2, 'brass-lit'], [0.45, 'brass'], [0.8, 'brass-dark'], [0.93, 'brass-mid'], [1, 'brass-dark']]),
+    lin('bow', -90, -34, -36, 34, [[0, 'brass-lit'], [0.3, 'brass'], [0.55, 'brass-mid'], [0.72, 'brass'], [1, 'brass-dark']]),
+    lin('bit', 50, 4, 82, 38, [[0, 'brass'], [0.35, 'brass-lit'], [0.55, 'brass'], [1, 'brass-mid']]),
+    rad('shell', 0, 88, 176, [[0, 'coral-dark'], [0.16, 'coral'], [0.34, 'coral-lit'], [0.5, 'coral'], [0.62, 'coral-lit'], [0.76, 'coral'], [0.9, 'coral-lit'], [1, 'coral']]),
+    lin('shade', -80, -70, 90, 80, [[0, 'white', 0.42], [0.36, 'white', 0], [0.55, 'shadow', 0], [1, 'shadow', 0.42]]),
+    lin('cup', -64, 0, 64, 0, [[0, 'clay'], [0.2, 'clay-lit'], [0.45, 'clay'], [0.82, 'clay-dark'], [0.95, 'clay'], [1, 'clay-dark']]),
+    lin('glaze', -64, 0, 64, 0, [[0, 'glaze-dim'], [0.2, 'white'], [0.42, 'glaze'], [0.8, 'glaze-dim'], [0.94, 'glaze'], [1, 'glaze-dim']]),
+    lin('cupin', -56, -50, 56, -36, [[0, 'clay-dark'], [0.5, 'glaze-dim'], [1, 'white']]),
+    rad('ball', -28, -32, 108, [[0, 'white', 0.4], [0.3, 'white', 0], [0.55, 'blue-dark', 0.05], [0.88, 'blue-dark', 0.72], [1, 'blue-dark', 0.92]]),
+    lin('case', -62, -66, 62, 66, [[0, 'brass-lit'], [0.16, 'brass'], [0.32, 'brass-mid'], [0.46, 'brass-lit'], [0.6, 'brass'], [0.8, 'brass-dark'], [0.92, 'brass'], [1, 'brass-mid']]),
+    lin('case2', 62, 66, -62, -66, [[0, 'brass-lit'], [0.3, 'brass'], [0.7, 'brass-mid'], [1, 'brass-dark']]),
+    rad('dial', -16, -20, 96, [[0, 'white'], [0.5, 'paper'], [1, 'wood-lit']]),
+    lin('podtop', -70, -56, 70, 0, [[0, 'pod-lit'], [0.5, 'pod'], [1, 'pod-dark']]),
+    lin('podside', -70, 0, 72, 0, [[0, 'pod'], [0.2, 'pod-lit'], [0.5, 'pod'], [1, 'pod-dark']]),
+    lin('rim', -40, -40, 40, 40, [[0, 'silver-lit'], [0.22, 'silver'], [0.4, 'silver-dark'], [0.55, 'silver-lit'], [0.75, 'silver'], [1, 'silver-dark']]),
+    lin('look', -40, -44, 40, 44, [[0, 'glass-dim'], [0.38, 'glass'], [0.62, 'white'], [1, 'glass']]),
+    rad('enamel', -20, -24, 74, [[0, 'enamel-lit'], [0.45, 'enamel'], [1, 'enamel-dark']]),
+    lin('handle', 0, -9, 0, 9, [[0, 'wood'], [0.25, 'wood-lit'], [0.6, 'wood'], [1, 'wood-dark']]),
+    lin('scoop', -90, -22, -42, 24, [[0, 'wood-dark'], [0.42, 'wood'], [1, 'wood-lit']]),
+    lin('bowl', -96, -26, -36, 28, [[0, 'wood-lit'], [0.5, 'wood'], [1, 'wood-dark']]),
+    lin('lead', 0, 4, 0, 36, [[0, 'red-lit'], [0.28, 'red-lit'], [0.3, 'red'], [0.66, 'red'], [0.68, 'red-dark'], [1, 'red-dark']]),
+    lin('cone', 0, 4, 0, 36, [[0, 'wood-lit'], [0.5, 'wood'], [1, 'wood-dark']]),
+    lin('sheet', 0, 0, 480, 420, [[0, 'white', 0.86], [0.5, 'trace', 0.7], [1, 'glass', 0.62]]),
+  ].join('');
+
+  /* ---------- Eight objects: sil is the silhouette (for shadow and ghost), art the drawing ---------- */
+  const key = () => {
+    const bow = E(-62, 0, 36) + E(-79, 0, 9) + E(-53.5, -15, 9) + E(-53.5, 15, 9);
+    const bit = 'M50,3V37H59V27H65V37H80V24H73V16H80V3Z';
+    const rest = R(-28, -6, 116, 12) + E(-101, 0, 6) + R(-27, -11, 5, 22) + R(-15, -11, 5, 22) + bit;
+    const t = 'scale(1.16) rotate(-40) translate(6 -10)';
+    return { t, sil: [bow, rest], art:
+      P(E(-101, 0, 6), '#mu-collar', 'brass-dark', 0.8)
+      + P(bow, '#mu-bow', 'brass-dark', 1, 'fill-rule:evenodd;')
+      + L('M-94,-12A34,34 0 0 1 -40,-26', 'white', 2, 0.8) + L(E(-62, 0, 31), 'brass-dark', 0.7, 0.6) + L(E(-62, 0, 33), 'brass-lit', 0.7, 0.8)
+      + [[-79, 0], [-53.5, -15], [-53.5, 15]].map(([x, y]) => L(`M${x + 7.5},${y - 6}A9.600,9.600 0 0 1 ${x - 6},${y + 7.5}`, 'brass-lit', 1.3) + L(`M${x - 8.6},${y + 2}A9,9 0 0 1 ${x + 4},${y - 8.4}`, 'brass-dark', 1.6)).join('')
+      + P(E(-62, 0, 3.6), '#mu-bow', 'brass-dark', 0.7)
+      + P(bit, '#mu-bit', 'brass-dark', 1) + L('M52,5V35M67,27V35.500M52,34.500h6', 'white', 1.2, 0.85) + L('M55,10H76M55,14H69', 'brass-dark', 0.8, 0.7)
+      + P('M-12,-6H86a6,6 0 0 1 0,12H-12Z', '#mu-rod', 'brass-dark', 0.9) + L('M-8,-3H84', 'white', 1.2, 0.85)
+      + L('M44,-6v12M47,-6v12M82,-6v12', 'brass-dark', 0.9, 0.8)
+      + P(R(-27, -11, 5, 22), '#mu-collar', 'brass-dark', 0.8) + P(R(-22, -8, 7, 16), '#mu-collar', 'brass-dark', 0.8) + P(R(-15, -11, 5, 22), '#mu-collar', 'brass-dark', 0.8)
+      + each(6, (i) => L(`M${-2 + i * 6},-5l4,10`, 'brass-dark', 0.7, 0.55)) };
+  };
+
+  const shell = () => {
+    const N = 15, hx = 0, hy = 80, rim = (t) => { const [x, y] = pol(0, -6, 88, -90 + t * 121, 84); return [x, y]; };
+    const at = (t, k) => { const [x, y] = rim(t); const bow = Math.sin(k * Math.PI) * 7 * t; return [hx + (x - hx) * k + bow, hy + (y - hy) * k]; };
+    const edge = (k, puff) => { let d = ''; for (let i = 0; i < N; i++) { const a = at(-1 + 2 * i / N, k), b = at(-1 + 2 * (i + 1) / N, k), m = at(-1 + 2 * (i + 0.5) / N, k + puff); d += `${i ? '' : `M${f(a[0])},${f(a[1])}`}Q${f(m[0])},${f(m[1])} ${f(b[0])},${f(b[1])}`; } return d; };
+    const ears = 'M-9,62L-42,64C-40,72 -40,80 -36,89H36C40,80 40,72 42,64L9,62Z';
+    const fan = `${edge(1, 0.085)}L10,86H-10Z`;
+    const ray = (t, k0, k1) => { let d = ''; for (let j = 0; j <= 10; j++) { const [x, y] = at(t, k0 + (k1 - k0) * j / 10); d += `${j ? 'L' : 'M'}${f(x)},${f(y)}`; } return d; };
+    const half = (i) => { const a = -1 + 2 * (i + 0.55) / N, b = -1 + 2 * (i + 1) / N; const back = ray(b, 1, 0.04).replace('M', 'L'); return ray(a, 0.04, 1.03) + back + 'Z'; };
+    return { t: 'rotate(-9)', sil: [ears + fan], ghost: fan, art:
+      P(ears, 'coral', 'coral-dark', 1) + each(7, (i) => L(`M${-38 + i * 4},66l1.500,20M${38 - i * 4},66l-1.500,20`, 'coral-dark', 0.8, 0.45)) + L('M-41,65L-9,63', 'white', 1.6, 0.8)
+      + P(fan, '#mu-shell', 'coral-dark', 1)
+      + within(fan, each(N, (i) => P(half(i), 'coral-dark', 'none', 0, 'opacity:.26;') + L(ray(-1 + 2 * (i + 0.28) / N, 0.16, 0.99), 'white', 2.4, 0.5) + L(ray(-1 + 2 * (i + 1) / N, 0.03, 1), 'coral-dark', 1.3, 0.75))
+        + [0.28, 0.4, 0.47, 0.56, 0.66, 0.71, 0.79, 0.85, 0.91, 0.955].map((k, j) => L(edge(k, 0.05), 'coral-dark', j % 3 === 1 ? 2.2 : 0.9, 0.42) + L(edge(k - 0.012, 0.05), 'white', 0.8, 0.5)).join('')
+        + P(R(-100, -100, 200, 200), '#mu-shade'))
+      + L(edge(0.985, 0.08), 'white', 1.4, 0.7) + P('M-16,88C-14,78 14,78 16,88Z', 'coral-dark', 'none', 0, 'opacity:.55;') };
+  };
+
+  const cup = () => {
+    const body = 'M-64,-46C-63,6 -52,48 -40,72A40,12 0 0 0 40,72C52,48 63,6 64,-46Z';
+    const coat = 'M-64,-46C-64,-22 -62,-8 -60,4C-54,14 -50,6 -46,8C-41,10 -42,30 -36,30C-30,30 -33,13 -26,14C-14,17 -8,14 -2,18C3,22 1,46 8,46C15,46 12,20 20,18C28,16 32,20 38,14C44,8 52,12 60,2C62,-10 64,-22 64,-46Z';
+    const arc = (y, k) => `M${-k},${y}A${k},${f(k * 0.3)} 0 0 0 ${k},${y}`;
+    let grit = '';
+    for (let i = 0; i < 60; i++) grit += E(rnd(-52, 52), rnd(-24, 78), rnd(0.5, 1.4), rnd(0.4, 1));
+    return { t: 'translate(-3 -10) scale(1.18)', sil: [body + E(0, -46, 64, 20)], ghost: body, art:
+      P(body, '#mu-cup', 'clay-dark', 1)
+      + within(body, [[18, 59], [28, 56], [37, 53], [46, 50], [55, 47], [63, 43]].map(([y, k]) => L(arc(y, k), 'clay-dark', 1.6, 0.4) + L(arc(y + 2.4, k), 'clay-lit', 1.1, 0.7)).join('')
+        + P(coat, 'clay-dark', 'none', 0, 'opacity:.45;transform:translate(2px,3.500px);') + P(coat, '#mu-glaze') + [[-26, 63.5], [-12, 62.5], [2, 61]].map(([y, k]) => L(arc(y, k), 'glaze-dim', 1.2, 0.6)).join('')
+        + P(grit, 'clay-dark', 'none', 0, 'opacity:.5;')
+        + L('M-46,-22C-46,0 -43,16 -40,24', 'white', 7, 0.9) + L('M-33,-14C-33,0 -31,8 -31,16', 'white', 2.4, 0.8) + L('M7,32v8M-37,20v5', 'white', 2, 0.9) + L('M55,-20C54,6 50,28 44,50', 'white', 2.2, 0.35)
+        + L('M-40,70A40,12 0 0 0 40,70', 'clay-dark', 5, 0.5))
+      + P(E(0, -46, 64, 20), 'glaze', 'glaze-dim', 1) + P(E(0, -45, 58, 16), '#mu-cupin', 'clay-dark', 0.8)
+      + within(E(0, -45, 58, 16), P(E(-12, -36, 60, 18), 'clay-dark', 'none', 0, 'opacity:.42;') + L('M-20,-31A50,12 0 0 0 52,-42', 'white', 1.6, 0.8) + L('M-52,-41A56,13 0 0 0 20,-33', 'glaze-dim', 1, 0.7))
+      + L('M-62,-49A64,20 0 0 1 12,-65', 'white', 2.6) };
+  };
+
+  const thread = () => {
+    const r = 69, ball = E(0, 0, r), tail = 'M44,48C58,62 80,50 87,62C94,76 74,83 58,78C42,73 30,83 12,85C2,86 -8,83 -18,85';
+    const band = (deg, from, to, n) => {
+      let d = '';
+      for (let i = 0; i <= n; i++) { const s = from + (to - from) * i / n; d += `M${-r},0A${r},${f(Math.abs(s) * r) || 0.1} 0 0 ${s < 0 ? 1 : 0} ${r},0`; }
+      return G(`rotate(${deg})`, L(d, 'blue-dark', 6.4) + L(d, 'blue', 4.5) + G('translate(-.8 -1)', L(d, 'blue-lit', 1.1, 0.75)));
+    };
+    const twist = (off) => each(1, () => L(tail, 'blue-dark', 5.2) + L(tail, 'blue', 3.6) + G(`translate(${off} -.7)`, L(tail, 'blue-lit', 1, 0.8)));
+    return { t: 'translate(-6 -12) scale(1.22)', sil: [ball], wire: tail, art:
+      twist(-0.6)
+      + P(ball, 'blue-dark') + within(ball, band(8, -0.98, 0.98, 20) + band(74, -0.55, 0.3, 10) + band(-52, -0.1, 0.72, 9) + band(32, 0.22, 0.98, 9) + band(-20, -0.98, -0.42, 7) + band(112, 0.34, 0.92, 7) + band(-68, -0.94, -0.5, 5) + band(18, -0.24, 0.14, 5) + band(-38, 0.62, 0.98, 4)
+        + P(ball, '#mu-ball'))
+      + L('M-52,-42A66,66 0 0 1 -14,-65', 'white', 1.6, 0.5) + L(ball, 'blue-dark', 1) };
+  };
+
+  const compass = () => {
+    let ticks = '', bold = '', knurl = '';
+    for (let i = 0; i < 72; i++) { const a = i * 5, big = i % 6 === 0, p = pol(0, 0, 55, a), q = pol(0, 0, big ? 47 : 51, a); const s = `M${f(p[0])},${f(p[1])}L${f(q[0])},${f(q[1])}`; if (big) bold += s; else ticks += s; }
+    for (let i = 0; i < 96; i++) { const p = pol(0, 0, 77, i * 3.75), q = pol(0, 0, 71, i * 3.75); knurl += `M${f(p[0])},${f(p[1])}L${f(q[0])},${f(q[1])}`; }
+    const star = (r, w, off) => each(4, (i) => { const a = off + i * 90, tip = pol(0, 0, r, a), l = pol(0, 0, w, a - 45), m = pol(0, 0, w, a + 45); return P(`M0,0L${l.map(f)}L${tip.map(f)}Z`, 'soft') + P(`M0,0L${m.map(f)}L${tip.map(f)}Z`, 'paper', 'soft', 0.7); });
+    const letters = [['N', 0, -31.5], ['E', 34.5, 5.2], ['S', 0, 42], ['W', -35, 5.2]].map(([c, x, y]) => `<text x="${x}" y="${y}" text-anchor="middle" style="font:400 13px var(--mu-font-display);fill:var(--mu-${c === 'N' ? 'red' : 'ink'})">${c}</text>`).join('');
+    const bail = E(0, -92, 14), crown = 'M-9,-86h18v14h-18z';
+    return { t: 'rotate(12) translate(2 9)', sil: [E(0, 0, 78) + crown], wire: bail, wireW: 6, art:
+      L(bail, 'brass-dark', 7) + L(bail, 'brass', 5) + L('M-13,-97A14,14 0 0 1 4,-105', 'brass-lit', 2)
+      + P(crown, '#mu-case', 'brass-dark', 1) + L('M-5,-85v11M-1,-85v11M3,-85v11', 'brass-dark', 1, 0.6)
+      + P(E(0, 0, 78), '#mu-case', 'brass-dark', 1) + L(knurl, 'brass-dark', 1.1, 0.6) + L('M-70,-30A76,76 0 0 1 20,-73', 'white', 1.8, 0.8)
+      + P(E(0, 0, 69), '#mu-case2', 'brass-dark', 0.8) + P(E(0, 0, 64), '#mu-case', 'brass-dark', 0.6) + P(E(0, 0, 60), 'brass-dark') + P(E(0, 0.8, 58.6), '#mu-dial')
+      + L(ticks, 'soft', 0.8) + L(bold, 'ink', 1.7) + L(E(0, 0, 44.5), 'soft', 0.6) + L(E(0, 0, 22), 'soft', 0.6, 0.7)
+      + star(20, 5, 45) + star(29, 6.5, 0) + letters
+      + `<g class="mu-needle">${G('translate(2.500 3.500)', P('M0,-46L5,0L0,46L-5,0Z', 'shadow', 'none', 0, 'opacity:.3;'))}${P('M0,-46L5.500,0H-5.500Z', 'red')}${P('M0,-46L0,0H-5.500Z', 'red-lit')}${P('M0,46L5.500,0H-5.500Z', 'silver-dark')}${P('M0,46L0,0H-5.500Z', 'silver-lit')}${P(E(0, 0, 5), '#mu-case', 'brass-dark', 0.8)}</g>`
+      + P('M-50,-30A58,58 0 0 1 30,-50C4,-44 -30,-22 -42,14A58,58 0 0 1 -50,-30Z', 'white', 'none', 0, 'opacity:.42;') + L('M49,22A54,54 0 0 1 22,49', 'white', 2.6, 0.7)
+      + L('M-52,-26A58,58 0 0 1 10,-57', 'shadow', 2.2, 0.35) };
+  };
+
+  const pod = () => {
+    const side = 'M-76,-34C-74,4 -34,34 -17,62C-12,72 -12,84 -13,102L11,103C10,84 12,72 17,62C34,34 74,4 76,-34Z';
+    const top = E(0, -38, 77, 33);
+    let ribs = '', glow = '', pits = '';
+    for (let i = 0; i <= 16; i++) { const t = -1 + i / 8, x = 76 * Math.sin(t * 1.5), y = -34 + 31 * Math.cos(t * 1.5); const d = `M${f(x)},${f(y)}C${f(x * 0.86)},${f(24 + y * 0.3)} ${f(x * 0.3)},44 ${f(x * 0.18)},70L${f(x * 0.14)},102`; ribs += d; glow += `M${f(x - 2)},${f(y)}C${f(x * 0.86 - 2)},${f(24 + y * 0.3)} ${f(x * 0.3 - 1)},44 ${f(x * 0.18 - 0.8)},70`; }
+    const hole = (x, y, k) => {
+      const yy = -40 + y * 0.42;
+      return P(E(x, yy, 10 * k, 5.6 * k), 'pod-dark') + L(`M${f(x - 9 * k)},${f(yy + 2 * k)}A${f(10 * k)},${f(5.6 * k)} 0 0 0 ${f(x + 9 * k)},${f(yy + 2 * k)}`, 'pod-lit', 1.6)
+        + P(E(x + 0.6, yy + 0.8, 6.6 * k, 4.1 * k), 'seed', 'pod-dark', 0.6) + P(E(x - 1.6, yy - 0.6, 2 * k, 1.1 * k), 'white', 'none', 0, 'opacity:.75;');
+    };
+    [[0, 0, 1.05], ...Array.from({ length: 6 }, (_, i) => [...pol(0, 0, 31, i * 60 + 14, 31), 1.02]), ...Array.from({ length: 11 }, (_, i) => [...pol(0, 0, 59, i * 32.7 + 5, 58), 0.94])].sort((a, b) => a[1] - b[1]).forEach(([x, y, k]) => { pits += hole(x, y, k); });
+    return { t: 'rotate(10) translate(0 -12) scale(1.06)', sil: [side + top], ghost: side, art:
+      P(side, '#mu-podside', 'pod-dark', 1) + within(side, L(ribs, 'pod-dark', 1.9, 0.6) + L(glow, 'pod-lit', 1.1, 0.6) + P(E(8, -26, 82, 34), 'pod-dark', 'none', 0, 'opacity:.4;'))
+      + P(E(0, -35, 77, 33), 'pod-dark') + P(top, '#mu-podtop', 'pod-dark', 0.8) + L(E(0, -38.5, 72, 29.5), 'pod-lit', 1.2, 0.6)
+      + each(44, () => { const a = rnd(0, 360), q = pol(0, -38, 72 * Math.sqrt(rnd()), a); return P(E(q[0], -38 + (q[1] + 38) * 0.42, rnd(0.6, 1.4), 0.6), 'pod-dark', 'none', 0, 'opacity:.5;'); })
+      + pits + L('M-73,-46A77,33 0 0 1 -8,-70.500', 'white', 2, 0.7) + L('M-10,100h20', 'pod-lit', 1.6, 0.6) };
+  };
+
+  const mirror = () => {
+    const lid = [-27, 38], eye = [23, -34], r = 54, r2 = 58;
+    const hinge = 'M-31,-14L-12,-24L18,18L0,28Z';
+    const engine = each(30, (i) => G(`rotate(${i * 12})`, L(E(22, 0, 22, 9), 'enamel-lit', 0.7, 0.8)));
+    return { t: 'translate(2 -1)', sil: [E(...lid, r) + E(...eye, r2) + hinge], art:
+      G(`translate(${lid})`, P(E(0, 0, r), '#mu-rim', 'silver-dark', 1) + L(E(0, 0, r - 3), 'silver-dark', 0.8, 0.7) + P(E(0, 0, 47), 'enamel-dark') + P(E(0, 0, 45.5), '#mu-enamel')
+        + within(E(0, 0, 45.5), engine + P('M-46,-10A46,46 0 0 1 20,-42C-4,-30 -26,-8 -32,26A46,46 0 0 1 -46,-10Z', 'white', 'none', 0, 'opacity:.26;'))
+        + P(E(0, 0, 9), '#mu-rim', 'silver-dark', 0.8) + P(E(0, 0, 5), 'enamel') + each(8, (i) => { const q = pol(0, 0, 50.3, i * 45 + 20); return P(E(q[0], q[1], 1.3), 'silver-dark'); }))
+      + P(hinge, '#mu-rim', 'silver-dark', 1) + L('M-24,-10L4,26M-18,-15L10,22', 'silver-dark', 1, 0.8)
+      + G(`translate(${eye})`, G('translate(-4 5)', P(E(0, 0, r2), 'shadow', 'none', 0, 'opacity:.3;')) + P(E(0, 0, r2), '#mu-rim', 'silver-dark', 1) + each(60, (i) => { const p = pol(0, 0, 56, i * 6), q = pol(0, 0, 52.5, i * 6); return L(`M${p.map(f)}L${q.map(f)}`, 'silver-dark', 0.8, 0.6); })
+        + P(E(0, 0, 50), 'silver-dark') + P(E(0, 0, 48.5), '#mu-look')
+        + within(E(0, 0, 48.5), each(7, (i) => L(`M${-60 + i * 18},60L${-34 + i * 18},-60`, 'grid', 0.9, 0.7) + L(`M-60,${-52 + i * 18}L60,${-44 + i * 18}`, 'grid', 0.9, 0.7))
+          + P('M-60,24L20,-60H42L-60,48Z', 'white', 'none', 0, 'opacity:.72;') + P('M-52,62L58,-54H66L-40,62Z', 'white', 'none', 0, 'opacity:.5;'))
+        + L('M-47,14A49,49 0 0 1 -14,-47', 'shadow', 2.6, 0.32) + L('M-54,-18A57,57 0 0 1 0,-57', 'white', 2)) };
+  };
+
+  const spoon = () => {
+    const shape = 'M-104,0C-104,-19 -86,-29 -66,-28C-48,-27 -38,-14 -26,-8.500C-8,-5 40,-5.500 88,-8C104,-9 106,9 88,8C40,5.500 -8,5 -26,8.500C-38,14 -48,27 -66,28C-86,29 -104,19 -104,0Z';
+    const hollow = 'M-97,0C-97,-14 -84,-22 -67,-21.500C-51,-21 -42,-9 -42,0C-42,9 -51,21 -67,21.500C-84,22 -97,14 -97,0Z';
+    let grain = '', fine = '';
+    for (let i = 0; i < 9; i++) { const y = -7 + i * 1.75; grain += `M-30,${f(y * 1.1)}C0,${f(y * 0.62)} 40,${f(y * 0.7 + rnd(-0.8, 0.8))} 98,${f(y + rnd(-0.6, 0.6))}`; }
+    for (let i = 1; i < 6; i++) fine += E(-69 + i * 1.4, 0.5, 27 - i * 4.6, 20.5 - i * 3.7);
+    return { t: 'rotate(-47) translate(6 0) scale(1.2)', sil: [shape + E(90, 0, 2.6)], art:
+      P(shape, '#mu-handle', 'wood-dark', 1)
+      + within(shape, P(E(-68, 0, 38, 30), '#mu-bowl') + L(grain, 'wood-dark', 0.8, 0.55) + L('M-100,-10C-92,-24 -70,-27 -58,-25', 'wood-lit', 2.4) + L('M-30,-7C-6,-4 40,-4.500 90,-6.400', 'white', 1.6, 0.8) + L('M-92,18C-80,28 -56,28 -44,16', 'wood-dark', 2.6, 0.55) + L('M-24,6.500C10,4 50,4.500 92,6.500', 'wood-dark', 2, 0.5))
+      + P(hollow, '#mu-scoop', 'wood-dark', 0.9) + within(hollow, L(fine, 'wood-dark', 0.9, 0.45) + L('M-46,8C-52,20 -72,22 -86,14', 'white', 2.4, 0.75) + P('M-97,0C-97,-14 -84,-22 -67,-21.500C-51,-21 -44,-10 -42,-2C-58,-16 -86,-14 -92,8Z', 'wood-dark', 'none', 0, 'opacity:.35;'))
+      + P(E(90, 0, 2.8), 'pod-dark') + L('M87.500,1.500A3,3 0 0 0 92.500,1.500', 'wood-lit', 0.9) };
+  };
+
+  // x and y are the resting place on the desktop sheet, in percent of the section
+  const ITEMS = [
+    { id: 'key', name: 'Brass key', x: 2.8, y: 65.6, tilt: -2, draw: key },
+    { id: 'shell', name: 'Scallop shell', x: 34.6, y: 67.8, tilt: 1.5, draw: shell },
+    { id: 'cup', name: 'Clay cup', x: 82, y: 5.6, tilt: -1.5, draw: cup },
+    { id: 'thread', name: 'Ball of thread', x: 50.6, y: 68.4, tilt: -1, draw: thread },
+    { id: 'compass', name: 'Compass', x: 82.6, y: 66.6, tilt: 2, draw: compass },
+    { id: 'pod', name: 'Seed pod', x: 66.6, y: 67.4, tilt: -2, draw: pod },
+    { id: 'mirror', name: 'Pocket mirror', x: 81.4, y: 35.8, tilt: 1, draw: mirror },
+    { id: 'spoon', name: 'Wooden spoon', x: 18.6, y: 67, tilt: 2, draw: spoon },
+  ];
+  // Every pair, written out. Each note is about form, material or use.
+  const NOTES = {
+    'key shell': 'A lock fits its own key. Each half of a scallop fits its own twin.',
+    'key cup': 'Both work because of what is missing: the notches in the key, the hollow in the cup.',
+    'key thread': 'Both hold things shut. One turns in a lock, the other runs through a seam.',
+    'key compass': 'Both are brass, and both have to turn before they are any help.',
+    'key pod': 'Both let something out. The key frees a lock, the pod lets go of its seeds.',
+    'key mirror': 'Both live in a pocket and come out at the front door.',
+    'key spoon': 'Both are a long handle with the useful part at the far end.',
+    'shell cup': 'Both are hard, thin walls around a hollow. One keeps an animal safe, the other keeps tea warm.',
+    'shell thread': 'Both grow one line at a time: the shell along its rim, the ball with every turn.',
+    'shell compass': 'Both spread out from a single point: ribs from the hinge, bearings from the pin.',
+    'shell pod': 'Both are cases made by a living thing to protect what is inside.',
+    'shell mirror': 'Both open on a hinge, with a plain side and a side for showing off.',
+    'shell spoon': 'Both are shallow scoops. A clean scallop shell will serve salt just as well.',
+    'cup thread': 'Both begin with spinning. Clay turns on a wheel, fibre turns on a spindle.',
+    'cup compass': 'Both are round, so no side is the wrong side to hold.',
+    'cup pod': 'Both were soft and wet once. Drying is what made them keep their shape.',
+    'cup mirror': 'Both will show you your face, if the cup is full and you hold it still.',
+    'cup spoon': 'Both are hollows for carrying. The spoon just takes smaller trips.',
+    'thread compass': 'Both can lead you back: one marks the path behind, one points the way ahead.',
+    'thread pod': 'Both start at a seed. Cotton thread is spun from the fluff that grows around one.',
+    'thread mirror': 'Both help you look put together. One fixes the button, one checks it.',
+    'thread spoon': 'Both are plant fibre. Twist it and you have thread, leave it straight and you have wood.',
+    'compass pod': 'Both are circles, neatly divided: one into bearings, one into rooms for seeds.',
+    'compass mirror': 'Both keep glass inside a round metal case, and both tell you where you stand.',
+    'compass spoon': 'Both go round and round and stay useful: one in its case, one in the pot.',
+    'pod mirror': 'Both are round faces. One is full of holes, the other is full of whoever looks in.',
+    'pod spoon': 'Both are plants that finished growing and found a second shape in being dry.',
+    'mirror spoon': 'Both depend on polish. A rough mirror shows nothing, a rough spoon gives splinters.',
+  };
+  const order = ITEMS.map((i) => i.id);
+  const pairKey = (a, b) => [a, b].sort((x, y) => order.indexOf(x) - order.indexOf(y)).join(' ');
+
+  /* ---------- Build ---------- */
+  const shelf = $('[data-mu-shelf]'), sheet = $('[data-mu-sheet]');
+  [...shelf.children].forEach((li, i) => {
+    const it = ITEMS[i], a = it.draw();
+    const silhouette = a.sil.map((d) => `<path d="${d}" fill-rule="evenodd"/>`).join('') + (a.wire ? `<path d="${a.wire}" style="fill:none;stroke:var(--mu-shadow);stroke-width:${a.wireW || 5};stroke-linecap:round"/>` : '');
+    li.style.setProperty('--mu-x', it.x); li.style.setProperty('--mu-y', it.y); li.style.setProperty('--mu-tilt', `${it.tilt}deg`);
+    li.querySelector('.mu-tag').id = `mu-n-${it.id}`;
+    li.insertAdjacentHTML('afterbegin', `<svg class="mu-ghost" viewBox="-110 -110 220 220" aria-hidden="true"><g transform="${a.t}">${(a.ghost ? [a.ghost] : a.sil).map((d) => `<path d="${d}"/>`).join('')}</g><path class="mu-marks" d="M-98,-86v-12h12M86,-98h12v12M98,86v12h-12M-86,98h-12v-12"/></svg>
+      <button class="mu-obj" type="button" aria-pressed="false" aria-labelledby="mu-n-${it.id}"><svg viewBox="-110 -110 220 220" aria-hidden="true"><g transform="translate(8 11)"><g class="mu-cast"><g transform="${a.t}">${silhouette}</g></g></g><g class="mu-body"><g transform="${a.t}">${a.art}</g></g></svg></button>`);
+    it.li = li; it.btn = li.querySelector('.mu-obj'); it.spot = -1;
+  });
+
+  // Tracing paper: a translucent sheet with a lifted corner, folds, tape and two dashed outlines
+  const W = 480, H = 420, SPOTS = [[122, 128], [358, 128]], SR = 104;
+  $('[data-mu-paper]').setAttribute('viewBox', `0 0 ${W} ${H}`);
+  $('[data-mu-paper]').setAttribute('preserveAspectRatio', 'none');
+  const page = `M2,3L240,0L478,2L480,210L479,376C474,390 458,404 440,419L200,420L1,418L0,200Z`;
+  const tape = (x, y, r) => G(`translate(${x} ${y}) rotate(${r})`, P('M-38,-11l3,3-3,4 3,4-3,4 3,4-2,3H37l-3,-3 3,-4-3,-4 3,-4-3,-4 2,-3Z', 'shadow', 'none', 0, 'opacity:.18;transform:translate(2px,3px);') + P('M-38,-11l3,3-3,4 3,4-3,4 3,4-2,3H37l-3,-3 3,-4-3,-4 3,-4-3,-4 2,-3Z', 'tape', 'none', 0, 'opacity:.88;') + L('M-30,-7H30M-26,2H28M-30,7H20', 'white', 1, 0.4) + L('M-10,-11v22M14,-11v22', 'wood', 0.8, 0.3));
+  $('[data-mu-paper]').innerHTML = G('translate(6 8)', P(page, 'shadow', 'none', 0, 'opacity:.2;')) + P(page, '#mu-sheet', 'grid', 1)
+    + L('M160,2L162,420M321,1L320,420M0,212L480,208', 'glass-dim', 1, 0.4) + L('M161.500,2L163.500,420M322.500,1L321.500,420M0,213.500L480,209.500', 'white', 1.2, 0.9)
+    + P('M479,376C474,390 458,404 440,419C444,400 442,388 438,372C452,378 466,378 479,376Z', 'white', 'grid', 1) + P('M438,372C442,388 444,400 440,419C448,404 460,392 479,376C466,378 452,378 438,372Z', 'glass-dim', 'none', 0, 'opacity:.35;')
+    + tape(36, 6, -32) + tape(444, 6, 30)
+    + SPOTS.map(([x, y]) => `<path d="${E(x, y, SR)}" style="fill:none;stroke:var(--mu-soft);stroke-width:1.5;stroke-dasharray:7 6;opacity:.75"/>`).join('')
+    + SPOTS.map(([x, y]) => L(`M${x - 5},${y}h10M${x},${y - 5}v10`, 'soft', 1.2, 0.5)).join('');
+  $('[data-mu-pencil]').innerHTML = G('translate(8 11)', P('M0,20L40,5H300Q314,5 314,20Q314,35 300,35H40Z', 'shadow', 'none', 0, 'opacity:.32;'))
+    + P('M0,20L48,4V36Z', '#mu-cone', 'wood-dark', 0.8) + P('M0,20L15,15Q18,20 15,25Z', 'red') + L('M4,18.500L14,15.500', 'red-lit', 1.2) + L('M20,16L46,9M22,22L46,24M22,25L46,31', 'wood-dark', 0.7, 0.5)
+    + P('M48,4Q42,9.500 48,14.500Q41,20 48,25.500Q42,31 48,36H284V4Z', '#mu-lead', 'red-dark', 0.8) + L('M50,8H282', 'white', 1.6, 0.6)
+    + P(R(284, 4, 9, 32), 'brass', 'brass-dark', 0.8) + P('M293,4H304Q316,5 316,20Q316,35 304,36H293Z', '#mu-lead', 'red-dark', 0.8)
+    + `<text x="214" y="24.500" style="font:400 11px var(--mu-font-display);fill:var(--mu-brass-lit)">Ordinary No. 2</text>`;
+
+  // One pencil stroke: round the first object, across with a loop, round the second
+  (() => {
+    const [a, b] = SPOTS, pts = [], wob = (i, k) => Math.sin(i * 1.7 + k) * 1.3 + Math.sin(i * 0.61 + k * 2) * 1.6;
+    const ring = (c, from, sweep, r0, r1, k) => { for (let i = 0; i <= 44; i++) { const t = i / 44, r = r0 + (r1 - r0) * t + wob(i, k), q = pol(c[0], c[1], r, from + sweep * t); pts.push(q); } };
+    ring(a, 28, -378, SR + 2, SR + 8, 1);
+    [[237, 96], [250, 80], [252, 60], [243, 48], [233, 56], [232, 76], [240, 96]].forEach((p) => pts.push(p));
+    ring(b, 188, 372, SR + 9, SR + 2, 4);
+    const curve = (o) => pts.reduce((d, p, i) => { if (!i) return `M${f(p[0] + o)},${f(p[1] + o)}`; const z = pts[i - 1], y = pts[i - 2] || z, n = pts[i + 1] || p; return `${d}C${f(z[0] + (p[0] - y[0]) / 6 + o)},${f(z[1] + (p[1] - y[1]) / 6 + o)} ${f(p[0] - (n[0] - z[0]) / 6 + o)},${f(p[1] - (n[1] - z[1]) / 6 + o)} ${f(p[0] + o)},${f(p[1] + o)}`; }, '');
+    const [one, two] = root.querySelectorAll('[data-mu-line] path');
+    one.setAttribute('d', curve(0)); two.setAttribute('d', curve(1.4));
+    $('[data-mu-line]').setAttribute('viewBox', `0 0 ${W} ${H}`);
+    $('[data-mu-line]').setAttribute('preserveAspectRatio', 'none');
+  })();
+
+  /* ---------- State ---------- */
+  const spots = [null, null];
+  let oldest = 0;
+  const line = $('[data-mu-line]'), noteBox = $('[data-mu-note]'), pairEl = $('[data-mu-pair]'), textEl = $('[data-mu-text]'), live = $('[data-mu-live]'), copyBtn = $('[data-mu-copy]'), copyLabel = $('[data-mu-copy-label]');
+  let liveTimer = 0;
+  const say = (t) => { clearTimeout(liveTimer); liveTimer = setTimeout(() => { live.textContent = t; }, 250); };
+  const short = (n) => n[0] + n.slice(1).toLowerCase();
+
+  // Where a spot sits on screen, measured without the item's own transform
+  const seat = (it) => {
+    if (it.spot < 0) { it.btn.style.transform = ''; return; }
+    const li = it.li.getBoundingClientRect(), sh = sheet.offsetParent.getBoundingClientRect();
+    const w = sheet.offsetWidth, h = sheet.offsetHeight, cx = sh.left + sheet.offsetLeft + w / 2, cy = sh.top + sheet.offsetTop + h / 2;
+    const rot = -1.3 * Math.PI / 180, dx = (SPOTS[it.spot][0] / W - 0.5) * w, dy = (SPOTS[it.spot][1] / H - 0.5) * h;
+    const x = cx + dx * Math.cos(rot) - dy * Math.sin(rot), y = cy + dx * Math.sin(rot) + dy * Math.cos(rot);
+    const k = Math.min(w / W, h / H) * SR * 1.86 / li.width;
+    it.btn.style.transform = `translate(${f(x - li.left - li.width / 2)}px, ${f(y - li.top - li.height / 2)}px) scale(${k.toFixed(3)})`;
+  };
+  const note = () => {
+    const [a, b] = spots;
+    if (a && b) return { title: `${a.name} and ${b.name.toLowerCase()}`, text: NOTES[pairKey(a.id, b.id)], full: true };
+    const one = a || b;
+    return one ? { title: short(one.name), text: 'Now add a second object.' } : { title: 'Two empty spaces', text: 'Drag two objects here, or tap them.' };
+  };
+  const render = (quiet) => {
+    ITEMS.forEach((it) => {
+      const at = spots.indexOf(it), moved = at !== it.spot;
+      it.spot = at;
+      it.btn.setAttribute('aria-pressed', at >= 0);
+      if (moved) { it.btn.classList.add('is-moving'); setTimeout(() => it.btn.classList.remove('is-moving'), 700); }
+      seat(it);
+    });
+    const n = note();
+    pairEl.textContent = n.title; textEl.textContent = n.text;
+    copyBtn.disabled = !n.full;
+    line.classList.remove('is-drawn'); noteBox.classList.remove('is-new');
+    if (n.full) { void line.getBoundingClientRect(); line.classList.add('is-drawn'); if (!quiet) noteBox.classList.add('is-new'); }
+    if (!quiet) say(`${n.title}. ${n.text}`);
+  };
+  const place = (it, want) => {
+    const now = spots.indexOf(it);
+    let to = want;
+    if (to === undefined) to = !spots[0] ? 0 : !spots[1] ? 1 : oldest;
+    if (now === to) { render(true); return; }
+    if (now >= 0) spots[now] = spots[to];   // moving between outlines swaps the two
+    spots[to] = it;
+    oldest = 1 - to;
+    render();
+  };
+  const remove = (it) => { const i = spots.indexOf(it); if (i >= 0) { spots[i] = null; oldest = 1 - i; } render(); };
+
+  /* ---------- Pointer: a tap toggles, a drag places. Vertical swipes still scroll on touch. ---------- */
+  ITEMS.forEach((it) => {
+    let start = null, base = '', dragged = false;
+    const b = it.btn;
+    b.addEventListener('pointerdown', (e) => { if (e.button) return; start = [e.clientX, e.clientY]; base = b.style.transform; dragged = false; });
+    b.addEventListener('pointermove', (e) => {
+      if (!start) return;
+      const dx = e.clientX - start[0], dy = e.clientY - start[1];
+      if (!dragged && Math.hypot(dx, dy) < 7) return;
+      if (!dragged) { dragged = true; b.setPointerCapture(e.pointerId); b.classList.add('is-held'); }
+      b.style.transform = `translate(${f(dx)}px, ${f(dy)}px) ${base}`;
+    });
+    const drop = (e) => {
+      if (!start) return;
+      start = null;
+      if (!dragged) return;
+      b.classList.remove('is-held');
+      const r = sheet.getBoundingClientRect(), pad = 24;
+      if (e.type === 'pointerup' && e.clientX > r.left - pad && e.clientX < r.right + pad && e.clientY > r.top - pad && e.clientY < r.bottom + pad) place(it, e.clientX < r.left + r.width / 2 ? 0 : 1);
+      else if (e.type === 'pointerup') remove(it); else seat(it);
+    };
+    b.addEventListener('pointerup', drop);
+    b.addEventListener('pointercancel', drop);
+    b.addEventListener('click', (e) => { if (dragged) { dragged = false; e.preventDefault(); return; } if (spots.includes(it)) remove(it); else place(it); });
+  });
+
+  $('[data-mu-random]').addEventListener('click', () => {
+    const before = spots[0] && spots[1] ? pairKey(spots[0].id, spots[1].id) : '';
+    let a, b;
+    do { a = ITEMS[Math.floor(Math.random() * 8)]; b = ITEMS[Math.floor(Math.random() * 8)]; } while (a === b || pairKey(a.id, b.id) === before);
+    spots[0] = a; spots[1] = b; oldest = 0;
+    render();
+  });
+
+  let copyTimer = 0;
+  copyBtn.addEventListener('click', async () => {
+    const n = note(), text = `${n.title}\n${n.text}\nThe Ordinary Museum`;
+    let ok = true;
+    try { await navigator.clipboard.writeText(text); } catch {
+      const t = document.createElement('textarea');
+      t.value = text; t.className = 'mu-sr'; root.append(t); t.select();
+      ok = document.execCommand('copy'); t.remove(); copyBtn.focus({ preventScroll: true });
+    }
+    copyLabel.textContent = ok ? 'Note copied' : 'Copy failed';
+    say(ok ? 'Note copied to the clipboard.' : 'Your browser blocked copying.');
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(() => { copyLabel.textContent = 'Copy the note'; }, 1800);
+  });
+
+  root.setAttribute('data-js', '');
+  spots[0] = ITEMS[1]; spots[1] = ITEMS[3];
+  render(true);
+  const settle = () => { ITEMS.forEach((it) => { it.btn.style.transition = 'none'; seat(it); void it.btn.offsetWidth; it.btn.style.transition = ''; }); };
+  settle();
+  new ResizeObserver(settle).observe(root);
+  if (document.fonts) document.fonts.ready.then(settle);
+})();
+</script>
+</body>
+</html>

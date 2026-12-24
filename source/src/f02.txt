@@ -1,0 +1,119 @@
+=== meta
+{ dir: 'feature-sections/02-feature-wall', p: 'fw', title: 'Feature Wall', brand: 'Nib', style: 'Typographic wall', diff: 'easy', genre: 'playful',
+  summary: 'Every feature of a notes app in one giant run of words. Press any for its explanation.',
+  interaction: 'Press a word for its explanation, or choose what you need and the matching words stand out.',
+  fonts: ['Funnel Sans:wght@400;500;700'],
+  sig: 'the complete feature list set as one paragraph that fills the whole section',
+  crit: 'P5 H4 E5 S5 R5 V5 · weakest: H, twenty words at one size compete; choosing a need drops the others back',
+  doc: {
+    what: 'Build a feature section for Nib, a fictional notes app. Instead of a grid of icons it shows every feature as one long sentence in very large type. Any feature can be pressed for a plain explanation. It should feel confident: this is all of it, nothing hidden.',
+    comp: 'One full-width column. A slim row at the top holds the headline on the left and four choices on the right. The wall of words fills the middle, edge to edge. A band along the bottom holds the name and explanation of the chosen feature. On phones the choices scroll sideways in one row and the band stays at the bottom of the screen while the wall is in view.',
+    art: 'One flat tomato red field with near-black type. Words that do not match the chosen need turn a darker red. The bottom band is near-black with red type. Funnel Sans at 700 for the wall with tight tracking, 500 for the small text. The chosen word gets a solid block behind it. No icons, no cards.',
+    inter: 'Each word is a button. Pressing it fills it in and writes its explanation in the band. The choices are All, Writing, Finding, Sharing and Keeping. Choosing one dims the words outside it and picks the first word inside it. Arrow keys move along the words.',
+    acc: 'The wall is a list, so its length is announced. Words are toggle buttons with aria-pressed. The band is a polite live region. Dimmed words stay above 3:1, which is enough at this size, and can still be pressed. No animation is needed for it to make sense.',
+    content: 'Headline: "Everything Nib does." Twenty features, each a name of one to three words and one sentence of plain explanation, sorted into four needs. The app is fictional. The number of features is counted from the list, never typed.',
+    accept: ['Every word can be reached and pressed with the keyboard.', 'Each word has its own explanation.', 'Choosing a need never hides a word.', 'The words fill the width without a gap at any size.', 'The band never covers a word on a desktop screen.'] } }
+=== css
+:root {
+  --fw-bg: oklch(68% 0.2 33);
+  --fw-ink: oklch(17% 0.03 30);
+  --fw-dim: oklch(43% 0.13 31);
+  --fw-focus: var(--fw-ink);
+  --fw-font: "Funnel Sans", "Segoe UI", system-ui, sans-serif;
+}
+
+.fw { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; font-weight: 500; }
+.fw > * { padding-inline: max(32px, calc((100vi - 1720px) / 2)); }
+.fw-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; padding-block: 24px 8px; }
+.fw-title { font-size: clamp(1.5rem, 1.1rem + 0.9vw, 2rem); font-weight: 700; letter-spacing: -0.03em; }
+.fw-needs { display: flex; gap: 4px; }
+.fw-need { position: relative; flex: none; }
+.fw-need input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.fw-need span { display: grid; place-items: center; min-height: 44px; padding: 0 16px; white-space: nowrap; }
+.fw-need input:hover + span { text-decoration: underline; text-underline-offset: 5px; }
+.fw-need input:checked + span { background: var(--fw-ink); color: var(--fw-bg); text-decoration: none; }
+.fw-need input:focus-visible + span { outline: 3px solid var(--fw-focus); outline-offset: 3px; }
+
+.fw-wall { display: flex; flex-wrap: wrap; align-content: center; column-gap: 0.12em; margin-inline: -0.1em; padding-block: 12px 24px; font-size: clamp(2.125rem, 0.5rem + 5vw, 6.5rem); font-weight: 700; line-height: 1; letter-spacing: -0.055em; list-style: none; }
+.fw-wall li { flex: 0 1 auto; }
+.fw-word { min-height: 1.08em; padding: 0 0.1em 0.08em; border: 0; background: transparent; color: inherit; font: inherit; letter-spacing: inherit; white-space: nowrap; cursor: pointer; }
+.fw-word:hover { text-decoration: underline; text-decoration-thickness: 0.05em; text-underline-offset: 0.1em; }
+.fw-word[data-off] { color: var(--fw-dim); }
+.fw-word[aria-pressed="true"] { background: var(--fw-ink); color: var(--fw-bg); text-decoration: none; }
+
+.fw-say { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); align-items: baseline; gap: 8px 32px; min-height: 128px; padding-block: 28px; background: var(--fw-ink); color: var(--fw-bg); }
+.fw-say h3 { font-size: clamp(1.5rem, 1.1rem + 0.9vw, 2rem); font-weight: 700; letter-spacing: -0.03em; }
+.fw-say p { max-width: 44em; font-size: clamp(1.125rem, 1rem + 0.45vw, 1.5rem); line-height: 1.35; }
+.fw:not([data-js]) .fw-needs { display: none; }
+
+@media (max-width: 699px) {
+  .fw > * { padding-inline: 20px; }
+  .fw-top { padding-top: 28px; }
+  .fw-title { font-size: 2rem; }
+  .fw-needs { width: calc(100% + 40px); margin-inline: -20px; padding-inline: 20px; overflow-x: auto; scrollbar-width: none; }
+  .fw-need span { padding: 0 12px; }
+  .fw-wall { font-size: clamp(2rem, 10.4vw, 4rem); }
+  .fw-word { min-height: 44px; scroll-margin-block: 24px 172px; } /* keeps a focused word above the bar */
+  .fw-say { position: sticky; bottom: 0; grid-template-columns: minmax(0, 1fr); align-content: start; min-height: 148px; padding-block: 20px; }
+}
+=== html
+<section class="fw" aria-labelledby="fw-title">
+  <div class="fw-top">
+    <h2 class="fw-title" id="fw-title">Everything Nib does.</h2>
+    <div class="fw-needs" role="radiogroup" aria-label="What you need it for">
+      <label class="fw-need"><input type="radio" name="fw-need" value="" checked><span>All of it</span></label>
+      <label class="fw-need"><input type="radio" name="fw-need" value="writing"><span>Writing</span></label>
+      <label class="fw-need"><input type="radio" name="fw-need" value="finding"><span>Finding</span></label>
+      <label class="fw-need"><input type="radio" name="fw-need" value="sharing"><span>Sharing</span></label>
+      <label class="fw-need"><input type="radio" name="fw-need" value="keeping"><span>Keeping</span></label>
+    </div>
+  </div>
+  <ul class="fw-wall" data-wall>
+    <li><button class="fw-word" type="button" data-need="writing" data-say="Start typing on any screen. There is no title to fill in and no folder to choose first." aria-pressed="true">Quick notes,</button></li>
+    <li><button class="fw-word" type="button" data-need="writing" data-say="Tick them off as you go. Finished ones drop to the bottom of the list." aria-pressed="false">checklists,</button></li>
+    <li><button class="fw-word" type="button" data-need="finding" data-say="Type two letters and it searches every note, including the words inside photos." aria-pressed="false">search,</button></li>
+    <li><button class="fw-word" type="button" data-need="writing" data-say="Speak, and it writes. Your own punctuation words work too." aria-pressed="false">dictation,</button></li>
+    <li><button class="fw-word" type="button" data-need="finding" data-say="Put a hash before any word and it becomes a tag. Nothing to set up." aria-pressed="false">tags,</button></li>
+    <li><button class="fw-word" type="button" data-need="sharing" data-say="Send one note to anyone. They read it in a browser, with no account." aria-pressed="false">share links,</button></li>
+    <li><button class="fw-word" type="button" data-need="keeping" data-say="Everything opens and saves without a signal, then catches up by itself." aria-pressed="false">offline,</button></li>
+    <li><button class="fw-word" type="button" data-need="writing" data-say="Paste a grid from a spreadsheet and it stays a grid you can edit." aria-pressed="false">tables,</button></li>
+    <li><button class="fw-word" type="button" data-need="finding" data-say="At the foot of each note you see every other note that mentions it." aria-pressed="false">backlinks,</button></li>
+    <li><button class="fw-word" type="button" data-need="keeping" data-say="Go back to how a note looked on any day, and copy out what you lost." aria-pressed="false">old versions,</button></li>
+    <li><button class="fw-word" type="button" data-need="writing" data-say="Draw with a finger or a pen in the middle of a sentence." aria-pressed="false">sketches,</button></li>
+    <li><button class="fw-word" type="button" data-need="sharing" data-say="Two people can write in one note at the same time and see each other's cursor." aria-pressed="false">shared notes,</button></li>
+    <li><button class="fw-word" type="button" data-need="finding" data-say="Photograph a page and the printed words become text you can search and copy." aria-pressed="false">scans,</button></li>
+    <li><button class="fw-word" type="button" data-need="keeping" data-say="Put a lock on a single note. It asks for your face, finger or code." aria-pressed="false">locks,</button></li>
+    <li><button class="fw-word" type="button" data-need="finding" data-say="Ask for a note back on a day or when you reach a place." aria-pressed="false">reminders,</button></li>
+    <li><button class="fw-word" type="button" data-need="sharing" data-say="Leave a remark beside a line without changing the line." aria-pressed="false">comments,</button></li>
+    <li><button class="fw-word" type="button" data-need="writing" data-say="Save a note as a pattern and start the next one from it." aria-pressed="false">templates,</button></li>
+    <li><button class="fw-word" type="button" data-need="sharing" data-say="Print a clean page, without menus, buttons or our name on it." aria-pressed="false">printing,</button></li>
+    <li><button class="fw-word" type="button" data-need="keeping" data-say="Take every note out as plain text files, in one press, whenever you want to leave." aria-pressed="false">full export</button></li>
+    <li><button class="fw-word" type="button" data-need="writing" data-say="It follows your device, or you can fix it on for the evening." aria-pressed="false">and dark mode.</button></li>
+  </ul>
+  <div class="fw-say" aria-live="polite" aria-atomic="true">
+    <h3 data-name>Quick notes</h3>
+    <p data-text>Start typing on any screen. There is no title to fill in and no folder to choose first.</p>
+  </div>
+</section>
+=== js
+const words = $$('.fw-word'), clean = (s) => { const t = s.replace(/^and /, '').replace(/[,.]$/, ''); return t[0].toUpperCase() + t.slice(1); };
+
+function pick(w) {
+  words.forEach((x) => x.setAttribute('aria-pressed', x === w));
+  $('[data-name]').textContent = clean(w.textContent);
+  $('[data-text]').textContent = w.dataset.say;
+}
+words.forEach((w, i) => {
+  w.addEventListener('click', () => pick(w));
+  w.addEventListener('keydown', (e) => {
+    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    words[(i + step + words.length) % words.length].focus();
+  });
+});
+$('.fw-needs').addEventListener('change', (e) => {
+  const need = e.target.value;
+  words.forEach((w) => w.toggleAttribute('data-off', !!need && w.dataset.need !== need));
+  pick(words.find((w) => !need || w.dataset.need === need));
+});

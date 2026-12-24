@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seat Stepper pricing for Huddle</title>
+<meta name="description" content="A per-seat pricing section for a team chat tool: set your team size and billing, and three plan rows show the real team total.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · pricing · custom · component scope · signature: a giant seat counter that re-prices three ledger rows and tells a short-handed team exactly how many seats a plan needs */
+/* Hallmark · pre-emit critique: P4 H5 E5 S4 R4 V4 · weakest: S, per-seat pricing is familiar; rows instead of cards, the oversized counter and the honest minimum-seat totals give it its own shape */
+:root {
+  --ss-paper: oklch(95.5% 0.007 75);
+  --ss-band: oklch(92.5% 0.01 75);
+  --ss-ink: oklch(23% 0.012 60);
+  --ss-muted: oklch(44% 0.012 60);
+  --ss-rule: oklch(83% 0.01 70);
+  --ss-tangerine: oklch(75% 0.16 55);
+  --ss-tangerine-deep: oklch(50% 0.15 45);
+  --ss-page: oklch(97.5% 0.004 75);
+  --ss-font: "Urbanist", "Segoe UI", system-ui, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--ss-page);
+  color: var(--ss-ink);
+  font-family: var(--ss-font);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Section */
+.ss {
+  padding: 80px 24px 96px;
+  background: var(--ss-paper);
+  color: var(--ss-ink);
+  font-family: var(--ss-font);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.ss *, .ss *::before, .ss *::after { box-sizing: border-box; }
+.ss :where(h2, h3, p, ul, fieldset) { margin: 0; }
+.ss h2, .ss h3 { text-wrap: balance; }
+.ss ul { padding: 0; list-style: none; }
+.ss :where(fieldset) { padding: 0; border: 0; min-width: 0; }
+.ss :where(a) { color: inherit; }
+.ss :focus-visible { outline: 3px solid var(--ss-tangerine-deep); outline-offset: 2px; }
+.ss-wrap { max-width: 1120px; margin-inline: auto; }
+
+.ss-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 32px 48px;
+  align-items: end;
+  padding-bottom: 40px;
+  border-bottom: 3px solid var(--ss-ink);
+}
+.ss-title {
+  max-width: 14ch;
+  font-size: clamp(2.25rem, 1.4rem + 2.8vw, 3.75rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+.ss-lede { max-width: 42ch; margin-top: 16px; font-size: 1.125rem; color: var(--ss-muted); }
+.ss-sample { margin-top: 12px; font-size: 0.875rem; color: var(--ss-muted); }
+
+/* Controls */
+.ss-controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 24px 32px; }
+.ss:not([data-js]) .ss-controls { display: none; }
+.ss[data-js] .ss-static { display: none; }
+.ss-static { font-size: 1rem; font-weight: 600; }
+.ss-label { display: block; margin-bottom: 8px; font-size: 0.9375rem; font-weight: 600; }
+
+.ss-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border: 2px solid var(--ss-ink);
+  border-radius: 999px;
+  background: var(--ss-page);
+}
+.ss-step {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ss-ink);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.ss-step svg { width: 20px; height: 20px; }
+.ss-step:hover { background: var(--ss-band); }
+.ss-step:active { transform: scale(0.94); }
+.ss-step:disabled { color: var(--ss-rule); background: transparent; cursor: not-allowed; transform: none; }
+.ss-count {
+  width: calc(3ch + 16px);
+  min-height: 52px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ss-ink);
+  font: 800 2.75rem/1 var(--ss-font);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+.ss-count::-webkit-inner-spin-button, .ss-count::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.ss-unit { margin-left: 8px; font-size: 1.125rem; font-weight: 600; }
+.ss-hint { margin-top: 8px; font-size: 0.875rem; color: var(--ss-muted); }
+.ss-hint a { color: var(--ss-ink); font-weight: 600; text-underline-offset: 3px; }
+.ss-count[aria-invalid="true"] { color: var(--ss-tangerine-deep); }
+
+.ss-billing legend { float: left; width: 100%; padding: 0; margin-bottom: 8px; font-size: 0.9375rem; font-weight: 600; }
+.ss-seg { clear: both; display: inline-flex; padding: 4px; border: 2px solid var(--ss-ink); border-radius: 999px; background: var(--ss-page); }
+.ss-opt { position: relative; display: block; }
+.ss-opt input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.ss-opt span {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 24px;
+  border-radius: 999px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.ss-opt input:hover + span { background: var(--ss-band); }
+.ss-opt input:checked + span { background: var(--ss-ink); color: var(--ss-paper); }
+.ss-opt input:focus-visible + span { outline: 3px solid var(--ss-tangerine-deep); outline-offset: 2px; }
+
+/* Ledger */
+.ss-head, .ss-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1.1fr) 14rem;
+  grid-template-areas: "name feat rate total act";
+  gap: 24px;
+}
+.ss-head { padding: 16px 0 12px; border-bottom: 1px solid var(--ss-rule); color: var(--ss-muted); font-size: 0.875rem; font-weight: 600; }
+.ss-head span:last-child { grid-area: act; }
+.ss-row { align-items: center; padding: 28px 0; border-bottom: 1px solid var(--ss-rule); }
+.ss-row:last-child { border-bottom: 3px solid var(--ss-ink); }
+
+.ss-name { grid-area: name; }
+.ss-name h3 { font-size: 1.75rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.01em; text-wrap: balance; }
+.ss-for { margin-top: 4px; color: var(--ss-muted); font-size: 0.9375rem; }
+.ss-min { display: inline-block; margin-top: 8px; font-size: 0.875rem; font-weight: 600; }
+.ss-row.is-short .ss-min { color: var(--ss-tangerine-deep); }
+
+.ss-feat { grid-area: feat; font-size: 0.9375rem; }
+.ss-feat li { position: relative; padding-left: 20px; }
+.ss-feat li + li { margin-top: 4px; }
+.ss-feat li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 8px;
+  height: 2px;
+  background: var(--ss-tangerine-deep);
+}
+
+.ss-rate { grid-area: rate; }
+.ss-total { grid-area: total; }
+.ss-big { display: block; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.ss-rate .ss-big { font-size: 1.75rem; }
+.ss-total .ss-big { font-size: 2.5rem; }
+.ss-small { display: block; margin-top: 4px; color: var(--ss-muted); font-size: 0.875rem; }
+.ss-save { display: block; margin-top: 4px; font-size: 0.875rem; font-weight: 700; }
+.ss-row.is-short .ss-big { color: var(--ss-muted); }
+
+.ss-act { grid-area: act; }
+.ss-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 20px;
+  border: 2px solid var(--ss-ink);
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 160ms ease;
+}
+.ss .ss-cta:hover { transform: translateY(-2px); }
+.ss .ss-cta-primary { background: var(--ss-tangerine); border-color: var(--ss-tangerine); color: var(--ss-ink); }
+.ss .ss-cta:not([href]) {
+  border-style: dashed;
+  border-color: var(--ss-muted);
+  background: transparent;
+  color: var(--ss-muted);
+  cursor: not-allowed;
+  transform: none;
+}
+
+.ss-tick { animation: ss-tick 260ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+@keyframes ss-tick { from { opacity: 0.35; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+.ss-sr {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+/* Tablet */
+@media (max-width: 1023px) {
+  .ss { padding: 64px 24px 80px; }
+  .ss-top { grid-template-columns: minmax(0, 1fr); }
+  .ss-head { display: none; }
+  .ss-row {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "name rate total" "feat act act";
+    gap: 20px 24px;
+    align-items: start;
+  }
+  .ss-act { align-self: end; justify-self: end; }
+}
+
+/* Mobile */
+@media (max-width: 599px) {
+  .ss { padding: 48px 16px 64px; }
+  .ss-controls { flex-direction: column; align-items: stretch; }
+  .ss-stepper { width: 100%; }
+  .ss-count { flex: 1; }
+  .ss-unit { margin-right: 16px; }
+  .ss-seg { width: 100%; }
+  .ss-opt { flex: 1; }
+  .ss-opt span { justify-content: center; padding: 0 16px; }
+  .ss-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "name name" "rate total" "feat feat" "act act";
+    gap: 16px;
+  }
+  .ss-act { justify-self: stretch; }
+  .ss-total .ss-big { font-size: 2rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ss-tick { animation: none; }
+  .ss-cta, .ss .ss-cta:hover, .ss-step:active { transition: none; transform: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="ss" aria-labelledby="ss-title">
+    <div class="ss-wrap">
+      <div class="ss-top">
+        <div>
+          <h2 class="ss-title" id="ss-title">Pay per person, see the whole bill</h2>
+          <p class="ss-lede">Set your team size and how you pay. Every plan shows what your whole team would pay.</p>
+          <p class="ss-sample">Sample prices in US dollars, before tax.</p>
+        </div>
+
+        <p class="ss-static">Prices shown for 12 seats, billed monthly.</p>
+
+        <div class="ss-controls">
+          <div>
+            <label class="ss-label" for="ss-count">Team size</label>
+            <div class="ss-stepper">
+              <button class="ss-step" type="button" data-ss-step="-1" aria-label="Remove a seat" aria-controls="ss-count">
+                <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+              </button>
+              <input class="ss-count" id="ss-count" type="number" inputmode="numeric" min="1" max="500" step="1" value="12" aria-describedby="ss-unit ss-hint">
+              <button class="ss-step" type="button" data-ss-step="1" aria-label="Add a seat" aria-controls="ss-count">
+                <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h12M10 4v12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+              </button>
+              <span class="ss-unit" id="ss-unit">seats</span>
+            </div>
+            <p class="ss-hint" id="ss-hint">From 1 to 500. <a href="#talk-to-sales">Bigger team? Talk to us</a></p>
+          </div>
+
+          <fieldset class="ss-billing">
+            <legend>Billing</legend>
+            <div class="ss-seg">
+              <label class="ss-opt"><input type="radio" name="ss-billing" value="monthly" checked><span>Monthly</span></label>
+              <label class="ss-opt"><input type="radio" name="ss-billing" value="annual"><span>Annual</span></label>
+            </div>
+            <p class="ss-hint">Annual is paid once a year.</p>
+          </fieldset>
+        </div>
+      </div>
+
+      <div class="ss-head" aria-hidden="true">
+        <span>Plan</span><span>Includes</span><span>Per seat</span><span>Your team</span><span>Choose</span>
+      </div>
+
+      <ul class="ss-plans">
+        <li class="ss-row" data-ss-plan="team">
+          <div class="ss-name">
+            <h3>Team</h3>
+            <p class="ss-for">Chat, threads and calls for a small crew.</p>
+            <span class="ss-min" data-ss-min>No seat minimum</span>
+          </div>
+          <ul class="ss-feat">
+            <li>Unlimited message history</li>
+            <li>Voice rooms for 10 people</li>
+            <li>5 GB of files per seat</li>
+          </ul>
+          <p class="ss-rate">
+            <span class="ss-big" data-ss-rate>$8</span>
+            <span class="ss-small" data-ss-basis>per seat a month</span>
+          </p>
+          <p class="ss-total">
+            <span class="ss-big" data-ss-total>$96</span>
+            <span class="ss-small" data-ss-for>a month for 12 seats</span>
+            <span class="ss-save" data-ss-save>Annual saves $216 a year</span>
+          </p>
+          <div class="ss-act"><a class="ss-cta" href="#choose-team" data-ss-act data-ss-label="Choose Team">Choose Team</a></div>
+        </li>
+
+        <li class="ss-row" data-ss-plan="business">
+          <div class="ss-name">
+            <h3>Business</h3>
+            <p class="ss-for">Admin control for companies with many teams.</p>
+            <span class="ss-min" data-ss-min>Minimum 10 seats</span>
+          </div>
+          <ul class="ss-feat">
+            <li>Everything in Team</li>
+            <li>Single sign-on and roles</li>
+            <li>20 GB of files per seat</li>
+          </ul>
+          <p class="ss-rate">
+            <span class="ss-big" data-ss-rate>$14</span>
+            <span class="ss-small" data-ss-basis>per seat a month</span>
+          </p>
+          <p class="ss-total">
+            <span class="ss-big" data-ss-total>$168</span>
+            <span class="ss-small" data-ss-for>a month for 12 seats</span>
+            <span class="ss-save" data-ss-save>Annual saves $360 a year</span>
+          </p>
+          <div class="ss-act"><a class="ss-cta ss-cta-primary" href="#choose-business" data-ss-act data-ss-label="Choose Business">Choose Business</a></div>
+        </li>
+
+        <li class="ss-row is-short" data-ss-plan="enterprise">
+          <div class="ss-name">
+            <h3>Enterprise</h3>
+            <p class="ss-for">Compliance tools for large organisations.</p>
+            <span class="ss-min" data-ss-min>Minimum 50 seats</span>
+          </div>
+          <ul class="ss-feat">
+            <li>Everything in Business</li>
+            <li>Choice of data region</li>
+            <li>Audit log and legal hold</li>
+          </ul>
+          <p class="ss-rate">
+            <span class="ss-big" data-ss-rate>$22</span>
+            <span class="ss-small" data-ss-basis>per seat a month</span>
+          </p>
+          <p class="ss-total">
+            <span class="ss-big" data-ss-total>$1,100</span>
+            <span class="ss-small" data-ss-for>a month at the 50-seat minimum</span>
+            <span class="ss-save" data-ss-save>Annual saves $2,400 a year</span>
+          </p>
+          <div class="ss-act"><a class="ss-cta" data-ss-act data-ss-href="#choose-enterprise" data-ss-label="Choose Enterprise">Needs 50 seats or more</a></div>
+        </li>
+      </ul>
+
+      <p class="ss-sr" role="status" aria-live="polite" data-ss-live></p>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const root = document.querySelector('.ss');
+  if (!root) return;
+
+  // calc:start
+  const SEATS_MIN = 1;
+  const SEATS_MAX = 500;
+  // Sample per-seat prices in cents, per month. Annual is billed yearly at the lower monthly rate.
+  const PLANS = {
+    team: { name: 'Team', monthly: 800, annual: 650, min: 1 },
+    business: { name: 'Business', monthly: 1400, annual: 1150, min: 10 },
+    enterprise: { name: 'Enterprise', monthly: 2200, annual: 1800, min: 50 },
+  };
+  const quote = (plan, seats, billing) => {
+    const short = seats < plan.min;
+    const billable = Math.max(seats, plan.min);
+    const perSeat = billing === 'annual' ? plan.annual : plan.monthly;
+    const total = billing === 'annual' ? perSeat * billable * 12 : perSeat * billable;
+    const saving = (plan.monthly - plan.annual) * billable * 12;
+    return { short, billable, perSeat, total, saving };
+  };
+  const clampSeats = (n) => Math.min(SEATS_MAX, Math.max(SEATS_MIN, Math.round(n)));
+  // calc:end
+
+  root.setAttribute('data-js', '');
+
+  const fmt = (cents) => new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'USD',
+    minimumFractionDigits: cents % 100 ? 2 : 0,
+    maximumFractionDigits: 2,
+  }).format(cents / 100);
+
+  const input = root.querySelector('.ss-count');
+  const steps = root.querySelectorAll('[data-ss-step]');
+  const radios = root.querySelectorAll('input[name="ss-billing"]');
+  const live = root.querySelector('[data-ss-live]');
+  const rows = Array.from(root.querySelectorAll('[data-ss-plan]'));
+
+  let seats = clampSeats(Number(input.value) || 12);
+  let billing = 'monthly';
+  let liveTimer = 0;
+
+  const setText = (el, text, animate) => {
+    if (el.textContent === text) return;
+    el.textContent = text;
+    if (!animate) return;
+    el.classList.remove('ss-tick');
+    void el.offsetWidth;
+    el.classList.add('ss-tick');
+  };
+
+  const announce = () => {
+    window.clearTimeout(liveTimer);
+    liveTimer = window.setTimeout(() => {
+      const period = billing === 'annual' ? 'a year' : 'a month';
+      const parts = rows.map((row) => {
+        const plan = PLANS[row.dataset.ssPlan];
+        const q = quote(plan, seats, billing);
+        return q.short
+          ? plan.name + ' needs ' + plan.min + ' seats or more'
+          : plan.name + ' ' + fmt(q.total) + ' ' + period;
+      });
+      live.textContent = seats + (seats === 1 ? ' seat' : ' seats') + ', billed ' + (billing === 'annual' ? 'yearly' : 'monthly') + '. ' + parts.join('. ') + '.';
+    }, 300);
+  };
+
+  const render = (animate) => {
+    rows.forEach((row) => {
+      const plan = PLANS[row.dataset.ssPlan];
+      const q = quote(plan, seats, billing);
+      const period = billing === 'annual' ? 'a year' : 'a month';
+      row.classList.toggle('is-short', q.short);
+      setText(row.querySelector('[data-ss-rate]'), fmt(q.perSeat), animate);
+      setText(row.querySelector('[data-ss-basis]'), billing === 'annual' ? 'per seat a month, paid yearly' : 'per seat a month', false);
+      setText(row.querySelector('[data-ss-total]'), fmt(q.total), animate);
+      setText(row.querySelector('[data-ss-for]'), q.short
+        ? period + ' at the ' + plan.min + '-seat minimum'
+        : period + ' for ' + seats + (seats === 1 ? ' seat' : ' seats'), false);
+      setText(row.querySelector('[data-ss-save]'), billing === 'annual'
+        ? 'Saving ' + fmt(q.saving) + ' a year'
+        : 'Annual saves ' + fmt(q.saving) + ' a year', false);
+
+      const act = row.querySelector('[data-ss-act]');
+      if (q.short) {
+        if (act.hasAttribute('href')) act.dataset.ssHref = act.getAttribute('href');
+        act.removeAttribute('href');
+        act.textContent = 'Needs ' + plan.min + ' seats or more';
+      } else {
+        if (!act.hasAttribute('href')) act.setAttribute('href', act.dataset.ssHref || '#');
+        act.textContent = act.dataset.ssLabel;
+      }
+    });
+    steps.forEach((b) => {
+      b.disabled = Number(b.dataset.ssStep) < 0 ? seats <= SEATS_MIN : seats >= SEATS_MAX;
+    });
+  };
+
+  const setSeats = (n, opts) => {
+    const next = clampSeats(n);
+    const changed = next !== seats;
+    seats = next;
+    if (!opts || !opts.keepInput) input.value = String(seats);
+    input.removeAttribute('aria-invalid');
+    if (changed) { render(true); announce(); }
+    else render(false);
+  };
+
+  // Typing: update when the number is valid, tidy up on change or Enter.
+  input.addEventListener('input', () => {
+    const raw = input.value.trim();
+    const n = Number(raw);
+    if (raw !== '' && Number.isInteger(n) && n >= SEATS_MIN && n <= SEATS_MAX) {
+      setSeats(n, { keepInput: true });
+    } else {
+      input.setAttribute('aria-invalid', 'true');
+    }
+  });
+  const commit = () => {
+    const n = Number(input.value);
+    setSeats(Number.isFinite(n) && input.value.trim() !== '' ? n : seats);
+  };
+  input.addEventListener('change', commit);
+  input.addEventListener('blur', commit);
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); commit(); }
+    if (e.key === 'PageUp' || e.key === 'PageDown') {
+      e.preventDefault();
+      setSeats(seats + (e.key === 'PageUp' ? 10 : -10));
+    }
+  });
+
+  // Plus and minus: one step per click, repeat while held.
+  steps.forEach((btn) => {
+    const dir = Number(btn.dataset.ssStep);
+    let delay = 0;
+    let repeat = 0;
+    let held = false;
+    const stop = () => {
+      window.clearTimeout(delay);
+      window.clearInterval(repeat);
+    };
+    btn.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0) return;
+      held = false;
+      stop();
+      delay = window.setTimeout(() => {
+        repeat = window.setInterval(() => {
+          held = true;
+          setSeats(seats + dir);
+          if (btn.disabled) stop();
+        }, 70);
+      }, 420);
+    });
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach((t) => btn.addEventListener(t, stop));
+    btn.addEventListener('click', () => {
+      if (held) { held = false; return; }
+      setSeats(seats + dir);
+      if (btn.disabled) input.focus();
+    });
+  });
+
+  radios.forEach((r) => r.addEventListener('change', () => {
+    if (!r.checked) return;
+    billing = r.value;
+    render(true);
+    announce();
+  }));
+
+  root.querySelectorAll('.ss-cta').forEach((a) => a.addEventListener('click', (e) => {
+    if (!a.hasAttribute('href')) e.preventDefault();
+  }));
+
+  render(false);
+})();
+</script>
+</body>
+</html>

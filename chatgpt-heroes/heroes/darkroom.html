@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Darkroom · Halide Club</title>
+<style>
+@font-face {
+  font-family: DM;
+  src: url('../assets/dm.woff2');
+  font-weight: 100 1000;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font:
+    500 15px DM,
+    Arial,
+    sans-serif;
+  background: #131416;
+  color: #fff;
+}
+main {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-height: max(100svh, 510px);
+}
+header,
+footer,
+.brand,
+.filters,
+button,
+.upload,
+.compare,
+.tools {
+  display: flex;
+  align-items: center;
+}
+header,
+footer {
+  justify-content: space-between;
+}
+button,
+.upload {
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  border: none;
+  justify-content: center;
+  gap: 9px;
+}
+button:focus-visible,
+.upload:focus-within {
+  outline: 3px solid #ffa12b;
+  outline-offset: 4px;
+}
+header {
+  position: absolute;
+  inset: 0 0 auto;
+  padding: 3vh 4vw;
+  background: linear-gradient(#0008, transparent);
+  height: clamp(80px, 13vh, 135px);
+  z-index: 2;
+  pointer-events: none;
+}
+header > * {
+  pointer-events: auto;
+}
+.brand {
+  font-size: clamp(23px, 2.5vw, 45px);
+  font-weight: 730;
+  letter-spacing: -0.075em;
+  gap: 10px;
+  text-shadow: 0 1px 9px #0004;
+}
+.brand svg {
+  width: 1.15em;
+}
+.upload,
+#download {
+  position: relative;
+  border: 1px solid #ffffff7a;
+  padding: 13px 21px;
+  border-radius: 35px;
+  background: #19191960;
+  backdrop-filter: blur(12px);
+  font-weight: 620;
+}
+.upload:hover {
+  background: #121212d4;
+}
+.upload input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+#scene {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 365px;
+  --split: 43%;
+}
+#scene img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  object-position: 60% 32%;
+  z-index: -1;
+}
+#processed {
+  clip-path: inset(0 calc(100% - var(--split)) 0 0);
+}
+#scene:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(0deg, #1117, transparent 30%), linear-gradient(90deg, #1212124d, transparent 53%);
+  pointer-events: none;
+}
+#scene.clean:after {
+  background: none;
+}
+h1 {
+  position: absolute;
+  left: 4%;
+  top: 48%;
+  margin: 0;
+  transform: translateY(-50%);
+  font-weight: 640;
+  font-size: min(8.4vw, 14.8vh);
+  line-height: 0.88;
+  letter-spacing: -0.087em;
+  z-index: 1;
+  pointer-events: none;
+  text-shadow: 0 2px 25px #0003;
+}
+#scene.clean h1 {
+  display: none;
+}
+#split {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  inset: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+#seam {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--split);
+  width: 2px;
+  background: #fffdfa;
+  pointer-events: none;
+  display: grid;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+#seam div {
+  display: grid;
+  place-items: center;
+  background: #fff;
+  width: 48px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  color: #17181a;
+  box-shadow: 0 2px 17px #0003;
+}
+#split:focus-visible + #seam div {
+  outline: 4px solid #ffb340;
+}
+.compare {
+  z-index: 1;
+  position: absolute;
+  bottom: 4%;
+  left: 4%;
+  right: 4%;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.compare span,
+.compare button {
+  background: #0a0b0bd1;
+  border-radius: 4px;
+  font-size: 13px;
+  padding: 7px 12px;
+}
+.compare button {
+  pointer-events: auto;
+}
+footer {
+  padding: 22px 4vw;
+  gap: 20px;
+}
+.filters {
+  gap: 14px;
+}
+.filters button {
+  font-size: 14px;
+  gap: 10px;
+  padding: 6px 13px 6px 6px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  color: #ccc;
+}
+.filters button[aria-pressed='true'] {
+  color: white;
+  border-color: #ffdb8e;
+  background: #2c2c2b;
+}
+.filters button:hover {
+  background: #ffffff19;
+}
+.filters img {
+  width: 55px;
+  height: 45px;
+  object-fit: cover;
+  border-radius: 5px;
+}
+#download {
+  background: #f8d56c;
+  color: #151414;
+  border: none;
+  white-space: nowrap;
+}
+#download:hover {
+  background: #ffe780;
+}
+#note {
+  position: absolute;
+  top: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #151515ec;
+  color: #fff;
+  padding: 15px;
+  z-index: 3;
+  max-width: 90%;
+  border-radius: 7px;
+}
+#note:empty,
+[hidden] {
+  display: none;
+}
+@media (max-width: 910px) {
+  .filters {
+    gap: 6px;
+  }
+  .filters button {
+    flex-direction: column;
+    padding: 6px 10px;
+    gap: 4px;
+    font-size: 13px;
+  }
+  .filters img {
+    width: 65px;
+  }
+}
+@media (max-width: 650px) {
+  main {
+    min-height: max(100svh, 625px);
+  }
+  header {
+    padding: 17px 5%;
+    height: 74px;
+  }
+  .upload {
+    font-size: 13px;
+    padding: 10px 14px;
+  }
+  .brand {
+    font-size: 21px;
+    gap: 6px;
+  }
+  #scene img {
+    object-position: 65% 28%;
+  }
+  h1 {
+    font-size: 14vw;
+    top: auto;
+    bottom: 17%;
+    transform: none;
+    left: 6%;
+  }
+  #seam {
+    align-items: start;
+    padding-top: 42%;
+    bottom: 43%;
+  }
+  #seam div {
+    width: 41px;
+  }
+  footer {
+    flex-direction: column;
+    gap: 13px;
+    padding: 14px 4vw 18px;
+  }
+  .filters {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+  }
+  .filters button {
+    padding: 4px;
+    font-size: 12px;
+  }
+  .filters img {
+    width: 100%;
+    height: clamp(39px, 11vw, 65px);
+  }
+  #download {
+    width: 100%;
+    padding: 12px;
+  }
+  .compare span,
+  .compare button {
+    font-size: 12px;
+  }
+}
+@media (max-width: 360px) {
+  .upload svg {
+    display: none;
+  }
+  .upload {
+    font-size: 12px;
+  }
+  .brand {
+    font-size: 18px;
+  }
+}
+</style></head>
+<body><main>
+<div id="scene">
+<img id="original" src="../assets/darkroom.webp" alt="Surfer looking out at the ocean at sunset"><img id="processed" alt="">
+<header><div class="brand"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path id="leaf" d="M15.5 0Q7 0 3 8h17z"/><use href="#leaf" transform="rotate(60 16 16)"/><use href="#leaf" transform="rotate(120 16 16)"/><use href="#leaf" transform="rotate(180 16 16)"/><use href="#leaf" transform="rotate(240 16 16)"/><use href="#leaf" transform="rotate(300 16 16)"/></svg>Halide Club</div>
+<label class="upload"><svg width="17" height="17" stroke="currentColor" fill="none" stroke-width="1.6" viewBox="0 0 20 20"><path d="M10 14V2M4 8l6-6 6 6M2 12v6h16v-6"/></svg>Try your photo<input id="file" type="file" accept="image/jpeg,image/png,image/webp"></label></header>
+<h1>Find your<br>film.</h1>
+<input id="split" type="range" min="0" max="100" value="43" aria-label="Compare film treatment with original">
+<div id="seam"><div><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 7-5 5 5 5m6-10 5 5-5 5"/></svg></div></div>
+<div class="compare"><span id="which">Silver 400</span><button id="reset" hidden>Reset</button><span>Original</span></div>
+<div id="note" role="status"></div>
+</div>
+<footer><div class="filters" role="group" aria-label="Film looks"></div><button id="download">Save JPEG <svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 2v11m-5-5 5 5 5-5M2 13v5h16v-5"/></svg></button></footer>
+</main>
+<script>
+const $ = (s) => document.querySelector(s)
+const looks = [
+  ['Silver 400', 'grayscale(1) contrast(1.25) brightness(.83)'],
+  ['Amber 50', 'sepia(.5) contrast(1.12) saturate(1.5)'],
+  ['Arctic 100', 'hue-rotate(38deg) saturate(.72) brightness(1.12)'],
+  ['Fade 200', 'contrast(.73) saturate(.56) brightness(1.14)'],
+]
+const original = $('#original'),
+  processed = $('#processed'),
+  scene = $('#scene'),
+  split = $('#split'),
+  sample = original.src
+let current = 0,
+  local = null
+const controls = looks.map(([name, filter], i) => {
+  const btn = document.createElement('button')
+  const img = new Image()
+  img.style.filter = filter
+  img.alt = ''
+  btn.append(img, name)
+  btn.onclick = () => choose(i)
+  $('.filters').append(btn)
+  return btn
+})
+function choose(i) {
+  current = i
+  controls.forEach((b, k) => b.setAttribute('aria-pressed', k === i))
+  processed.style.filter = looks[i][1]
+  $('#which').textContent = looks[i][0]
+  if (split.value < 12) {
+    split.value = 55
+    compare()
+  }
+}
+function compare() {
+  scene.style.setProperty('--split', split.value + '%')
+  scene.classList.add('clean')
+  $('#reset').hidden = false
+  split.setAttribute('aria-valuetext', split.value + '% film treatment')
+}
+function setPhoto(url) {
+  if (local) URL.revokeObjectURL(local)
+  local = url === sample ? null : url
+  original.src = processed.src = url
+  original.alt = local ? 'Your selected photograph' : 'Surfer looking out at the ocean at sunset'
+  controls.forEach((b) => (b.querySelector('img').src = url))
+  $('#note').textContent = ''
+}
+split.oninput = compare
+$('#reset').onclick = () => {
+  setPhoto(sample)
+  split.value = 43
+  compare()
+  choose(0)
+  scene.classList.remove('clean')
+  $('#reset').hidden = true
+}
+$('#file').onchange = async (e) => {
+  const file = e.target.files[0]
+  if (!file) return
+  e.target.value = ''
+  if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type) || file.size > 24000000) {
+    $('#note').textContent = 'Choose a JPEG, PNG or WebP under 24 MB.'
+    return
+  }
+  const url = URL.createObjectURL(file),
+    img = new Image()
+  img.src = url
+  try {
+    await img.decode()
+    setPhoto(url)
+    split.value = 60
+    compare()
+  } catch {
+    URL.revokeObjectURL(url)
+    $('#note').textContent = 'Unable to open this image. Try another photo.'
+  }
+}
+$('#download').onclick = async () => {
+  const btn = $('#download')
+  btn.disabled = true
+  try {
+    await original.decode()
+    const c = document.createElement('canvas')
+    const scale = Math.min(1, 3200 / Math.max(original.naturalWidth, original.naturalHeight))
+    c.width = Math.max(1, Math.round(original.naturalWidth * scale))
+    c.height = Math.max(1, Math.round(original.naturalHeight * scale))
+    const ctx = c.getContext('2d')
+    if (!('filter' in ctx)) throw Error()
+    ctx.filter = looks[current][1]
+    ctx.drawImage(original, 0, 0, c.width, c.height)
+    const blob = await new Promise((r) => c.toBlob(r, 'image/jpeg', 0.95))
+    if (!blob) throw Error()
+    const a = document.createElement('a')
+    a.download = 'halide-' + looks[current][0].replace(' ', '-') + '.jpg'
+    a.href = URL.createObjectURL(blob)
+    a.click()
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000)
+  } catch {
+    $('#note').textContent =
+      'Export needs a supported browser. Try a local photo in Chrome or open the packaged HTML.'
+  } finally {
+    btn.disabled = false
+  }
+}
+setPhoto(sample)
+choose(0)
+</script></body></html>

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ticket Cards cards for Low Lights</title>
+<meta name="description" content="Five tall event tickets with a photo, a perforated edge and a stub that tears off when you buy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&amp;family=Barlow:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+/* Hallmark · cards · custom · component scope · signature: tearing the stub is the purchase, so the ticket itself is the button */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: H, five equal tickets compete a little; the photos differ enough to give each its own pull */
+/* Hallmark · waive 26b · Tear off · a torn stub can always be put back, so no ticket is ever switched off */
+:root {
+  --tk-bg: oklch(27% 0.095 18);
+  --tk-ink: oklch(92% 0.035 15);
+  --tk-soft: oklch(80% 0.06 15);
+  --tk-paper: oklch(90% 0.045 12);
+  --tk-dark: oklch(22% 0.08 18);
+  --tk-mid: oklch(40% 0.09 18);
+  --tk-wait: oklch(18% 0.04 18);
+  --tk-focus: var(--tk-ink);
+  --tk-big: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --tk-font: "Barlow", "Segoe UI", system-ui, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body { background: var(--tk-bg); color: var(--tk-ink); font-family: var(--tk-font); -webkit-font-smoothing: antialiased; }
+
+.tk { box-sizing: border-box; min-height: 100svh; background: var(--tk-bg); color: var(--tk-ink); font-family: var(--tk-font); font-size: 1.0625rem; line-height: 1.45; }
+.tk *, .tk *::before, .tk *::after { box-sizing: border-box; }
+.tk :where(h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote, fieldset, legend, pre) { margin: 0; padding: 0; border: 0; min-width: 0; }
+.tk :where(h1, h2, h3) { text-wrap: balance; }
+.tk :where(p, li) { text-wrap: pretty; }
+.tk [hidden] { display: none; }
+.tk :focus-visible { outline: 3px solid var(--tk-focus); outline-offset: 3px; }
+
+.tk { --tk-side: max(32px, calc((100% - 1360px) / 2)); display: grid; align-content: center; padding-block: 36px 24px; overflow: clip; }
+.tk-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 32px; padding-inline: var(--tk-side); }
+.tk-title { font: 800 clamp(3rem, 1.4rem + 4.6vw, 5.5rem)/0.86 var(--tk-big); letter-spacing: -0.025em; overflow-wrap: break-word; }
+.tk-sum { font: 600 clamp(1.375rem, 1.1rem + 0.8vw, 1.75rem)/1.1 var(--tk-big); }
+.tk-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 16px; padding: 32px var(--tk-side) 44px; list-style: none; }
+.tk-row li { min-width: 0; }
+.tk-main, .tk-stub { --hole: 11px; background: var(--tk-paper); color: var(--tk-dark); }
+.tk-main { border-radius: 8px 8px 0 0; overflow: hidden; mask: radial-gradient(circle at 0 100%, transparent var(--hole), var(--tk-dark) calc(var(--hole) + 0.5px)), radial-gradient(circle at 100% 100%, transparent var(--hole), var(--tk-dark) calc(var(--hole) + 0.5px)); mask-composite: intersect; }
+.tk-main img { display: block; width: 100%; height: clamp(180px, 34svh, 340px); background: var(--tk-wait); object-fit: cover; }
+.tk-text { display: flex; flex-direction: column; justify-content: space-between; min-height: 148px; padding: 16px; }
+.tk-text h3 { font: 800 clamp(1.75rem, 1.2rem + 1.1vw, 2.25rem)/0.92 var(--tk-big); letter-spacing: -0.015em; }
+.tk-text p { color: var(--tk-mid); font-weight: 500; line-height: 1.3; }
+.tk-stub { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 68px; padding: 8px 16px; border: 0; border-radius: 0 0 8px 8px; font: 600 1.0625rem/1.1 var(--tk-font); text-align: left; cursor: grab; touch-action: pan-x; user-select: none; mask: radial-gradient(circle at 0 0, transparent var(--hole), var(--tk-dark) calc(var(--hole) + 0.5px)), radial-gradient(circle at 100% 0, transparent var(--hole), var(--tk-dark) calc(var(--hole) + 0.5px)); mask-composite: intersect; transform-origin: 0 0; transition: transform 0.35s cubic-bezier(0.3, 1.3, 0.5, 1); }
+.tk-stub::before { content: ""; position: absolute; inset: 0 16px auto; border-top: 2px dashed var(--tk-mid); }
+.tk-stub b { font: 800 1.875rem/1 var(--tk-big); }
+.tk-stub:hover span { text-decoration: underline; text-underline-offset: 4px; }
+.tk-stub:focus-visible { outline: 3px solid var(--tk-dark); outline-offset: -8px; }
+.tk-stub[data-pull] { cursor: grabbing; transition: none; }
+.tk-stub[aria-pressed="true"] { background: var(--tk-ink); transform: translateY(14px) rotate(4deg); }
+.tk:not([data-js]) .tk-stub { cursor: default; pointer-events: none; }
+.tk:not([data-js]) .tk-stub span { visibility: hidden; }
+.tk-credit { padding-inline: var(--tk-side); color: var(--tk-soft); font-size: 0.875rem; }
+.tk-credit a { color: inherit; text-underline-offset: 3px; }
+.tk-credit a:hover { color: var(--tk-ink); }
+
+@media (max-width: 1099px) {
+  .tk { --tk-side: 24px; }
+  .tk-row { grid-auto-columns: 232px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: 24px; scrollbar-width: none; }
+  .tk-row::-webkit-scrollbar { display: none; }
+  .tk-row li { scroll-snap-align: start; }
+}
+@media (max-width: 599px) {
+  .tk { --tk-side: 16px; }
+  .tk-row { gap: 12px; grid-auto-columns: 68vw; scroll-padding-inline: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tk-stub { transition: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="tk" aria-labelledby="tk-title">
+    <div class="tk-head">
+      <h2 class="tk-title" id="tk-title">Five nights, lights down</h2>
+      <p class="tk-sum" role="status" data-sum>Tear a stub to go</p>
+    </div>
+    <ul class="tk-row">
+      <li><div class="tk-main"><img src="https://images.unsplash.com/photo-1565035010268-a3816f98589a?w=800&amp;q=80&amp;auto=format&amp;fit=crop" alt="Concert crowd silhouettes with raised arms before a guitarist in warm gold stage light" style="object-position:50% 45%"><div class="tk-text"><h3>The Loud Neighbours</h3><p><span data-day="5">Friday</span><br>Doors 19:30</p></div></div><button class="tk-stub" type="button" data-price="24"><b>$24</b><span>Tear off</span></button></li>
+      <li><div class="tk-main"><img src="https://images.unsplash.com/photo-1743491954801-132fac5de73a?w=800&amp;q=80&amp;auto=format&amp;fit=crop" alt="Dancer with a raised arm in warm orange light on a dark stage" style="object-position:50% 35%"><div class="tk-text"><h3>One Long Breath</h3><p><span data-day="6">Saturday</span><br>Starts 20:00</p></div></div><button class="tk-stub" type="button" data-price="32"><b>$32</b><span>Tear off</span></button></li>
+      <li><div class="tk-main"><img src="https://images.unsplash.com/photo-1629907451365-6731862a0d32?w=800&amp;q=80&amp;auto=format&amp;fit=crop" alt="Close-up of saxophones in warm amber stage light"><div class="tk-text"><h3>Brass After Ten</h3><p><span data-day="3">Wednesday</span><br>Starts 22:00</p></div></div><button class="tk-stub" type="button" data-price="18"><b>$18</b><span>Tear off</span></button></li>
+      <li><div class="tk-main"><img src="https://images.unsplash.com/photo-1762786113000-fa587fd3d69c?w=800&amp;q=80&amp;auto=format&amp;fit=crop" alt="Lone figure in a beam of light on a dim theatre stage" style="object-position:50% 80%"><div class="tk-text"><h3>A Lamp for Nobody</h3><p><span data-day="4">Thursday</span><br>Starts 19:00</p></div></div><button class="tk-stub" type="button" data-price="28"><b>$28</b><span>Tear off</span></button></li>
+      <li><div class="tk-main"><img src="https://images.unsplash.com/photo-1788767722194-b09c018f0be9?w=800&amp;q=80&amp;auto=format&amp;fit=crop" alt="Mirror ball throwing blue beams of light" style="object-position:50% 40%"><div class="tk-text"><h3>Mirror Ball Sunday</h3><p><span data-day="0">Sunday</span><br>Until 02:00</p></div></div><button class="tk-stub" type="button" data-price="12"><b>$12</b><span>Tear off</span></button></li>
+    </ul>
+    <p class="tk-credit">Sample events. Photos on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a> by <a href="https://unsplash.com/@tijsvl?utm_source=component_library&amp;utm_medium=referral">Tijs van Leur</a>, <a href="https://unsplash.com/@milana_gorobchenko?utm_source=component_library&amp;utm_medium=referral">Milana Aernova</a>, <a href="https://unsplash.com/@abject?utm_source=component_library&amp;utm_medium=referral">benjamin lehman</a>, <a href="https://unsplash.com/@laziness?utm_source=component_library&amp;utm_medium=referral">Van Tien Le</a> and <a href="https://unsplash.com/@rawctus?utm_source=component_library&amp;utm_medium=referral">Ramin Talebi</a>.</p>
+  </section>
+</main>
+<script>
+(() => {
+  const root = document.querySelector('.tk');
+  const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
+  root.dataset.js = '';
+
+  const stubs = $$('.tk-stub');
+  const TEAR = 48; // How far a stub has to be pulled, in pixels
+  let pull = null, pulled = false;
+
+  // The next date that falls on the day of each event, from tomorrow on.
+  $$('[data-day]').forEach((el) => {
+    const d = new Date();
+    d.setDate(d.getDate() + ((Number(el.dataset.day) - d.getDay() + 6) % 7) + 1);
+    el.textContent = d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+  });
+  function set(stub, torn) {
+    stub.setAttribute('aria-pressed', torn);
+    stub.querySelector('span').textContent = torn ? 'Put back' : 'Tear off';
+    const mine = stubs.filter((s) => s.getAttribute('aria-pressed') === 'true');
+    const cost = mine.reduce((n, s) => n + Number(s.dataset.price), 0);
+    $('[data-sum]').textContent = mine.length ? `${mine.length} ${mine.length === 1 ? 'ticket' : 'tickets'}, $${cost}` : 'Tear a stub to go';
+  }
+  stubs.forEach((stub) => {
+    const title = stub.closest('li').querySelector('h3');
+    title.id = `tk-${title.textContent.toLowerCase().replace(/\W+/g, '-')}`;
+    stub.setAttribute('aria-describedby', title.id);
+    stub.setAttribute('aria-pressed', 'false');
+    stub.addEventListener('click', () => { if (!pulled) set(stub, stub.getAttribute('aria-pressed') !== 'true'); });
+    stub.addEventListener('pointerdown', (e) => {
+      if (e.button || stub.getAttribute('aria-pressed') === 'true') return;
+      pull = { stub, id: e.pointerId, y: e.clientY, by: 0 };
+    });
+  });
+  addEventListener('pointermove', (e) => {
+    if (!pull || e.pointerId !== pull.id) return;
+    pull.by = Math.max(0, e.clientY - pull.y);
+    if (pull.by < 5) return;
+    pulled = true;
+    pull.stub.setAttribute('data-pull', '');
+    pull.stub.style.transform = `translateY(${pull.by}px) rotate(${Math.min(6, pull.by / 9)}deg)`;
+  });
+  function drop(e) {
+    if (!pull || e.pointerId !== pull.id) return;
+    const { stub, by } = pull;
+    pull = null;
+    stub.removeAttribute('data-pull');
+    stub.style.transform = '';
+    if (by >= TEAR && e.type === 'pointerup') set(stub, true);
+    setTimeout(() => { pulled = false; }, 0); // After the click that follows
+  }
+  addEventListener('pointerup', drop);
+  addEventListener('pointercancel', drop);
+
+  // Photos that drop on a shaky connection get two more tries.
+  const again = (img) => {
+    const n = Number(img.dataset.tries || 0);
+    if (n > 1) return;
+    img.dataset.tries = n + 1;
+    setTimeout(() => { img.src = img.src; }, 600 * (n + 1));
+  };
+  root.addEventListener('error', (e) => { if (e.target.tagName === 'IMG') again(e.target); }, true);
+  root.querySelectorAll('img').forEach((img) => { if (img.complete && !img.naturalWidth && img.src) again(img); });
+})();
+</script>
+</body>
+</html>

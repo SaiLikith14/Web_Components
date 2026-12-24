@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An agency footer with two studio tabs that move a pin across an abstract map and show each studio's address, email and local time.">
+<title>Two Studios footer for Okan and Reyes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&display=swap">
+<style>
+/* Hallmark · footer · custom · component scope · signature: an ultramarine pin that hops between a Mexico City street grid and a Rotterdam river bend when you switch studios */
+/* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V5 · weakest: E, the map read as filler, so the active city brightens and the pin arcs along a drawn route */
+
+:root {
+  --two-paper: oklch(0.955 0.006 265);
+  --two-panel: oklch(0.925 0.014 265);
+  --two-ink: oklch(0.38 0.2 266);
+  --two-ink-soft: oklch(0.46 0.1 266);
+  --two-line: oklch(0.38 0.2 266);
+  --two-on-ink: oklch(0.985 0.004 265);
+  --two-font: "Familjen Grotesk", system-ui, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--two-paper);
+  font-family: var(--two-font);
+}
+.demo-page { padding: 48px 24px; color: var(--two-ink-soft); text-align: center; }
+.demo-page p { margin: 0; font-size: 1.375rem; line-height: 1.4; text-wrap: balance; }
+
+.two {
+  margin-top: auto;
+  background: var(--two-paper);
+  color: var(--two-ink);
+  font-family: var(--two-font);
+  font-size: 16px;
+  line-height: 1.5;
+  border-top: 2px solid var(--two-ink);
+}
+.two *, .two *::before, .two *::after { box-sizing: border-box; }
+
+.two-wrap {
+  max-width: 1280px;
+  margin-inline: auto;
+  padding: 48px clamp(20px, 5vw, 64px) 32px;
+}
+
+.two-head { display: grid; gap: 12px; }
+.two-mark {
+  margin: 0;
+  font-weight: 700;
+  font-size: clamp(48px, 10vw, 136px);
+  line-height: 0.9;
+  letter-spacing: -0.035em;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+.two-lede { margin: 0; max-width: 40ch; color: var(--two-ink-soft); font-size: 18px; text-wrap: balance; }
+
+.two-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+  margin-top: 40px;
+}
+
+/* Map panel */
+.two-map {
+  margin: 0;
+  background: var(--two-panel);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.two-map svg { display: block; width: 100%; height: auto; }
+.two-city { fill: none; stroke: var(--two-line); stroke-width: 1; opacity: 0.35; transition: opacity 500ms ease; }
+.two-city .two-major { stroke-width: 3; }
+.two-city .two-river { stroke-width: 2; }
+.two-map[data-at="cdmx"] .two-city--cdmx,
+.two-map[data-at="rtm"] .two-city--rtm { opacity: 1; }
+.two-route { fill: none; stroke: var(--two-line); stroke-width: 1.5; stroke-dasharray: 4 8; opacity: 0.5; }
+.two-label { fill: currentColor; font-family: var(--two-font); font-size: 22px; font-weight: 600; }
+.two-pin { transition: transform 900ms cubic-bezier(0.65, 0, 0.35, 1); }
+.two-map[data-at="cdmx"] .two-pin { transform: translate(168px, 258px); }
+.two-map[data-at="rtm"] .two-pin { transform: translate(476px, 182px); }
+.two-pin-body { fill: currentColor; }
+.two-pin-eye { fill: var(--two-panel); }
+.two-pin-shadow { fill: currentColor; opacity: 0.2; }
+.two-pin-hop.is-hopping { animation: two-hop 900ms cubic-bezier(0.65, 0, 0.35, 1); }
+@keyframes two-hop {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-64px); }
+  100% { transform: translateY(0); }
+}
+
+/* Studios */
+.two-studios { display: grid; align-content: start; gap: 24px; }
+.two-tabs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-bottom: 2px solid var(--two-ink); }
+.two-tab {
+  appearance: none;
+  display: flex;
+  align-items: flex-end;
+  min-height: 64px;
+  padding: 8px 12px 12px 0;
+  border: 0;
+  background: transparent;
+  color: var(--two-ink-soft);
+  font: inherit;
+  font-size: clamp(22px, 2.6vw, 32px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  position: relative;
+}
+.two-tab::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 12px;
+  bottom: -2px;
+  height: 6px;
+  background: var(--two-ink);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.two-tab:hover { color: var(--two-ink); }
+.two-tab:active { transform: translateY(1px); }
+.two-tab[aria-selected="true"] { color: var(--two-ink); }
+.two-tab[aria-selected="true"]::after { transform: scaleX(1); }
+.two-tab:focus-visible { outline: 2px solid var(--two-ink); outline-offset: 4px; }
+.two-tab:disabled { color: var(--two-ink-soft); background: var(--two-panel); cursor: not-allowed; }
+
+.two-panels { display: grid; gap: 32px; }
+.two-panel h2 { margin: 0 0 8px; font-size: 24px; font-weight: 600; line-height: 1.2; text-wrap: balance; }
+.two.is-tabbed .two-panel h2 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.two-time {
+  margin: 0;
+  font-size: clamp(56px, 7vw, 88px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.two-when { margin: 8px 0 16px; color: var(--two-ink-soft); }
+.two-panel address { font-style: normal; max-width: 32ch; }
+.two-mail {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 8px;
+  color: var(--two-ink);
+  font-size: 20px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  white-space: nowrap;
+}
+.two-mail:hover { text-decoration-thickness: 4px; }
+.two-mail:active { opacity: 0.7; }
+.two-mail:focus-visible { outline: 2px solid var(--two-ink); outline-offset: 2px; }
+
+/* Base */
+.two-base {
+  display: grid;
+  gap: 16px;
+  margin-top: 48px;
+  padding-top: 16px;
+  border-top: 1px solid var(--two-ink);
+}
+.two-nav ul { display: flex; flex-wrap: wrap; gap: 0 24px; margin: 0; padding: 0; list-style: none; }
+.two-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--two-ink);
+  text-decoration: none;
+  white-space: nowrap;
+  background: linear-gradient(currentColor, currentColor) left bottom 10px / 100% 1px no-repeat;
+}
+.two-nav a:hover { background-size: 100% 2px; }
+.two-nav a:active { opacity: 0.7; }
+.two-nav a:focus-visible { outline: 2px solid var(--two-ink); outline-offset: 2px; }
+.two-legal { margin: 0; font-size: 14px; color: var(--two-ink-soft); }
+
+@media (min-width: 900px) {
+  .two-split { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; align-items: start; }
+  .two-base { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .two-city, .two-pin, .two-tab::after { transition: none; }
+  .two-pin-hop.is-hopping { animation: none; }
+}
+</style>
+</head>
+<body>
+<!-- sample page: start. It stands in for your own page; delete it, and the .demo-page rules in the CSS. -->
+<main class="demo-page">
+  <p>Two studios, one team. Write to whichever is awake.</p>
+</main>
+<!-- sample page: end -->
+
+<footer class="two">
+  <div class="two-wrap">
+    <div class="two-head">
+      <p class="two-mark">Okan &amp; Reyes</p>
+      <p class="two-lede">Brand identity and type, from two studios an ocean apart.</p>
+    </div>
+
+    <div class="two-split">
+      <figure class="two-map" data-at="cdmx" data-two-map>
+        <svg viewBox="0 0 640 400" role="img" aria-label="Abstract map with a pin on the selected studio">
+          <g class="two-city two-city--cdmx">
+            <g transform="rotate(-9 170 250)">
+              <path d="M60 130 V380 M88 120 V390 M116 116 V392 M144 112 V396 M172 112 V398 M200 114 V396 M228 118 V390 M256 124 V384 M284 132 V376"/>
+              <path d="M44 150 H300 M40 178 H304 M40 206 H306 M40 234 H306 M40 262 H306 M40 290 H306 M40 318 H304 M44 346 H300 M52 374 H292"/>
+            </g>
+            <path class="two-major" d="M24 372 L320 96"/>
+            <circle cx="168" cy="258" r="22"/>
+            <circle cx="168" cy="258" r="34"/>
+          </g>
+          <g class="two-city two-city--rtm">
+            <path class="two-river" d="M348 300 C 410 270, 430 250, 470 238 S 560 228, 628 168"/>
+            <path class="two-river" d="M348 340 C 414 306, 440 290, 480 280 S 566 262, 628 214"/>
+            <path class="two-major" d="M450 160 L506 330"/>
+            <path d="M372 120 h56 v40 h-56 z M440 104 h44 v52 h-44 z M500 96 h60 v36 h-60 z M572 84 h44 v60 h-44 z M380 176 h40 v40 h-40 z M520 150 h40 v44 h-40 z M392 352 h56 v28 h-56 z M540 308 h52 v44 h-52 z M470 330 h40 v40 h-40 z"/>
+          </g>
+          <path class="two-route" d="M168 258 Q 320 40 476 182"/>
+          <text class="two-label" x="60" y="40">Mexico City</text>
+          <text class="two-label" x="512" y="40">Rotterdam</text>
+          <g class="two-pin">
+            <ellipse class="two-pin-shadow" cx="0" cy="0" rx="10" ry="4"/>
+            <g class="two-pin-hop">
+              <path class="two-pin-body" d="M0 0 C -4 -10 -16 -18 -16 -30 A 16 16 0 1 1 16 -30 C 16 -18 4 -10 0 0 Z"/>
+              <circle class="two-pin-eye" cx="0" cy="-30" r="6"/>
+            </g>
+          </g>
+        </svg>
+      </figure>
+
+      <div class="two-studios">
+        <div class="two-tabs" role="tablist" aria-label="Studios" data-two-tabs hidden>
+          <button class="two-tab" type="button" role="tab" id="two-tab-cdmx" aria-controls="two-panel-cdmx" aria-selected="true" tabindex="0" data-city="cdmx">Mexico City</button>
+          <button class="two-tab" type="button" role="tab" id="two-tab-rtm" aria-controls="two-panel-rtm" aria-selected="false" tabindex="-1" data-city="rtm">Rotterdam</button>
+        </div>
+
+        <div class="two-panels">
+          <section class="two-panel" id="two-panel-cdmx" data-city="cdmx">
+            <h2>Mexico City studio</h2>
+            <p class="two-time" data-zone="America/Mexico_City">CDMX</p>
+            <p class="two-when" data-two-when>Local time in Mexico City</p>
+            <address>Calle Orizaba 118, Roma Norte<br>06700 Ciudad de México</address>
+            <a class="two-mail" href="mailto:hola@okanreyes.example">hola@okanreyes.example</a>
+          </section>
+          <section class="two-panel" id="two-panel-rtm" data-city="rtm">
+            <h2>Rotterdam studio</h2>
+            <p class="two-time" data-zone="Europe/Amsterdam">RTM</p>
+            <p class="two-when" data-two-when>Local time in Rotterdam</p>
+            <address>Van Vollenhovenstraat 42<br>3016 BH Rotterdam</address>
+            <a class="two-mail" href="mailto:hallo@okanreyes.example">hallo@okanreyes.example</a>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <div class="two-base">
+      <nav class="two-nav" aria-label="Footer">
+        <ul>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#journal">Journal</a></li>
+          <li><a href="#careers">Careers</a></li>
+          <li><a href="#instagram">Instagram</a></li>
+          <li><a href="#linkedin">LinkedIn</a></li>
+        </ul>
+      </nav>
+      <p class="two-legal">© 2026 Okan &amp; Reyes, a fictional demo studio.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.querySelector('.two');
+  if (!root) return;
+  var tablist = root.querySelector('[data-two-tabs]');
+  var tabs = Array.prototype.slice.call(root.querySelectorAll('.two-tab'));
+  var panels = Array.prototype.slice.call(root.querySelectorAll('.two-panel'));
+  var map = root.querySelector('[data-two-map]');
+  var hop = root.querySelector('.two-pin-hop');
+  var times = Array.prototype.slice.call(root.querySelectorAll('[data-zone]'));
+  var formats = {};
+
+  times.forEach(function (el) {
+    var zone = el.getAttribute('data-zone');
+    try {
+      formats[zone] = {
+        time: new Intl.DateTimeFormat('en-GB', { timeZone: zone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }),
+        day: new Intl.DateTimeFormat('en-GB', { timeZone: zone, weekday: 'long' })
+      };
+    } catch (e) { /* leave the static label */ }
+  });
+
+  function tick() {
+    var now = new Date();
+    times.forEach(function (el) {
+      var f = formats[el.getAttribute('data-zone')];
+      if (!f) return;
+      el.textContent = f.time.format(now);
+      var when = el.parentNode.querySelector('[data-two-when]');
+      if (when) when.textContent = f.day.format(now) + ', local time';
+    });
+  }
+
+  function select(tab, moveFocus) {
+    var city = tab.getAttribute('data-city');
+    var changed = map.getAttribute('data-at') !== city;
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+    });
+    panels.forEach(function (p) { p.hidden = p.getAttribute('data-city') !== city; });
+    map.setAttribute('data-at', city);
+    if (changed) {
+      hop.classList.remove('is-hopping');
+      void hop.getBoundingClientRect();
+      hop.classList.add('is-hopping');
+    }
+    if (moveFocus) tab.focus();
+  }
+
+  tablist.addEventListener('click', function (e) {
+    var tab = e.target.closest('.two-tab');
+    if (tab) select(tab, false);
+  });
+  tablist.addEventListener('keydown', function (e) {
+    var i = tabs.indexOf(document.activeElement);
+    if (i < 0) return;
+    var next = null;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = tabs[(i + 1) % tabs.length];
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = tabs[(i - 1 + tabs.length) % tabs.length];
+    else if (e.key === 'Home') next = tabs[0];
+    else if (e.key === 'End') next = tabs[tabs.length - 1];
+    if (!next) return;
+    e.preventDefault();
+    select(next, true);
+  });
+  hop.addEventListener('animationend', function () { hop.classList.remove('is-hopping'); });
+
+  // Enhance: content starts visible, tabs only appear once the script runs.
+  panels.forEach(function (p, i) {
+    p.setAttribute('role', 'tabpanel');
+    p.setAttribute('aria-labelledby', tabs[i].id);
+  });
+  tablist.hidden = false;
+  root.classList.add('is-tabbed');
+  select(tabs[0], false);
+
+  tick();
+  var wait = 60000 - (Date.now() % 60000);
+  setTimeout(function () { tick(); setInterval(tick, 60000); }, wait + 50);
+})();
+</script>
+</body>
+</html>

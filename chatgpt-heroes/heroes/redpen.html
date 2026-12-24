@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Red Pencil — Keep your voice</title>
+<style>
+@font-face {
+  font-family: DM;
+  src: url('../assets/dm.woff2') format('woff2');
+  font-weight: 100 1000;
+  font-display: swap;
+}
+* {
+  box-sizing: border-box;
+}
+:root {
+  font:
+    500 16px/1.25 DM,
+    Arial,
+    sans-serif;
+  --paper: #fffdf6;
+  --red: #c51d36;
+  --pink: #f6d4db;
+  --ink: #3c222c;
+  --serif: Georgia, 'Times New Roman', serif;
+  --hand: 'Segoe Print', 'Bradley Hand', cursive;
+  color: var(--ink);
+  background: var(--pink);
+}
+body,
+h1,
+h2,
+p {
+  margin: 0;
+}
+body {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  isolation: isolate;
+}
+body::after,
+.paper::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.62' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' fill='white' d='M0 0H200V200H0Z'/%3E%3C/svg%3E");
+  pointer-events: none;
+  opacity: 0.16;
+  mix-blend-mode: multiply;
+  z-index: -1;
+}
+header,
+.brand,
+button,
+.review,
+.topline,
+.counter,
+.choices,
+.replacement,
+.note,
+.bottom {
+  display: flex;
+  align-items: center;
+}
+header {
+  gap: 2.5vw;
+  padding: clamp(18px, 3.4svh, 52px) 5vw;
+}
+.brand {
+  font: italic 700 clamp(22px, 2.35vw, 44px)/1 var(--serif);
+  color: var(--red);
+  letter-spacing: -0.055em;
+  gap: 0.26em;
+  margin-right: auto;
+}
+.brand svg {
+  width: 1.35em;
+}
+button {
+  font:
+    650 clamp(14px, 1.18vw, 19px)/1.2 DM,
+    Arial,
+    sans-serif;
+  color: inherit;
+  gap: 0.52em;
+  border: none;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+  justify-content: center;
+  letter-spacing: -0.025em;
+}
+button:hover {
+  color: var(--red);
+}
+button:focus-visible,
+.edit:focus-visible {
+  outline: 3px solid #873b6f;
+  outline-offset: 4px;
+}
+button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+button svg {
+  width: 1.25em;
+  height: 1.25em;
+}
+#copy,
+.accept {
+  background: var(--red);
+  color: white;
+  padding: 0.88em 1.4em;
+  border-radius: 99px;
+}
+#copy:hover,
+.accept:hover {
+  background: #99182f;
+}
+main {
+  margin: auto;
+  width: min(92vw, 1480px);
+  padding: 0 2vw clamp(40px, 8svh, 90px);
+}
+h1 {
+  font: 400 clamp(65px, min(8.5vw, 13svh), 152px)/1 var(--serif);
+  letter-spacing: -0.075em;
+  text-align: center;
+  position: relative;
+  margin: 0 0 clamp(34px, 6vh, 84px);
+}
+h1 svg {
+  position: absolute;
+  width: 3em;
+  height: 0.39em;
+  left: calc(50% + 0.23em);
+  bottom: -0.21em;
+  transform: rotate(-3deg);
+}
+.review {
+  justify-content: center;
+  gap: clamp(46px, 7vw, 145px);
+}
+.manuscript {
+  position: relative;
+  width: 54%;
+  max-width: 770px;
+  font-family: var(--serif);
+  transform: rotate(-2deg);
+}
+.manuscript::before,
+.paper {
+  background: var(--paper);
+  box-shadow:
+    0 2px 3px #6c143925,
+    0 10px 22px #7c18381b,
+    2px 23px 50px #79224316;
+}
+.manuscript::before {
+  content: '';
+  position: absolute;
+  inset: 4px 3px -6px;
+  transform: rotate(3.6deg);
+  background: #f9f5e8;
+}
+.paper {
+  padding: clamp(26px, 4svh, 60px) 4vw;
+  position: relative;
+  isolation: isolate;
+}
+.paper::before {
+  content: '';
+  position: absolute;
+  left: 7%;
+  top: 0;
+  height: 100%;
+  border-left: 1px solid #f0c2c9;
+}
+.topline {
+  justify-content: space-between;
+  gap: 12px;
+  font:
+    500 clamp(11px, 0.98vw, 16px) DM,
+    Arial,
+    sans-serif;
+  color: #846a73;
+  margin-bottom: clamp(17px, 2.6vh, 32px);
+  border-bottom: 1px solid #ad949359;
+  padding-bottom: 12px;
+}
+h2 {
+  font-size: clamp(29px, 3.1vw, 58px);
+  font-weight: 400;
+  letter-spacing: -0.055em;
+  line-height: 1.08;
+}
+#story {
+  font-size: clamp(18px, min(2vw, 3.2svh), 37px);
+  line-height: 1.55;
+  letter-spacing: -0.018em;
+  margin-top: 0.6em;
+  min-height: 8em;
+  text-wrap: pretty;
+}
+.mark {
+  display: inline;
+  position: relative;
+  text-decoration: underline wavy #c8224090 0.06em;
+  text-underline-offset: 0.2em;
+}
+.mark.current {
+  background: #ffd8db;
+  color: #a3132d;
+  text-decoration: line-through;
+  text-decoration-thickness: 0.09em;
+}
+.mark.current::after {
+  content: '';
+  position: absolute;
+  inset: -0.15em -0.26em -0.19em;
+  transform: rotate(-4deg);
+  border: 2px solid #c51d36;
+  border-radius: 54% 45% 60% 42%;
+  pointer-events: none;
+}
+.sheetEnd {
+  margin-top: clamp(15px, 2vh, 33px);
+  text-align: center;
+  color: #917780;
+  font: italic clamp(14px, 1.3vw, 22px) var(--serif);
+}
+.clip {
+  position: absolute;
+  top: -4%;
+  right: 24%;
+  width: 6%;
+  height: 22%;
+  transform: rotate(8deg);
+  filter: drop-shadow(1px 1px 1px #44263355);
+}
+.pencil {
+  position: absolute;
+  left: -2%;
+  bottom: -10%;
+  width: 55%;
+  transform: rotate(11deg);
+  filter: drop-shadow(2px 5px 4px #51222952);
+  pointer-events: none;
+}
+.editor {
+  width: 33%;
+  max-width: 475px;
+}
+.counter {
+  justify-content: space-between;
+  font-size: clamp(14px, 1.25vw, 19px);
+  gap: 12px;
+  font-weight: 650;
+}
+.segments {
+  display: flex;
+  gap: 6px;
+  width: 38%;
+}
+.segments i {
+  flex: 1;
+  height: 5px;
+  border-radius: 4px;
+  background: #d9a7b4;
+}
+.segments i.filled {
+  background: var(--red);
+}
+.edit {
+  position: relative;
+  margin: clamp(20px, 3.5svh, 52px) 0;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  min-height: clamp(145px, 21.5svh, 228px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.edit:active {
+  cursor: grabbing;
+}
+.original {
+  font: 400 clamp(24px, 2.35vw, 43px)/1.15 var(--serif);
+  letter-spacing: -0.04em;
+  text-decoration: line-through var(--red) 0.055em;
+}
+.replacement {
+  width: max-content;
+  max-width: 100%;
+  position: relative;
+  gap: 7px;
+  color: var(--red);
+  font: 700 clamp(27px, 3vw, 53px)/1.4 var(--hand);
+  letter-spacing: -0.055em;
+  transform: rotate(-4deg);
+  margin: 0.04em 0 0.3em;
+}
+.replacement svg {
+  width: 1.05em;
+  height: 0.9em;
+  flex-shrink: 0;
+}
+.note {
+  font-size: clamp(15px, 1.35vw, 22px);
+  color: #664350;
+  line-height: 1.42;
+  letter-spacing: -0.02em;
+  max-width: 32ch;
+}
+.choices {
+  gap: 0.7em;
+}
+.choices button {
+  font-size: clamp(14px, 1.17vw, 19px);
+  padding: 0.95em 1.14em;
+  min-height: 44px;
+}
+.keep {
+  border-radius: 99px;
+  border: 1px solid #aa6e80;
+}
+.keep:hover {
+  background: #ffe9ed;
+}
+.bottom {
+  gap: 16px;
+  justify-content: space-between;
+  margin-top: clamp(20px, 3svh, 44px);
+}
+.hint {
+  color: #835164;
+  font-size: clamp(12px, 1vw, 16px);
+}
+.finished .original {
+  text-decoration: none;
+  font-style: italic;
+}
+.finished .edit {
+  cursor: default;
+}
+.finished .replacement,
+.finished .choices,
+.finished .hint {
+  display: none;
+}
+.finished .note {
+  margin-top: 18px;
+}
+.finished .bottom {
+  margin-top: 0;
+}
+dialog {
+  max-width: min(420px, 88vw);
+  padding: 24px;
+  border: 0;
+  border-radius: 15px;
+  color: var(--ink);
+}
+textarea {
+  display: block;
+  width: 100%;
+  height: 190px;
+  margin: 15px 0;
+}
+@media (min-width: 741px) {
+  header {
+    padding-block: 2.6svh;
+  }
+  h1 {
+    letter-spacing: -0.065em;
+  }
+  .paper {
+    padding-block: 3.3svh;
+  }
+}
+@media (max-width: 1020px) {
+  .editor {
+    width: 39%;
+  }
+  .review {
+    gap: 5vw;
+  }
+  .paper {
+    padding-inline: 5vw 3vw;
+  }
+  .choices button {
+    padding-inline: 0.97em;
+  }
+  .hint {
+    font-size: 11px;
+  }
+  .bottom {
+    gap: 8px;
+  }
+  .manuscript {
+    width: 55%;
+  }
+}
+@media (max-width: 740px) {
+  header {
+    gap: 3vw;
+    padding: 17px 5vw;
+  }
+  .brand {
+    font-size: 22px;
+  }
+  #copy {
+    padding: 0.8em 1em;
+    font-size: 13px;
+  }
+  #restart span {
+    display: none;
+  }
+  #restart svg {
+    width: 21px;
+    height: 21px;
+  }
+  main {
+    padding: 10px 0 25px;
+    width: min(88%, 515px);
+  }
+  h1 {
+    font-size: clamp(44px, 11.8vw, 65px);
+    margin-bottom: 25px;
+  }
+  .review {
+    display: block;
+  }
+  .manuscript,
+  .editor {
+    width: 100%;
+    max-width: none;
+  }
+  .paper {
+    padding: 19px 6% 15px 10%;
+  }
+  .topline {
+    font-size: 11px;
+    padding-bottom: 6px;
+    margin-bottom: 9px;
+  }
+  h2 {
+    font-size: 26px;
+  }
+  #story {
+    font-size: clamp(16px, 4vw, 20px);
+    line-height: 1.5;
+    margin-top: 8px;
+    min-height: 8.5em;
+  }
+  .sheetEnd {
+    margin-top: 8px;
+    font-size: 12px;
+  }
+  .pencil {
+    width: 44%;
+    bottom: -7%;
+  }
+  .editor {
+    margin-top: 41px;
+  }
+  .counter {
+    font-size: 13px;
+  }
+  .edit {
+    margin: 12px 0;
+    min-height: 95px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    justify-items: start;
+    gap: 6px 15px;
+    align-content: center;
+  }
+  .original {
+    font-size: 21px;
+  }
+  .replacement {
+    font-size: 24px;
+    margin: 0;
+  }
+  .note {
+    font-size: 14px;
+    grid-column: 1/-1;
+    max-width: 100%;
+  }
+  .choices button {
+    flex: 1;
+    font-size: 14px;
+    white-space: nowrap;
+    padding-inline: 8px;
+  }
+  .bottom {
+    margin-top: 14px;
+  }
+  .hint {
+    font-size: 12px;
+  }
+}
+@media (max-width: 380px) {
+  h1 {
+    font-size: 11.7vw;
+  }
+  .brand {
+    font-size: 20px;
+  }
+  .choices button {
+    font-size: 13px;
+  }
+  #copy {
+    padding: 0.75em 0.8em;
+    font-size: 12px;
+  }
+  .hint {
+    font-size: 11px;
+  }
+  .original {
+    font-size: 19px;
+  }
+  .replacement {
+    font-size: 22px;
+  }
+  .editor {
+    margin-top: 34px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><svg viewBox="0 0 44 38" aria-hidden="true" stroke="currentColor" stroke-width="3.1" fill="none"><path d="M4 33q16-8 22-5t13-3M5 26l3-8L29 2l6 7-22 15zM8 18l5 6M24 6l6 7M5 26l3-4 3 2z" stroke-linejoin="round"/></svg>Red Pencil</div>
+ <button id="restart" aria-label="Start over"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" fill="none"><path d="M3 3v7h7M3 10a9 9 0 1 1 1 7"/></svg><span>Start over</span></button>
+ <button id="copy"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 16H3V3h12v1"/></svg><span role="status">Copy draft</span></button>
+</header>
+<main>
+ <h1>Keep your voice.<svg viewBox="0 0 260 35" fill="none" aria-hidden="true"><path d="M4 18Q134 -2 252 13C155 9 79 17 25 27Q134 14 219 24" stroke="#c51d36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></h1>
+ <div class="review">
+  <article class="manuscript">
+   <div class="paper">
+    <div class="topline"><span>Travel journal</span><span id="count"></span></div>
+    <h2>The last ferry</h2>
+    <p id="story"></p>
+    <div class="sheetEnd">1</div>
+   </div>
+   <svg class="clip" viewBox="0 0 30 100" fill="none" aria-hidden="true"><path d="M8 20v56a8 8 0 0 0 16 0V17a10 10 0 0 0-20 0v53" stroke="#8a8181" stroke-width="3.4" stroke-linecap="round"/><path d="M7 20v56a8 8 0 0 0 16 0V17a10 10 0 0 0-20 0v53" stroke="#e8dfd9" stroke-width="1"/></svg>
+   <svg class="pencil" viewBox="0 0 395 24" aria-hidden="true">
+    <path d="M0 12 40 1h344q10 0 10 11t-10 11H40Z" fill="#c32239"/>
+    <path d="M40 1h323v6H40Z" fill="#f86772"/><path d="M40 16h323v7H40Z" fill="#8e1729"/>
+    <path d="M0 12 42 1l-3 6 4 5-4 5 3 6Z" fill="#e4b786"/><path d="M0 12 13 8.5v7Z" fill="#b61630"/>
+    <path d="M376 1h9q10 0 10 11t-10 11h-9Z" fill="#e8928c"/>
+    <defs><linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#98877c"/><stop offset=".28" stop-color="#fff8e2"/><stop offset=".7" stop-color="#bf976e"/><stop offset="1" stop-color="#67493a"/></linearGradient></defs>
+    <rect x="349" width="27" height="24" fill="url(#metal)"/><path d="M354 1v22m4-22v22m12-22v22" stroke="#845436" opacity=".45"/>
+    <text x="248" y="15" font-family="Georgia,serif" font-size="8" letter-spacing="1" fill="#ffe2a1">RED PENCIL  ✧  2B</text>
+   </svg>
+  </article>
+  <section class="editor" aria-label="Review suggestions">
+   <div class="counter"><span id="progress"></span><span class="segments" aria-hidden="true"><i></i><i></i><i></i></span></div>
+   <div class="edit" aria-live="polite">
+    <div class="original"></div>
+    <div class="replacement"><svg viewBox="0 0 44 35" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3Q8 29 39 24m-11-9 12 9-11 8"/></svg><span></span></div>
+    <p class="note"></p>
+   </div>
+   <div class="choices">
+    <button class="keep"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>Keep original</button>
+    <button class="accept"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" fill="none" aria-hidden="true"><path d="m3 12 6 6L21 6"/></svg>Accept edit</button>
+   </div>
+   <div class="bottom">
+    <button id="undo"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" fill="none" aria-hidden="true"><path d="M9 3 3 9l6 6M3 9h11a6 6 0 0 1 0 12h-4"/></svg>Undo</button>
+    <span class="hint">Swipe left to keep, right to accept.</span>
+   </div>
+  </section>
+ </div>
+</main>
+<dialog><b>Copy your draft</b><textarea aria-label="Draft" readonly></textarea><button id="done">Done</button></dialog>
+<script>
+const $ = (s) => document.querySelector(s)
+const phrases = [
+  'We reached the pier ',
+  ' the last ferry was pulling away. The captain saw us and ',
+  ' back to the dock. We were the only passengers. Halfway across, he cut the engine so we could hear the whales ',
+  ' in the dark.',
+]
+const edits = [
+  ['at the exact moment', 'just as', 'A shorter opening gets us to the ferry sooner.'],
+  ['turned the ferry', 'steered', 'The ferry is already in view. One verb carries the movement.'],
+  ['making noises', 'singing', 'Name the sound so the reader can hear it too.'],
+]
+const history = [],
+  edit = $('.edit')
+let copyTimer
+function render() {
+  const n = history.length,
+    done = n === edits.length
+  clearTimeout(copyTimer)
+  $('#copy span').textContent = 'Copy draft'
+  $('#story').replaceChildren()
+  for (let i = 0; i < edits.length; i++) {
+    const mark = document.createElement('span')
+    mark.textContent = edits[i][history[i] ? 1 : 0]
+    if (i >= n) mark.className = i === n ? 'mark current' : 'mark'
+    $('#story').append(phrases[i], mark)
+  }
+  $('#story').append(phrases.at(-1))
+  $('#count').textContent = $('#story').textContent.split(/\s+/).length + ' words'
+  $('.editor').classList.toggle('finished', done)
+  $('#undo').disabled = n === 0
+  $('#progress').textContent = done ? 'Draft reviewed' : 'Suggestion ' + (n + 1) + ' of 3'
+  document.querySelectorAll('.segments i').forEach((s, i) => s.classList.toggle('filled', i < n))
+  $('.original').textContent = done ? 'Your draft is ready.' : edits[n][0]
+  $('.replacement span').textContent = done ? '' : edits[n][1]
+  $('.note').textContent = done
+    ? history.filter(Boolean).length + ' of 3 edits accepted. Copy the draft or undo your last decision.'
+    : edits[n][2]
+}
+function decide(value) {
+  if (history.length >= 3) return
+  history.push(value)
+  render()
+  if (history.length === 3) $('#undo').focus({ preventScroll: true })
+}
+$('.keep').onclick = () => decide(false)
+$('.accept').onclick = () => decide(true)
+$('#undo').onclick = () => {
+  history.pop()
+  render()
+}
+$('#restart').onclick = () => {
+  history.length = 0
+  render()
+}
+let start = null
+edit.onpointerdown = (e) => {
+  if (history.length >= 3 || e.button !== 0) return
+  edit.setPointerCapture(e.pointerId)
+  start = e.clientX
+}
+edit.onpointermove = (e) => {
+  if (start === null || !edit.hasPointerCapture(e.pointerId)) return
+  const x = Math.max(-56, Math.min(56, e.clientX - start))
+  if (!matchMedia('(prefers-reduced-motion:reduce)').matches)
+    edit.style.transform = 'translateX(' + x * 0.45 + 'px) rotate(' + x / 20 + 'deg)'
+  edit.style.opacity = String(1 - Math.abs(x) / 140)
+}
+edit.onpointerup = (e) => {
+  if (start !== null && Math.abs(e.clientX - start) > 44) decide(e.clientX > start)
+}
+edit.onlostpointercapture = () => {
+  start = null
+  edit.style.transform = ''
+  edit.style.opacity = ''
+}
+$('#copy').onclick = async () => {
+  const draft = $('h2').textContent + '\n\n' + $('#story').textContent
+  try {
+    await navigator.clipboard.writeText(draft)
+    $('#copy span').textContent = 'Copied'
+    clearTimeout(copyTimer)
+    copyTimer = setTimeout(() => ($('#copy span').textContent = 'Copy draft'), 1700)
+  } catch {
+    $('textarea').value = draft
+    $('dialog').showModal()
+    $('textarea').select()
+  }
+}
+$('#done').onclick = () => $('dialog').close()
+render()
+</script>
+</body>
+</html>

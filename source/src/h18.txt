@@ -1,0 +1,172 @@
+=== meta
+{ dir: 'hero-sections/18-command-bar', p: 'cb', title: 'Command Bar', brand: 'Flint', style: 'Strict monochrome', diff: 'advanced', genre: 'modern-minimal',
+  summary: 'A black and white developer hero that is one command line: type, filter, run and read the output.',
+  interaction: 'Type to filter seven commands, move with the arrow keys and press Enter to run one.',
+  fonts: ['Martian Mono:wdth,wght@75..112.5,300..800'],
+  sig: 'the hero is a prompt the size of a headline, and it runs',
+  crit: 'P5 H5 E5 S5 R5 V5 · weakest: S, a command list can grow dense; seven commands, one weight for text and no colour keep it calm',
+  live: 'No command by that name · Run always answers, because an unknown command gets a reply of its own',
+  doc: {
+    what: 'Build a hero for Flint, a fictional deploy tool for small teams. The hero is a command line set at headline size. Visitors type into it, the commands under it narrow down, and pressing Enter runs one and prints its output. The whole product is explained by using it.',
+    comp: 'A slim top row, then the headline and the sentence side by side in a short row. The command line takes the full width below, as tall as two lines of text, between two thick black rules. Under it are two columns: the matching commands on the left and the output on the right. The main button sits at the end of the top row. On phones the button follows the sentence, and the output comes under the list.',
+    art: 'Near-black on white, and white on near-black for the chosen command. No grey except for one shade used on descriptions. Set everything in Martian Mono, a variable monospace. Use its narrow width for the headline and the command line, and the normal width for the rest. No window frame, no coloured text, no rounded corners.',
+    inter: 'Typing filters commands by name and description. The up and down keys move the choice, Enter runs it, Tab completes the name and Esc clears the line. Pointing at a command chooses it and a click runs it. Output appears line by line, 90 milliseconds apart. A new command stops the last one. A name that does not exist gets a helpful reply.',
+    acc: 'The field is a combobox with a listbox, and the chosen command is given by `aria-activedescendant`. Output is a log region that is announced. The field never takes focus by itself on load. Reduced motion prints the output at once. With scripting off, all commands and one finished output are on the page.',
+    content: 'Headline: "Everything is a command." Sentence: "Ship, roll back and read logs without touching a mouse." Button: "Install Flint". Seven commands with short descriptions and believable sample output. Say that the project is a sample.',
+    accept: ['Every command can be found by a word in its description.', 'Up and down wrap around at both ends.', 'Running two commands quickly never mixes their output.', 'The headline, sentence and button are visible at 1280 by 800 without scrolling.', 'The command line stays readable at 320px.'] } }
+=== css
+:root {
+  --cb-bg: oklch(99.4% 0.005 250);
+  --cb-ink: oklch(14% 0.004 260);
+  --cb-soft: oklch(45% 0.005 250);
+  --cb-focus: var(--cb-ink);
+  --cb-font: "Martian Mono", ui-monospace, Consolas, monospace;
+}
+
+.cb { --cb-side: max(40px, calc((100% - 1440px) / 2)); display: grid; grid-template-rows: auto auto auto minmax(0, 1fr); padding: 24px var(--cb-side); font-size: 0.9375rem; font-stretch: 87.5%; line-height: 1.6; }
+.cb-top { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.cb-brand { color: inherit; font-size: 1.25rem; font-weight: 800; letter-spacing: -0.06em; text-decoration: none; }
+.cb-go { display: inline-grid; place-items: center; min-height: 52px; padding: 0 24px; background: var(--cb-ink); color: var(--cb-bg); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.cb-go:hover { text-decoration: underline; text-underline-offset: 5px; }
+.cb-go:active { transform: translateY(1px); }
+
+.cb-say { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px 48px; align-items: end; margin-top: clamp(24px, 6svh, 64px); }
+.cb-title { font-size: clamp(2.5rem, 0.6rem + 4.7vw, 5.25rem); font-stretch: 75%; font-weight: 700; line-height: 1; letter-spacing: -0.085em; overflow-wrap: break-word; }
+.cb-lede { font-size: 1rem; line-height: 1.55; }
+
+.cb-line { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 0 20px; margin-top: 32px; border-block: 6px solid var(--cb-ink); font-size: clamp(1.75rem, 0.6rem + 3vw, 3.5rem); font-stretch: 75%; }
+.cb-line svg { width: 0.7em; height: 0.7em; }
+.cb-line input { width: 100%; height: 2.1em; padding: 0; border: 0; border-radius: 0; background: transparent; color: inherit; font: inherit; font-weight: 500; letter-spacing: -0.07em; }
+.cb-line input::placeholder { color: var(--cb-soft); opacity: 1; }
+.cb-line input:focus-visible { outline: none; }
+.cb-line:focus-within { box-shadow: 0 6px 0 var(--cb-ink), 0 -6px 0 var(--cb-ink); }
+.cb-run { min-height: 48px; padding: 0 20px; border: 2px solid var(--cb-ink); border-radius: 0; background: transparent; color: inherit; font: 600 0.9375rem/1 var(--cb-font); cursor: pointer; }
+.cb-run:hover { background: var(--cb-ink); color: var(--cb-bg); }
+.cb-run:active { transform: translateY(1px); }
+
+.cb-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 48px; padding-top: 20px; }
+.cb-list { list-style: none; }
+.cb-list li { display: grid; grid-template-columns: 7.5em minmax(0, 1fr); gap: 0 16px; align-items: center; min-height: 40px; padding: 4px 12px; cursor: pointer; }
+.cb-list b { font-weight: 700; }
+.cb-list span { color: var(--cb-soft); }
+.cb-list li[aria-selected="true"] { background: var(--cb-ink); color: var(--cb-bg); }
+.cb-list li[aria-selected="true"] span { color: inherit; }
+.cb-none { padding: 8px 12px; }
+.cb-out { min-height: 288px; font: 400 0.9375rem/1.75 var(--cb-font); white-space: pre-wrap; overflow-wrap: anywhere; }
+.cb-out b { font-weight: 700; }
+.cb-note { margin-top: 12px; color: var(--cb-soft); font-size: 0.875rem; }
+.cb:not([data-js]) .cb-line { display: none; }
+
+@media (max-width: 899px) {
+  .cb { --cb-side: 20px; display: flex; flex-direction: column; padding-block: 12px 24px; }
+  .cb-top { display: contents; }
+  .cb-brand { padding-block: 12px; }
+  .cb-go { order: 1; margin-top: 20px; }
+  .cb-say { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 24px; }
+  .cb-title { font-size: clamp(2.5rem, 13vw, 5.5rem); }
+  .cb-line { order: 2; gap: 0 12px; margin-top: 32px; font-size: 1.625rem; }
+  .cb-line input { height: 72px; }
+  .cb-body { order: 3; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .cb-list li { min-height: 48px; margin-inline: -12px; }
+  .cb-out { min-height: 260px; padding-top: 16px; border-top: 2px solid var(--cb-ink); font-size: 0.875rem; }
+}
+@media (max-width: 479px) {
+  .cb-list li { grid-template-columns: 6em minmax(0, 1fr); font-size: 0.875rem; font-stretch: 75%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cb-go:active, .cb-run:active { transform: none; }
+}
+=== html
+<section class="cb" aria-labelledby="cb-title">
+  <div class="cb-top">
+    <a class="cb-brand" href="#">flint</a>
+    <a class="cb-go" href="#" data-primary>Install Flint</a>
+  </div>
+  <div class="cb-say">
+    <h1 class="cb-title" id="cb-title">Everything is a command.</h1>
+    <p class="cb-lede">Ship, roll back and read logs without touching a mouse.</p>
+  </div>
+  <form class="cb-line" data-form>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="m6 3 11 9-11 9"/></svg>
+    <input type="text" placeholder="try ship" aria-label="Command" role="combobox" aria-expanded="true" aria-controls="cb-list" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" data-in>
+    <button class="cb-run" type="submit">Run</button>
+  </form>
+  <div class="cb-body">
+    <div>
+      <ul class="cb-list" id="cb-list" role="listbox" aria-label="Commands" data-list>
+        <li><b>ship</b><span>Put this branch live</span></li>
+        <li><b>undo</b><span>Go back to the last good version</span></li>
+        <li><b>logs</b><span>Read what the site is saying</span></li>
+        <li><b>share</b><span>Make a private preview link</span></li>
+        <li><b>secrets</b><span>List keys without showing them</span></li>
+        <li><b>domains</b><span>Check names and certificates</span></li>
+        <li><b>who</b><span>See who changed what today</span></li>
+      </ul>
+    </div>
+    <div>
+      <pre class="cb-out" role="log" aria-label="Output" data-out><b>flint ship</b>&#10;branch   summer-menu&#10;build    41 files, 6 seconds&#10;tests    18 passed&#10;live     cafe.example&#10;&#10;Took 9 seconds. Undo with: undo</pre>
+      <p class="cb-note">Sample project. Nothing is really deployed.</p>
+    </div>
+  </div>
+</section>
+=== js
+// Sample output for each command. The names and descriptions come from the list in the page.
+const OUT = {
+  ship: $('[data-out]').textContent.split('\n').slice(1),
+  undo: ['from     version 58, 4 minutes ago', 'to       version 57, yesterday', 'live     cafe.example', '', 'Back in 2 seconds. Version 58 is kept.'],
+  logs: ['09:14:02  GET  /menu      200', '09:14:05  GET  /book      200', '09:14:09  POST /book      201', '09:14:11  GET  /old-menu  404', '', 'One missing page. Add a redirect with: ship'],
+  share: ['branch   summer-menu', 'link     p-7f3k.cafe.example', 'opens    for people you invite', '', 'The link closes in 7 days.'],
+  secrets: ['MAIL_KEY      set 3 weeks ago', 'PAYMENT_KEY   set 2 days ago', 'MAP_KEY       never used', '', 'Values are never printed.'],
+  domains: ['cafe.example       ready', 'www.cafe.example   ready', 'book.cafe.example  waiting for DNS', '', 'Certificates renew by themselves.'],
+  who: ['Ada     summer-menu   3 changes', 'Miro    opening-hours 1 change', '', 'Nobody else today.'],
+};
+const input = $('[data-in]'), list = $('[data-list]'), out = $('[data-out]');
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const items = [...list.children].map((li, i) => {
+  li.id = `cb-${i}`;
+  li.setAttribute('role', 'option');
+  return { li, name: li.firstChild.textContent, text: li.textContent.toLowerCase() };
+});
+const none = Object.assign(document.createElement('li'), { className: 'cb-none', textContent: 'No command by that name. Press Esc to start again.' });
+let shown = items, at = 0, timer;
+
+function draw() {
+  list.replaceChildren(...(shown.length ? shown.map((x) => x.li) : [none]));
+  items.forEach((x) => x.li.setAttribute('aria-selected', x === shown[at]));
+  if (shown[at]) input.setAttribute('aria-activedescendant', shown[at].li.id); else input.removeAttribute('aria-activedescendant');
+}
+function filter() {
+  const q = input.value.trim().toLowerCase().replace(/^flint\s*/, '');
+  shown = items.filter((x) => x.text.includes(q)).sort((a, b) => b.name.startsWith(q) - a.name.startsWith(q));
+  at = 0;
+  draw();
+}
+function run(item) {
+  clearInterval(timer);
+  const name = item ? item.name : input.value.trim();
+  const lines = item ? OUT[name] : [`Flint does not know "${name}".`, 'Clear the line to see all seven commands.'];
+  out.replaceChildren(Object.assign(document.createElement('b'), { textContent: `flint ${name}` }));
+  let i = 0;
+  const print = () => { out.append(`\n${lines[i++]}`); if (i === lines.length) clearInterval(timer); };
+  if (still.matches) while (i < lines.length) print();
+  else timer = setInterval(print, 90);
+}
+
+input.addEventListener('input', filter);
+input.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    e.preventDefault();
+    if (shown.length) at = (at + (e.key === 'ArrowDown' ? 1 : -1) + shown.length) % shown.length;
+    draw();
+  } else if (e.key === 'Tab' && !e.shiftKey && input.value && shown[at] && input.value !== shown[at].name) {
+    e.preventDefault();
+    input.value = shown[at].name;
+    filter();
+  } else if (e.key === 'Escape') { input.value = ''; filter(); }
+});
+$('[data-form]').addEventListener('submit', (e) => { e.preventDefault(); run(shown[at]); });
+items.forEach((x) => {
+  x.li.addEventListener('pointermove', () => { if (shown[at] !== x) { at = shown.indexOf(x); draw(); } });
+  x.li.addEventListener('click', () => { input.value = x.name; run(x); });
+});
+draw();

@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subscription Desk pricing for The Sunday Ledger</title>
+<meta name="description" content="A weekend newspaper's offers page: three subscriptions in ruled columns of different widths, a gift switch with fixed terms and a sample delivery check.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700;900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · pricing · custom · component scope · signature: an offers page set like the Sunday paper itself, three subscriptions in ruled columns of unequal width under a dateline that names this Sunday's issue */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4 · weakest: E, a newspaper pastiche can tip into costume; kept it to rules, a dateline, a drop cap and honest arithmetic instead of fake mastheads and ornaments */
+:root {
+  --sd-paper: oklch(93% 0.006 250);
+  --sd-paper-2: oklch(89.5% 0.008 250);
+  --sd-ink: oklch(27% 0.075 262);
+  --sd-ink-soft: oklch(40% 0.045 262);
+  --sd-rule: oklch(17% 0.012 262);
+  --sd-hair: oklch(70% 0.02 262);
+  --sd-on-ink: oklch(96% 0.006 250);
+  --sd-error: oklch(45% 0.16 27);
+  --sd-font-display: "Playfair Display", "Times New Roman", Georgia, serif;
+  --sd-font-text: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--sd-paper);
+  color: var(--sd-ink);
+  font-family: var(--sd-font-text);
+  -webkit-font-smoothing: antialiased;
+}
+main { flex: 1; display: flex; flex-direction: column; }
+
+.sd {
+  font-family: var(--sd-font-text);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--sd-ink);
+  background: var(--sd-paper);
+  padding: 48px 16px 64px;
+}
+.sd *, .sd *::before, .sd *::after { box-sizing: border-box; }
+.sd :where(h2, h3, p, ul) { margin: 0; }
+.sd :where(ul) { padding: 0; list-style: none; }
+.sd :where(a) { color: inherit; }
+.sd :focus-visible { outline: 2px solid var(--sd-ink); outline-offset: 3px; }
+
+.sd-wrap { max-width: 1200px; margin-inline: auto; }
+
+/* Dateline: nameplate, issue date, sample note between a double rule and a hairline */
+.sd-dateline {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px;
+  padding: 12px 0;
+  border-top: 4px double var(--sd-rule);
+  border-bottom: 1px solid var(--sd-rule);
+  font-size: 0.9375rem;
+}
+.sd-nameplate { font-family: var(--sd-font-display); font-weight: 900; font-size: 1.25rem; line-height: 1.2; }
+.sd-issue, .sd-sample { color: var(--sd-ink-soft); }
+
+/* Headline and standfirst */
+.sd-head {
+  display: grid;
+  gap: 16px;
+  padding: 32px 0 24px;
+}
+.sd-head h2 {
+  font-family: var(--sd-font-display);
+  font-weight: 700;
+  font-size: clamp(2.375rem, 1.5rem + 3.4vw, 4.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+.sd-standfirst { font-size: 1.1875rem; line-height: 1.45; max-width: 36ch; color: var(--sd-ink-soft); }
+
+/* Desk controls: the gift switch and its terms */
+.sd-desk {
+  display: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  padding: 12px 0;
+  border-top: 1px solid var(--sd-rule);
+}
+.sd[data-js] .sd-desk { display: flex; }
+
+.sd-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0 4px 0 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 600 1rem/1.2 var(--sd-font-text);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.sd-track {
+  position: relative;
+  flex: none;
+  width: 48px;
+  height: 28px;
+  border: 2px solid var(--sd-rule);
+  border-radius: 999px;
+  background: var(--sd-paper);
+}
+.sd-thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--sd-rule);
+  transition: transform 180ms cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+.sd-switch[aria-checked="true"] .sd-track { background: var(--sd-ink); border-color: var(--sd-ink); }
+.sd-switch[aria-checked="true"] .sd-thumb { transform: translateX(20px); background: var(--sd-on-ink); }
+
+.sd-terms { display: none; align-items: center; gap: 12px; flex-wrap: wrap; }
+.sd[data-js][data-gift] .sd-terms { display: flex; }
+.sd-terms-label { color: var(--sd-ink-soft); white-space: nowrap; }
+.sd-seg { display: inline-flex; border: 1px solid var(--sd-rule); }
+.sd-seg label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.sd-seg label + label { border-left: 1px solid var(--sd-rule); }
+.sd-seg input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.sd-seg label:hover { background: var(--sd-paper-2); }
+.sd-seg label:has(input:checked) { background: var(--sd-ink); color: var(--sd-on-ink); }
+.sd-seg label:has(input:focus-visible) { outline: 2px solid var(--sd-ink); outline-offset: 3px; }
+.sd-mode { margin-left: auto; color: var(--sd-ink-soft); font-size: 0.9375rem; }
+
+/* Offers: newspaper columns of unequal width with column rules */
+.sd-offers {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border-top: 2px solid var(--sd-rule);
+  border-bottom: 1px solid var(--sd-rule);
+}
+.sd-offer {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px 0 32px;
+  min-width: 0;
+}
+.sd-offer + .sd-offer { border-top: 1px solid var(--sd-hair); }
+.sd-offer h3 {
+  font-family: var(--sd-font-display);
+  font-weight: 700;
+  font-size: 1.75rem;
+  line-height: 1.1;
+}
+.sd-lead h3 { font-size: clamp(2rem, 1.6rem + 1.2vw, 2.625rem); }
+.sd-why { font-size: 0.9375rem; color: var(--sd-ink-soft); border-left: 2px solid var(--sd-ink); padding-left: 12px; }
+.sd-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  padding-top: 4px;
+}
+.sd-amount {
+  font-family: var(--sd-font-display);
+  font-weight: 900;
+  font-size: 2.75rem;
+  line-height: 1;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.sd-lead .sd-amount { font-size: clamp(3.25rem, 2.6rem + 2vw, 4.5rem); }
+.sd-per { font-weight: 600; }
+.sd-sub { color: var(--sd-ink-soft); font-size: 0.9375rem; min-height: 3em; }
+.sd-price.is-new, .sd-sub.is-new { animation: sd-ink 260ms ease-out; }
+@keyframes sd-ink { from { opacity: 0.2; } to { opacity: 1; } }
+
+.sd-body, .sd-body-b { display: grid; gap: 12px; }
+.sd-lede { font-size: 1.0625rem; line-height: 1.55; }
+.sd-lede::first-letter {
+  float: left;
+  margin: 4px 8px 0 0;
+  font-family: var(--sd-font-display);
+  font-weight: 900;
+  font-size: 3.5rem;
+  line-height: 0.8;
+}
+
+.sd-list { display: grid; gap: 8px; padding-top: 4px; }
+.sd-list li { position: relative; padding-left: 20px; }
+.sd-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.7em;
+  width: 10px;
+  height: 1px;
+  background: var(--sd-rule);
+}
+
+.sd-act { margin-top: auto; padding-top: 12px; }
+.sd-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 20px;
+  border: 1px solid var(--sd-ink);
+  font: 700 1rem/1.2 var(--sd-font-text);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.sd-btn-primary { background: var(--sd-ink); color: var(--sd-on-ink); }
+.sd-btn-primary:hover { background: var(--sd-rule); border-color: var(--sd-rule); }
+.sd-btn-line { background: transparent; color: var(--sd-ink); }
+.sd-btn-line:hover { background: var(--sd-paper-2); }
+.sd-btn:active { transform: translateY(1px); }
+.sd-btn:disabled, .sd-switch:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Below the columns: delivery check and the small print */
+.sd-foot {
+  display: grid;
+  gap: 24px;
+  padding-top: 24px;
+}
+.sd-check { display: none; gap: 8px; }
+.sd[data-js] .sd-check { display: grid; }
+.sd-check label { font-family: var(--sd-font-display); font-weight: 700; font-size: 1.25rem; }
+.sd-check-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.sd-check input {
+  flex: 1 1 160px;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 12px;
+  border: 1px solid var(--sd-rule);
+  border-radius: 0;
+  background: var(--sd-paper);
+  color: var(--sd-ink);
+  font: 600 1rem/1.2 var(--sd-font-text);
+}
+.sd-check input[aria-invalid="true"] { border-color: var(--sd-error); box-shadow: inset 0 0 0 1px var(--sd-error); }
+.sd-check-out { font-size: 0.9375rem; color: var(--sd-ink-soft); }
+.sd-check-out.is-error { color: var(--sd-error); font-weight: 600; }
+.sd-check-out.is-ok { color: var(--sd-ink); font-weight: 600; }
+.sd-small { display: grid; gap: 8px; font-size: 0.9375rem; color: var(--sd-ink-soft); }
+
+.sd-sr {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+@media (min-width: 640px) {
+  .sd-dateline { grid-template-columns: auto 1fr auto; align-items: baseline; gap: 24px; }
+  .sd-issue { text-align: center; }
+  .sd-offers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sd-lead { grid-column: 1 / -1; }
+  .sd-offer { padding: 24px 24px 32px; }
+  .sd-lead { padding-left: 0; padding-right: 0; }
+  .sd-offer:nth-child(2) { padding-left: 0; }
+  .sd-offer:nth-child(3) { border-left: 1px solid var(--sd-hair); padding-right: 0; }
+  .sd-lead .sd-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 32px; }
+  .sd-foot { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; }
+}
+
+@media (min-width: 1024px) {
+  .sd { padding: 56px 32px 64px; }
+  .sd-head { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); align-items: end; gap: 48px; padding: 32px 0 24px; }
+  .sd-offers { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr) minmax(0, 1.25fr); }
+  .sd-lead { grid-column: auto; padding: 24px 32px 32px 0; }
+  .sd-lead .sd-body { grid-template-columns: minmax(0, 1fr); }
+  .sd-offer:nth-child(2), .sd-offer:nth-child(3) { border-top: 0; border-left: 1px solid var(--sd-rule); padding: 24px 24px 32px; }
+  .sd-offer:nth-child(3) { padding-right: 0; }
+  .sd-foot { grid-template-columns: minmax(0, 1.7fr) minmax(0, 2.25fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sd-thumb { transition: none; }
+  .sd-price.is-new, .sd-sub.is-new { animation: none; }
+  .sd-btn:active { transform: none; }
+}
+</style>
+</head>
+<body>
+<main>
+<section class="sd" aria-labelledby="sd-title">
+  <div class="sd-wrap">
+    <div class="sd-dateline">
+      <span class="sd-nameplate">The Sunday Ledger</span>
+      <span class="sd-issue" data-sd-issue>This Sunday’s issue</span>
+      <span class="sd-sample">Sample prices in US dollars</span>
+    </div>
+
+    <div class="sd-head">
+      <h2 id="sd-title">Every Sunday, on paper or on your phone</h2>
+      <p class="sd-standfirst">Three ways to take the Ledger. Subscribe for yourself, or give it for a fixed term.</p>
+    </div>
+
+    <div class="sd-desk">
+      <button class="sd-switch" type="button" role="switch" aria-checked="false" data-sd-gift>
+        <span class="sd-track" aria-hidden="true"><span class="sd-thumb"></span></span>
+        <span>Give as a gift</span>
+      </button>
+      <div class="sd-terms" role="radiogroup" aria-labelledby="sd-terms-label">
+        <span class="sd-terms-label" id="sd-terms-label">Gift length</span>
+        <span class="sd-seg">
+          <label><input type="radio" name="sd-term" value="3">3 months</label>
+          <label><input type="radio" name="sd-term" value="6" checked>6 months</label>
+          <label><input type="radio" name="sd-term" value="12">12 months</label>
+        </span>
+      </div>
+      <p class="sd-mode" data-sd-mode>Monthly, renews until you cancel</p>
+    </div>
+
+    <div class="sd-offers">
+      <article class="sd-offer sd-lead" data-sd-offer="both" aria-labelledby="sd-o-both">
+        <h3 id="sd-o-both">Print and Digital</h3>
+        <div class="sd-body">
+          <div class="sd-body-a">
+            <p class="sd-lede">The full Sunday edition on your doorstep by 8 am, and the app and site all week for whatever you missed.</p>
+          </div>
+          <div class="sd-body-b">
+            <p class="sd-price"><span class="sd-amount" data-sd-amount>$24</span> <span class="sd-per" data-sd-per>a month</span></p>
+            <p class="sd-sub" data-sd-sub>About $5.54 a week, billed monthly.</p>
+            <p class="sd-why" data-sd-why>Recommended if you read both ways: $6 a month less than buying the two apart.</p>
+          </div>
+        </div>
+        <ul class="sd-list">
+          <li>The printed paper every Sunday</li>
+          <li>The app and site, all week</li>
+          <li>Share digital with one other reader</li>
+        </ul>
+        <p class="sd-act"><a class="sd-btn sd-btn-primary" href="#subscribe-print-digital" data-sd-action>Subscribe to Print and Digital</a></p>
+      </article>
+
+      <article class="sd-offer" data-sd-offer="digital" aria-labelledby="sd-o-digital">
+        <h3 id="sd-o-digital">Digital</h3>
+        <p class="sd-price"><span class="sd-amount" data-sd-amount>$12</span> <span class="sd-per" data-sd-per>a month</span></p>
+        <p class="sd-sub" data-sd-sub>About $2.77 a week, billed monthly.</p>
+        <ul class="sd-list">
+          <li>The app and site, all week</li>
+          <li>Saturday night early edition</li>
+          <li>The crossword, with hints</li>
+        </ul>
+        <p class="sd-act"><a class="sd-btn sd-btn-line" href="#subscribe-digital" data-sd-action>Subscribe to Digital</a></p>
+      </article>
+
+      <article class="sd-offer" data-sd-offer="print" aria-labelledby="sd-o-print">
+        <h3 id="sd-o-print">Print on Sunday</h3>
+        <p class="sd-price"><span class="sd-amount" data-sd-amount>$18</span> <span class="sd-per" data-sd-per>a month</span></p>
+        <p class="sd-sub" data-sd-sub>About $4.15 a week, billed monthly.</p>
+        <ul class="sd-list">
+          <li>The printed paper every Sunday</li>
+          <li>All five sections and the magazine</li>
+          <li>Pause delivery when you travel</li>
+        </ul>
+        <p class="sd-act"><a class="sd-btn sd-btn-line" href="#subscribe-print" data-sd-action>Subscribe to Print on Sunday</a></p>
+      </article>
+    </div>
+
+    <div class="sd-foot">
+      <form class="sd-check" data-sd-check novalidate>
+        <label for="sd-postcode">Does print reach you?</label>
+        <div class="sd-check-row">
+          <input id="sd-postcode" name="postcode" type="text" autocomplete="postal-code" spellcheck="false" aria-describedby="sd-check-out">
+          <button class="sd-btn sd-btn-line" type="submit">Check delivery</button>
+        </div>
+        <p class="sd-check-out" id="sd-check-out" role="status">Sample check only: no real lookup is made.</p>
+      </form>
+      <div class="sd-small">
+        <p>Print delivery depends on your postcode. Monthly subscriptions renew until you cancel, and you can cancel online in two clicks.</p>
+        <p>Gifts are paid once and stop at the end of their term. A 12-month gift includes one month free.</p>
+      </div>
+    </div>
+
+    <p class="sd-sr" role="status" aria-live="polite" data-sd-live></p>
+  </div>
+</section>
+</main>
+
+<script>
+(() => {
+  const root = document.querySelector('.sd');
+  if (!root) return;
+  root.setAttribute('data-js', '');
+
+  // Sample data: monthly prices in US dollars, and free months per gift term.
+  const OFFERS = {
+    both: { name: 'Print and Digital', monthly: 24 },
+    digital: { name: 'Digital', monthly: 12 },
+    print: { name: 'Print on Sunday', monthly: 18 },
+  };
+  const ORDER = ['both', 'digital', 'print'];
+  const FREE_MONTHS = { 3: 0, 6: 0, 12: 1 };
+  const WEEKS_PER_YEAR = 52;
+
+  const cents = (n) => Math.round(n * 100) / 100;
+  const fmtCache = {};
+  const money = (n) => {
+    const whole = Math.abs(n - Math.round(n)) < 0.005;
+    const key = whole ? 'w' : 'c';
+    if (!fmtCache[key]) {
+      fmtCache[key] = new Intl.NumberFormat('en-US', {
+        style: 'currency', currency: 'USD',
+        minimumFractionDigits: whole ? 0 : 2, maximumFractionDigits: whole ? 0 : 2,
+      });
+    }
+    return fmtCache[key].format(whole ? Math.round(n) : n);
+  };
+
+  // Price for one offer: monthly with its weekly equivalent, or a gift total for a term.
+  const quote = (id, gift, term) => {
+    const m = OFFERS[id].monthly;
+    if (!gift) return { amount: m, weekly: cents((m * 12) / WEEKS_PER_YEAR), saving: 0 };
+    const free = FREE_MONTHS[term] || 0;
+    return { amount: m * (term - free), weekly: 0, saving: m * free };
+  };
+  // How much less the combined offer costs than Digital plus Print bought apart.
+  const bundleSaving = (gift, term) =>
+    quote('digital', gift, term).amount + quote('print', gift, term).amount - quote('both', gift, term).amount;
+
+  const giftBtn = root.querySelector('[data-sd-gift]');
+  const termInputs = Array.from(root.querySelectorAll('input[name="sd-term"]'));
+  const mode = root.querySelector('[data-sd-mode]');
+  const live = root.querySelector('[data-sd-live]');
+  const issue = root.querySelector('[data-sd-issue]');
+
+  // Issue date: the coming Sunday, or today if it is Sunday.
+  const sunday = new Date();
+  sunday.setDate(sunday.getDate() + ((7 - sunday.getDay()) % 7));
+  issue.textContent = 'Issue of ' + new Intl.DateTimeFormat('en-US', {
+    weekday: 'long', month: 'long', day: 'numeric', year: 'numeric',
+  }).format(sunday);
+
+  let liveTimer = 0;
+  const announce = (text) => {
+    window.clearTimeout(liveTimer);
+    liveTimer = window.setTimeout(() => { live.textContent = text; }, 300);
+  };
+
+  const pulse = (el) => {
+    el.classList.remove('is-new');
+    void el.offsetWidth;
+    el.classList.add('is-new');
+  };
+
+  const state = { gift: false, term: 6 };
+
+  const render = (speak) => {
+    const { gift, term } = state;
+    root.toggleAttribute('data-gift', gift);
+    giftBtn.setAttribute('aria-checked', String(gift));
+    mode.textContent = gift
+      ? 'Paid once for ' + term + ' months, then it stops'
+      : 'Monthly, renews until you cancel';
+
+    const spoken = [];
+    ORDER.forEach((id) => {
+      const el = root.querySelector('[data-sd-offer="' + id + '"]');
+      const q = quote(id, gift, term);
+      const name = OFFERS[id].name;
+      el.querySelector('[data-sd-amount]').textContent = money(q.amount);
+      el.querySelector('[data-sd-per]').textContent = gift ? 'for ' + term + ' months' : 'a month';
+      let sub;
+      if (!gift) sub = 'About ' + money(q.weekly) + ' a week, billed monthly.';
+      else if (q.saving > 0) sub = 'One payment, with one month free: you save ' + money(q.saving) + '.';
+      else sub = 'One payment of ' + money(q.amount) + ', and the gift stops after ' + term + ' months.';
+      el.querySelector('[data-sd-sub]').textContent = sub;
+      el.querySelector('[data-sd-action]').textContent = gift
+        ? 'Give ' + term + ' months of ' + name
+        : 'Subscribe to ' + name;
+      if (speak) {
+        pulse(el.querySelector('.sd-price'));
+        pulse(el.querySelector('[data-sd-sub]'));
+      }
+      spoken.push(name + ' ' + money(q.amount));
+    });
+
+    const why = root.querySelector('[data-sd-why]');
+    const save = bundleSaving(gift, term);
+    why.textContent = gift
+      ? 'Recommended if they read both ways: ' + money(save) + ' less than giving the two apart.'
+      : 'Recommended if you read both ways: ' + money(save) + ' a month less than buying the two apart.';
+
+    if (speak) {
+      announce((gift ? 'Gift prices for ' + term + ' months: ' : 'Monthly prices: ') + spoken.join(', ') + '.');
+    }
+  };
+
+  giftBtn.addEventListener('click', () => {
+    state.gift = !state.gift;
+    render(true);
+  });
+  termInputs.forEach((input) => {
+    input.addEventListener('change', () => {
+      if (!input.checked) return;
+      state.term = Number(input.value);
+      render(true);
+    });
+  });
+
+  // Postcode check: a sample answer, no lookup.
+  const form = root.querySelector('[data-sd-check]');
+  const field = form.querySelector('input');
+  const out = form.querySelector('.sd-check-out');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const code = field.value.trim().replace(/\s+/g, ' ').toUpperCase();
+    out.classList.remove('is-error', 'is-ok');
+    if (code.replace(/\s/g, '').length < 4) {
+      field.setAttribute('aria-invalid', 'true');
+      out.classList.add('is-error');
+      out.textContent = 'Enter at least 4 characters of your postcode.';
+      field.focus();
+      return;
+    }
+    field.removeAttribute('aria-invalid');
+    out.classList.add('is-ok');
+    out.textContent = 'Sample result: Sunday print reaches ' + code + ' by 8 am. No real lookup was made.';
+  });
+  field.addEventListener('input', () => {
+    if (field.getAttribute('aria-invalid') === 'true' && field.value.trim().replace(/\s/g, '').length >= 4) {
+      field.removeAttribute('aria-invalid');
+      out.classList.remove('is-error');
+      out.textContent = 'Press Check delivery to see the sample result.';
+    }
+  });
+
+  render(false);
+})();
+</script>
+</body>
+</html>

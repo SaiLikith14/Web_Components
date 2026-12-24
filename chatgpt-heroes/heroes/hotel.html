@@ -1,0 +1,975 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hôtel Belrose • The Riviera</title>
+<style>
+@font-face {
+  font-family: DM;
+  src: url('../assets/dm.woff2') format('woff2');
+  font-display: swap;
+}
+* {
+  box-sizing: border-box;
+}
+:root {
+  --ink: #184842;
+  --blush: #f5a388;
+  --vanilla: #fff6df;
+  --brass: #b47c3a;
+}
+body {
+  margin: 0;
+  background: #d8eee5;
+  color: var(--ink);
+  font:
+    500 clamp(14px, 1.22vw, 22px)/1.5 DM,
+    Arial,
+    sans-serif;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+button {
+  border: 0;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #155cba;
+  outline-offset: 5px;
+}
+main {
+  min-height: max(100svh, 56vw);
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(165deg, #b6e1df, #e4f0dd 57%, #ffecbe 88%);
+  isolation: isolate;
+}
+main:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 15% 50%, #fff8de80, transparent 60%);
+}
+.haze,
+.grain {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+.grain {
+  mix-blend-mode: multiply;
+  opacity: 0.1;
+  z-index: 3;
+}
+.brand {
+  position: absolute;
+  left: 6vw;
+  top: 4.6vh;
+  display: flex;
+  gap: 0.8em;
+  align-items: center;
+}
+.brand svg {
+  width: 3.3em;
+}
+.brand b {
+  font:
+    normal 1.6em/1 'Times New Roman',
+    serif;
+  letter-spacing: -0.045em;
+}
+.brand small {
+  display: block;
+  font-size: 0.57em;
+  font-weight: 700;
+  letter-spacing: 0.36em;
+  text-transform: uppercase;
+  margin-top: 0.55em;
+  text-align: center;
+}
+.details {
+  position: absolute;
+  left: 6vw;
+  top: 52%;
+  transform: translateY(-50%);
+  width: 33%;
+  z-index: 1;
+}
+.summary {
+  min-height: 23.5vw;
+}
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  font-weight: 650;
+  font-size: 0.87em;
+  letter-spacing: 0.05em;
+}
+.eyebrow:before {
+  content: '';
+  width: 2.6em;
+  height: 1px;
+  background: currentColor;
+}
+h1,
+h2 {
+  font:
+    400 7.55vw/0.88 'Times New Roman',
+    Georgia,
+    serif;
+  letter-spacing: -0.068em;
+  margin: 0.19em 0 0.27em;
+}
+#copy {
+  max-width: min(23.5em, 30vw);
+  margin: 0.5em 0 0;
+  line-height: 1.6;
+  letter-spacing: -0.01em;
+  font-size: 1.02em;
+}
+.facts {
+  display: flex;
+  gap: 0.5em 1.5em;
+  align-items: center;
+  font-size: 0.91em;
+  font-weight: 650;
+  margin: 1.3em 0 1.9em;
+  flex-wrap: wrap;
+}
+.fact {
+  display: flex;
+  align-items: center;
+  gap: 0.48em;
+}
+.fact svg,
+.primary svg,
+.hint svg {
+  width: 1.4em;
+  height: 1.4em;
+}
+.primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.35em;
+  border-radius: 2px;
+  background: var(--ink);
+  padding: 1.04em 1.6em;
+  color: #fff8e2;
+  font-size: 0.93em;
+  transition: background 0.2s;
+}
+.primary:hover {
+  background: #11302f;
+}
+.hint {
+  position: absolute;
+  left: 6vw;
+  bottom: 5.2vh;
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  font-size: 0.85em;
+  font-weight: 600;
+}
+.hint svg {
+  width: 1.85em;
+  height: 1.85em;
+}
+.building {
+  position: absolute;
+  width: min(59vw, 101svh);
+  min-width: 55vw;
+  aspect-ratio: 860/860;
+  right: 2.8vw;
+  bottom: 0;
+}
+.hotel {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.floor {
+  position: absolute;
+  left: 89.07%;
+  width: 8.6%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  color: #43361e;
+  display: grid;
+  place-items: center;
+  box-shadow:
+    0 2px 0 #7f4a27,
+    0 5px 8px #5d3318a6,
+    inset 0 0 0 2px #fff8c588,
+    inset 0 0 0 5px #87502499;
+  background: linear-gradient(130deg, #fff9c5, #d5a04f 43%, #e7be79 58%, #ad6831);
+  transition:
+    color 0.25s,
+    background 0.25s;
+}
+.floor span {
+  width: 78%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border: 1px solid #71461d;
+  border-radius: 50%;
+  background: linear-gradient(120deg, #fff7d2, #f6d294 47%, #d6984a 88%);
+  font:
+    550 clamp(17px, 1.72vw, 34px)/1 Georgia,
+    serif;
+  box-shadow: inset 0 -2px 3px #c08c44;
+}
+.floor[aria-pressed='true'] span {
+  background: var(--ink);
+  color: #fff6b4;
+  border-color: #fff7ac;
+  box-shadow:
+    inset 0 2px 4px #1118,
+    0 0 12px 4px #ffed8c;
+}
+.floor:hover {
+  filter: brightness(1.1);
+}
+.floor:active {
+  transform: translate(-50%, -48%) scale(0.96);
+}
+#lift {
+  transition: transform 0.72s cubic-bezier(0.6, 0.03, 0.23, 1);
+}
+.door {
+  transition: transform 0.32s ease-out;
+}
+.open .l {
+  transform: translateX(-37px);
+}
+.open .r {
+  transform: translateX(37px);
+}
+dialog {
+  background: #fff8e4;
+  color: var(--ink);
+  border: 0;
+  width: min(440px, 90vw);
+  padding: 35px;
+  box-shadow: 0 25px 80px #15382c35;
+}
+dialog::backdrop {
+  background: #12332d74;
+  backdrop-filter: blur(5px);
+}
+.close {
+  position: absolute;
+  right: 18px;
+  top: 14px;
+  font-size: 26px;
+  line-height: 1;
+  width: 36px;
+  height: 36px;
+}
+h2 {
+  font-size: 2.5em;
+  max-width: 88%;
+  margin: 0.2em 0 0.65em;
+}
+form {
+  display: grid;
+  gap: 1em;
+}
+label {
+  font-size: 14px;
+  font-weight: 700;
+}
+input {
+  display: block;
+  width: 100%;
+  margin-top: 5px;
+  color: inherit;
+  background: #fffcf1;
+  border: 1px solid #bdaf88;
+  padding: 11px;
+  border-radius: 2px;
+  min-height: 46px;
+}
+#quote {
+  font-size: 0.96em;
+  margin: 0;
+}
+.note {
+  display: block;
+  font-size: 13px;
+  opacity: 0.8;
+}
+@media (min-width: 861px) and (min-aspect-ratio: 16/9) {
+  .building {
+    min-width: 56vw;
+  }
+  .hint {
+    bottom: 3.8vw;
+  }
+}
+@media (min-width: 861px) and (max-aspect-ratio: 4/3) {
+  .building {
+    bottom: calc((100svh - 63vw) / 2);
+    right: 1.6vw;
+  }
+  .details {
+    width: 35%;
+  }
+  .brand,
+  .details,
+  .hint {
+    left: 4vw;
+  }
+  .summary {
+    min-height: 0;
+  }
+}
+@media (max-width: 860px) {
+  main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 100svh;
+    padding: 22px 0 0;
+  }
+  .brand,
+  .details,
+  .building,
+  .hint {
+    position: relative;
+    inset: auto;
+    transform: none;
+  }
+  .brand {
+    align-self: center;
+    font-size: 13px;
+  }
+  .brand svg {
+    width: 2.65em;
+  }
+  .details {
+    width: 93%;
+    text-align: center;
+    margin: 22px 0 14px;
+  }
+  .eyebrow,
+  .facts {
+    justify-content: center;
+  }
+  .eyebrow:after {
+    content: '';
+    width: 2.6em;
+    height: 1px;
+    background: currentColor;
+  }
+  h1 {
+    font-size: clamp(40px, 10.6vw, 76px);
+    line-height: 1.04;
+    margin: 0.16em 0 0.2em;
+  }
+  h1 br {
+    display: none;
+  }
+  .summary {
+    min-height: 0;
+  }
+  #copy {
+    margin: 0.55em auto 0.7em;
+    line-height: 1.45;
+    max-width: 26em;
+  }
+  .facts {
+    margin: 0.8em 0 1.2em;
+  }
+  .primary {
+    padding: 0.9em 1.5em;
+  }
+  .hint {
+    font-size: 12px;
+  }
+  .building {
+    width: min(99vw, 580px);
+    margin-top: 5px;
+  }
+  .floor {
+    width: clamp(36px, 9.5vw, 54px);
+  }
+  .floor span {
+    font-size: 17px;
+  }
+  .haze {
+    opacity: 0.45;
+  }
+  .haze path[stroke='#326459'] {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<svg class="haze" viewBox="0 0 1500 900" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+ <defs>
+ <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#9ecec4"/><stop offset="1" stop-color="#b4dbd0"/></linearGradient>
+ <linearGradient id="cloud" x2="0" y2="1"><stop stop-color="#fff9e7"/><stop offset="1" stop-color="#fff9e7" stop-opacity="0"/></linearGradient>
+ <path id="cloudbank" d="M0 90Q15 49 82 53C102 10 131 0 180 19C234 -20 286 -6 313 50Q359 34 430 90Z" fill="url(#cloud)"/>
+ </defs>
+ <circle cx="1207" cy="220" r="171" fill="#fff5cf" opacity=".78"/>
+ <use href="#cloudbank" transform="translate(955 150) scale(1.5)"/>
+ <use href="#cloudbank" transform="translate(250 101) scale(.85)" opacity=".5"/>
+ <use href="#cloudbank" transform="translate(-200 605) scale(1.4)" opacity=".7"/>
+ <path d="M0 761Q209 751 323 711L397 683Q438 679 460 654Q552 628 620 640Q761 511 907 660L1193 613 1322 630 1500 517V900H0Z" fill="#9dc6b4" opacity=".62"/>
+ <path d="M0 779Q393 751 537 681Q642 620 734 661L1314 619 1500 597V900H0Z" fill="#82b3a7" opacity=".66"/>
+ <path d="M0 778H1500V900H0Z" fill="url(#sea)"/>
+ <path d="M31 818h128m67 30h133m81 29h100m-108-64h90m-160-17h30m-191-8h33m1 69h76m-161 28h65" stroke="#fff8d2" opacity=".64" stroke-width="2"/>
+ <g transform="translate(433 774)"><path d="M0 36H60L49 43H10Z" fill="#648b81"/><path d="M28-20V33H2ZM33-6V33H51Z" fill="#fffaea"/></g>
+ <path d="M491 103q13-3 19 9 5-12 18-14m-80 39q13-3 17 6 7-8 16-9m67-63q10-2 14 6 5-10 15-9" fill="none" stroke="#326459" stroke-width="2" stroke-linecap="round"/>
+</svg>
+<div class="brand">
+ <svg viewBox="0 0 62 68" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+ <path d="M31 2C20 2 16 10 9 12V50L31 65 53 50V12C46 10 42 2 31 2ZM31 7Q22 9 14 15V48L31 59 48 48V15Q39 9 31 7Z"/>
+ <path d="M31 53V20M31 28Q18 30 19 40M31 28Q44 30 43 40M31 28Q23 19 17 29M31 28Q39 19 45 29M24 16Q31 17 31 28Q31 17 38 16M19 44H43M24 49H38"/>
+ </svg>
+ <div><b>Hôtel Belrose</b><small>Côte d’Azur</small></div>
+</div>
+<section class="details">
+ <div id="description" aria-live="polite" aria-atomic="true">
+ <div class="summary"><div class="eyebrow"></div><h1></h1><p id="copy"></p></div>
+ <div class="facts">
+  <div class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="9" cy="8" r="3.6"/><path d="M2 20a7 7 0 0 1 14 0M15 5a3.5 3.5 0 0 1 0 7m2 2q5 1 5 6"/></svg><span id="capacity"></span></div>
+  <div class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M7 2v5m10-5v5M3 10h18m-13 5h3m2 0h3"/></svg><span id="rate"></span></div>
+ </div>
+ </div>
+ <button class="primary" id="book">Check availability <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 12H21M14 5l7 7-7 7"/></svg></button>
+</section>
+<div class="hint"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="6" width="15" height="19" rx="1"/><path d="M9.5 6v19M22 9V3m-3 3 3-3 3 3m-3 13v6m-3-3 3 3 3-3"/></svg>Choose a floor to ride the lift</div>
+<div class="building" role="group" aria-label="Choose a floor">
+<svg class="hotel" viewBox="0 0 860 860" aria-hidden="true">
+<defs>
+ <linearGradient id="gold"><stop stop-color="#a55c2b"/><stop offset=".2" stop-color="#edba67"/><stop offset=".38" stop-color="#ffedaf"/><stop offset=".55" stop-color="#e1a250"/><stop offset=".75" stop-color="#ffce79"/><stop offset="1" stop-color="#a76931"/></linearGradient>
+ <linearGradient id="stone"><stop stop-color="#e78472"/><stop offset=".17" stop-color="#fab497"/><stop offset=".61" stop-color="#ffd2a9"/><stop offset=".85" stop-color="#f59a82"/><stop offset="1" stop-color="#d76e66"/></linearGradient>
+ <linearGradient id="facade" x2="0" y2="1"><stop stop-color="#ffdaa9"/><stop offset=".33" stop-color="#ffa187"/><stop offset=".4" stop-color="#ffb690"/><stop offset="1" stop-color="#ed8c78"/></linearGradient>
+ <linearGradient id="shade" x2="0" y2="1"><stop stop-color="#4c1331" stop-opacity=".36"/><stop offset=".3" stop-color="#562441" stop-opacity=".05"/><stop offset=".65" stop-color="#ffbc7c" stop-opacity=".12"/><stop offset="1" stop-color="#62243d" stop-opacity=".25"/></linearGradient>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#79cad0"/><stop offset=".68" stop-color="#fff8c7"/><stop offset=".69" stop-color="#7cb7b8"/><stop offset="1" stop-color="#419599"/></linearGradient>
+ <linearGradient id="linen" x2="0" y2="1"><stop stop-color="#fff7df"/><stop offset=".55" stop-color="#ffead7"/><stop offset="1" stop-color="#d9a78b"/></linearGradient>
+ <radialGradient id="light"><stop stop-color="#fff6b2" stop-opacity=".82"/><stop offset="1" stop-color="#ffc548" stop-opacity="0"/></radialGradient>
+ <pattern id="wall" width="26" height="25" patternUnits="userSpaceOnUse"><path d="M13 21Q10 14 3 11 11 12 13 17 12 10 13 3 14 10 13 17 15 12 23 11 16 14 13 21" fill="#ffe8ac" opacity=".32"/></pattern>
+ <clipPath id="liftbox"><rect x="547" y="36" width="91" height="112" rx="1"/></clipPath>
+ <clipPath id="arch"><path d="M0 116V33a33 33 0 0 1 66 0v83Z"/></clipPath>
+ <filter id="shadow" x="-20%" y="-15%" width="145%" height="145%"><feDropShadow dx="8" dy="10" stdDeviation="7" flood-color="#80413c" flood-opacity=".24"/></filter>
+</defs>
+<g id="house"></g>
+<g id="lift" class="open"></g>
+<g id="foreground"></g>
+</svg>
+</div>
+<svg class="grain" aria-hidden="true"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3"/></filter><rect width="100%" height="100%" filter="url(#noise)"/></svg>
+</main>
+<dialog aria-labelledby="dialog-title">
+<button class="close" aria-label="Close">×</button>
+<h2 id="dialog-title"></h2>
+<form>
+<label>Arrival date<input type="date" id="arrival" required></label>
+<label id="nightsLabel">Nights<input type="number" min="1" max="14" value="2" id="nights" required></label>
+<button class="primary">Check dates</button>
+<p id="quote" aria-live="polite"></p>
+<small class="note">Demo availability and rates. No booking will be made.</small>
+</form>
+</dialog>
+<script>
+const q = (s) => document.querySelector(s)
+const floors = [
+  {
+    key: 'R',
+    name: 'Rooftop|Lido',
+    level: 'Roof terrace',
+    wall: '#89c9be',
+    accent: '#ed694d',
+    price: 45,
+    people: 1,
+    description:
+      'Float above the promenade. Your day pass includes a striped lounger, fresh towels and lemon sorbet.',
+  },
+  {
+    key: '3',
+    name: 'The Soleil|Suite',
+    level: 'Third floor',
+    wall: '#e4ba62',
+    accent: '#c26048',
+    price: 420,
+    people: 3,
+    description:
+      'A sunlit salon and a king bed beneath the eaves. Throw open the shutters for a view of the bay.',
+  },
+  {
+    key: '2',
+    name: 'The Coral|Suite',
+    level: 'Second floor',
+    wall: '#eb9e90',
+    accent: '#ae4050',
+    price: 310,
+    people: 2,
+    description:
+      'Wake to the sound of the sea. A king bed, blush silk curtains and a little balcony for breakfast.',
+  },
+  {
+    key: '1',
+    name: 'The Palm|Suite',
+    level: 'First floor',
+    wall: '#83bc9e',
+    accent: '#246559',
+    price: 270,
+    people: 2,
+    description:
+      'A quiet retreat with twin beds, a reading chair and tall windows overlooking the palm garden.',
+  },
+  {
+    key: 'G',
+    name: 'Club|Velours',
+    level: 'Ground floor',
+    wall: '#5b3a4e',
+    accent: '#a73545',
+    price: 25,
+    people: 1,
+    description:
+      'Live jazz from eight each evening. Take a seat at the brass bar for a French 75 and a late set.',
+  },
+]
+const rep = (n, fn) => Array.from({ length: n }, (_, i) => fn(i)).join('')
+const rect = (x, y, w, h, c, r = 0, o = 1) =>
+  `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" rx="${r}" opacity="${o}"/>`
+const path = (d, c, stroke = 'none', w = 1) =>
+  `<path d="${d}" fill="${c}" stroke="${stroke}" stroke-width="${w}"/>`
+const line = (d, c, w = 1) => path(d, 'none', c, w)
+const oval = (x, y, rx, ry, c, o = 1) =>
+  `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${c}" opacity="${o}"/>`
+const group = (x, y, s, content, rotation = 0) =>
+  `<g transform="translate(${x} ${y}) rotate(${rotation}) scale(${s})">${content}</g>`
+const gold = 'url(#gold)',
+  blush = 'url(#stone)',
+  linen = 'url(#linen)',
+  shade = 'url(#shade)',
+  dark = '#71363b',
+  cream = '#fff2bd',
+  brass = '#c08b4a'
+const palm = (x, y, scale = 1, mirror = 1) =>
+  group(
+    x,
+    y,
+    scale,
+    `<g transform="scale(${mirror} 1)">` +
+      path('M-7 0Q6-58-14-112L-6-111Q11-54 6 0Z', '#825638') +
+      rep(9, (i) =>
+        line(`M${-6 + (i < 5 ? i : 5) - (i > 6 ? (i - 6) * 3 : 0)} ${-12 * i}l10-5`, '#ba8352', 2),
+      ) +
+      group(
+        -10,
+        -110,
+        1,
+        [-76, -53, -29, -4, 25, 55, 83, 113, -110]
+          .map((a, i) =>
+            group(
+              0,
+              0,
+              0.74 + (i % 3) * 0.1,
+              path(
+                'M0 3Q1-39 20-59L23-52 25-67Q62-100 109-68L91-68 95-61 76-65 75-56 56-55 53-45 43-45 36-32 32-38 24-19 17-26Z',
+                ['#14594a', '#286950', '#48855b', '#80a663'][i % 4],
+              ) + line('M1 1Q31-73 89-71', '#b2bb63', 1.1),
+              a,
+            ),
+          )
+          .join(''),
+      ) +
+      '</g>',
+  )
+function plant(x, y, s) {
+  return group(
+    x,
+    y,
+    s,
+    oval(0, 1, 25, 3, '#462934', 0.3) +
+      rep(8, (i) =>
+        group(
+          0,
+          -19,
+          1,
+          path('M0 0Q-15-9 0-44Q12-19 0 0', ['#1e6756', '#468358', '#8da859'][i % 3]),
+          i * 19 - 66,
+        ),
+      ) +
+      path('M-14-20H14L10 0H-10Z', blush) +
+      rect(-16, -25, 32, 6, cream, 1),
+  )
+}
+function windowView(x, curtain, palmView) {
+  return group(
+    x,
+    14,
+    1,
+    path('M-5 114V33a38 38 0 0 1 76 0v81Z', cream) +
+      '<g clip-path="url(#arch)">' +
+      rect(0, 0, 66, 114, 'url(#sky)') +
+      path('M41 77V56L29 77Z', cream) +
+      path('M43 78V64L52 78Z', cream) +
+      (palmView ? palm(19, 151, 0.65, -1) : '') +
+      line('M33 0V116M0 34H66M0 87H66M0 81H66', cream, 3) +
+      path('M0 0H25Q22 51 6 63L17 116H0ZM66 0H41Q44 51 60 63L49 116H66Z', curtain) +
+      line('M13 0Q16 35 4 61L11 116M53 0Q50 35 62 61L55 116', '#ffdf9266', 2) +
+      '</g>' +
+      rect(-7, 107, 80, 6, cream, 2),
+  )
+}
+function light(x, y, s = 1) {
+  return group(
+    x,
+    y,
+    s,
+    oval(0, 0, 35, 38, 'url(#light)') +
+      rect(-2, 1, 4, 28, gold) +
+      rect(-10, 26, 20, 3, gold, 1) +
+      path('M-14 7-9-10H9L14 7Z', '#fff2af') +
+      rect(-14, 6, 28, 2, brass),
+  )
+}
+function sofa(x, y, s, color) {
+  return group(
+    x,
+    y,
+    s,
+    oval(0, 0, 62, 5, '#492536', 0.29) +
+      rect(-45, -15, 6, 15, dark) +
+      rect(39, -15, 6, 15, dark) +
+      rect(-46, -58, 92, 49, color, 18) +
+      rect(-46, -58, 92, 49, shade, 18) +
+      rep(2, (i) => rect(-39 + i * 40, -48, 38, 28, color, 7) + rect(-39 + i * 40, -48, 38, 28, shade, 7)) +
+      rect(-45, -25, 90, 18, color, 8) +
+      rect(-50, -15, 100, 10, dark, 4) +
+      rep(
+        2,
+        (i) => rect(-54 + i * 91, -36, 17, 32, color, 7) + oval(-45 + i * 91, -32, 8, 4, '#ffd9a5', 0.45),
+      ) +
+      group(-24, -32, 1, rect(-12, -12, 23, 23, '#ffe9aa', 4) + oval(0, 0, 2, 2, brass), 18),
+  )
+}
+function bed(x, y, s, w, color) {
+  return group(
+    x,
+    y,
+    s,
+    oval(0, 0, w * 0.64, 6, '#542837', 0.32) +
+      rect(-w / 2, -71, w, 62, dark, 23) +
+      rect(-w / 2 + 4, -67, w - 8, 55, brass, 22) +
+      rect(-w / 2 + 7, -64, w - 14, 54, color, 21) +
+      rep(7, (i) => rect(-w / 2 + 18 + (i * (w - 36)) / 6, -59, 2, 31, '#ffdaa7', 1, 0.4)) +
+      rect(-w / 2, -16, w, 14, dark, 2) +
+      rect(-w / 2 - 6, -37, w + 12, 26, linen, 7) +
+      rep(2, (i) =>
+        group(-w / 4 + (i * w) / 2, -37, 1, rect(-w * 0.224, -11, w * 0.46, 25, linen, 6), i ? 5 : -5),
+      ) +
+      rect(-w / 2 - 9, -32, w + 18, 21, linen, 7) +
+      rect(-w / 2 - 2, -21, w + 4, 17, color, 2) +
+      rect(-w / 2 - 2, -18, w + 4, 2, '#f9c378') +
+      rep(2, (i) => rect(-w / 2 + i * (w - 6), -12, 7, 12, gold)),
+  )
+}
+const table = (x, y) =>
+  group(
+    x,
+    y,
+    1,
+    rect(-13, -31, 26, 30, dark, 2) +
+      rect(-17, -34, 34, 5, gold, 1) +
+      rect(-11, -27, 22, 9, blush, 2) +
+      oval(0, -22, 2, 2, cream) +
+      light(0, -58, 0.8),
+  )
+function artwork(x, y, c) {
+  return group(
+    x,
+    y,
+    1,
+    rect(-27, -28, 54, 57, gold) +
+      rect(-23, -24, 46, 49, '#ffefbb') +
+      oval(7, -8, 9, 9, '#e5705e') +
+      path('M-21 19V4Q-8-17 21 15V19Z', c) +
+      path('M-21 20Q5-5 21 2V20Z', '#537975'),
+  )
+}
+function bar() {
+  return (
+    rep(
+      3,
+      (i) =>
+        rect(157, 36 + i * 21, 210, 4, gold) +
+        rep(12, (j) =>
+          group(
+            165 + j * 17,
+            35 + i * 21,
+            0.9,
+            rect(-2, -18, 4, 6, brass) +
+              rect(-5, -14, 10, 14, ['#cc6d4d', '#5ba99b', '#c48f48', '#cee8b1'][(j + i) % 4], 3) +
+              rect(-4, -10, 8, 5, cream, 1),
+          ),
+        ),
+    ) +
+    rect(139, 83, 247, 43, dark) +
+    rect(141, 87, 243, 36, '#a95949') +
+    rep(25, (i) => rect(145 + i * 9.6, 88, 2, 34, brass)) +
+    rect(135, 79, 255, 7, gold, 2) +
+    rep(5, (i) =>
+      group(
+        163 + i * 50,
+        130,
+        1,
+        oval(0, 0, 12, 4, gold) + rect(-2, -28, 4, 28, gold) + oval(0, -28, 15, 7, '#d45853'),
+      ),
+    ) +
+    rep(3, (i) =>
+      group(
+        173 + i * 90,
+        0,
+        1,
+        rect(-1, 0, 2, 20, brass) + oval(0, 23, 36, 36, 'url(#light)') + oval(0, 23, 9, 9, cream),
+      ),
+    ) +
+    sofa(92, 130, 0.83, '#96304b') +
+    sofa(430, 130, 0.83, '#96304b') +
+    light(40, 82, 1.45) +
+    light(486, 82, 1.45)
+  )
+}
+function parasol(x, y, color) {
+  return group(
+    x,
+    y,
+    1,
+    rect(-2, -6, 4, 95, brass) +
+      oval(0, 89, 15, 3, dark) +
+      path('M-65 0Q0-75 65 0Z', cream) +
+      path('M-65 0Q-39-34 0-38Q-24-29-39 0ZM65 0Q39-34 0-38Q24-29 39 0ZM-13 0 0-38 13 0Z', color) +
+      rep(5, (i) => path(`M${-65 + i * 26} 0h26q-13 20-26 0`, i % 2 ? cream : color)) +
+      oval(0, -40, 3, 4, brass),
+  )
+}
+function roof() {
+  return (
+    rect(31, 111, 480, 31, '#63bcb1') +
+    rect(39, 117, 472, 23, '#91ded0') +
+    rect(61, 124, 395, 8, '#4ab5b0', 4) +
+    rep(18, (i) => rect(31 + i * 28, 64, 3, 48, '#fff0bc')) +
+    rect(26, 61, 489, 5, cream) +
+    parasol(146, 25, '#ee5f51') +
+    parasol(365, 25, '#ee5f51') +
+    rep(2, (i) =>
+      group(
+        95 + i * 224,
+        108,
+        1,
+        line('M5 0L28-23H83L99 0M15-17L0-52M8-19H88', '#ac6942', 4) +
+          path('M-5-49H14L29-20H9Z', '#ffefe0') +
+          rect(10, -26, 82, 8, linen, 3) +
+          rect(47, -25, 26, 16, '#ef725b', 1),
+      ),
+    ) +
+    plant(45, 113, 1) +
+    plant(466, 113, 1.2) +
+    line('M246 135V95a7 7 0 0 1 14 0V110M273 135V95a7 7 0 0 1 14 0V110M247 113H273M247 125H273', cream, 4)
+  )
+}
+function room(f, i) {
+  const front =
+    i === 0
+      ? roof()
+      : rect(15, 0, 487, 128, f.wall) +
+        rect(15, 0, 487, 128, 'url(#wall)') +
+        rect(15, 0, 487, 128, shade) +
+        rect(15, 117, 487, 7, cream) +
+        rect(15, 124, 487, 17, '#a76252') +
+        rep(15, (j) => rect(17 + j * 32, 124, 1, 17, '#f0ac77')) +
+        (i === 4
+          ? bar()
+          : windowView(52, f.accent, i === 3) +
+            windowView(402, f.accent, i === 3) +
+            artwork(259, 37, f.accent) +
+            oval(260, 130, 177, 10, '#693235', 0.32) +
+            oval(260, 129, 160, 8, '#ffe3a6') +
+            (i === 3
+              ? bed(194, 133, 0.91, 97, f.accent) + bed(326, 133, 0.91, 97, f.accent) + table(260, 131)
+              : bed(259, 133, 0.97, 145, f.accent) + table(162, 129) + table(356, 129)) +
+            (i === 1
+              ? sofa(79, 130, 0.92, '#1e796e') + plant(440, 133, 1.4)
+              : plant(72, 134, 1.25) + sofa(440, 135, 0.78, f.accent))) +
+        rect(12, 0, 18, 138, blush) +
+        rect(489, 0, 18, 138, blush) +
+        rect(15, 0, 488, 5, cream)
+  return group(
+    0,
+    60 + i * 151,
+    1,
+    front +
+      rect(510, 0, 163, 144, 'url(#facade)') +
+      rect(524, 0, 137, 144, '#d87969') +
+      rect(533, 8, 119, 137, blush) +
+      rect(542, 30, 101, 115, '#843d36') +
+      rect(547, 36, 91, 108, '#442a30') +
+      rect(552, 37, 40, 109, '#8d5542') +
+      rect(594, 37, 40, 109, '#8d5542') +
+      rect(552, 37, 82, 108, shade) +
+      line('M563 43V135M624 43V135M585 43V135M601 43V135', '#c38958', 2) +
+      rect(574, 10, 37, 17, dark, 6) +
+      `<text x="592" y="23" fill="#fff7cb" font-size="13" text-anchor="middle" font-family="Georgia">${f.key}</text>` +
+      rect(505, 0, 19, 144, blush) +
+      rect(663, 0, 17, 144, blush) +
+      rect(11, 139, 672, 15, 'url(#facade)') +
+      rect(5, 137, 685, 6, cream, 1) +
+      rect(9, 143, 676, 3, brass) +
+      rect(10, 151, 674, 3, dark, 0, 0.23),
+  )
+}
+q('#house').innerHTML =
+  '<g filter="url(#shadow)">' +
+  palm(128, 728, 1.57, -1) +
+  palm(626, 621, 1.72) +
+  rect(518, 26, 153, 34, blush) +
+  rect(541, 7, 107, 32, 'url(#facade)') +
+  rect(531, 16, 127, 6, cream) +
+  rect(504, 53, 179, 10, cream) +
+  rep(7, (i) => rect(549 + i * 14, 30, 6, 20, gold, 2)) +
+  floors.map(room).join('') +
+  rect(4, 815, 690, 19, blush) +
+  rect(-5, 823, 708, 13, cream) +
+  rect(-14, 834, 726, 14, blush) +
+  rect(-25, 844, 748, 17, cream) +
+  rect(710, 73, 112, 706, gold, 56) +
+  rect(716, 80, 100, 692, '#804729', 50) +
+  rect(719, 83, 94, 686, '#dd9f58', 47) +
+  rect(721, 86, 90, 680, '#b87545', 45) +
+  rep(4, (i) => group(766, 206 + i * 151, 1, path('M0-12Q1-1 10 0Q1 1 0 12Q-1 1-10 0Q-1-1 0-12', cream))) +
+  '</g>'
+q('#lift').innerHTML =
+  rect(541, 29, 102, 108, gold) +
+  '<g clip-path="url(#liftbox)">' +
+  rect(547, 36, 91, 114, '#f3b773') +
+  rect(555, 42, 75, 89, dark) +
+  rect(561, 47, 63, 79, blush) +
+  rect(566, 51, 53, 71, '#426656') +
+  oval(592, 66, 25, 25, 'url(#light)') +
+  oval(592, 56, 11, 5, cream) +
+  rect(547, 96, 91, 4, gold) +
+  rect(548, 127, 90, 10, gold) +
+  '<g class="door l">' +
+  rect(545, 36, 48, 107, gold) +
+  rect(551, 36, 34, 103, '#c58c47') +
+  '</g>' +
+  '<g class="door r">' +
+  rect(593, 36, 48, 107, gold) +
+  rect(601, 36, 34, 103, '#c58c47') +
+  '</g></g>' +
+  oval(592, 18, 29, 28, 'url(#light)') +
+  rect(573, 9, 39, 17, cream, 7) +
+  '<text id="level" x="592" y="22" fill="#693729" font-size="13" font-weight="bold" text-anchor="middle" font-family="Georgia">2</text>'
+q('#foreground').innerHTML =
+  palm(677, 866, 0.9, -1) +
+  palm(10, 864, 1.07) +
+  plant(29, 860, 1.4) +
+  plant(634, 863, 1.3) +
+  plant(716, 859, 1.15)
+const lift = q('#lift')
+const controls = floors.map((floor, i) => {
+  const btn = document.createElement('button')
+  btn.className = 'floor'
+  btn.setAttribute('aria-label', floor.level + ', ' + floor.name.replace('|', ' '))
+  btn.style.top = (131 + i * 151) / 8.6 + '%'
+  btn.innerHTML = '<span>' + floor.key + '</span>'
+  btn.onclick = () => choose(i)
+  q('.building').append(btn)
+  return btn
+})
+let selected = 2,
+  moveTimer,
+  arriveTimer
+const quiet = matchMedia('(prefers-reduced-motion:reduce)')
+function move(i) {
+  lift.style.transform = 'translateY(' + (60 + i * 151) + 'px)'
+  q('#level').textContent = floors[i].key
+}
+function choose(i, initial = false) {
+  const f = floors[i]
+  selected = i
+  controls.forEach((btn, j) => btn.setAttribute('aria-pressed', i === j))
+  clearTimeout(moveTimer)
+  clearTimeout(arriveTimer)
+  if (initial || quiet.matches) {
+    move(i)
+    lift.classList.add('open')
+  } else {
+    lift.classList.remove('open')
+    moveTimer = setTimeout(() => move(i), 290)
+    arriveTimer = setTimeout(() => lift.classList.add('open'), 995)
+    q('#description').animate(
+      [
+        { opacity: 0.35, transform: 'translateY(7px)' },
+        { opacity: 1, transform: 'none' },
+      ],
+      { duration: 380, easing: 'ease-out' },
+    )
+  }
+  q('.eyebrow').textContent = f.level
+  q('h1').innerHTML = f.name.replace('|', ' <br>')
+  q('#copy').textContent = f.description
+  q('#capacity').textContent = f.people + (f.people === 1 ? ' guest' : ' guests')
+  q('#rate').textContent = '€' + f.price + (i === 0 ? ' per day' : i === 4 ? ' per seat' : ' per night')
+}
+lift.style.transition = 'none'
+choose(selected, true)
+requestAnimationFrame(() => requestAnimationFrame(() => (lift.style.transition = '')))
+const dialog = q('dialog'),
+  arrival = q('#arrival'),
+  nights = q('#nights')
+const localDate = new Date()
+localDate.setMinutes(localDate.getMinutes() - localDate.getTimezoneOffset())
+arrival.min = localDate.toISOString().slice(0, 10)
+arrival.value = arrival.min
+q('#book').onclick = () => {
+  q('h2').textContent = floors[selected].name.replace('|', ' ')
+  nights.disabled = q('#nightsLabel').hidden = selected === 0 || selected === 4
+  q('#quote').textContent = ''
+  dialog.showModal()
+}
+q('.close').onclick = () => dialog.close()
+q('form').oninput = () => (q('#quote').textContent = '')
+q('form').onsubmit = (e) => {
+  e.preventDefault()
+  const length = nights.disabled ? 1 : Number(nights.value)
+  const day = arrival.valueAsNumber / 86400000
+  const unavailable = Array.from({ length }, (_, i) => day + i).some((d) => (d + selected * 5) % 17 === 0)
+  q('#quote').textContent = unavailable
+    ? 'Fully booked for the selected dates. Try another arrival.'
+    : 'Available for €' + (length * floors[selected].price).toLocaleString('en-US') + ' total.'
+}
+</script>
+</body>
+</html>

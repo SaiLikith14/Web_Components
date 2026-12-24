@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbit Maker hero for Perihelion</title>
+<meta name="description" content="A living astronomy poster. Change the mass of a banded planet and watch three moons tighten, stretch, escape or crash.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · hero · custom · component scope · signature: a geometric banded planet with a mass dial on its rim, and three moons whose dotted orbits are really integrated */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R4 V5 · weakest: R, orbits crop on a phone; the planet is scaled so the inner two orbits stay whole */
+:root {
+  --om-navy: oklch(23% 0.065 265);
+  --om-navy-deep: oklch(16.5% 0.05 268);
+  --om-navy-lit: oklch(31% 0.075 262);
+  --om-bone: oklch(94% 0.028 88);
+  --om-bone-dim: oklch(82% 0.03 88);
+  --om-vermilion: oklch(64% 0.205 33);
+  --om-vermilion-lit: oklch(70% 0.19 36);
+  --om-ochre: oklch(78% 0.145 76);
+  --om-blue: oklch(83% 0.065 228);
+  --om-font: "Josefin Sans", "Century Gothic", Futura, "Trebuchet MS", sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body { background: var(--om-navy); color: var(--om-bone); font-family: var(--om-font); -webkit-font-smoothing: antialiased; }
+
+.om {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-height: 100svh;
+  overflow: clip;
+  background: var(--om-navy);
+  color: var(--om-bone);
+  font-family: var(--om-font);
+  font-size: 1.0625rem;
+  line-height: 1.4;
+}
+.om *, .om *::before, .om *::after { box-sizing: border-box; }
+.om :where(h1, p, fieldset, legend) { margin: 0; padding: 0; border: 0; min-width: 0; }
+.om :where(h1) { text-wrap: balance; }
+.om [hidden] { display: none; }
+.om :focus-visible { outline: 3px solid var(--om-ochre); outline-offset: 3px; }
+
+.om-sky { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; touch-action: pan-y; }
+.om-sky.is-grab { cursor: grab; }
+.om-sky.is-held { cursor: grabbing; }
+
+.om-top, .om-body { width: min(100%, 1640px); margin-inline: auto; padding-inline: clamp(20px, 4.4vw, 72px); pointer-events: none; }
+.om-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 24px; }
+.om-brand { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font-size: 1.375rem; font-weight: 700; letter-spacing: -0.02em; }
+.om-brand svg { width: 34px; height: 34px; margin-top: -4px; }
+.om-c-bone { fill: var(--om-bone); } .om-c-ver { fill: var(--om-vermilion); } .om-c-och { fill: var(--om-ochre); }
+
+.om-body { display: grid; grid-template-columns: minmax(0, 372px) minmax(0, 1fr); grid-template-rows: auto 1fr auto; padding-block: clamp(16px, 5svh, 56px) 32px; }
+.om-body > * { grid-column: 1; }
+.om-title {
+  font-size: clamp(5rem, min(10.6vw, 18svh), 10.5rem);
+  font-weight: 700;
+  line-height: 0.84;
+  letter-spacing: -0.05em;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+.om-title span { display: block; white-space: nowrap; }
+.om-lede { max-width: 26ch; margin-top: 8px; font-size: 1.1875rem; }
+.om-space { grid-column: 2; grid-row: 1 / -1; min-height: 320px; }
+
+.om-panel { display: grid; gap: 16px; pointer-events: auto; }
+.om-count { font-size: 1.1875rem; font-weight: 600; line-height: 1.25; min-height: 2.5em; display: flex; align-items: flex-end; }
+.om-mass { display: grid; grid-template-columns: 1fr auto; align-items: baseline; }
+.om-mass label { font-weight: 600; }
+.om-mass output { font-size: 1.375rem; font-weight: 700; }
+.om-range { grid-column: 1 / -1; -webkit-appearance: none; appearance: none; width: 100%; height: 44px; margin: 0; background: transparent; cursor: pointer; }
+.om-range::-webkit-slider-runnable-track { height: 4px; background: var(--om-bone); }
+.om-range::-moz-range-track { height: 4px; background: var(--om-bone); }
+.om-range::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -12px; border: 4px solid var(--om-navy); border-radius: 50%; background: var(--om-vermilion); box-shadow: 0 0 0 2px var(--om-bone); }
+.om-range::-moz-range-thumb { width: 20px; height: 20px; border: 4px solid var(--om-navy); border-radius: 50%; background: var(--om-vermilion); box-shadow: 0 0 0 2px var(--om-bone); }
+
+.om-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.om-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 4px 16px 0;
+  border: 2px solid var(--om-bone);
+  border-radius: 0;
+  background: var(--om-navy-deep);
+  color: var(--om-bone);
+  font: 600 1.0625rem/1 var(--om-font);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.om-btn:hover { background: var(--om-bone); color: var(--om-navy-deep); }
+.om-btn:active { transform: translateY(1px); }
+.om-seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.om-seg .om-btn + .om-btn { margin-left: -2px; }
+.om-seg .om-btn[aria-pressed="true"] { background: var(--om-bone); color: var(--om-navy-deep); }
+.om-seg .om-btn:focus-visible { position: relative; z-index: 1; }
+.om-save { min-height: 56px; padding-inline: 28px; border-color: var(--om-vermilion); background: var(--om-vermilion); color: var(--om-navy-deep); font-size: 1.1875rem; font-weight: 700; pointer-events: auto; }
+.om-save:hover { border-color: var(--om-bone); }
+.om:not([data-js]) .om-panel { display: none; }
+
+@media (max-width: 1023px) {
+  .om { grid-template-rows: auto auto; }
+  .om-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; padding-block: 12px 32px; }
+  .om-title { font-size: min(18.5vw, 9rem); }
+  .om-title span { display: inline; }
+  .om-lede { max-width: none; }
+  .om-space { grid-column: 1; grid-row: auto; min-height: 0; height: min(94vw, 40svh); }
+  .om-panel { max-width: 560px; }
+}
+@media (max-width: 599px) {
+  .om { font-size: 1rem; }
+  .om-top { padding-top: 12px; }
+  .om-title { font-size: 19vw; }
+  .om-lede { font-size: 1.0625rem; margin-top: 4px; }
+  .om-panel { gap: 12px; }
+  .om-count { min-height: 1.25em; font-size: 1.0625rem; }
+  .om-mass { margin-bottom: -8px; }
+  .om-row .om-btn { flex: 1 1 0; padding-inline: 8px; }
+  .om-save { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .om-btn:active { transform: none; }
+}
+</style>
+</head>
+<body>
+<main>
+<section class="om" aria-labelledby="om-title">
+  <canvas class="om-sky" data-om-sky role="img" aria-label="A large banded planet with three small moons on dotted orbits. A mass dial runs along the top of the planet."></canvas>
+
+  <div class="om-top">
+    <span class="om-brand">
+      <svg viewBox="0 0 34 34" aria-hidden="true"><path class="om-c-bone" d="M17 1a16 16 0 0 1 0 32Z"/><path class="om-c-ver" d="M17 7a10 10 0 0 0 0 20Z"/><circle class="om-c-och" cx="4.5" cy="6" r="3.5"/></svg>
+      Perihelion
+    </span>
+  </div>
+
+  <div class="om-body">
+    <div>
+      <h1 class="om-title" id="om-title"><span>Hold the</span> <span>moons.</span></h1>
+      <p class="om-lede">Turn the dial, or drag a moon and let go.</p>
+    </div>
+    <div class="om-space" data-om-space></div>
+    <div class="om-panel" style="align-self: end">
+      <p class="om-count" role="status" aria-live="polite" data-om-count>Three moons are in orbit.</p>
+      <div class="om-mass">
+        <label for="om-mass">Planet mass</label>
+        <output for="om-mass" data-om-out>1.00</output>
+        <input class="om-range" id="om-mass" type="range" min="0.4" max="2.5" step="0.01" value="1">
+      </div>
+      <div class="om-seg" role="group" aria-label="Mass presets">
+        <button class="om-btn" type="button" data-om-preset="0.8">Light</button>
+        <button class="om-btn" type="button" data-om-preset="1" aria-pressed="true">Balanced</button>
+        <button class="om-btn" type="button" data-om-preset="1.4">Heavy</button>
+      </div>
+      <div class="om-row">
+        <button class="om-btn" type="button" data-om-toss>Toss a moon</button>
+        <button class="om-btn" type="button" data-om-pause>Pause</button>
+        <button class="om-btn" type="button" data-om-reset>Reset</button>
+      </div>
+      <button class="om-btn om-save" type="button" data-om-save data-primary>Save as poster</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<script>
+(() => {
+  // Printing inks for the canvas. The interface uses the tokens above.
+  const ART = {
+    navy: '#101b40', deep: '#0a1230', lit: '#1a2a5c', lit2: '#152350', bone: '#f3ead6', vermilion: '#ec4d2b', red: '#b5301c',
+    ochre: '#e9ab43', blue: '#a9cfe4', slate: '#5b7fa6', night: [8, 14, 40], face: '"Josefin Sans", "Century Gothic", sans-serif',
+  };
+  const root = document.querySelector('.om');
+  if (!root) return;
+  root.setAttribute('data-js', '');
+  const $ = (s) => root.querySelector(s);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const sky = $('[data-om-sky]'), space = $('[data-om-space]'), range = $('#om-mass'), out = $('[data-om-out]'), count = $('[data-om-count]');
+  const TAU = Math.PI * 2, D = Math.PI / 180;
+  const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+  const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+  const rng = (s) => () => { s |= 0; s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const canvas = (w, h) => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; };
+
+  // ---------- physics, in planet radii and seconds ----------
+  const GM = 2.72, ROLL = -0.33, RMAX = 7.5;
+  const START = [
+    { r: 1.5, a: 2.55, e: 1.0, s: 0.33, roll: ROLL, size: 0.092, ink: 'bone' },
+    { r: 1.88, a: 0.35, e: 0.985, s: 0.29, roll: ROLL - 0.05, size: 0.07, ink: 'blue' },
+    { r: 2.18, a: 4.35, e: 1.02, s: 0.36, roll: ROLL + 0.04, size: 0.112, ink: 'ochre' },
+  ];
+  let mass = 1, moons = [], hits = [], spin = 0, clock = 0, paused = false;
+  const launch = (o, k) => { const v = Math.sqrt(GM / o.r) * k; return { ...o, x: Math.cos(o.a) * o.r, y: Math.sin(o.a) * o.r, vx: -Math.sin(o.a) * v, vy: Math.cos(o.a) * v, state: 'orbit', trail: [] }; };
+  const reset = () => { moons = START.map((o) => launch(o, o.e)); hits = []; };
+  const DT = 1 / 240; let ticks = 0;
+  const kick = (m, dt) => { const r2 = m.x * m.x + m.y * m.y, k = -GM * mass / (r2 * Math.sqrt(r2)) * dt; m.vx += k * m.x; m.vy += k * m.y; };
+  const advance = (seconds) => {
+    for (let n = Math.round(seconds / DT); n > 0; n--) {
+      ticks++;
+      for (const m of moons) {
+        if (m.state === 'crashed' || m.state === 'gone' || m.held) continue;
+        // leapfrog: half kick, drift, half kick
+        kick(m, DT / 2); m.x += m.vx * DT; m.y += m.vy * DT; kick(m, DT / 2);
+        const r = Math.hypot(m.x, m.y);
+        if (r < 1) { m.state = 'crashed'; m.x /= r; m.y /= r; hits.push({ m, x: m.x, y: m.y, s: m.s, roll: m.roll, ink: m.ink, t: clock, size: m.size }); }
+        else if (r > RMAX) m.state = 'gone';
+        if (ticks % 22 === 0) { m.trail.push(m.x, m.y); if (m.trail.length > 230) m.trail.splice(0, 2); }
+      }
+      for (const m of moons) if ((m.state === 'crashed' || m.state === 'gone') && ticks % 22 === 0 && m.trail.length) m.trail.splice(0, 2);
+      clock += DT; spin += DT * 0.11;
+    }
+  };
+  const bound = (m) => m.state === 'orbit' && (m.vx * m.vx + m.vy * m.vy) / 2 - GM * mass / Math.hypot(m.x, m.y) < 0;
+
+  // ---------- projection: every orbit lies in a tilted plane ----------
+  const proj = (o, x, y, V) => { const v = y * o.s, c = Math.cos(o.roll), s = Math.sin(o.roll); return [V.cx + (x * c - v * s) * V.R, V.cy + (x * s + v * c) * V.R]; };
+  const unproj = (o, X, Y, V) => { const dx = (X - V.cx) / V.R, dy = (Y - V.cy) / V.R, c = Math.cos(o.roll), s = Math.sin(o.roll); return [dx * c + dy * s, (-dx * s + dy * c) / o.s]; };
+
+  // ---------- the planet ----------
+  const SI = 0.33, CI = Math.sqrt(1 - SI * SI);
+  const globe = (lat, lon) => { const a = Math.cos(lat), z = a * Math.cos(lon); return [a * Math.sin(lon), -(Math.sin(lat) * CI - z * SI), z * CI + Math.sin(lat) * SI]; };
+  const BANDS = [[-90, 'red'], [-54, 'vermilion'], [-40, 'bone'], [-33, 'ochre'], [-10, 'navy'], [-6, 'bone'], [10, 'vermilion'], [15, 'navy'], [18, 'blue'], [40, 'bone'], [44, 'vermilion'], [60, 'ochre'], [74, 'navy'], [79, 'bone']];
+  const above = (c, deg) => {
+    const lat = deg * D, q = -Math.tan(lat) * SI / CI, full = q <= -1, lim = full ? Math.PI : Math.acos(clamp(q, -1, 1));
+    c.beginPath(); for (let k = 0; k <= 40; k++) { const p = globe(lat, -lim + 2 * lim * k / 40); k ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]); }
+    if (!full) { c.lineTo(2, -0.2); c.lineTo(2, -2); c.lineTo(-2, -2); c.lineTo(-2, -0.2); } c.closePath(); c.fill();
+  };
+  // Draw a flat shape on the sphere: points are [longitude, latitude] in degrees around a centre.
+  const decal = (c, lon, lat, pts, ink) => {
+    const L = ((lon * D + spin) % TAU + TAU) % TAU; const w = L > Math.PI ? L - TAU : L; if (Math.abs(w) > 1.95) return;
+    let seen = 0; c.beginPath(); pts.forEach(([x, y], i) => { const p = globe((lat + y) * D, w + x * D); if (p[2] > 0) seen++; else { const n = Math.hypot(p[0], p[1]); p[0] /= n; p[1] /= n; } i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]); });
+    if (seen) { c.fillStyle = ART[ink]; c.closePath(); c.fill(); }
+  };
+  const disc = (r, a0 = 0, a1 = 360, sx = 1) => { const p = []; const n = Math.max(8, Math.round((a1 - a0) / 15)); for (let k = 0; k <= n; k++) { const a = (a0 + (a1 - a0) * k / n) * D; p.push([Math.cos(a) * r * sx, Math.sin(a) * r]); } return p; };
+  const DECALS = [];
+  for (let k = 0; k < 12; k++) { const l = k * 30; DECALS.push([l, -33, [[-13, 0], [13, 0], [0, 20]], k % 3 === 1 ? 'red' : 'vermilion'], [l + 15, -13, [[-7, 0], [7, 0], [0, -11]], 'bone']); }
+  for (let k = 0; k < 18; k++) { const l = k * 20 + 6; DECALS.push(k % 3 === 2 ? [l, 2, [[-5, -6], [5, -6], [5, 6], [-5, 6]], 'ochre'] : [l, 2, disc(6, k % 2 ? 0 : 180, k % 2 ? 180 : 360), k % 3 ? 'vermilion' : 'navy']); }
+  for (let k = 0; k < 9; k++) { const l = k * 40 + 14; if (k === 7) continue; DECALS.push([l, 29, disc(9.6, 0, 360, 1.14), k % 2 ? 'navy' : 'slate'], [l, 29, disc(9.6, k % 2 ? 90 : 0, k % 2 ? 270 : 180, 1.14), 'bone']); }
+  DECALS.push([294, 27, disc(17, 0, 360, 1.14), 'bone'], [294, 27, disc(13.4, 0, 360, 1.14), 'vermilion'], [294, 27, disc(9, 0, 360, 1.14), 'navy'], [294, 27, disc(4.6, 0, 360, 1.14), 'ochre']);
+  for (let k = 0; k < 36; k++) DECALS.push([k * 10, -47, [[-1.7, -5.5], [1.7, -5.5], [1.7, 5.5], [-1.7, 5.5]], k % 4 ? 'red' : 'ochre']);
+  for (let k = 0; k < 16; k++) DECALS.push([k * 22.5, 52, [[-9, -6], [0, 6], [9, -6]], k % 2 ? 'navy' : 'ochre']);
+  for (let k = 0; k < 10; k++) DECALS.push([k * 36, -66, disc(5.5, 0, 360, 2.1), 'vermilion']);
+
+  // Printed grain: the shading is made of dots, never a smooth blur.
+  const LX = 0.62, LY = -0.6, LZ = 0.5;
+  const stipple = (R, grain, seed) => {
+    const S = Math.ceil(R * 2 + 4), c = canvas(S, S), x = c.getContext('2d'), im = x.createImageData(S, S), d = im.data, r = rng(seed), n = Math.ceil(S / grain) + 1, cell = new Float32Array(n * n);
+    for (let i = 0; i < cell.length; i++) cell[i] = r();
+    for (let j = 0; j < S; j++) for (let i = 0; i < S; i++) {
+      const X = (i - S / 2) / R, Y = (j - S / 2) / R, q = X * X + Y * Y; if (q > 1) continue;
+      const Z = Math.sqrt(1 - q), l = X * LX + Y * LY + Z * LZ, t = cell[Math.floor(j / grain) * n + Math.floor(i / grain)], o = (j * S + i) * 4;
+      const dark = smooth(0.42, -0.36, l) * 1.12 + smooth(0.24, 0, Z) * 0.35, hi = smooth(0.82, 1, l) * 0.5 + (l > 0.35 ? smooth(0.3, 0.02, Z) * 0.55 : 0);
+      if (t < dark) { d[o] = ART.night[0]; d[o + 1] = ART.night[1]; d[o + 2] = ART.night[2]; d[o + 3] = 236; } else if (1 - t < hi) { d[o] = 255; d[o + 1] = 246; d[o + 2] = 224; d[o + 3] = 225; }
+    }
+    x.putImageData(im, 0, 0); return c;
+  };
+  const drawPlanet = (c, V) => {
+    c.save(); c.translate(V.cx, V.cy); c.beginPath(); c.arc(0, 0, V.R, 0, TAU); c.clip();
+    c.save(); c.scale(V.R, V.R); c.rotate(ROLL); BANDS.forEach(([lat, ink], i) => { c.fillStyle = ART[ink]; if (!i) c.fillRect(-1, -1, 2, 2); else above(c, lat); });
+    for (const [lo, la, p, ink] of DECALS) decal(c, lo, la, p, ink);
+    c.restore();
+    for (const h of hits) { const p = proj(h, h.x, h.y, { cx: 0, cy: 0, R: V.R }); if (h.y < 0) continue; c.fillStyle = ART.navy; c.beginPath(); c.arc(p[0], p[1], V.R * h.size * 1.25, 0, TAU); c.fill(); c.fillStyle = ART[h.ink]; c.beginPath(); c.arc(p[0], p[1], V.R * h.size * 0.6, 0, TAU); c.fill(); }
+    c.restore();
+    c.drawImage(V.shade, Math.round(V.cx - V.shade.width / 2), Math.round(V.cy - V.shade.height / 2));
+  };
+
+  // ---------- the sheet behind it ----------
+  const drawSheet = (c, V) => {
+    const { w, h, k } = V, sx = w + 30 * k, sy = -24 * k, far = Math.hypot(w, h) * 1.2; c.fillStyle = ART.navy; c.fillRect(0, 0, w, h);
+    // fan of light from the sun corner
+    for (let i = 0; i < 26; i++) { const a = Math.PI * 0.47 + i * 0.0655, b = a + (i % 3 === 0 ? 0.045 : 0.026); c.fillStyle = i % 3 === 0 ? ART.lit : ART.lit2; c.beginPath(); c.moveTo(sx, sy); c.lineTo(sx + Math.cos(a) * far, sy + Math.sin(a) * far); c.lineTo(sx + Math.cos(b) * far, sy + Math.sin(b) * far); c.fill(); }
+    // the planet's own shadow falls away from the sun
+    const dx = V.cx - sx, dy = V.cy - sy, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L; c.fillStyle = ART.deep; c.beginPath(); c.moveTo(V.cx - uy * V.R, V.cy + ux * V.R); c.lineTo(V.cx - uy * V.R * 0.72 + ux * far, V.cy + ux * V.R * 0.72 + uy * far); c.lineTo(V.cx + uy * V.R * 0.72 + ux * far, V.cy - ux * V.R * 0.72 + uy * far); c.lineTo(V.cx + uy * V.R, V.cy - ux * V.R); c.fill();
+    // the sun
+    const S = Math.min(w, h) * 0.235; const ring = (r, ink) => { c.fillStyle = ART[ink]; c.beginPath(); c.arc(sx, sy, r, 0, TAU); c.fill(); };
+    ring(S * 1.24, 'lit'); ring(S * 1.13, 'navy'); ring(S, 'vermilion'); ring(S * 0.74, 'ochre'); ring(S * 0.46, 'bone');
+    for (let i = 0; i < 40; i++) { const a = i / 40 * TAU, r0 = S * 1.3, r1 = S * (i % 5 ? 1.36 : 1.44); c.strokeStyle = ART.bone; c.lineWidth = 1.5 * k; c.beginPath(); c.moveTo(sx + Math.cos(a) * r0, sy + Math.sin(a) * r0); c.lineTo(sx + Math.cos(a) * r1, sy + Math.sin(a) * r1); c.stroke(); }
+    // small cut-paper stars
+    const r = rng(41); for (let i = 0; i < 64; i++) { const x = r() * w, y = r() * h, s = (1.6 + r() * 3.4) * k, q = r(); if (Math.hypot(x - V.cx, y - V.cy) < V.R * 1.3 || Math.hypot(x - sx, y - sy) < S * 1.6 || (V.clear && V.clear(x, y))) continue; c.fillStyle = q < 0.6 ? ART.bone : q < 0.8 ? ART.blue : ART.ochre; c.globalAlpha = q < 0.75 ? 0.55 : 0.95; c.beginPath(); if (q > 0.88) { c.moveTo(x, y - s * 2.4); c.lineTo(x + s * 0.6, y); c.lineTo(x, y + s * 2.4); c.lineTo(x - s * 0.6, y); c.moveTo(x - s * 2.4, y); c.lineTo(x, y - s * 0.6); c.lineTo(x + s * 2.4, y); c.lineTo(x, y + s * 0.6); } else if (q > 0.78) c.arc(x, y, s, 0, Math.PI); else c.arc(x, y, s * 0.55, 0, TAU); c.fill(); } c.globalAlpha = 1;
+    // measuring grid: cross hairs through the planet and a scale along the bottom
+    c.strokeStyle = ART.blue; c.globalAlpha = 0.34; c.lineWidth = k; c.beginPath(); c.moveTo(V.cx, 0); c.lineTo(V.cx, h); c.moveTo(V.cx - V.R * 1.6, V.cy); c.lineTo(w, V.cy); c.stroke();
+    for (let i = -32; i < 60; i++) { const x = V.cx + i * V.R * 0.05, t = i % 10 === 0 ? 9 : i % 5 === 0 ? 6 : 3; if (Math.abs(i) < 26) continue; c.beginPath(); c.moveTo(x, V.cy - t * k); c.lineTo(x, V.cy + t * k); c.stroke(); } c.globalAlpha = 1;
+    // printed grain over the whole sheet
+    const g = canvas(256, 256), gx = g.getContext('2d'), gi = gx.createImageData(256, 256); for (let i = 0; i < 65536; i++) { const q = r(); if (q < 0.055) { gi.data.set([243, 234, 214, 26 + q * 500], i * 4); } else if (q > 0.86) gi.data.set([4, 8, 26, 82], i * 4); } gx.putImageData(gi, 0, 0); const p = c.createPattern(g, 'repeat'); c.fillStyle = p; c.fillRect(0, 0, w, h);
+    // denser grain toward the far corner
+    c.fillStyle = 'rgba(6,11,34,.9)'; const n = Math.round(w * h / (52 * k * k)); for (let i = 0; i < n; i++) { const x = r() * w, y = r() * h, d = Math.hypot(x - sx, y - sy) / far; if (r() < smooth(0.42, 0.95, d) * 0.62) c.fillRect(x, y, 1.6 * k, 1.6 * k); }
+  };
+
+  // ---------- dial on the rim ----------
+  const A0 = 200 * D, A1 = 340 * D, LO = Math.log(0.4), HI = Math.log(2.5);
+  const toA = (m) => A0 + (A1 - A0) * (Math.log(m) - LO) / (HI - LO), toM = (a) => Math.exp(LO + (HI - LO) * clamp((a - A0) / (A1 - A0), 0, 1));
+  const drawDial = (c, V) => {
+    const { cx, cy, R, k } = V, r = R + 15 * V.d; c.save(); c.translate(cx, cy); c.lineCap = 'butt';
+    c.strokeStyle = ART.bone; c.lineWidth = 2 * V.d; c.beginPath(); c.arc(0, 0, r, A0, A1); c.stroke();
+    for (let i = 0; i <= 70; i++) { const a = A0 + (A1 - A0) * i / 70, l = (i % 10 === 0 ? 15 : i % 5 === 0 ? 10 : 6) * V.d; c.lineWidth = (i % 10 === 0 ? 2.4 : 1.3) * V.d; c.beginPath(); c.moveTo(Math.cos(a) * r, Math.sin(a) * r); c.lineTo(Math.cos(a) * (r + l), Math.sin(a) * (r + l)); c.stroke(); }
+    const a = toA(mass); c.strokeStyle = ART.vermilion; c.lineWidth = 7 * V.d; c.beginPath(); c.arc(0, 0, r, Math.min(a, 270 * D), Math.max(a, 270 * D)); c.stroke();
+    c.save(); c.rotate(a); c.translate(r, 0); const t = V.d;
+    c.fillStyle = ART.deep; c.beginPath(); c.arc(0, 0, 21 * t, 0, TAU); c.fill(); c.fillStyle = ART.bone; c.beginPath(); c.arc(0, 0, 18 * t, 0, TAU); c.fill(); c.fillStyle = ART.vermilion; c.beginPath(); c.arc(0, 0, 18 * t, -Math.PI / 2, Math.PI / 2); c.fill(); c.fillStyle = ART.deep; c.beginPath(); c.moveTo(-10 * t, 0); c.lineTo(1 * t, -6 * t); c.lineTo(1 * t, 6 * t); c.fill(); c.restore();
+    c.fillStyle = ART.bone; c.font = '600 ' + 15 * V.d + 'px ' + ART.face; c.textAlign = 'center'; c.textBaseline = 'middle';
+    for (const [m, s] of [[0.4, '0.4'], [0.63, '0.6'], [1, '1'], [1.58, '1.6'], [2.5, '2.5']]) { const b = toA(m), q = r + 31 * V.d; if (Math.abs(b - a) * r < 34 * V.d) continue; c.fillText(s, Math.cos(b) * q, Math.sin(b) * q); }
+    c.restore();
+  };
+
+  // ---------- moons, trails, measured paths ----------
+  const path = (m) => {
+    // osculating conic from the present position and speed
+    const mu = GM * mass, r = Math.hypot(m.x, m.y), v2 = m.vx * m.vx + m.vy * m.vy, rv = m.x * m.vx + m.y * m.vy, h = m.x * m.vy - m.y * m.vx, ex = ((v2 - mu / r) * m.x - rv * m.vx) / mu, ey = ((v2 - mu / r) * m.y - rv * m.vy) / mu, e = Math.hypot(ex, ey), w = Math.atan2(ey, ex), p = h * h / mu, pts = [];
+    for (let k = 0; k <= 120; k++) { const a = k / 120 * TAU, q = 1 + e * Math.cos(a - w); if (q < 0.02) { pts.push(null); continue; } const l = p / q; pts.push(l > RMAX || l < 1 ? null : [Math.cos(a) * l, Math.sin(a) * l]); } return pts;
+  };
+  const drawPaths = (c, V, front) => {
+    for (const m of moons) {
+      if (m.state === 'orbit' && !m.held) { c.strokeStyle = ART[m.ink]; c.globalAlpha = 0.42; c.lineWidth = V.d; c.beginPath(); let on = false; for (const q of path(m)) { if (!q || (q[1] >= 0) !== front) { on = false; continue; } const s = proj(m, q[0], q[1], V); on ? c.lineTo(s[0], s[1]) : c.moveTo(s[0], s[1]); on = true; } c.stroke(); c.globalAlpha = 1; }
+      const T = m.trail, n = T.length; c.fillStyle = ART[m.ink]; c.beginPath(); for (let i = 0; i < n; i += 2) { if ((T[i + 1] >= 0) !== front) continue; const s = proj(m, T[i], T[i + 1], V), q = V.R * (0.0035 + 0.0135 * (i / n) * (i / n)); c.moveTo(s[0] + q, s[1]); c.arc(s[0], s[1], q, 0, TAU); } c.fill();
+    }
+  };
+  const drawMoons = (c, V, front) => {
+    for (const m of moons) {
+      if (m.state !== 'orbit' || (m.y >= 0) !== front) continue; const [x, y] = proj(m, m.x, m.y, V), r = V.R * m.size, a = Math.atan2(-LY, -LX);
+      c.fillStyle = ART.deep; c.beginPath(); c.arc(x, y, r + 3 * V.d, 0, TAU); c.fill(); c.fillStyle = ART[m.ink]; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill();
+      c.save(); c.beginPath(); c.arc(x, y, r, 0, TAU); c.clip(); c.fillStyle = m.ink === 'bone' ? ART.vermilion : m.ink === 'blue' ? ART.bone : ART.red; c.beginPath(); if (m.ink === 'ochre') c.rect(x - r, y - r * 0.18, r * 2, r * 0.36); else c.arc(x + r * 0.3, y - r * 0.3, r * 0.42, 0, TAU); c.fill(); c.fillStyle = ART.deep; c.beginPath(); c.arc(x, y, r + 1, a - Math.PI / 2, a + Math.PI / 2); c.fill(); c.restore();
+      if (m.held) { c.strokeStyle = ART.bone; c.lineWidth = 2 * V.d; c.setLineDash([5 * V.d, 5 * V.d]); c.beginPath(); c.arc(x, y, r + 11 * V.d, 0, TAU); c.stroke(); c.setLineDash([]); }
+    }
+  };
+  const drawHits = (c, V) => { for (const h of hits) { const t = (clock - h.t) / 0.8; if (t > 1 || t < 0) continue; const [x, y] = proj(h, h.x, h.y, V), q = 1 - Math.pow(1 - t, 3); for (let i = 0; i < 14; i++) { const a = i / 14 * TAU, r0 = V.R * (0.05 + q * 0.2), r1 = r0 + V.R * 0.17 * (1 - q) * (i % 2 ? 0.6 : 1), b = 0.06; c.fillStyle = i % 2 ? ART.ochre : ART.bone; c.beginPath(); c.moveTo(x + Math.cos(a - b) * r0, y + Math.sin(a - b) * r0); c.lineTo(x + Math.cos(a) * r1, y + Math.sin(a) * r1); c.lineTo(x + Math.cos(a + b) * r0, y + Math.sin(a + b) * r0); c.fill(); } } };
+  // Pull of the planet: rings that crowd together as the mass grows
+  const drawPull = (c, V) => { c.strokeStyle = ART.blue; c.lineWidth = V.d; for (let i = 1; i <= 7; i++) { const l = 1 + 0.36 * i / Math.pow(mass, 0.8) + 0.12; if (l > 4) break; c.globalAlpha = 0.3 - i * 0.028; c.beginPath(); c.arc(V.cx, V.cy, V.R * l, 0, TAU); c.stroke(); } c.globalAlpha = 1; };
+  const scene = (c, V) => { c.drawImage(V.sheet, 0, 0); drawPull(c, V); drawPaths(c, V, false); drawMoons(c, V, false); drawPlanet(c, V); drawDial(c, V); drawPaths(c, V, true); drawMoons(c, V, true); drawHits(c, V); };
+
+  // ---------- view and loop ----------
+  let V = null;
+  const view = (w, h, cx, cy, R, d, clear) => { const v = { w, h, cx, cy, R, d, k: d, clear }; v.shade = stipple(R, Math.max(1, Math.round(1.25 * d)), 3); v.sheet = canvas(w, h); drawSheet(v.sheet.getContext('2d'), v); return v; };
+  const paint = () => { if (V) scene(sky.getContext('2d'), V); };
+  const fit = () => {
+    const d = Math.min(2, devicePixelRatio || 1), w = root.clientWidth, h = root.clientHeight, b = root.getBoundingClientRect(), s = space.getBoundingClientRect();
+    if (V && V.w === Math.round(w * d) && Math.abs(V.h - Math.round(h * d)) < 3) return;
+    const wide = w >= 1024, bw = s.width, R = wide ? Math.min(bw * 0.318, h * 0.325) : Math.min(bw * 0.272, s.height * 0.38);
+    const cx = s.left - b.left + bw * (wide ? 0.535 : 0.53), cy = s.top - b.top + s.height * (wide ? 0.53 : 0.56);
+    sky.width = Math.round(w * d); sky.height = Math.round(h * d); V = view(sky.width, sky.height, cx * d, (wide ? h * 0.545 : cy) * d, R * d, d, wide ? (x, y) => x < (s.left - b.left + 40) * d : (x, y) => y < (s.top - b.top) * d || y > (s.bottom - b.top) * d); paint();
+  };
+  let raf = 0, last = 0, seen = true;
+  const loop = (t) => { raf = 0; const dt = Math.min(0.05, (t - last) / 1000); last = t; ease(dt); if (!paused) advance(dt); paint(); tell(); if (running()) raf = requestAnimationFrame(loop); };
+  const running = () => seen && !document.hidden && !reduce.matches && (!paused || grab || Math.abs(target - mass) > 0.001);
+  const wake = () => { if (!raf && running()) { last = performance.now(); raf = requestAnimationFrame(loop); } };
+  let target = 1; const ease = (dt) => { mass += (target - mass) * (1 - Math.exp(-dt * 7)); if (Math.abs(target - mass) < 0.001) mass = target; };
+  new IntersectionObserver((e) => { seen = e[0].isIntersecting; wake(); }).observe(root);
+  document.addEventListener('visibilitychange', wake); addEventListener('resize', () => { fit(); wake(); });
+
+  // ---------- the plain sentence ----------
+  const WORDS = ['No', 'One', 'Two', 'Three']; let said = '';
+  const tell = () => {
+    const on = moons.filter((m) => bound(m) || m.held).length, crash = moons.filter((m) => m.state === 'crashed').length, away = moons.length - on - crash;
+    let s = WORDS[on] + (on === 1 ? ' moon is' : ' moons are') + ' in orbit.'; if (crash) s += ' ' + WORDS[crash] + ' crashed.'; if (away) s += ' ' + WORDS[away] + (away === 1 ? ' is' : ' are') + ' getting away.';
+    if (s !== said) { said = s; count.textContent = s; }
+  };
+  const show = () => { out.textContent = target.toFixed(2); range.setAttribute('aria-valuetext', target.toFixed(2) + ' times the starting mass'); root.querySelectorAll('[data-om-preset]').forEach((b) => b.setAttribute('aria-pressed', String(Math.abs(+b.dataset.omPreset - target) < 0.005))); };
+  // Reduced motion: no animation. Run the same physics ahead and show where it ends up.
+  const settle = () => { if (reduce.matches) { mass = target; advance(9); hits.forEach((h) => { h.t = -9; }); paint(); tell(); } else wake(); };
+  const setMass = (m, from) => { target = clamp(Math.round(m * 100) / 100, 0.4, 2.5); if (from !== range) range.value = target; show(); settle(); };
+  range.addEventListener('input', () => setMass(+range.value, range));
+  root.querySelectorAll('[data-om-preset]').forEach((b) => b.addEventListener('click', () => setMass(+b.dataset.omPreset)));
+  const pauseBtn = $('[data-om-pause]');
+  const setPaused = (p) => { paused = p; pauseBtn.textContent = p ? 'Play' : 'Pause'; wake(); };
+  pauseBtn.addEventListener('click', () => { if (reduce.matches) { advance(1); paint(); tell(); } else setPaused(!paused); });
+  $('[data-om-reset]').addEventListener('click', () => { reset(); target = mass = 1; range.value = 1; show(); warm(); if (paused) setPaused(false); paint(); tell(); wake(); });
+  let toss = 0;
+  $('[data-om-toss]').addEventListener('click', () => {
+    let i = moons.findIndex((m) => !bound(m)); const back = i >= 0; if (!back) i = toss++ % moons.length;
+    // a lost moon comes back on a circle for the present mass; a safe one gets a shove
+    if (back) moons[i] = launch(START[i], Math.sqrt(target)); else { const m = moons[i], k = [1.12, 0.93, 1.16][i]; m.vx *= k; m.vy *= k; }
+    if (paused && !reduce.matches) setPaused(false); settle(); tell(); paint();
+  });
+
+  // ---------- hands on the poster ----------
+  let grab = null;
+  const at = (e) => { const b = sky.getBoundingClientRect(); return [(e.clientX - b.left) * V.d, (e.clientY - b.top) * V.d]; };
+  const under = ([x, y], slop) => {
+    let best = null, bd = slop * V.d; for (const m of moons) { if (m.state !== 'orbit') continue; const p = proj(m, m.x, m.y, V); if (m.y < 0 && Math.hypot(p[0] - V.cx, p[1] - V.cy) < V.R) continue; const d = Math.hypot(p[0] - x, p[1] - y) - V.R * m.size; if (d < bd) { bd = d; best = { moon: m }; } } if (best) return best;
+    const r = Math.hypot(x - V.cx, y - V.cy) - V.R, a = (Math.atan2(y - V.cy, x - V.cx) + TAU) % TAU; if (r > -14 * V.d && r < 46 * V.d && a > A0 - 0.12 && a < A1 + 0.12) return { dial: true }; return null;
+  };
+  sky.addEventListener('touchstart', (e) => { if (e.touches.length === 1 && under(at(e.touches[0]), 20)) e.preventDefault(); }, { passive: false });
+  sky.addEventListener('pointerdown', (e) => {
+    if (e.button) return; const p = at(e), g = under(p, 20); if (!g) return; grab = { ...g, id: e.pointerId, log: [] }; sky.setPointerCapture(e.pointerId); sky.classList.add('is-held');
+    if (g.dial) turn(p); else { g.moon.held = true; g.moon.trail.length = 0; grab.log.push([p[0], p[1], e.timeStamp]); } wake();
+  });
+  const turn = (p) => setMass(toM((Math.atan2(p[1] - V.cy, p[0] - V.cx) + TAU) % TAU < 90 * D ? A1 : (Math.atan2(p[1] - V.cy, p[0] - V.cx) + TAU) % TAU));
+  sky.addEventListener('pointermove', (e) => {
+    const p = at(e); if (!grab) { sky.classList.toggle('is-grab', !!under(p, 12)); return; } if (e.pointerId !== grab.id) return;
+    if (grab.dial) { turn(p); return; }
+    const m = grab.moon, q = unproj(m, p[0], p[1], V), r = Math.hypot(q[0], q[1]), f = r < 1.12 ? 1.12 / r : r > 4 ? 4 / r : 1; m.x = q[0] * f; m.y = q[1] * f; m.vx = m.vy = 0; grab.log.push([p[0], p[1], e.timeStamp]); if (grab.log.length > 6) grab.log.shift(); if (reduce.matches) paint();
+  });
+  const release = (e) => {
+    if (!grab || e.pointerId !== grab.id) return; const g = grab; grab = null; sky.classList.remove('is-held'); if (g.dial) return;
+    const m = g.moon, a = g.log[0], b = g.log[g.log.length - 1], dt = Math.max(0.016, (b[2] - a[2]) / 1000), u = unproj(m, a[0], a[1], V), w = unproj(m, b[0], b[1], V), stale = e.timeStamp - b[2] > 120;
+    let vx = stale ? 0 : (w[0] - u[0]) / dt * 0.42, vy = stale ? 0 : (w[1] - u[1]) / dt * 0.42; const v = Math.hypot(vx, vy), top = 2.4; if (v > top) { vx *= top / v; vy *= top / v; }
+    m.held = false; m.vx = vx; m.vy = vy; if (paused && !reduce.matches) setPaused(false); settle();
+  };
+  sky.addEventListener('pointerup', release); sky.addEventListener('pointercancel', release);
+
+  // ---------- poster ----------
+  $('[data-om-save]').addEventListener('click', () => {
+    const w = 1500, h = 2000, c = canvas(w, h), x = c.getContext('2d'), P = view(w, h, 800, 1130, 430, 1.75, (x, y) => y < 520 && x < 1080); scene(x, P);
+    x.fillStyle = ART.bone; x.textBaseline = 'alphabetic'; x.textAlign = 'left'; try { x.letterSpacing = '-10px'; } catch (e) { /* older engines */ }
+    x.font = '700 236px ' + ART.face; x.fillText('Hold the', 84, 270); x.fillText('moons.', 84, 466); try { x.letterSpacing = '0px'; } catch (e) { /* older engines */ }
+    x.fillStyle = ART.deep; x.fillRect(0, 1836, w, 164); x.fillStyle = ART.bone; x.font = '700 46px ' + ART.face; x.fillText('Perihelion', 84, 1932); x.font = '600 32px ' + ART.face; x.textAlign = 'right'; x.fillText('Planet mass ' + target.toFixed(2) + '. ' + said, w - 84, 1930);
+    c.toBlob((b) => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'perihelion-orbits-' + target.toFixed(2) + '.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); const btn = $('[data-om-save]'); btn.textContent = 'Poster saved'; setTimeout(() => { btn.textContent = 'Save as poster'; }, 1800); }, 'image/png');
+  });
+
+  const warm = () => { const k = spin; advance(7.6); spin = k; };
+  reset(); spin = 0.55; warm(); show(); fit(); tell(); wake();
+  if (reduce.matches) pauseBtn.textContent = 'Step';
+  if (document.fonts && document.fonts.load) document.fonts.load('600 15px "Josefin Sans"').then(paint).catch(() => {});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+import { launch } from '../studio/browser.mjs'
+import { pathToFileURL } from 'node:url'
+import assert from 'node:assert/strict'
+import { mkdirSync, readFileSync } from 'node:fs'
+import items from '../studio/catalog.mjs'
+const browser = await launch()
+try {
+  mkdirSync('test/screens', { recursive: true })
+  const page = await browser.newPage({
+    viewport: { width: 1440, height: 960 },
+    permissions: ['clipboard-read', 'clipboard-write'],
+  })
+  const errors = []
+  page.on('pageerror', (e) => {
+    errors.push(e.message)
+    console.log('ERROR', e.message)
+  })
+  page.on('requestfailed', (r) => console.log('failed', r.url().slice(0, 100)))
+  page.setDefaultTimeout(10000)
+  const home = pathToFileURL('index.html').href
+  await page.goto(home)
+  await page.evaluate(() => document.fonts.ready)
+  const shot = async (name, fullPage = false) =>
+    page.screenshot({ path: 'test/screens/' + name + '.png', fullPage, timeout: 25000 })
+  const screen = (width, height) => page.setViewportSize({ width, height })
+  const count = async (n) => assert.equal(await page.locator('article').count(), n)
+  const click = (s) => page.locator(s).first().click()
+  const f = page.frameLocator('#frame')
+  const back = async () => {
+    await click('#back')
+    await page.locator('#library').waitFor()
+  }
+  async function checkTab(id, kind) {
+    const hash = '#' + id + (kind === 'preview' ? '' : '/' + kind)
+    await page.waitForURL((url) => url.hash === hash)
+    await page.locator('#' + kind + 'Tab[role="tab"][aria-selected="true"]').waitFor()
+    assert.equal(await page.locator('[role="tab"][aria-selected="true"]').count(), 1)
+    if (kind === 'preview') {
+      await page.locator('#frame').waitFor()
+    } else {
+      await page.locator('#content').waitFor()
+      const copy = page.locator('#copySource')
+      await copy.waitFor()
+      assert.equal((await copy.innerText()).trim().toLowerCase(), 'copy ' + kind)
+      const text = await page.locator('#content').textContent()
+      if (kind === 'prompt') assert(text.includes(items.find((item) => item.id === id).name))
+      else assert(text.includes('<style>') && text.includes('<script>'))
+    }
+    assert(
+      await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+      hash + ' overflows',
+    )
+  }
+  async function tab(kind, id = 'dusk') {
+    await click('#' + kind + 'Tab')
+    await checkTab(id, kind)
+  }
+  await shot('gallery', true)
+  assert.equal(items.length, 25)
+  const original = items.filter((i) => !i.isNew)
+  const latest = items.filter((i) => i.isNew)
+  const editorial = items.filter((i) => i.tags.includes('Editorial'))
+  assert.equal(latest.length, 15)
+  await count(items.length)
+  const links = await page.locator('article a.cover').evaluateAll((links) => links.map((a) => a.hash))
+  assert.deepEqual(
+    links,
+    items.map((item) => '#' + item.id),
+  )
+  await click('[data-filter="New"]')
+  await count(latest.length)
+  await shot('new-heroes', true)
+  await click('[data-filter="All"]')
+  await screen(390, 844)
+  await shot('mobile')
+  await click('[data-id="dusk"] .cover')
+  await checkTab('dusk', 'preview')
+  await f.locator('#cord').waitFor()
+  await shot('mobileViewer')
+  await tab('prompt')
+  await shot('mobilePrompt')
+  await tab('code')
+  await shot('mobileCode')
+  await tab('preview')
+  await back()
+  await screen(1440, 900)
+  await click('#theme')
+  await shot('dark')
+  await click('#theme')
+  await click('[data-id="dusk"] .save')
+  await click('#saved')
+  await count(1)
+  await page.reload()
+  await click('#saved')
+  await count(1)
+  await click('article .cover')
+  await checkTab('dusk', 'preview')
+  await tab('prompt')
+  await back()
+  await count(1)
+  assert.equal(await page.locator('#saved').getAttribute('aria-pressed'), 'true')
+  await click('.save')
+  await count(0)
+  await click('#empty button')
+  await count(items.length)
+  await page.fill('#search', 'crown')
+  await count(1)
+  await page.fill('#search', '')
+  await page.locator('#filters').getByText('Editorial', { exact: true }).click()
+  await count(editorial.length)
+  await click('article .cover')
+  await checkTab(editorial[0].id, 'preview')
+  await click('#next')
+  await checkTab(editorial[1].id, 'preview')
+  await click('#prev')
+  await checkTab(editorial[0].id, 'preview')
+  await tab('code', editorial[0].id)
+  await back()
+  await count(editorial.length)
+  await click('#all')
+  await page.selectOption('#sort', 'az')
+  assert.equal(await page.locator('article').first().getAttribute('data-id'), 'forest')
+  await page.selectOption('#sort', 'featured')
+  await click('[data-id="dusk"] .cover')
+  await checkTab('dusk', 'preview')
+  await f.locator('#cord').waitFor()
+  await shot('viewer')
+  await f.locator('#cord').click()
+  await f.locator('.night').waitFor()
+  await tab('prompt')
+  await shot('prompt')
+  await click('#copySource')
+  const clip = () => page.evaluate(() => navigator.clipboard.readText())
+  assert.equal((await clip()).replaceAll('\r\n', '\n'), original[0].prompt)
+  await tab('code')
+  await shot('code')
+  await click('#copySource')
+  const html = await clip()
+  assert(html.includes('data:image/webp') && !html.includes('../assets/'))
+  assert(html.includes('data:font/woff2') && html.includes('SIL OPEN FONT LICENSE'))
+  await click('#embed')
+  await click('#copyEmbed')
+  assert((await clip()).includes('src="./dusk.html"'))
+  await page.keyboard.press('Escape')
+  await checkTab('dusk', 'code')
+  const out = page.waitForEvent('download')
+  await click('#download')
+  const download = await out
+  assert.equal(download.suggestedFilename(), 'dusk.html')
+  await tab('preview')
+  await f.locator('.night').waitFor()
+  await click('[data-device="mobile"]')
+  await f.locator('body').waitFor()
+  await shot('device')
+  await click('#expand')
+  await page.waitForFunction(() => document.fullscreenElement !== null)
+  assert.equal(await f.locator('body').evaluate(() => innerWidth), 1440)
+  await page.evaluate(() => document.exitFullscreen())
+  await click('[data-device="tablet"]')
+  await click('[data-device="desktop"]')
+  await click('#next')
+  await f.locator('#art').waitFor()
+  for (const id of ['owl', 'stag', 'fox']) await f.locator('#' + id).click()
+  assert.equal(await f.locator('#count').textContent(), '3/3')
+  await f.locator('#journal').click()
+  await f.locator('#reset').click()
+  await click('#next')
+  await f.locator('.lock').first().click()
+  await f.locator('#shuffle').click()
+  assert.equal(await f.locator('.name').first().textContent(), 'Track shell')
+  assert.notEqual(await f.locator('.name').nth(1).textContent(), 'Flight cargos')
+  for (const item of original.slice(3)) {
+    await click('#next')
+    await checkTab(item.id, 'preview')
+    const title = readFileSync('heroes/' + item.id + '.html', 'utf8').match(/<title>([^<]+)<\/title>/)[1]
+    await page.waitForFunction(
+      (expected) => document.querySelector('#frame').contentDocument?.title === expected,
+      title,
+    )
+    await f.locator('button').first().waitFor({ state: 'attached' })
+    console.log(page.url().split('#')[1], await f.locator('title').textContent())
+    assert((await f.locator('button').count()) >= 1)
+    if (item.id === 'watch') {
+      await f.locator('#explore').click()
+      await f.locator('nav button').nth(4).click()
+      assert.equal(await f.locator('nav button').nth(4).getAttribute('aria-current'), 'true')
+    }
+  }
+  await click('#next')
+  await checkTab(latest[0].id, 'preview')
+  await back()
+  await count(items.length)
+  // Open a detail URL in a fresh document, as a visitor following a shared link would.
+  await page.goto('about:blank')
+  await page.goto(home + '#forest/prompt')
+  await checkTab('forest', 'prompt')
+  await tab('code', 'forest')
+  await page.reload()
+  await checkTab('forest', 'code')
+  await tab('preview', 'forest')
+  await f.locator('#art').waitFor()
+  await back()
+  await count(items.length)
+  assert.deepEqual(errors, [])
+  console.log('Gallery checks passed')
+} finally {
+  await browser.close()
+}

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sound Mixer features for Nightdesk</title>
+<meta name="description" content="Four columns as tall as the screen, each a sound. Drag them up and down and listen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;500;700&amp;display=swap" rel="stylesheet">
+<style>
+/* Hallmark · features · custom · component scope · signature: the whole section is a mixing desk, with sound made in the browser */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V4 · weakest: V, four plain columns; the levels turn them into a skyline that is never the same twice */
+:root {
+  --sm-bg: oklch(18% 0.025 200);
+  --sm-ink: oklch(97% 0.012 180);
+  --sm-1: oklch(33% 0.06 210);
+  --sm-2: oklch(38% 0.068 200);
+  --sm-3: oklch(43% 0.075 190);
+  --sm-4: oklch(47% 0.08 178);
+  --sm-line: oklch(30% 0.035 200);
+  --sm-mint: oklch(91% 0.09 170);
+  --sm-focus: var(--sm-mint);
+  --sm-font: "Readex Pro", "Segoe UI", system-ui, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body { background: var(--sm-bg); color: var(--sm-ink); font-family: var(--sm-font); -webkit-font-smoothing: antialiased; }
+
+.sm { box-sizing: border-box; min-height: min(100svh, 900px); background: var(--sm-bg); color: var(--sm-ink); font-family: var(--sm-font); font-size: 1.0625rem; line-height: 1.45; }
+.sm *, .sm *::before, .sm *::after { box-sizing: border-box; }
+.sm :where(h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote, fieldset, legend, pre) { margin: 0; padding: 0; border: 0; min-width: 0; }
+.sm :where(h1, h2, h3) { text-wrap: balance; }
+.sm :where(p, li) { text-wrap: pretty; }
+.sm [hidden] { display: none; }
+.sm :focus-visible { outline: 3px solid var(--sm-focus); outline-offset: 3px; }
+.sm :is(button, summary):active { translate: 0 1px; }
+.sm button:disabled { cursor: default; translate: none; }
+
+.sm { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); }
+.sm-desk { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-area: 1 / 1; }
+.sm-col { position: relative; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 28px 28px; overflow: clip; box-shadow: inset -1px 0 var(--sm-line); }
+.sm-col::before { content: ""; position: absolute; inset: 0; background: var(--c); transform: scaleY(calc(var(--v) / 100)); transform-origin: bottom; }
+.sm-col > :not(input) { position: relative; pointer-events: none; }
+.sm-col output { font-size: clamp(3rem, 1rem + 4.4vw, 6rem); font-weight: 300; line-height: 1; letter-spacing: -0.06em; font-variant-numeric: tabular-nums; }
+.sm-col label { font-size: clamp(1.25rem, 1rem + 0.8vw, 1.75rem); font-weight: 500; letter-spacing: -0.03em; }
+.sm-col p { min-height: 2.7em; margin-top: 4px; font-size: 1rem; line-height: 1.35; }
+.sm-col input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; writing-mode: vertical-lr; direction: rtl; cursor: ns-resize; touch-action: none; }
+.sm-col:has(:focus-visible) { outline: 3px solid var(--sm-focus); outline-offset: -6px; }
+
+.sm-top { z-index: 1; display: flex; align-items: flex-start; justify-content: space-between; grid-area: 1 / 1; align-self: start; gap: 24px; padding: 32px 28px 0; pointer-events: none; }
+.sm-title { max-width: 7ch; font-size: clamp(3rem, 0.8rem + 5vw, 6.5rem); font-weight: 700; line-height: 0.94; letter-spacing: -0.065em; overflow-wrap: break-word; }
+.sm-acts { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; pointer-events: auto; }
+.sm-btn { min-height: 56px; padding: 0 24px; border: 2px solid var(--sm-mint); border-radius: 28px; background: var(--sm-bg); color: var(--sm-mint); font: 500 1.0625rem/1 var(--sm-font); white-space: nowrap; cursor: pointer; }
+.sm-btn:hover { background: var(--sm-ink); color: var(--sm-bg); }
+.sm-play { min-width: 128px; background: var(--sm-mint); color: var(--sm-bg); }
+.sm:not([data-js]) :is(.sm-acts, .sm-col input) { display: none; }
+
+@media (max-width: 799px) {
+  .sm { grid-template-rows: auto 1fr; }
+  .sm-top { grid-area: 1 / 1; flex-direction: column; padding: 32px 20px 24px; }
+  .sm-title { font-size: clamp(3rem, 14.5vw, 5.5rem); }
+  .sm-acts { justify-content: flex-start; }
+  .sm-btn { min-height: 48px; padding: 0 16px; }
+  .sm-play { min-width: 104px; }
+  .sm-desk { grid-area: 2 / 1; min-height: 440px; }
+  .sm-col { padding: 0 8px 16px 12px; }
+  .sm-col output { font-size: clamp(2rem, 11vw, 4rem); }
+  .sm-col label { font-size: 1.0625rem; }
+  .sm-col p { display: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="sm" aria-labelledby="sm-title">
+    <div class="sm-desk">
+      <div class="sm-col" style="--c:var(--sm-1);--v:58"><output for="sm-rain">58</output><label for="sm-rain">Rain</label><p>On leaves, not on a tin roof.</p><input id="sm-rain" type="range" min="0" max="100" value="58" orient="vertical" data-sound="rain"></div>
+      <div class="sm-col" style="--c:var(--sm-2);--v:34"><output for="sm-waves">34</output><label for="sm-waves">Waves</label><p>One every nine seconds, like slow breathing.</p><input id="sm-waves" type="range" min="0" max="100" value="34" orient="vertical" data-sound="waves"></div>
+      <div class="sm-col" style="--c:var(--sm-3);--v:46"><output for="sm-fan">46</output><label for="sm-fan">Fan</label><p>The sound of August, without the cold.</p><input id="sm-fan" type="range" min="0" max="100" value="46" orient="vertical" data-sound="fan"></div>
+      <div class="sm-col" style="--c:var(--sm-4);--v:22"><output for="sm-hum">22</output><label for="sm-hum">Hum</label><p>Low and even, for noisy neighbours.</p><input id="sm-hum" type="range" min="0" max="100" value="22" orient="vertical" data-sound="hum"></div>
+    </div>
+    <div class="sm-top">
+      <h2 class="sm-title" id="sm-title">Turn the night down.</h2>
+      <div class="sm-acts">
+        <button class="sm-btn" type="button" data-mix="92,18,30,48">Storm</button>
+        <button class="sm-btn" type="button" data-mix="12,8,64,82">Night train</button>
+        <button class="sm-btn sm-play" type="button" data-play>Listen</button>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+(() => {
+  const root = document.querySelector('.sm');
+  const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
+  root.dataset.js = '';
+
+  const cols = $$('[data-sound]'), play = $('[data-play]');
+  let ctx, master, gains = {}, playing = false, nap = 0;
+
+  // Two seconds of noise, looped, is the raw material for rain, waves and the fan.
+  function build() {
+    ctx = new AudioContext();
+    master = new GainNode(ctx, { gain: 0 });
+    master.connect(ctx.destination);
+    const noise = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate), data = noise.getChannelData(0);
+    for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+    const chain = (name, ...nodes) => {
+      gains[name] = new GainNode(ctx, { gain: 0 });
+      [...nodes, gains[name], master].reduce((a, b) => { a.connect(b); return b; });
+    };
+    const hiss = () => { const s = new AudioBufferSourceNode(ctx, { buffer: noise, loop: true }); s.start(0, Math.random() * 2); return s; };
+    const filter = (type, frequency, Q = 0.7) => new BiquadFilterNode(ctx, { type, frequency, Q });
+    chain('rain', hiss(), filter('highpass', 900), filter('lowpass', 7000), new GainNode(ctx, { gain: 0.32 }));
+    chain('fan', hiss(), filter('lowpass', 420), new GainNode(ctx, { gain: 1.1 }));
+    const swell = new GainNode(ctx, { gain: 0.5 }), slow = new OscillatorNode(ctx, { frequency: 1 / 9 }), depth = new GainNode(ctx, { gain: 0.45 });
+    slow.connect(depth).connect(swell.gain);
+    slow.start();
+    chain('waves', hiss(), filter('lowpass', 900), swell);
+    const low = new OscillatorNode(ctx, { frequency: 62 }), fifth = new OscillatorNode(ctx, { frequency: 93 }), both = new GainNode(ctx, { gain: 0.3 });
+    low.connect(both);
+    fifth.connect(both);
+    low.start();
+    fifth.start();
+    chain('hum', both);
+  }
+  function level(input) {
+    const v = Number(input.value), col = input.parentElement;
+    col.style.setProperty('--v', v);
+    col.querySelector('output').textContent = v;
+    // Squared, because ears hear loudness that way.
+    if (ctx) gains[input.dataset.sound].gain.setTargetAtTime((v / 100) ** 2, ctx.currentTime, 0.04);
+  }
+  function sound(on) {
+    if (on && !ctx) { build(); cols.forEach(level); }
+    playing = on;
+    clearTimeout(nap);
+    if (on) ctx.resume(); else nap = setTimeout(() => ctx.suspend(), 700);
+    master.gain.setTargetAtTime(on ? 0.6 : 0, ctx.currentTime, 0.16);
+    play.textContent = on ? 'Stop' : 'Listen';
+  }
+  play.addEventListener('click', () => sound(!playing));
+  cols.forEach((c) => c.addEventListener('input', () => level(c)));
+  $$('[data-mix]').forEach((b) => b.addEventListener('click', () => b.dataset.mix.split(',').forEach((v, i) => { cols[i].value = v; level(cols[i]); })));
+  document.addEventListener('visibilitychange', () => { if (document.hidden && playing) sound(false); });
+})();
+</script>
+</body>
+</html>

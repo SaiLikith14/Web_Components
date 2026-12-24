@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photo Accordion features for Common Kiln</title>
+<meta name="description" content="Four features open one at a time, and the photo beside them changes to match.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Serif&amp;family=Hedvig+Letters+Sans&amp;display=swap" rel="stylesheet">
+<style>
+/* Hallmark · features · custom · component scope · signature: a photo that fills half the section and always shows the line you are reading */
+/* Hallmark · pre-emit critique: P5 H5 E4 S5 R5 V4 · weakest: E, an accordion is a familiar shape; the photo runs to three edges and does the persuading */
+:root {
+  --pa-bg: oklch(83% 0.055 168);
+  --pa-ink: oklch(25% 0.04 175);
+  --pa-line: oklch(62% 0.055 172);
+  --pa-focus: var(--pa-ink);
+  --pa-font: "Hedvig Letters Sans", "Segoe UI", system-ui, sans-serif;
+  --pa-font-display: "Hedvig Letters Serif", Georgia, serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body { background: var(--pa-bg); color: var(--pa-ink); font-family: var(--pa-font); -webkit-font-smoothing: antialiased; }
+
+.pa { box-sizing: border-box; min-height: min(100svh, 900px); background: var(--pa-bg); color: var(--pa-ink); font-family: var(--pa-font); font-size: 1.0625rem; line-height: 1.45; }
+.pa *, .pa *::before, .pa *::after { box-sizing: border-box; }
+.pa :where(h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote, fieldset, legend, pre) { margin: 0; padding: 0; border: 0; min-width: 0; }
+.pa :where(h1, h2, h3) { text-wrap: balance; }
+.pa :where(p, li) { text-wrap: pretty; }
+.pa [hidden] { display: none; }
+.pa :focus-visible { outline: 3px solid var(--pa-focus); outline-offset: 3px; }
+.pa :is(button, summary):active { translate: 0 1px; }
+.pa button:disabled { cursor: default; translate: none; }
+
+.pa { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.pa-text { display: grid; grid-template-rows: auto 1fr; gap: 48px; padding: 48px 48px 40px max(48px, calc((100vi - 1560px) / 2)); }
+.pa-title { max-width: 8ch; font: 400 clamp(3rem, 0.8rem + 4.6vw, 6rem)/0.98 var(--pa-font-display); letter-spacing: -0.03em; overflow-wrap: break-word; }
+.pa-list { align-self: end; }
+.pa-item { border-top: 1px solid var(--pa-line); }
+.pa-item summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; font: 400 clamp(1.375rem, 1rem + 1vw, 1.875rem)/1.15 var(--pa-font-display); letter-spacing: -0.01em; list-style: none; cursor: pointer; }
+.pa-item summary::-webkit-details-marker { display: none; }
+.pa-item summary:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.pa-sign { position: relative; flex: none; width: 20px; height: 20px; }
+.pa-sign::before, .pa-sign::after { content: ""; position: absolute; top: 9px; left: 0; width: 20px; height: 2px; background: currentColor; transition: transform 0.3s ease-out; }
+.pa-sign::after { transform: rotate(90deg); }
+[open] > summary .pa-sign::after { transform: rotate(0deg); }
+.pa-item p { max-width: 38ch; padding: 0 36px 24px 0; }
+.pa-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 12px; color: inherit; text-underline-offset: 5px; white-space: nowrap; }
+.pa-link:hover { text-decoration-thickness: 2px; }
+
+.pa-stage { position: relative; overflow: clip; background: var(--pa-ink); }
+.pa-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pa-stage img:not(:first-child) { clip-path: inset(100% 0 0 0); }
+.pa-stage img[data-under] { clip-path: inset(0); }
+.pa-stage img[data-on] { z-index: 1; clip-path: inset(0); transition: clip-path 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+.pa-by { position: absolute; right: 0; bottom: 0; z-index: 2; padding: 4px 12px; background: var(--pa-bg); font-size: 0.8125rem; }
+.pa-by a { color: inherit; }
+
+@media (max-width: 899px) {
+  .pa { grid-template-columns: minmax(0, 1fr); }
+  .pa-text { display: contents; }
+  .pa-title { order: 1; padding: 36px 20px 24px; font-size: clamp(3rem, 14vw, 5.5rem); }
+  .pa-stage { order: 2; aspect-ratio: 4 / 3; }
+  .pa-list { order: 3; padding: 12px 20px 28px; }
+  .pa-item:first-child { border-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pa-stage img[data-on], .pa-sign::before, .pa-sign::after { transition: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="pa" aria-labelledby="pa-title">
+    <div class="pa-text">
+      <h2 class="pa-title" id="pa-title">A whole studio, shared.</h2>
+      <div class="pa-list">
+        <details class="pa-item" name="pa-open" open>
+          <summary>A wheel of your own<span class="pa-sign" aria-hidden="true"></span></summary>
+          <p>Book a session and one wheel is yours until the end of it. Clay, tools and an apron are on the shelf beside you.</p>
+        </details>
+        <details class="pa-item" name="pa-open">
+          <summary>Glazes we have tested<span class="pa-sign" aria-hidden="true"></span></summary>
+          <p>Every pot of glaze has a fired tile next to it, made with our own clay. You see the colour you will get.</p>
+        </details>
+        <details class="pa-item" name="pa-open">
+          <summary>Help when it cracks<span class="pa-sign" aria-hidden="true"></span></summary>
+          <p>A potter is in the room every evening for handles, lids and disasters. Asking is part of the membership.</p>
+        </details>
+        <details class="pa-item" name="pa-open">
+          <summary>A shelf with your name<span class="pa-sign" aria-hidden="true"></span></summary>
+          <p>Leave a piece half finished, wrapped and safe, and pick it up again next week.</p>
+        </details>
+        <a class="pa-link" href="#">Book a visit</a>
+      </div>
+    </div>
+    <div class="pa-stage" data-stage>
+      <img src="https://images.unsplash.com/photo-1771523350488-32af5ba560e6?w=1600&amp;q=80&amp;auto=format&amp;fit=crop" alt="Hands raising a small clay pot on a spinning wheel" style="object-position:50% 40%">
+      <img src="https://images.unsplash.com/photo-1771523351104-03d9c2cc347c?w=1600&amp;q=80&amp;auto=format&amp;fit=crop" alt="Pots of green, red and yellow glaze seen from above">
+      <img src="https://images.unsplash.com/photo-1739467516216-424041e6d07a?w=1600&amp;q=80&amp;auto=format&amp;fit=crop" alt="Hands fixing a handle to a leather-hard clay mug" style="object-position:40% 50%">
+      <img src="https://images.unsplash.com/photo-1610206349499-c932c3b3aacb?w=1600&amp;q=80&amp;auto=format&amp;fit=crop" alt="Wooden shelves full of unfired bowls and vases">
+      <p class="pa-by">Photos on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a> by <a href="https://unsplash.com/@tuan0_12?utm_source=component_library&amp;utm_medium=referral">Tuan Nguyen</a>, <a href="https://unsplash.com/@raymondpetrik?utm_source=component_library&amp;utm_medium=referral">Raymond Petrik</a> and <a href="https://unsplash.com/@kimdonkey?utm_source=component_library&amp;utm_medium=referral">Manki Kim</a>.</p>
+    </div>
+  </section>
+</main>
+<script>
+(() => {
+  const root = document.querySelector('.pa');
+  const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
+  root.dataset.js = '';
+
+  const items = $$('.pa-item'), pics = $$('.pa-stage img');
+  let shown = 0;
+
+  function show(i) {
+    if (i === shown) return;
+    pics.forEach((p) => { delete p.dataset.under; delete p.dataset.on; });
+    pics[shown].dataset.under = '';
+    pics[i].getBoundingClientRect(); // start the wipe from the covered state
+    pics[i].dataset.on = '';
+    shown = i;
+    hide();
+  }
+  const hide = () => pics.forEach((p, i) => p.setAttribute('aria-hidden', i !== shown));
+  items.forEach((d, i) => d.addEventListener('toggle', () => { if (d.open) show(i); }));
+  hide();
+
+  // Photos that drop on a shaky connection get two more tries.
+  const again = (img) => {
+    const n = Number(img.dataset.tries || 0);
+    if (n > 1) return;
+    img.dataset.tries = n + 1;
+    setTimeout(() => { img.src = img.src; }, 600 * (n + 1));
+  };
+  root.addEventListener('error', (e) => { if (e.target.tagName === 'IMG') again(e.target); }, true);
+  root.querySelectorAll('img').forEach((img) => { if (img.complete && !img.naturalWidth && img.src) again(img); });
+})();
+</script>
+</body>
+</html>

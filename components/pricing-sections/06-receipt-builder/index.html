@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Receipt Builder pricing for Lunchbox</title>
+<meta name="description" content="Build an office lunch plan: pick meals a week, team size and add-ons, and a thermal receipt prints every line, the sample tax and the weekly total.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · pricing · custom · component scope · signature: a thermal receipt hanging from a printer slot on a tomato-red panel that feeds and reprints its lines every time you change the plan */
+/* Hallmark · pre-emit critique: P4 H4 E5 S5 R4 V5 · weakest: H, the controls column could read as a plain form; big numeral meal tiles, leaf-green switches and the receipt as the only price display give the page one clear centre */
+:root {
+  --rb-wall: oklch(96.6% 0.016 125);
+  --rb-receipt: oklch(99.4% 0.004 95);
+  --rb-ink: oklch(23% 0.02 40);
+  --rb-muted: oklch(43% 0.02 60);
+  --rb-rule: oklch(85% 0.025 120);
+  --rb-faint: oklch(91% 0.01 95);
+  --rb-tomato: oklch(61% 0.2 32);
+  --rb-tomato-deep: oklch(47% 0.17 30);
+  --rb-leaf: oklch(74% 0.17 142);
+  --rb-leaf-deep: oklch(41% 0.11 145);
+  --rb-slot: oklch(24% 0.03 30);
+  --rb-slot-edge: oklch(36% 0.04 30);
+  --rb-shadow: oklch(28% 0.1 30 / 0.35);
+  --rb-font-ui: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --rb-font-mono: "Space Mono", ui-monospace, "Cascadia Mono", monospace;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--rb-wall);
+  color: var(--rb-ink);
+  font-family: var(--rb-font-ui);
+  -webkit-font-smoothing: antialiased;
+}
+main { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+
+/* Section */
+.rb {
+  padding: 56px 16px;
+  background: var(--rb-wall);
+  color: var(--rb-ink);
+  font-family: var(--rb-font-ui);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.rb *, .rb *::before, .rb *::after { box-sizing: border-box; }
+.rb :where(h2, p, ul, dl, dd, fieldset) { margin: 0; }
+.rb :where(ul) { padding: 0; list-style: none; }
+.rb :where(a) { color: inherit; }
+.rb h2 { text-wrap: balance; }
+.rb :focus-visible { outline: 3px solid var(--rb-ink); outline-offset: 3px; }
+
+.rb-wrap {
+  max-width: 1200px;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 48px 64px;
+}
+
+/* Controls column */
+.rb-side { display: grid; gap: 24px; min-width: 0; }
+.rb-title {
+  font-size: clamp(2.25rem, 4.4vw, 3.5rem);
+  font-weight: 800;
+  font-variation-settings: "opsz" 96;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.rb-lede { max-width: 42ch; color: var(--rb-muted); font-size: 1.0625rem; text-wrap: pretty; }
+
+.rb-controls { display: grid; gap: 24px; }
+.rb:not([data-js]) .rb-controls { display: none; }
+
+.rb-group { display: grid; gap: 8px; min-width: 0; padding: 0; border: 0; }
+.rb-legend { padding: 0; font-size: 1.0625rem; font-weight: 700; }
+.rb-hint { color: var(--rb-muted); font-size: 0.9375rem; }
+
+/* Meals a week: numeral tiles */
+.rb-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.rb-opt { position: relative; display: block; cursor: pointer; }
+.rb-opt input, .rb-switch input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.rb-opt-face {
+  display: grid;
+  gap: 0;
+  min-height: 88px;
+  padding: 12px 16px;
+  border: 2px solid var(--rb-rule);
+  border-radius: 14px;
+  background: var(--rb-receipt);
+}
+.rb-opt-n { font-size: 2.25rem; font-weight: 800; line-height: 1.05; font-variation-settings: "opsz" 96; }
+.rb-opt-p { color: var(--rb-muted); font-size: 0.9375rem; white-space: nowrap; }
+.rb-opt:hover .rb-opt-face { border-color: var(--rb-ink); }
+.rb-opt input:checked + .rb-opt-face { border-color: var(--rb-ink); background: var(--rb-leaf); }
+.rb-opt input:checked + .rb-opt-face .rb-opt-p { color: var(--rb-ink); }
+.rb-opt input:focus-visible + .rb-opt-face { outline: 3px solid var(--rb-ink); outline-offset: 3px; }
+
+/* Team size stepper */
+.rb-stepper {
+  display: inline-grid;
+  grid-template-columns: 48px 88px 48px;
+  justify-self: start;
+  border: 2px solid var(--rb-ink);
+  border-radius: 999px;
+  background: var(--rb-receipt);
+  overflow: hidden;
+}
+.rb-step {
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--rb-ink);
+  cursor: pointer;
+}
+.rb-step svg { width: 16px; height: 16px; }
+.rb-step:hover { background: var(--rb-faint); }
+.rb-step[aria-disabled="true"], .rb-step:disabled { color: var(--rb-rule); cursor: not-allowed; background: transparent; }
+.rb .rb-step:focus-visible { outline-offset: -4px; border-radius: 999px; }
+.rb-num {
+  width: 100%;
+  min-height: 48px;
+  border: 0;
+  border-inline: 1px solid var(--rb-rule);
+  background: transparent;
+  color: var(--rb-ink);
+  font: 700 1.25rem/1 var(--rb-font-mono);
+  text-align: center;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+.rb-num::-webkit-outer-spin-button, .rb-num::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.rb .rb-num:focus-visible { outline-offset: -4px; }
+
+/* Add-ons: switches */
+.rb-switches { display: grid; gap: 0; border-top: 1px solid var(--rb-rule); }
+.rb-switch {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 48px;
+  align-items: center;
+  gap: 16px;
+  min-height: 56px;
+  border-bottom: 1px solid var(--rb-rule);
+  cursor: pointer;
+}
+.rb-switch-name { font-weight: 600; }
+.rb-switch-price { color: var(--rb-muted); font-size: 0.9375rem; white-space: nowrap; }
+.rb-track {
+  position: relative;
+  width: 48px;
+  height: 28px;
+  border: 2px solid var(--rb-ink);
+  border-radius: 999px;
+  background: var(--rb-receipt);
+}
+.rb-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--rb-ink);
+  transition: transform 160ms ease;
+}
+.rb-switch input:checked ~ .rb-track { background: var(--rb-leaf); }
+.rb-switch input:checked ~ .rb-track .rb-knob { transform: translateX(20px); }
+.rb-switch input:focus-visible ~ .rb-track { outline: 3px solid var(--rb-ink); outline-offset: 3px; }
+.rb-switch:hover .rb-switch-name { text-decoration: underline; text-underline-offset: 3px; }
+
+.rb-sample { color: var(--rb-muted); font-size: 0.9375rem; }
+
+/* Phone-only running total, sticky at the bottom of the controls */
+.rb-mini { display: none; }
+
+/* Receipt panel */
+.rb-panel {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 32px;
+  min-width: 0;
+  padding: 0 24px 40px;
+  border-radius: 24px;
+  background: var(--rb-tomato);
+}
+.rb-printer {
+  position: relative;
+  z-index: 2;
+  width: min(440px, 100%);
+  height: 32px;
+  border-radius: 0 0 16px 16px;
+  background: var(--rb-slot);
+  box-shadow: inset 0 -4px 0 var(--rb-slot-edge);
+}
+.rb-feed { position: relative; z-index: 1; width: min(380px, 100%); margin-top: -40px; }
+.rb-paper {
+  position: relative;
+  padding: 32px 24px 24px;
+  background: var(--rb-receipt);
+  color: var(--rb-ink);
+  font-family: var(--rb-font-mono);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  box-shadow: 0 16px 24px -12px var(--rb-shadow);
+}
+.rb-paper::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 8px;
+  background: conic-gradient(from -45deg at 50% 100%, var(--rb-receipt) 90deg, transparent 0) 0 0 / 16px 8px repeat-x;
+}
+.rb-mark { font-size: 1.5rem; font-weight: 700; line-height: 1.2; text-align: center; }
+.rb-meta { color: var(--rb-muted); text-align: center; }
+.rb-cut { height: 0; margin: 16px 0; border: 0; border-top: 2px dashed var(--rb-ink); }
+.rb-lines { display: grid; gap: 12px; }
+.rb-line { display: flex; align-items: baseline; gap: 8px; }
+.rb-lines li[hidden] { display: none; }
+.rb-line-name { min-width: 0; }
+.rb-line-name small { display: block; color: var(--rb-muted); font-size: 0.8125rem; }
+.rb-lead { flex: 1; min-width: 16px; border-bottom: 2px dotted var(--rb-rule); transform: translateY(-4px); }
+.rb-amt { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.rb-sums { display: grid; gap: 4px; }
+.rb-sums div { display: flex; align-items: baseline; gap: 8px; }
+.rb-sums dt { flex: 1; }
+.rb-sums dd { white-space: nowrap; }
+.rb-sums .rb-total { margin-block: 8px 4px; padding-block: 8px; border-block: 2px solid var(--rb-ink); font-size: 1.125rem; font-weight: 700; }
+.rb-sums .rb-pp { color: var(--rb-muted); }
+.rb-code {
+  height: 48px;
+  margin: 20px 16px 8px;
+  background: repeating-linear-gradient(90deg, var(--rb-ink) 0 2px, transparent 2px 5px, var(--rb-ink) 5px 6px, transparent 6px 8px, var(--rb-ink) 8px 11px, transparent 11px 13px);
+}
+.rb-thanks { color: var(--rb-muted); text-align: center; }
+.rb-line.is-fresh, .rb-sums.is-fresh { animation: rb-ink 420ms ease-out; }
+@keyframes rb-ink { from { opacity: 0.15; } to { opacity: 1; } }
+
+.rb-cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 32px;
+  border: 2px solid var(--rb-ink);
+  border-radius: 999px;
+  background: var(--rb-leaf);
+  color: var(--rb-ink);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 4px 0 var(--rb-ink);
+}
+.rb-cta:hover { background: var(--rb-receipt); }
+.rb-cta:active { transform: translateY(4px); box-shadow: 0 0 0 var(--rb-ink); }
+.rb .rb-cta:focus-visible { outline-color: var(--rb-receipt); }
+
+.rb-sr {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+@media (max-width: 899px) {
+  .rb-wrap { grid-template-columns: minmax(0, 1fr); }
+  .rb-mini {
+    position: sticky;
+    bottom: 0;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-inline: -16px;
+    padding: 12px 16px;
+    border-top: 2px solid var(--rb-ink);
+    background: var(--rb-wall);
+  }
+  .rb-mini strong { font-size: 1.125rem; font-variant-numeric: tabular-nums; }
+  .rb-mini a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; white-space: nowrap; text-underline-offset: 3px; }
+}
+@media (max-width: 479px) {
+  .rb { padding: 40px 16px; }
+  .rb-panel { padding: 0 12px 32px; }
+  .rb-paper { padding: 32px 16px 20px; font-size: 0.8125rem; }
+  .rb-opt-face { min-height: 80px; padding: 12px; }
+  .rb-opt-p { font-size: 0.8125rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rb-knob { transition: none; }
+  .rb-line.is-fresh, .rb-sums.is-fresh { animation: none; }
+  .rb-cta:active { transform: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="rb" aria-labelledby="rb-title">
+    <div class="rb-wrap">
+      <div class="rb-side">
+        <h2 class="rb-title" id="rb-title">Lunch for the office, priced line by line</h2>
+        <p class="rb-lede">Choose how often your team eats together and who is coming. The receipt prints exactly what a week costs.</p>
+
+        <div class="rb-controls">
+          <fieldset class="rb-group">
+            <legend class="rb-legend">Meals a week</legend>
+            <div class="rb-tiles">
+              <label class="rb-opt"><input type="radio" name="rb-meals" value="3"><span class="rb-opt-face"><span class="rb-opt-n">3</span><span class="rb-opt-p" data-rb-mealp="3">$12.50 a meal</span></span></label>
+              <label class="rb-opt"><input type="radio" name="rb-meals" value="4" checked><span class="rb-opt-face"><span class="rb-opt-n">4</span><span class="rb-opt-p" data-rb-mealp="4">$12.00 a meal</span></span></label>
+              <label class="rb-opt"><input type="radio" name="rb-meals" value="5"><span class="rb-opt-face"><span class="rb-opt-n">5</span><span class="rb-opt-p" data-rb-mealp="5">$11.50 a meal</span></span></label>
+            </div>
+          </fieldset>
+
+          <div class="rb-group">
+            <label class="rb-legend" for="rb-people">People on the plan</label>
+            <div class="rb-stepper">
+              <button class="rb-step" type="button" data-rb-step="-1" aria-label="One person fewer" aria-controls="rb-people">
+                <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+              </button>
+              <input class="rb-num" id="rb-people" type="number" inputmode="numeric" min="1" max="60" step="1" value="8" aria-describedby="rb-people-hint">
+              <button class="rb-step" type="button" data-rb-step="1" aria-label="One person more" aria-controls="rb-people">
+                <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 8h10M8 3v10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+              </button>
+            </div>
+            <p class="rb-hint" id="rb-people-hint">From 1 to 60 people</p>
+          </div>
+
+          <fieldset class="rb-group">
+            <legend class="rb-legend">Add to every meal</legend>
+            <div class="rb-switches">
+              <label class="rb-switch"><span class="rb-switch-name">A drink</span><span class="rb-switch-price">+$1.75 a meal</span><input type="checkbox" role="switch" name="rb-addon" value="drink" checked><span class="rb-track" aria-hidden="true"><span class="rb-knob"></span></span></label>
+              <label class="rb-switch"><span class="rb-switch-name">A dessert</span><span class="rb-switch-price">+$2.25 a meal</span><input type="checkbox" role="switch" name="rb-addon" value="dessert"><span class="rb-track" aria-hidden="true"><span class="rb-knob"></span></span></label>
+              <label class="rb-switch"><span class="rb-switch-name">Compostable kit</span><span class="rb-switch-price">+$0.50 a meal</span><input type="checkbox" role="switch" name="rb-addon" value="kit" checked><span class="rb-track" aria-hidden="true"><span class="rb-knob"></span></span></label>
+            </div>
+          </fieldset>
+
+          <p class="rb-mini"><span>Weekly total <strong data-rb-mini>$492.48</strong></span><a href="#rb-receipt">See receipt</a></p>
+        </div>
+
+        <p class="rb-sample">Sample prices in US dollars, with a sample 8% tax.</p>
+      </div>
+
+      <div class="rb-panel" id="rb-receipt">
+        <div class="rb-printer" aria-hidden="true"></div>
+        <div class="rb-feed">
+          <div class="rb-paper" data-rb-paper>
+            <p class="rb-mark">Lunchbox</p>
+            <p class="rb-meta">Office lunch plan, weekly</p>
+            <p class="rb-meta" data-rb-date>Sample receipt</p>
+            <hr class="rb-cut">
+            <ul class="rb-lines" aria-label="Line items">
+              <li class="rb-line" data-rb-line="meals"><span class="rb-line-name"><span data-rb-qty>32 &times; Lunch</span><small data-rb-each>4 a week for 8, $12.00 each</small></span><span class="rb-lead" aria-hidden="true"></span><span class="rb-amt" data-rb-amt>$384.00</span></li>
+              <li class="rb-line" data-rb-line="drink"><span class="rb-line-name"><span data-rb-qty>32 &times; Drink</span><small data-rb-each>$1.75 each</small></span><span class="rb-lead" aria-hidden="true"></span><span class="rb-amt" data-rb-amt>$56.00</span></li>
+              <li class="rb-line" data-rb-line="dessert" hidden><span class="rb-line-name"><span data-rb-qty>32 &times; Dessert</span><small data-rb-each>$2.25 each</small></span><span class="rb-lead" aria-hidden="true"></span><span class="rb-amt" data-rb-amt>$72.00</span></li>
+              <li class="rb-line" data-rb-line="kit"><span class="rb-line-name"><span data-rb-qty>32 &times; Compostable kit</span><small data-rb-each>$0.50 each</small></span><span class="rb-lead" aria-hidden="true"></span><span class="rb-amt" data-rb-amt>$16.00</span></li>
+            </ul>
+            <hr class="rb-cut">
+            <dl class="rb-sums" data-rb-sums>
+              <div><dt>Subtotal</dt><dd data-rb-sub>$456.00</dd></div>
+              <div><dt>Sample tax 8%</dt><dd data-rb-tax>$36.48</dd></div>
+              <div class="rb-total"><dt>Weekly total</dt><dd data-rb-total>$492.48</dd></div>
+              <div class="rb-pp"><dt>Per person, rounded</dt><dd data-rb-pp>$61.56</dd></div>
+            </dl>
+            <div class="rb-code" aria-hidden="true"></div>
+            <p class="rb-thanks">Sample prices in US dollars</p>
+          </div>
+        </div>
+        <a class="rb-cta" href="#start">Start this plan</a>
+      </div>
+    </div>
+    <p class="rb-sr" aria-live="polite" data-rb-live></p>
+  </section>
+</main>
+
+<script>
+(() => {
+  const root = document.querySelector('.rb');
+  if (!root) return;
+
+  // <calc> Pure pricing logic in whole cents.
+  const MEAL_CENTS = { 3: 1250, 4: 1200, 5: 1150 };
+  const ADDONS = [
+    { id: 'drink', name: 'Drink', cents: 175 },
+    { id: 'dessert', name: 'Dessert', cents: 225 },
+    { id: 'kit', name: 'Compostable kit', cents: 50 },
+  ];
+  const TAX_BASIS_POINTS = 800; // sample 8%
+  const MIN_PEOPLE = 1;
+  const MAX_PEOPLE = 60;
+  const clampPeople = (n) => Math.min(MAX_PEOPLE, Math.max(MIN_PEOPLE, Math.round(n)));
+  const quote = (plan) => {
+    const count = plan.meals * plan.people;
+    const lines = [{ id: 'meals', qty: count, unit: MEAL_CENTS[plan.meals], cents: count * MEAL_CENTS[plan.meals] }];
+    ADDONS.forEach((a) => {
+      if (plan.addons[a.id]) lines.push({ id: a.id, qty: count, unit: a.cents, cents: count * a.cents });
+    });
+    const sub = lines.reduce((s, l) => s + l.cents, 0);
+    const tax = Math.round((sub * TAX_BASIS_POINTS) / 10000);
+    const total = sub + tax;
+    return { count, lines, sub, tax, total, perPerson: Math.round(total / plan.people) };
+  };
+  // </calc>
+
+  root.setAttribute('data-js', '');
+
+  const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+  const money = (cents) => usd.format(cents / 100);
+  const times = ' \u00d7 ';
+
+  const people = root.querySelector('#rb-people');
+  const steps = Array.from(root.querySelectorAll('[data-rb-step]'));
+  const paper = root.querySelector('[data-rb-paper]');
+  const sums = root.querySelector('[data-rb-sums]');
+  const live = root.querySelector('[data-rb-live]');
+  const lineEls = {};
+  root.querySelectorAll('[data-rb-line]').forEach((li) => { lineEls[li.getAttribute('data-rb-line')] = li; });
+  const out = (sel) => root.querySelector(sel);
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  // Sample receipt date, from today
+  const dateEl = out('[data-rb-date]');
+  dateEl.textContent = 'Sample receipt, ' + new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).format(new Date());
+
+  // Price labels come from the same data as the receipt
+  Object.keys(MEAL_CENTS).forEach((m) => {
+    const el = out('[data-rb-mealp="' + m + '"]');
+    if (el) el.textContent = money(MEAL_CENTS[m]) + ' a meal';
+  });
+
+  const readPlan = () => {
+    const meals = Number((root.querySelector('input[name="rb-meals"]:checked') || { value: 4 }).value);
+    const raw = parseInt(people.value, 10);
+    const addons = {};
+    root.querySelectorAll('input[name="rb-addon"]').forEach((c) => { addons[c.value] = c.checked; });
+    return { meals, people: Number.isFinite(raw) ? clampPeople(raw) : MIN_PEOPLE, addons };
+  };
+
+  let last = {};
+  let liveTimer = 0;
+  const restart = (el, cls) => {
+    el.classList.remove(cls);
+    void el.offsetWidth;
+    el.classList.add(cls);
+  };
+
+  const render = (speak) => {
+    const plan = readPlan();
+    const q = quote(plan);
+    const next = {};
+    const changed = [];
+
+    Object.keys(lineEls).forEach((id) => {
+      const li = lineEls[id];
+      const line = q.lines.find((l) => l.id === id);
+      li.hidden = !line;
+      if (!line) { next[id] = ''; return; }
+      const name = id === 'meals' ? 'Lunch' : ADDONS.find((a) => a.id === id).name;
+      const each = id === 'meals'
+        ? plan.meals + ' a week for ' + plan.people + ', ' + money(line.unit) + ' each'
+        : money(line.unit) + ' each';
+      li.querySelector('[data-rb-qty]').textContent = line.qty + times + name;
+      li.querySelector('[data-rb-each]').textContent = each;
+      li.querySelector('[data-rb-amt]').textContent = money(line.cents);
+      next[id] = line.qty + name + each + line.cents;
+      if (last[id] !== undefined && last[id] !== next[id]) changed.push(li);
+    });
+
+    out('[data-rb-sub]').textContent = money(q.sub);
+    out('[data-rb-tax]').textContent = money(q.tax);
+    out('[data-rb-total]').textContent = money(q.total);
+    out('[data-rb-pp]').textContent = money(q.perPerson);
+    out('[data-rb-mini]').textContent = money(q.total);
+    next.total = q.total;
+
+    steps.forEach((b) => {
+      const dir = Number(b.getAttribute('data-rb-step'));
+      const atEdge = dir < 0 ? plan.people <= MIN_PEOPLE : plan.people >= MAX_PEOPLE;
+      b.setAttribute('aria-disabled', String(atEdge));
+    });
+
+    if (last.total !== undefined && last.total !== next.total && !reduce.matches) {
+      changed.forEach((li) => restart(li, 'is-fresh'));
+      restart(sums, 'is-fresh');
+      if (paper.animate) {
+        paper.animate(
+          [{ transform: 'translateY(-16px)' }, { transform: 'translateY(0)' }],
+          { duration: 320, easing: 'steps(4, end)' }
+        );
+      }
+    }
+    last = next;
+
+    if (speak) {
+      window.clearTimeout(liveTimer);
+      liveTimer = window.setTimeout(() => {
+        live.textContent = 'Weekly total ' + money(q.total) + ' for ' + q.count + ' meals, tax included.';
+      }, 300);
+    }
+  };
+
+  root.querySelectorAll('input[name="rb-meals"], input[name="rb-addon"]').forEach((el) => {
+    el.addEventListener('change', () => render(true));
+  });
+
+  // Stepper: buttons, typing and arrow keys on the number field
+  const setPeople = (n) => {
+    people.value = String(clampPeople(n));
+    render(true);
+  };
+  steps.forEach((b) => b.addEventListener('click', () => {
+    if (b.getAttribute('aria-disabled') === 'true') return;
+    const current = parseInt(people.value, 10);
+    setPeople((Number.isFinite(current) ? current : MIN_PEOPLE) + Number(b.getAttribute('data-rb-step')));
+  }));
+  people.addEventListener('input', () => {
+    const v = parseInt(people.value, 10);
+    if (Number.isFinite(v) && v >= MIN_PEOPLE && v <= MAX_PEOPLE) render(true);
+  });
+  people.addEventListener('change', () => {
+    const v = parseInt(people.value, 10);
+    setPeople(Number.isFinite(v) ? v : MIN_PEOPLE);
+  });
+
+  render(false);
+})();
+</script>
+</body>
+</html>

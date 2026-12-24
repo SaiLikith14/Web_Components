@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RSVP Card call to action for Room Nine</title>
+<meta name="description" content="A gallery invitation where you circle yes, no or maybe, and each answer has its own next step.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&amp;family=Commissioner:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+/* Hallmark · call to action · custom · component scope · signature: a pen circle drawn around the answer you choose */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V4 · weakest: S, a reply card is a known form; the pen ring and the honest "no" make it worth answering */
+/* Hallmark · waive 26b · Friday 14 May 2027, 6 to 9 in the evening · an answer is circled from the start, so the reply for the evening can always be sent */
+:root {
+  --rv-bg: oklch(84% 0.062 236);
+  --rv-ink: oklch(23% 0.055 262);
+  --rv-soft: oklch(42% 0.045 260);
+  --rv-lift: oklch(36% 0.08 262);
+  --rv-card: oklch(98.6% 0.006 236);
+  --rv-shade: oklch(72% 0.075 240);
+  --rv-pen: oklch(54% 0.21 27);
+  --rv-focus: var(--rv-ink);
+  --rv-font: "Commissioner", "Segoe UI", sans-serif;
+  --rv-face: "Yeseva One", Georgia, serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body { background: var(--rv-bg); color: var(--rv-ink); font-family: var(--rv-font); -webkit-font-smoothing: antialiased; }
+
+.rv { box-sizing: border-box; min-height: min(100svh, 860px); background: var(--rv-bg); color: var(--rv-ink); font-family: var(--rv-font); font-size: 1.0625rem; line-height: 1.45; }
+.rv *, .rv *::before, .rv *::after { box-sizing: border-box; }
+.rv :where(h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote, fieldset, legend, pre) { margin: 0; padding: 0; border: 0; min-width: 0; }
+.rv :where(h1, h2, h3) { text-wrap: balance; }
+.rv :where(p, li) { text-wrap: pretty; }
+.rv [hidden] { display: none; }
+.rv :focus-visible { outline: 3px solid var(--rv-focus); outline-offset: 3px; }
+
+.rv { display: grid; padding: 44px max(44px, calc((100% - 1480px) / 2)) 56px; }
+.rv-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); background: var(--rv-card); box-shadow: 12px 12px 0 var(--rv-shade); }
+.rv-left { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding: clamp(24px, 3.4vw, 56px); border-right: 2px solid var(--rv-ink); }
+.rv-title { font: 400 clamp(3rem, 1rem + 6.2vw, 7rem)/0.98 var(--rv-face); letter-spacing: -0.03em; overflow-wrap: break-word; }
+.rv-show { font: 400 1.75rem/1.15 var(--rv-face); }
+.rv-facts { margin-top: 12px; font-size: 1.125rem; line-height: 1.45; }
+
+.rv-reply { display: flex; flex-direction: column; justify-content: space-between; gap: 28px; padding: clamp(24px, 3.4vw, 56px); min-width: 0; }
+.rv-answers { display: flex; justify-content: space-between; gap: 8px; }
+.rv-answers legend { padding-bottom: 20px; font-size: 1.125rem; }
+.rv-answers label { position: relative; display: grid; place-items: center; min-height: 112px; padding: 0 clamp(12px, 2vw, 32px); font: 400 clamp(2.5rem, 1.4rem + 2.9vw, 4.5rem)/1 var(--rv-face); letter-spacing: -0.02em; cursor: pointer; }
+.rv-answers label:hover { color: var(--rv-soft); }
+.rv-answers input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.rv-answers label:has(:focus-visible) { outline: 3px solid var(--rv-focus); outline-offset: 0; }
+.rv-answers svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--rv-pen); stroke-width: 5; stroke-linecap: round; pointer-events: none; }
+.rv-answers label:not(:has(:checked)) svg { display: none; }
+.rv-answers path { vector-effect: non-scaling-stroke; }
+.rv[data-ready] .rv-answers label:has(:checked) svg { animation: rv-ring 420ms cubic-bezier(0.4, 0.1, 0.3, 1); }
+@keyframes rv-ring {
+  0% { clip-path: polygon(50% 50%, 50% -20%, 50% -20%, 50% -20%, 50% -20%, 50% -20%); }
+  25% { clip-path: polygon(50% 50%, 50% -20%, -20% -20%, -20% 50%, -20% 50%, -20% 50%); }
+  50% { clip-path: polygon(50% 50%, 50% -20%, -20% -20%, -20% 120%, 50% 120%, 50% 120%); }
+  75% { clip-path: polygon(50% 50%, 50% -20%, -20% -20%, -20% 120%, 120% 120%, 120% 50%); }
+  100% { clip-path: polygon(50% -20%, 50% -20%, -20% -20%, -20% 120%, 120% 120%, 120% -20%); }
+}
+
+.rv-ask { min-height: 116px; }
+.rv-pair { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px; }
+.rv-ask label, .rv-count > span { display: block; padding-bottom: 8px; font-weight: 600; }
+.rv-ask input { width: 100%; min-height: 56px; padding: 0 16px; border: 2px solid var(--rv-ink); border-radius: 0; background: var(--rv-card); color: inherit; font: 400 1.125rem/1 var(--rv-font); }
+.rv-ask input[aria-invalid] { border-color: var(--rv-pen); }
+.rv-step { display: flex; border: 2px solid var(--rv-ink); }
+.rv-step button { width: 52px; height: 52px; border: 0; background: none; color: inherit; font: 600 1.5rem/1 var(--rv-font); cursor: pointer; }
+.rv-step button:hover { background: var(--rv-bg); }
+.rv-step button:active { background: var(--rv-shade); }
+.rv-step output { display: grid; place-items: center; width: 44px; font-size: 1.25rem; font-weight: 600; }
+.rv-calm { max-width: 40ch; font-size: 1.25rem; line-height: 1.4; }
+.rv-act { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
+.rv-go { min-height: 60px; padding: 0 28px; border: 0; background: var(--rv-ink); color: var(--rv-card); font: 600 1.125rem/1 var(--rv-font); white-space: nowrap; cursor: pointer; }
+.rv-go:hover { background: var(--rv-lift); }
+.rv-go:active { transform: translateY(1px); }
+.rv-say { flex: 1 1 200px; color: var(--rv-soft); line-height: 1.35; }
+
+@media (max-width: 959px) {
+  .rv { padding: 16px 16px 28px; }
+  .rv-card { grid-template-columns: minmax(0, 1fr); box-shadow: 8px 8px 0 var(--rv-shade); }
+  .rv-left { gap: 24px; border-right: 0; border-bottom: 2px solid var(--rv-ink); }
+  .rv-title { font-size: clamp(2.75rem, 15vw, 6rem); }
+  .rv-reply { gap: 20px; }
+}
+@media (max-width: 479px) {
+  .rv-answers label { min-height: 88px; padding: 0 8px; font-size: clamp(1.625rem, 9vw, 2.75rem); }
+  .rv-answers svg { inset: 0 -4px; width: calc(100% + 8px); }
+  .rv-pair { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .rv-step { width: max-content; }
+  .rv-go { width: 100%; }
+  .rv-ask { min-height: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rv[data-ready] .rv-answers label:has(:checked) svg { animation: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="rv" aria-labelledby="rv-title">
+    <div class="rv-card">
+      <div class="rv-left">
+        <h2 class="rv-title" id="rv-title">Will you come?</h2>
+        <div>
+          <p class="rv-show">Small Paintings, Big Rooms</p>
+          <p class="rv-facts">Friday 14 May 2027, 6 to 9 in the evening.<br>Room Nine, 9 Tanner Lane. Sample event.</p>
+        </div>
+      </div>
+      <form class="rv-reply" novalidate data-form>
+        <fieldset class="rv-answers" data-answers>
+          <legend>Your answer. Circle one.</legend>
+          <label>Yes<input type="radio" name="rv-answer" value="yes" checked><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M58 9C30 3 4 20 3 49c-1 30 24 45 51 43 27-1 44-20 43-46C96 20 72 3 38 12"/></svg></label>
+          <label>No<input type="radio" name="rv-answer" value="no"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M60 7C34 1 2 16 3 50c1 28 22 44 50 43 26-1 45-19 44-45C96 22 74 6 42 10"/></svg></label>
+          <label>Maybe<input type="radio" name="rv-answer" value="maybe"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M56 6C28 4 3 18 2 48c-1 31 25 46 52 45 27-1 45-21 44-46C97 19 70 4 40 11"/></svg></label>
+        </fieldset>
+        <div class="rv-ask">
+          <div class="rv-pair" data-for="yes">
+            <div>
+              <label for="rv-name">Your name</label>
+              <input id="rv-name" type="text" autocomplete="name" aria-describedby="rv-say">
+            </div>
+            <div class="rv-count" role="group" aria-label="How many people">
+              <span aria-hidden="true">How many</span>
+              <div class="rv-step">
+                <button type="button" aria-label="One fewer" data-by="-1">−</button>
+                <output aria-live="polite" data-many>1</output>
+                <button type="button" aria-label="One more" data-by="1">+</button>
+              </div>
+            </div>
+          </div>
+          <p class="rv-calm" data-for="no" hidden>That is fine. The show stays up until 27 June, and the quiet hours are on Tuesday mornings.</p>
+          <div data-for="maybe" hidden>
+            <label for="rv-mail">Where should we write?</label>
+            <input id="rv-mail" type="email" autocomplete="email" aria-describedby="rv-say">
+          </div>
+        </div>
+        <div class="rv-act">
+          <button class="rv-go" type="submit" data-primary>Put me on the list</button>
+          <p class="rv-say" id="rv-say" role="status" data-say></p>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+<script>
+(() => {
+  const root = document.querySelector('.rv');
+  const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
+  root.dataset.js = '';
+
+  const go = $('[data-primary]'), say = $('[data-say]'), many = $('[data-many]');
+  const HINT = { yes: 'Your name goes on the door list.', no: 'It helps us count the glasses.', maybe: 'One email on the Monday before. That is all.' };
+  let people = 1;
+  const answer = () => $('[data-answers] :checked').value;
+
+  function write() {
+    const a = answer();
+    $$('[data-for]').forEach((x) => { x.hidden = x.dataset.for !== a; });
+    many.textContent = people;
+    go.textContent = { yes: people > 1 ? `Put me on the list for ${people}` : 'Put me on the list', no: 'Send my regrets', maybe: 'Remind me on Monday' }[a];
+    say.textContent = HINT[a];
+    $$('[aria-invalid]').forEach((x) => x.removeAttribute('aria-invalid'));
+  }
+  $('[data-answers]').addEventListener('change', () => { root.dataset.ready = ''; write(); });
+  $$('[data-by]').forEach((b) => b.addEventListener('click', () => {
+    people = Math.max(1, Math.min(4, people + Number(b.dataset.by)));
+    write();
+  }));
+  $('[data-form]').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const a = answer(), field = { yes: $('#rv-name'), maybe: $('#rv-mail') }[a];
+    if (field && (!field.value.trim() || !field.checkValidity())) {
+      field.setAttribute('aria-invalid', 'true');
+      say.textContent = a === 'yes' ? 'Add your name so the door can find you.' : 'Add an email address, such as ana@mail.example.';
+      field.focus();
+      return;
+    }
+    if (field) field.removeAttribute('aria-invalid');
+    say.textContent = `${{ yes: 'See you on Friday.', no: 'Thank you for telling us.', maybe: 'We will write on Monday 10 May.' }[a]} Demo: nothing was sent.`;
+  });
+  write();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conference Tickets pricing for Offline</title>
+<meta name="description" content="A perforated strip of conference tickets, each with dated price windows, a tear-off quantity stub and a running basket with a stated group rate.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · pricing · custom · component scope · signature: three tickets printed on one perforated strip, each with its own dated price windows and a tear-off stub that holds the quantity */
+/* Hallmark · pre-emit critique: P4 H4 E5 S5 R4 V4 · weakest: H, three tickets side by side can read as three cards; the joined strip, the uneven ticket widths and the black basket counter keep it one object */
+:root {
+  --ct-coral: oklch(74% 0.135 18);
+  --ct-coral-deep: oklch(66% 0.15 18);
+  --ct-stock: oklch(96.5% 0.012 70);
+  --ct-stock-2: oklch(92% 0.016 60);
+  --ct-ink: oklch(19% 0.012 20);
+  --ct-ink-soft: oklch(38% 0.02 20);
+  --ct-on-ink: oklch(96.5% 0.012 70);
+  --ct-on-ink-soft: oklch(80% 0.015 60);
+  --ct-font: "Chakra Petch", "Segoe UI", system-ui, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--ct-coral);
+  color: var(--ct-ink);
+  font-family: var(--ct-font);
+  -webkit-font-smoothing: antialiased;
+}
+main { flex: 1; }
+
+.ct {
+  padding: 40px 16px 56px;
+  background: var(--ct-coral);
+  color: var(--ct-ink);
+  font-family: var(--ct-font);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+.ct *, .ct *::before, .ct *::after { box-sizing: border-box; }
+.ct :where(h2, h3, p, ul, ol) { margin: 0; }
+.ct :where(ul, ol) { padding: 0; list-style: none; }
+.ct :where(a) { color: inherit; }
+.ct :focus-visible { outline: 3px solid var(--ct-ink); outline-offset: 2px; }
+
+.ct-wrap { max-width: 1200px; margin-inline: auto; display: grid; gap: 24px; }
+
+/* Head */
+.ct-head { display: grid; gap: 16px; }
+.ct-head h2 {
+  font-weight: 700;
+  font-size: clamp(2.25rem, 1.4rem + 3.6vw, 4.25rem);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+.ct-facts { display: grid; gap: 4px; font-size: 1.0625rem; font-weight: 500; }
+.ct-facts .ct-quiet { font-size: 0.9375rem; font-weight: 400; }
+
+/* The strip */
+.ct-strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border-radius: 12px;
+  background: var(--ct-stock);
+}
+.ct-ticket {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto auto auto auto auto 1fr;
+  row-gap: 16px;
+  padding-top: 24px;
+  min-width: 0;
+}
+.ct-ticket > :not(.ct-stub) { margin-inline: 24px; }
+/* Perforation between tickets: a dashed seam with two punched notches */
+.ct-ticket + .ct-ticket { border-top: 2px dashed var(--ct-ink); }
+.ct-ticket + .ct-ticket::before,
+.ct-ticket + .ct-ticket::after {
+  content: "";
+  position: absolute;
+  top: -13px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--ct-coral);
+}
+.ct-ticket + .ct-ticket::before { left: -12px; }
+.ct-ticket + .ct-ticket::after { right: -12px; }
+
+.ct-tophead { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.ct-ticket h3 { font-weight: 700; font-size: 1.5rem; line-height: 1.1; }
+.ct-admit { font-size: 0.875rem; color: var(--ct-ink-soft); white-space: nowrap; }
+.ct-price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; }
+.ct-amount {
+  font-weight: 700;
+  font-size: clamp(2.5rem, 2.1rem + 1.4vw, 3.25rem);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.ct-window-now { font-size: 0.9375rem; color: var(--ct-ink-soft); }
+.ct-line { font-size: 0.9375rem; color: var(--ct-ink-soft); padding: 8px 0; }
+.ct-why { padding: 8px 12px; background: var(--ct-stock-2); border-left: 3px solid var(--ct-ink); color: var(--ct-ink); }
+.ct-list { display: grid; gap: 4px; }
+.ct-list li { position: relative; padding-left: 20px; }
+.ct-list li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.55em;
+  width: 8px;
+  height: 8px;
+  border: 2px solid var(--ct-ink);
+  transform: rotate(45deg);
+}
+
+/* Price windows: a dated timeline, one segmented row */
+.ct-windows { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 2px solid var(--ct-ink); }
+.ct-win { position: relative; display: grid; gap: 0; padding: 8px 8px 8px 12px; min-width: 0; }
+.ct-win + .ct-win { border-left: 2px solid var(--ct-ink); }
+.ct-win-name { font-size: 0.875rem; font-weight: 600; }
+.ct-win-price { font-size: 1.125rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.ct-win-date { font-size: 0.8125rem; color: var(--ct-ink-soft); white-space: nowrap; }
+.ct-win.is-now { background: var(--ct-ink); color: var(--ct-on-ink); }
+.ct-win.is-now .ct-win-date { color: var(--ct-on-ink-soft); }
+.ct-win.is-past .ct-win-price { text-decoration: none; color: var(--ct-ink-soft); }
+.ct-flag {
+  position: absolute;
+  top: -12px;
+  right: 8px;
+  padding: 0 8px;
+  border-radius: 4px;
+  background: var(--ct-coral);
+  color: var(--ct-ink);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 20px;
+}
+
+/* Tear-off stub with the quantity */
+.ct-stub {
+  position: relative;
+  padding: 16px 24px 20px;
+  border-top: 2px dashed var(--ct-ink-soft);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.ct-stub-note { font-size: 0.9375rem; color: var(--ct-ink-soft); }
+.ct-qty { display: none; align-items: center; gap: 12px; }
+.ct[data-js] .ct-qty { display: flex; }
+.ct-qty-label { font-weight: 600; white-space: nowrap; }
+.ct-step { display: inline-flex; border: 2px solid var(--ct-ink); border-radius: 8px; background: var(--ct-stock); }
+.ct-step button {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--ct-ink);
+  font: 700 1.375rem/1 var(--ct-font);
+  cursor: pointer;
+}
+.ct-step button:hover { background: var(--ct-stock-2); }
+.ct-step button:active { transform: scale(0.94); }
+.ct-step button:disabled { color: var(--ct-ink-soft); opacity: 0.45; cursor: not-allowed; transform: none; background: transparent; }
+.ct-step input {
+  width: 48px;
+  height: 44px;
+  border: 0;
+  border-inline: 2px solid var(--ct-ink);
+  border-radius: 0;
+  background: var(--ct-stock);
+  color: var(--ct-ink);
+  font: 700 1.125rem/1 var(--ct-font);
+  text-align: center;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+.ct-step input::-webkit-outer-spin-button,
+.ct-step input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.ct-step :focus-visible { outline-offset: -3px; }
+
+/* Basket counter */
+.ct-basket {
+  display: grid;
+  gap: 20px;
+  padding: 24px;
+  border-radius: 12px;
+  background: var(--ct-ink);
+  color: var(--ct-on-ink);
+}
+.ct-basket h3 { font-size: 1.25rem; font-weight: 700; }
+.ct-bl { display: grid; gap: 12px; }
+.ct-br { display: grid; gap: 16px; }
+.ct-lines { display: grid; gap: 4px; font-variant-numeric: tabular-nums; }
+.ct-lines li { display: flex; justify-content: space-between; gap: 16px; }
+.ct-lines .ct-empty { color: var(--ct-on-ink-soft); }
+.ct-group { display: grid; gap: 4px; font-size: 0.9375rem; color: var(--ct-on-ink-soft); }
+.ct-group strong { color: var(--ct-on-ink); font-weight: 600; }
+.ct-sums { display: grid; gap: 4px; font-variant-numeric: tabular-nums; }
+.ct-sums p { display: flex; justify-content: space-between; gap: 16px; }
+.ct-total { align-items: baseline; padding-top: 8px; border-top: 1px solid var(--ct-on-ink-soft); }
+.ct-total-amount { font-size: 2.25rem; font-weight: 700; line-height: 1; }
+.ct-total-amount.is-new { animation: ct-pop 240ms cubic-bezier(0.3, 0.7, 0.2, 1); }
+@keyframes ct-pop { from { opacity: 0.3; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.ct-go {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 24px;
+  border-radius: 8px;
+  background: var(--ct-coral);
+  color: var(--ct-ink);
+  font: 700 1.0625rem/1.2 var(--ct-font);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.ct-go:hover { background: var(--ct-coral-deep); }
+.ct-go:active { transform: translateY(1px); }
+.ct-go[aria-disabled="true"] { background: var(--ct-ink-soft); color: var(--ct-on-ink); cursor: not-allowed; transform: none; }
+.ct-basket :focus-visible { outline-color: var(--ct-coral); }
+.ct-fine { font-size: 0.875rem; color: var(--ct-on-ink-soft); }
+
+.ct-sr {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+@media (min-width: 768px) {
+  .ct { padding: 48px 24px 64px; }
+  .ct-head { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: end; gap: 32px; }
+  .ct-basket { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px 40px; align-items: start; }
+  .ct-bl { grid-column: 1; grid-row: 1; }
+  .ct-group { grid-column: 1; grid-row: 2; }
+  .ct-br { grid-column: 2; grid-row: 1 / span 2; }
+}
+
+@media (min-width: 1024px) {
+  .ct-strip { grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr) minmax(0, 0.9fr); }
+  .ct-ticket + .ct-ticket { border-top: 0; border-left: 2px dashed var(--ct-ink); }
+  .ct-ticket + .ct-ticket::before { top: -12px; left: -13px; right: auto; }
+  .ct-ticket + .ct-ticket::after { top: auto; bottom: -12px; left: -13px; right: auto; }
+  .ct-strip { grid-template-rows: repeat(5, auto) 1fr; }
+  .ct-ticket { grid-row: 1 / span 6; grid-template-rows: subgrid; }
+  .ct-basket { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr); }
+  .ct-bl { grid-column: 1; grid-row: 1; }
+  .ct-group { grid-column: 2; grid-row: 1; }
+  .ct-br { grid-column: 3; grid-row: 1; }
+  .ct-go { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ct-total-amount.is-new { animation: none; }
+  .ct-step button:active, .ct-go:active { transform: none; }
+}
+</style>
+</head>
+<body>
+<main>
+<section class="ct" aria-labelledby="ct-title">
+  <div class="ct-wrap">
+    <div class="ct-head">
+      <h2 id="ct-title">Come to Offline, or watch it from home</h2>
+      <div class="ct-facts">
+        <p>Lisbon, June 10 and 11, 2027. Workshops on June 9.</p>
+        <p class="ct-quiet" data-ct-today>Sample prices in US dollars, with sample dates.</p>
+      </div>
+    </div>
+
+    <div class="ct-strip">
+      <article class="ct-ticket" data-ct-ticket="conf" aria-labelledby="ct-t-conf">
+        <div class="ct-tophead"><h3 id="ct-t-conf">Conference only</h3><span class="ct-admit">Admits one</span></div>
+        <p class="ct-price"><span class="ct-amount" data-ct-amount>$390</span> <span class="ct-window-now" data-ct-now>Early price</span></p>
+        <p class="ct-line">For the talks, the hallway chats and a long lunch.</p>
+        <ul class="ct-list">
+          <li>Both conference days</li>
+          <li>Lunch and coffee each day</li>
+          <li>Talk recordings afterwards</li>
+        </ul>
+        <ol class="ct-windows" aria-label="Price windows for Conference only">
+          <li class="ct-win is-now" data-ct-win="early"><span class="ct-win-name">Early</span><span class="ct-win-price">$390</span><span class="ct-win-date">to Feb 28</span></li>
+          <li class="ct-win" data-ct-win="standard"><span class="ct-win-name">Standard</span><span class="ct-win-price">$490</span><span class="ct-win-date">to Apr 30</span></li>
+          <li class="ct-win" data-ct-win="late"><span class="ct-win-name">Late</span><span class="ct-win-price">$590</span><span class="ct-win-date">to Jun 9</span></li>
+        </ol>
+        <div class="ct-stub">
+          <p class="ct-stub-note">In person, Lisbon</p>
+          <div class="ct-qty">
+            <label class="ct-qty-label" for="ct-q-conf">Tickets</label>
+            <span class="ct-step">
+              <button type="button" data-ct-step="-1" aria-label="One fewer Conference only ticket">&minus;</button>
+              <input id="ct-q-conf" type="number" inputmode="numeric" min="0" max="20" step="1" value="1" data-ct-qty aria-label="Conference only tickets">
+              <button type="button" data-ct-step="1" aria-label="One more Conference only ticket">+</button>
+            </span>
+          </div>
+        </div>
+      </article>
+
+      <article class="ct-ticket" data-ct-ticket="workshop" aria-labelledby="ct-t-workshop">
+        <div class="ct-tophead"><h3 id="ct-t-workshop">Conference plus workshop</h3><span class="ct-admit">Admits one</span></div>
+        <p class="ct-price"><span class="ct-amount" data-ct-amount>$640</span> <span class="ct-window-now" data-ct-now>Early price</span></p>
+        <p class="ct-line ct-why">Recommended if you want hands-on time: a full workshop day before the talks.</p>
+        <ul class="ct-list">
+          <li>Both conference days</li>
+          <li>One full-day workshop on June 9</li>
+          <li>Lunch and coffee, all three days</li>
+        </ul>
+        <ol class="ct-windows" aria-label="Price windows for Conference plus workshop">
+          <li class="ct-win is-now" data-ct-win="early"><span class="ct-win-name">Early</span><span class="ct-win-price">$640</span><span class="ct-win-date">to Feb 28</span></li>
+          <li class="ct-win" data-ct-win="standard"><span class="ct-win-name">Standard</span><span class="ct-win-price">$760</span><span class="ct-win-date">to Apr 30</span></li>
+          <li class="ct-win" data-ct-win="late"><span class="ct-win-name">Late</span><span class="ct-win-price">$880</span><span class="ct-win-date">to Jun 9</span></li>
+        </ol>
+        <div class="ct-stub">
+          <p class="ct-stub-note">In person, three days</p>
+          <div class="ct-qty">
+            <label class="ct-qty-label" for="ct-q-workshop">Tickets</label>
+            <span class="ct-step">
+              <button type="button" data-ct-step="-1" aria-label="One fewer Conference plus workshop ticket">&minus;</button>
+              <input id="ct-q-workshop" type="number" inputmode="numeric" min="0" max="20" step="1" value="0" data-ct-qty aria-label="Conference plus workshop tickets">
+              <button type="button" data-ct-step="1" aria-label="One more Conference plus workshop ticket">+</button>
+            </span>
+          </div>
+        </div>
+      </article>
+
+      <article class="ct-ticket" data-ct-ticket="online" aria-labelledby="ct-t-online">
+        <div class="ct-tophead"><h3 id="ct-t-online">Online pass</h3><span class="ct-admit">One screen</span></div>
+        <p class="ct-price"><span class="ct-amount" data-ct-amount>$90</span> <span class="ct-window-now" data-ct-now>Early price</span></p>
+        <p class="ct-line">For people who cannot travel: watch live or later.</p>
+        <ul class="ct-list">
+          <li>Live stream of both days</li>
+          <li>Talk recordings afterwards</li>
+          <li>The online question channel</li>
+        </ul>
+        <ol class="ct-windows" aria-label="Price windows for Online pass">
+          <li class="ct-win is-now" data-ct-win="early"><span class="ct-win-name">Early</span><span class="ct-win-price">$90</span><span class="ct-win-date">to Feb 28</span></li>
+          <li class="ct-win" data-ct-win="standard"><span class="ct-win-name">Standard</span><span class="ct-win-price">$120</span><span class="ct-win-date">to Apr 30</span></li>
+          <li class="ct-win" data-ct-win="late"><span class="ct-win-name">Late</span><span class="ct-win-price">$150</span><span class="ct-win-date">to Jun 9</span></li>
+        </ol>
+        <div class="ct-stub">
+          <p class="ct-stub-note">Anywhere</p>
+          <div class="ct-qty">
+            <label class="ct-qty-label" for="ct-q-online">Tickets</label>
+            <span class="ct-step">
+              <button type="button" data-ct-step="-1" aria-label="One fewer Online pass">&minus;</button>
+              <input id="ct-q-online" type="number" inputmode="numeric" min="0" max="20" step="1" value="0" data-ct-qty aria-label="Online passes">
+              <button type="button" data-ct-step="1" aria-label="One more Online pass">+</button>
+            </span>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="ct-basket" role="group" aria-labelledby="ct-basket-title">
+      <div class="ct-bl">
+        <h3 id="ct-basket-title">Your basket</h3>
+        <ul class="ct-lines" data-ct-lines>
+          <li><span>1 &times; Conference only</span><span>$390</span></li>
+        </ul>
+      </div>
+      <div class="ct-group">
+        <p><strong>Group of 5 or more</strong></p>
+        <p>Buy 5 or more tickets in one order and the whole order is 15% off. This is a sample group rate.</p>
+        <p data-ct-group-state>Not applied: 1 ticket in the basket.</p>
+      </div>
+      <div class="ct-br">
+        <div class="ct-sums">
+          <p><span>Subtotal</span><span data-ct-subtotal>$390</span></p>
+          <p><span>Group rate</span><span data-ct-discount>$0</span></p>
+          <p class="ct-total"><span>Total</span><span class="ct-total-amount" data-ct-total>$390</span></p>
+        </div>
+        <p class="ct-act"><a class="ct-go" href="#checkout" data-ct-go>Continue with 1 ticket</a></p>
+        <p class="ct-fine">Demo basket: nothing is reserved or charged.</p>
+      </div>
+    </div>
+
+    <p class="ct-sr" role="status" aria-live="polite" data-ct-live></p>
+  </div>
+</section>
+</main>
+
+<script>
+(() => {
+  const root = document.querySelector('.ct');
+  if (!root) return;
+  root.setAttribute('data-js', '');
+
+  // Sample data: price windows (last day, inclusive) and prices in US dollars.
+  const WINDOWS = [
+    { id: 'early', name: 'Early', ends: '2027-02-28' },
+    { id: 'standard', name: 'Standard', ends: '2027-04-30' },
+    { id: 'late', name: 'Late', ends: '2027-06-09' },
+  ];
+  const TICKETS = {
+    conf: { name: 'Conference only', prices: { early: 390, standard: 490, late: 590 } },
+    workshop: { name: 'Conference plus workshop', prices: { early: 640, standard: 760, late: 880 } },
+    online: { name: 'Online pass', prices: { early: 90, standard: 120, late: 150 } },
+  };
+  const ORDER = ['conf', 'workshop', 'online'];
+  const GROUP_MIN = 5;
+  const GROUP_RATE = 0.15;
+  const QTY_MIN = 0;
+  const QTY_MAX = 20;
+
+  const pad = (n) => String(n).padStart(2, '0');
+  const isoDay = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+
+  // The window that holds today; after the last one, Late is shown and flagged as passed.
+  const windowFor = (today) => {
+    for (let i = 0; i < WINDOWS.length; i += 1) {
+      if (today <= WINDOWS[i].ends) return { index: i, passed: false };
+    }
+    return { index: WINDOWS.length - 1, passed: true };
+  };
+
+  const cents = (n) => Math.round(n * 100) / 100;
+  const basket = (qty, windowId) => {
+    const lines = ORDER.filter((id) => qty[id] > 0).map((id) => ({
+      id, name: TICKETS[id].name, qty: qty[id], each: TICKETS[id].prices[windowId],
+      amount: qty[id] * TICKETS[id].prices[windowId],
+    }));
+    const count = lines.reduce((s, l) => s + l.qty, 0);
+    const subtotal = lines.reduce((s, l) => s + l.amount, 0);
+    const group = count >= GROUP_MIN;
+    const discount = group ? cents(subtotal * GROUP_RATE) : 0;
+    return { lines, count, subtotal, group, discount, total: cents(subtotal - discount) };
+  };
+
+  const fmt = {};
+  const money = (n) => {
+    const whole = Math.abs(n - Math.round(n)) < 0.005;
+    const key = whole ? 'w' : 'c';
+    if (!fmt[key]) {
+      fmt[key] = new Intl.NumberFormat('en-US', {
+        style: 'currency', currency: 'USD',
+        minimumFractionDigits: whole ? 0 : 2, maximumFractionDigits: whole ? 0 : 2,
+      });
+    }
+    return fmt[key].format(whole ? Math.round(n) : n);
+  };
+  const shortDate = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric' });
+  const longDate = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+  const parseDay = (s) => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+  const plural = (n, one, many) => n + ' ' + (n === 1 ? one : many);
+
+  const now = new Date();
+  const current = windowFor(isoDay(now));
+  const win = WINDOWS[current.index];
+
+  // Paint the windows and the headline price on each ticket.
+  ORDER.forEach((id) => {
+    const t = root.querySelector('[data-ct-ticket="' + id + '"]');
+    t.querySelector('[data-ct-amount]').textContent = money(TICKETS[id].prices[win.id]);
+    t.querySelector('[data-ct-now]').textContent = current.passed
+      ? 'Late price'
+      : win.name + ' price, until ' + shortDate.format(parseDay(win.ends));
+    WINDOWS.forEach((w, i) => {
+      const cell = t.querySelector('[data-ct-win="' + w.id + '"]');
+      const past = i < current.index || (current.passed && i === current.index);
+      const isNow = i === current.index && !current.passed;
+      cell.classList.toggle('is-now', isNow);
+      cell.classList.toggle('is-past', past);
+      cell.querySelector('.ct-win-price').textContent = money(TICKETS[id].prices[w.id]);
+      cell.querySelector('.ct-win-date').textContent = (past ? 'ended ' : 'to ') + shortDate.format(parseDay(w.ends));
+      const old = cell.querySelector('.ct-flag, .ct-sr');
+      if (old) old.remove();
+      if (isNow) {
+        const flag = document.createElement('span');
+        flag.className = 'ct-flag';
+        flag.textContent = 'Now';
+        cell.append(flag);
+      }
+      if (isNow) cell.setAttribute('aria-current', 'true'); else cell.removeAttribute('aria-current');
+    });
+  });
+  root.querySelector('[data-ct-today]').textContent = current.passed
+    ? 'Sample prices in US dollars. The sample dates have passed, so Late prices show.'
+    : 'Sample prices in US dollars, for today, ' + longDate.format(now) + '. Dates are samples.';
+
+  // Basket
+  const inputs = {};
+  ORDER.forEach((id) => { inputs[id] = root.querySelector('[data-ct-ticket="' + id + '"] [data-ct-qty]'); });
+  const linesEl = root.querySelector('[data-ct-lines]');
+  const subEl = root.querySelector('[data-ct-subtotal]');
+  const discEl = root.querySelector('[data-ct-discount]');
+  const totalEl = root.querySelector('[data-ct-total]');
+  const groupEl = root.querySelector('[data-ct-group-state]');
+  const go = root.querySelector('[data-ct-go]');
+  const live = root.querySelector('[data-ct-live]');
+
+  const clamp = (v) => Math.min(QTY_MAX, Math.max(QTY_MIN, Math.round(v)));
+  const readQty = () => {
+    const q = {};
+    ORDER.forEach((id) => {
+      const v = Number(inputs[id].value);
+      q[id] = Number.isFinite(v) ? clamp(v) : 0;
+    });
+    return q;
+  };
+
+  let liveTimer = 0;
+  const announce = (text) => {
+    window.clearTimeout(liveTimer);
+    liveTimer = window.setTimeout(() => { live.textContent = text; }, 300);
+  };
+
+  const render = (speak) => {
+    const qty = readQty();
+    const b = basket(qty, win.id);
+    linesEl.textContent = '';
+    if (!b.lines.length) {
+      const li = document.createElement('li');
+      li.className = 'ct-empty';
+      li.textContent = 'No tickets yet. Use the stubs above.';
+      linesEl.append(li);
+    }
+    b.lines.forEach((l) => {
+      const li = document.createElement('li');
+      const a = document.createElement('span');
+      a.textContent = l.qty + ' \u00d7 ' + l.name;
+      const c = document.createElement('span');
+      c.textContent = money(l.amount);
+      li.append(a, c);
+      linesEl.append(li);
+    });
+    subEl.textContent = money(b.subtotal);
+    discEl.textContent = b.discount ? '\u2212' + money(b.discount) : money(0);
+    if (totalEl.textContent !== money(b.total) && speak) {
+      totalEl.classList.remove('is-new');
+      void totalEl.offsetWidth;
+      totalEl.classList.add('is-new');
+    }
+    totalEl.textContent = money(b.total);
+    groupEl.textContent = b.group
+      ? 'Applied: ' + plural(b.count, 'ticket', 'tickets') + ', 15% off the order.'
+      : 'Not applied: ' + plural(b.count, 'ticket', 'tickets') + ' in the basket.';
+
+    if (b.count) {
+      go.textContent = 'Continue with ' + plural(b.count, 'ticket', 'tickets');
+      go.removeAttribute('aria-disabled');
+    } else {
+      go.textContent = 'Add a ticket to continue';
+      go.setAttribute('aria-disabled', 'true');
+    }
+
+    ORDER.forEach((id) => {
+      const t = root.querySelector('[data-ct-ticket="' + id + '"]');
+      t.querySelector('[data-ct-step="-1"]').disabled = qty[id] <= QTY_MIN;
+      t.querySelector('[data-ct-step="1"]').disabled = qty[id] >= QTY_MAX;
+    });
+
+    if (speak) {
+      announce(b.count
+        ? 'Basket: ' + plural(b.count, 'ticket', 'tickets') + (b.group ? ', group rate applied' : '') + ', total ' + money(b.total) + '.'
+        : 'Basket is empty.');
+    }
+  };
+
+  ORDER.forEach((id) => {
+    const input = inputs[id];
+    const t = root.querySelector('[data-ct-ticket="' + id + '"]');
+    t.querySelectorAll('[data-ct-step]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const next = clamp((Number(input.value) || 0) + Number(btn.dataset.ctStep));
+        input.value = String(next);
+        render(true);
+        if (btn.disabled) input.focus();
+      });
+    });
+    input.addEventListener('input', () => render(true));
+    input.addEventListener('change', () => {
+      const v = Number(input.value);
+      input.value = String(Number.isFinite(v) ? clamp(v) : 0);
+      render(true);
+    });
+  });
+
+  go.addEventListener('click', (e) => {
+    if (go.getAttribute('aria-disabled') === 'true') e.preventDefault();
+  });
+
+  render(false);
+})();
+</script>
+</body>
+</html>

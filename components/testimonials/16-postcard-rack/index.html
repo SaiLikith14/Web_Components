@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Postcard Rack testimonials for Sunday Market</title>
+<meta name="description" content="A testimonials section drawn as a spinning postcard rack: turn the rack to a card, then flip it over to read the message on the back.">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · testimonials · custom · component scope · signature: a souvenir postcard rack that turns in 3D to a card, and each card flips over to show a handwritten-style message, stamp and postmark from a market regular */
+/* Hallmark · pre-emit critique: P5 H4 E4 S4 R4 V5 · weakest: E, the quote hides behind two steps; the front carries a visible Turn over chip and the number buttons jump straight to any card */
+:root {
+  --pr-sky: oklch(84% 0.075 228);
+  --pr-yellow: oklch(89% 0.15 92);
+  --pr-tomato: oklch(57% 0.2 30);
+  --pr-ink: oklch(23% 0.035 255);
+  --pr-muted: oklch(36% 0.03 255);
+  --pr-stock: oklch(98% 0.008 90);
+  --pr-rule: oklch(82% 0.02 230);
+  --pr-wire: oklch(42% 0.03 250);
+  --pr-white: oklch(99.5% 0.003 90);
+  --pr-shadow: oklch(25% 0.04 250 / 0.22);
+  --pr-font-display: "Shrikhand", "Cooper Black", Georgia, serif;
+  --pr-font: "Work Sans", "Segoe UI", system-ui, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--pr-sky);
+  color: var(--pr-ink);
+  font-family: var(--pr-font);
+  -webkit-font-smoothing: antialiased;
+}
+
+.pr {
+  padding: 56px 24px 80px;
+  background: var(--pr-sky);
+  color: var(--pr-ink);
+  font-family: var(--pr-font);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.pr *, .pr *::before, .pr *::after { box-sizing: border-box; }
+.pr :where(h2, p, blockquote, figure) { margin: 0; }
+.pr :where(h2) { text-wrap: balance; }
+.pr :focus-visible { outline: 3px solid var(--pr-ink); outline-offset: 3px; }
+
+.pr-wrap {
+  max-width: 1200px;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 48px 64px;
+  align-items: center;
+}
+
+/* Intro column */
+.pr-intro { container-type: inline-size; min-width: 0; }
+.pr-title {
+  font-size: min(clamp(2.25rem, 1.4rem + 2.8vw, 3.75rem), 13cqi);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+.pr-lede { max-width: 36ch; margin-top: 16px; font-size: 1.125rem; }
+.pr:not([data-js]) .pr-lede { display: none; }
+.pr-sample a { color: inherit; }
+.pr-sample { max-width: 42ch; margin-top: 16px; color: var(--pr-muted); font-size: 0.9375rem; }
+
+.pr-controls { display: grid; gap: 16px; margin-top: 32px; }
+.pr:not([data-js]) .pr-controls { display: none; }
+.pr-turns { display: flex; flex-wrap: wrap; gap: 8px; }
+.pr-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 20px;
+  border: 2px solid var(--pr-ink);
+  border-radius: 999px;
+  background: var(--pr-white);
+  color: var(--pr-ink);
+  font: 600 1rem/1 var(--pr-font);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.pr-btn svg { width: 18px; height: 18px; }
+.pr-btn:hover { background: var(--pr-yellow); }
+.pr-btn:active { transform: translateY(1px); }
+.pr-btn:disabled { color: var(--pr-muted); border-color: var(--pr-muted); cursor: not-allowed; }
+.pr-nums { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.pr-nums-label { margin-right: 4px; color: var(--pr-muted); font-size: 0.9375rem; }
+.pr-num {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--pr-ink);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--pr-ink);
+  font: 700 1rem/1 var(--pr-font);
+  cursor: pointer;
+}
+.pr-num:hover { background: var(--pr-white); }
+.pr-num[aria-current="true"] { background: var(--pr-tomato); border-color: var(--pr-tomato); color: var(--pr-white); }
+
+/* Rack, no script: the backs of the cards in a plain grid */
+.pr-rackwrap { min-width: 0; }
+.pr-sign, .pr-pole, .pr-base, .pr-cage { display: none; }
+.pr-stage { container-type: inline-size; }
+.pr-rack { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px; }
+.pr-front { display: none; padding: 24px; }
+.pr-back {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  grid-template-areas: "msg stamp" "msg addr" "msg act";
+  grid-template-rows: auto 1fr auto;
+  gap: 12px 24px;
+  padding: 24px;
+  background: var(--pr-stock);
+  box-shadow: 0 2px 0 var(--pr-rule), 0 16px 28px -18px var(--pr-shadow);
+}
+.pr-back::before {
+  content: "";
+  position: absolute;
+  top: 24px;
+  bottom: 24px;
+  left: calc(60% - 4px);
+  border-left: 2px solid var(--pr-rule);
+}
+.pr-msg { grid-area: msg; align-self: center; font-size: 1.25rem; font-weight: 500; line-height: 1.35; }
+.pr-stamp {
+  grid-area: stamp;
+  justify-self: end;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 76px;
+  border: 4px dotted var(--pr-stock);
+  outline: 2px solid var(--pr-tomato);
+  outline-offset: -6px;
+  background: var(--pr-tomato);
+  color: var(--pr-white);
+  font-family: var(--pr-font-display);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+.pr-postmark {
+  position: absolute;
+  top: 40px;
+  right: 72px;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border: 2px solid var(--pr-wire);
+  border-radius: 50%;
+  color: var(--pr-wire);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.1;
+  text-align: center;
+  opacity: 0.7;
+  transform: rotate(-14deg);
+}
+.pr-addr { grid-area: addr; align-self: end; font-size: 0.9375rem; line-height: 1.4; }
+.pr-addr span { display: block; padding-bottom: 4px; border-bottom: 1px solid var(--pr-rule); }
+.pr-addr span + span { padding-top: 4px; }
+.pr-name { font-weight: 700; }
+.pr-role { color: var(--pr-muted); }
+
+.pr-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--pr-ink);
+  color: var(--pr-white);
+  font: 600 0.9375rem/1 var(--pr-font);
+  white-space: nowrap;
+}
+.pr-chip svg { width: 16px; height: 16px; }
+.pr-back-act { grid-area: act; justify-self: end; }
+
+.pr-sr {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+/* Rack, with script: a four-sided turning rack */
+.pr[data-js] .pr-rackwrap { position: relative; display: grid; justify-items: center; padding-bottom: 8px; }
+.pr[data-js] .pr-sign {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  padding: 12px 32px 16px;
+  border-radius: 16px 16px 8px 8px;
+  background: var(--pr-tomato);
+  color: var(--pr-white);
+  text-align: center;
+  box-shadow: 0 4px 0 var(--pr-ink);
+}
+.pr-sign-name { font-family: var(--pr-font-display); font-size: 1.75rem; line-height: 1.1; }
+.pr-sign-note { font-size: 0.875rem; font-weight: 600; }
+.pr[data-js] .pr-pole {
+  display: block;
+  position: absolute;
+  top: 40px;
+  bottom: 24px;
+  left: calc(50% - 6px);
+  width: 12px;
+  border-radius: 6px;
+  background: var(--pr-wire);
+}
+.pr[data-js] .pr-base {
+  display: block;
+  position: relative;
+  width: 200px;
+  height: 20px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: var(--pr-wire);
+}
+
+.pr[data-js] .pr-stage {
+  --pr-w: min(480px, calc(100cqi - 32px));
+  position: relative;
+  display: grid;
+  justify-items: center;
+  width: 100%;
+  padding-block: 24px;
+  perspective: 1400px;
+  touch-action: pan-y;
+  cursor: grab;
+}
+.pr[data-js] .pr-cage {
+  display: block;
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: calc(50% - var(--pr-w) / 2 - 16px);
+  right: calc(50% - var(--pr-w) / 2 - 16px);
+  border: 3px solid var(--pr-wire);
+  border-radius: 8px;
+  background: repeating-linear-gradient(to bottom, transparent 0 46px, var(--pr-wire) 46px 49px);
+  opacity: 0.85;
+}
+.pr[data-js] .pr-rack {
+  --pr-angle: 0deg;
+  position: relative;
+  display: block;
+  width: var(--pr-w);
+  aspect-ratio: 3 / 2;
+  transform-style: preserve-3d;
+  transform: translateZ(calc(var(--pr-w) / -2)) rotateY(var(--pr-angle));
+  transition: transform 720ms cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+.pr[data-js] .pr-rack.is-dragging { transition: none; }
+.pr[data-js] .pr-face {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(calc(var(--pr-i) * 90deg)) translateZ(calc(var(--pr-w) / 2));
+  transform-style: preserve-3d;
+  visibility: hidden;
+}
+.pr[data-js] .pr-face.is-shown { visibility: visible; }
+.pr[data-js] .pr-card {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 600ms cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+.pr[data-js] .pr-card.is-flipped { transform: rotateY(180deg); }
+.pr[data-js] .pr-front, .pr[data-js] .pr-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+}
+.pr[data-js] .pr-back { transform: rotateY(180deg); }
+.pr[data-js] .pr-front {
+  display: block;
+  box-shadow: 0 16px 28px -18px var(--pr-shadow);
+}
+
+/* Fronts: a photo inside a white postcard edge */
+.pr-front { background: var(--pr-stock); }
+.pr-front img { position: absolute; inset: 12px; width: calc(100% - 24px); height: calc(100% - 24px); object-fit: cover; pointer-events: none; }
+.pr-front::after { content: ""; position: absolute; inset: 12px; background: linear-gradient(to bottom, oklch(from var(--pr-ink) l c h / 0.72), oklch(from var(--pr-ink) l c h / 0.5) 42%, oklch(from var(--pr-ink) l c h / 0) 78%); }
+.pr-front-text {
+  position: relative;
+  z-index: 1;
+  display: block;
+  max-width: 9ch;
+  padding: 8px;
+  color: var(--pr-white);
+  font-family: var(--pr-font-display);
+  font-size: clamp(2rem, 1rem + 5cqi, 3.25rem);
+  line-height: 1.02;
+}
+.pr-flip {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 28px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.pr-flip:focus-visible { outline-offset: -6px; }
+.pr-flip:hover .pr-chip { background: var(--pr-tomato); }
+.pr-back-act:hover { background: var(--pr-tomato); }
+.pr-back-act { border: 0; cursor: pointer; }
+
+@media (max-width: 899px) {
+  .pr-wrap { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 599px) {
+  .pr { padding: 40px 16px 64px; }
+  .pr[data-js] .pr-stage { --pr-w: min(340px, calc(100cqi - 32px)); }
+  .pr[data-js] .pr-rack { aspect-ratio: 2 / 3; }
+  .pr-back {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "addr stamp" "msg msg" "act act";
+    grid-template-rows: auto 1fr auto;
+    padding: 20px;
+  }
+  .pr-back::before { display: none; }
+  .pr-stamp { width: 52px; height: 62px; font-size: 1.25rem; }
+  .pr-postmark { display: none; }
+  .pr-addr { align-self: start; }
+  .pr-msg { align-self: center; }
+  .pr[data-js] .pr-cage { left: calc(50% - var(--pr-w) / 2 - 12px); right: calc(50% - var(--pr-w) / 2 - 12px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pr[data-js] .pr-rack, .pr[data-js] .pr-card { transition: none; }
+  .pr-btn:active { transform: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="pr" aria-labelledby="pr-title">
+    <div class="pr-wrap">
+      <div class="pr-intro">
+        <h2 class="pr-title" id="pr-title">Postcards from our Sunday regulars</h2>
+        <p class="pr-lede">Turn the rack, pick a card and flip it over.</p>
+        <p class="pr-sample">Sample quotes for a fictional brand. Photos on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a> by <a href="https://unsplash.com/@nicsandman20?utm_source=component_library&amp;utm_medium=referral">Nicholas Ng</a>, <a href="https://unsplash.com/@klaus20?utm_source=component_library&amp;utm_medium=referral">Claudio Grande</a>, <a href="https://unsplash.com/@markusspiske?utm_source=component_library&amp;utm_medium=referral">Markus Spiske</a> and <a href="https://unsplash.com/@eprouzet?utm_source=component_library&amp;utm_medium=referral">Eric Prouzet</a>.</p>
+        <div class="pr-controls">
+          <div class="pr-turns">
+            <button class="pr-btn" type="button" data-pr-turn="-1" aria-controls="pr-rack">
+              <svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M7 4 2.5 9 7 14M3 9h12.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Turn left
+            </button>
+            <button class="pr-btn" type="button" data-pr-turn="1" aria-controls="pr-rack">
+              Turn right
+              <svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="m11 4 4.5 5-4.5 5M15 9H2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <div class="pr-nums" role="group" aria-label="Go to postcard">
+            <span class="pr-nums-label" aria-hidden="true">Card</span>
+            <button class="pr-num" type="button" data-pr-go="0" aria-label="Postcard 1" aria-current="true">1</button>
+            <button class="pr-num" type="button" data-pr-go="1" aria-label="Postcard 2">2</button>
+            <button class="pr-num" type="button" data-pr-go="2" aria-label="Postcard 3">3</button>
+            <button class="pr-num" type="button" data-pr-go="3" aria-label="Postcard 4">4</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pr-rackwrap" role="region" aria-roledescription="carousel" aria-label="Postcard rack">
+        <span class="pr-pole" aria-hidden="true"></span>
+        <div class="pr-sign" aria-hidden="true"><span class="pr-sign-name">Sunday Market</span><span class="pr-sign-note">Postcards, take one</span></div>
+        <div class="pr-stage" data-pr-stage>
+          <span class="pr-cage" aria-hidden="true"></span>
+          <div class="pr-rack" id="pr-rack" aria-live="off">
+            <div class="pr-face" style="--pr-i: 0" role="group" aria-roledescription="slide" aria-label="1 of 4">
+              <figure class="pr-card">
+                <div class="pr-front">
+                  <img src="https://images.unsplash.com/photo-1761210719325-283557e92487?w=1000&amp;q=80&amp;auto=format&amp;fit=crop" alt="Handmade glazed bowls and a cup on an outdoor stall in low sun" style="object-position: 50% 75%" draggable="false">
+                  <span class="pr-front-text">Fresh from the kiln</span>
+                </div>
+                <div class="pr-back">
+                  <blockquote class="pr-msg"><p>“My first Sunday I sold three bowls and talked to the cheese man all afternoon.”</p></blockquote>
+                  <span class="pr-stamp" aria-hidden="true">S</span>
+                  <span class="pr-postmark" aria-hidden="true">Ropewalk Yard</span>
+                  <figcaption class="pr-addr"><span class="pr-name">From Hattie Brennan</span><span class="pr-role">Potter, Kiln Lane Ceramics</span></figcaption>
+                </div>
+              </figure>
+            </div>
+            <div class="pr-face" style="--pr-i: 1" role="group" aria-roledescription="slide" aria-label="2 of 4">
+              <figure class="pr-card">
+                <div class="pr-front">
+                  <img src="https://images.unsplash.com/photo-1788127563147-f859fd8a6928?w=1000&amp;q=80&amp;auto=format&amp;fit=crop" alt="Fruit and vegetable stall under green and grey umbrellas in an old square" style="object-position: 45% 60%" draggable="false">
+                  <span class="pr-front-text">Wish you were here</span>
+                </div>
+                <div class="pr-back">
+                  <blockquote class="pr-msg"><p>“I come for tomatoes and leave with a hand-bound notebook and a fern.”</p></blockquote>
+                  <span class="pr-stamp" aria-hidden="true">M</span>
+                  <span class="pr-postmark" aria-hidden="true">Ropewalk Yard</span>
+                  <figcaption class="pr-addr"><span class="pr-name">From Omar Haddad</span><span class="pr-role">Architect, Fold and Line Studio</span></figcaption>
+                </div>
+              </figure>
+            </div>
+            <div class="pr-face" style="--pr-i: 2" role="group" aria-roledescription="slide" aria-label="3 of 4">
+              <figure class="pr-card">
+                <div class="pr-front">
+                  <img src="https://images.unsplash.com/photo-1573481078935-b9605167e06b?w=1000&amp;q=80&amp;auto=format&amp;fit=crop" alt="Green crates of tomatoes, onions, garlic and aubergines with chalk price signs" style="object-position: 55% 45%" draggable="false">
+                  <span class="pr-front-text">See you at stall 14</span>
+                </div>
+                <div class="pr-back">
+                  <blockquote class="pr-msg"><p>“They moved my stall into the shade before I asked. My lettuces stopped sulking, and so did I.”</p></blockquote>
+                  <span class="pr-stamp" aria-hidden="true">V</span>
+                  <span class="pr-postmark" aria-hidden="true">Ropewalk Yard</span>
+                  <figcaption class="pr-addr"><span class="pr-name">From Bea Okonkwo</span><span class="pr-role">Grower, Two Sparrows Farm</span></figcaption>
+                </div>
+              </figure>
+            </div>
+            <div class="pr-face" style="--pr-i: 3" role="group" aria-roledescription="slide" aria-label="4 of 4">
+              <figure class="pr-card">
+                <div class="pr-front">
+                  <img src="https://images.unsplash.com/photo-1725297952102-ab28892a31ab?w=1000&amp;q=80&amp;auto=format&amp;fit=crop" alt="Rustic flour-dusted loaves piled on a cloth in warm light" style="object-position: 45% 50%" draggable="false">
+                  <span class="pr-front-text">Back next Sunday</span>
+                </div>
+                <div class="pr-back">
+                  <blockquote class="pr-msg"><p>“My kids run a lemonade table beside my bread now. They charge me for every cup.”</p></blockquote>
+                  <span class="pr-stamp" aria-hidden="true">B</span>
+                  <span class="pr-postmark" aria-hidden="true">Ropewalk Yard</span>
+                  <figcaption class="pr-addr"><span class="pr-name">From Lukas Weber</span><span class="pr-role">Weekend baker, Crumb Theory</span></figcaption>
+                </div>
+              </figure>
+            </div>
+          </div>
+        </div>
+        <span class="pr-base" aria-hidden="true"></span>
+      </div>
+    </div>
+    <p class="pr-sr" role="status" aria-live="polite" data-pr-live></p>
+  </section>
+</main>
+
+<script>
+(() => {
+  const root = document.querySelector('.pr');
+  if (!root) return;
+  root.setAttribute('data-js', '');
+
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const region = root.querySelector('.pr-rackwrap');
+  const stage = root.querySelector('[data-pr-stage]');
+  const rack = root.querySelector('.pr-rack');
+  const faces = Array.from(root.querySelectorAll('.pr-face'));
+  const nums = Array.from(root.querySelectorAll('[data-pr-go]'));
+  const live = root.querySelector('[data-pr-live]');
+  const N = faces.length;
+  const TURN_ICON = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M13 7.5A5 5 0 1 0 11.5 11.5M13 3v4.5H8.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  let idx = 0;
+  let angle = 0;
+  let hideTimer = 0;
+
+  const cards = faces.map((face, i) => {
+    const card = face.querySelector('.pr-card');
+    const front = face.querySelector('.pr-front');
+    const back = face.querySelector('.pr-back');
+    const sender = face.querySelector('.pr-name').textContent.replace(/^From /, '');
+
+    const flip = document.createElement('button');
+    flip.type = 'button';
+    flip.className = 'pr-flip';
+    flip.innerHTML = '<span class="pr-chip">' + TURN_ICON + 'Turn over</span><span class="pr-sr"> to read ' + sender + '’s postcard</span>';
+    front.append(flip);
+
+    const unflip = document.createElement('button');
+    unflip.type = 'button';
+    unflip.className = 'pr-chip pr-back-act';
+    unflip.innerHTML = TURN_ICON + 'Turn back';
+    back.append(unflip);
+
+    const setFlipped = (on, focus) => {
+      card.classList.toggle('is-flipped', on);
+      flip.tabIndex = on ? -1 : 0;
+      unflip.tabIndex = on ? 0 : -1;
+      flip.setAttribute('aria-hidden', on ? 'true' : 'false');
+      unflip.setAttribute('aria-hidden', on ? 'false' : 'true');
+      if (focus) (on ? unflip : flip).focus({ preventScroll: true });
+    };
+    flip.addEventListener('click', () => {
+      setFlipped(true, true);
+      live.textContent = 'Back of postcard ' + (i + 1) + ', from ' + sender + '.';
+    });
+    unflip.addEventListener('click', () => {
+      setFlipped(false, true);
+      live.textContent = 'Front of postcard ' + (i + 1) + '.';
+    });
+    setFlipped(false, false);
+    return { face, setFlipped, sender, title: face.querySelector('.pr-front-text').textContent };
+  });
+
+  const sync = () => {
+    faces.forEach((face, i) => { face.inert = i !== idx; });
+    nums.forEach((b, i) => {
+      if (i === idx) b.setAttribute('aria-current', 'true');
+      else b.removeAttribute('aria-current');
+    });
+  };
+
+  const showOnly = (list) => {
+    faces.forEach((face, i) => face.classList.toggle('is-shown', list.includes(i)));
+  };
+
+  const turn = (steps, announce) => {
+    if (!steps) return;
+    const from = idx;
+    cards[from].setFlipped(false, false);
+    idx = (((idx + steps) % N) + N) % N;
+    angle -= steps * 90;
+    const visible = [from, idx];
+    if (Math.abs(steps) === 2) visible.push((from + Math.sign(steps) + N) % N);
+    showOnly(visible);
+    rack.style.setProperty('--pr-angle', angle + 'deg');
+    window.clearTimeout(hideTimer);
+    hideTimer = window.setTimeout(() => showOnly([idx]), reduce.matches ? 0 : 760);
+    sync();
+    if (announce !== false) {
+      live.textContent = 'Postcard ' + (idx + 1) + ' of ' + N + ': ' + cards[idx].title + '.';
+    }
+  };
+
+  const goTo = (target) => {
+    let d = (((target - idx) % N) + N) % N;
+    if (d === 3) d = -1;
+    turn(d);
+  };
+
+  root.querySelectorAll('[data-pr-turn]').forEach((btn) => {
+    btn.addEventListener('click', () => turn(Number(btn.dataset.prTurn)));
+  });
+  nums.forEach((btn) => btn.addEventListener('click', () => goTo(Number(btn.dataset.prGo))));
+
+  region.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); turn(-1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); turn(1); }
+    else return;
+    const cur = cards[idx].face.querySelector('.pr-flip');
+    if (cur) cur.focus({ preventScroll: true });
+  });
+
+  // Drag sideways to turn the rack; a tap without movement stays a click on the card.
+  let drag = null;
+  let swallowClick = false;
+  const DEG_PER_PX = 0.3;
+  stage.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0) return;
+    drag = { id: e.pointerId, x: e.clientX, moved: false, dx: 0 };
+  });
+  stage.addEventListener('pointermove', (e) => {
+    if (!drag || drag.id !== e.pointerId) return;
+    drag.dx = e.clientX - drag.x;
+    if (!drag.moved && Math.abs(drag.dx) > 8) {
+      drag.moved = true;
+      stage.setPointerCapture(e.pointerId);
+      rack.classList.add('is-dragging');
+      cards[idx].setFlipped(false, false);
+      window.clearTimeout(hideTimer);
+      showOnly([idx, (idx + 1) % N, (idx + N - 1) % N]);
+    }
+    if (drag.moved) rack.style.setProperty('--pr-angle', angle + drag.dx * DEG_PER_PX + 'deg');
+  });
+  const endDrag = (e) => {
+    if (!drag || drag.id !== e.pointerId) return;
+    const d = drag;
+    drag = null;
+    if (!d.moved) return;
+    swallowClick = true;
+    window.setTimeout(() => { swallowClick = false; }, 0);
+    rack.classList.remove('is-dragging');
+    let steps = Math.round((-d.dx * DEG_PER_PX) / 90);
+    if (!steps && Math.abs(d.dx) > 60) steps = d.dx < 0 ? 1 : -1;
+    if (steps) {
+      turn(steps);
+    } else {
+      rack.style.setProperty('--pr-angle', angle + 'deg');
+      hideTimer = window.setTimeout(() => showOnly([idx]), reduce.matches ? 0 : 760);
+    }
+  };
+  stage.addEventListener('pointerup', endDrag);
+  stage.addEventListener('pointercancel', endDrag);
+  stage.addEventListener('click', (e) => {
+    if (swallowClick) { e.preventDefault(); e.stopPropagation(); }
+  }, true);
+
+  showOnly([0]);
+  sync();
+})();
+</script>
+</body>
+</html>

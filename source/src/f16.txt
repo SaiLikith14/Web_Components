@@ -1,0 +1,112 @@
+=== meta
+{ dir: 'feature-sections/16-layer-stack', p: 'ls', title: 'Layer Stack', brand: 'Slab', style: 'Exploded view you can pull apart', diff: 'hard', genre: 'playful',
+  summary: 'A mattress in four flat colours. Pull it apart with a slider and see what each layer does.',
+  interaction: 'Drag the slider to separate the layers, then press a layer to lift it out.',
+  fonts: ['Fredoka:wght@400;500;600'],
+  sig: 'four slabs of colour that come apart like a sandwich',
+  crit: 'P5 H5 E5 S5 R4 V5 · weakest: R, a 3D stack needs width; on phones it is drawn smaller above the list',
+  doc: {
+    what: 'Build a feature section for Slab, a fictional mattress. The product is four layers and the features are what each one does. A slider pulls the mattress apart into its layers, and each layer can be pressed to read about it. It should feel like taking a sandwich apart to see what is inside.',
+    comp: 'Two columns. The left one, five parts of twelve, holds the headline and the list of four layers from top to bottom, with a sentence under the chosen one. The right one, seven parts, holds the stack, drawn at an angle, with the slider under it. On phones the order is headline, stack, slider, list.',
+    art: 'Pale sky blue field and near-black type. The layers are flat colours: white, yellow, coral and navy, each with two darker sides so they read as slabs. Fredoka at 600 for the headline and layer names. The stack is a diagram, so it has no shadows, textures or bed around it.',
+    inter: 'The slider goes from closed to open and moves the layers apart directly under the finger. Pressing a layer, in the stack or in the list, slides it out to the side in 500ms and opens its sentence. Pressing it again slides it back. The section starts half open, so it is clear that it comes apart.',
+    acc: 'The list is made of buttons with aria-expanded, and does everything the stack does, so the stack is hidden from screen readers. The slider is a native range input with a spoken value. Reduced motion moves the layers at once. With scripting off, the open stack and all four sentences are shown.',
+    content: 'Headline: "Four layers. No mystery." Layers: "Cover", "Give", "Springs", "Base", each with one plain sentence. The product is fictional, so make no claims about health or sleep.',
+    accept: ['Layers never pass through each other at any slider position.', 'The list order matches the stack from top to bottom.', 'Only one layer is out at a time.', 'The stack never touches the text or the screen edge.', 'The slider works with arrow keys.'] } }
+=== css
+:root {
+  --ls-bg: oklch(87% 0.06 225);
+  --ls-ink: oklch(20% 0.05 262);
+  --ls-line: oklch(66% 0.075 235);
+  --ls-top: oklch(98.5% 0.004 240);
+  --ls-top-2: oklch(91% 0.01 240);
+  --ls-top-3: oklch(84% 0.014 240);
+  --ls-give: oklch(88% 0.16 95);
+  --ls-give-2: oklch(80% 0.155 90);
+  --ls-give-3: oklch(73% 0.145 86);
+  --ls-spring: oklch(72% 0.17 32);
+  --ls-spring-2: oklch(64% 0.17 31);
+  --ls-spring-3: oklch(57% 0.16 30);
+  --ls-base: oklch(38% 0.12 262);
+  --ls-base-2: oklch(31% 0.11 262);
+  --ls-base-3: oklch(25% 0.09 262);
+  --ls-focus: var(--ls-ink);
+  --ls-font: "Fredoka", "Segoe UI", system-ui, sans-serif;
+}
+
+.ls { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto 1fr; padding: 44px max(48px, calc((100vi - 1560px) / 2)) 32px; font-size: 1.125rem; }
+.ls-title { grid-column: 1; font-size: clamp(3rem, 1rem + 3.9vw, 5.5rem); font-weight: 600; line-height: 0.96; letter-spacing: -0.035em; overflow-wrap: break-word; }
+.ls-list { grid-column: 1; align-self: end; list-style: none; }
+.ls-list li { border-top: 2px solid var(--ls-line); }
+.ls-name { display: flex; align-items: center; gap: 16px; width: 100%; min-height: 64px; padding: 0; border: 0; background: transparent; color: inherit; font: 500 1.625rem/1 var(--ls-font); letter-spacing: -0.02em; text-align: left; cursor: pointer; }
+.ls-name::before { content: ""; width: 32px; height: 20px; border-radius: 4px; background: var(--c); }
+.ls-name:hover { text-decoration: underline; text-underline-offset: 6px; }
+.ls-name[aria-expanded="true"] { font-weight: 600; }
+.ls-list p { max-width: 34ch; padding: 0 0 20px 48px; }
+
+.ls-right { grid-column: 2; grid-row: 1 / -1; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+.ls-scene { position: relative; min-height: 420px; }
+.ls-stack { position: absolute; left: 50%; top: 50%; width: var(--wide); height: var(--deep); margin: calc(var(--deep) / -2) 0 0 calc(var(--wide) / -2); transform-style: preserve-3d; transform: rotateX(58deg) rotateZ(-36deg); --wide: clamp(220px, 27vw, 420px); --deep: calc(var(--wide) * 0.72); --unit: calc(var(--wide) / 100); }
+/* --z: bottom of the slab when closed, --t: its thickness, --o: its place counted from the middle, all in units */
+.ls-slab { position: absolute; inset: 0; transform-style: preserve-3d; transform: translateZ(calc(var(--unit) * (var(--z) + var(--o) * var(--open, 11)))) translateX(calc(var(--out, 0) * var(--wide))); transition: transform var(--time, 0s) cubic-bezier(0.16, 1, 0.3, 1); cursor: pointer; }
+.ls-slab i { position: absolute; }
+.ls-slab i:nth-child(1) { inset: 0; background: var(--c); transform: translateZ(calc(var(--unit) * var(--t))); }
+.ls-slab i:nth-child(2) { left: 0; right: 0; top: 100%; height: calc(var(--unit) * var(--t)); background: var(--c2); transform-origin: top; transform: translateZ(calc(var(--unit) * var(--t))) rotateX(-90deg); }
+.ls-slab i:nth-child(3) { top: 0; bottom: 0; right: 100%; width: calc(var(--unit) * var(--t)); background: var(--c3); transform-origin: right; transform: translateZ(calc(var(--unit) * var(--t))) rotateY(-90deg); }
+.ls-pull { display: grid; gap: 4px; width: min(100%, 460px); margin-inline: auto; font-weight: 500; }
+.ls-pull input { width: 100%; height: 48px; margin: 0; background: linear-gradient(var(--ls-ink), var(--ls-ink)) center / 100% 4px no-repeat; appearance: none; cursor: ew-resize; touch-action: pan-y; }
+.ls-pull input::-webkit-slider-thumb { width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--ls-ink); appearance: none; }
+.ls-pull input::-moz-range-thumb { width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--ls-ink); }
+.ls:not([data-js]) .ls-pull { display: none; }
+
+@media (max-width: 899px) {
+  .ls { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; padding: 32px 20px 24px; }
+  .ls-title { font-size: clamp(3rem, 13.5vw, 5.25rem); }
+  .ls-right { grid-column: 1; grid-row: auto; }
+  .ls-scene { min-height: 0; height: clamp(320px, 88vw, 480px); }
+  .ls-stack { --wide: clamp(170px, 48vw, 300px); }
+  .ls-list { margin-top: 16px; }
+  .ls-list li:first-child { border-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .ls-slab { transition: none; } }
+=== html
+<section class="ls" aria-labelledby="ls-title">
+  <h2 class="ls-title" id="ls-title">Four layers. No mystery.</h2>
+  <div class="ls-right">
+    <div class="ls-scene" aria-hidden="true">
+      <div class="ls-stack">
+        <div class="ls-slab" data-slab="3" style="--c:var(--ls-base);--c2:var(--ls-base-2);--c3:var(--ls-base-3);--z:-20;--t:12;--o:-1.5"><i></i><i></i><i></i></div>
+        <div class="ls-slab" data-slab="2" style="--c:var(--ls-spring);--c2:var(--ls-spring-2);--c3:var(--ls-spring-3);--z:-8;--t:16;--o:-0.5"><i></i><i></i><i></i></div>
+        <div class="ls-slab" data-slab="1" style="--c:var(--ls-give);--c2:var(--ls-give-2);--c3:var(--ls-give-3);--z:8;--t:8;--o:0.5"><i></i><i></i><i></i></div>
+        <div class="ls-slab" data-slab="0" style="--c:var(--ls-top);--c2:var(--ls-top-2);--c3:var(--ls-top-3);--z:16;--t:4;--o:1.5"><i></i><i></i><i></i></div>
+      </div>
+    </div>
+    <label class="ls-pull">Pull it apart<input type="range" min="0" max="24" step="1" value="11" data-pull></label>
+  </div>
+  <ul class="ls-list">
+    <li><button class="ls-name" type="button" aria-controls="ls-0" style="--c:var(--ls-top)">Cover</button><p id="ls-0">Thick cotton that zips off all the way round and goes in a normal washing machine.</p></li>
+    <li><button class="ls-name" type="button" aria-controls="ls-1" style="--c:var(--ls-give)">Give</button><p id="ls-1">Four centimetres of latex. It lets your shoulder sink and pushes back slowly.</p></li>
+    <li><button class="ls-name" type="button" aria-controls="ls-2" style="--c:var(--ls-spring)">Springs</button><p id="ls-2">Each spring sits in its own pocket, so one person turning over stays one person’s business.</p></li>
+    <li><button class="ls-name" type="button" aria-controls="ls-3" style="--c:var(--ls-base)">Base</button><p id="ls-3">Firm wool felt with four handles. It is the part you hold when you move house.</p></li>
+  </ul>
+</section>
+=== js
+const names = $$('.ls-name'), slabs = $$('.ls-slab'), pull = $('[data-pull]'), stack = $('.ls-stack');
+let out = -1;
+
+function lift(i) {
+  out = i === out ? -1 : i;
+  stack.style.setProperty('--time', '0.5s');
+  names.forEach((n, k) => { n.setAttribute('aria-expanded', k === out); n.nextElementSibling.hidden = k !== out; });
+  slabs.forEach((s) => s.style.setProperty('--out', Number(s.dataset.slab) === out ? -0.22 : 0));
+}
+function open() {
+  stack.style.setProperty('--time', '0s'); // the layers follow the finger exactly
+  stack.style.setProperty('--open', pull.value);
+  pull.setAttribute('aria-valuetext', Number(pull.value) === 0 ? 'Closed' : `${Math.round((pull.value / pull.max) * 100)} percent open`);
+}
+names.forEach((n, i) => n.addEventListener('click', () => lift(i)));
+slabs.forEach((s) => s.addEventListener('click', () => lift(Number(s.dataset.slab))));
+pull.addEventListener('input', open);
+open();
+lift(1);

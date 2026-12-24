@@ -1,0 +1,146 @@
+=== meta
+{ dir: 'hero-sections/10-before-and-after', p: 'ba', title: 'Before and After', brand: 'Plainly', style: 'Two-colour split', diff: 'medium', genre: 'modern-minimal',
+  summary: 'A wordy email on green and its short version on white share the screen, split by a divide you drag.',
+  interaction: 'Drag the divide or use arrow keys; the side you open grows its text and colour.',
+  fonts: ['Bricolage Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700'],
+  sig: 'the type on each side grows as its side opens, so the short version is always the easier read',
+  crit: 'P5 H5 E5 S5 R4 V5 · weakest: R, a side-by-side divide has no room on a phone; there the two versions stack and the handle leaves',
+  live: 'Another example · there is always a next example and the divide can always move, so nothing here is ever switched off',
+  doc: {
+    what: 'Build a hero for Plainly, a fictional writing tool that shortens emails. The screen is split into a wordy draft and the version Plainly returns. A divide between them can be dragged, and whichever side is given more room sets its text larger. The headline runs across both.',
+    comp: 'Two colour fields fill the screen from top to bottom and meet at the divide, which starts at 54%. A slim top row and one very large headline lie across both fields. Under the headline, each side has a word count and its text. The bottom row has the sentence and the button on the left, and a link for another example on the right. A round handle sits on the divide at the height of the text. On phones there is no divide: the headline and button come first, then the draft on green, then the short version on white.',
+    art: 'Pistachio green for the draft and plain white for the result, with one near-black green ink for all text on both. Set everything in Bricolage Grotesque, 700 for the headline and 400 for the draft. The result is set at 500, because it has less to say and can say it larger. The handle is a solid ink circle. No red crossings out, no shadows.',
+    inter: 'The divide follows the pointer exactly and stops at 28% and 72%. Set each side as a size container and give its text a size in container units, so it grows and shrinks with its side and never clips. Arrow keys move the divide by 4%, Home and End go to its limits. "Another example" replaces both texts with the next of three pairs, and the word counts are worked out from the texts.',
+    acc: 'The handle is a slider with a spoken value such as "Draft 54%". Dragging is never needed, because both texts can be read in full at every position. Word counts are real text. Reduced motion needs no special case, since nothing moves by itself. With scripting off, both texts are shown side by side without the handle.',
+    content: 'Headline: "Say it in fewer words." Sentence: "Paste a long email and get back the one you meant." Button: "Shorten an email". Three believable pairs of drafts and short versions about a late delivery, a moved meeting and a price question. The short version must keep every fact of the draft.',
+    accept: ['Neither text is ever cut off between the limits of the divide.', 'The word counts match the visible texts.', 'Each short version keeps the names, numbers and dates of its draft.', 'The headline, sentence and button are visible at 1280 by 800 without scrolling.', 'The handle works with a finger without scrolling the page.'] } }
+=== css
+:root {
+  --ba-bg: oklch(99.5% 0.004 125);
+  --ba-ink: oklch(22% 0.04 140);
+  --ba-green: oklch(85% 0.135 125);
+  --ba-soft: oklch(35% 0.05 138);
+  --ba-focus: var(--ba-ink);
+  --ba-font: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+}
+
+.ba { --at: 54%; --ba-side: max(40px, calc((100% - 1440px) / 2)); position: relative; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; background: linear-gradient(to right, var(--ba-green) var(--at), var(--ba-bg) var(--at)); }
+.ba-top { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 24px var(--ba-side) 0; }
+.ba-brand { color: inherit; font-size: 1.5rem; font-weight: 700; letter-spacing: -0.045em; text-decoration: none; }
+.ba-link { padding-block: 12px; color: inherit; font-weight: 500; text-underline-offset: 4px; }
+.ba-link:hover { text-decoration-thickness: 2px; }
+.ba-title { padding: clamp(16px, 4svh, 48px) var(--ba-side) 0; font-size: clamp(3rem, 0.2rem + 9vw, 9.5rem); font-weight: 700; line-height: 0.92; letter-spacing: -0.06em; overflow-wrap: break-word; }
+
+.ba-pair { position: relative; display: grid; grid-template-columns: var(--at) minmax(0, 1fr); align-items: start; padding-top: clamp(24px, 5svh, 56px); }
+.ba-half { container-type: inline-size; min-width: 0; }
+.ba-long { margin-left: var(--ba-side); padding-right: 64px; }
+.ba-short { margin-right: var(--ba-side); padding-left: 64px; }
+.ba-count { color: var(--ba-soft); font-size: 1rem; font-weight: 500; }
+.ba-text { margin-top: 8px; font-size: clamp(1rem, 3.5cqi, 1.75rem); line-height: 1.38; letter-spacing: -0.01em; }
+.ba-short .ba-text { font-size: clamp(1.25rem, 7.4cqi, 3.5rem); font-weight: 500; line-height: 1.14; letter-spacing: -0.035em; }
+
+.ba-grip { position: absolute; left: var(--at); top: clamp(24px, 5svh, 56px); display: grid; place-items: center; width: 72px; height: 72px; margin-left: -36px; border-radius: 50%; background: var(--ba-ink); color: var(--ba-bg); cursor: ew-resize; touch-action: none; }
+.ba-grip svg { width: 32px; height: 32px; }
+.ba-grip:hover { background: var(--ba-soft); }
+.ba[data-drag] { cursor: ew-resize; user-select: none; }
+.ba:not([data-js]) :is(.ba-grip, .ba-more) { display: none; }
+
+.ba-foot { display: flex; align-items: center; justify-content: space-between; gap: 24px 48px; padding: 24px var(--ba-side) 32px; }
+.ba-act { display: flex; align-items: center; gap: 24px; }
+.ba-go { display: inline-grid; flex: none; place-items: center; min-height: 56px; padding: 0 28px; border-radius: 28px; background: var(--ba-ink); color: var(--ba-bg); font-size: 1.125rem; font-weight: 500; text-decoration: none; white-space: nowrap; }
+.ba-go:hover { background: var(--ba-soft); }
+.ba-go:active { transform: scale(0.98); }
+.ba-lede { max-width: 15em; font-size: 1.125rem; line-height: 1.3; }
+.ba-more { min-height: 48px; padding: 0; border: 0; background: transparent; color: inherit; font: 500 1.0625rem/1 var(--ba-font); text-decoration: underline; text-underline-offset: 5px; white-space: nowrap; cursor: pointer; }
+.ba-more:hover { text-decoration-thickness: 2px; }
+
+@media (max-width: 859px) {
+  .ba { display: flex; flex-direction: column; background: var(--ba-green); --ba-side: 20px; }
+  .ba-top { padding-top: 12px; }
+  .ba-title { padding-top: 32px; font-size: clamp(3rem, 17vw, 7rem); }
+  .ba-foot { display: contents; }
+  .ba-act { flex-direction: column; align-items: stretch; gap: 20px; padding: 16px 20px 32px; }
+  .ba-lede { max-width: none; }
+  .ba-pair { grid-template-columns: minmax(0, 1fr); order: 1; flex: 1; padding: 0; }
+  .ba-long { margin: 0 20px; padding: 0 0 32px; }
+  .ba-short { margin: 0; padding: 28px 20px 8px; background: var(--ba-bg); align-self: stretch; }
+  .ba-grip { display: none; }
+  .ba-more { order: 2; min-height: 56px; padding: 0 20px 12px; background: var(--ba-bg); text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ba-go:active { transform: none; }
+}
+=== html
+<section class="ba" aria-labelledby="ba-title">
+  <div class="ba-top">
+    <a class="ba-brand" href="#">Plainly</a>
+    <a class="ba-link" href="#">Log in</a>
+  </div>
+  <h1 class="ba-title" id="ba-title">Say it in fewer words.</h1>
+  <div class="ba-pair" data-pair>
+    <div class="ba-half ba-long">
+      <p class="ba-count" data-count>Draft, 50 words</p>
+      <p class="ba-text" data-long>Hi Priya, I just wanted to reach out and let you know that, unfortunately, due to circumstances at the warehouse that were outside of our control, your order of 40 chairs will not be arriving on Tuesday as was previously planned, and is instead now expected to be with you on Friday.</p>
+    </div>
+    <div class="ba-half ba-short">
+      <p class="ba-count" data-count>Plainly, 14 words</p>
+      <p class="ba-text" data-short>Hi Priya, your 40 chairs will arrive on Friday, not Tuesday. The warehouse is late.</p>
+    </div>
+    <div class="ba-grip" role="slider" tabindex="0" aria-label="Divide between draft and short version" aria-valuemin="28" aria-valuemax="72" aria-valuenow="54" data-grip><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg></div>
+  </div>
+  <div class="ba-foot">
+    <div class="ba-act">
+      <a class="ba-go" href="#" data-primary>Shorten an email</a>
+      <p class="ba-lede">Paste a long email and get back the one you meant.</p>
+    </div>
+    <button class="ba-more" type="button" data-more>Another example</button>
+  </div>
+</section>
+=== js
+// Sample pairs. The short version keeps every fact of the draft.
+const PAIRS = [
+  [$('[data-long]').textContent, $('[data-short]').textContent],
+  ['Hello all, following on from our earlier conversation, I am writing to inform you that a decision has been taken to move the planning meeting, which had originally been scheduled for 10 on Monday, to the later time of 2 on the same day, and that it will now be taking place in the Oak room.', 'Monday’s planning meeting is now at 2, not 10, in the Oak room.'],
+  ['Dear Sam, thank you so much for getting in touch with us about this. With regard to your question about pricing, I can confirm that the current cost is $18 for each person every month, and that should you decide to pay for the full year in advance you would then receive two months at no cost.', 'Hi Sam, it costs $18 per person a month. Pay yearly and two months are free.'],
+];
+const grip = $('[data-grip]'), pair = $('[data-pair]');
+const counts = $$('[data-count]');
+const words = (s) => s.trim().split(/\s+/).length;
+let at = 54, example = 0, drag = null;
+
+function move(to) {
+  at = Math.min(72, Math.max(28, to));
+  root.style.setProperty('--at', `${at}%`);
+  grip.setAttribute('aria-valuenow', Math.round(at));
+  grip.setAttribute('aria-valuetext', `Draft ${Math.round(at)}%`);
+}
+function show() {
+  const [long, short] = PAIRS[example];
+  $('[data-long]').textContent = long;
+  $('[data-short]').textContent = short;
+  counts[0].textContent = `Draft, ${words(long)} words`;
+  counts[1].textContent = `Plainly, ${words(short)} words`;
+}
+
+grip.addEventListener('pointerdown', (e) => {
+  if (e.button) return;
+  const box = pair.getBoundingClientRect();
+  drag = { id: e.pointerId, box, off: e.clientX - (box.left + box.width * at / 100) };
+  grip.setPointerCapture(e.pointerId);
+  root.dataset.drag = '';
+});
+grip.addEventListener('pointermove', (e) => {
+  if (drag && e.pointerId === drag.id) move(((e.clientX - drag.off - drag.box.left) / drag.box.width) * 100);
+});
+const drop = () => { drag = null; delete root.dataset.drag; };
+grip.addEventListener('pointerup', drop);
+grip.addEventListener('pointercancel', drop);
+grip.addEventListener('keydown', (e) => {
+  const to = { ArrowLeft: at - 4, ArrowDown: at - 4, ArrowRight: at + 4, ArrowUp: at + 4, Home: 28, End: 72 }[e.key];
+  if (to === undefined) return;
+  e.preventDefault();
+  move(to);
+});
+$('[data-more]').addEventListener('click', () => { example = (example + 1) % PAIRS.length; show(); });
+show();
+move(at);

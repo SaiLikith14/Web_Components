@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Currency Switcher pricing for Paperwing</title>
+<meta name="description" content="Pricing for a design tool with fixed regional prices in five currencies, a monthly or yearly choice, and a highlighter that sweeps behind each price.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · pricing · custom · component scope · signature: a highlighter stroke that re-swipes behind each price whenever the currency or billing changes, over prices set per region rather than converted */
+/* Hallmark · pre-emit critique: P4 H4 E5 S4 R5 V4 · weakest: S, two plans side by side is a familiar pricing shape; the plans differ in width and weight, the highlighter carries the motion, and the enterprise line sits as a plain ruled row */
+:root {
+  --cs-white: oklch(99.6% 0.002 250);
+  --cs-paper: oklch(94% 0.028 245);
+  --cs-paper-rule: oklch(86% 0.04 245);
+  --cs-ink: oklch(23% 0.05 258);
+  --cs-muted: oklch(45% 0.04 255);
+  --cs-rule: oklch(88% 0.02 250);
+  --cs-blue: oklch(45% 0.16 258);
+  --cs-blue-deep: oklch(37% 0.15 258);
+  --cs-on-blue: oklch(99% 0.005 250);
+  --cs-highlight: oklch(92% 0.17 103);
+  --cs-font: "Mona Sans", "Segoe UI", system-ui, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--cs-white);
+  color: var(--cs-ink);
+  font-family: var(--cs-font);
+  -webkit-font-smoothing: antialiased;
+}
+main { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+
+/* Section */
+.cs {
+  padding: 64px 16px;
+  background: var(--cs-white);
+  color: var(--cs-ink);
+  font-family: var(--cs-font);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.cs *, .cs *::before, .cs *::after { box-sizing: border-box; }
+.cs :where(h2, h3, p, ul, fieldset) { margin: 0; }
+.cs :where(ul) { padding: 0; list-style: none; }
+.cs :where(a) { color: inherit; }
+.cs h2 { text-wrap: balance; }
+.cs :focus-visible { outline: 2px solid var(--cs-blue); outline-offset: 3px; }
+
+.cs-wrap { max-width: 1160px; margin-inline: auto; display: grid; gap: 32px; }
+
+.cs-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 16px 64px;
+}
+.cs-title {
+  font-size: clamp(2.25rem, 4.6vw, 3.75rem);
+  font-weight: 800;
+  font-stretch: 88%;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.cs-lede { max-width: 44ch; color: var(--cs-muted); font-size: 1.0625rem; text-wrap: pretty; }
+
+/* Controls */
+.cs-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px 32px;
+  padding-block: 16px;
+  border-block: 1px solid var(--cs-rule);
+}
+.cs:not([data-js]) .cs-controls { display: none; }
+.cs-field { display: grid; gap: 8px; min-width: 0; padding: 0; border: 0; }
+.cs-legend { padding: 0; color: var(--cs-muted); font-size: 0.9375rem; font-weight: 500; }
+.cs-seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--cs-paper);
+}
+.cs-opt { position: relative; display: block; cursor: pointer; }
+.cs-opt input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.cs-opt span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 64px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.cs-opt b { color: var(--cs-muted); font-weight: 500; }
+.cs-opt:hover span { background: var(--cs-paper-rule); }
+.cs-opt input:checked + span { background: var(--cs-ink); color: var(--cs-white); }
+.cs-opt input:checked + span b { color: var(--cs-highlight); }
+.cs-opt input:focus-visible + span { outline: 2px solid var(--cs-blue); outline-offset: 2px; }
+.cs-opt input:disabled + span { opacity: 0.5; cursor: not-allowed; }
+
+/* Plans: a plain Solo column beside a wider paper-blue Studio panel */
+.cs-plans {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: stretch;
+  gap: 32px;
+}
+.cs-plan { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.cs-solo { padding-top: 32px; border-top: 2px solid var(--cs-ink); }
+.cs-studio { padding: 32px; border-radius: 24px; background: var(--cs-paper); }
+.cs-name { font-size: 1.5rem; font-weight: 800; font-stretch: 110%; letter-spacing: -0.01em; }
+.cs-for { color: var(--cs-muted); max-width: 40ch; }
+.cs-studio .cs-for { color: var(--cs-ink); }
+
+.cs-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-top: 8px; }
+.cs-amount {
+  position: relative;
+  isolation: isolate;
+  font-size: clamp(3rem, 6.4vw, 4.75rem);
+  font-weight: 800;
+  font-stretch: 85%;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.cs-amount::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -8px;
+  right: -12px;
+  top: 32%;
+  bottom: -4px;
+  border-radius: 4px 16px 8px 20px;
+  background: var(--cs-highlight);
+  transform-origin: left center;
+  transform: skewX(-8deg) scaleX(1);
+  transition: transform 420ms cubic-bezier(0.3, 0.7, 0.2, 1) 60ms;
+}
+.cs-figure { display: inline-block; transition: opacity 160ms ease; }
+.cs-unit { color: var(--cs-muted); font-size: 1.0625rem; font-weight: 500; }
+.cs-studio .cs-unit { color: var(--cs-ink); }
+.cs[data-swap] .cs-figure { opacity: 0; transition-duration: 100ms; }
+.cs[data-swap] .cs-amount::before { transform: skewX(-8deg) scaleX(0); transition: none; }
+.cs-bill { min-height: 3em; font-size: 0.9375rem; color: var(--cs-muted); }
+.cs-studio .cs-bill { color: var(--cs-ink); }
+.cs-bill strong { color: var(--cs-ink); font-weight: 700; }
+
+.cs-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  min-height: 48px;
+  padding: 0 24px;
+  border: 2px solid var(--cs-ink);
+  border-radius: 12px;
+  color: var(--cs-ink);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.cs-btn:hover { background: var(--cs-paper); }
+.cs-btn-primary { border-color: var(--cs-blue); background: var(--cs-blue); color: var(--cs-on-blue); }
+.cs-btn-primary:hover { border-color: var(--cs-blue-deep); background: var(--cs-blue-deep); }
+.cs-btn:active { transform: translateY(1px); }
+
+.cs-feats { display: grid; gap: 8px; margin-top: 8px; padding-top: 16px; border-top: 1px solid var(--cs-rule); }
+.cs-studio .cs-feats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 24px; border-top-color: var(--cs-paper-rule); }
+.cs-feats li { position: relative; padding-left: 24px; }
+.cs-feats li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.45em;
+  width: 12px;
+  height: 7px;
+  border-left: 2px solid var(--cs-blue);
+  border-bottom: 2px solid var(--cs-blue);
+  transform: rotate(-45deg);
+}
+
+.cs-ent {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px 32px;
+  padding-block: 20px;
+  border-block: 1px solid var(--cs-rule);
+}
+.cs-ent .cs-name { font-size: 1.25rem; }
+.cs-ent p { color: var(--cs-muted); }
+.cs-ent a { display: inline-flex; align-items: center; min-height: 44px; color: var(--cs-blue); font-weight: 700; text-underline-offset: 4px; white-space: nowrap; }
+.cs-ent a:hover { color: var(--cs-blue-deep); }
+
+.cs-notes { display: flex; flex-wrap: wrap; gap: 4px 24px; color: var(--cs-muted); font-size: 0.9375rem; }
+.cs-tax { color: var(--cs-ink); font-weight: 600; }
+
+.cs-sr {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+@media (max-width: 899px) {
+  .cs-head { grid-template-columns: minmax(0, 1fr); }
+  .cs-studio .cs-feats { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 719px) {
+  .cs { padding: 48px 16px; }
+  .cs-plans { grid-template-columns: minmax(0, 1fr); }
+  .cs-studio { padding: 24px 20px; }
+  .cs-ent { grid-template-columns: minmax(0, 1fr); }
+  .cs-field, .cs-seg { width: 100%; }
+  .cs-seg { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .cs-billing .cs-seg { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cs-opt span { width: 100%; min-width: 0; padding: 0 8px; gap: 4px; }
+  .cs-bill { min-height: 0; }
+}
+@media (max-width: 400px) {
+  .cs-opt b { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-figure, .cs-amount::before, .cs[data-swap] .cs-figure { transition: none; }
+  .cs-btn:active { transform: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="cs" aria-labelledby="cs-title">
+    <div class="cs-wrap">
+      <div class="cs-head">
+        <h2 class="cs-title" id="cs-title">Priced for where you work, not converted to it</h2>
+        <p class="cs-lede">Paperwing sets a fixed price in each currency, so the number you see here is the number on your invoice.</p>
+      </div>
+
+      <div class="cs-controls">
+        <fieldset class="cs-field">
+          <legend class="cs-legend">Currency</legend>
+          <div class="cs-seg">
+            <label class="cs-opt"><input type="radio" name="cs-cur" value="USD" checked><span>USD <b aria-hidden="true">$</b></span></label>
+            <label class="cs-opt"><input type="radio" name="cs-cur" value="EUR"><span>EUR <b aria-hidden="true">&euro;</b></span></label>
+            <label class="cs-opt"><input type="radio" name="cs-cur" value="GBP"><span>GBP <b aria-hidden="true">&pound;</b></span></label>
+            <label class="cs-opt"><input type="radio" name="cs-cur" value="INR"><span>INR <b aria-hidden="true">&#8377;</b></span></label>
+            <label class="cs-opt"><input type="radio" name="cs-cur" value="JPY"><span>JPY <b aria-hidden="true">&yen;</b></span></label>
+          </div>
+        </fieldset>
+        <fieldset class="cs-field cs-billing">
+          <legend class="cs-legend">Billing</legend>
+          <div class="cs-seg">
+            <label class="cs-opt"><input type="radio" name="cs-bill" value="month" checked><span>Monthly</span></label>
+            <label class="cs-opt"><input type="radio" name="cs-bill" value="year"><span>Yearly</span></label>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="cs-plans">
+        <article class="cs-plan cs-solo" aria-labelledby="cs-solo">
+          <h3 class="cs-name" id="cs-solo">Solo</h3>
+          <p class="cs-for">For one designer working in their own files.</p>
+          <p class="cs-price">
+            <span class="cs-amount"><span class="cs-figure" data-cs-price="solo">$12</span></span>
+            <span class="cs-unit">a month</span>
+          </p>
+          <p class="cs-bill" data-cs-bill="solo">Billed monthly. Yearly billing saves <strong>$24</strong> a year.</p>
+          <a class="cs-btn" href="#trial-solo">Start a 14-day trial</a>
+          <ul class="cs-feats">
+            <li>Unlimited files and pages</li>
+            <li>Version history for 30 days</li>
+            <li>Export to SVG, PNG and PDF</li>
+          </ul>
+        </article>
+
+        <article class="cs-plan cs-studio" aria-labelledby="cs-studio">
+          <h3 class="cs-name" id="cs-studio">Studio</h3>
+          <p class="cs-for">Recommended once two or more people edit the same files.</p>
+          <p class="cs-price">
+            <span class="cs-amount"><span class="cs-figure" data-cs-price="studio">$24</span></span>
+            <span class="cs-unit">per editor a month</span>
+          </p>
+          <p class="cs-bill" data-cs-bill="studio">Billed monthly. Yearly billing saves <strong>$48</strong> per editor a year.</p>
+          <a class="cs-btn cs-btn-primary" href="#choose-studio">Choose Studio</a>
+          <ul class="cs-feats">
+            <li>Everything in Solo</li>
+            <li>A shared component library</li>
+            <li>Comments and review links</li>
+            <li>Unlimited version history</li>
+            <li>Viewers join free</li>
+            <li>Roles for each project</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="cs-ent">
+        <h3 class="cs-name">Enterprise</h3>
+        <p>Single sign-on, audit logs and invoices in your currency, on a yearly contract.</p>
+        <a href="#sales">Talk to sales</a>
+      </div>
+
+      <p class="cs-notes"><span class="cs-tax" data-cs-tax>Sales tax added at checkout where it applies.</span><span>Sample prices, set for each region. Not a live exchange rate.</span></p>
+    </div>
+    <p class="cs-sr" aria-live="polite" data-cs-live></p>
+  </section>
+</main>
+
+<script>
+(() => {
+  const root = document.querySelector('.cs');
+  if (!root) return;
+
+  // <calc> Fixed sample prices per currency, in whole units. Yearly is the monthly equivalent, billed as 12 months up front.
+  const PRICES = {
+    USD: { locale: 'en-US', name: 'US dollars', solo: { month: 12, year: 10 }, studio: { month: 24, year: 20 }, tax: 'Sales tax added at checkout where it applies.' },
+    EUR: { locale: 'de-DE', name: 'euros', solo: { month: 12, year: 10 }, studio: { month: 24, year: 20 }, tax: 'VAT included.' },
+    GBP: { locale: 'en-GB', name: 'pounds', solo: { month: 10, year: 8 }, studio: { month: 20, year: 16 }, tax: 'VAT included.' },
+    INR: { locale: 'en-IN', name: 'rupees', solo: { month: 499, year: 399 }, studio: { month: 999, year: 799 }, tax: 'GST added at checkout.' },
+    JPY: { locale: 'ja-JP', name: 'yen', solo: { month: 1800, year: 1500 }, studio: { month: 3600, year: 3000 }, tax: 'Consumption tax included.' },
+  };
+  const planFigures = (cur, plan, billing) => {
+    const p = PRICES[cur][plan];
+    return {
+      shown: billing === 'year' ? p.year : p.month,
+      yearlyTotal: p.year * 12,
+      saving: (p.month - p.year) * 12,
+    };
+  };
+  // </calc>
+
+  root.setAttribute('data-js', '');
+
+  const live = root.querySelector('[data-cs-live]');
+  const taxEl = root.querySelector('[data-cs-tax]');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const fmt = (cur, n) => new Intl.NumberFormat(PRICES[cur].locale, {
+    style: 'currency',
+    currency: cur,
+    minimumFractionDigits: 0,
+    maximumFractionDigits: Number.isInteger(n) ? 0 : 2,
+  }).format(n);
+
+  const strong = (text) => {
+    const s = document.createElement('strong');
+    s.textContent = text;
+    return s;
+  };
+  const billLine = (el, cur, plan, billing) => {
+    const f = planFigures(cur, plan, billing);
+    const per = plan === 'studio' ? ' per editor' : '';
+    el.textContent = '';
+    if (billing === 'year') {
+      el.append('Billed ' + fmt(cur, f.yearlyTotal) + per + ' a year. That saves ', strong(fmt(cur, f.saving)), '.');
+    } else {
+      el.append('Billed monthly. Yearly billing saves ', strong(fmt(cur, f.saving)), per + ' a year.');
+    }
+  };
+
+  const state = () => ({
+    cur: root.querySelector('input[name="cs-cur"]:checked').value,
+    billing: root.querySelector('input[name="cs-bill"]:checked').value,
+  });
+
+  const paint = (s) => {
+    ['solo', 'studio'].forEach((plan) => {
+      root.querySelector('[data-cs-price="' + plan + '"]').textContent = fmt(s.cur, planFigures(s.cur, plan, s.billing).shown);
+      billLine(root.querySelector('[data-cs-bill="' + plan + '"]'), s.cur, plan, s.billing);
+    });
+    taxEl.textContent = PRICES[s.cur].tax;
+  };
+
+  let swapTimer = 0;
+  let liveTimer = 0;
+  const update = () => {
+    const s = state();
+    window.clearTimeout(swapTimer);
+    if (reduce.matches) {
+      paint(s);
+    } else {
+      root.setAttribute('data-swap', '');
+      swapTimer = window.setTimeout(() => {
+        paint(s);
+        void root.offsetWidth;
+        root.removeAttribute('data-swap');
+      }, 110);
+    }
+    window.clearTimeout(liveTimer);
+    liveTimer = window.setTimeout(() => {
+      const solo = fmt(s.cur, planFigures(s.cur, 'solo', s.billing).shown);
+      const studio = fmt(s.cur, planFigures(s.cur, 'studio', s.billing).shown);
+      live.textContent = 'Prices in ' + PRICES[s.cur].name + ', billed ' + (s.billing === 'year' ? 'yearly' : 'monthly')
+        + '. Solo ' + solo + ' a month, Studio ' + studio + ' per editor a month. ' + PRICES[s.cur].tax;
+    }, 300);
+  };
+
+  root.querySelectorAll('input[name="cs-cur"], input[name="cs-bill"]').forEach((el) => el.addEventListener('change', update));
+  paint(state());
+})();
+</script>
+</body>
+</html>

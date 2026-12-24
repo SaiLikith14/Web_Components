@@ -1,0 +1,916 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Veyre · The Nocturne</title>
+<style>
+@font-face {
+  font-family: DM;
+  src: url('../assets/dm.woff2') format('woff2');
+  font-weight: 100 1000;
+  font-display: swap;
+}
+* {
+  box-sizing: border-box;
+}
+:root {
+  color-scheme: dark;
+  --gold: #e5c99a;
+  --inset: 6vw;
+}
+body {
+  margin: 0;
+  background: #090908;
+  color: #fcf5e9;
+  font:
+    15px DM,
+    Arial,
+    sans-serif;
+}
+main {
+  isolation: isolate;
+  position: relative;
+  min-height: max(550px, 100svh);
+  overflow: hidden;
+  background: radial-gradient(ellipse at 70% 38%, #35322d 0%, #191816 28%, #0c0c0b 58%, #080808 88%);
+  display: flex;
+  align-items: center;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: 0;
+  background: none;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+header,
+footer {
+  position: absolute;
+  z-index: 2;
+  inset-inline: var(--inset);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+header {
+  top: 5.6%;
+  pointer-events: none;
+}
+.mark {
+  display: flex;
+  align-items: center;
+  gap: 0.52em;
+  font:
+    clamp(19px, 2.2vw, 32px) 'Times New Roman',
+    serif;
+  letter-spacing: 0.18em;
+}
+.mark svg {
+  width: 1.32em;
+  color: var(--gold);
+}
+.clock {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-shadow: 0 2px 5px black;
+}
+time {
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
+.clock:before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  background: var(--gold);
+  border-radius: 100%;
+  box-shadow: 0 0 9px #cc9866;
+}
+.story {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 0 var(--inset);
+  width: 37%;
+  pointer-events: none;
+}
+h1 {
+  font:
+    normal min(8.4vw, 15vh)/0.92 'Times New Roman',
+    serif;
+  letter-spacing: -0.045em;
+  margin: 0;
+}
+.story p {
+  font-size: clamp(15px, 1.2vw, 20px);
+  line-height: 1.6;
+  color: #c7c4bd;
+  width: 24em;
+  max-width: 95%;
+  margin: clamp(18px, 3.5vh, 36px) 0;
+  min-height: 3.2em;
+  text-wrap: balance;
+}
+.story button {
+  pointer-events: auto;
+  display: inline-flex;
+  gap: 16px;
+  align-items: center;
+  border: 1px solid #d4b98e9e;
+  border-radius: 999px;
+  color: var(--gold);
+  padding: 15px 24px;
+  font-size: clamp(13px, 1.1vw, 17px);
+  transition: background 0.2s;
+}
+.story button:hover {
+  background: #efc7931a;
+}
+.scene {
+  position: absolute;
+  inset: 0;
+}
+.scene:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#090908a0, transparent 22%, transparent 75%, #090908e6 98%);
+  pointer-events: none;
+}
+canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+#crown {
+  position: absolute;
+  cursor: ns-resize;
+  touch-action: none;
+  user-select: none;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  border-radius: 50%;
+}
+#crown:after {
+  content: '';
+  position: absolute;
+  inset: -7%;
+  border: 1px solid #e9c695;
+  border-radius: 100%;
+  opacity: 0.58;
+}
+#crown:hover:after,
+#crown:active:after {
+  inset: -14%;
+  opacity: 1;
+}
+.hint {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--gold);
+  font-size: 13px;
+  cursor: ns-resize;
+  touch-action: none;
+  white-space: nowrap;
+}
+.hint svg {
+  height: 24px;
+}
+footer {
+  bottom: 5%;
+}
+nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.9vw, 48px);
+}
+nav button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: clamp(13px, 1.08vw, 17px);
+  color: #aaa7a0;
+  min-height: 44px;
+}
+nav small {
+  font:
+    italic 14px Georgia,
+    serif;
+  color: #b59467;
+}
+nav button[aria-current='true'],
+nav button:hover {
+  color: #ffe0ae;
+}
+nav button[aria-current='true']:before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  transform: rotate(45deg);
+  background: var(--gold);
+}
+@media (max-width: 1000px) {
+  :root {
+    --inset: 4.5vw;
+  }
+  .story p {
+    min-height: 4.8em;
+  }
+  .hint {
+    gap: 5px;
+    font-size: 12px;
+  }
+  nav {
+    gap: 1.8vw;
+  }
+  .story {
+    width: 36%;
+  }
+  .story button {
+    padding: 13px 18px;
+    gap: 10px;
+  }
+}
+@media (max-width: 740px), (max-aspect-ratio: 9/10) {
+  main {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    min-height: max(680px, 100svh);
+    background: #0b0b0a;
+  }
+  header {
+    position: relative;
+    inset: auto;
+    padding: 24px 5vw 0;
+  }
+  .story {
+    margin: 0;
+    width: auto;
+    text-align: center;
+    padding: clamp(24px, 4vh, 50px) 4vw 0;
+  }
+  .story p {
+    font-size: 14px;
+    width: 24em;
+    max-width: 100%;
+    text-wrap: balance;
+    min-height: 3.2em;
+    margin: 14px auto;
+  }
+  h1 {
+    font-size: clamp(40px, 11.4vw, 74px);
+  }
+  h1 br {
+    display: none;
+  }
+  .story button {
+    font-size: 13px;
+    padding: 10px 18px;
+  }
+  .scene {
+    position: relative;
+    inset: auto;
+    flex: 1;
+    margin-top: 8px;
+    min-height: 306px;
+    background: radial-gradient(ellipse at 54% 65%, #37322c, #0b0b0a 72%);
+  }
+  .scene:after {
+    background: linear-gradient(#0b0b0a, transparent 16%, transparent 84%, #0b0b0a);
+  }
+  footer {
+    position: relative;
+    inset: auto;
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 7px;
+    padding: 0 4vw 18px;
+    background: #0b0b0a;
+  }
+  nav {
+    width: 100%;
+    max-width: 470px;
+    justify-content: space-between;
+    gap: 0;
+  }
+  nav button {
+    flex-direction: column;
+    color: #b6b2a9;
+    gap: 5px;
+    font-size: clamp(11px, 3.2vw, 15px);
+    justify-content: center;
+  }
+  nav small {
+    font-size: 12px;
+  }
+  nav button[aria-current='true']:before {
+    display: none;
+  }
+  nav button[aria-current='true'] small {
+    color: #ffdfab;
+  }
+  .hint {
+    padding: 6px 15px;
+    font-size: 12px;
+  }
+  .hint svg {
+    height: 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="mark">
+      <svg viewBox="0 0 44 35" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 5h9l11 19L33 5h9L22 33zM15 1h14L22 14z"/></svg>VEYRE
+    </div>
+    <div class="clock">Geneva <time></time></div>
+  </header>
+  <section class="story">
+    <h1>The <br>Nocturne</h1>
+    <p id="copy" aria-live="polite">A hand-wound timepiece. Discover the craft beneath its midnight dial.</p>
+    <button id="explore">
+      <svg viewBox="0 0 22 22" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 6l10-5 10 5-10 5zM1 11l10 5 10-5M1 16l10 5 10-5"/></svg>
+      <span>Explore the movement</span>
+    </button>
+  </section>
+  <div class="scene">
+    <canvas aria-label="A hand-wound gold watch with an open heart, a midnight dial and a stitched leather strap"></canvas>
+    <button id="crown" aria-label="Turn the crown to the next part. Use up and down for fine control."></button>
+  </div>
+  <footer>
+    <nav aria-label="View a watch layer">
+      <button aria-current="true"><small>00</small>Overview</button>
+      <button><small>01</small>Crystal</button>
+      <button><small>02</small>Hands</button>
+      <button><small>03</small>Dial</button>
+      <button><small>04</small>Movement</button>
+    </nav>
+    <button class="hint" aria-label="Turn the crown to the next part">
+      <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M14 2v24M10 6l4-4 4 4M10 22l4 4 4-4M3 10v8M7 9v10M21 9v10M25 10v8"/></svg>
+      Drag the crown
+    </button>
+  </footer>
+</main>
+<script>
+'use strict'
+const $ = (s) => document.querySelector(s),
+  canvas = $('canvas'),
+  screenCtx = canvas.getContext('2d')
+const tau = 2 * Math.PI,
+  PI = Math.PI,
+  clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x))
+const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+const gold = [
+  '#45250f',
+  '#c49a5a',
+  '#fff9ce',
+  '#965b24',
+  '#fddd9a',
+  '#5c331a',
+  '#ae8144',
+  '#ffeeb8',
+  '#633514',
+]
+const steel = ['#222328', '#8a9198', '#fbfdfe', '#5d6263', '#25272d', '#c6cbd0', '#424345']
+const polished = [
+  '#291308',
+  '#e9b976',
+  '#fff2ce',
+  '#773a14',
+  '#f6cd93',
+  '#ac733c',
+  '#2f1507',
+  '#74451e',
+  '#e9b67c',
+  '#ffedcb',
+  '#ae6e36',
+  '#573315',
+  '#e0b36e',
+  '#ffdfae',
+  '#58391e',
+  '#291308',
+]
+let c = screenCtx
+function stops(g, colors) {
+  colors.forEach((v, i) => g.addColorStop(i / (colors.length - 1), v))
+  return g
+}
+function linear(x, y, w, h, a) {
+  return stops(c.createLinearGradient(x, y, w, h), a)
+}
+function radial(x, y, r, a) {
+  return stops(c.createRadialGradient(x, y, 0, x, y, r), a)
+}
+function metal(a = polished, offset = 0) {
+  return stops(c.createConicGradient(offset, 0, 0), a)
+}
+function disk(r, fill, edge, w = 1, x = 0, y = 0) {
+  c.beginPath()
+  c.arc(x, y, r, 0, tau)
+  if (fill) {
+    c.fillStyle = fill
+    c.fill()
+  }
+  if (edge) {
+    c.lineWidth = w
+    c.strokeStyle = edge
+    c.stroke()
+  }
+}
+function ring(r, edge, w = 1) {
+  disk(r, null, edge, w)
+}
+function line(x, y, X, Y, edge, w) {
+  c.beginPath()
+  c.moveTo(x, y)
+  c.lineTo(X, Y)
+  c.strokeStyle = edge
+  c.lineWidth = w
+  c.stroke()
+}
+function path(d, fill, outline, w = 1) {
+  const p = new Path2D(d)
+  c.fillStyle = fill
+  c.fill(p)
+  if (outline) {
+    c.strokeStyle = outline
+    c.lineWidth = w
+    c.stroke(p)
+  }
+}
+function local(x, y, angle, fn) {
+  c.save()
+  c.translate(x, y)
+  c.rotate(angle)
+  fn()
+  c.restore()
+}
+function ticks(n, fn) {
+  for (let i = 0; i < n; i++) local(0, 0, (i * tau) / n, () => fn(i))
+}
+function screw(x, y, r, a) {
+  local(x, y, a, () => {
+    disk(r + 2, '#08080b', metal(steel, 0.3), 1.5)
+    disk(r, linear(-r, 0, r, 0, steel), '#1f2023')
+    line(-r * 0.9, 0, r * 0.9, 0, '#14151c', r * 0.27)
+    line(-r * 0.8, r * 0.16, r * 0.8, r * 0.16, '#fff9', 0.8)
+  })
+}
+function gear(x, y, r, n, angle, silver = false) {
+  local(x, y, angle, () => {
+    const g = metal(silver ? steel : gold)
+    disk(r + 2, '#07070786')
+    ticks(n, () => {
+      line(0, -r * 0.9, 0, -r - 2, g, (r * 3.3) / n)
+    })
+    ring(r * 0.845, g, r * 0.18)
+    ring(r * 0.93, '#ffe1ad', 0.8)
+    ring(r * 0.75, '#62350f', 1)
+    ticks(5, () => {
+      line(0, -r * 0.08, 0, -r * 0.82, g, r * 0.122)
+      line(-r * 0.057, -r * 0.2, -r * 0.057, -r * 0.78, '#fbeac0', 0.7)
+    })
+    disk(r * 0.29, g, '#443324', 1.3)
+    screw(0, 0, r * 0.15, 0.5)
+  })
+}
+function jewel(x, y) {
+  local(x, y, 0, () => {
+    disk(12, metal(gold), '#252321', 1)
+    disk(8, radial(-2, -3, 12, ['#fff4fb', '#c73963', '#5b062b', '#c32e46']), '#2a0910', 1.5)
+    disk(3, '#14030c', '#fcc1b2', 0.8)
+  })
+}
+// Pre-render each mechanical plane once. Distances are in dial-space units.
+function texture(w, h, paint) {
+  const off = document.createElement('canvas')
+  off.width = w * 1.5
+  off.height = h * 1.5
+  c = off.getContext('2d', { willReadFrequently: true })
+  c.scale(1.5, 1.5)
+  c.translate(w / 2, h / 2)
+  paint()
+  c = screenCtx
+  return () => c.drawImage(off, -w / 2, -h / 2, w, h)
+}
+const leather = texture(420, 2000, () => {
+  let seed = 947
+  const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647
+  for (let sign of [1, -1]) {
+    local(0, 0, sign < 0 ? PI : 0, () => {
+      c.save()
+      const band = new Path2D('M-139 256Q-152 402 -133 600L-124 970H124L133 600Q152 402 139 256Z')
+      c.clip(band)
+      c.fillStyle = linear(-146, 0, 146, 0, [
+        '#271b16',
+        '#514237',
+        '#221b17',
+        '#342c27',
+        '#14100f',
+        '#241e19',
+        '#080807',
+      ])
+      c.fillRect(-150, 200, 300, 800)
+      for (let j = 0; j < 2700; j++) {
+        const x = rand() * 310 - 155,
+          y = rand() * 717 + 250
+        c.beginPath()
+        c.ellipse(x, y, rand() * 4 + 1, rand() * 3 + 1, rand() * 1.5, 0, tau)
+        c.fillStyle = linear(x, y - 3, x + 1, y + 3, ['#100903a0', '#42342c51', '#120c0c22', '#e9b88817'])
+        c.fill()
+      }
+      for (let j = 0; j < 12000; j++) {
+        c.fillStyle = j % 2 ? '#fcf5e017' : '#0907043b'
+        c.fillRect(rand() * 300 - 150, rand() * 760 + 230, 1.5, 1.5)
+      }
+      for (let s of [-1, 1]) {
+        c.setLineDash([10, 7])
+        c.lineCap = 'round'
+        line(123 * s, 310, 102 * s, 900, '#030301', 6)
+        line(123 * s + 1.4, 310, 102 * s + 1.4, 900, '#8b7459', 2)
+        c.setLineDash([])
+      }
+      c.restore()
+      for (let s of [-1, 1]) {
+        c.save()
+        c.scale(s, 1)
+        path(
+          'M108 223L206 191Q166 286 166 356L138 363L136 295L119 288Z',
+          linear(131, 292, 185, 298, polished),
+          '#78522f',
+          1,
+        )
+        path('M140 255L199 193Q154 300 161 350L145 357Z', linear(122, 250, 196, 277, gold), '#f1c797', 1.3)
+        c.restore()
+      }
+    })
+  }
+})
+const casing = texture(600, 600, () => disk(292, metal()))
+const back = texture(640, 640, () => {
+  disk(292, metal(), metal(gold, 1), 4)
+  disk(273, '#130f0d', metal(gold, 1.5), 8)
+  disk(252, metal(steel), '#160f0c', 5)
+  for (let i = 0; i < 85; i++) ring(i * 2.9, '#10131670', 1)
+  disk(232, '#151417a6', metal(gold), 3)
+  ;[
+    [0, -128, 92, 55],
+    [-153, -65, 61, 41],
+    [123, -35, 71, 45],
+    [140, 75, 42, 30],
+    [0, 0, 52, 38],
+    [-19, 93, 47, 28],
+    [36, 169, 35, 24],
+    [-105, 80, 81, 51],
+  ].forEach(([x, y, r, n], i) => gear(x, y, r, n, i, i % 4 === 0))
+  path(
+    'M-214 -25Q-220 -179 -59 -214L-94 -182Q-144 -144 -99 -92L-16 -21Q14 -1 -10 20Q-27 30 -41 21L-119 -41Q-169 -74 -190 -22Z',
+    metal(steel, 0.3),
+    '#f1d99d',
+    2,
+  )
+  path(
+    'M96 -184Q217 -107 225 36Q211 113 140 167L73 98Q59 89 78 66L148 18Q176 -20 123 -96Z',
+    metal(steel, 0.8),
+    '#d5ab76',
+    2,
+  )
+  path(
+    'M-161 145Q-70 237 74 207L90 143L34 105Q-3 77 -29 142Q-60 173 -145 120Z',
+    metal(steel, 1.3),
+    '#cfab85',
+    2,
+  )
+  for (const p of [
+    [190, 15],
+    [-172, -81],
+    [51, 166],
+    [-51, 184],
+  ])
+    screw(...p, 12, Math.atan2(...p))
+  for (const p of [
+    [100, 96],
+    [-32, 1],
+    [-1, 149],
+    [157, -74],
+  ])
+    jewel(...p)
+  local(-108, 82, 0.4, () => {
+    ring(78, metal(gold), 7)
+    ticks(16, () => disk(3.6, '#ffde99', '#674113', 0.8, 0, -74))
+    for (let i = 9; i < 53; i += 4) ring(i, '#abb2ce', 1.25)
+    ticks(3, () => line(0, -2, 0, -75, metal(gold), 8))
+    jewel(0, 0)
+  })
+  ticks(8, () => screw(0, -261, 7, 0.5))
+})
+const face = texture(590, 590, () => {
+  disk(263, metal(gold), '#321a10', 1.5)
+  disk(258, metal(['#121212', '#363330', '#141414', '#08090b', '#292620', '#111112', '#37332d', '#121212']))
+  for (let i = 0; i < 1460; i++) {
+    local(0, 0, (i * tau) / 1460, () => line(0, -247, 0, -18, i % 2 ? '#ddd5c813' : '#00000042', 0.8))
+  }
+  disk(213, radial(-84, -83, 320, ['#10111623', '#0606098a', '#08090bb0']))
+  for (let i = 12; i < 211; i += 2) ring(i, '#dacdbd0b', 0.76)
+  ring(253, metal(gold), 1.8)
+  ring(231, metal(gold, 1.3), 1)
+  ring(211, metal(gold), 1)
+  ticks(240, (i) => {
+    line(
+      0,
+      -249,
+      0,
+      i % 5 === 0 ? -236 : -243,
+      i % 20 === 0 ? '#fce4ba' : '#c1b5a0',
+      i % 20 === 0 ? 3.7 : i % 5 === 0 ? 1.9 : 0.8,
+    )
+  })
+  ticks(12, (i) => {
+    if (i === 8 || i === 7) return
+    for (let x of i === 0 ? [-8.5, 8.5] : [0]) {
+      local(x, 0, 0, () => {
+        path('M-7 -226L8 -226L5 -175L0 -166L-5 -175Z', '#020304', '#130907', 3)
+        path(
+          'M-7 -228L7 -228L4 -180L0 -171L-4 -180Z',
+          linear(-7, -202, 7, -202, ['#895632', '#fff5c0', '#fbc987', '#74431d', '#fce0ac']),
+          '#ffe4b5',
+          0.8,
+        )
+        path('M-5 -226H5L0 -219Z', '#fff0d5')
+      })
+    }
+  })
+  c.textAlign = 'center'
+  c.fillStyle = '#ead2a6'
+  c.font = '26px Georgia,serif'
+  c.fillText('V E Y R E', 0, -95)
+  c.font = '11px Arial,sans-serif'
+  c.fillText('G E N È V E', 0, -73)
+  c.font = 'italic 20px Georgia,serif'
+  c.fillText('Nocturne', 87, 64)
+  c.font = '10px Arial,sans-serif'
+  c.fillText('C A L .  0 8', 85, 84)
+  c.font = '8px Arial,sans-serif'
+  c.fillText('SWISS', -29, 220)
+  c.fillText('MADE', 29, 220)
+  local(0, -134, 0, () => path('M-17 -8H-10L0 8L10 -8H17L0 15Z M-6 -11H6L0 0Z', '#e8c89a'))
+  c.globalCompositeOperation = 'destination-out'
+  disk(81, '#000', null, 0, -108, 82)
+  c.globalCompositeOperation = 'source-over'
+  local(-108, 82, 0, () => {
+    ring(82, metal(gold), 6)
+    ring(86, '#d9ac70', 1.2)
+  })
+  local(145, 0, 0, () => {
+    c.fillStyle = metal(gold)
+    c.fillRect(-24, -17, 48, 34)
+    c.fillStyle = '#121212'
+    c.fillRect(-21, -14, 42, 28)
+    c.fillStyle = '#ffedc8'
+    c.font = '21px Georgia,serif'
+    c.fillText('21', 0, 7)
+  })
+})
+const hands = texture(560, 560, () => {
+  for (const [a, len, w] of [
+    [-1.01, 155, 13],
+    [1.05, 212, 9],
+  ]) {
+    local(0, 0, a, () => {
+      c.scale(w / 10, len / 200)
+      path('M-6 25L-11 -65L0 -200L11 -65L6 25Z', '#27160b', '#030303', 3)
+      path(
+        'M-6 23L-11 -67L0 -200L11 -67L6 23Z',
+        linear(-10, 0, 10, 0, ['#b77c3e', '#fde9be', '#f8c580', '#744324', '#cf9359']),
+        '#fce2b6',
+        1.5,
+      )
+      path('M-8 -67L0 -184V-11Z', '#fff2ca')
+    })
+  }
+  disk(13, metal(gold), '#3b250e', 2)
+  disk(7, '#211e1d', metal(gold), 2)
+})
+const crystal = texture(600, 600, () => {
+  disk(287, linear(-145, -259, 195, 271, ['#f4e6d839', '#e4e1d30a', '#ffffff00', '#ffffff06', '#fbeeea19']))
+  ring(281, metal(polished, 1.45), 21)
+  ring(291, metal(gold), 3)
+  ring(272, metal(gold, 1), 4)
+  ring(266, metal(polished, 0.3), 8)
+  ring(261, '#fce5b045', 2)
+  path('M-257 -28Q-218 -247 4 -258Q-185 -222 -257 -28', '#fffbda5c')
+})
+function wind(knob) {
+  c.fillStyle = linear(0, -43, 0, 43, polished)
+  c.beginPath()
+  c.roundRect(282, -40, 48, 80, 7)
+  c.fill()
+  for (let i = 0; i < 25; i++) {
+    const a = (i * PI) / 25 + ((knob % 1) * PI) / 25
+    line(290, Math.cos(a) * 39, 327, Math.cos(a) * 39, '#130901', 2.5)
+    line(289, Math.cos(a) * 39 - 1.1, 328, Math.cos(a) * 39 - 1.1, '#f6d394', 1)
+  }
+  c.fillStyle = linear(0, -42, 0, 42, gold)
+  c.beginPath()
+  c.ellipse(330, 0, 8, 38, 0, 0, tau)
+  c.fill()
+}
+let width,
+  height,
+  scale,
+  view = 0,
+  index = 0,
+  animation
+const dragger = $('#crown'),
+  hint = $('.hint'),
+  tabs = Array.from(document.querySelectorAll('nav button'))
+function draw(p) {
+  view = p
+  const mobile = innerWidth <= 740 || innerWidth / innerHeight <= 0.9
+  const expand = clamp(p / 2),
+    tilt = 0.34 + expand * 0.14,
+    foreshorten = 0.895 - 0.39 * expand
+  const s = Math.min((width * (mobile ? 0.413 : 0.225)) / 300, (height * 0.445) / 300)
+  const z = s * (1 - 0.25 * expand)
+  const X = width * (mobile ? 0.48 : 0.684),
+    Y = height * 0.49
+  c = screenCtx
+  c.setTransform(scale, 0, 0, scale, 0, 0)
+  c.clearRect(0, 0, width, height)
+  c.save()
+  c.translate(X, Y)
+  c.rotate(tilt)
+  c.scale(z, z)
+  const lift = [clamp(p, 0, 1) * 119, clamp(p - 1) * 123, clamp(p - 2) * 154]
+  const distance = lift.reduce((a, b) => a + b, 0)
+  const base = distance / 2 + 34
+  function plane(level, paint, opacity = 1) {
+    c.save()
+    c.translate(0, level)
+    c.scale(1, foreshorten)
+    c.globalAlpha = opacity
+    paint()
+    c.restore()
+  }
+  plane(base, leather, 1 - 0.78 * expand)
+  plane(base, () => disk(292, metal(polished, 0.58)))
+  // One stretched wall and two curved ends form the gold case.
+  plane(base - 22, () => {
+    c.fillStyle = linear(-292, 0, 292, 0, polished)
+    c.fillRect(-292, -23 / foreshorten, 584, 46 / foreshorten)
+  })
+  plane(base - 3, casing)
+  plane(base - 45, casing)
+  plane(base - 46, back)
+  const crownY = base - 22
+  plane(crownY, () => wind(p * 13))
+  const isolate = clamp(p - 3)
+  function layer(y, paint, focused) {
+    if (focused) {
+      plane(y, () => ring(302, '#fdddaaba', 1.4))
+    }
+    plane(y, paint, 1 - isolate * 0.68)
+  }
+  const front = base - 48
+  layer(front - lift[2], face, index === 3)
+  const handLevel = front - lift[2] - lift[1] - 5
+  layer(handLevel, hands, index === 2)
+  plane(
+    handLevel - 1,
+    () => {
+      c.rotate((new Date().getSeconds() / 60) * tau)
+      line(0, -235, 0, 64, '#171210', 3.6)
+      line(0, -235, 0, 64, '#e0af6e', 1.85)
+      disk(10, null, '#e9b66f', 3, 0, 52)
+      disk(5, metal(gold), '#231508', 1)
+    },
+    1 - isolate * 0.68,
+  )
+  layer(front - distance - 7, crystal, index === 1)
+  if (index === 4) plane(base - 46, () => ring(303, '#fdddaaba', 1.4))
+  c.restore()
+  const dx = 310 * Math.cos(tilt) - crownY * Math.sin(tilt),
+    dy = 310 * Math.sin(tilt) + crownY * Math.cos(tilt)
+  const size = Math.max(43, 100 * z)
+  Object.assign(dragger.style, {
+    left: X + dx * z + 'px',
+    top: Y + dy * z + 'px',
+    width: size + 'px',
+    height: size + 'px',
+  })
+}
+function resize() {
+  if (
+    width === canvas.clientWidth &&
+    height === canvas.clientHeight &&
+    scale === Math.min(2, devicePixelRatio)
+  )
+    return
+  width = canvas.clientWidth
+  height = canvas.clientHeight
+  scale = Math.min(2, devicePixelRatio)
+  canvas.width = Math.round(width * scale)
+  canvas.height = Math.round(height * scale)
+  draw(view)
+}
+const captions = [
+  $('#copy').textContent,
+  'A domed sapphire crystal protects the dial and catches the light at its edge.',
+  'Polished, faceted hands sit on a single pinion above the dial.',
+  'A sunray finish surrounds an open window onto the balance wheel.',
+  'A hand-wound mainspring drives a train of finely cut gears.',
+]
+function choose(n, instant = false) {
+  index = clamp(n, 0, 4)
+  const start = view,
+    began = performance.now()
+  $('#copy').textContent = captions[index]
+  $('#explore span').textContent = [
+    'Explore the movement',
+    'Reveal the hands',
+    'Lift the dial',
+    'See the movement',
+    'Reassemble watch',
+  ][index]
+  tabs.forEach((el, i) => el.setAttribute('aria-current', i === index ? 'true' : 'false'))
+  cancelAnimationFrame(animation)
+  if (reduced.matches || instant) return draw(index)
+  function frame(now) {
+    let t = clamp((now - began) / (420 + Math.abs(start - index) * 140))
+    draw(start + (index - start) * (1 - (1 - t) ** 4))
+    if (t < 1) animation = requestAnimationFrame(frame)
+  }
+  animation = requestAnimationFrame(frame)
+}
+tabs.forEach((el, i) => (el.onclick = () => choose(i)))
+$('#explore').onclick = () => choose((index + 1) % 5)
+for (const el of [dragger, hint]) {
+  let y,
+    initial,
+    dragging = false
+  el.onpointerdown = (e) => {
+    if (e.button !== 0) return
+    el.setPointerCapture(e.pointerId)
+    y = e.clientY
+    initial = view
+    dragging = false
+    cancelAnimationFrame(animation)
+  }
+  el.onpointermove = (e) => {
+    if (!el.hasPointerCapture(e.pointerId)) return
+    const delta = y - e.clientY
+    if (Math.abs(delta) > 4) dragging = true
+    if (dragging) draw(clamp(initial + delta / 56, 0, 4))
+  }
+  el.onpointerup = (e) => {
+    if (!el.hasPointerCapture(e.pointerId)) return
+    if (dragging) choose(Math.round(view))
+    else choose((index + 1) % 5)
+  }
+  el.onpointercancel = () => choose(index)
+  el.onclick = (e) => {
+    if (e.detail === 0) choose((index + 1) % 5)
+  }
+  el.onkeydown = (e) => {
+    if (['ArrowUp', 'ArrowDown', 'ArrowRight', 'ArrowLeft'].includes(e.key)) {
+      e.preventDefault()
+      choose(index + (['ArrowUp', 'ArrowRight'].includes(e.key) ? 1 : -1))
+    }
+  }
+}
+const clock = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Europe/Zurich',
+  hour: '2-digit',
+  minute: '2-digit',
+  second: '2-digit',
+})
+function tick() {
+  $('time').textContent = clock.format(new Date())
+  if (!reduced.matches && !document.hidden) draw(view)
+}
+new ResizeObserver(resize).observe(canvas)
+resize()
+$('time').textContent = clock.format(new Date())
+setInterval(tick, 1000)
+</script>
+</body>
+</html>

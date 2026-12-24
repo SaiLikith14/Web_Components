@@ -1,0 +1,817 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taste Tokyo • Nibble</title>
+<style>
+@font-face {
+  font-family: DM;
+  src: url('../assets/dm.woff2') format('woff2');
+  font-display: swap;
+}
+* {
+  box-sizing: border-box;
+}
+:root {
+  --ink: #202433;
+  --tomato: #eb4235;
+  --paper: #fffbe8;
+}
+body {
+  margin: 0;
+  background: #acdffa;
+  color: var(--ink);
+  font:
+    500 16px DM,
+    Arial,
+    sans-serif;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+button:focus-visible {
+  outline: 4px solid #145be8;
+  outline-offset: 4px;
+}
+main {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: max(100svh, 56.25vw);
+  background: linear-gradient(#a6dffa, #c8edfc 52%, #fff6d8);
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2.2vw 4.2vw;
+  position: relative;
+  z-index: 3;
+}
+.brand,
+.actions,
+.mix,
+.location,
+.save,
+.sum,
+.sub,
+.items li {
+  display: flex;
+  align-items: center;
+}
+.brand {
+  gap: 0.5vw;
+  font-size: clamp(25px, 2.35vw, 45px);
+  letter-spacing: -0.075em;
+  font-weight: 1000;
+}
+.brand svg {
+  width: 1.48em;
+  transform: rotate(-9deg);
+}
+.actions {
+  gap: 2vw;
+  font-size: clamp(13px, 1.1vw, 20px);
+  font-weight: 700;
+}
+.actions svg,
+.save svg {
+  width: 1.27em;
+}
+.mix,
+.location,
+.save {
+  gap: 0.55em;
+}
+.mix,
+.save {
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  border-radius: 4em;
+  padding: 0.65em 1em;
+  box-shadow: 0 3px var(--ink);
+  font-weight: 800;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+.mix:hover,
+.save:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px var(--ink);
+}
+.mix:active,
+.save:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+.intro {
+  position: absolute;
+  left: 5%;
+  width: 64%;
+  top: calc((100% - 36vw) / 2 - 5vw);
+  text-align: center;
+  z-index: 2;
+  pointer-events: none;
+}
+h1 {
+  margin: 0;
+  line-height: 0;
+  transform: rotate(-4deg);
+}
+h1 svg {
+  width: min(50vw, 84%);
+  overflow: visible;
+}
+.intro p {
+  font-size: clamp(14px, 1.38vw, 25px);
+  line-height: 1.3;
+  margin: 0.8vw auto 0;
+  letter-spacing: -0.025em;
+  font-weight: 700;
+}
+.stage {
+  width: 100%;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  line-height: 0;
+}
+.scene {
+  width: 100%;
+  height: min(48.61vw, max(35vw, 64svh));
+  overflow: visible;
+}
+.shop {
+  border: 0;
+  background: transparent;
+  position: absolute;
+  top: 38%;
+  height: 47%;
+  padding: 0;
+  transition: transform 0.2s;
+  border-radius: 8px;
+}
+.shop .pin {
+  position: absolute;
+  top: 1%;
+  left: 18%;
+  height: clamp(32px, 3.2vw, 70px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 100%;
+  border: 2.5px solid var(--ink);
+  background: var(--paper);
+  transform: translateX(-50%);
+  box-shadow: 0 0.2em var(--ink);
+  font-size: clamp(21px, 2vw, 40px);
+  font-weight: 900;
+  line-height: 1;
+  transition: transform 0.2s;
+}
+.shop[aria-pressed='true'] .pin {
+  background: var(--tomato);
+  color: white;
+  font-size: clamp(16px, 1.55vw, 31px);
+}
+.shop:hover .pin,
+.shop:focus-visible .pin {
+  transform: translate(-50%, -7px) rotate(6deg) scale(1.12);
+}
+.shop:focus-visible {
+  outline-color: #174baa;
+  outline-style: dashed;
+}
+.tip {
+  position: absolute;
+  background: var(--ink);
+  color: white;
+  left: 50%;
+  transform: translate(-50%, -104%);
+  padding: 0.7em 0.8em;
+  top: 0;
+  border-radius: 0.5em;
+  font-size: clamp(12px, 1.03vw, 19px);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.18s;
+  pointer-events: none;
+}
+.shop:hover .tip,
+.shop:focus-visible .tip {
+  opacity: 1;
+}
+.receipt {
+  position: absolute;
+  z-index: 2;
+  top: 54%;
+  transform: translateY(-50%) rotate(3deg);
+  right: 4.3vw;
+  width: 22.6vw;
+  font-family: 'Courier New', monospace;
+  font-size: clamp(13px, 1.07vw, 22px);
+  font-weight: 600;
+  filter: drop-shadow(4px 12px 7px #57311440);
+}
+.paper {
+  padding: 2.3em 1.4em 1.7em;
+  background: var(--paper);
+  position: relative;
+}
+.paper:after,
+.paper:before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 7px;
+  top: calc(100% - 1px);
+  background:
+    linear-gradient(135deg, var(--paper) 50%, transparent 51%) left/13px 100% repeat-x,
+    linear-gradient(225deg, var(--paper) 50%, transparent 51%) right/13px 100% repeat-x;
+}
+.paper:before {
+  top: auto;
+  bottom: calc(100% - 1px);
+  transform: rotate(180deg);
+}
+.tape {
+  position: absolute;
+  top: -0.8em;
+  background: #ffcf55cf;
+  box-shadow: inset 0 -2px #cb8e3333;
+  transform: rotate(-8deg);
+  width: 43%;
+  height: 1.95em;
+  left: 27%;
+  border-inline: 3px dashed #fff5ac5c;
+}
+h2 {
+  font:
+    950 1.92em/1.05 DM,
+    Arial,
+    sans-serif;
+  letter-spacing: -0.055em;
+  text-align: center;
+  margin: 0 0 0.25em;
+}
+.sub,
+.sum,
+.items li {
+  justify-content: space-between;
+  gap: 0.3em;
+}
+.sub {
+  font-size: 0.88em;
+  margin-top: 1em;
+}
+.items {
+  padding: 0.75em 0;
+  list-style: none;
+  margin: 0.7em auto;
+  border-block: 2px dashed;
+  min-height: 9.2em;
+  line-height: 1.8;
+}
+.items button,
+.clear {
+  border: 0;
+  padding: 0;
+  font: inherit;
+  background: none;
+}
+.items button:hover,
+.clear:hover {
+  text-decoration: line-through;
+}
+.items li {
+  white-space: nowrap;
+  line-height: 1.9;
+}
+.empty {
+  line-height: 1.4;
+  padding-top: 0.5em;
+  opacity: 0.75;
+}
+.clear {
+  text-decoration: underline;
+}
+.clear:disabled {
+  opacity: 0.4;
+  cursor: auto;
+}
+.total {
+  font-weight: 900;
+  font-size: 1.22em;
+  margin-top: 0.35em;
+}
+.save {
+  font:
+    800 1.02em DM,
+    Arial,
+    sans-serif;
+  background: var(--tomato);
+  color: var(--paper);
+  width: 100%;
+  justify-content: center;
+  margin: 1.6em 0 1.3em;
+}
+.save:disabled {
+  background: #e4e1ce;
+  color: #6b675c;
+  box-shadow: none;
+  cursor: auto;
+  transform: none;
+}
+.barcode {
+  width: 72%;
+  margin: auto;
+  height: 2.1em;
+  background: repeating-linear-gradient(
+    90deg,
+    #222 0 1px,
+    transparent 1px 3px,
+    #222 3px 5px,
+    transparent 5px 7px,
+    #222 7px 11px,
+    transparent 11px 12px,
+    #222 12px 13px,
+    transparent 13px 16px,
+    #222 16px 19px,
+    transparent 19px 21px
+  );
+}
+.serial {
+  display: block;
+  text-align: center;
+  letter-spacing: 0.26em;
+  font-size: 0.77em;
+  margin-top: 0.55em;
+}
+.grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  opacity: 0.13;
+  width: 100%;
+  height: 100%;
+  z-index: 4;
+}
+@media (max-width: 1100px) {
+  .receipt {
+    right: 3vw;
+    width: 24vw;
+  }
+  .paper {
+    padding: 2em 1em 1.25em;
+  }
+  .items {
+    min-height: 8.8em;
+  }
+  .items li {
+    line-height: 1.8;
+  }
+  .save {
+    margin-block: 1em;
+  }
+  .intro {
+    top: calc((100% - 34vw) / 2 - 6.2vw);
+  }
+}
+@media (max-width: 870px) {
+  main {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: linear-gradient(#a6dffa, #c8edfc 30%, #fff5d3 50%, #edc798 51%);
+  }
+  header {
+    width: 100%;
+    padding: 21px 4.2vw;
+  }
+  .location {
+    display: none;
+  }
+  .brand {
+    gap: 6px;
+  }
+  .mix {
+    font-size: 13px;
+  }
+  .intro {
+    position: relative;
+    left: auto;
+    top: auto;
+    margin: 3.2vw auto 0;
+    width: 100%;
+  }
+  h1 svg {
+    width: 75%;
+  }
+  .intro p {
+    margin-top: 4.5vw;
+  }
+  .stage {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    width: 135%;
+    align-self: flex-start;
+    margin-top: -3vw;
+  }
+  .scene {
+    height: auto;
+  }
+  .shop .pin {
+    height: clamp(27px, 5.8vw, 40px);
+    font-size: 21px;
+  }
+  .shop[aria-pressed='true'] .pin {
+    font-size: 16px;
+  }
+  .tip {
+    display: none;
+  }
+  .receipt {
+    position: relative;
+    transform: rotate(-1deg);
+    top: auto;
+    right: auto;
+    font-size: 14px;
+    width: min(85%, 410px);
+    margin: 27px auto 35px;
+  }
+  .paper {
+    padding: 1.6em 1.5em;
+  }
+  .items {
+    min-height: 0;
+    padding: 0.45em 0;
+  }
+  .items li {
+    line-height: 2;
+  }
+  .sub {
+    margin-top: 0.75em;
+  }
+  .barcode {
+    height: 1.5em;
+  }
+  .save {
+    font-size: 16px;
+  }
+  h2 {
+    font-size: 1.6em;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="brand">
+ <svg viewBox="0 0 52 49" aria-hidden="true" fill="#fffbea" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round">
+ <path d="M6 20 9 4 21 11Q26 9 31 11L44 5 46 23Q50 42 26 43T6 20Z"/>
+ <path d="M29 11 43 5 45 19Q35 23 29 11" fill="#f9ae3b" stroke="none"/>
+ <path d="M13 24l6-2m14 0 6 2M1 27l10 1M2 34l10-2m29-4 10-1m-10 5 9 2m-25-4q-4 6-7 1m7-1q4 6 8 1" fill="none" stroke-linecap="round"/>
+ <ellipse cx="25" cy="28" rx="1.4" ry="1" fill="currentColor"/>
+ </svg>Nibble</div>
+ <div class="actions">
+ <span class="location"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M12 22C10 19 4 14 4 9A8 8 0 1 1 20 9C20 14 14 19 12 22Z"/><circle cx="12" cy="9" r="2.7"/></svg>Yanaka, Tokyo</span>
+ <button class="mix"><svg viewBox="0 0 25 24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" fill="none"><path d="M2 6h2c7 0 8 12 15 12h3m-3-3 3 3-3 3M2 18h2q3 0 6-4m4-4q3-4 5-4h3m-3-3 3 3-3 3"/></svg>Surprise me</button>
+ </div>
+</header>
+<div class="intro">
+<h1 aria-label="Taste Tokyo!">
+<svg viewBox="-20 -14 744 184" aria-hidden="true">
+<defs>
+ <path id="word" d="M14 27Q52 10 106 16M69 18Q39 99 43 122 M144 59C132 33 93 67 91 99S124 126 144 60Q130 137 167 100 M232 57C226 30 157 54 191 77C251 109 172 137 169 107 M285 11Q220 168 290 103 M238 60L310 49 M309 94C382 82 354 25 321 66S320 145 365 102 M410 29Q462 15 500 20 M460 21Q431 99 433 121 M525 55C499 30 462 91 481 114S554 70 521 57 M584 13Q556 85 552 120 M597 57L564 84Q591 124 600 115 M628 55Q593 153 663 72 M670 55Q654 179 614 168Q592 155 648 123 M725 52C696 38 662 94 687 115S755 64 725 52" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</defs>
+<g transform="translate(-2 0) scale(.89 1)">
+<use href="#word" stroke="#532132" stroke-width="40" y="5"/>
+<use href="#word" stroke="#fffbe8" stroke-width="40"/>
+<use href="#word" stroke="#ed4334" stroke-width="24"/>
+<path d="m797 12-22 68m-12 32h1" stroke="#532132" stroke-width="41" stroke-linecap="round" transform="translate(0 5)"/>
+<path d="m797 12-22 68m-12 32h1" stroke="#fffbe8" stroke-width="41" stroke-linecap="round"/>
+<path d="m797 12-22 68m-12 32h1" stroke="#ed4334" stroke-width="25" stroke-linecap="round"/>
+</g>
+</svg>
+</h1>
+<p>Tap the shops to plan your own food walk.</p>
+</div>
+<div class="stage">
+<svg viewBox="0 0 1440 700" class="scene" preserveAspectRatio="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <pattern id="tile" width="11" height="9" patternUnits="userSpaceOnUse"><path d="M0 9l4-9M4 9l4-9" stroke="#cce5e7" opacity=".4" stroke-width="1.6"/></pattern>
+ <pattern id="bamboo" width="9" height="28" patternUnits="userSpaceOnUse"><path d="M2 0v28" stroke="#622f33" opacity=".8" stroke-width="3"/></pattern>
+ <pattern id="wood" width="58" height="17" patternUnits="userSpaceOnUse"><path d="M0 1h58M5 5h38m-13 5h17M2 12h8" stroke="#613e36" opacity=".34" stroke-width="2"/></pattern>
+ <pattern id="paving" width="71" height="20" patternUnits="userSpaceOnUse"><path d="M0 0h71M0 10h71M16 0l-5 10m40 0L47 20" stroke="#604633" opacity=".42" stroke-width="1.4"/></pattern>
+ <g id="cloud" fill="#fffbe7"><path d="M0 35q17-12 43-10 17-24 49-14 60-52 103 10 39-6 54 10l37 5Zm12 10h123l-49 5H18Zm155 2h93l-33 4h-78Z"/></g>
+ <g id="tree" stroke="#374337" stroke-width="2.7" stroke-linecap="round">
+ <path d="M-2 75Q-24 90-48 62-87 67-78 28-105 5-72-19-81-56-42-58-30-92 13-77 49-90 58-52 97-43 78-10 108 6 81 34 90 64 55 64 29 95-2 75" fill="#6a9a4f"/>
+ <path d="M-77 4q-6-18 13-23-8-29 29-33 8-30 46-18 37-10 42 20 21-2 20 22-22-10-28 19-36-15-56 11-24-14-33 17-21-22-33-15" fill="#abc859" stroke="none"/>
+ <path d="M-62-18q12-23 21-7m10-20q14-20 25-7m41 93q12-23 21-7m-28-55q12-23 21-7m-64 41q-1-14 21-13m-67 4q8-20 19-12m87-41 7 3" fill="none"/>
+ </g>
+ <g id="lantern" stroke="#37262e" stroke-width="2.3">
+ <path d="M0 0v18" /><rect x="-11" y="15" width="22" height="52" rx="3" fill="#35242c"/>
+ <rect x="-18" y="20" width="36" height="43" rx="15" fill="#f2543c"/><path d="M-12 24h24m-29 6h34m-35 27h34m-32-6h31" stroke-width="1.2"/>
+ <path d="M-4 33h8v15h-8Zm-6 3h20m-20 9h20" stroke="#ffe7ab" stroke-width="2.8"/>
+ </g>
+ <g id="pot" stroke="#302f33" stroke-width="2.2"><path d="M-14-23h28l-4 24h-20z" fill="#d87945"/><rect x="-16" y="-26" width="32" height="6" rx="2" fill="#f69867"/><use href="#tree" transform="translate(0 -38) scale(.23)"/></g>
+ <g id="bike" stroke="#332934" stroke-width="3.3" fill="none" stroke-linejoin="round" stroke-linecap="round">
+ <circle cx="-28" cy="0" r="19"/><circle cx="28" cy="0" r="19"/><path d="M-28 0H3l-12-35-19 35 46-26L3 0m25 0L14-45h10M-16-37h12" />
+ <path d="M22-34h29l-4 14H27z" fill="#e9ca8c"/><path d="M31-32v10m7-10v10m7-10v10" stroke-width="1.6"/>
+ </g>
+</defs>
+<use href="#cloud" transform="translate(-70 -34) scale(1.2)"/>
+<use href="#cloud" transform="translate(880 -55) scale(1.3)"/>
+<use href="#cloud" transform="translate(46 135) scale(.52)"/>
+<use href="#cloud" transform="translate(605 180) scale(.75)"/>
+<use href="#cloud" transform="translate(1330 40)"/>
+<g id="street" stroke="#352834" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"></g>
+<g id="route"></g>
+</svg>
+</div>
+<aside class="receipt" aria-label="Food walk receipt">
+ <div class="paper">
+ <span class="tape"></span><h2>Your food walk</h2>
+ <div class="sub"><span>YANAKA / TOKYO</span><button class="clear">Clear</button></div>
+ <ol class="items"></ol>
+ <div aria-live="polite">
+ <div class="sum"><span id="stops"></span><span id="time"></span></div>
+ <div class="sum total"><span>Est. total</span><span id="cost"></span></div>
+ </div>
+ <button class="save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v13m-5-5 5 5 5-5M3 16v4h18v-4"/></svg>Save walk</button>
+ <div class="barcode"></div><small class="serial">NIBBLE • 11308</small>
+ </div>
+</aside>
+<svg class="grain" aria-hidden="true"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency=".62" numOctaves="3"/></filter><rect width="100%" height="100%" filter="url(#noise)"/></svg>
+</main>
+<script>
+const q = (s) => document.querySelector(s)
+const shops = [
+  {
+    name: 'Taiyaki',
+    store: 'Koi',
+    item: 'Red bean taiyaki',
+    price: 320,
+    paint: '#fee0a5',
+    cloth: '#f06542',
+    roof: '#444555',
+    top: 236,
+    x: 38,
+  },
+  {
+    name: 'Ramen',
+    store: 'Ichi',
+    item: 'Shoyu ramen',
+    price: 980,
+    paint: '#ed8560',
+    cloth: '#b6312a',
+    roof: '#355566',
+    top: 168,
+    x: 299,
+  },
+  {
+    name: 'Matcha',
+    store: 'Chaya',
+    item: 'Iced matcha',
+    price: 550,
+    paint: '#fdefbe',
+    cloth: '#26715d',
+    roof: '#435963',
+    top: 225,
+    x: 563,
+  },
+  {
+    name: 'Mochi',
+    store: 'Momo',
+    item: 'Peach mochi',
+    price: 380,
+    paint: '#eba19e',
+    cloth: '#b14062',
+    roof: '#4c4457',
+    top: 190,
+    x: 822,
+  },
+]
+const rep = (n, fn) => Array.from({ length: n }, (_, i) => fn(i)).join('')
+const box = (x, y, w, h, c, r = 0, line = 2.5) =>
+  `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" rx="${r}" stroke-width="${line}"/>`
+const path = (d, c = 'none', w = 2.5) => `<path d="${d}" fill="${c}" stroke-width="${w}"/>`
+const use = (name, x, y, s = 1) => `<use href="#${name}" transform="translate(${x} ${y}) scale(${s})"/>`
+const type = (x, y, name, size, color) =>
+  `<text x="${x}" y="${y}" fill="${color}" stroke="none" font-family="DM,Arial,sans-serif" font-weight="1000" letter-spacing="-1.3" font-size="${size}" text-anchor="middle">${name}</text>`
+const icon = [
+  path('M-33-2Q-10-27 17-7L32-16 29 9 15 4Q-13 27-33-2Z', '#ffb45a') +
+    path('M-15-12Q-7-2-14 12M-22-4h1m22-2q-8 3 0 6m9-4Q1 0 8 4M-2 2q-8 3-1 6'),
+  path('M-29-6H29Q24 14 7 14V19H-7V14Q-24 14-29-6Z', '#f25845') +
+    path('M-23-5Q-16-19-4-10 11-22 23-5Z', '#ffde7c') +
+    path('M-25 1h48m-23-9L31-27M6-8l29-12'),
+  path('M-24-8H24Q22 15 9 15V19H-9V15Q-23 13-24-8Z', '#aacf68') +
+    path('M3-8Q-3-27 19-24 21-12 3-8M0-9Q-21-8-15-21-4-24 0-9Z', '#499668') +
+    path('M-19 1h36'),
+  path('M-31 13 32-16', 'none', 4) +
+    ['#b5d690', '#ffefd7', '#ef978f']
+      .map((c, i) => `<circle cx="${i * 18 - 18}" cy="${7 - i * 8}" r="11" fill="${c}"/>`)
+      .join(''),
+]
+function shop(s, i) {
+  const y = s.top
+  const windowPane = (x) =>
+    box(x, y + 21, 87, 356 - y, '#79493b') +
+    box(x + 6, y + 27, 75, 340 - y, '#b6dad1') +
+    path(`M${x + 6} ${y + 29}h41l-41 ${316 - y}z`, '#ffebbf', 0) +
+    path(`M${x + 43} ${y + 28}V346M${x + 6} ${y + 50}h75`)
+  const roof = (h, c, w) =>
+    path(`M-6 ${h}l12 -${w}h240l14 ${w}z`, c) +
+    path(`M-6 ${h}l12 -${w}h240l14 ${w}z`, 'url(#tile)', 0) +
+    box(-7, h, 268, 7, c, 3)
+  return `<g transform="translate(${s.x} 0)">
+ ${box(1, y, 250, 581 - y, s.paint)}${box(5, 371, 243, 211, '#b87246')}${box(5, 371, 243, 211, 'url(#wood)', 0, 0)}
+ ${i === 1 ? path(`M-1 ${y}L121 79l135 ${y - 79}Z`, '#f3ca90') + path('M-12 159 121 68 269 159 264 170 121 81 -5 170Z', '#374c5c') + box(90, 127, 62, 30, '#502f32') + box(91, 127, 61, 30, 'url(#bamboo)') : ''}
+ ${windowPane(25)}${windowPane(137)}
+ ${roof(y, s.roof, i === 1 ? 12 : 28)}
+ ${box(0, 350, 250, 10, '#985642')}
+ ${rep(23, (j) => box(4 + 11 * j, 321, 4, 31, '#8b4a43', 0, 1.3))}
+ ${box(0, 315, 251, 7, '#81493e', 1)}
+ ${box(16, 403, 106, 159, '#442e36')}${box(25, 411, 87, 153, '#804e3c')}${box(29, 430, 79, 128, 'url(#bamboo)', 0, 0)}
+ ${box(133, 411, 103, 122, '#452e30')}${box(139, 437, 91, 80, '#ecab65')}
+ ${rep(3, (j) => box(143 + j * 30, 449, 19, 30, '#ffe3ab') + path(`M${149 + j * 30} 454v14m7-12v17`))}
+ ${box(136, 492, 94, 6, '#673c31')}${box(133, 517, 104, 7, '#8e4535')}
+ ${roof(383, s.roof, 25)}
+ ${rep(7, (j) => path(`M${10 + 33 * j} 394h33v36q-13 11-33 1z`, i % 2 ? s.cloth : j % 2 ? s.cloth : '#fff0c4'))}
+ ${box(5, 389, 241, 6, '#88513d', 2)}
+ ${use('lantern', 224, 394, 0.88)}
+ ${box(21, 332, 209, 55, '#5f3a30', 7)}
+ ${box(21, 326, 209, 55, '#fff1c4', 7)}
+ ${type(128, 364, s.name.toUpperCase(), 34, '#38242b')}
+ <g transform="translate(126 293)"><circle r="40" fill="#fff7dc"/>${icon[i]}</g>
+ ${box(11, 478, 13, 96, '#825140')}${box(116, 419, 10, 161, '#75443a')}
+ ${box(27, 568, 86, 11, '#e3b690')}
+ ${use('pot', 24, 581, 1.08)}${use('pot', 222, 588, 0.82)}
+ ${i % 2 ? use('bike', 180, 585, 0.92) : box(132, 534, 53, 56, '#704437', 3) + box(136, 537, 45, 46, '#29443e') + type(158, 555, '¥' + s.price, 14, '#fff5d3') + path('M144 564h24m-18 7h15', 'none', 1.2)}
+ </g>`
+}
+const cable = (x, h) =>
+  `<g transform="translate(${x} ${h})">${box(-6, 0, 12, 540 - h, '#8a7669')}${rep(3, (i) => box(-35, i * 24 + 8, 74, 6, '#775c5a'))}${rep(4, (i) => box(-29 + i * 18, 2, 6, 8, '#a6bdcc'))}${box(-24, 64, 24, 49, '#bbbab3')}${path('M1 64H-35L-56 97')}${box(-69, 96, 29, 8, '#e4dbc1', 4)}</g>`
+q('#street').innerHTML =
+  `<g opacity=".79" stroke="none">` +
+  rep(
+    16,
+    (i) =>
+      box(i * 94, 198 - (i % 4) * 24, 84, 230, '#93c1c7', 0, 0) +
+      rep(6, (j) =>
+        box(
+          i * 94 + 6 + (j % 3) * 25,
+          204 - (i % 4) * 24 + Math.floor(j / 3) * 24,
+          18,
+          15,
+          '#d0ecdf',
+          0,
+          0,
+        ),
+      ),
+  ) +
+  '</g>' +
+  '<g transform="translate(50 0)">' +
+  path('M822 235Q879 176 879 20H888Q887 176 944 235L920 228Q888 142 842 228Z', '#ed6447') +
+  box(862, 88, 39, 14, '#f09865') +
+  box(876, 12, 14, 25, '#fff6d8') +
+  path('M883 12V-18M870 132l27-26m-28 0 32 25M853 172l49-33m-36 1 44 34') +
+  '</g>' +
+  use('tree', 27, 235, 1.5) +
+  use('tree', 1085, 197, 1.35) +
+  use('tree', 1364, 212, 1.6) +
+  use('tree', 1277, 319, 1.6) +
+  cable(90, 49) +
+  cable(1013, 103) +
+  path(
+    'M-30 5 90 57Q201 172 379 162M-30 24 90 80Q231 209 418 181M-30 98 90 109Q210 191 365 190M1012 113Q805 228 564 193M1012 138Q862 234 621 225M1012 111Q1274 158 1500-27M1012 135Q1282 207 1555-26M1012 155Q1205 261 1601 11',
+    'none',
+    2,
+  ) +
+  box(-5, 430, 1450, 280, '#ebbe8e') +
+  box(-5, 548, 1450, 68, '#edd5b7') +
+  box(-5, 548, 1450, 68, 'url(#paving)', 0, 0) +
+  box(-5, 610, 1450, 9, '#9c7c6e') +
+  shops.map(shop).join('') +
+  use('tree', -17, 473, 1.3) +
+  use('tree', 1106, 488, 1.12) +
+  use('tree', 1449, 490, 1.32) +
+  `<g stroke="none" fill="#fff1c7">${rep(19, (j) => box(j * 82, 681, 56, 5, '#fff1c7', 0, 0))}</g>` +
+  `<g transform="translate(281 590)"><ellipse rx="26" ry="4" fill="#724433" opacity=".34" stroke="none"/>${path('M0 0Q-27 3-25-21Q-24-27-20-21Q-23-5-1-5', '#f29f44')}${path('M-11 0Q-13-17-6-20L-8-33 1-27 10-32 11-20Q17-5 12 0Z', '#ffedc4')}${path('M-5-19h1m9 0h1m-7 5h3')}</g>`
+let order = [0, 2]
+const buttons = shops.map((s, i) => {
+  const btn = document.createElement('button')
+  btn.className = 'shop'
+  btn.setAttribute('aria-label', s.name + ' · ' + s.store + ' · ¥' + s.price)
+  btn.innerHTML = `<span class="tip">${s.item} · ¥${s.price}</span><span class="pin"></span>`
+  btn.style.cssText = `left:${s.x / 14.4}%;width:17.5%;top:${(s.top + 9) / 7}%;height:${(580 - s.top) / 7}%`
+  btn.onclick = () => toggle(i)
+  q('.stage').append(btn)
+  return btn
+})
+function toggle(i) {
+  order = order.includes(i) ? order.filter((x) => x !== i) : order.concat(i)
+  render()
+}
+let hasInteracted = false
+function render() {
+  const pts = order.map((i) => shops[i].x + 126)
+  let elapsed = 0
+  let pathData = ''
+  pts.forEach((x, index) => {
+    if (!index) return
+    const prev = pts[index - 1]
+    elapsed += (Math.abs(x - prev) / 260) * 4
+    const y = index === 2 ? 620 : 670
+    pathData += `M${prev} 646C${prev} ${y} ${x} ${y} ${x} 646`
+  })
+  q('#route').innerHTML =
+    `<path d="${pathData}" fill="none" stroke="#b62f34" stroke-width="6" stroke-dasharray="8 10" stroke-linecap="round"/>` +
+    pts
+      .map(
+        (x, i) =>
+          `<circle cx="${x}" cy="646" r="16" fill="#ef4a35" stroke="#44252a" stroke-width="2.4"/>${type(x, 653, i + 1, 20, 'white')}`,
+      )
+      .join('')
+  if (pathData && hasInteracted && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const trail = q('#route path')
+    trail.animate([{ strokeDashoffset: 72 }, { strokeDashoffset: 0 }], {
+      duration: 460,
+      easing: 'ease-out',
+    })
+  }
+  hasInteracted = true
+  buttons.forEach((b, i) => {
+    b.setAttribute('aria-pressed', order.includes(i))
+    b.querySelector('.pin').textContent = order.includes(i) ? order.indexOf(i) + 1 : '+'
+  })
+  const list = q('.items')
+  list.innerHTML = order.length
+    ? order
+        .map(
+          (key, i) =>
+            `<li><button aria-label="Remove ${shops[key].name}">${i + 1}. ${shops[key].name}</button><span>¥${shops[key].price}</span></li>`,
+        )
+        .join('')
+    : '<li class="empty">Pick your first stop<br>on the street.</li>'
+  list.querySelectorAll('button').forEach(
+    (b, i) =>
+      (b.onclick = () => {
+        toggle(order[i])
+        const after = list.querySelectorAll('button')
+        ;(after[Math.min(i, after.length - 1)] || buttons[0]).focus()
+      }),
+  )
+  q('#cost').textContent =
+    '¥' + order.reduce((total, i) => total + shops[i].price, 0).toLocaleString('en-US')
+  q('#stops').textContent = order.length + (order.length === 1 ? ' stop' : ' stops')
+  q('#time').textContent = Math.round(elapsed) + ' min walk'
+  q('.save').disabled = q('.clear').disabled = !order.length
+}
+q('.clear').onclick = () => {
+  order = []
+  render()
+}
+q('.mix').onclick = () => {
+  const pool = [0, 1, 2, 3],
+    previous = order.join()
+  order = []
+  for (let i = 0; i < 3; i++) order.push(...pool.splice(Math.floor(Math.random() * pool.length), 1))
+  if (previous === order.join()) order.reverse()
+  render()
+}
+q('.save').onclick = () => {
+  const receipt = [
+    'Nibble — Taste Tokyo',
+    'Yanaka, Tokyo • Sample food walk',
+    '',
+    ...order.map((n, i) => `${i + 1}. ${shops[n].store} — ${shops[n].item}, ¥${shops[n].price}`),
+    '',
+    q('#time').textContent,
+    'Estimated total ' + q('#cost').textContent,
+    'Illustrative route and prices.',
+  ].join('\n')
+  const link = document.createElement('a')
+  link.href = URL.createObjectURL(new Blob([receipt], { type: 'text/plain;charset=utf-8' }))
+  link.download = 'nibble-tokyo-walk.txt'
+  link.click()
+  setTimeout(() => URL.revokeObjectURL(link.href), 2000)
+}
+render()
+</script>
+</body>
+</html>

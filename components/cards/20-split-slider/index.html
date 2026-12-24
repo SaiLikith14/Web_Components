@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Split Slider cards for Marl &amp; Co</title>
+<meta name="description" content="A full-screen fashion slider whose photo and text halves travel in opposite directions and share one colour.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+/* Hallmark · cards · custom · component scope · signature: the text half takes its colour from the wall in the photo, so each look fills the whole screen */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: S, a full-screen slide shows one item at a time; five looks is a short enough walk */
+/* Hallmark · waive 26b · Add to bag · every sample look is in stock, so the button always has something to add */
+:root {
+  --sl-bg: oklch(39% 0.145 30);
+  --sl-ink: oklch(96% 0.02 60);
+  --sl-red: oklch(39% 0.145 30);
+  --sl-red-ink: oklch(93% 0.05 75);
+  --sl-teal: oklch(44% 0.085 212);
+  --sl-teal-ink: oklch(97% 0.015 210);
+  --sl-gold: oklch(71% 0.14 75);
+  --sl-gold-ink: oklch(24% 0.09 30);
+  --sl-night: oklch(20% 0.045 275);
+  --sl-night-ink: oklch(89% 0.17 104);
+  --sl-pink: oklch(78% 0.075 12);
+  --sl-pink-ink: oklch(27% 0.085 262);
+  --sl-focus: var(--sl-ink);
+  --sl-font: "Syne", "Segoe UI", system-ui, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body { background: var(--sl-bg); color: var(--sl-ink); font-family: var(--sl-font); -webkit-font-smoothing: antialiased; }
+
+.sl { box-sizing: border-box; min-height: 100svh; background: var(--sl-bg); color: var(--sl-ink); font-family: var(--sl-font); font-size: 1.0625rem; line-height: 1.45; }
+.sl *, .sl *::before, .sl *::after { box-sizing: border-box; }
+.sl :where(h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote, fieldset, legend, pre) { margin: 0; padding: 0; border: 0; min-width: 0; }
+.sl :where(h1, h2, h3) { text-wrap: balance; }
+.sl :where(p, li) { text-wrap: pretty; }
+.sl [hidden] { display: none; }
+.sl :focus-visible { outline: 3px solid var(--sl-focus); outline-offset: 3px; }
+
+.sl { position: relative; font-weight: 500; overflow: clip; }
+.sl-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.sl-look { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 100svh; }
+.sl-photo { min-width: 0; overflow: hidden; }
+.sl-photo img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; user-select: none; }
+.sl-text { container-type: inline-size; display: flex; flex-direction: column; justify-content: end; min-width: 0; padding: 40px; background: var(--back); color: var(--fore); }
+.sl-text h3 { font-size: min(15.5cqw, 7.5rem); font-weight: 800; line-height: 0.88; letter-spacing: -0.055em; }
+.sl-text p { max-width: 24em; margin-top: 20px; font-size: 1.1875rem; line-height: 1.4; }
+.sl-buy { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 28px; }
+.sl-buy b { font-size: 1.75rem; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.sl-add { min-height: 56px; padding: 0 32px; border: 0; border-radius: 0; background: var(--fore); color: var(--back); font: 700 1.0625rem/1 var(--sl-font); white-space: nowrap; cursor: pointer; }
+.sl-add:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.sl-add:active { transform: translateY(1px); }
+.sl-text small { margin-top: 28px; font-size: 0.875rem; }
+.sl-text a { color: inherit; text-underline-offset: 3px; }
+.sl-text a:hover { text-decoration: none; }
+.sl-text :focus-visible { outline-color: var(--fore); }
+.sl [data-tone="red"] { --back: var(--sl-red); --fore: var(--sl-red-ink); }
+.sl [data-tone="teal"] { --back: var(--sl-teal); --fore: var(--sl-teal-ink); }
+.sl [data-tone="gold"] { --back: var(--sl-gold); --fore: var(--sl-gold-ink); }
+.sl [data-tone="night"] { --back: var(--sl-night); --fore: var(--sl-night-ink); }
+.sl [data-tone="pink"] { --back: var(--sl-pink); --fore: var(--sl-pink-ink); }
+
+.sl-nav { position: absolute; top: 32px; right: 40px; z-index: 2; display: flex; align-items: center; gap: 8px; color: var(--fore); }
+.sl-nav span { margin-right: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.sl-arrow { display: grid; place-items: center; width: 56px; height: 56px; padding: 0; border: 2px solid currentColor; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; }
+.sl-arrow svg { width: 24px; height: 24px; }
+.sl-arrow:hover { background: var(--fore); color: var(--back); }
+.sl-arrow:active { transform: scale(0.95); }
+.sl-arrow:focus-visible { outline-color: var(--fore); }
+.sl:not([data-js]) .sl-nav { display: none; }
+
+.sl[data-js] { height: 100svh; min-height: 600px; touch-action: pan-y; }
+.sl[data-js]:focus-visible { outline-offset: -6px; }
+.sl[data-js] .sl-look { position: absolute; inset: 0; min-height: 0; pointer-events: none; }
+.sl[data-js] :is(.sl-photo, .sl-text) { pointer-events: auto; will-change: transform; }
+.sl[data-js] .sl-look[data-far] { visibility: hidden; }
+
+@media (max-width: 767px) {
+  .sl-look { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
+  .sl-text { min-height: 320px; padding: 24px 16px 20px; }
+  .sl-text p { margin-top: 12px; font-size: 1.0625rem; }
+  .sl-buy { margin-top: 16px; }
+  .sl-text small { margin-top: 16px; }
+  .sl-nav { top: auto; right: 16px; bottom: 336px; gap: 8px; padding: 8px; background: var(--back); }
+  .sl-nav span { margin: 0 8px; }
+  .sl-arrow { width: 48px; height: 48px; }
+  .sl-arrow svg { transform: rotate(-90deg); }
+  .sl[data-js] { min-height: 640px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sl-arrow:active, .sl-add:active { transform: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="sl" aria-labelledby="sl-title" tabindex="-1" data-slider>
+    <h2 class="sl-name" id="sl-title">Five looks for one cold week</h2>
+    <article class="sl-look" data-tone="red"><div class="sl-photo"><img src="https://images.unsplash.com/photo-1724709972210-4beb408de580?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Model in a tan trench coat against a rust-red backdrop" style="object-position:50% 30%"></div><div class="sl-text"><h3>Long Trench</h3><p>Heavy cotton with a belt and very deep pockets. Sizes 34 to 46.</p><div class="sl-buy"><b>$340</b><button class="sl-add" type="button">Add to bag</button></div><small>Sample item. Photo by <a href="https://unsplash.com/@gabrieldizzi?utm_source=component_library&amp;utm_medium=referral">Gabriel Dizzi</a> on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a></small></div></article>
+    <article class="sl-look" data-tone="teal"><div class="sl-photo"><img src="https://images.unsplash.com/photo-1629511565591-a1d494ad6c58?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Woman in a blue suit seated on white paper against a teal backdrop" style="object-position:45% 35%"></div><div class="sl-text"><h3>Loose Suit</h3><p>Soft wool, wide shoulders and room to sit down. Sizes 34 to 50.</p><div class="sl-buy"><b>$420</b><button class="sl-add" type="button">Add to bag</button></div><small>Sample item. Photo by <a href="https://unsplash.com/@aplab?utm_source=component_library&amp;utm_medium=referral">Anni Peng</a> on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a></small></div></article>
+    <article class="sl-look" data-tone="gold"><div class="sl-photo"><img src="https://images.unsplash.com/photo-1774516971744-0e38e4dcbe3c?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Woman in a red dress against an ochre wall" style="object-position:50% 35%"></div><div class="sl-text"><h3>Red Dress</h3><p>Pressed cotton with a full skirt. It has pockets. Sizes 34 to 46.</p><div class="sl-buy"><b>$180</b><button class="sl-add" type="button">Add to bag</button></div><small>Sample item. Photo by <a href="https://unsplash.com/@bluext?utm_source=component_library&amp;utm_medium=referral">blue sky</a> on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a></small></div></article>
+    <article class="sl-look" data-tone="night"><div class="sl-photo"><img src="https://images.unsplash.com/photo-1667066408357-6022fdbb629e?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Model in a yellow cable-knit sweater against a deep navy backdrop" style="object-position:50% 35%"></div><div class="sl-text"><h3>Cable Knit</h3><p>Thick wool in a yellow you can find in the dark. Sizes S to XL.</p><div class="sl-buy"><b>$150</b><button class="sl-add" type="button">Add to bag</button></div><small>Sample item. Photo by <a href="https://unsplash.com/@litvinov?utm_source=component_library&amp;utm_medium=referral">Egor Litvinov</a> on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a></small></div></article>
+    <article class="sl-look" data-tone="pink"><div class="sl-photo"><img src="https://images.unsplash.com/photo-1539125530496-3ca408f9c2d9?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Man in a denim shirt in profile against a pink wall" style="object-position:50% 30%"></div><div class="sl-text"><h3>Work Shirt</h3><p>Washed denim that is already on your side. Sizes S to XXL.</p><div class="sl-buy"><b>$95</b><button class="sl-add" type="button">Add to bag</button></div><small>Sample item. Photo by <a href="https://unsplash.com/@lpcruz?utm_source=component_library&amp;utm_medium=referral">Laurence Cruz</a> on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a></small></div></article>
+    <div class="sl-nav" data-tone="red" data-nav>
+      <span role="status" data-count>1 of 5</span>
+      <button class="sl-arrow" type="button" aria-label="Previous look" data-step="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
+      <button class="sl-arrow" type="button" aria-label="Next look" data-step="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14m6-6-6 6-6-6"/></svg></button>
+    </div>
+  </section>
+</main>
+<script>
+(() => {
+  const root = document.querySelector('.sl');
+  const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
+  root.dataset.js = '';
+
+  const looks = $$('.sl-look'), photos = $$('.sl-photo'), texts = $$('.sl-text'), nav = $('[data-nav]');
+  const still = matchMedia('(prefers-reduced-motion: reduce)'), narrow = matchMedia('(max-width: 767px)');
+  const COUNT = looks.length;
+  let pos = 0, goal = 0, frame = 0, then = 0, drag = null, said = 0;
+  root.tabIndex = 0;
+
+  function draw() {
+    const axis = narrow.matches ? 'X' : 'Y';
+    looks.forEach((look, i) => {
+      const d = i - pos;
+      look.toggleAttribute('data-far', Math.abs(d) >= 1);
+      photos[i].style.transform = `translate${axis}(${d * 100}%)`;
+      texts[i].style.transform = `translate${axis}(${d * -100}%)`;
+    });
+    const near = Math.max(0, Math.min(COUNT - 1, Math.round(pos)));
+    nav.dataset.tone = looks[near].dataset.tone;
+  }
+  function glide(now) {
+    pos += (goal - pos) * (1 - Math.exp(-Math.min(64, now - then) / 130)); // The same speed at any frame rate
+    then = now;
+    const done = Math.abs(goal - pos) < 0.0008;
+    if (done) pos = goal;
+    draw();
+    frame = done ? 0 : requestAnimationFrame(glide);
+  }
+  function go(i) {
+    goal = (i + COUNT) % COUNT;
+    texts.forEach((el, n) => { el.inert = n !== goal; });
+    if (goal !== said) { said = goal; $('[data-count]').textContent = `${goal + 1} of ${COUNT}`; }
+    if (still.matches) { pos = goal; draw(); } else if (!frame) { then = performance.now(); frame = requestAnimationFrame(glide); }
+  }
+  $$('[data-step]').forEach((b) => b.addEventListener('click', () => go(goal + Number(b.dataset.step))));
+  root.addEventListener('keydown', (e) => {
+    const by = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+    if (!by) return;
+    e.preventDefault();
+    go(goal + by);
+  });
+  $$('.sl-add').forEach((b) => b.addEventListener('click', () => {
+    const more = Number(b.dataset.bag || 0) + 1;
+    b.dataset.bag = more;
+    b.textContent = `${more} in your bag`;
+  }));
+
+  root.addEventListener('pointerdown', (e) => {
+    if (e.button || e.target.closest('a, button')) return;
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, from: pos, v: 0, last: pos, moved: false };
+  });
+  addEventListener('pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    // A mouse pulls the photo up or down. A finger swipes sideways, so the page can still scroll.
+    const upright = !narrow.matches && e.pointerType === 'mouse', by = upright ? e.clientY - drag.y : e.clientX - drag.x;
+    if (!drag.moved && Math.abs(by) < 6) return;
+    if (!drag.moved) { drag.moved = true; cancelAnimationFrame(frame); frame = 0; getSelection().removeAllRanges(); }
+    pos = Math.max(-0.2, Math.min(COUNT - 0.8, drag.from - by / (upright ? root.offsetHeight : root.offsetWidth)));
+    drag.v = drag.v * 0.6 + (pos - drag.last) * 0.4;
+    drag.last = pos;
+    draw();
+  });
+  function drop(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    if (drag.moved) go(Math.max(0, Math.min(COUNT - 1, Math.round(pos + Math.max(-0.45, Math.min(0.45, drag.v * 12))))));
+    drag = null;
+  }
+  addEventListener('pointerup', drop);
+  addEventListener('pointercancel', drop);
+  root.addEventListener('dragstart', (e) => e.preventDefault());
+  narrow.addEventListener('change', draw);
+  draw();
+  go(0);
+
+  // Photos that drop on a shaky connection get two more tries.
+  const again = (img) => {
+    const n = Number(img.dataset.tries || 0);
+    if (n > 1) return;
+    img.dataset.tries = n + 1;
+    setTimeout(() => { img.src = img.src; }, 600 * (n + 1));
+  };
+  root.addEventListener('error', (e) => { if (e.target.tagName === 'IMG') again(e.target); }, true);
+  root.querySelectorAll('img').forEach((img) => { if (img.complete && !img.naturalWidth && img.src) again(img); });
+})();
+</script>
+</body>
+</html>

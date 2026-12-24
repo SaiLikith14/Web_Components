@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Folder Tabs navbar for Ledgerly, a bookkeeping service</title>
+<meta name="description" content="A row of manila file-folder tabs on a kraft desk. The selected tab joins the ledger paper below it and switches the panel; arrow keys move between tabs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · navbar · custom · component scope · nav: kraft desk strip with wordmark and actions above a row of overlapping manila folder tabs · footer: none · signature: the selected tab lifts forward and becomes one piece with the ledger paper under it, while the others sink behind the sheet */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: H, five equal tabs read flat; overlap, a back-to-front stack order and two manila shades give the row depth, and the selected tab is the only one the same colour as the paper */
+:root {
+  --ft-kraft: oklch(71% 0.065 72);
+  --ft-kraft-fleck: oklch(63% 0.07 66);
+  --ft-kraft-light: oklch(78% 0.055 80);
+  --ft-manila: oklch(93% 0.055 93);
+  --ft-manila-2: oklch(87% 0.065 89);
+  --ft-manila-3: oklch(83% 0.07 86);
+  --ft-edge: oklch(64% 0.07 76);
+  --ft-text: oklch(26% 0.035 60);
+  --ft-muted: oklch(44% 0.045 65);
+  --ft-ink: oklch(38% 0.17 262);
+  --ft-ink-deep: oklch(30% 0.15 262);
+  --ft-red: oklch(56% 0.19 25);
+  --ft-line: oklch(74% 0.06 235 / 0.45);
+  --ft-block: oklch(88% 0.05 90);
+  --ft-font: "Lexend", "Segoe UI", Arial, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background-color: var(--ft-kraft);
+  background-image:
+    radial-gradient(circle at 30% 40%, var(--ft-kraft-fleck) 0 0.8px, transparent 1.4px),
+    radial-gradient(circle at 70% 60%, var(--ft-kraft-light) 0 0.8px, transparent 1.4px);
+  background-size: 9px 11px, 13px 7px;
+  color: var(--ft-text);
+  font-family: var(--ft-font);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Navbar */
+.ft {
+  position: relative;
+  z-index: 2;
+  color: var(--ft-text);
+  font-family: var(--ft-font);
+}
+.ft *, .ft *::before, .ft *::after { box-sizing: border-box; }
+.ft :where(ul) { margin: 0; padding: 0; list-style: none; }
+.ft :where(a) { color: inherit; text-decoration: none; }
+
+.ft-skip {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 10;
+  padding: 12px 16px;
+  border-radius: 8px;
+  background: var(--ft-ink);
+  color: var(--ft-manila);
+  font-weight: 500;
+  white-space: nowrap;
+  transform: translateY(-200%);
+}
+.ft-skip:focus-visible { transform: none; outline: 3px solid var(--ft-text); outline-offset: 2px; }
+
+.ft-wrap { max-width: 1200px; margin-inline: auto; }
+
+/* Desk row: wordmark and actions */
+.ft-desk {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 16px 16px 12px;
+}
+.ft-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  border-radius: 8px;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.ft-brand svg { width: 28px; height: 28px; flex: none; color: var(--ft-ink); }
+.ft-brand .ft-glyph-rule { stroke: var(--ft-red); }
+.ft-actions { display: flex; align-items: center; gap: 8px; }
+.ft-signin {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 8px;
+  border-radius: 8px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.ft-signin:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
+.ft-call {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 8px;
+  background: var(--ft-ink);
+  color: var(--ft-manila);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: transform 160ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.ft-call:hover { background: var(--ft-ink-deep); }
+.ft-call:active { transform: translateY(1px); }
+.ft-brand:focus-visible, .ft-signin:focus-visible, .ft-call:focus-visible { outline: 3px solid var(--ft-ink-deep); outline-offset: 2px; }
+.ft .ft-call:focus-visible { outline-color: var(--ft-text); }
+
+/* Folder tabs */
+.ft-nav { min-width: 0; }
+.ft-tabs {
+  display: flex;
+  padding: 8px 16px 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 16px;
+  scrollbar-width: none;
+}
+.ft-tabs::-webkit-scrollbar { display: none; }
+.ft-tabs li { flex: none; position: relative; scroll-snap-align: start; }
+.ft-tabs li + li { margin-left: -12px; }
+.ft-tabs li:nth-child(1) { z-index: 5; }
+.ft-tabs li:nth-child(2) { z-index: 4; }
+.ft-tabs li:nth-child(3) { z-index: 3; }
+.ft-tabs li:nth-child(4) { z-index: 2; }
+.ft-tabs li:nth-child(5) { z-index: 1; }
+.ft-tabs li.is-front,
+.ft-tabs li:has([aria-current="page"]) { z-index: 6; }
+
+.ft-tab {
+  --ft-tab: var(--ft-manila-2);
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 4px 32px 8px;
+  border-radius: 8px 8px 0 0;
+  color: var(--ft-text);
+  font-size: 1rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transform: translateY(6px);
+  transition: transform 200ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.ft-tabs li:nth-child(even) .ft-tab { --ft-tab: var(--ft-manila-3); }
+.ft-tab::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -2px;
+  z-index: -1;
+  border: 1px solid var(--ft-edge);
+  border-bottom: 0;
+  border-radius: 12px 12px 0 0;
+  background: var(--ft-tab);
+  transform: perspective(48px) rotateX(3deg);
+  transform-origin: 50% 100%;
+}
+.ft-tab span { position: relative; }
+.ft-tab:hover { transform: translateY(3px); }
+.ft-tab.is-active,
+.ft-tab[aria-current="page"] { --ft-tab: var(--ft-manila); color: var(--ft-ink); font-weight: 600; transform: translateY(0); }
+.ft-tabs li:nth-child(even) .ft-tab.is-active,
+.ft-tabs li:nth-child(even) .ft-tab[aria-current="page"] { --ft-tab: var(--ft-manila); }
+.ft-tab.is-active::before,
+.ft-tab[aria-current="page"]::before { border-color: var(--ft-manila); }
+.ft-tab:focus-visible { outline: none; }
+.ft-tab:focus-visible span { outline: 3px solid var(--ft-ink); outline-offset: 4px; border-radius: 4px; }
+.ft-tab:active { transform: translateY(1px); }
+
+@media (min-width: 768px) {
+  .ft-desk { padding: 20px 32px 12px; }
+  .ft-brand { font-size: 1.5rem; }
+  .ft-brand svg { width: 32px; height: 32px; }
+  .ft-signin { padding: 0 12px; font-size: 1rem; }
+  .ft-call { padding: 0 20px; font-size: 1rem; }
+  .ft-tabs { padding: 12px 24px 0; scroll-padding-inline: 24px; }
+  .ft-tab { min-height: 56px; padding: 4px 40px 8px; font-size: 1.0625rem; }
+  .ft-tabs li + li { margin-left: -16px; }
+}
+@media (min-width: 1024px) {
+  .ft-desk { padding: 24px 32px 16px; }
+  .ft-tab { padding: 4px 48px 8px; }
+}
+@media (min-width: 1200px) {
+  .ft-desk { padding-inline: 0; }
+  .ft-tabs { padding-inline: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ft-tab, .ft-call { transition: none; }
+  .ft-call:active { transform: none; }
+}
+
+/* sample page: start. It stands in for your own page; delete up to "sample page: end". */
+.demo-page { width: 100%; box-sizing: border-box; }
+.demo-page *, .demo-page *::after { box-sizing: border-box; }
+.demo-page:focus { outline: none; }
+.demo-page :where(h1, h2, p, ul, figure, table) { margin: 0; padding: 0; list-style: none; min-width: 0; }
+.demo-page :where(h1, h2) { overflow-wrap: break-word; text-wrap: balance; }
+.demo-page :where(img) { display: block; width: 100%; object-fit: cover; }
+.demo-page :where(a) { color: inherit; text-underline-offset: 4px; }
+.demo-page :where(a, button, [tabindex="0"]):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.demo-page {
+  flex: 1;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: 32px 16px 64px 44px;
+  background-color: var(--ft-manila);
+  background-image:
+    linear-gradient(to right, transparent 23px, var(--ft-red) 23px 24px, transparent 24px 27px, var(--ft-red) 27px 28px, transparent 28px),
+    repeating-linear-gradient(to bottom, transparent 0 31px, var(--ft-line) 31px 32px);
+  color: var(--ft-text);
+  line-height: 32px;
+}
+.demo-page section { padding-bottom: 32px; }
+.demo-page section:focus-visible { outline: 3px solid var(--ft-ink); outline-offset: 8px; border-radius: 4px; }
+.demo-page h2 { padding-block: 16px; font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem); font-weight: 600; line-height: 32px; letter-spacing: -0.03em; color: var(--ft-ink); }
+.demo-page p { color: var(--ft-muted); }
+.demo-ledger { width: 100%; margin-top: 32px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.demo-ledger :is(th, td) { height: 32px; padding: 0 12px 0 0; font-weight: 400; line-height: 32px; text-align: left; }
+.demo-ledger td:last-child, .demo-ledger th:last-child { padding: 0; text-align: right; }
+.demo-ledger thead th { color: var(--ft-muted); }
+.demo-ledger tbody th { font-weight: 500; }
+.demo-ledger tfoot :is(th, td) { color: var(--ft-ink); font-weight: 600; }
+.demo-late { color: var(--ft-text); font-weight: 600; }
+@media (min-width: 768px) {
+  .demo-page { padding: 32px 48px 96px 80px; background-image:
+    linear-gradient(to right, transparent 47px, var(--ft-red) 47px 48px, transparent 48px 51px, var(--ft-red) 51px 52px, transparent 52px),
+    repeating-linear-gradient(to bottom, transparent 0 31px, var(--ft-line) 31px 32px); }
+  .demo-ledger { font-size: 1.0625rem; }
+}
+@media (max-width: 479px) { .demo-ledger .demo-wide { display: none; } }
+.demo-credit { margin-top: 48px; font-size: 0.9375rem; line-height: 1.6; }
+/* sample page: end */
+</style>
+</head>
+<body>
+<header class="ft">
+  <a class="ft-skip" href="#main">Skip to content</a>
+  <div class="ft-wrap">
+    <div class="ft-desk">
+      <a class="ft-brand" href="#home">
+        <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="5" y="4" width="22" height="24" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 11h12M10 16h12M10 21h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="ft-glyph-rule" d="M8 4v24" stroke-width="1.5"/></svg>
+        <span>Ledgerly</span>
+      </a>
+      <div class="ft-actions">
+        <a class="ft-signin" href="#sign-in">Sign in</a>
+        <a class="ft-call" href="#book-a-call">Book a call</a>
+      </div>
+    </div>
+    <nav class="ft-nav" aria-label="Main">
+      <ul class="ft-tabs">
+        <li><a class="ft-tab" href="#ft-overview" aria-current="page"><span>Overview</span></a></li>
+        <li><a class="ft-tab" href="#ft-invoices"><span>Invoices</span></a></li>
+        <li><a class="ft-tab" href="#ft-expenses"><span>Expenses</span></a></li>
+        <li><a class="ft-tab" href="#ft-payroll"><span>Payroll</span></a></li>
+        <li><a class="ft-tab" href="#ft-reports"><span>Reports</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- sample page: start. Everything up to "sample page: end" stands in for your own page; delete it, and the matching block in the CSS. -->
+<main class="demo-page" id="main" tabindex="-1">
+  <section id="ft-overview">
+    <h2>December at a glance</h2>
+    <p>Everything is matched up to Friday.</p>
+    <table class="demo-ledger">
+      <tbody><tr><th scope="row">Money in</th><td class="demo-wide">From 9 invoices</td><td>£14,260</td></tr><tr><th scope="row">Money out</th><td class="demo-wide">Rent, stock and pay</td><td>£9,815</td></tr><tr><th scope="row">Set aside for tax</th><td class="demo-wide">20 percent</td><td>£889</td></tr></tbody>
+      <tfoot><tr><th scope="row">Left over</th><td class="demo-wide"></td><td>£3,556</td></tr></tfoot>
+    </table>
+  </section>
+  <section id="ft-invoices">
+    <h2>Four invoices are out</h2>
+    <p>One is late. A reminder goes on Monday.</p>
+    <table class="demo-ledger">
+      <thead><tr><th scope="col">Customer</th><th scope="col">Due</th><th scope="col">Amount</th></tr></thead>
+      <tbody><tr><th scope="row">Harbour Café</th><td>2 Jan</td><td>£420</td></tr><tr><th scope="row">Pine and Co</th><td>5 Jan</td><td>£1,180</td></tr><tr><th scope="row">Mill Lane School</th><td>9 Jan</td><td>£640</td></tr><tr><th scope="row">Otter Books</th><td><span class="demo-late">Late</span></td><td>£265</td></tr></tbody>
+      <tfoot><tr><th scope="row">Still to come</th><td></td><td>£2,505</td></tr></tfoot>
+    </table>
+  </section>
+  <section id="ft-expenses">
+    <h2>Three receipts to match</h2>
+    <p>Take a photo, or forward the email.</p>
+    <table class="demo-ledger">
+      <thead><tr><th scope="col">Shop</th><th scope="col">Paid</th><th scope="col">Amount</th></tr></thead>
+      <tbody><tr><th scope="row">Timber yard</th><td>18 Dec</td><td>£212</td></tr><tr><th scope="row">Train to Leeds</th><td>16 Dec</td><td>£48</td></tr><tr><th scope="row">Print shop</th><td>11 Dec</td><td>£96</td></tr></tbody>
+      <tfoot><tr><th scope="row">To match</th><td></td><td>£356</td></tr></tfoot>
+    </table>
+  </section>
+  <section id="ft-payroll">
+    <h2>Pay day is Friday</h2>
+    <p>Three people, ready to send.</p>
+    <table class="demo-ledger">
+      <thead><tr><th scope="col">Name</th><th scope="col">Hours</th><th scope="col">Pay</th></tr></thead>
+      <tbody><tr><th scope="row">Asha</th><td>152</td><td>£2,280</td></tr><tr><th scope="row">Milo</th><td>96</td><td>£1,344</td></tr><tr><th scope="row">Bryn</th><td>120</td><td>£1,740</td></tr></tbody>
+      <tfoot><tr><th scope="row">Total</th><td>368</td><td>£5,364</td></tr></tfoot>
+    </table>
+  </section>
+  <section id="ft-reports">
+    <h2>The year so far</h2>
+    <p>Ready to send to your accountant.</p>
+    <table class="demo-ledger">
+      <thead><tr><th scope="col">Quarter</th><th scope="col">In</th><th scope="col">Profit</th></tr></thead>
+      <tbody><tr><th scope="row">Spring</th><td>£31,400</td><td>£7,120</td></tr><tr><th scope="row">Summer</th><td>£36,900</td><td>£9,480</td></tr><tr><th scope="row">Autumn</th><td>£34,250</td><td>£8,060</td></tr></tbody>
+      <tfoot><tr><th scope="row">Total</th><td>£102,550</td><td>£24,660</td></tr></tfoot>
+    </table>
+  </section>
+  <p class="demo-credit">Sample accounts.</p>
+</main>
+<!-- sample page: end -->
+
+<script>
+(() => {
+  const root = document.querySelector('.ft');
+  if (!root) return;
+  const list = root.querySelector('.ft-tabs');
+  const tabs = Array.from(root.querySelectorAll('.ft-tab'));
+  const panels = tabs.map((tab) => document.getElementById(tab.getAttribute('href').slice(1)));
+  if (!list || !tabs.length || panels.some((panel) => !panel)) return;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  root.setAttribute('data-js', '');
+  list.setAttribute('role', 'tablist');
+  list.setAttribute('aria-label', 'Ledgerly sections');
+  list.querySelectorAll('li').forEach((li) => li.setAttribute('role', 'presentation'));
+
+  tabs.forEach((tab, i) => {
+    const panel = panels[i];
+    tab.id = tab.id || 'ft-tab-' + i;
+    tab.setAttribute('role', 'tab');
+    tab.setAttribute('aria-controls', panel.id);
+    tab.removeAttribute('aria-current');
+    panel.setAttribute('role', 'tabpanel');
+    panel.setAttribute('aria-labelledby', tab.id);
+    panel.setAttribute('tabindex', '0');
+  });
+
+  // Keep the chosen tab fully inside the scroller on narrow screens.
+  const reveal = (tab) => {
+    const box = list.getBoundingClientRect();
+    const r = tab.getBoundingClientRect();
+    const pad = 16;
+    let dx = 0;
+    if (r.left < box.left + pad) dx = r.left - box.left - pad;
+    else if (r.right > box.right - pad) dx = r.right - box.right + pad;
+    if (dx) list.scrollBy({ left: dx, behavior: reduce.matches ? 'auto' : 'smooth' });
+  };
+
+  const select = (index, moveFocus) => {
+    tabs.forEach((tab, i) => {
+      const on = i === index;
+      tab.classList.toggle('is-active', on);
+      tab.parentElement.classList.toggle('is-front', on);
+      tab.setAttribute('aria-selected', on ? 'true' : 'false');
+      tab.setAttribute('tabindex', on ? '0' : '-1');
+      panels[i].hidden = !on;
+    });
+    if (moveFocus) tabs[index].focus({ preventScroll: true });
+    reveal(tabs[index]);
+  };
+
+  list.addEventListener('click', (event) => {
+    const tab = event.target.closest('.ft-tab');
+    if (!tab) return;
+    event.preventDefault();
+    select(tabs.indexOf(tab), true);
+  });
+
+  list.addEventListener('keydown', (event) => {
+    const current = tabs.indexOf(document.activeElement);
+    if (current === -1) return;
+    let next = null;
+    if (event.key === 'ArrowRight') next = (current + 1) % tabs.length;
+    else if (event.key === 'ArrowLeft') next = (current - 1 + tabs.length) % tabs.length;
+    else if (event.key === 'Home') next = 0;
+    else if (event.key === 'End') next = tabs.length - 1;
+    else if (event.key === ' ') next = current;
+    if (next === null) return;
+    event.preventDefault();
+    select(next, true);
+  });
+
+  const fromHash = panels.findIndex((panel) => '#' + panel.id === window.location.hash);
+  select(fromHash === -1 ? 0 : fromHash, false);
+})();
+</script>
+</body>
+</html>

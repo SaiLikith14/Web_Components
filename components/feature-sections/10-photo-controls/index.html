@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photo Controls features for Silverside</title>
+<meta name="description" content="Three features of a photo editor, each a slider that works on the same dull lake photo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wdth,wght@75..125,300..800&amp;display=swap" rel="stylesheet">
+<style>
+/* Hallmark · features · custom · component scope · signature: a grey lake that the visitor brings to life with three sliders */
+/* Hallmark · pre-emit critique: P5 H5 E4 S5 R5 V5 · weakest: E, sliders on a photo are expected here; they are as wide as the page and carry the feature names themselves */
+:root {
+  --pc-bg: oklch(17% 0.004 250);
+  --pc-ink: oklch(98% 0.002 250);
+  --pc-line: oklch(48% 0.006 250);
+  --pc-warm: oklch(76% 0.17 62);
+  --pc-cool: oklch(60% 0.16 250);
+  --pc-focus: var(--pc-ink);
+  --pc-font: "Hubot Sans", "Segoe UI", system-ui, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body { background: var(--pc-bg); color: var(--pc-ink); font-family: var(--pc-font); -webkit-font-smoothing: antialiased; }
+
+.pc { box-sizing: border-box; min-height: min(100svh, 900px); background: var(--pc-bg); color: var(--pc-ink); font-family: var(--pc-font); font-size: 1.0625rem; line-height: 1.45; }
+.pc *, .pc *::before, .pc *::after { box-sizing: border-box; }
+.pc :where(h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote, fieldset, legend, pre) { margin: 0; padding: 0; border: 0; min-width: 0; }
+.pc :where(h1, h2, h3) { text-wrap: balance; }
+.pc :where(p, li) { text-wrap: pretty; }
+.pc [hidden] { display: none; }
+.pc :focus-visible { outline: 3px solid var(--pc-focus); outline-offset: 3px; }
+.pc :is(button, summary):active { translate: 0 1px; }
+.pc button:disabled { cursor: default; translate: none; }
+
+.pc { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
+.pc > * { padding-inline: max(40px, calc((100vi - 1640px) / 2)); }
+.pc-view { position: relative; display: flex; align-items: flex-start; justify-content: space-between; gap: 32px; min-height: 420px; padding-block: 40px; overflow: clip; }
+.pc-view > :not(.pc-photo) { position: relative; z-index: 1; }
+.pc-photo { position: absolute; inset: 0; }
+.pc-photo img { width: 100%; height: 100%; object-fit: cover; filter: brightness(calc(1 + var(--light, 0) * 0.007)) contrast(calc(1 + var(--light, 0) * 0.008)) saturate(calc(1 + var(--light, 0) * 0.012)); transform: rotate(calc(var(--level, 0) * 1deg)) scale(var(--fill, 1)); }
+.pc-photo::before { content: ""; position: absolute; inset: 0; z-index: 1; background: var(--tint, transparent); mix-blend-mode: soft-light; opacity: var(--much, 0); }
+.pc-photo::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(105deg, var(--pc-bg) 12%, transparent 66%); opacity: 0.86; }
+.pc-photo[data-raw] img { filter: none; transform: none; }
+.pc-photo[data-raw]::before { opacity: 0; }
+.pc-title { max-width: 11ch; font-size: clamp(2.5rem, 0.6rem + 4vw, 5.25rem); font-stretch: 112%; font-weight: 700; line-height: 0.98; letter-spacing: -0.045em; overflow-wrap: break-word; }
+.pc-btn { min-height: 48px; padding: 0 20px; border: 0; border-radius: 2px; background: var(--pc-bg); color: var(--pc-ink); font: 500 1rem/1 var(--pc-font); white-space: nowrap; cursor: pointer; touch-action: none; user-select: none; }
+.pc-btn:hover, .pc-btn[aria-pressed="true"] { background: var(--pc-ink); color: var(--pc-bg); }
+
+.pc-band { padding-block: 28px 16px; }
+.pc-tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; }
+.pc-tool label { display: flex; align-items: baseline; justify-content: space-between; font-size: clamp(1.5rem, 1.1rem + 0.9vw, 2rem); font-stretch: 112%; font-weight: 700; letter-spacing: -0.035em; }
+.pc-tool output { font-variant-numeric: tabular-nums; }
+.pc-tool input { display: block; width: 100%; height: 56px; margin: 0; background: linear-gradient(var(--pc-line), var(--pc-line)) center / 100% 2px no-repeat; color: var(--pc-ink); appearance: none; cursor: ew-resize; }
+.pc-tool input::-webkit-slider-thumb { width: 12px; height: 44px; border: 0; border-radius: 2px; background: var(--pc-ink); appearance: none; }
+.pc-tool input::-moz-range-thumb { width: 12px; height: 44px; border: 0; border-radius: 2px; background: var(--pc-ink); }
+.pc-tool input:focus-visible { outline-offset: -4px; }
+.pc-tool input:active::-webkit-slider-thumb { background: var(--pc-warm); }
+.pc-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; margin-top: 8px; font-size: 0.875rem; }
+.pc-foot a { color: inherit; }
+.pc-reset { min-height: 44px; padding: 0; border: 0; background: transparent; color: inherit; font: 500 1rem/1 var(--pc-font); text-decoration: underline; text-underline-offset: 5px; cursor: pointer; }
+.pc-reset:hover { text-decoration-thickness: 2px; }
+.pc:not([data-js]) :is(.pc-tool input, .pc-tool output, .pc-btn, .pc-reset) { display: none; }
+
+@media (max-width: 799px) {
+  .pc > * { padding-inline: 20px; }
+  .pc-view { flex-direction: column; min-height: min(125vw, 640px); padding-block: 32px 20px; }
+  .pc-photo::after { background: linear-gradient(to bottom, var(--pc-bg), transparent 75%); }
+  .pc-title { font-size: clamp(2.5rem, 12vw, 4.75rem); }
+  .pc-btn { margin-top: auto; }
+  .pc-band { padding-block: 20px 12px; }
+  .pc-tools { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .pc-tool input { touch-action: pan-y; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="pc" aria-labelledby="pc-title">
+    <div class="pc-view">
+      <div class="pc-photo" data-photo><img src="https://images.unsplash.com/photo-1517664604184-9c1d2962d0a6?w=2400&amp;q=80&amp;auto=format&amp;fit=crop" alt="Wooden jetty on a grey lake below snowy mountains" style="object-position:50% 60%"></div>
+      <h2 class="pc-title" id="pc-title">Three sliders. That is the whole editor.</h2>
+      <button class="pc-btn" type="button" aria-pressed="false" data-raw-btn>Hold for the original</button>
+    </div>
+    <div class="pc-band">
+      <div class="pc-tools">
+        <div class="pc-tool">
+          <label for="pc-light">Light <output data-of="light">0</output></label>
+          <input id="pc-light" type="range" min="-50" max="50" value="0" data-set="light">
+          <p>One control for bright, contrast and colour, because they belong together.</p>
+        </div>
+        <div class="pc-tool">
+          <label for="pc-warm">Warmth <output data-of="warm">0</output></label>
+          <input id="pc-warm" type="range" min="-50" max="50" value="0" data-set="warm">
+          <p>From a cold morning to the last hour of sun, without turning skin orange.</p>
+        </div>
+        <div class="pc-tool">
+          <label for="pc-level">Level <output data-of="level">0</output></label>
+          <input id="pc-level" type="range" min="-6" max="6" step="0.5" value="0" data-set="level">
+          <p>Turn the horizon straight. The crop follows, so no corner is ever empty.</p>
+        </div>
+      </div>
+      <div class="pc-foot"><p>Photo on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a> by <a href="https://unsplash.com/@chris5107?utm_source=component_library&amp;utm_medium=referral">C Boyd</a>.</p><button class="pc-reset" type="button" data-reset>Reset</button></div>
+    </div>
+  </section>
+</main>
+<script>
+(() => {
+  const root = document.querySelector('.pc');
+  const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
+  root.dataset.js = '';
+
+  const photo = $('[data-photo]'), raw = $('[data-raw-btn]'), sets = $$('[data-set]');
+
+  function edit() {
+    const v = Object.fromEntries(sets.map((s) => [s.dataset.set, Number(s.value)]));
+    photo.style.setProperty('--light', v.light);
+    photo.style.setProperty('--level', v.level);
+    // Enlarge the turned photo just enough to hide its corners in a frame of this shape.
+    const turn = (Math.abs(v.level) * Math.PI) / 180, { offsetWidth: w, offsetHeight: h } = photo;
+    photo.style.setProperty('--fill', (Math.cos(turn) + (Math.max(w, h) / Math.min(w, h)) * Math.sin(turn)).toFixed(4));
+    photo.style.setProperty('--tint', v.warm < 0 ? 'var(--pc-cool)' : 'var(--pc-warm)');
+    photo.style.setProperty('--much', Math.abs(v.warm) / 50);
+    for (const s of sets) $(`[data-of="${s.dataset.set}"]`).textContent = `${v[s.dataset.set] > 0 ? '+' : ''}${v[s.dataset.set]}${s.dataset.set === 'level' ? '°' : ''}`;
+  }
+  const peek = (on) => { photo.toggleAttribute('data-raw', on); raw.setAttribute('aria-pressed', on); };
+  sets.forEach((s) => s.addEventListener('input', edit));
+  raw.addEventListener('pointerdown', (e) => { raw.setPointerCapture(e.pointerId); peek(true); });
+  ['pointerup', 'pointercancel'].forEach((t) => raw.addEventListener(t, () => peek(false)));
+  raw.addEventListener('click', (e) => { if (!e.detail) peek(!photo.hasAttribute('data-raw')); }); // Enter and Space
+  $('[data-reset]').addEventListener('click', () => { sets.forEach((s) => { s.value = 0; }); edit(); });
+  addEventListener('resize', edit);
+  edit();
+
+  // Photos that drop on a shaky connection get two more tries.
+  const again = (img) => {
+    const n = Number(img.dataset.tries || 0);
+    if (n > 1) return;
+    img.dataset.tries = n + 1;
+    setTimeout(() => { img.src = img.src; }, 600 * (n + 1));
+  };
+  root.addEventListener('error', (e) => { if (e.target.tagName === 'IMG') again(e.target); }, true);
+  root.querySelectorAll('img').forEach((img) => { if (img.complete && !img.naturalWidth && img.src) again(img); });
+})();
+</script>
+</body>
+</html>

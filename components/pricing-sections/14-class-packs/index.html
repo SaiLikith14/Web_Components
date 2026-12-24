@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Class Packs pricing section for Still Point</title>
+<meta name="description" content="Yoga class passes as round chips; the chosen pass fills a grid of dots, one per class, with the cost per class worked out.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · pricing · custom · component scope · signature: four round pass chips, and a sheet where the chosen pass appears as one soft dot per class with its real cost per class beside it */
+/* Hallmark · pre-emit critique: P4 H4 E5 S4 R4 V5 · weakest: S, soft wellness can go generic; the dot per class makes the arithmetic visible and the infinity chip turns into a month of thirty open rings */
+:root {
+  --cp-sand: oklch(94.5% 0.022 82);
+  --cp-sand-deep: oklch(89% 0.03 80);
+  --cp-sage: oklch(90% 0.035 145);
+  --cp-sage-mid: oklch(78% 0.05 148);
+  --cp-sage-deep: oklch(52% 0.07 150);
+  --cp-plum: oklch(30% 0.075 335);
+  --cp-plum-soft: oklch(42% 0.06 335);
+  --cp-plum-hover: oklch(38% 0.09 335);
+  --cp-on-plum: oklch(96% 0.02 82);
+  --cp-font: "Nunito", "Segoe UI", system-ui, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--cp-sand);
+  color: var(--cp-plum);
+  font-family: var(--cp-font);
+  -webkit-font-smoothing: antialiased;
+}
+
+.cp {
+  padding: 56px 16px 72px;
+  font-family: var(--cp-font);
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--cp-plum);
+}
+.cp *, .cp *::before, .cp *::after { box-sizing: border-box; }
+.cp :where(h2, h3, p, dl, dd, fieldset) { margin: 0; }
+.cp h2, .cp h3 { text-wrap: balance; }
+.cp :where(a) { color: inherit; }
+.cp :focus-visible { outline: 3px solid var(--cp-plum); outline-offset: 3px; }
+
+.cp-wrap { max-width: 1160px; margin-inline: auto; }
+
+.cp-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 16px 64px;
+  margin-bottom: 40px;
+}
+.cp-title {
+  font-weight: 800;
+  font-size: clamp(2.25rem, 3vw + 1rem, 3.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+.cp-intro { font-size: 1.125rem; color: var(--cp-plum-soft); max-width: 46ch; }
+.cp-sample { margin-top: 8px; font-size: 0.875rem; color: var(--cp-plum-soft); }
+
+/* Chips */
+.cp-picker { padding: 0; border: 0; min-width: 0; margin-bottom: 32px; }
+.cp-picker legend { padding: 0; margin-bottom: 16px; font-weight: 700; }
+.cp-chips {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 720px;
+}
+.cp-chip {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding-bottom: 4px;
+  text-align: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.cp-chip input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.cp-disc {
+  display: grid;
+  place-items: center;
+  width: clamp(64px, 12vw, 120px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid var(--cp-sage-mid);
+  background: var(--cp-sand-deep);
+  font-weight: 800;
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  line-height: 1;
+  transition: transform 200ms cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.cp-chip:hover .cp-disc { transform: scale(1.04); }
+.cp-name { font-weight: 700; line-height: 1.25; white-space: nowrap; }
+.cp-cost { color: var(--cp-plum-soft); font-size: 0.9375rem; line-height: 1.25; white-space: nowrap; }
+.cp-chip:has(input:checked) .cp-disc {
+  background: var(--cp-plum);
+  border-color: var(--cp-plum);
+  color: var(--cp-on-plum);
+  box-shadow: 0 0 0 4px var(--cp-sand), 0 0 0 6px var(--cp-plum);
+}
+.cp-chip:has(input:checked) .cp-name { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.cp-chip:has(input:focus-visible) .cp-disc { outline: 3px solid var(--cp-plum); outline-offset: 10px; }
+.cp-chip:has(input:disabled) { cursor: default; }
+.cp-chip:has(input:disabled):hover .cp-disc { transform: none; }
+
+/* The sheet for the chosen pass */
+.cp-sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 32px 64px;
+  padding: 40px;
+  border-radius: 32px;
+  background: var(--cp-sage);
+}
+.cp-dots-wrap { display: grid; align-content: start; gap: 16px; }
+.cp-dots {
+  display: grid;
+  grid-template-columns: repeat(10, 20px);
+  grid-auto-rows: 20px;
+  gap: 12px;
+  min-height: 84px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cp-dot { width: 20px; height: 20px; border-radius: 50%; background: var(--cp-sage-deep); }
+.cp-dots.is-open .cp-dot { background: transparent; box-shadow: inset 0 0 0 3px var(--cp-sage-deep); }
+.cp-dots.is-in .cp-dot { animation: cp-pop 380ms cubic-bezier(0.3, 1.5, 0.5, 1) both; animation-delay: calc(var(--cp-i, 0) * 28ms); }
+@keyframes cp-pop { from { opacity: 0; transform: scale(0.2); } to { opacity: 1; transform: scale(1); } }
+.cp-dots-cap { color: var(--cp-plum-soft); max-width: 36ch; }
+
+.cp-facts { display: grid; align-content: start; gap: 20px; }
+.cp-pass { font-weight: 800; font-size: 1.5rem; line-height: 1.2; }
+.cp-per { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.cp-per-num { font-weight: 800; font-size: clamp(2.75rem, 3vw + 1.5rem, 4rem); line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.cp-per-unit { font-weight: 600; }
+.cp-total { font-weight: 600; }
+.cp-list { display: grid; gap: 0; border-top: 1px solid var(--cp-sage-mid); }
+.cp-row { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--cp-sage-mid); }
+.cp-row dt { color: var(--cp-plum-soft); }
+
+.cp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: start;
+  min-height: 52px;
+  padding: 0 28px;
+  border-radius: 999px;
+  background: var(--cp-plum);
+  color: var(--cp-on-plum);
+  font: 700 1.0625rem/1 var(--cp-font);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 140ms ease;
+}
+.cp-btn:hover { background: var(--cp-plum-hover); }
+.cp-btn:active { transform: scale(0.98); }
+
+.cp-sr {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+@media (max-width: 899px) {
+  .cp-head { grid-template-columns: minmax(0, 1fr); }
+  .cp-sheet { grid-template-columns: minmax(0, 1fr); padding: 32px; }
+}
+@media (max-width: 559px) {
+  .cp { padding: 40px 16px 56px; }
+  .cp-chips { gap: 8px; }
+  .cp-name { font-size: 0.875rem; }
+  .cp-cost { font-size: 0.8125rem; }
+  .cp-sheet { padding: 24px 20px; border-radius: 24px; }
+  .cp-dots { grid-template-columns: repeat(10, 16px); grid-auto-rows: 16px; gap: 12px; min-height: 72px; }
+  .cp-dot { width: 16px; height: 16px; }
+  .cp-row { grid-template-columns: 96px minmax(0, 1fr); }
+}
+@media (max-width: 359px) {
+  .cp-name { font-size: 0.8125rem; }
+  .cp-dots { grid-template-columns: repeat(10, 14px); grid-auto-rows: 14px; gap: 8px; min-height: 58px; }
+  .cp-dot { width: 14px; height: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cp-dots.is-in .cp-dot { animation: none; }
+  .cp-disc, .cp-btn { transition: none; }
+  .cp-chip:hover .cp-disc, .cp-btn:active { transform: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="cp" aria-labelledby="cp-title">
+    <div class="cp-wrap">
+      <div class="cp-head">
+        <h2 class="cp-title" id="cp-title">Come as often as suits you</h2>
+        <div>
+          <p class="cp-intro">Drop in once, take a pack, or come every day. Pick a pass to see what each class works out at.</p>
+          <p class="cp-sample">Sample prices in US dollars</p>
+        </div>
+      </div>
+
+      <fieldset class="cp-picker">
+        <legend>Choose a pass</legend>
+        <div class="cp-chips">
+          <label class="cp-chip">
+            <input type="radio" name="cp-pass" value="drop" disabled>
+            <span class="cp-disc" aria-hidden="true">1</span>
+            <span class="cp-name">Drop-in</span>
+            <span class="cp-cost" data-cp-chip="drop">$22</span>
+          </label>
+          <label class="cp-chip">
+            <input type="radio" name="cp-pass" value="five" disabled>
+            <span class="cp-disc" aria-hidden="true">5</span>
+            <span class="cp-name">5 classes</span>
+            <span class="cp-cost" data-cp-chip="five">$100</span>
+          </label>
+          <label class="cp-chip">
+            <input type="radio" name="cp-pass" value="ten" checked disabled>
+            <span class="cp-disc" aria-hidden="true">10</span>
+            <span class="cp-name">10 classes</span>
+            <span class="cp-cost" data-cp-chip="ten">$180</span>
+          </label>
+          <label class="cp-chip">
+            <input type="radio" name="cp-pass" value="unl" disabled>
+            <span class="cp-disc" aria-hidden="true">&infin;</span>
+            <span class="cp-name">Unlimited</span>
+            <span class="cp-cost"><span aria-hidden="true" data-cp-chip="unl">$160/mo</span><span class="cp-sr" data-cp-chip-sr="unl">$160 a month</span></span>
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="cp-sheet">
+        <div class="cp-dots-wrap">
+          <ul class="cp-dots" data-cp-dots aria-hidden="true">
+            <li class="cp-dot"></li><li class="cp-dot"></li><li class="cp-dot"></li><li class="cp-dot"></li><li class="cp-dot"></li>
+            <li class="cp-dot"></li><li class="cp-dot"></li><li class="cp-dot"></li><li class="cp-dot"></li><li class="cp-dot"></li>
+          </ul>
+          <p class="cp-dots-cap" data-cp="caption">One dot for each of your 10 classes.</p>
+        </div>
+        <div class="cp-facts">
+          <h3 class="cp-pass" data-cp="name">10 classes</h3>
+          <p class="cp-per"><span class="cp-per-num" data-cp="per">$18</span> <span class="cp-per-unit" data-cp="perunit">a class</span></p>
+          <p class="cp-total" data-cp="total">$180 for the pack, $40 less than ten drop-ins.</p>
+          <dl class="cp-list">
+            <div class="cp-row"><dt>Valid for</dt><dd data-cp="valid">4 months from your first class</dd></div>
+            <div class="cp-row"><dt>What to bring</dt><dd data-cp="bring">Water and clothes you can move in. Mats are free to borrow.</dd></div>
+          </dl>
+          <a class="cp-btn" href="#buy-ten" data-cp="action">Buy 10 classes</a>
+        </div>
+      </div>
+      <p class="cp-sr" aria-live="polite" data-cp-live></p>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const root = document.querySelector('.cp');
+  if (!root) return;
+  root.setAttribute('data-js', '');
+
+  // Pricing data and arithmetic. Every derived figure is computed from these sample numbers.
+  const DAYS_IN_MONTH = 30;
+  const CLASSES_A_WEEK = 3;
+  const PASSES = {
+    drop: { name: 'Drop-in', pack: 'drop-in', classes: 1, price: 22, valid: 'The day you book it', bring: 'Water and clothes you can move in. Mats are free to borrow.', action: 'Book a drop-in', href: '#buy-drop' },
+    five: { name: '5 classes', pack: '5-class pack', classes: 5, price: 100, valid: '2 months from your first class', bring: 'Water and clothes you can move in. Mats are free to borrow.', action: 'Buy 5 classes', href: '#buy-five' },
+    ten: { name: '10 classes', pack: '10-class pack', classes: 10, price: 180, valid: '4 months from your first class', bring: 'Water and clothes you can move in. Mats are free to borrow.', action: 'Buy 10 classes', href: '#buy-ten' },
+    unl: { name: 'Unlimited', classes: Infinity, price: 160, monthly: true, valid: '30 days, renews monthly', bring: 'Your own mat if you like. A cubby keeps it here.', action: 'Start unlimited', href: '#buy-unl' },
+  };
+  const WORDS = { 5: 'five', 10: 'ten' };
+  const money = (n) => new Intl.NumberFormat('en-US', {
+    style: 'currency', currency: 'USD',
+    minimumFractionDigits: Number.isInteger(n) ? 0 : 2,
+    maximumFractionDigits: 2,
+  }).format(n);
+  const cents = (n) => Math.round(n * 100) / 100;
+  const perClass = (key) => cents(PASSES[key].price / PASSES[key].classes);
+  // Cheapest per-class rate among the packs with a fixed number of classes
+  const bestPack = () => Object.keys(PASSES)
+    .filter((k) => Number.isFinite(PASSES[k].classes))
+    .reduce((a, b) => (perClass(b) < perClass(a) ? b : a));
+  // Smallest number of classes a month at which unlimited costs no more than the best pack
+  const breakEven = () => Math.ceil(PASSES.unl.price / perClass(bestPack()));
+  const typicalMonth = () => Math.round((CLASSES_A_WEEK * 52) / 12);
+  const unlimitedPerClass = () => cents(PASSES.unl.price / typicalMonth());
+  const vsDropIns = (key) => cents(PASSES.drop.price * PASSES[key].classes - PASSES[key].price);
+
+  const summary = (key) => {
+    const p = PASSES[key];
+    if (key === 'unl') {
+      const best = bestPack();
+      return {
+        per: money(unlimitedPerClass()),
+        perUnit: 'a class at ' + CLASSES_A_WEEK + ' a week',
+        total: money(p.price) + ' a month. Worth it from ' + breakEven() + ' classes a month, against ' + money(perClass(best)) + ' a class on the ' + PASSES[best].pack + '.',
+        caption: 'One open ring for each day of a ' + DAYS_IN_MONTH + '-day month.',
+      };
+    }
+    if (p.classes === 1) {
+      return { per: money(p.price), perUnit: 'a class', total: 'Pay for one class at a time.', caption: 'One dot for your one class.' };
+    }
+    return {
+      per: money(perClass(key)),
+      perUnit: 'a class',
+      total: money(p.price) + ' for the pack, ' + money(vsDropIns(key)) + ' less than ' + (WORDS[p.classes] || p.classes) + ' drop-ins.',
+      caption: 'One dot for each of your ' + p.classes + ' classes.',
+    };
+  };
+  // End of pricing arithmetic
+
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const dots = root.querySelector('[data-cp-dots]');
+  const field = (k) => root.querySelector('[data-cp="' + k + '"]');
+  const live = root.querySelector('[data-cp-live]');
+  let timer = 0;
+  const announce = (text) => {
+    window.clearTimeout(timer);
+    timer = window.setTimeout(() => { live.textContent = text; }, 300);
+  };
+
+  Object.keys(PASSES).forEach((k) => {
+    const el = root.querySelector('[data-cp-chip="' + k + '"]');
+    if (el) el.textContent = money(PASSES[k].price) + (PASSES[k].monthly ? '/mo' : '');
+    const sr = root.querySelector('[data-cp-chip-sr="' + k + '"]');
+    if (sr) sr.textContent = money(PASSES[k].price) + ' a month';
+  });
+
+  const drawDots = (key, animate) => {
+    const p = PASSES[key];
+    const count = Number.isFinite(p.classes) ? p.classes : DAYS_IN_MONTH;
+    dots.textContent = '';
+    for (let i = 0; i < count; i += 1) {
+      const d = document.createElement('li');
+      d.className = 'cp-dot';
+      d.style.setProperty('--cp-i', String(i));
+      dots.append(d);
+    }
+    dots.classList.toggle('is-open', !Number.isFinite(p.classes));
+    dots.classList.remove('is-in');
+    if (animate && !reduce.matches) {
+      void dots.offsetWidth;
+      dots.classList.add('is-in');
+    }
+  };
+
+  const render = (key, animate) => {
+    const p = PASSES[key];
+    const s = summary(key);
+    field('name').textContent = p.name;
+    field('per').textContent = s.per;
+    field('perunit').textContent = s.perUnit;
+    field('total').textContent = s.total;
+    field('caption').textContent = s.caption;
+    field('valid').textContent = p.valid;
+    field('bring').textContent = p.bring;
+    const action = field('action');
+    action.textContent = p.action;
+    action.setAttribute('href', p.href);
+    drawDots(key, animate);
+    if (animate) announce(p.name + ' selected. ' + s.per + ' ' + s.perUnit + '. ' + s.total);
+  };
+
+  const radios = [...root.querySelectorAll('input[name="cp-pass"]')];
+  radios.forEach((r) => {
+    r.disabled = false;
+    r.addEventListener('change', () => { if (r.checked) render(r.value, true); });
+  });
+  const start = radios.find((r) => r.checked);
+  render(start ? start.value : 'ten', false);
+})();
+</script>
+</body>
+</html>

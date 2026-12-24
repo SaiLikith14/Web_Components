@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swipe Deck cards for Farther</title>
+<meta name="description" content="A deck of mountain trips. Drag right to keep one, left to skip it, and build a shortlist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · cards · custom · component scope · signature: a deck of mountain photos you sort with a flick, and the ones you keep line up as a shortlist */
+/* Hallmark · pre-emit critique: P4 H5 E5 S4 R5 V4 · weakest: P, swiping is hidden until tried; Keep and Skip are full buttons and each card stamps its verdict as it moves */
+:root {
+  --sd-field: oklch(83% 0.09 225);
+  --sd-ink: oklch(24% 0.06 255);
+  --sd-soft: oklch(35% 0.06 250);
+  --sd-line: oklch(66% 0.085 230);
+  --sd-white: oklch(99% 0.004 230);
+  --sd-keep: oklch(89% 0.19 118);
+  --sd-skip: oklch(72% 0.17 35);
+  --sd-shade: oklch(15% 0.04 255 / 0.86);
+  --sd-clear: oklch(15% 0.04 255 / 0);
+  --sd-shadow: oklch(24% 0.06 255 / 0.32);
+  --sd-font: "Gabarito", "Trebuchet MS", system-ui, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body { background: var(--sd-field); color: var(--sd-ink); font-family: var(--sd-font); -webkit-font-smoothing: antialiased; }
+
+.sd {
+  box-sizing: border-box;
+  display: grid;
+  align-content: center;
+  min-height: 100svh;
+  padding: 48px 32px 32px;
+  background: var(--sd-field);
+  color: var(--sd-ink);
+  font-family: var(--sd-font);
+  font-size: 1.0625rem;
+  line-height: 1.4;
+  overflow: clip;
+}
+.sd *, .sd *::before, .sd *::after { box-sizing: border-box; }
+.sd :where(h2, h3, p, ul, ol) { margin: 0; padding: 0; }
+.sd [hidden] { display: none; }
+.sd :focus-visible { outline: 3px solid var(--sd-ink); outline-offset: 3px; }
+.sd-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 64px; align-items: center; width: 100%; max-width: 1200px; margin-inline: auto; }
+
+.sd-words { container-type: inline-size; }
+.sd-title { min-width: 0; font-size: min(clamp(3rem, 1rem + 7vw, 7rem), 21cqi); font-weight: 800; line-height: 0.88; letter-spacing: -0.045em; overflow-wrap: break-word; text-wrap: balance; }
+.sd-lede { max-width: 32ch; margin-top: 24px; color: var(--sd-soft); font-size: 1.25rem; text-wrap: balance; }
+.sd-list-head { margin-top: 40px; font-size: 1.125rem; font-weight: 700; }
+.sd-list { display: flex; flex-wrap: wrap; gap: 8px; min-height: 64px; margin-top: 12px; list-style: none; }
+.sd-list li { display: flex; align-items: center; gap: 12px; height: 64px; padding: 4px 20px 4px 4px; border-radius: 16px; background: var(--sd-white); font-weight: 500; }
+.sd-list img { width: 56px; height: 56px; border-radius: 12px; object-fit: cover; }
+.sd-list .sd-none { padding: 0; background: transparent; color: var(--sd-soft); font-weight: 400; }
+
+.sd-play { display: grid; justify-items: center; }
+.sd-deck { position: relative; width: min(400px, 100%); aspect-ratio: 4 / 5; list-style: none; }
+.sd-card { position: absolute; inset: 0; border-radius: 28px; background: var(--sd-soft); color: var(--sd-white); overflow: hidden; box-shadow: 0 24px 48px -16px var(--sd-shadow); transition: transform 420ms cubic-bezier(0.2, 1.2, 0.4, 1), opacity 240ms linear; touch-action: pan-y; user-select: none; }
+.sd-card[data-top] { cursor: grab; }
+.sd-card[data-drag] { cursor: grabbing; transition: none; }
+.sd-card img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.sd-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, var(--sd-shade), var(--sd-clear) 52%); }
+.sd-info { position: absolute; z-index: 1; inset: auto 0 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 16px; align-items: end; padding: 24px; color: var(--sd-white); }
+.sd-info h3 { font-size: 2rem; font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
+.sd-info p { margin-top: 8px; }
+.sd-info b { font-size: 1.5rem; font-weight: 700; line-height: 1; white-space: nowrap; }
+.sd-stamp { position: absolute; z-index: 1; top: 24px; padding: 8px 20px; border-radius: 12px; color: var(--sd-ink); font-size: 1.75rem; font-weight: 800; opacity: 0; }
+.sd-stamp-keep { left: 24px; background: var(--sd-keep); transform: rotate(-8deg); }
+.sd-stamp-skip { right: 24px; background: var(--sd-skip); transform: rotate(8deg); }
+
+.sd-done { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: 16px; padding: 32px; border: 3px dashed var(--sd-line); border-radius: 28px; text-align: center; }
+.sd-done p { font-size: 1.5rem; font-weight: 700; }
+
+.sd-buttons { display: flex; gap: 12px; margin-top: 24px; }
+.sd-btn { min-height: 56px; padding: 0 28px; border: 0; border-radius: 999px; background: var(--sd-white); color: var(--sd-ink); font: 700 1.125rem/1 var(--sd-font); white-space: nowrap; cursor: pointer; }
+.sd-btn:hover { background: var(--sd-ink); color: var(--sd-white); }
+.sd-btn:active { transform: scale(0.97); }
+.sd-btn:disabled { opacity: 0.45; background: var(--sd-white); color: var(--sd-ink); cursor: default; transform: none; }
+.sd-btn-keep { background: var(--sd-ink); color: var(--sd-white); }
+.sd-btn-keep:hover { background: var(--sd-keep); color: var(--sd-ink); }
+.sd-btn-keep:disabled { background: var(--sd-ink); color: var(--sd-white); }
+.sd-credit { grid-column: 1 / -1; margin-top: 16px; color: var(--sd-soft); font-size: 0.875rem; }
+.sd-credit a { color: inherit; text-underline-offset: 3px; }
+.sd-credit a:hover { color: var(--sd-ink); }
+
+/* Without scripting: a scrolling row of every trip. */
+.sd:not([data-js]) .sd-wrap { grid-template-columns: minmax(0, 1fr); }
+.sd:not([data-js]) .sd-deck { display: flex; gap: 16px; width: 100%; aspect-ratio: auto; overflow-x: auto; }
+.sd:not([data-js]) .sd-card { position: relative; inset: auto; flex: 0 0 300px; height: 380px; }
+.sd:not([data-js]) :is(.sd-buttons, .sd-list-head, .sd-list, .sd-stamp) { display: none; }
+
+@media (max-width: 899px) {
+  .sd { padding: 32px 20px; }
+  .sd-wrap { grid-template-columns: minmax(0, 1fr); }
+  .sd-lede { margin-top: 12px; font-size: 1.125rem; }
+  .sd-words { display: contents; }
+  .sd-title { font-size: clamp(2.75rem, 15vw, 5rem); }
+  .sd-shortlist { order: 2; }
+  .sd-credit { order: 3; }
+  .sd-list-head { margin-top: 8px; }
+  .sd-deck { width: min(340px, 100%); }
+}
+@media (max-width: 379px) {
+  .sd-buttons { gap: 8px; }
+  .sd-btn { padding: 0 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sd-card { transition: none; }
+  .sd-btn:active { transform: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="sd" aria-labelledby="sd-title">
+    <div class="sd-wrap">
+      <div class="sd-words">
+        <div>
+          <h2 class="sd-title" id="sd-title">Where next?</h2>
+          <p class="sd-lede">Drag a trip right to keep it, or left to let it go.</p>
+        </div>
+        <div class="sd-shortlist">
+          <h3 class="sd-list-head">Your shortlist</h3>
+          <ul class="sd-list" data-list><li class="sd-none">Nothing kept yet.</li></ul>
+        </div>
+      </div>
+      <div class="sd-play">
+        <ol class="sd-deck" data-deck>
+          <li class="sd-card" data-name="Austrian Alps"><img src="https://images.unsplash.com/photo-1597327108036-262f75e2db6f?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="Alpine peaks catching pink light at dusk" style="object-position:50% 78%"><div class="sd-info"><div><h3>Austrian Alps</h3><p>4 nights, hut to hut</p></div><b>$640</b></div></li>
+          <li class="sd-card" data-name="Dolomites"><img src="https://images.unsplash.com/photo-1599826892560-268f52bc2c05?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="Pale jagged towers above a grassy ridge" style="object-position:50% 60%"><div class="sd-info"><div><h3>Dolomites</h3><p>3 nights, day hikes</p></div><b>$580</b></div></li>
+          <li class="sd-card" data-name="Seceda"><img src="https://images.unsplash.com/photo-1692611901268-8e24ed37ee15?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="A steep green ridge under blue-grey rock spires" style="object-position:50% 60%"><div class="sd-info"><div><h3>Seceda</h3><p>2 nights, ridge walk</p></div><b>$390</b></div></li>
+          <li class="sd-card" data-name="Monte Paterno"><img src="https://images.unsplash.com/photo-1597434429739-2574d7e06807?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="A dark rocky peak under heavy storm clouds" style="object-position:50% 70%"><div class="sd-info"><div><h3>Monte Paterno</h3><p>3 nights, guided climb</p></div><b>$720</b></div></li>
+          <li class="sd-card" data-name="Queenstown"><img src="https://images.unsplash.com/photo-1796137047764-442148c1d5f6?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="Sunlight on a snowy summit rising out of cloud" style="object-position:50% 60%"><div class="sd-info"><div><h3>Queenstown</h3><p>7 nights, snow season</p></div><b>$1,450</b></div></li>
+          <li class="sd-card" data-name="Himachal Pradesh"><img src="https://images.unsplash.com/photo-1787116324072-af4bf02ab782?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="A snow-covered Himalayan peak under a dark sky" style="object-position:50% 65%"><div class="sd-info"><div><h3>Himachal Pradesh</h3><p>6 nights, valley trek</p></div><b>$860</b></div></li>
+        </ol>
+        <div class="sd-buttons">
+          <button class="sd-btn" type="button" data-skip>Skip</button>
+          <button class="sd-btn" type="button" data-undo disabled>Undo</button>
+          <button class="sd-btn sd-btn-keep" type="button" data-keep>Keep</button>
+        </div>
+        <p role="status" data-say style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p>
+      </div>
+      <p class="sd-credit">Sample trips and prices. Photos on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a> by <a href="https://unsplash.com/@danieljschwarz?utm_source=component_library&amp;utm_medium=referral">Daniel J. Schwarz</a>, <a href="https://unsplash.com/@8eleonora8?utm_source=component_library&amp;utm_medium=referral">Eleonora Gaini</a>, <a href="https://unsplash.com/@alessiofurlan?utm_source=component_library&amp;utm_medium=referral">Alessio Furlan</a>, <a href="https://unsplash.com/@geonuk?utm_source=component_library&amp;utm_medium=referral">Ryoo Geon Uk</a> and <a href="https://unsplash.com/@iamamit07?utm_source=component_library&amp;utm_medium=referral">Amit Mukherjee</a>.</p>
+    </div>
+  </section>
+</main>
+<script>
+(() => {
+  const root = document.querySelector('.sd');
+  const $ = (s) => root.querySelector(s);
+  const deck = $('[data-deck]');
+  const cards = [...deck.querySelectorAll('.sd-card')];
+  const picks = [];               // one entry per sorted card: true = kept
+  let drag = null;
+
+  cards.forEach((card) => {
+    for (const [kind, word] of [['keep', 'Keep'], ['skip', 'Skip']]) {
+      const stamp = document.createElement('span');
+      stamp.className = `sd-stamp sd-stamp-${kind}`;
+      stamp.setAttribute('aria-hidden', 'true');
+      stamp.textContent = word;
+      card.append(stamp);
+    }
+  });
+  const done = document.createElement('li');
+  done.className = 'sd-done';
+  done.innerHTML = '<p></p><button class="sd-btn" type="button">Start again</button>';
+  deck.prepend(done);
+
+  const stamps = (card, x) => {
+    card.querySelector('.sd-stamp-keep').style.opacity = Math.min(1, Math.max(0, x / 90));
+    card.querySelector('.sd-stamp-skip').style.opacity = Math.min(1, Math.max(0, -x / 90));
+  };
+
+  function render() {
+    const at = picks.length;
+    cards.forEach((card, i) => {
+      const depth = i - at;
+      card.toggleAttribute('data-top', depth === 0);
+      card.inert = depth !== 0;
+      card.style.zIndex = cards.length - i;
+      if (depth < 0) {
+        const side = picks[i] ? 1 : -1;
+        card.style.transform = `translate(${side * (innerWidth * 0.6 + 260)}px, 40px) rotate(${side * 24}deg)`;
+        card.style.opacity = 0;
+        card.style.pointerEvents = 'none';
+      } else {
+        const d = Math.min(depth, 3), lean = [0, 4, -3, 6][d];
+        card.style.transform = `translateY(${d * -10}px) scale(${1 - d * 0.04}) rotate(${lean}deg)`;
+        card.style.opacity = depth > 3 ? 0 : 1;
+        card.style.pointerEvents = '';
+        stamps(card, 0);
+      }
+    });
+    const kept = cards.filter((_, i) => picks[i]);
+    $('[data-list]').replaceChildren(...(kept.length ? kept.map((card) => {
+      const li = document.createElement('li'), img = card.querySelector('img').cloneNode();
+      img.alt = '';
+      li.append(img, card.dataset.name);
+      return li;
+    }) : [Object.assign(document.createElement('li'), { className: 'sd-none', textContent: 'Nothing kept yet.' })]));
+    const over = at === cards.length;
+    done.inert = !over;
+    done.style.visibility = over ? 'visible' : 'hidden';
+    done.querySelector('p').textContent = `That's all ${cards.length}. You kept ${kept.length}.`;
+    $('[data-keep]').disabled = $('[data-skip]').disabled = over;
+    $('[data-undo]').disabled = at === 0;
+  }
+  function sort(keep) {
+    if (picks.length === cards.length) return;
+    const card = cards[picks.length];
+    stamps(card, keep ? 90 : -90);
+    picks.push(keep);
+    render();
+    const next = cards[picks.length];
+    $('[data-say]').textContent = `${keep ? 'Kept' : 'Skipped'} ${card.dataset.name}. ${next ? 'Next: ' + next.dataset.name : 'No more trips'}.`;
+  }
+
+  $('[data-keep]').addEventListener('click', () => sort(true));
+  $('[data-skip]').addEventListener('click', () => sort(false));
+  $('[data-undo]').addEventListener('click', () => { picks.pop(); render(); $('[data-say]').textContent = `Back to ${cards[picks.length].dataset.name}.`; });
+  done.querySelector('button').addEventListener('click', () => { picks.length = 0; render(); $('[data-keep]').focus(); });
+  $('.sd-buttons').addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') sort(true);
+    else if (e.key === 'ArrowLeft') sort(false);
+  });
+
+  deck.addEventListener('pointerdown', (e) => {
+    const card = e.target.closest('.sd-card[data-top]');
+    if (!card || e.button) return;
+    drag = { card, id: e.pointerId, x: e.clientX, y: e.clientY, dx: 0, last: e.clientX, t: e.timeStamp, v: 0 };
+    card.setPointerCapture(e.pointerId);
+    card.setAttribute('data-drag', '');
+  });
+  deck.addEventListener('pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    drag.dx = e.clientX - drag.x;
+    drag.v = (e.clientX - drag.last) / Math.max(1, e.timeStamp - drag.t);
+    drag.last = e.clientX; drag.t = e.timeStamp;
+    drag.card.style.transform = `translate(${drag.dx}px, ${(e.clientY - drag.y) * 0.3}px) rotate(${drag.dx * 0.06}deg)`;
+    stamps(drag.card, drag.dx);
+  });
+  const drop = (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const { card, dx, v } = drag;
+    drag = null;
+    card.removeAttribute('data-drag');
+    if (e.type === 'pointerup' && (Math.abs(dx) > 110 || (Math.abs(v) > 0.6 && Math.abs(dx) > 30))) sort(dx > 0);
+    else render();
+  };
+  deck.addEventListener('pointerup', drop);
+  deck.addEventListener('pointercancel', drop);
+
+  // Photos that drop on a shaky connection get two more tries.
+  const again = (img) => {
+    const n = Number(img.dataset.tries || 0);
+    if (n > 1) return;
+    img.dataset.tries = n + 1;
+    setTimeout(() => { img.src = img.src; }, 600 * (n + 1));
+  };
+  root.addEventListener('error', (e) => { if (e.target.tagName === 'IMG') again(e.target); }, true);
+  root.querySelectorAll('img').forEach((img) => { if (img.complete && !img.naturalWidth) again(img); });
+
+  root.dataset.js = '';
+  render();
+})();
+</script>
+</body>
+</html>

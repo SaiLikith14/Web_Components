@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Curtain Menu navbar for Northbound</title>
+<meta name="description" content="A minimal bar with a large Menu button that drops a full-screen cobalt curtain of five giant links, each revealing its index and a one-line description.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&display=swap" rel="stylesheet">
+<noscript><style>.cm .cm-toggle { display: none; }</style></noscript>
+<style>
+/* Hallmark · navbar · custom · component scope · nav: wordmark and one oversized Menu button at every width, dropping a full-screen curtain menu · footer: none · signature: a cobalt curtain falls over the page and five ultra-wide links rise into it, each underscored in warm yellow with its index and a one-line note */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V5 · weakest: E, every link sits behind one click at every width; the Menu button is the largest thing in the bar, opens on click, Enter or Space, and the curtain shows all five links at once */
+:root {
+  --cm-paper: oklch(97.2% 0.006 95);
+  --cm-ink: oklch(27% 0.12 263);
+  --cm-cobalt: oklch(35% 0.17 263);
+  --cm-on-cobalt: oklch(96.5% 0.01 95);
+  --cm-soft-on-cobalt: oklch(84% 0.045 260);
+  --cm-rule-on-cobalt: oklch(50% 0.14 263);
+  --cm-yellow: oklch(86% 0.16 86);
+  --cm-page-ink: oklch(46% 0.04 263);
+  --cm-page-block: oklch(92.5% 0.01 95);
+  --cm-font: "Anybody", "Arial Black", "Helvetica Neue", sans-serif;
+  --cm-bar: 72px;
+}
+
+html { scroll-padding-top: 88px; }
+html, body { margin: 0; overflow-x: clip; }
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--cm-paper);
+  color: var(--cm-page-ink);
+  font-family: var(--cm-font);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Navbar */
+.cm {
+  position: relative;
+  z-index: 50;
+  background: var(--cm-paper);
+  font-family: var(--cm-font);
+  color: var(--cm-ink);
+}
+.cm *, .cm *::before, .cm *::after { box-sizing: border-box; }
+.cm :where(ol, ul, p) { margin: 0; padding: 0; list-style: none; }
+.cm :where(a) { color: inherit; text-decoration: none; }
+.cm a:focus-visible,
+.cm button:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+.cm .cm-curtain a:focus-visible { outline-color: var(--cm-yellow); }
+
+.cm-skip {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  background: var(--cm-ink);
+  color: var(--cm-paper);
+  font-weight: 600;
+  white-space: nowrap;
+  transform: translateY(-200%);
+}
+.cm .cm-skip:focus-visible { transform: none; outline-color: var(--cm-ink); }
+
+.cm-bar {
+  position: relative;
+  z-index: 3;
+  max-width: 1440px;
+  height: var(--cm-bar);
+  margin-inline: auto;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.cm[data-dark] .cm-bar { color: var(--cm-on-cobalt); }
+
+.cm-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  min-width: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  font-stretch: 125%;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.cm-mark svg { width: 16px; height: 20px; flex: none; fill: currentColor; }
+
+.cm-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 52px;
+  padding: 0 20px 0 24px;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 1.125rem;
+  font-weight: 800;
+  font-stretch: 130%;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.cm-toggle:hover { background: var(--cm-ink); color: var(--cm-paper); border-color: var(--cm-ink); }
+.cm[data-dark] .cm-toggle:hover { background: var(--cm-yellow); color: var(--cm-ink); border-color: var(--cm-yellow); }
+.cm-toggle:active { transform: scale(0.97); }
+.cm-toggle:disabled { opacity: 0.5; cursor: not-allowed; }
+.cm-bars { position: relative; width: 22px; height: 10px; flex: none; }
+.cm-bars span {
+  position: absolute;
+  left: 0;
+  width: 22px;
+  height: 2px;
+  background: currentColor;
+  transition: transform 360ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+.cm-bars span:first-child { top: 0; }
+.cm-bars span:last-child { bottom: 0; }
+.cm[data-open] .cm-bars span:first-child { transform: translateY(4px) rotate(45deg); }
+.cm[data-open] .cm-bars span:last-child { transform: translateY(-4px) rotate(-45deg); }
+
+/* The curtain: a static cobalt block without scripting */
+.cm-curtain {
+  position: relative;
+  z-index: 2;
+  background: var(--cm-cobalt);
+  color: var(--cm-on-cobalt);
+}
+.cm-stage {
+  max-width: 1440px;
+  min-height: 100%;
+  margin-inline: auto;
+  padding: 32px 16px 24px;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 32px;
+}
+.cm-links { display: grid; align-content: center; gap: 8px; }
+.cm-mask { justify-self: start; min-width: 0; max-width: 100%; overflow: hidden; padding-bottom: 0.12em; }
+.cm-links a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  min-height: 48px;
+  padding: 4px 0;
+}
+.cm-word {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: break-word;
+  font-size: min(clamp(2.25rem, 1rem + 7.4vw, 7.5rem), 12.5dvh);
+  font-weight: 800;
+  font-stretch: 150%;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+}
+.cm-word::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.08em;
+  height: max(5px, 0.07em);
+  background: var(--cm-yellow);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 380ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.cm-links a:hover .cm-word::after,
+.cm-links a:focus-visible .cm-word::after,
+.cm-links a[aria-current="page"] .cm-word::after { transform: scaleX(1); }
+.cm-aside {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  min-width: 0;
+  color: var(--cm-soft-on-cobalt);
+  font-size: 1rem;
+  font-weight: 500;
+  font-stretch: 100%;
+  transition: opacity 240ms ease-out, transform 320ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.cm-idx { color: var(--cm-yellow); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+.cm-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 32px;
+  padding-top: 16px;
+  border-top: 1px solid var(--cm-rule-on-cobalt);
+  font-size: 1rem;
+  font-weight: 500;
+}
+.cm-foot ul { display: flex; flex-wrap: wrap; column-gap: 24px; }
+.cm-foot a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-decoration-color: var(--cm-rule-on-cobalt);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+.cm-foot a:hover { text-decoration-color: var(--cm-yellow); }
+.cm-city { color: var(--cm-soft-on-cobalt); }
+
+/* Scripted: a sticky bar and a fixed curtain that falls from the top */
+.cm[data-js] { position: sticky; top: 0; }
+.cm[data-js] .cm-curtain {
+  position: fixed;
+  inset: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 720ms cubic-bezier(0.76, 0, 0.24, 1);
+}
+.cm[data-js][data-open] .cm-curtain { clip-path: inset(0 0 0 0); }
+.cm[data-js] .cm-stage { min-height: 100dvh; padding-top: calc(var(--cm-bar) + 24px); }
+.cm[data-js] .cm-word {
+  transform: translateY(110%);
+  transition: transform 640ms cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+.cm[data-js][data-open] .cm-word {
+  transform: none;
+  transition-delay: calc(260ms + var(--cm-i, 0) * 70ms);
+}
+.cm[data-js] .cm-foot { opacity: 0; transition: opacity 300ms ease-out; }
+.cm[data-js][data-open] .cm-foot { opacity: 1; transition-delay: 620ms; }
+
+/* Small phones: a narrower cut keeps the name clear of the Menu button */
+@media (max-width: 479px) {
+  .cm-mark { font-size: clamp(1.0625rem, 5vw, 1.25rem); font-stretch: 100%; }
+  .cm-toggle { gap: 12px; padding: 0 16px 0 20px; font-size: 1rem; font-stretch: 100%; }
+}
+
+@media (min-width: 768px) {
+  .cm-bar, .cm-stage { padding-inline: 32px; }
+
+  .cm-mark { font-size: 1.5rem; }
+  .cm-toggle { min-height: 60px; padding: 0 24px 0 32px; font-size: 1.375rem; }
+}
+
+/* Wide screens with a pointer: the note sits beside the link and appears on hover or focus */
+@media (min-width: 1200px) {
+  .cm-bar, .cm-stage { padding-inline: 48px; }
+  .cm-links a {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: 40px;
+  }
+  .cm-aside { flex-direction: column; gap: 4px; font-size: 1.125rem; }
+}
+@media (min-width: 1200px) and (hover: hover) {
+  .cm[data-js] .cm-aside { opacity: 0; transform: translateX(-12px); }
+  .cm[data-js] .cm-links a:hover .cm-aside,
+  .cm[data-js] .cm-links a:focus-visible .cm-aside { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cm[data-js] .cm-curtain,
+  .cm[data-js] .cm-word,
+  .cm[data-js] .cm-foot,
+  .cm-word::after,
+  .cm-aside,
+  .cm-bars span { transition: none; }
+  .cm[data-js][data-open] .cm-word,
+  .cm[data-js][data-open] .cm-foot { transition-delay: 0ms; }
+  .cm-toggle:active { transform: none; }
+}
+
+/* sample page: start. It stands in for your own page; delete up to "sample page: end". */
+.demo-page { width: 100%; box-sizing: border-box; }
+.demo-page *, .demo-page *::after { box-sizing: border-box; }
+.demo-page:focus { outline: none; }
+.demo-page :where(h1, h2, p, ul, figure, table) { margin: 0; padding: 0; list-style: none; min-width: 0; }
+.demo-page :where(h1, h2) { overflow-wrap: break-word; text-wrap: balance; }
+.demo-page :where(img) { display: block; width: 100%; object-fit: cover; }
+.demo-page :where(a) { color: inherit; text-underline-offset: 4px; }
+.demo-page :where(a, button, [tabindex="0"]):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.demo-page { max-width: 1440px; margin-inline: auto; padding: 32px 16px 80px; }
+@media (min-width: 768px) { .demo-page { padding: 40px 32px 96px; } }
+.demo-page h1 { color: var(--cm-cobalt); font-size: clamp(2.75rem, 0.6rem + 9.2vw, 9.5rem); font-stretch: 85%; font-weight: 800; line-height: 0.88; letter-spacing: -0.045em; }
+.demo-cases { display: grid; gap: 40px 24px; margin-top: 48px; }
+.demo-cases img { aspect-ratio: 4 / 3; }
+.demo-cases h2 { margin-top: 16px; color: var(--cm-ink); font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; }
+.demo-cases p { font-size: 1.0625rem; }
+@media (min-width: 768px) {
+  .demo-cases { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .demo-cases li:first-child { grid-column: 1 / -1; }
+  .demo-cases li:first-child img { aspect-ratio: 21 / 9; }
+}
+.demo-credit { margin-top: 48px; font-size: 0.9375rem; line-height: 1.6; }
+/* sample page: end */
+</style>
+</head>
+<body>
+<header class="cm">
+  <a class="cm-skip" href="#main">Skip to content</a>
+  <div class="cm-bar">
+    <a class="cm-mark" href="#main" aria-label="Northbound, home">
+      <svg viewBox="0 0 16 20" aria-hidden="true" focusable="false"><path d="M8 0 16 20 8 15 0 20Z"/></svg>
+      <span>Northbound</span>
+    </a>
+    <button class="cm-toggle" type="button" aria-expanded="false" aria-controls="cm-curtain">
+      <span class="cm-toggle-label">Menu</span>
+      <span class="cm-bars" aria-hidden="true"><span></span><span></span></span>
+    </button>
+  </div>
+
+  <div class="cm-curtain" id="cm-curtain">
+    <div class="cm-stage">
+      <nav aria-label="Main">
+        <ol class="cm-links">
+          <li><a href="#work" aria-current="page" style="--cm-i: 0"><span class="cm-mask"><span class="cm-word">Work</span></span><span class="cm-aside"><span class="cm-idx">01</span><span>Selected identities and launches</span></span></a></li>
+          <li><a href="#services" style="--cm-i: 1"><span class="cm-mask"><span class="cm-word">Services</span></span><span class="cm-aside"><span class="cm-idx">02</span><span>Strategy, naming, identity, motion</span></span></a></li>
+          <li><a href="#studio" style="--cm-i: 2"><span class="cm-mask"><span class="cm-word">Studio</span></span><span class="cm-aside"><span class="cm-idx">03</span><span>A small team in an old boathouse</span></span></a></li>
+          <li><a href="#journal" style="--cm-i: 3"><span class="cm-mask"><span class="cm-word">Journal</span></span><span class="cm-aside"><span class="cm-idx">04</span><span>Notes on making brands travel</span></span></a></li>
+          <li><a href="#contact" style="--cm-i: 4"><span class="cm-mask"><span class="cm-word">Contact</span></span><span class="cm-aside"><span class="cm-idx">05</span><span>Tell us where you are headed</span></span></a></li>
+        </ol>
+      </nav>
+      <div class="cm-foot">
+        <p><a href="mailto:hello@northbound.example">hello@northbound.example</a></p>
+        <p class="cm-city">Bergen, Norway</p>
+        <ul aria-label="Elsewhere">
+          <li><a href="#instagram">Instagram</a></li>
+          <li><a href="#linkedin">LinkedIn</a></li>
+          <li><a href="#behance">Behance</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- sample page: start. Everything up to "sample page: end" stands in for your own page; delete it, and the matching block in the CSS. -->
+<main class="demo-page" id="main" tabindex="-1">
+  <h1>Design for places at the edge of the map</h1>
+  <ul class="demo-cases">
+    <li><img src="https://images.unsplash.com/photo-1496395031280-4201b0e022ca?w=2000&amp;q=80&amp;auto=format&amp;fit=crop" alt="Golden patterned pyramid facade rising to a point against deep blue sky" style="object-position: 70% 40%"><h2>Golden Hall</h2><p>Identity and website</p></li>
+    <li><img src="https://images.unsplash.com/photo-1643731082243-280cd18aa03d?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Two white ceramic vases on a wooden cabinet striped by blind shadows" style="object-position: 32% 50%"><h2>Salt House</h2><p>Packaging</p></li>
+    <li><img src="https://images.unsplash.com/photo-1552845108-5f775a2ccb9b?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Layers of misty blue mountain ridges under a deep blue evening sky" style="object-position: 50% 60%"><h2>High Country</h2><p>Signs and maps</p></li>
+  </ul>
+  <p class="demo-credit">Sample projects. Photos on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a> by <a href="https://unsplash.com/@haru88?utm_source=component_library&amp;utm_medium=referral">takaharu SAWA</a>, <a href="https://unsplash.com/@melpoole?utm_source=component_library&amp;utm_medium=referral">Mel Poole</a> and <a href="https://unsplash.com/@conti_photos?utm_source=component_library&amp;utm_medium=referral">Fabrizio Conti</a>.</p>
+</main>
+<!-- sample page: end -->
+
+<script>
+(() => {
+  const root = document.querySelector('.cm');
+  if (!root) return;
+  const toggle = root.querySelector('.cm-toggle');
+  const label = root.querySelector('.cm-toggle-label');
+  const curtain = root.querySelector('.cm-curtain');
+  const html = document.documentElement;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const FOCUSABLE = 'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])';
+  let darkTimer = 0;
+
+  root.setAttribute('data-js', '');
+  curtain.inert = true;
+
+  const isOpen = () => root.hasAttribute('data-open');
+  const open = () => {
+    if (isOpen()) return;
+    window.clearTimeout(darkTimer);
+    root.setAttribute('data-open', '');
+    root.setAttribute('data-dark', '');
+    toggle.setAttribute('aria-expanded', 'true');
+    label.textContent = 'Close';
+    curtain.inert = false;
+    curtain.scrollTop = 0;
+    html.style.overflow = 'hidden';
+  };
+  const close = (restore) => {
+    if (!isOpen()) return;
+    root.removeAttribute('data-open');
+    toggle.setAttribute('aria-expanded', 'false');
+    label.textContent = 'Menu';
+    curtain.inert = true;
+    html.style.overflow = '';
+    // The bar keeps its light-on-cobalt colours until the curtain has lifted past it.
+    window.clearTimeout(darkTimer);
+    if (reduce.matches) root.removeAttribute('data-dark');
+    else darkTimer = window.setTimeout(() => root.removeAttribute('data-dark'), 560);
+    if (restore !== false) toggle.focus({ preventScroll: true });
+  };
+
+  toggle.addEventListener('click', () => (isOpen() ? close() : open()));
+  curtain.addEventListener('click', (event) => {
+    if (event.target.closest('a[href]')) close(false);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (!isOpen()) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      close();
+      return;
+    }
+    if (event.key !== 'Tab') return;
+    const items = [toggle, ...curtain.querySelectorAll(FOCUSABLE)];
+    const first = items[0];
+    const last = items[items.length - 1];
+    const inside = items.includes(document.activeElement);
+    if (event.shiftKey && (document.activeElement === first || !inside)) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && (document.activeElement === last || !inside)) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+})();
+</script>
+</body>
+</html>

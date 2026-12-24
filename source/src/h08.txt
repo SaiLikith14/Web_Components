@@ -1,0 +1,171 @@
+=== meta
+{ dir: 'hero-sections/08-price-estimator', p: 'pe', title: 'Price Estimator', brand: 'Fresh Lane', style: 'Sunlit and simple', diff: 'easy', genre: 'modern-minimal',
+  summary: 'The headline is the price: set the bedrooms, bathrooms and visits, and the number in it changes.',
+  interaction: 'Move two ranges or choose how often, and the price in the headline counts to its new value.',
+  fonts: ['Bricolage Grotesque:opsz,wght@12..96,500;12..96,600;12..96,800'],
+  sig: 'the headline itself is the quote, and it is always true for the home you described',
+  crit: 'P5 H5 E5 S5 R5 V4 · weakest: V, sliders are common; here they drive the largest words on the page instead of a small total',
+  live: 'Book this clean · every number of bedrooms and bathrooms has a price, so this clean can always be booked',
+  waive: ['waive 38iii · Your home, clean for $112 · the price block is the live quote, not a stressed word'],
+  doc: {
+    what: 'Build a hero for Fresh Lane, a fictional home cleaning service, where the headline is the price. "Your home, clean for $112." stands over a photograph of a sunlit bedroom, and the number changes as the visitor describes their home. No quote form, no waiting for an email.',
+    comp: 'A photograph fills the screen behind three rows. A slim top row, then the headline on two lines at the left with one sentence under it, then a white bar that touches both sides and the bottom of the screen. The bar has four equal parts split by thin lines: bedrooms, bathrooms, how often, and the main button with the length of the visit above it. On phones the button follows the sentence, and the controls stack in the white bar below.',
+    art: 'One bright, quiet photograph of a real room with the light coming in, empty on the left where the words stand. A soft wash of the wall colour runs in from the left so the words stay readable. Warm near-black ink, white, and one deep green used for the price, the range handles and the button. Set everything in Bricolage Grotesque, 600 for the headline with tight spacing. No icons or shadows. Credit the photographer on the page.',
+    inter: 'The price is worked out from hours: a base, plus time for each room, multiplied by an hourly rate, less a stated amount off for regular visits. When a control moves, the number counts to its new value in a third of a second. The names of the values follow the numbers, such as "1 bedroom" and "2 bedrooms". The button sums up the choice and answers in the page.',
+    acc: 'Rooms are native ranges with visible labels and spoken values such as "2 bedrooms". How often is a group of native radio buttons. The new price is announced once, after a short pause. The price block keeps its width while counting, so words do not jump. Reduced motion changes the number at once. With scripting off, the headline shows a true sample price and the ranges are hidden.',
+    content: 'Headline: "Your home, clean for $112." Sentence: "Set the size of your home. The price above is the price you pay." Button: "Book this clean". Rate, hours and amounts off are samples, and the page says so.',
+    accept: ['The headline always equals the price from the stated rate and hours.', 'Three digit and two digit prices both fit at 320px.', 'Singular and plural names are correct.', 'Words over the photo keep 4.5:1 at every width.', 'The headline, sentence and button are visible at 1280 by 800 without scrolling.', 'Weekly is never more expensive for each visit than a single clean.'] } }
+=== css
+:root {
+  --pe-bg: oklch(93% 0.014 80);
+  --pe-ink: oklch(23% 0.015 70);
+  --pe-soft: oklch(43% 0.015 70);
+  --pe-white: oklch(99.5% 0.003 80);
+  --pe-line: oklch(90% 0.01 80);
+  --pe-green: oklch(40% 0.08 160);
+  --pe-deep: oklch(32% 0.065 160);
+  --pe-focus: var(--pe-ink);
+  --pe-font: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+}
+
+.pe { --pe-side: max(40px, calc((100% - 1360px) / 2)); position: relative; isolation: isolate; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; padding-top: 24px; }
+.pe-room { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+.pe-room img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pe-room::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to right, oklch(from var(--pe-bg) l c h / 0.94), oklch(from var(--pe-bg) l c h / 0.86) 44%, oklch(from var(--pe-bg) l c h / 0.12) 80%); }
+.pe-top { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-inline: var(--pe-side); }
+.pe-brand { color: inherit; font-size: 1.5rem; font-weight: 800; letter-spacing: -0.04em; text-decoration: none; }
+.pe-link { padding-block: 12px; color: inherit; font-weight: 600; text-underline-offset: 4px; }
+.pe-link:hover { text-decoration-thickness: 2px; }
+
+.pe-say { align-self: center; padding: 24px var(--pe-side); }
+.pe-title { font-size: clamp(3rem, 1rem + 6.4vw, 7.25rem); font-weight: 600; line-height: 1.02; letter-spacing: -0.05em; overflow-wrap: break-word; }
+.pe-title span { display: block; }
+.pe-price { display: inline-block; min-width: 2.35em; padding: 0.02em 0.12em 0.06em; border-radius: 0.14em; background: var(--pe-white); color: var(--pe-green); font-style: normal; font-weight: 600; font-variant-numeric: tabular-nums; text-align: center; }
+.pe-lede { margin-top: 24px; font-size: 1.3125rem; font-weight: 500; }
+
+.pe-bar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 0 var(--pe-side); background: var(--pe-white); }
+.pe-cell { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; padding: 24px 28px 28px; }
+.pe-cell:first-child { padding-left: 0; }
+.pe-cell:last-child { padding-right: 0; }
+.pe-cell + .pe-cell { border-left: 1px solid var(--pe-line); }
+.pe-cell :is(output, h2) { font-size: 1.375rem; font-weight: 600; letter-spacing: -0.025em; }
+.pe-cell label { display: grid; gap: 12px; }
+.pe-cell input[type="range"] { width: 100%; height: 44px; margin: 0; background: transparent; appearance: none; cursor: pointer; }
+.pe-cell input::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: var(--pe-ink); }
+.pe-cell input::-moz-range-track { height: 6px; border-radius: 3px; background: var(--pe-ink); }
+.pe-cell input::-webkit-slider-thumb { width: 36px; height: 36px; margin-top: -16px; border: 5px solid var(--pe-white); border-radius: 50%; outline: 8px solid var(--pe-green); outline-offset: -5px; background: var(--pe-white); appearance: none; }
+.pe-cell input::-moz-range-thumb { width: 26px; height: 26px; border: 8px solid var(--pe-green); border-radius: 50%; background: var(--pe-white); }
+.pe-often { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 0 20px; }
+.pe-pick { position: relative; }
+.pe-pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.pe-pick span { display: grid; align-items: center; min-height: 44px; color: var(--pe-soft); font-weight: 600; white-space: nowrap; }
+.pe-pick input:hover + span { color: var(--pe-ink); }
+.pe-pick input:checked + span { color: var(--pe-ink); box-shadow: inset 0 -3px 0 var(--pe-green); }
+.pe-pick input:focus-visible + span { outline: 3px solid var(--pe-ink); outline-offset: 3px; }
+.pe-go { min-height: 56px; padding: 0 20px; border: 0; border-radius: 12px; background: var(--pe-green); color: var(--pe-white); font: 600 1.1875rem/1 var(--pe-font); white-space: nowrap; cursor: pointer; }
+.pe-go:hover { background: var(--pe-deep); }
+.pe-go:active { transform: translateY(1px); }
+.pe-long { font-size: 1.0625rem; font-weight: 500; }
+.pe-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; padding: 12px var(--pe-side) 16px; border-top: 1px solid var(--pe-line); background: var(--pe-white); color: var(--pe-soft); font-size: 0.9375rem; }
+.pe-foot a { color: inherit; }
+.pe-foot [role="status"] { color: var(--pe-ink); font-weight: 600; }
+.pe-hear { position: absolute; top: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.pe:not([data-js]) .pe-cell input[type="range"] { display: none; }
+
+@media (max-width: 1099px) {
+  .pe-bar { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .pe-cell, .pe-cell:first-child, .pe-cell:last-child { padding: 20px 24px; }
+  .pe-cell:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .pe-cell:nth-child(even) { padding-right: 0; }
+  .pe-cell:nth-child(n + 3) { border-top: 1px solid var(--pe-line); }
+}
+@media (max-width: 599px) {
+  .pe { --pe-side: 20px; padding-top: 12px; }
+  .pe-title { font-size: clamp(2.75rem, 14vw, 5.5rem); }
+  .pe-room::after { background: oklch(from var(--pe-bg) l c h / 0.78); }
+  .pe-lede { margin-top: 16px; font-size: 1.125rem; }
+  .pe-bar { grid-template-columns: minmax(0, 1fr); }
+  .pe-cell, .pe-cell:first-child, .pe-cell:last-child { padding: 16px 0; border: 0; }
+  .pe-cell:last-child { order: -1; }
+  .pe-cell:not(:last-child) { border-top: 1px solid var(--pe-line); }
+  .pe-cell + .pe-cell { border-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pe-go:active { transform: none; }
+}
+=== html
+<section class="pe" aria-labelledby="pe-title">
+  <div class="pe-room">{{img:x08-home:0:2200}}</div>
+  <div class="pe-top">
+    <a class="pe-brand" href="#">Fresh Lane</a>
+    <a class="pe-link" href="#">What we clean</a>
+  </div>
+  <div class="pe-say">
+    <h1 class="pe-title" id="pe-title"><span>Your home,</span> <span>clean for <b class="pe-price" data-price>$112</b></span></h1>
+    <p class="pe-lede">Set the size of your home. The price above is the price you pay.</p>
+  </div>
+  <form data-form>
+    <div class="pe-bar">
+      <div class="pe-cell"><label><output data-beds>2 bedrooms</output><input type="range" min="1" max="6" value="2" aria-label="Bedrooms" data-bed></label></div>
+      <div class="pe-cell"><label><output data-baths>1 bathroom</output><input type="range" min="1" max="4" value="1" aria-label="Bathrooms" data-bath></label></div>
+      <div class="pe-cell">
+        <h2 id="pe-how">How often?</h2>
+        <div class="pe-often" role="radiogroup" aria-labelledby="pe-how">
+          <label class="pe-pick"><input type="radio" name="pe-often" value="once" checked><span>Once</span></label>
+          <label class="pe-pick"><input type="radio" name="pe-often" value="monthly"><span>Monthly</span></label>
+          <label class="pe-pick"><input type="radio" name="pe-often" value="weekly"><span>Weekly</span></label>
+        </div>
+      </div>
+      <div class="pe-cell"><p class="pe-long" data-long>3.5 hours at $32 an hour</p><button class="pe-go" type="submit" data-primary>Book this clean</button></div>
+    </div>
+    <div class="pe-foot"><p>Sample prices in US dollars. {{credit:x08-home:0}}</p><p role="status" data-say></p></div>
+    <p class="pe-hear" role="status" data-hear></p>
+  </form>
+</section>
+=== js
+// Edit these to change the sample. Hours are for one visit.
+const RATE = 32, HOURS = { base: 1.5, bed: 0.5, bath: 1 };
+const OFTEN = { once: 0, monthly: 0.1, weekly: 0.2 };
+const bed = $('[data-bed]'), bath = $('[data-bath]'), out = $('[data-price]'), say = $('[data-say]');
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const many = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+let shown = 112, timer, frame;
+
+const state = () => {
+  const beds = Number(bed.value), baths = Number(bath.value), often = $('[name="pe-often"]:checked').value;
+  const hours = HOURS.base + beds * HOURS.bed + baths * HOURS.bath;
+  return { beds, baths, often, hours, price: Math.round(hours * RATE * (1 - OFTEN[often])) };
+};
+function count(to) {
+  cancelAnimationFrame(frame);
+  const from = shown, start = performance.now();
+  const step = (now) => {
+    const t = still.matches ? 1 : Math.min(1, (now - start) / 320);
+    shown = Math.round(from + (to - from) * (1 - (1 - t) ** 3));
+    out.textContent = `$${shown}`;
+    if (t < 1) frame = requestAnimationFrame(step);
+  };
+  step(still.matches ? start + 320 : start);
+}
+function update() {
+  const s = state(), off = OFTEN[s.often] * 100;
+  const beds = many(s.beds, 'bedroom'), baths = many(s.baths, 'bathroom');
+  $('[data-beds]').textContent = beds;
+  $('[data-baths]').textContent = baths;
+  bed.setAttribute('aria-valuetext', beds);
+  bath.setAttribute('aria-valuetext', baths);
+  $('[data-long]').textContent = `${s.hours} hours at $${RATE} an hour${off ? `, ${off}% off` : ''}`;
+  count(s.price);
+  clearTimeout(timer);
+  say.textContent = '';
+  timer = setTimeout(() => { $('[data-hear]').textContent = `$${s.price}${s.often === 'once' ? '' : ' each visit'}`; }, 600);
+}
+
+$('[data-form]').addEventListener('input', update);
+$('[data-form]').addEventListener('submit', (e) => {
+  e.preventDefault();
+  clearTimeout(timer);
+  const s = state();
+  say.textContent = `${many(s.beds, 'bedroom')}, ${many(s.baths, 'bathroom')}, ${s.often}, $${s.price}. Demo: nothing was booked.`;
+});
+update();

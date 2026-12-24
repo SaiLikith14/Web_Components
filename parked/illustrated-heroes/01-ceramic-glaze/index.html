@@ -1,0 +1,1262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ceramic Glaze hero for Ember &amp; Slip</title>
+<meta name="description" content="A pottery studio hero: brush glaze onto a tall clay vase, choose from six fired test tiles, and save the finish as a picture.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Fraunces:opsz,wght,SOFT@9..144,300..700,0..100&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · hero · custom · component scope · signature: a ray-marched clay vase you glaze with a brush, where the glaze runs, beads at its edge and pools darker in the throwing rings */
+/* Hallmark · pre-emit critique: P5 H4 E5 S5 R4 V5 · weakest: H, the tiles could read as props; each carries its glaze name on the stone and the chosen one slides forward */
+:root {
+  --cg-room: oklch(23% 0.012 60);
+  --cg-room-lit: oklch(42% 0.018 62);
+  --cg-cream: oklch(94% 0.022 80);
+  --cg-muted: oklch(80% 0.022 75);
+  --cg-line: oklch(94% 0.022 80 / 0.38);
+  --cg-ember: oklch(74% 0.13 52);
+  --cg-ember-lit: oklch(80% 0.12 58);
+  --cg-ember-ink: oklch(21% 0.03 45);
+  --cg-stone: oklch(38% 0.01 60);
+  --cg-stone-lit: oklch(55% 0.012 65);
+  --cg-clay: oklch(58% 0.11 44);
+  --cg-clay-lit: oklch(72% 0.1 52);
+  --cg-clay-shade: oklch(31% 0.07 38);
+  --cg-glaze: oklch(70% 0.055 170);
+  --cg-shadow: oklch(12% 0.01 50 / 0.6);
+  --cg-font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --cg-font: "Figtree", "Segoe UI", system-ui, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; background: var(--cg-room); }
+
+.cg {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  min-height: 100svh;
+  overflow: clip;
+  background: radial-gradient(ellipse 70% 80% at 66% 40%, var(--cg-room-lit), var(--cg-room) 78%);
+  color: var(--cg-cream);
+  font: 400 1rem/1.5 var(--cg-font);
+  -webkit-font-smoothing: antialiased;
+}
+.cg *, .cg *::before, .cg *::after { box-sizing: border-box; }
+.cg :where(h1, p) { margin: 0; }
+.cg :where(h1) { text-wrap: balance; }
+.cg [hidden] { display: none; }
+.cg :focus-visible { outline: 2px solid var(--cg-cream); outline-offset: 4px; }
+
+.cg-canvas { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; opacity: 0; transition: opacity 500ms ease-out; }
+.cg[data-lit] .cg-canvas { opacity: 1; }
+
+.cg-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px 0;
+}
+.cg-brand { display: inline-flex; align-items: center; gap: 12px; font: 500 1.25rem/1 var(--cg-font-display); white-space: nowrap; }
+.cg-brand svg { width: 28px; height: 32px; color: var(--cg-ember); }
+
+.cg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 24px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--cg-cream);
+  font: 600 1rem/1 var(--cg-font);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.cg-btn svg { width: 20px; height: 20px; flex: none; }
+.cg-btn--main { background: var(--cg-ember); color: var(--cg-ember-ink); box-shadow: inset 0 1px 0 var(--cg-ember-lit), 0 8px 20px -8px var(--cg-shadow); }
+.cg-btn--main:hover { background: var(--cg-ember-lit); }
+.cg-btn--line { border-color: var(--cg-line); }
+.cg-btn--line:hover { border-color: var(--cg-cream); }
+.cg-btn--quiet { padding: 0 8px; font-weight: 500; }
+.cg-btn--quiet:hover { text-decoration: underline; text-underline-offset: 6px; }
+.cg-btn:active { transform: translateY(1px); }
+.cg-btn:disabled { border-color: transparent; color: var(--cg-muted); cursor: not-allowed; }
+
+.cg-copy { position: relative; padding: 16px 20px 0; pointer-events: none; }
+.cg-title {
+  max-width: 100%;
+  font: 400 clamp(2.5rem, 14.2vw, 5rem)/0.92 var(--cg-font-display);
+  font-variation-settings: "SOFT" 60;
+  letter-spacing: -0.035em;
+}
+.cg-title span { display: inline-block; }
+.cg-lede { max-width: 32ch; margin-top: 12px; color: var(--cg-cream); font-size: 1rem; text-wrap: balance; }
+.cg-acts { display: flex; flex-wrap: wrap; gap: 12px; }
+.cg-acts > * { pointer-events: auto; }
+
+.cg-stage { position: relative; min-height: 496px; }
+.cg-vase {
+  position: absolute;
+  z-index: 1;
+  border-radius: 40% 40% 24px 24px;
+  touch-action: pan-y;
+  cursor: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.cg-vase:focus-visible { outline-offset: -2px; }
+.cg:not([data-lit]) .cg-vase, .cg:not([data-lit]) .cg-tiles { display: none; }
+.cg-tiles { position: absolute; inset: 0; z-index: 2; margin: 0; padding: 0; border: 0; pointer-events: none; }
+.cg-tile {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--cg-cream);
+  font: 500 0.875rem/1 var(--cg-font);
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+.cg-tile span { position: absolute; top: calc(100% + 14px); left: 50%; transform: translateX(-50%); padding: 4px 0; border-bottom: 2px solid transparent; white-space: nowrap; text-shadow: 0 1px 3px var(--cg-room); }
+.cg-tile:hover span { border-color: var(--cg-line); }
+.cg-tile[aria-pressed="true"] span { border-color: var(--cg-ember); font-weight: 600; }
+
+/* The brush that stands in for the pointer */
+.cg-brush {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 0;
+  width: 150px;
+  height: 150px;
+  margin: -8px 0 0 -8px;
+  opacity: 0;
+  pointer-events: none;
+  filter: drop-shadow(-6px 10px 6px var(--cg-shadow));
+}
+.cg-brush.is-on { opacity: 1; }
+.cg-brush .b-wood0 { stop-color: var(--cg-clay-shade); }
+.cg-brush .b-wood1 { stop-color: var(--cg-clay); }
+.cg-brush .b-wood2 { stop-color: var(--cg-clay-lit); }
+.cg-brush .b-hi, .cg-brush .b-hair { stop-color: var(--cg-cream); }
+.cg-brush .b-steel0 { stop-color: var(--cg-stone); }
+.cg-brush .b-steel1 { stop-color: var(--cg-muted); }
+.cg-brush .tip { fill: var(--cg-glaze); }
+.cg-brush .tip-lit { fill: var(--cg-cream); opacity: 0.45; }
+.cg-brush .eye { fill: var(--cg-room); }
+.cg-brush .strand { stroke: var(--cg-clay-shade); stroke-width: 0.7; opacity: 0.45; fill: none; }
+
+.cg-hint {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--cg-cream);
+  font-size: 0.9375rem;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity 400ms ease-out;
+}
+.cg-hint svg { width: 44px; height: 22px; color: var(--cg-ember); }
+.cg-hint.is-done { opacity: 0; }
+.cg:not([data-lit]) .cg-hint { display: none; }
+
+/* Drawn stand-in for browsers without scripting or WebGL 2 */
+.cg-still { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cg[data-js]:not([data-flat]) .cg-still { display: none; }
+.cg-still .s-clay { stop-color: var(--cg-clay); }
+.cg-still .s-lit { stop-color: var(--cg-clay-lit); }
+.cg-still .s-shade { stop-color: var(--cg-clay-shade); }
+.cg-still .s-stone { stop-color: var(--cg-stone); }
+.cg-still .s-stonelit { stop-color: var(--cg-stone-lit); }
+.cg-still .s-dark { stop-color: var(--cg-room); }
+.cg-still .glaze { fill: var(--cg-glaze); mix-blend-mode: multiply; }
+.cg-still .spec { fill: var(--cg-cream); opacity: 0.7; }
+.cg-still .cast { fill: var(--cg-shadow); }
+
+.cg-foot { position: relative; z-index: 2; padding: 8px 20px 24px; }
+.cg-foot .cg-acts { justify-content: center; }
+.cg-now { margin-bottom: 8px; text-align: center; font-weight: 500; }
+.cg:not([data-js]) .cg-acts, .cg:not([data-js]) .cg-top .cg-btn, .cg:not([data-js]) .cg-now { display: none; }
+.cg-sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 899px) {
+  .cg-tile span { display: none; }
+  .cg-foot .cg-acts { gap: 8px; }
+  .cg-foot .cg-btn { padding: 0 16px; font-size: 0.9375rem; }
+  .cg-foot .cg-btn svg { display: none; }
+  .cg-hint { top: 8px; right: 16px; left: auto; }
+}
+@media (max-width: 359px) {
+  .cg-foot .cg-btn { flex: 1 1 100%; }
+}
+
+@media (min-width: 900px) {
+  .cg {
+    grid-template-columns: minmax(0, 39fr) minmax(0, 61fr);
+    grid-template-rows: auto minmax(0, 1fr) auto auto minmax(0, 1fr);
+    column-gap: 0;
+    min-height: max(620px, 100svh);
+    padding-inline: max(40px, calc((100% - 1440px) / 2));
+  }
+  .cg-top { grid-column: 1 / -1; grid-row: 1; z-index: 3; padding: 28px 0 0; }
+  .cg-copy { grid-column: 1; grid-row: 3; z-index: 2; padding: 0; }
+  .cg-title { font-size: clamp(4.25rem, 8vw, 7.5rem); }
+  .cg-title span { display: block; }
+  .cg-lede { margin-top: 24px; font-size: 1.125rem; }
+  .cg-foot { grid-column: 1; grid-row: 4; padding: 32px 0 0; }
+  .cg-foot .cg-acts { justify-content: flex-start; }
+  .cg-now { display: none; }
+  .cg-stage { grid-column: 2; grid-row: 1 / -1; min-height: 0; }
+}
+@media (min-width: 900px) and (max-width: 1199px) {
+  .cg-acts { flex-direction: column; align-items: flex-start; }
+  .cg-hint { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cg-hint, .cg-canvas { transition: none; }
+  .cg-btn:active { transform: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="cg" aria-labelledby="cg-title">
+    <canvas class="cg-canvas" role="img" aria-label="A tall clay vase on a round stone plinth in a dim studio, lit from the upper left, with six glazed test tiles standing in front of it."></canvas>
+
+    <div class="cg-top">
+      <span class="cg-brand">
+        <svg viewBox="0 0 28 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2h10M10.500 2c0 5-7 7.500-7 15.500C3.500 25 8 30 14 30s10.500-5 10.500-12.500C24.500 9.500 17.500 7 17.500 2M4 15.500c3.500 3 6 .5 9 2.500s6 1.500 11-1.500"/></svg>
+        Ember &amp; Slip
+      </span>
+      <button class="cg-btn cg-btn--quiet" type="button" data-cg-bare>
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.500A7 7 0 1 1 3 11M4 3.500v4h4"/></svg>
+        Back to bare clay
+      </button>
+    </div>
+
+    <div class="cg-copy">
+      <h1 class="cg-title" id="cg-title"><span>Fired</span> <span>by hand.</span></h1>
+      <p class="cg-lede">Pick a glaze from the test tiles, then brush it on. Every ring will hold it differently.</p>
+    </div>
+
+    <div class="cg-stage">
+      <svg class="cg-still" viewBox="0 0 600 620" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="cg-s1"><stop offset="0" class="s-clay"/><stop offset=".28" class="s-lit"/><stop offset=".6" class="s-clay"/><stop offset="1" class="s-shade"/></linearGradient>
+          <linearGradient id="cg-s2"><stop offset="0" class="s-stone"/><stop offset=".3" class="s-stonelit"/><stop offset="1" class="s-dark"/></linearGradient>
+        </defs>
+        <path d="M40 520v100h520V520z" fill="url(#cg-s2)"/>
+        <ellipse cx="300" cy="520" rx="260" ry="58" fill="url(#cg-s2)"/>
+        <ellipse class="cast" cx="350" cy="516" rx="140" ry="24"/>
+        <path id="cg-body" d="M256 40c-4 42 6 58-22 84-40 36-62 74-62 142 0 92 44 166 64 246q64 20 128 0c20-80 64-154 64-246 0-68-22-106-62-142-28-26-18-42-22-84q-44-12-88 0z" fill="url(#cg-s1)"/>
+        <path class="glaze" d="M256 40c-4 42 6 58-22 84-40 36-62 74-62 142 0 30 4 58 12 84 8 22 14 4 24 14 12 14 10 46 20 46s8-36 22-34 12 26 24 24 10-34 26-30 12 48 24 46 8-44 22-46 16 14 26 8c12-40 26-76 26-112 0-68-22-106-62-142-28-26-18-42-22-84q-44-12-88 0z"/>
+        <path class="spec" d="M222 186c-22 28-24 70-20 104 6-6 10-68 34-108 4-8-8-4-14 4z"/>
+      </svg>
+      <fieldset class="cg-tiles" data-cg-tiles><legend class="cg-sr">Choose a glaze</legend></fieldset>
+      <div class="cg-vase" data-cg-vase tabindex="0" role="application" aria-label="Vase to glaze. Arrow keys move the brush. Hold Space to brush glaze on."></div>
+      <p class="cg-hint" data-cg-hint>
+        <svg viewBox="0 0 44 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M42 6C30 20 16 18 4 11M4 11l7-3M4 11l4 6"/></svg>
+        Brush across the vase
+      </p>
+      <svg class="cg-brush" data-cg-brush viewBox="0 0 150 150" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="cg-b1" gradientUnits="userSpaceOnUse" x1="62" y1="92" x2="92" y2="62"><stop offset="0" class="b-wood0"/><stop offset=".3" class="b-wood1"/><stop offset=".62" class="b-wood2"/><stop offset=".72" class="b-hi"/><stop offset=".82" class="b-wood2"/><stop offset="1" class="b-wood0"/></linearGradient>
+          <linearGradient id="cg-b2" gradientUnits="userSpaceOnUse" x1="33" y1="53" x2="61" y2="29"><stop offset="0" class="b-steel0"/><stop offset=".25" class="b-steel1"/><stop offset=".55" class="b-steel0"/><stop offset=".74" class="b-hi"/><stop offset="1" class="b-steel0"/></linearGradient>
+          <linearGradient id="cg-b3" gradientUnits="userSpaceOnUse" x1="20" y1="34" x2="40" y2="14"><stop offset="0" class="b-wood0"/><stop offset=".45" class="b-hair"/><stop offset="1" class="b-wood2"/></linearGradient>
+        </defs>
+        <path d="M30 48Q24 28 7 12L18 5Q40 16 57 25z" fill="url(#cg-b3)"/>
+        <path class="strand" d="M32 45Q24 27 9 11M35 42Q26 25 11 10M38 40Q28 23 13 9M41 37Q30 21 15 8M44 35Q33 19 17 7M47 32Q35 17 18 7M50 30Q37 15 19 6M53 27Q40 14 20 6"/>
+        <path class="tip" d="M23 32l-3-3 1 5-5-6 0 4Q11 21 4 14Q0 8 6 4Q13 1 20 5Q31 9 38 16l-4 0 4 4-6-2 2 5-5-3 1 5z"/>
+        <path class="tip-lit" d="M8 8q8-2 22 6-12-2-22-6z"/>
+        <path d="M28 49 57 24 68 36 41 60z" fill="url(#cg-b2)"/>
+        <path class="strand" d="M32 53 61 28M36 57 65 32"/>
+        <path d="M41 59 67 36Q80 42 94 60 116 88 141 121 150 134 141 141T120 141Q88 114 62 92 45 76 41 59z" fill="url(#cg-b1)"/>
+        <path class="strand" d="M60 74Q92 106 126 136M70 62Q98 92 134 130M78 58Q104 88 138 124"/>
+        <ellipse class="eye" cx="133" cy="132" rx="3.500" ry="3"/>
+      </svg>
+    </div>
+
+    <div class="cg-foot">
+      <p class="cg-now" data-cg-now>Celadon</p>
+      <div class="cg-acts">
+        <button class="cg-btn cg-btn--main" type="button" data-primary data-cg-coat>Coat the whole piece</button>
+        <button class="cg-btn cg-btn--line" type="button" data-cg-save>
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v9M6.500 8.500 10 12l3.500-3.500M3.500 13v3.500h13V13"/></svg>
+          Save this finish
+        </button>
+      </div>
+    </div>
+    <p class="cg-sr" role="status" aria-live="polite" data-cg-live></p>
+  </section>
+</main>
+
+<script>
+(() => {
+  'use strict';
+  /* Shading ramps for the WebGL scene, linear RGB.
+     Each glaze: thin = where it breaks over a ridge, body = one coat, deep = where it pools. */
+  const ART = {
+    clay: [0.37, 0.112, 0.056],
+    stone: [0.118, 0.106, 0.096],
+    wall: [0.17, 0.143, 0.12],
+    glazes: [
+      { name: 'Celadon', css: 'oklch(70% 0.055 170)', thin: [0.40, 0.30, 0.18], body: [0.15, 0.245, 0.185], deep: [0.022, 0.092, 0.076], gloss: 0.96, fleck: 0.12, craze: 0.55 },
+      { name: 'Iron black', css: 'oklch(27% 0.02 45)', thin: [0.23, 0.062, 0.02], body: [0.017, 0.012, 0.011], deep: [0.004, 0.004, 0.006], gloss: 1, fleck: 0.1, craze: 0 },
+      { name: 'Cobalt', css: 'oklch(40% 0.11 264)', thin: [0.17, 0.16, 0.2], body: [0.02, 0.048, 0.175], deep: [0.004, 0.009, 0.052], gloss: 0.95, fleck: 0.3, craze: 0 },
+      { name: 'Oxblood', css: 'oklch(40% 0.14 25)', thin: [0.44, 0.25, 0.16], body: [0.112, 0.0095, 0.009], deep: [0.03, 0.002, 0.004], gloss: 1, fleck: 0.15, craze: 0.15 },
+      { name: 'Ash white', css: 'oklch(88% 0.025 85)', thin: [0.5, 0.29, 0.17], body: [0.66, 0.6, 0.5], deep: [0.46, 0.47, 0.38], gloss: 0.55, fleck: 0.9, craze: 0.1 },
+      { name: 'Honey', css: 'oklch(66% 0.13 70)', thin: [0.5, 0.25, 0.08], body: [0.42, 0.16, 0.02], deep: [0.11, 0.028, 0.004], gloss: 1, fleck: 0.2, craze: 0.2 },
+    ],
+  };
+
+  const root = document.querySelector('.cg');
+  if (!root) return;
+  root.setAttribute('data-js', '');
+  const $ = (s) => root.querySelector(s);
+  const canvas = $('.cg-canvas');
+  const stage = $('.cg-stage');
+  const pad = $('[data-cg-vase]');
+  const brush = $('[data-cg-brush]');
+  const hint = $('[data-cg-hint]');
+  const live = $('[data-cg-live]');
+  const now = $('[data-cg-now]');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+  const N = ART.glazes.length;
+  let chosen = 0;
+
+  /* ---------- Vase profile: a Catmull-Rom curve through thrown points ---------- */
+  const H = 2.92;
+  const KEYS = [[0, 0.4], [0.05, 0.42], [0.12, 0.405], [0.45, 0.5], [0.9, 0.635], [1.35, 0.745], [1.7, 0.775], [1.98, 0.715], [2.18, 0.57], [2.33, 0.395], [2.46, 0.285], [2.62, 0.25], [2.78, 0.272], [2.88, 0.335], [2.92, 0.355]];
+  const radiusAt = (y) => {
+    let i = 0;
+    while (i < KEYS.length - 2 && y > KEYS[i + 1][0]) i++;
+    const p1 = KEYS[i], p2 = KEYS[i + 1], p0 = KEYS[i - 1] || p1, p3 = KEYS[i + 2] || p2;
+    const h = p2[0] - p1[0], t = clamp((y - p1[0]) / h);
+    const m1 = ((p2[1] - p0[1]) / (p2[0] - p0[0])) * h, m2 = ((p3[1] - p1[1]) / (p3[0] - p1[0])) * h;
+    const t2 = t * t, t3 = t2 * t;
+    return (2 * t3 - 3 * t2 + 1) * p1[1] + (t3 - 2 * t2 + t) * m1 + (-2 * t3 + 3 * t2) * p2[1] + (t3 - t2) * m2;
+  };
+  // Throwing rings: a shallow spiral. The same formula lives in the shader.
+  const ring = (y, a) => {
+    const s = y + a * 0.0145;
+    const ph = s * 54 + 1.5 * Math.sin(s * 3.1) + 0.8 * Math.sin(s * 8.3 + 1);
+    return (Math.sin(ph) + 0.3 * Math.sin(2 * ph + 0.8)) / 1.2 * (0.72 + 0.28 * Math.sin(s * 5.3 + 2));
+  };
+
+  /* ---------- Glaze sheet: thickness of each glaze over angle and height ---------- */
+  const GW = 288, GH = 360, SPAN = 1.8;
+  const layers = Array.from({ length: N }, () => new Float32Array(GW * GH));
+  const total = new Float32Array(GW * GH);
+  const wet = new Float32Array(GW * GH);
+  const noise1 = (seed) => {
+    const f = [], p = [];
+    let s = seed;
+    const r = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+    for (let i = 0; i < 7; i++) { f.push(2 + i * 2.7 + r() * 2); p.push(r() * 6.28); }
+    return (x) => { let v = 0; for (let i = 0; i < 7; i++) v += Math.sin(x * f[i] + p[i]) / (1 + i * 0.35); return v / 3.2; };
+  };
+  const colNoise = noise1(911), colNoise2 = noise1(4177), rowNoise = noise1(77);
+  const runs = new Float32Array(GW);
+  const valley = new Float32Array(GW * GH);
+  for (let i = 0; i < GW; i++) {
+    const a = (i / (GW - 1) * 2 - 1) * SPAN;
+    runs[i] = 0.25 + 1.5 * Math.pow(clamp(colNoise(a * 2.6) * 0.5 + 0.5), 2.2);
+    for (let j = 0; j < GH; j++) valley[j * GW + i] = -ring(j / (GH - 1) * H, a);
+  }
+  const DRIPS = [[-1.32, 0.1, 0.24], [-0.98, 0.085, 0.42], [-0.62, 0.1, 0.16], [-0.32, 0.075, 0.56], [-0.02, 0.09, 0.22], [0.3, 0.08, 0.38], [0.58, 0.085, 0.13], [0.86, 0.075, 0.5], [1.18, 0.09, 0.2], [1.46, 0.08, 0.34]];
+  const dipLine = (a) => {
+    let y = 1.12 + 0.06 * colNoise2(a * 1.4), d = 0;
+    for (const [c, w, len] of DRIPS) {
+      const u = Math.abs(a - c) / w;
+      d = Math.max(d, len * Math.sqrt(Math.max(0, 1 - Math.pow(u, 2.6))), 0.42 * len * Math.exp(-u * u * 0.55));
+    }
+    return y - d;
+  };
+  const footLine = (a) => 0.13 + 0.018 * colNoise(a * 1.7);
+  const coatDepth = (a, y) => 0.8 + 0.13 * colNoise(a * 1.1 + y * 0.9) + 0.09 * rowNoise(y * 1.7 + a) - 0.32 * smooth(2.7, 2.9, y);
+
+  const setCell = (k, id, t) => {
+    for (let n = 0; n < N; n++) layers[n][k] = n === id ? t : 0;
+    total[k] = t;
+  };
+  const dip = (id) => {
+    for (let i = 0; i < GW; i++) {
+      const a = (i / (GW - 1) * 2 - 1) * SPAN, edge = dipLine(a);
+      for (let j = 0; j < GH; j++) {
+        const y = j / (GH - 1) * H, k = j * GW + i;
+        const in_ = smooth(-0.004, 0.022, y - edge);
+        const bead = 0.6 * Math.exp(-Math.pow((y - edge - 0.045) / 0.05, 2));
+        setCell(k, id, in_ * (coatDepth(a, y) + bead + 0.05 * valley[k]));
+        wet[k] = 0;
+      }
+    }
+  };
+  const strip = () => { layers.forEach((l) => l.fill(0)); total.fill(0); wet.fill(0); };
+
+  // One brush touch at angle a, height y. (dx, dy) is the stroke direction, used for bristle streaks.
+  const daub = (a, y, dx, dy, load) => {
+    const r = Math.max(0.25, radiusAt(y)), R = 0.165;
+    const len = Math.hypot(dx, dy) || 1, nx = -dy / len, ny = dx / len;
+    const i0 = Math.max(0, Math.floor(((a - R / r) / SPAN + 1) / 2 * (GW - 1))), i1 = Math.min(GW - 1, Math.ceil(((a + R / r) / SPAN + 1) / 2 * (GW - 1)));
+    const j0 = Math.max(0, Math.floor((y - R) / H * (GH - 1))), j1 = Math.min(GH - 1, Math.ceil((y + R) / H * (GH - 1)));
+    const L = layers[chosen];
+    for (let j = j0; j <= j1; j++) {
+      const yy = j / (GH - 1) * H - y;
+      if (j / (GH - 1) * H < 0.1) continue;
+      for (let i = i0; i <= i1; i++) {
+        const xx = ((i / (GW - 1) * 2 - 1) * SPAN - a) * r;
+        const d = Math.hypot(xx, yy) / R;
+        if (d >= 1) continue;
+        const k = j * GW + i;
+        const side = xx * nx + yy * ny;
+        const hair = 0.72 + 0.28 * Math.sin(side * 150 + 2 * Math.sin(side * 47)) - 0.25 * smooth(0.6, 1, d);
+        const add = load * smooth(1, 0.45, d) * hair;
+        const room = clamp((1.35 - L[k]) / 0.7);
+        L[k] += add * room;
+        // A fresh coat covers what is under it.
+        let t = 0;
+        for (let n = 0; n < N; n++) { if (n !== chosen) layers[n][k] *= 1 - 0.5 * add; t += layers[n][k]; }
+        total[k] = t;
+        wet[k] = 1;
+      }
+    }
+  };
+
+  // Wet glaze levels out sideways and creeps down. Rings hold more before they let go.
+  const flow = () => {
+    let moving = false;
+    for (let j = 0; j < GH; j++) {
+      for (let i = 0; i < GW; i++) {
+        const k = j * GW + i, w = wet[k];
+        if (w < 0.02) continue;
+        wet[k] = w * 0.986;
+        moving = true;
+        const T = total[k];
+        if (T < 0.02) continue;
+        if (i > 0 && i < GW - 1) {
+          const lv = 0.09 * w;
+          for (let n = 0; n < N; n++) { const L = layers[n]; L[k] += lv * (L[k - 1] + L[k + 1] + (j > 13 ? L[k - GW] : L[k]) + (j < GH - 1 ? L[k + GW] : L[k]) - 4 * L[k]); }
+        }
+        const hold = 0.72 + 0.16 * valley[k];
+        if (j > 13 && T > hold) {
+          const f = clamp(Math.pow(T - hold, 1.1) * runs[i] * w * 1.5, 0, 0.24);
+          const b = k - GW;
+          for (let n = 0; n < N; n++) { const L = layers[n], m = L[k] * f; if (m) { L[k] -= m; L[b] += m; } }
+          total[b] += T * f;
+          if (wet[b] < w) wet[b] = w;
+        }
+        let t = 0;
+        for (let n = 0; n < N; n++) t += layers[n][k];
+        total[k] = t;
+      }
+    }
+    return moving;
+  };
+
+  /* ---------- WebGL ---------- */
+  const gl = canvas.getContext('webgl2', { antialias: false, alpha: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
+  const tiles = ART.glazes.map((g, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'cg-tile';
+    b.setAttribute('aria-pressed', String(i === 0));
+    b.innerHTML = '<span></span>';
+    b.firstChild.textContent = g.name;
+    b.setAttribute('aria-label', g.name + ' glaze');
+    b.addEventListener('click', () => choose(i));
+    $('[data-cg-tiles]').append(b);
+    return b;
+  });
+
+  const VERT = `#version 300 es
+  void main(){ vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2); gl_Position = vec4(p * 2. - 1., 0., 1.); }`;
+  const HEAD = `#version 300 es
+  precision highp float; precision highp int;
+  uniform vec2 uRes, uC; uniform float uS;
+  uniform float uSlide[6];
+  uniform sampler2D uProf;
+  const float D = 12.;
+  const vec3 RO = vec3(0., 4., 11.692);            // looks down about 13 degrees at (0, 1.3, 0)
+  const vec3 FW = normalize(vec3(0., -2.7, -11.692));
+  const vec3 KEY = vec3(-4.9, 5.2, 3.7);
+  const vec3 RIM = vec3(4.6, 3.6, -3.2);
+  vec3 ray(vec2 px){
+    vec3 r = vec3(1., 0., 0.), u = cross(r, FW);
+    vec2 q = vec2(px.x - uC.x, px.y - uC.y) / uS;
+    return normalize(FW * D + r * q.x + u * q.y);
+  }
+  float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+  float hash3(vec3 p){ p = fract(p * .1031); p += dot(p, p.zyx + 31.32); return fract((p.x + p.y) * p.z); }
+  float vn(vec3 p){ vec3 i = floor(p), f = fract(p); f = f*f*(3.-2.*f);
+    return mix(mix(mix(hash3(i), hash3(i+vec3(1,0,0)), f.x), mix(hash3(i+vec3(0,1,0)), hash3(i+vec3(1,1,0)), f.x), f.y),
+               mix(mix(hash3(i+vec3(0,0,1)), hash3(i+vec3(1,0,1)), f.x), mix(hash3(i+vec3(0,1,1)), hash3(i+vec3(1,1,1)), f.x), f.y), f.z); }
+  float fbm(vec3 p){ float a = .5, s = 0.; for (int i = 0; i < 5; i++){ s += a * vn(p); p = p * 2.03 + 7.1; a *= .5; } return s; }
+  // Exact distance to the thrown profile, baked on the CPU. Slightly out of true, like anything thrown by hand.
+  float vase(vec3 p){
+    p.x += .010 * sin(p.y * 1.7 + .6);
+    float r = length(p.xz);
+    r += .007 * (2. * p.x * p.z / (r * r + 1e-3)) * sin(p.y * 1.9);
+    vec2 q = vec2(r, p.y), c = clamp(q, vec2(0.), vec2(1.15, 3.1));
+    c.y = max(c.y, -.1);
+    float d = texture(uProf, vec2(c.x / 1.2, (c.y + .2) / 3.4)).r;
+    return d + length(q - c) * .8;
+  }
+  float cyl(vec3 p, float r, float h, float rd){ vec2 q = vec2(length(p.xz) - r + rd, abs(p.y) - h + rd); return min(max(q.x, q.y), 0.) + length(max(q, 0.)) - rd; }
+  float cap(vec3 p, vec3 a, vec3 b, float ra, float rb){ vec3 pa = p - a, ba = b - a; float h = clamp(dot(pa, ba) / dot(ba, ba), 0., 1.); return length(pa - ba * h) - mix(ra, rb, h); }
+  // Tile i: position on the arc, then tilted back a little.
+  vec3 tileLocal(vec3 p, int i){
+    float a = (float(i) - 2.5) * .405;
+    p -= vec3(sin(a) * 1.36, .2, cos(a) * 1.36 + uSlide[i] * .17);   // the chosen one is pushed forward
+    float c = cos(a), s = sin(a);
+    p = vec3(c * p.x - s * p.z, p.y, s * p.x + c * p.z);
+    float tc = cos(-.16), ts = sin(-.16);
+    p.yz = vec2(tc * p.y - ts * p.z, ts * p.y + tc * p.z);
+    return p;
+  }
+  float tile(vec3 p){
+    // gently curved slab, cut from a thrown ring
+    p.z += p.x * p.x * .55;
+    vec3 q = abs(p) - vec3(.142, .194, .02);
+    float d = length(max(q, 0.)) + min(max(q.x, max(q.y, q.z)), 0.) - .016;
+    float hole = length(p.xy - vec2(0., .145)) - .021;
+    return max(d, -hole) * .92;
+  }
+  const vec3 BOWL = vec3(1.17, 0., -.34);
+  float bowl(vec3 p){
+    p -= BOWL;
+    float r = length(p.xz);
+    float R = .17 + .13 * smoothstep(-.02, .22, p.y);
+    float d = max(abs(r - R) - .014, max(p.y - .235, -p.y));
+    d = min(d, cyl(p - vec3(0., .02, 0.), .18, .02, .01));
+    return d * .72;
+  }
+  float pool(vec3 p){ p -= BOWL; return cyl(p - vec3(0., .145, 0.), .262, .010, .004); }
+  vec2 brushTool(vec3 p){
+    vec3 a = BOWL + vec3(-.13, .11, .04), b = BOWL + vec3(.62, .82, -.16);
+    vec3 m1 = mix(a, b, .2), m2 = mix(a, b, .27);
+    float hair = cap(p, a, m1, .02, .05), band = cap(p, m1, m2, .052, .045), wood = cap(p, m2, b, .036, .02);
+    float d = min(hair, min(band, wood));
+    return vec2(d, d == hair ? 13. : d == band ? 12. : 11.);
+  }
+  const float PR = 1.78;
+  float plinth(vec3 p){ return cyl(p - vec3(0., -1.5, 0.), PR, 1.5, .035); }
+  float map(vec3 p){
+    float d = min(plinth(p), vase(p));
+    float rr = abs(length(p.xz) - 1.42), box = max(rr - .3, max(p.y - .5, -p.z));
+    if (box < .12) { for (int i = 0; i < 6; i++) d = min(d, tile(tileLocal(p, i))); } else d = min(d, box);
+    float bb = length(p - BOWL - vec3(.2, .3, -.05)) - .75;
+    if (bb < .1) { d = min(d, bowl(p)); d = min(d, pool(p)); d = min(d, brushTool(p).x); } else d = min(d, bb);
+    return d;
+  }
+  float matOf(vec3 p){
+    float d = plinth(p), m = 2., e = vase(p);
+    if (e < d) { d = e; m = 1.; }
+    for (int i = 0; i < 6; i++) { e = tile(tileLocal(p, i)); if (e < d) { d = e; m = 3. + float(i); } }
+    e = bowl(p); if (e < d) { d = e; m = 9.; }
+    e = pool(p); if (e < d) { d = e; m = 10.; }
+    vec2 b = brushTool(p); if (b.x < d) m = b.y;
+    return m;
+  }`;
+
+  // Pass 1, only on resize or when a tile slides: position, normal, soft shadows and occlusion.
+  const BAKE = HEAD + `
+  layout(location = 0) out vec4 o0; layout(location = 1) out vec4 o1;
+  vec3 nrm(vec3 p){ vec2 e = vec2(.0016, -.0016); return normalize(e.xyy * map(p + e.xyy) + e.yyx * map(p + e.yyx) + e.yxy * map(p + e.yxy) + e.xxx * map(p + e.xxx)); }
+  float shadow(vec3 p, vec3 l, float k, float mx){
+    float r = 1., t = .012, ph = 1e9;
+    for (int i = 0; i < 40; i++){ float h = map(p + l * t); if (h < .0006) return 0.; r = min(r, k * h / t); t += clamp(h, .012, .22); if (t > mx) break; }
+    return smoothstep(0., 1., clamp(r, 0., 1.));
+  }
+  void main(){
+    vec3 rd = ray(gl_FragCoord.xy);
+    float t = 8.6, h = 0.; bool hit = false;
+    // nothing lives outside a 1.95 cylinder, so most of the frame exits here
+    float qa = dot(rd.xz, rd.xz), qb = dot(RO.xz, rd.xz), qd = qb * qb - qa * (dot(RO.xz, RO.xz) - 3.8);
+    if (qd < 0.) { o0 = vec4(0.); o1 = vec4(1., 1., 1., 0.); return; }
+    t = max(t, (-qb - sqrt(qd)) / qa);
+    for (int i = 0; i < 130; i++){ vec3 p = RO + rd * t; h = map(p); if (h < .0007) { hit = true; break; } t += h * .95; if (t > 16.) break; }
+    if (!hit) { o0 = vec4(0.); o1 = vec4(1., 1., 1., 0.); return; }
+    vec3 p = RO + rd * t, n = nrm(p), q = p + n * .006;
+    vec3 L = KEY - p, U = normalize(cross(L, vec3(0., 1., 0.))), V = normalize(cross(U, L));
+    float k = 0.;
+    k += shadow(q, normalize(L + U * .55 + V * .5), 11., 6.);
+    k += shadow(q, normalize(L - U * .55 + V * .2), 11., 6.);
+    k += shadow(q, normalize(L + U * .2 - V * .55), 11., 6.);
+    k += shadow(q, normalize(L - U * .25 - V * .15), 11., 6.);
+    float rim = shadow(q, normalize(RIM - p), 9., 5.);
+    // hemisphere occlusion for the contact shadows
+    vec3 T = normalize(cross(n, abs(n.y) < .9 ? vec3(0., 1., 0.) : vec3(1., 0., 0.))), B = cross(n, T);
+    float ao = 0.;
+    for (int i = 0; i < 12; i++){
+      float f = (float(i) + .5) / 12., a = float(i) * 2.399963; float r = sqrt(f);
+      vec3 d = T * cos(a) * r + B * sin(a) * r + n * sqrt(1. - f * .92);
+      float s = .035 + .1 * fract(float(i) * .618), s2 = .3 + .35 * fract(float(i) * .37);
+      ao += clamp(map(q + d * s) / s, 0., 1.) * .5 + clamp(map(q + d * s2) / s2 * 1.1, 0., 1.) * .5;
+    }
+    o0 = vec4(n, t - 11.); o1 = vec4(k * .25, rim, ao / 12., matOf(p));
+  }`;
+
+  // The room behind: plaster, two shelves of waiting pots. Rendered small, then thrown out of focus.
+  const ROOM = HEAD + `
+  out vec4 o; uniform vec3 uWall, uClay;
+  float pot(vec3 p, float s, float k){ p /= s; float y = clamp(p.y, 0., 1.); float r = k < .33 ? .3 + .22 * sin(y * 2.7 + .2) : k < .66 ? .42 - .2 * y * y + .05 * sin(y * 6.) : .24 + .3 * smoothstep(0., .7, y) - .28 * smoothstep(.66, .92, y); vec2 q = vec2(length(p.xz) - r, abs(p.y - .5) - .5); return (min(max(q.x, q.y), 0.) + length(max(q, 0.)) - .015) * s * .7; }
+  vec2 room(vec3 p){
+    float w = p.z + 4.6; vec2 r = vec2(w, 0.);
+    float x0 = p.x - 1.3;
+    for (int s = 0; s < 2; s++){
+      float y = s == 0 ? 2.05 : .1;
+      vec3 q = abs(p - vec3(3.55, y - .06, -4.)) - vec3(4.1, .055, .6);
+      float d = length(max(q, 0.)) + min(max(q.x, max(q.y, q.z)), 0.);
+      if (d < r.x) r = vec2(d, 1.);
+      for (int i = 0; i < 9; i++){
+        float h = hash(vec2(float(i), float(s) + 3.)), h2 = hash(vec2(float(i) + 9., float(s)));
+        if (h2 < .14) continue;
+        vec3 c = vec3(-.15 + float(i) * .86 + h * .2, y, -3.95 + h2 * .2);
+        float e = pot(p - c, .62 + h * .75, h2);
+        if (e < r.x) r = vec2(e, 2. + h);
+      }
+    }
+    return r;
+  }
+  void main(){
+    vec3 rd = ray(gl_FragCoord.xy); float t = 12.; vec2 h = vec2(0.);
+    for (int i = 0; i < 70; i++){ h = room(RO + rd * t); if (h.x < .002) break; t += h.x; if (t > 40.) break; }
+    vec3 p = RO + rd * t; vec2 e = vec2(.004, 0.);
+    vec3 n = normalize(vec3(room(p + e.xyy).x - room(p - e.xyy).x, room(p + e.yxy).x - room(p - e.yxy).x, room(p + e.yyx).x - room(p - e.yyx).x));
+    vec3 l = normalize(vec3(-3.5, 5.5, 3.) - p);
+    float sh = 1.; float s = .05; for (int i = 0; i < 22; i++){ float d = room(p + l * s).x; sh = min(sh, 7. * d / s); s += clamp(d, .04, .3); if (s > 3.) break; }
+    sh = clamp(sh, 0., 1.);
+    float ao = clamp(room(p + n * .25).x / .25, 0., 1.);
+    float mottled = .82 + .36 * fbm(vec3(p.xy * .9, 2.)) ;
+    vec3 a = h.y < .5 ? uWall * mottled : h.y < 1.5 ? vec3(.105, .06, .036) : mix(uClay * .75, vec3(.33, .29, .24), step(.45, h.y - 2.)) * (.7 + .5 * (h.y - 2.));
+    // pool of light on the wall behind the piece, falling away to the left where the words sit
+    float poolL = exp(-dot((p.xy - vec2(.55, 2.35)) * vec2(.30, .34), (p.xy - vec2(.55, 2.35)) * vec2(.30, .34)));
+    float left = smoothstep(-7.5, -1.2, p.x);
+    vec3 c = a * (max(dot(n, l), 0.) * sh * (.10 + .98 * poolL) * vec3(1.1, .98, .84) + ao * .10 * vec3(1., .93, .86));
+    c *= mix(.62, 1., left) * mix(1., .30, smoothstep(2.0, 3.3, p.y)) * mix(1., .6, smoothstep(2.6, 5., p.x));   // barn doors on the light
+    o = vec4(c, 1.);
+  }`;
+  const BLUR = `#version 300 es
+  precision highp float; out vec4 o; uniform sampler2D uT; uniform vec2 uRes; uniform float uR;
+  void main(){ vec2 uv = gl_FragCoord.xy / uRes; vec3 s = vec3(0.); float w = 0.;
+    for (int i = 0; i < 90; i++){ float f = (float(i) + .5) / 90., a = float(i) * 2.399963; vec2 d = vec2(cos(a), sin(a)) * sqrt(f) * uR; vec3 c = texture(uT, uv + d / uRes).rgb; s += c; w += 1.; }
+    o = vec4(s / w, 1.); }`;
+
+  // Pass 2: light everything. This is the only pass that runs while you brush.
+  const LIT = HEAD + `
+  out vec4 o;
+  uniform sampler2D uG0, uG1, uRoom, uGa, uGb;
+  uniform vec3 uThin[6], uBody[6], uDeep[6], uClay, uStone, uBounce; uniform vec3 uTrait[6]; uniform int uSel; uniform float uDip;
+  const float SPAN = 1.8, HH = 2.92;
+  float ringH(float y, float a){ float s = y + a * .0145; float ph = s * 54. + 1.5 * sin(s * 3.1) + .8 * sin(s * 8.3 + 1.); return (sin(ph) + .3 * sin(2. * ph + .8)) / 1.2 * (.72 + .28 * sin(s * 5.3 + 2.)); }
+  float ringA(float y){ return .0068 * (.62 + .38 * sin(y * 2.3 + 1.)) * smoothstep(.1, .25, y) * (1. - .7 * smoothstep(2.6, 2.85, y)); }
+  // What a polished surface sees: a big softbox upper left, a cool strip on the right, a dim room, the stone below.
+  vec3 env(vec3 p, vec3 r, float rough){
+    vec3 c = mix(vec3(.030, .026, .023), vec3(.085, .076, .066), smoothstep(-.3, .9, r.y));
+    vec3 L = normalize(KEY - vec3(0., 1.4, 0.)), U = normalize(cross(vec3(0., 1., 0.), L)), V = cross(L, U);
+    float d = dot(r, L);
+    if (d > 0.) { vec2 q = vec2(dot(r, U), dot(r, V)) / d; float s = .025 + rough * .7; vec2 m = smoothstep(vec2(.34, .50) + s, vec2(.34, .50) - s, abs(q)); float seam = 1. - .35 * smoothstep(.02, .0, abs(q.x)) * (1. - rough); c += vec3(15., 13.9, 12.4) * m.x * m.y * (.72 + .5 * q.y) * seam / (1. + rough * 5.); }
+    vec3 L2 = normalize(vec3(5.2, 1.6, 1.2)); vec3 U2 = normalize(cross(vec3(0., 1., 0.), L2)), V2 = cross(L2, U2); d = dot(r, L2);
+    if (d > 0.) { vec2 q = vec2(dot(r, U2), dot(r, V2)) / d; float s = .03 + rough * .6; vec2 m = smoothstep(vec2(.13, 1.05) + s, vec2(.13, 1.05) - s, abs(q)); c += vec3(1.9, 2.2, 2.6) * m.x * m.y / (1. + rough * 4.); }
+    if (r.y < -.02 && p.y > 0.) { float t = -p.y / r.y; vec3 h = p + r * t; float in_ = smoothstep(PR + .1, PR - .1, length(h.xz)); c = mix(c, uStone * (.55 + .5 * smoothstep(1., -1.4, h.x)) * .9, in_ * smoothstep(-.02, -.12, r.y)); }
+    return c;
+  }
+  vec3 shadeGlaze(int i, float t, vec3 s){
+    vec3 c = mix(uThin[i], uBody[i], smoothstep(.12, .62, t)); c = mix(c, uDeep[i], smoothstep(.78, 1.7, t));
+    float f = vn(s * 62.) * .6 + vn(s * 131.) * .4;
+    c = mix(c, i == 4 ? vec3(.11, .05, .025) : uThin[i], smoothstep(.735, .80, f) * uTrait[i].y);
+    c *= .93 + .14 * vn(s * 17.);
+    return c;
+  }
+  // direct light on a surface
+  vec3 lights(vec3 p, vec3 n, vec4 g, float wrap){
+    vec3 l = KEY - p; float d2 = dot(l, l); l = normalize(l);
+    float nl = clamp((dot(n, l) + wrap) / (1. + wrap), 0., 1.);
+    vec3 r = normalize(RIM - p);
+    vec3 c = vec3(1.0, .905, .78) * 2.55 * nl * mix(g.x, 1., 0.) * (44. / d2);
+    c += vec3(.62, .78, 1.) * .85 * clamp(dot(n, r), 0., 1.) * g.y;
+    c += g.z * (vec3(.17, .148, .127) * (.55 + .45 * n.y) + vec3(.07, .063, .06) * clamp(n.x * .6 + .3, 0., 1.));
+    return c;
+  }
+  // fine crackle: the borders between scattered cells
+  float crackle(vec2 x){
+    vec2 n = floor(x), f = fract(x), mr = vec2(0.); float md = 8.;
+    for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) { vec2 g = vec2(i, j), o_ = vec2(hash(n + g + .3), hash(n + g + 7.7)), r = g + o_ - f; float d = dot(r, r); if (d < md) { md = d; mr = r; } }
+    md = 8.;
+    for (int j = -2; j <= 2; j++) for (int i = -2; i <= 2; i++) { vec2 g = vec2(i, j), o_ = vec2(hash(n + g + .3), hash(n + g + 7.7)), r = g + o_ - f; if (dot(mr - r, mr - r) > 1e-5) md = min(md, dot(.5 * (mr + r), normalize(r - mr))); }
+    return smoothstep(.030, .008, md);
+  }
+  float tileT(vec2 q, float id){
+    float e = -.055 + .02 * sin(q.x * 21. + id * 2.) + .012 * sin(q.x * 47. + id * 5.);
+    float u1 = (q.x - .05 * sin(id * 3.1)) / .024, u2 = (q.x + .085 - .03 * sin(id)) / .02;
+    e -= max(.068 * sqrt(max(0., 1. - u1 * u1)), .03 * exp(-u1 * u1 * .5)) + max(.042 * sqrt(max(0., 1. - u2 * u2)), .02 * exp(-u2 * u2 * .5));
+    float d = q.y - e;
+    return smoothstep(-.002, .014, d) * (.82 + .5 * exp(-pow((d - .018) / .022, 2.)) - .4 * smoothstep(.16, .205, q.y) - .45 * smoothstep(.12, .152, abs(q.x)));
+  }
+  vec3 dry(vec3 p, vec3 base){
+    float g = vn(p * 95.) * .5 + vn(p * 210.) * .5;
+    vec3 c = base * (.80 + .34 * fbm(p * 3.3)) * (.90 + .2 * g);
+    c = mix(c, base * .42, smoothstep(.74, .92, vn(p * 97. + 3. + g)) * .8);
+    c = mix(c, vec3(.62, .42, .29), smoothstep(.78, .93, vn(p * 112. + 21. + g)) * .6);
+    return c;
+  }
+  vec3 tone(vec3 c){ c *= 1.06; c = (c * (2.51 * c + .03)) / (c * (2.43 * c + .59) + .14); return pow(clamp(c, 0., 1.), vec3(1. / 2.2)); }
+  void main(){
+    ivec2 px = ivec2(gl_FragCoord.xy);
+    vec4 g0 = texelFetch(uG0, px, 0), g1 = texelFetch(uG1, px, 0);
+    vec3 rd = ray(gl_FragCoord.xy); vec3 c; float m = g1.w;
+    if (m < .5) c = texture(uRoom, gl_FragCoord.xy / uRes).rgb;
+    else {
+      float t = g0.w + 11.; vec3 n = normalize(g0.xyz), p = RO + rd * t;
+      if (m < 1.5) {
+        for (int i = 0; i < 2; i++) p += rd * vase(p);
+        bool inside = dot(n.xz, p.xz) < -.02 && p.y > 2.3;
+        float a = atan(p.x, p.z), y = p.y;
+        vec2 uv = vec2((a / SPAN + 1.) * .5, y / HH);
+        float jig = (vn(p * 38.) - .5) * .0035; uv += vec2(jig, jig * 1.4);
+        vec4 A = texture(uGa, uv), B = texture(uGb, uv);
+        float th[6]; th[0] = A.x; th[1] = A.y; th[2] = A.z; th[3] = A.w; th[4] = B.x; th[5] = B.y;
+        float T = B.z; vec2 e = vec2(1. / 288., 1. / 360.);
+        float gx = texture(uGb, uv + vec2(e.x, 0.)).z - texture(uGb, uv - vec2(e.x, 0.)).z;
+        float gy = texture(uGb, uv + vec2(0., e.y)).z - texture(uGb, uv - vec2(0., e.y)).z;
+        if (inside) { T = max(0., .7 * smoothstep(2.45, 2.7, y)) * step(.2, texture(uGb, vec2(uv.x, .97)).z); gx = gy = 0.; }
+        float cov = smoothstep(.05, .2, T);
+        float h = ringH(y, a), amp = ringA(y), dh = (ringH(y + .002, a) - ringH(y - .002, a)) / .004 * amp;
+        // finger marks, a little uneven round the pot
+        float marks = (fbm(vec3(a * 2.2, y * 5., 3.)) - .5);
+        vec3 up = normalize(vec3(0., 1., 0.) - n * n.y), side = normalize(cross(up, n));
+        vec3 N = normalize(n - up * dh * mix(1., .55, cov) * (.8 + marks));
+        float tooth = 1. - cov;
+        N = normalize(N + (vec3(vn(p * 120.), vn(p * 120. + 9.), vn(p * 120. + 17.)) - .5) * .16 * tooth);
+        N = normalize(N - (side * gx * .85 + up * gy * .95) * cov * .9 + side * .05 * (vn(vec3(a * 5., y * 4., 1.)) - .5) * cov);
+        float te = T * (1. - .34 * h * (.7 + .8 * marks) * smoothstep(.1, .25, y));
+        te += (fbm(vec3(p.x * 2.6, y * 1.5, p.z * 2.6)) - .5) * .95 + (vn(vec3(a * 26., y * 2.2, 5.)) - .5) * .22;
+        vec3 clay = dry(p, uClay) * (1. - .16 * h);
+        clay *= mix(vec3(1.), vec3(.60, .54, .52), smoothstep(.0, .05, T) * (1. - cov));   // damp line where glaze soaks in
+        vec3 gz = vec3(0.); float w = 1e-4, gloss = 0., craze = 0.;
+        if (inside) { th[0] = th[1] = th[2] = th[3] = th[4] = th[5] = 0.; vec4 a2 = texture(uGa, vec2(uv.x, .96)), b2 = texture(uGb, vec2(uv.x, .96)); th[0]=a2.x; th[1]=a2.y; th[2]=a2.z; th[3]=a2.w; th[4]=b2.x; th[5]=b2.y; }
+        for (int i = 0; i < 6; i++) if (th[i] > .003) { float v = th[i] * th[i]; gz += shadeGlaze(i, te, p) * v; gloss += uTrait[i].x * v; craze += uTrait[i].z * v; w += v; }
+        gz /= w; gloss /= w; craze /= w;
+        if (craze > .05) { float k = crackle(vec2(a * 8. + .15 * sin(y * 7.), y * 10.5) + .16 * vec2(vn(p * 9.), vn(p * 9. + 5.))); gz *= 1. - craze * .42 * k; }
+        vec3 alb = mix(clay, gz, cov);
+        vec4 g = g1; if (inside) { g.x *= .35; g.z *= .35; }
+        vec3 li = lights(p, N, g, mix(.12, .04, cov));
+        li += uStone * vec3(1.1, 1., .9) * exp(-max(y, 0.) * 1.5) * clamp(.6 - N.y * .6, 0., 1.) * .8 * g1.z;
+        c = alb * li;
+        // clay has a faint velvet edge, glaze a hard gloss
+        float nv = clamp(dot(N, -rd), 0., 1.), fr = .042 + .958 * pow(1. - nv, 5.);
+        c += (1. - cov) * alb * pow(1. - nv, 3.) * .22;
+        float rough = mix(.42, .03, gloss);
+        vec3 r = reflect(rd, N); float occ = mix(g1.z, 1., .35) * mix(.5, 1., g1.x);
+        c += cov * env(p, r, rough) * fr * occ * (inside ? .3 : 1.);
+        c += cov * env(p, r, rough + .35) * .012;
+      } else if (m < 2.5) {
+        float top = smoothstep(.6, .9, n.y); float ang = atan(p.x, p.z);
+        vec3 s = p * vec3(1.1, 3., 1.1);
+        float v = fbm(s * 1.6 + fbm(s * 2.4) * 1.4), vein = smoothstep(.045, .0, abs(fbm(p * vec3(1.5, 2.4, 1.5) + 4.) - .5)) * .5;
+        vec3 alb = uStone * (.62 + .75 * v) + vec3(.10, .09, .075) * vein * .5;
+        float pit = smoothstep(.76, .84, vn(p * 58.)) * smoothstep(.45, .62, vn(p * 5.));
+        alb *= 1. - .6 * pit; alb *= .93 + .14 * vn(p * 160.);
+        vec3 N = n;
+        if (top < .5) { float ch = sin(ang * 170. + 2.5 * vn(p * vec3(9., 3., 9.))); vec3 tng = vec3(cos(ang), 0., -sin(ang)); N = normalize(n + tng * ch * .13 + vec3(0., 1., 0.) * (vn(p * 26.) - .5) * .25); alb *= .9 + .08 * ch; }
+        else N = normalize(n + (vec3(vn(p * 60.), .5, vn(p * 60. + 8.)) - .5) * .05);
+        c = alb * lights(p, N, g1, .05);
+        // colour from the pot on the stone
+        float dv = length(p.xz) - .42; c += alb * uBounce * top * .75 * exp(-max(dv, 0.) * 2.6) * (.45 + .55 * g1.z);
+        // faint reflection of the lit room on honed stone, and stray drops of glaze
+        vec3 r = reflect(rd, N); float fr = .03 + .4 * pow(1. - clamp(dot(N, -rd), 0., 1.), 5.);
+        c += top * env(p + vec3(0., .01, 0.), r, .5) * fr * g1.x * .7;
+        if (top > .5) for (int i = 0; i < 9; i++) { float fi = float(i); vec2 q = vec2(.62 + .75 * hash(vec2(fi, 2.)), hash(vec2(fi, 5.)) * 2.3 - .2); q = vec2(sin(q.y), cos(q.y)) * q.x; float rr = .008 + .017 * hash(vec2(fi, 8.)), dd = length(p.xz - q); float k = smoothstep(rr, rr - .005, dd); if (k > 0.) { int gi = i % 6; vec3 nn = normalize(vec3((p.xz - q) / rr * .8, 1.).xzy); vec3 cc = uBody[gi] * lights(p, nn, g1, 0.) + env(p + vec3(0., .02, 0.), reflect(rd, nn), .05) * .07; c = mix(c, cc, k); } }
+        c *= mix(.78 * smoothstep(-1.3, .05, p.y), 1., top);
+      } else if (m < 8.5) {
+        int id = int(m - 2.5); float fi = float(id);
+        vec3 q = tileLocal(p, id); float T = tileT(q.xy, fi), e = .003;
+        bool front = q.z > -.01;
+        if (!front) T *= .0;
+        vec2 gr = vec2(tileT(q.xy + vec2(e, 0.), fi) - T, tileT(q.xy + vec2(0., e), fi) - T);
+        float an = (fi - 2.5) * .405; vec3 X = vec3(cos(an), 0., -sin(an)), Y = vec3(0., 1., 0.);
+        vec3 N = normalize(n - (X * gr.x + Y * gr.y) * 1.6 + X * sin(q.y * 95. + fi) * .02);
+        float cov = smoothstep(.06, .22, T);
+        float te = T + (fbm(vec3(q.xy * 16., fi)) - .5) * .7 - .10 * sin(q.y * 95. + fi);
+        vec3 alb = mix(dry(p * 1.3 + fi, uClay * vec3(1.05, 1.08, 1.12)), shadeGlaze(id, te, p + fi), cov);
+        c = alb * lights(p, N, g1, .06);
+        float nv = clamp(dot(N, -rd), 0., 1.), fr = .045 + .955 * pow(1. - nv, 5.);
+        c += cov * env(p, reflect(rd, N), mix(.4, .06, uTrait[id].x)) * fr * mix(.4, 1., g1.x);
+      } else if (m < 10.5) {
+        bool liquid = m > 9.5;
+        vec3 alb = liquid ? uBody[uSel] * .9 : mix(vec3(.50, .45, .37), uStone, .15) * (.85 + .25 * fbm(p * 8.));
+        if (!liquid) { float sp = smoothstep(.77, .82, vn(p * 60.)); alb = mix(alb, vec3(.12, .06, .03), sp * .7); }
+        c = alb * lights(p, n, g1, .08);
+        c += env(p, reflect(rd, n), liquid ? .05 : .3) * (.045 + .9 * pow(1. - clamp(dot(n, -rd), 0., 1.), 5.)) * g1.z;
+      } else {
+        vec3 alb = m > 12.5 ? mix(uBody[uSel], vec3(.55, .46, .34), smoothstep(.17, .30, p.y)) * (.75 + .5 * vn(p * vec3(150., 20., 150.))) : m > 11.5 ? vec3(.36, .30, .22) : vec3(.30, .135, .05) * (.75 + .5 * vn(p * vec3(60., 12., 60.)));
+        c = alb * lights(p, n, g1, .1);
+        float sheen = m > 12.5 ? .15 : 1.;
+        c += env(p, reflect(rd, n), .22) * (.05 + .6 * pow(1. - clamp(dot(n, -rd), 0., 1.), 5.) + (m > 11.5 && m < 12.5 ? .3 : 0.)) * sheen;
+      }
+    }
+    vec2 v = gl_FragCoord.xy / uRes - .5; c *= 1. - .42 * dot(v, v);
+    c = tone(c);
+    c += (hash(gl_FragCoord.xy + .5) - .5) * .022;
+    o = vec4(c, 1.);
+  }`;
+
+  let P = null, tex = null, W = 0, HPX = 0, scale = 1, S = 100, cx = 0, cy = 0;
+  const slide = ART.glazes.map((_, i) => (i === 0 ? 1 : 0));
+  const program = (frag) => {
+    const p = gl.createProgram();
+    for (const [type, src] of [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, frag]]) {
+      const s = gl.createShader(type);
+      gl.shaderSource(s, src);
+      gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+      gl.attachShader(p, s);
+    }
+    gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+    const u = {};
+    for (let i = 0, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i < n; i++) {
+      const name = gl.getActiveUniform(p, i).name;
+      u[name.replace('[0]', '')] = gl.getUniformLocation(p, name);
+    }
+    return { p, u };
+  };
+  const makeTex = (w, h, inner, format, type, data, filter) => {
+    const t = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.texImage2D(gl.TEXTURE_2D, 0, inner, w, h, 0, format, type, data);
+    for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, filter], [gl.TEXTURE_MAG_FILTER, filter], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+    return t;
+  };
+  const target = (textures) => {
+    const f = gl.createFramebuffer();
+    gl.bindFramebuffer(gl.FRAMEBUFFER, f);
+    textures.forEach((t, i) => gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0 + i, gl.TEXTURE_2D, t, 0));
+    gl.drawBuffers(textures.map((_, i) => gl.COLOR_ATTACHMENT0 + i));
+    if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) throw new Error('framebuffer');
+    return f;
+  };
+
+  // Signed distance to the vase wall (outer curve, rounded lip, inner curve) on a small grid.
+  const profileField = () => {
+    const pts = [], wall = 0.055;
+    pts.push([0, 0]);
+    for (let y = 0; y <= H + 1e-6; y += H / 90) pts.push([radiusAt(y) - (y < 0.02 ? 0.015 : 0), y]);
+    const rl = radiusAt(H);
+    for (let k = 1; k < 7; k++) { const a = (k / 7) * Math.PI; pts.push([rl - wall / 2 + Math.cos(a) * wall / 2, H + Math.sin(a) * wall / 2]); }
+    for (let y = H; y >= 0.12; y -= H / 90) pts.push([Math.max(0.05, radiusAt(y) - wall), y]);
+    pts.push([0, 0.12]);
+    const w = 120, h = 340, out = new Float32Array(w * h);
+    for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+      const x = ((i + 0.5) / w) * 1.2, y = ((j + 0.5) / h) * 3.4 - 0.2;
+      let best = 9, inside = false;
+      for (let a = 0, n = pts.length; a < n; a++) {
+        const p = pts[a], q = pts[(a + 1) % n];
+        if (p[0] > 0 || q[0] > 0) {
+          const ex = q[0] - p[0], ey = q[1] - p[1], wx = x - p[0], wy = y - p[1];
+          const t = clamp((wx * ex + wy * ey) / (ex * ex + ey * ey || 1));
+          best = Math.min(best, Math.hypot(wx - ex * t, wy - ey * t));
+        }
+        if ((p[1] > y) !== (q[1] > y) && x < ((q[0] - p[0]) * (y - p[1])) / (q[1] - p[1]) + p[0]) inside = !inside;
+      }
+      out[j * w + i] = inside ? -best : best;
+    }
+    return { w, h, out };
+  };
+
+  const bufA = new Float32Array(GW * GH * 4), bufB = new Float32Array(GW * GH * 4);
+  const upload = () => {
+    for (let k = 0; k < GW * GH; k++) {
+      const q = k * 4;
+      bufA[q] = layers[0][k]; bufA[q + 1] = layers[1][k]; bufA[q + 2] = layers[2][k]; bufA[q + 3] = layers[3][k];
+      bufB[q] = layers[4][k]; bufB[q + 1] = layers[5][k]; bufB[q + 2] = total[k]; bufB[q + 3] = wet[k];
+    }
+    gl.bindTexture(gl.TEXTURE_2D, tex.ga);
+    gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, GW, GH, gl.RGBA, gl.FLOAT, bufA);
+    gl.bindTexture(gl.TEXTURE_2D, tex.gb);
+    gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, GW, GH, gl.RGBA, gl.FLOAT, bufB);
+  };
+  const bind = (unit, t, loc) => { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t); gl.uniform1i(loc, unit); gl.activeTexture(gl.TEXTURE0); };
+  const camera = (prog, w, h, k) => {
+    gl.useProgram(prog.p);
+    gl.uniform2f(prog.u.uRes, w, h);
+    gl.uniform2f(prog.u.uC, cx * k, h - cy * k);
+    gl.uniform1f(prog.u.uS, S * k);
+    if (prog.u.uSlide) gl.uniform1fv(prog.u.uSlide, slide);
+    if (prog.u.uProf) bind(0, tex.prof, prog.u.uProf);
+  };
+  const scissor = (box) => {
+    if (!box) { gl.disable(gl.SCISSOR_TEST); return; }
+    gl.enable(gl.SCISSOR_TEST);
+    gl.scissor(Math.floor(box.x * scale), Math.floor(HPX - (box.y + box.h) * scale), Math.ceil(box.w * scale), Math.ceil(box.h * scale));
+  };
+  const bake = (box) => {
+    gl.bindFramebuffer(gl.FRAMEBUFFER, tex.gbuf);
+    gl.viewport(0, 0, W, HPX);
+    camera(P.bake, W, HPX, scale);
+    // In strips, so a slow GPU never gets one very long job.
+    const b = box || { x: 0, y: 0, w: W / scale, h: HPX / scale }, n = box ? 1 : 10;
+    for (let i = 0; i < n; i++) {
+      scissor({ x: b.x, y: b.y + b.h * i / n, w: b.w, h: b.h / n + 1 });
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.flush();
+    }
+    scissor(null);
+  };
+  const flat = (key) => Float32Array.from(ART.glazes.flatMap((g) => g[key]));
+  const light = (box) => {
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    gl.viewport(0, 0, W, HPX);
+    camera(P.lit, W, HPX, scale);
+    const u = P.lit.u;
+    bind(1, tex.g0, u.uG0); bind(2, tex.g1, u.uG1); bind(3, tex.room, u.uRoom); bind(4, tex.ga, u.uGa); bind(5, tex.gb, u.uGb);
+    gl.uniform3fv(u.uThin, flat('thin')); gl.uniform3fv(u.uBody, flat('body')); gl.uniform3fv(u.uDeep, flat('deep'));
+    gl.uniform3fv(u.uTrait, Float32Array.from(ART.glazes.flatMap((g) => [g.gloss, g.fleck, g.craze])));
+    gl.uniform3fv(u.uClay, ART.clay); gl.uniform3fv(u.uStone, ART.stone); gl.uniform1i(u.uSel, chosen);
+    // colour thrown onto the stone by the lower third of the pot
+    const b = [0, 0, 0]; let wsum = 0;
+    for (let j = 20; j < 140; j += 12) for (let i = 60; i < 230; i += 17) {
+      const k = j * GW + i, T = total[k], cov = smooth(0.05, 0.2, T);
+      for (let c = 0; c < 3; c++) { let g = 0; for (let n = 0; n < N; n++) g += layers[n][k] * ART.glazes[n].body[c]; b[c] += cov * (T ? g / T : 0) + (1 - cov) * ART.clay[c]; }
+      wsum++;
+    }
+    gl.uniform3f(u.uBounce, b[0] / wsum, b[1] / wsum, b[2] / wsum);
+    scissor(box);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    scissor(null);
+  };
+
+  // World to page pixels, matching the shader's camera.
+  const EL = Math.asin(2.7 / 12), CE = Math.cos(EL), SE = Math.sin(EL);
+  const project = (x, y, z) => {
+    const dy = y - 1.3, depth = 12 - (z * CE + dy * SE), k = 12 / depth;
+    return [cx + x * k * S, cy - (dy * CE - z * SE) * k * S];
+  };
+
+  let vaseBox, tileBox;
+  const layout = () => {
+    const r = root.getBoundingClientRect(), s = stage.getBoundingClientRect();
+    const wide = window.innerWidth >= 900;
+    const top = s.top - r.top, left = s.left - r.left;
+    // 4.1 units tall from lip to the cropped foot of the plinth, 3.95 wide
+    S = wide ? Math.min((s.height - 36) / 4.02, (s.width + 48) / 3.98) : Math.min(s.width / 3.02, (s.height - 24) / 3.5);
+    cx = left + (wide ? s.width * 0.53 : s.width * 0.5);
+    cy = top + (wide ? Math.max(30, (s.height - S * 3.98) * 0.62) : 30) + 1.66 * S;
+    const dpr = Math.min(2, Math.max(window.devicePixelRatio || 1, 1));
+    const cssW = r.width, cssH = r.height;
+    // Draw at up to twice the page size for clean edges, within a pixel budget.
+    scale = Math.min(Math.max(dpr, 2), Math.sqrt((wide ? 4.4e6 : 2.6e6) * quality / (cssW * cssH)));
+    W = Math.round(cssW * scale); HPX = Math.round(cssH * scale);
+
+    const [vx0, vy0] = project(-0.86, 3.02, 0), [vx1] = project(0.86, 3.02, 0), [, vy1] = project(0, 0, 0.45);
+    vaseBox = { x: vx0 - 6, y: vy0 - 8, w: vx1 - vx0 + 12, h: vy1 - vy0 + 10 };
+    Object.assign(pad.style, { left: vaseBox.x - left + 'px', top: vaseBox.y - top + 'px', width: vaseBox.w + 'px', height: vaseBox.h + 'px' });
+    tiles.forEach((b, i) => {
+      const a = (i - 2.5) * 0.405, R = 1.42;
+      const [x, y0] = project(Math.sin(a) * R, 0.42, Math.cos(a) * R), [, y1] = project(Math.sin(a) * R, 0, Math.cos(a) * R + 0.06);
+      const w = Math.max(44, 0.38 * S), h = Math.max(48, y1 - y0 + 8);
+      Object.assign(b.style, { left: x - left - w / 2 + 'px', top: y1 - top + 6 - h + 'px', width: w + 'px', height: h + 'px' });
+    });
+    const [tx0, ty0] = project(-1.7, 0.56, 0.4), [tx1, ty1] = project(1.6, -0.1, 1.8);
+    tileBox = { x: Math.max(0, tx0), y: ty0, w: Math.min(cssW, tx1) - Math.max(0, tx0), h: ty1 - ty0 + 10 };
+    if (wide) { const [hx, hy] = project(0.98, 2.42, 0); Object.assign(hint.style, { left: hx - left - 30 + 'px', top: hy - top - 12 + 'px' }); }
+    else { hint.style.left = ''; hint.style.top = ''; }
+  };
+
+  const build = () => {
+    canvas.width = W; canvas.height = HPX;
+    if (tex.g0) { gl.deleteTexture(tex.g0); gl.deleteTexture(tex.g1); gl.deleteTexture(tex.room); gl.deleteFramebuffer(tex.gbuf); }
+    tex.g0 = makeTex(W, HPX, gl.RGBA16F, gl.RGBA, gl.HALF_FLOAT, null, gl.NEAREST);
+    tex.g1 = makeTex(W, HPX, gl.RGBA16F, gl.RGBA, gl.HALF_FLOAT, null, gl.NEAREST);
+    tex.gbuf = target([tex.g0, tex.g1]);
+    bake(null);
+    // the room, small and out of focus
+    const q = 0.5 / scale * Math.min(1, 1400 / W * scale), rw = Math.max(2, Math.round(W * q)), rh = Math.max(2, Math.round(HPX * q));
+    const sharp = makeTex(rw, rh, gl.RGBA16F, gl.RGBA, gl.HALF_FLOAT, null, gl.LINEAR);
+    const f1 = target([sharp]);
+    gl.viewport(0, 0, rw, rh);
+    camera(P.room, rw, rh, rw / W * scale);
+    gl.uniform3fv(P.room.u.uWall, ART.wall); gl.uniform3fv(P.room.u.uClay, ART.clay);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    tex.room = makeTex(rw, rh, gl.RGBA16F, gl.RGBA, gl.HALF_FLOAT, null, gl.LINEAR);
+    const f2 = target([tex.room]);
+    gl.useProgram(P.blur.p);
+    gl.uniform2f(P.blur.u.uRes, rw, rh);
+    gl.uniform1f(P.blur.u.uR, S * rw / W * scale * 0.075);
+    bind(0, sharp, P.blur.u.uT);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    gl.deleteFramebuffer(f1); gl.deleteFramebuffer(f2); gl.deleteTexture(sharp);
+  };
+
+  const start = () => {
+    if (!gl || !gl.getExtension('EXT_color_buffer_float') && !gl.getExtension('EXT_color_buffer_half_float')) return false;
+    try {
+      P = { bake: program(BAKE), room: program(ROOM), blur: program(BLUR), lit: program(LIT) };
+      gl.bindVertexArray(gl.createVertexArray());
+      const f = profileField();
+      tex = { prof: makeTex(f.w, f.h, gl.R16F, gl.RED, gl.FLOAT, f.out, gl.LINEAR) };
+      tex.ga = makeTex(GW, GH, gl.RGBA16F, gl.RGBA, gl.FLOAT, null, gl.LINEAR);
+      tex.gb = makeTex(GW, GH, gl.RGBA16F, gl.RGBA, gl.FLOAT, null, gl.LINEAR);
+      const info = gl.getExtension('WEBGL_debug_renderer_info');
+      if (info && /swiftshader|llvmpipe|basic render/i.test(gl.getParameter(info.UNMASKED_RENDERER_WEBGL))) quality = 0.55;
+      layout(); build(); upload(); light(null);
+    } catch (err) {
+      if (window.console) console.warn('Ceramic Glaze: using the drawn vase.', err.message);
+      return false;
+    }
+    return true;
+  };
+
+  /* ---------- State, loop and results ---------- */
+  let slow = 0, prev = 0, quality = 1;
+  let raf = 0, pour = null, slideAt = null, sayTimer = 0, sheetDirty = false, wetNow = false;
+  const say = (text) => { window.clearTimeout(sayTimer); sayTimer = window.setTimeout(() => { live.textContent = text; }, 450); };
+  const report = () => {
+    // share of the visible clay that carries glaze, weighted by how much of it faces you
+    const sum = new Float64Array(N); let all = 0, got = 0;
+    for (let j = 0; j < GH; j += 4) { const r = radiusAt(j / (GH - 1) * H); for (let i = 0; i < GW; i += 4) {
+      const a = (i / (GW - 1) * 2 - 1) * SPAN, w = r * Math.max(0, Math.cos(a)), k = j * GW + i; all += w;
+      if (total[k] > 0.1) { got += w; let m = 0; for (let n = 1; n < N; n++) if (layers[n][k] > layers[m][k]) m = n; sum[m] += w; } } }
+    const names = ART.glazes.map((g, i) => [g.name, sum[i] / all]).filter((x) => x[1] > 0.01).sort((a, b) => b[1] - a[1]);
+    return { covered: Math.round(got / all * 100), names: names.map((x) => x[0]) };
+  };
+  const sayFinish = () => {
+    const r = report();
+    say(r.covered ? r.names.join(' and ') + ' on ' + r.covered + '% of the clay in view.' : 'The vase is bare clay.');
+  };
+  const wake = () => { if (!raf && !document.hidden) raf = requestAnimationFrame(frame); };
+  const settle = () => { let n = 0; while (flow() && n++ < 400); wet.fill(0); };
+
+  function frame(t) {
+    raf = 0;
+    let again = false, box = vaseBox;
+    // If a machine cannot keep up, draw fewer pixels from here on.
+    slow = prev && t - prev > 130 ? slow + 1 : 0;
+    if (slow > 4 && quality > 0.3) { slow = 0; quality *= 0.45; layout(); build(); box = null; }
+    if (pour) {
+      const k = clamp((t - pour.at) / 1700);
+      pourTo(pour.id, k * k * (1.6 - 0.6 * k));
+      sheetDirty = true;
+      if (k < 1) again = true; else { pour = null; wetNow = true; sayFinish(); }
+      box = null;
+    } else if (wetNow) {
+      // the glaze keeps its own clock, so a slow screen still sees it settle on time
+      for (let i = clamp(Math.round((t - (prev || t - 17)) / 16.7), 1, 14); i > 0 && (wetNow = flow()); i--);
+      sheetDirty = true;
+      again = wetNow;
+    }
+    if (slideAt) {
+      const k = clamp((t - slideAt.at) / 420), e = 1 + 2.2 * Math.pow(k - 1, 3) + 1.2 * Math.pow(k - 1, 2);
+      slide.forEach((_, i) => { slide[i] = slideAt.from[i] + ((i === chosen ? 1 : 0) - slideAt.from[i]) * e; });
+      bake(tileBox);
+      if (k < 1) again = true; else slideAt = null;
+      box = null;
+    }
+    if (sheetDirty) { upload(); sheetDirty = false; }
+    light(box);
+    prev = again ? t : 0;
+    if (again) wake();
+  }
+
+  // Glaze poured from the lip: the front falls down the pot, faster in some places than others.
+  function pourTo(id, k) {
+    for (let i = 0; i < GW; i++) {
+      const a = (i / (GW - 1) * 2 - 1) * SPAN;
+      const front = H + 0.1 - k * (H + 0.75) + (0.32 * (1 - runs[i] / 1.75)) + 0.05 * colNoise2(a * 2);
+      const foot = footLine(a);
+      for (let j = 0; j < GH; j++) {
+        const y = j / (GH - 1) * H, q = j * GW + i;
+        const s = smooth(-0.004, 0.03, y - front) * smooth(-0.004, 0.018, y - foot);
+        if (s <= 0) continue;
+        const lip = (0.55 * Math.exp(-Math.pow((y - front - 0.05) / 0.05, 2)) * (1 - k)) + 0.45 * Math.exp(-Math.pow((y - foot - 0.035) / 0.035, 2));
+        const want = coatDepth(a, y) + lip + 0.05 * valley[q];
+        let t = 0;
+        for (let n = 0; n < N; n++) { const L = layers[n]; L[q] = L[q] * (1 - s) + (n === id ? want * s : 0); t += L[q]; }
+        total[q] = t;
+        wet[q] = 0.12;
+      }
+    }
+  }
+
+  const tint = () => { root.style.setProperty('--cg-glaze', ART.glazes[chosen].css); now.textContent = ART.glazes[chosen].name; };
+  function choose(i) {
+    chosen = i;
+    tiles.forEach((b, n) => b.setAttribute('aria-pressed', String(n === i)));
+    tint();
+    say(ART.glazes[i].name + ' is on the brush.');
+    if (!P) return;
+    if (reduce.matches) { slide.forEach((_, n) => { slide[n] = n === i ? 1 : 0; }); bake(tileBox); light(null); return; }
+    slideAt = { at: performance.now(), from: slide.slice() };
+    wake();
+  }
+  const coat = () => {
+    hint.classList.add('is-done');
+    if (!P) { say(ART.glazes[chosen].name + ' covers the vase.'); return; }
+    if (reduce.matches) { pourTo(chosen, 1); wet.fill(0); upload(); light(null); sayFinish(); return; }
+    pour = { at: performance.now(), id: chosen };
+    wake();
+  };
+  const bare = () => {
+    pour = null; wetNow = false; strip();
+    if (!P) return;
+    upload(); light(null);
+    say('The vase is bare clay.');
+  };
+
+  const save = () => {
+    if (!P) return;
+    light(null);
+    const name = report();
+    const w = 1200, h = 1500, out = document.createElement('canvas');
+    out.width = w; out.height = h;
+    const c = out.getContext('2d'), css = getComputedStyle(root);
+    // crop round the pot, keeping the poster's proportions and staying inside the scene
+    const [, yTop] = project(0, 3.02, 0), [, yBase] = project(0, 0, 0.45);
+    const ch = Math.min((yBase - yTop) * 1.3, HPX / scale), cw = Math.min(ch * (w / 1340), W / scale);
+    const x = clamp(cx - cw / 2, 0, W / scale - cw), y = clamp(yTop - ch * 0.1, 0, HPX / scale - ch);
+    c.fillStyle = css.getPropertyValue('--cg-room');
+    c.fillRect(0, 0, w, h);
+    c.drawImage(canvas, x * scale, y * scale, cw * scale, ch * scale, 0, 0, w, 1340);
+    c.fillStyle = css.getPropertyValue('--cg-cream');
+    c.font = '400 60px ' + css.getPropertyValue('--cg-font-display');
+    c.textBaseline = 'middle';
+    c.fillText(name.names.length ? name.names.slice(0, 2).join(' over ') : 'Bare clay', 64, 1420);
+    c.font = '500 28px ' + css.getPropertyValue('--cg-font');
+    c.textAlign = 'right';
+    c.fillText('Ember & Slip', w - 64, 1424);
+    out.toBlob((blob) => {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'ember-and-slip-' + (name.names[0] || 'bare clay').toLowerCase().replace(/ /g, '-') + '.png';
+      a.click();
+      window.setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      say('Saved a picture of your finish.');
+    }, 'image/png');
+  };
+
+  /* ---------- Brushing ---------- */
+  // Walk the view ray until it meets the pot, then read off angle and height.
+  const pick = (px, py) => {
+    const qx = (px - cx) / S, qy = -(py - cy) / S;
+    const o = [0, 1.3 + 12 * SE, 12 * CE], d = [qx, -SE * 12 + CE * qy, -CE * 12 - SE * qy], l = Math.hypot(...d);
+    let t = 9.5;
+    for (let i = 0; i < 90; i++) {
+      const x = d[0] / l * t, y = o[1] + d[1] / l * t, z = o[2] + d[2] / l * t;
+      const g = (Math.hypot(x, z) - radiusAt(clamp(y, 0, H))) * 0.8 + Math.max(0, y - H, -y);
+      if (g < 0.004) return { a: Math.atan2(x, z), y };
+      t += g;
+      if (t > 14) break;
+    }
+    return null;
+  };
+  let last = null, painting = false;
+  const stroke = (px, py) => {
+    const hit = pick(px, py);
+    if (!hit) { last = null; return; }
+    const from = last || { a: hit.a - 0.01, y: hit.y };
+    const r = radiusAt(hit.y), dx = (hit.a - from.a) * r, dy = hit.y - from.y, len = Math.hypot(dx, dy);
+    const n = Math.max(1, Math.ceil(len / 0.035));
+    for (let i = 1; i <= n; i++) daub(from.a + (hit.a - from.a) * i / n, from.y + (hit.y - from.y) * i / n, dx || 1, dy, 0.34);
+    last = hit;
+    hint.classList.add('is-done');
+    if (!P) return;
+    if (reduce.matches) { upload(); light(vaseBox); return; }
+    wetNow = true; sheetDirty = true;
+    wake();
+  };
+  const at = (e) => { const r = root.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  const showBrush = (x, y, on) => {
+    const s = stage.getBoundingClientRect(), r = root.getBoundingClientRect();
+    brush.classList.toggle('is-on', on);
+    if (on) brush.style.transform = 'translate(' + (x - (s.left - r.left)) + 'px,' + (y - (s.top - r.top)) + 'px) rotate(' + (painting ? -5 : 0) + 'deg)';
+  };
+  pad.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0) return;
+    painting = true; last = null;
+    pad.setPointerCapture(e.pointerId);
+    const [x, y] = at(e);
+    stroke(x, y); showBrush(x, y, true);
+  });
+  pad.addEventListener('pointermove', (e) => {
+    const [x, y] = at(e);
+    showBrush(x, y, true);
+    if (!painting) return;
+    const list = e.getCoalescedEvents ? e.getCoalescedEvents() : [];
+    for (const p of list.length ? list : [e]) stroke(...at(p));
+  });
+  const lift = () => {
+    if (!painting) return;
+    painting = false; last = null;
+    if (P && reduce.matches) { settle(); upload(); light(vaseBox); }
+    sayFinish();
+  };
+  pad.addEventListener('pointerup', (e) => { lift(); if (e.pointerType === 'touch') showBrush(0, 0, false); });
+  pad.addEventListener('pointercancel', () => { lift(); showBrush(0, 0, false); });
+  pad.addEventListener('pointerleave', () => { if (!painting) showBrush(0, 0, false); });
+
+  // Keyboard brush: arrows move, Space or Enter lays glaze.
+  const key = { u: 0.5, v: 0.34, down: false };
+  const keyPoint = () => [vaseBox.x + vaseBox.w * key.u, vaseBox.y + vaseBox.h * key.v];
+  pad.addEventListener('focus', () => { if (vaseBox && pad.matches(':focus-visible')) showBrush(...keyPoint(), true); });
+  pad.addEventListener('blur', () => { if (key.down) { key.down = painting = false; last = null; } showBrush(0, 0, false); });
+  pad.addEventListener('keydown', (e) => {
+    const step = { ArrowLeft: [-0.05, 0], ArrowRight: [0.05, 0], ArrowUp: [0, -0.025], ArrowDown: [0, 0.025] }[e.key];
+    if (step) { key.u = clamp(key.u + step[0], 0.02, 0.98); key.v = clamp(key.v + step[1], 0.02, 0.96); }
+    else if (e.key === ' ' || e.key === 'Enter') { if (!key.down) { key.down = painting = true; last = null; } }
+    else return;
+    e.preventDefault();
+    if (!vaseBox) return;
+    if (key.down) stroke(...keyPoint());
+    showBrush(...keyPoint(), true);
+  });
+  pad.addEventListener('keyup', (e) => { if (e.key === ' ' || e.key === 'Enter') { key.down = false; lift(); showBrush(...keyPoint(), true); } });
+
+  $('[data-cg-coat]').addEventListener('click', coat);
+  $('[data-cg-bare]').addEventListener('click', bare);
+  $('[data-cg-save]').addEventListener('click', save);
+  document.addEventListener('visibilitychange', wakeIfNeeded);
+  function wakeIfNeeded() { if (!document.hidden && (pour || wetNow || slideAt)) wake(); }
+
+  dip(0);
+  tint();
+  const open = () => {
+    if (!start()) {
+      // Without WebGL 2 the drawn vase stays, and there is no rendered finish to save.
+      P = null;
+      root.setAttribute('data-flat', '');
+      $('[data-cg-save]').disabled = true;
+      return;
+    }
+    root.setAttribute('data-lit', '');
+    let timer = 0, seen = root.clientWidth + 'x' + root.clientHeight;
+    new ResizeObserver(() => {
+      const size = root.clientWidth + 'x' + root.clientHeight;
+      if (size === seen) return;
+      seen = size;
+      layout();
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => { layout(); build(); light(null); }, 120);
+    }).observe(root);
+    canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); P = null; root.removeAttribute('data-lit'); root.setAttribute('data-flat', ''); $('[data-cg-save]').disabled = true; });
+  };
+  if (document.readyState === 'complete') open(); else window.addEventListener('load', () => window.setTimeout(open), { once: true });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+export default [
+  [
+    'fit',
+    'Room to Fit',
+    'Illustrated,Product',
+    'Architecture',
+    'Move a sofa through the doorway or turn it to check the clearance.',
+    'Build Floorform, a cobalt architectural blueprint with the large question “Will it fit?” on the left. Draw an apartment in white drafting lines, with accurate dimension marks, hatch patterns, fixed fixtures, a door swing and a bright yellow movable piece of furniture.',
+    'Offer sofa, desk and bed presets with editable centimeter dimensions. Drag the furniture or use arrow keys to place it, turn it 90 degrees and show current clearance or an overlap warning. Include a button that searches both orientations for a clear placement. Reset restores the original sofa. Keep the apartment legible above the controls on phones.',
+  ],
+  [
+    'parcel',
+    'Parcel Studio',
+    '3D,Product',
+    'Packaging',
+    'Change the product size, then fold the parcel template.',
+    'Design an orange industrial worktable for Foldworks. Set “Flat to fitted.” in heavy black type. Draw a textured kraft carton as a large oblique cutting template with scored fold lines, a barcode sticker, printed handling arrows and dimension annotations.',
+    'Take three centimeter inputs and allow 1 cm of padding on each side. Recompute the box dimensions, volume and sample material cost. Fold the panels about their shared edges into a closed carton, including a hinged lid. Let the user unfold or reset it, and use an instant state change with reduced motion. On phones put the drawing between the headline and the form.',
+  ],
+  [
+    'seats',
+    'Seat 14',
+    'Illustrated,Editorial',
+    'Theater',
+    'Choose a red seat to preview the stage from that row.',
+    'Create an Art Deco theater called The Aurelia in burgundy, ivory and gold. Put “Take your seat.” above seven arched rows of miniature velvet seats. Beside them, frame a stage illustration with a gilded proscenium, pleated curtains, mountains and a setting sun.',
+    'Let the visitor click a seat or use arrow keys and row and seat menus. Highlight the selection in gold. Change the stage perspective, sightline note and sample price with each choice. Show a ticket preview that clearly states no booking was made. Place the stage view below the seating chart on phones.',
+  ],
+  [
+    'trail',
+    'Ridgeline',
+    'Illustrated,Editorial',
+    'Outdoors',
+    'Slide the two flags along the ridge to plan a walk.',
+    'Build a panoramic woodcut hiking poster for Northbound. Center the serif title “Ridgeline” above layered mountain silhouettes, an orange sun, textured pine trees and a labeled elevation profile. Place the route statistics in a dark green footer.',
+    'Snap two movable flags to named waypoints. Support touch, arrow keys and synchronized menus. Prevent the endpoints from crossing. Highlight the selected span, total positive elevation changes and update distance and estimated walking time. Export the selected sample waypoints as CSV. Stack the selectors and statistics on mobile.',
+  ],
+]

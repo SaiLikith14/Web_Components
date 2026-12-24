@@ -1,0 +1,108 @@
+=== meta
+{ dir: 'feature-sections/19-photo-paragraph', p: 'pp', title: 'Photo Paragraph', brand: 'Fell House', style: 'Photos set inside a sentence', diff: 'medium', genre: 'editorial',
+  summary: 'One large paragraph describes a country inn, with small photos among the words that open full size.',
+  interaction: 'Press a photo in the text and it grows to fill the screen. Escape or a press closes it.',
+  fonts: ['Ibarra Real Nova:wght@400;500;600'],
+  sig: 'photographs used as words in a sentence',
+  crit: 'P5 H5 E5 S5 R5 V5 · weakest: none stands out; the photos keep the line height, so the paragraph stays even',
+  doc: {
+    what: 'Build a feature section for Fell House, a fictional country inn. The features of the inn are written as one long, large sentence, and four of its nouns are followed by a small photo set in the line like a word. Pressing a photo opens it to the full screen. It should read like a letter from someone who stayed there.',
+    comp: 'One column that fills the section. A small headline is at the top left, the paragraph fills the middle at a very large size, and a line at the bottom has the link on the left and the credits on the right. The photos are about two and a half times as wide as the text is high. On phones the paragraph is smaller and taller, in the same order.',
+    art: 'White paper and one deep pine ink. Ibarra Real Nova, a Spanish book face, at 400 for the paragraph and 500 for the headline. Photos in the text have rounded ends, like a pill. No captions, icons, rules or boxes on the page.',
+    inter: 'A photo in the text grows a little on hover. Pressing it opens a full-screen view that spreads out from exactly where the small photo was, in 550ms. The open view has a sentence, a close button and arrows to the next photo. Escape, the button or a press on the photo closes it, and it shrinks back.',
+    acc: 'Each photo is a button named after what it shows, and the paragraph still makes sense when it is read aloud. The full view is a native modal dialog, so focus stays inside and returns to the photo. Left and right arrow keys change the photo. Reduced motion opens it without the spread. With scripting off, the paragraph and its photos remain.',
+    content: 'Headline: "What a night here is like." One paragraph of about fifty words with four photos: the doors, the lake, breakfast, dinner. Each photo has one more sentence in the full view. The inn is fictional.',
+    accept: ['The photos never change the space between the lines.', 'The view opens from the photo that was pressed, wherever it is on the screen.', 'Focus returns to the same photo after closing.', 'The paragraph reads well without the photos.', 'Words in the full view are readable on every photo.'] } }
+=== css
+:root {
+  --pp-bg: oklch(98.5% 0.004 150);
+  --pp-ink: oklch(29% 0.05 165);
+  --pp-shade: oklch(16% 0.02 165);
+  --pp-focus: var(--pp-ink);
+  --pp-font: "Ibarra Real Nova", Georgia, serif;
+}
+
+.pp { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; gap: 32px; padding: 40px max(48px, calc((100vi - 1560px) / 2)) 28px; font-size: 1.1875rem; }
+.pp-title { font-size: 1.75rem; font-weight: 500; line-height: 1.1; letter-spacing: -0.02em; }
+.pp-long { align-self: center; font-size: clamp(2rem, 0.6rem + 3.8vw, 5rem); line-height: 1.16; letter-spacing: -0.035em; text-wrap: wrap; }
+.pp-pic { position: relative; display: inline-block; width: 2.3em; height: 0.8em; margin: 0 0.06em; padding: 0; border: 0; border-radius: 0.4em; background: var(--pp-ink); font: inherit; vertical-align: -0.06em; cursor: zoom-in; transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+.pp-pic:hover { transform: scale(1.08); }
+.pp-pic::after { content: ""; position: absolute; inset: -0.17em 0; } /* a taller area to press */
+.pp-pic img { display: block; width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
+.pp-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 32px; }
+.pp-foot a { color: inherit; text-underline-offset: 4px; }
+.pp-foot p { font-size: 1rem; }
+.pp-link { display: inline-flex; align-items: center; min-height: 44px; font-size: 1.375rem; font-weight: 500; white-space: nowrap; }
+.pp-link:hover { text-decoration-thickness: 2px; }
+
+.pp-view { width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; overflow: hidden; border: 0; background: var(--pp-shade); color: var(--pp-bg); --pp-focus: var(--pp-bg); }
+.pp-view::backdrop { background: transparent; }
+.pp-view > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; cursor: zoom-out; }
+.pp-view::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(to top, var(--pp-shade), transparent); opacity: 0.9; pointer-events: none; }
+.pp-bar { position: absolute; left: max(32px, calc((100vi - 1560px) / 2)); right: max(32px, calc((100vi - 1560px) / 2)); bottom: 32px; z-index: 1; display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; }
+.pp-bar p { max-width: 22em; font: 400 clamp(1.5rem, 1rem + 1.7vw, 2.75rem)/1.12 var(--pp-font); letter-spacing: -0.02em; text-wrap: balance; }
+.pp-acts { display: flex; flex: none; gap: 8px; }
+.pp-btn { display: grid; place-items: center; min-width: 52px; min-height: 52px; padding: 0 16px; border: 0; background: var(--pp-bg); color: var(--pp-ink); font: 500 1.1875rem/1 var(--pp-font); cursor: pointer; }
+.pp-btn:hover { background: var(--pp-ink); color: var(--pp-bg); }
+.pp-btn svg { width: 22px; height: 22px; }
+
+@media (max-width: 799px) {
+  .pp { gap: 24px; padding: 32px 20px 20px; }
+  .pp-long { font-size: clamp(1.875rem, 9vw, 3.5rem); line-height: 1.3; }
+  .pp-pic::after { inset: -0.25em 0; }
+  .pp-bar { left: 20px; right: 20px; bottom: 20px; flex-direction: column; align-items: flex-start; gap: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .pp-pic { transition: none; } .pp-pic:hover { transform: none; } }
+=== html
+<section class="pp" aria-labelledby="pp-title">
+  <h2 class="pp-title" id="pp-title">What a night here is like.</h2>
+  <p class="pp-long">You wake up and open the doors <button class="pp-pic" type="button" aria-label="Look out of the doors" data-more="All nine rooms open onto the valley. The chair is yours until checkout.">{{img:f19-inn:0:1800}}</button> before you open your phone. You walk to the lake <button class="pp-pic" type="button" aria-label="See the lake" data-more="It is four minutes through the trees. There are towels in a box at the end of the jetty.">{{img:f19-inn:1:1800}}</button> in borrowed boots, come back cold, and breakfast <button class="pp-pic" type="button" aria-label="See breakfast" data-more="Breakfast is served until the last person is up. Nobody has beaten eleven o’clock yet.">{{img:f19-inn:2:1800}}</button> is still going. Nothing happens until dinner <button class="pp-pic" type="button" aria-label="See dinner" data-more="Dinner is one long table at eight. You sit next to someone you did not come with.">{{img:f19-inn:3:1800}}</button> and that is the point.</p>
+  <div class="pp-foot"><a class="pp-link" href="#">See which nights are free</a><p>{{credit:f19-inn}}</p></div>
+  <dialog class="pp-view" aria-label="Photo" data-view>
+    <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" data-big>
+    <div class="pp-bar">
+      <p aria-live="polite" data-words></p>
+      <div class="pp-acts">
+        <button class="pp-btn" type="button" aria-label="Previous photo" data-step="-1">{{arrow:left}}</button>
+        <button class="pp-btn" type="button" aria-label="Next photo" data-step="1">{{arrow:right}}</button>
+        <button class="pp-btn" type="button" data-close>Close</button>
+      </div>
+    </div>
+  </dialog>
+</section>
+=== js
+const pics = $$('.pp-pic'), view = $('[data-view]'), big = $('[data-big]'), calm = matchMedia('(prefers-reduced-motion: reduce)');
+let on = 0, busy = false;
+
+function fill(i) {
+  on = (i + pics.length) % pics.length;
+  const small = pics[on].querySelector('img');
+  Object.assign(big, { src: small.src, alt: small.alt });
+  big.style.objectPosition = small.style.objectPosition;
+  $('[data-words]').textContent = pics[on].dataset.more;
+}
+// The view is cut to the shape of the small photo, then the cut opens.
+function cut() {
+  const r = pics[on].getBoundingClientRect();
+  return `inset(${r.top}px ${innerWidth - r.right}px ${innerHeight - r.bottom}px ${r.left}px round ${r.height / 2}px)`;
+}
+const move = (frames, easing) => view.animate({ clipPath: frames }, { duration: calm.matches ? 0 : 550, easing }).finished;
+function open(i) {
+  fill(i);
+  view.showModal();
+  move([cut(), 'inset(0px 0px 0px 0px round 0px)'], 'cubic-bezier(0.16, 1, 0.3, 1)');
+}
+async function close() {
+  if (busy) return;
+  busy = true;
+  await move(['inset(0px 0px 0px 0px round 0px)', cut()], 'cubic-bezier(0.5, 0, 0.2, 1)').catch(() => {});
+  view.close();
+  busy = false;
+  pics[on].focus({ preventScroll: true });
+}
+pics.forEach((p, i) => p.addEventListener('click', () => open(i)));
+big.addEventListener('click', close);
+$('[data-close]').addEventListener('click', close);
+$$('[data-step]').forEach((b) => b.addEventListener('click', () => fill(on + Number(b.dataset.step))));
+view.addEventListener('cancel', (e) => { e.preventDefault(); close(); });
+view.addEventListener('keydown', (e) => { const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (step) fill(on + step); });

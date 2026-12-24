@@ -1,0 +1,942 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blackbar: share a screenshot safely</title>
+<meta name="description" content="An interactive hero for a screenshot redaction tool: drag a marker over a name in a printed chat and every appearance is struck out, then save a copy without the words.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · hero · custom · component scope · signature: a fat orange marker that follows the pointer and lays real bristle ink over a printed chat, then hops to every other appearance of the same name */
+/* Hallmark · pre-emit critique: P5 H5 E4 S4 R4 V5 · weakest: E, the marker body hides what sits under it; it rests at the last stroke with its barrel pointing off the page */
+:root {
+  --pv-mat: oklch(27% 0.012 250);
+  --pv-mat-lit: oklch(37% 0.016 245);
+  --pv-mat-deep: oklch(17% 0.012 255);
+  --pv-print: oklch(86% 0.02 235);
+  --pv-paper: oklch(98.5% 0.003 240);
+  --pv-paper-shade: oklch(90% 0.008 245);
+  --pv-screen: oklch(99.5% 0.002 240);
+  --pv-grey-bubble: oklch(94% 0.006 250);
+  --pv-blue-bubble: oklch(88% 0.055 232);
+  --pv-chat-ink: oklch(24% 0.02 255);
+  --pv-chat-soft: oklch(47% 0.02 255);
+  --pv-chat-line: oklch(90% 0.008 250);
+  --pv-avatar: oklch(80% 0.07 165);
+  --pv-ink: oklch(16% 0.008 260);
+  --pv-orange: oklch(71% 0.195 45);
+  --pv-orange-lit: oklch(83% 0.14 62);
+  --pv-orange-hot: oklch(77% 0.175 52);
+  --pv-orange-shade: oklch(55% 0.175 38);
+  --pv-orange-deep: oklch(38% 0.12 36);
+  --pv-white: oklch(97.5% 0.004 90);
+  --pv-soft: oklch(84% 0.012 245);
+  --pv-tape: oklch(87% 0.055 88);
+  --pv-tape-lit: oklch(94% 0.04 92);
+  --pv-tape-shade: oklch(72% 0.065 78);
+  --pv-tape-deep: oklch(52% 0.06 68);
+  --pv-card: oklch(62% 0.06 62);
+  --pv-card-deep: oklch(40% 0.045 55);
+  --pv-steel-lit: oklch(95% 0.006 240);
+  --pv-steel: oklch(74% 0.012 245);
+  --pv-steel-shade: oklch(48% 0.014 250);
+  --pv-steel-deep: oklch(29% 0.012 255);
+  --pv-shadow: oklch(8% 0.01 260);
+  --pv-gloss: oklch(100% 0 0);
+  --pv-font: "Schibsted Grotesk", "Segoe UI", system-ui, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body { background: var(--pv-mat); }
+
+.pv {
+  --pw: min(43vw, 67svh, 800px);
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  background: var(--pv-mat);
+  color: var(--pv-white);
+  font-family: var(--pv-font);
+  font-size: 1rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+.pv *, .pv *::before, .pv *::after { box-sizing: border-box; }
+.pv :where(h1, p, ol, ul) { margin: 0; padding: 0; list-style: none; }
+.pv :where(h1) { text-wrap: balance; }
+.pv :where(button) { font: inherit; color: inherit; cursor: pointer; }
+.pv [hidden] { display: none; }
+.pv :focus-visible { outline: 3px solid var(--pv-orange-hot); outline-offset: 3px; }
+
+/* The mat: a full-bleed printed cutting mat */
+.pv-mat { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; }
+.pv-mat text { fill: var(--pv-print); font: 500 11px/1 var(--pv-font); }
+
+/* Top row */
+.pv-top {
+  position: relative;
+  z-index: 3;
+  width: min(100%, 1560px);
+  margin-inline: auto;
+  padding: 24px clamp(20px, 5vw, 64px) 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.pv-brand { display: inline-flex; align-items: center; gap: 12px; font-size: 1.375rem; font-weight: 800; letter-spacing: -0.03em; }
+.pv-brand svg { width: 38px; height: 30px; }
+.pv-quiet {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 12px;
+  margin-right: -12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--pv-white);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.pv-quiet svg { width: 18px; height: 18px; }
+.pv-quiet:hover { background: oklch(from var(--pv-white) l c h / 0.12); }
+.pv-quiet:active { transform: translateY(1px); }
+.pv:not([data-js]) .pv-quiet { display: none; }
+
+/* Words and controls */
+.pv-body {
+  width: min(100%, 1560px);
+  margin-inline: auto;
+  padding: 0 clamp(20px, 5vw, 64px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.42fr);
+  align-items: center;
+}
+.pv-copy { position: relative; z-index: 2; container-type: inline-size; padding-bottom: 40px; }
+.pv-title {
+  word-spacing: 0.05em;
+  font-size: min(27cqi, 9.4rem);
+  font-weight: 850;
+  line-height: 0.88;
+  letter-spacing: -0.055em;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.pv-lede { max-width: 30ch; margin-top: 28px; font-size: 1.1875rem; line-height: 1.45; color: var(--pv-white); }
+.pv-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.pv:not([data-js]) .pv-actions, .pv:not([data-js]) .pv-count { display: none; }
+.pv-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 1.0625rem;
+  white-space: nowrap;
+}
+.pv-btn svg { width: 20px; height: 20px; flex: none; }
+.pv-btn-main {
+  background: var(--pv-orange);
+  color: var(--pv-ink);
+  box-shadow: inset 0 1px 0 var(--pv-orange-lit), inset 0 -3px 0 var(--pv-orange-shade), 0 6px 14px -4px oklch(from var(--pv-shadow) l c h / 0.7);
+}
+.pv-btn-main:hover { background: var(--pv-orange-hot); }
+.pv-btn-save { background: var(--pv-mat-deep); box-shadow: inset 0 0 0 2px var(--pv-soft); color: var(--pv-white); }
+.pv-btn-save:hover { background: var(--pv-white); color: var(--pv-ink); box-shadow: inset 0 0 0 2px var(--pv-white); }
+.pv-btn:active { transform: translateY(2px); }
+.pv-btn:disabled { opacity: 0.6; cursor: progress; }
+
+/* The count lives on a torn strip of masking tape */
+.pv-count { position: relative; width: max-content; max-width: 100%; min-height: 50px; display: flex; align-items: center; margin-top: 32px; padding: 0 28px 0 24px; color: var(--pv-ink); font-weight: 650; font-size: 1.0625rem; line-height: 1.3; transform: rotate(-1.6deg); }
+.pv-count svg { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; overflow: visible; }
+  .pv-count span { white-space: pre; }
+.pv-count strong { font-weight: 850; font-size: 1.375rem; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+
+/* The desk: print, props, marker. Everything on the print is sized in em. */
+.pv-desk { position: relative; display: grid; place-items: center; min-width: 0; font-size: calc(var(--pw) / 30); }
+.pv-prop { position: absolute; pointer-events: none; overflow: visible; }
+.pv-roll { width: 15em; right: -7em; bottom: -1.2em; }
+.pv-knife { width: 20.5em; left: -19.5em; bottom: 0.6em; transform: rotate(-7deg); }
+.pv-cap { width: 5.4em; right: -4em; top: 5em; transform: rotate(24deg); }
+
+.pv-sheet { position: relative; width: var(--pw); transform: rotate(2.6deg) translateX(-1.4em); touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.pv-sheet-shadow { position: absolute; inset: -3em; width: calc(100% + 6em); height: calc(100% + 6em); pointer-events: none; }
+.pv-print {
+  position: relative;
+  padding: 1.15em 1.15em 1.5em;
+  background: linear-gradient(140deg, var(--pv-paper), var(--pv-paper) 55%, var(--pv-paper-shade));
+  border-radius: 2px;
+  box-shadow: inset 1px 1px 0 var(--pv-gloss), inset -1px -1px 0 oklch(from var(--pv-chat-soft) l c h / 0.35);
+}
+.pv-gloss { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.pv-ink { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.pv-tab { position: absolute; width: 6em; height: 2.1em; pointer-events: none; overflow: visible; }
+.pv-tab-a { left: -2.1em; top: -0.5em; transform: rotate(-42deg); }
+.pv-tab-b { right: -2.3em; top: -0.3em; transform: rotate(39deg); }
+
+/* The chat, printed */
+.pv-chat { background: var(--pv-screen); color: var(--pv-chat-ink); box-shadow: 0 0 0 1px var(--pv-chat-line); line-height: 1.36; }
+.pv-status { display: flex; justify-content: space-between; align-items: center; padding: 0.55em 1.1em 0; font-size: 0.82em; font-weight: 700; }
+.pv-status svg { width: 4.4em; height: 1em; }
+.pv-head { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; gap: 0.7em; padding: 0.75em 0.95em; border-bottom: 1px solid var(--pv-chat-line); }
+.pv-head svg { width: 1.3em; height: 1.3em; color: var(--pv-chat-soft); }
+.pv-face { display: grid; place-items: center; width: 2.7em; height: 2.7em; border-radius: 50%; background: var(--pv-avatar); font-weight: 700; }
+.pv-who { display: grid; }
+.pv-who strong { font-size: 1.18em; font-weight: 750; letter-spacing: -0.02em; }
+.pv-who small { font-size: 0.8em; color: var(--pv-chat-soft); }
+.pv-icons { display: flex; gap: 0.9em; }
+.pv-msgs { display: flex; flex-direction: column; gap: 0.5em; padding: 0.9em 0.95em 1em; }
+.pv-day { align-self: center; font-size: 0.8em; color: var(--pv-chat-soft); }
+.pv-b { max-width: 80%; padding: 0.55em 0.9em 0.6em; border-radius: 1.15em; background: var(--pv-grey-bubble); font-size: 1.08em; }
+.pv-b.is-them { align-self: flex-start; border-bottom-left-radius: 0.35em; }
+.pv-b.is-me { align-self: flex-end; background: var(--pv-blue-bubble); border-bottom-right-radius: 0.35em; }
+.pv-foot { display: flex; align-items: center; gap: 0.7em; padding: 0.6em 0.95em 0.8em; border-top: 1px solid var(--pv-chat-line); color: var(--pv-chat-soft); }
+.pv-field { flex: 1; padding: 0.45em 1em; border-radius: 2em; box-shadow: inset 0 0 0 1px var(--pv-chat-line); font-size: 0.95em; }
+.pv-send { display: grid; place-items: center; width: 2.2em; height: 2.2em; border-radius: 50%; background: var(--pv-chat-ink); color: var(--pv-screen); }
+.pv-send svg { width: 1.1em; height: 1.1em; }
+.pv-t { border-radius: 4px; }
+.pv[data-js] .pv-sheet { cursor: crosshair; }
+.pv-t[data-phone] { white-space: nowrap; }
+
+/* The marker */
+.pv-marker { position: absolute; left: 0; top: 0; width: 21em; pointer-events: none; overflow: visible; transform-origin: 0 50%; will-change: transform; }
+.pv:not([data-js]) .pv-marker { left: 78%; top: 88%; transform: rotate(38deg); }
+.pv-label { fill: var(--pv-white); font: 850 27px/1 var(--pv-font); letter-spacing: -0.04em; }
+.pv-label-sm { fill: var(--pv-orange-lit); font: 600 8.6px/1 var(--pv-font); }
+
+.pv-live { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 1100px) {
+  .pv { --pw: min(47vw, 82svh); }
+  .pv-lede { font-size: 1.0625rem; }
+  .pv-knife { display: none; }
+}
+@media (max-width: 860px) {
+  .pv { --pw: min(91vw, 620px); }
+  .pv-top { padding-top: 16px; }
+  .pv-brand { font-size: 1.25rem; }
+  .pv-body { grid-template-columns: minmax(0, 1fr); align-items: start; row-gap: 40px; padding-block: 20px 72px; }
+  .pv-copy { padding-bottom: 0; }
+  .pv-title { font-size: min(18.4cqi, 7rem); }
+  .pv-lede { max-width: 36ch; margin-top: 12px; }
+  .pv-actions { margin-top: 20px; }
+  .pv-count { margin-top: 20px; }
+  .pv-sheet { transform: rotate(1.4deg); }
+  .pv-roll { right: -9em; bottom: -5em; }
+  .pv-cap { display: none; }
+  .pv-marker { width: 17em; }
+}
+@media (max-width: 520px) {
+  .pv-chat { font-size: 1.12em; }
+  .pv-b { max-width: 88%; }
+  .pv-btn { flex: 1 1 auto; padding: 0 12px; }
+}
+</style>
+</head>
+<body>
+<main>
+<section class="pv" aria-labelledby="pv-title">
+
+  <svg class="pv-mat" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <pattern id="pv-g1" width="15" height="15" patternUnits="userSpaceOnUse"><path d="M15 0H0V15" fill="none" style="stroke:var(--pv-print)" stroke-width=".5" opacity=".13"/></pattern>
+      <pattern id="pv-g2" width="75" height="75" patternUnits="userSpaceOnUse"><path d="M75 0H0V75" fill="none" style="stroke:var(--pv-print)" stroke-width="1" opacity=".24"/></pattern>
+      <pattern id="pv-g3" width="150" height="150" patternUnits="userSpaceOnUse"><path d="M0-6V6M-6 0H6M150-6V6M144 0H156M0 144V156M-6 150H6M150 144V156M144 150H156" fill="none" style="stroke:var(--pv-print)" stroke-width="1.6" opacity=".6"/></pattern>
+      <radialGradient id="pv-light" cx=".3" cy=".08" r="1.05">
+        <stop offset="0" style="stop-color:var(--pv-mat-lit)"/>
+        <stop offset=".48" style="stop-color:var(--pv-mat)"/>
+        <stop offset="1" style="stop-color:var(--pv-mat-deep)"/>
+      </radialGradient>
+      <filter id="pv-grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  .9 0 0 0 -.42"/></filter>
+      <filter id="pv-blotch" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".006 .009" numOctaves="3" seed="9"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.4 0 0 0 -.55"/></filter>
+    </defs>
+    <rect width="1440" height="900" fill="url(#pv-light)"/>
+    <rect width="1440" height="900" filter="url(#pv-blotch)" opacity=".4"/>
+    <g transform="rotate(-4 720 450)">
+      <rect x="-75" y="-150" width="1650" height="1125" fill="url(#pv-g1)"/>
+      <rect x="-75" y="-150" width="1650" height="1125" fill="url(#pv-g2)"/>
+      <rect x="-75" y="-150" width="1650" height="1125" fill="url(#pv-g3)"/>
+      <g fill="none" style="stroke:var(--pv-print)" stroke-width="1" opacity=".2">
+        <path d="M600 825 1575-150M600 825 1162.900-150"/>
+        <path d="M1050 825A450 450 0 0 0 150 825M900 825A300 300 0 0 0 300 825M750 825A150 150 0 0 0 450 825" stroke-dasharray="7 5"/>
+      </g>
+      <g data-ruler fill="none" style="stroke:var(--pv-print)" stroke-width="1.100"></g>
+      <g data-numbers opacity=".85"></g>
+      <g data-scars fill="none" style="stroke:var(--pv-steel-lit)" stroke-linecap="round"></g>
+    </g>
+    <rect width="1440" height="900" filter="url(#pv-grain)" opacity=".16"/>
+  </svg>
+
+  <header class="pv-top">
+    <span class="pv-brand">
+      <svg viewBox="0 0 38 30" aria-hidden="true"><rect x="1" y="1" width="36" height="28" rx="6" style="fill:var(--pv-white)"/><path d="M7 8.500H22M7 22H27" style="stroke:var(--pv-steel)" stroke-width="2.600" stroke-linecap="round"/><path d="M6 11.800 32 11.100 31.200 18.700 6.900 19Z" style="fill:var(--pv-orange)"/></svg>
+      Blackbar
+    </span>
+    <button class="pv-quiet" type="button" data-reset>
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.500V8.500H8M4.300 8.500A6.300 6.300 0 1 1 3.900 12"/></svg>
+      Fresh print
+    </button>
+  </header>
+
+  <div class="pv-body">
+    <div class="pv-copy">
+      <h1 class="pv-title" id="pv-title">Share it safely.</h1>
+      <p class="pv-lede">Drag the marker over a name. Every other mention goes with it.</p>
+      <div class="pv-actions">
+        <button class="pv-btn pv-btn-main" type="button" data-primary data-all>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5H12M2 15H9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="1" y="7.600" width="18" height="4.800" rx="1" fill="currentColor"/></svg>
+          <span data-all-label>Hide everything private</span>
+        </button>
+        <button class="pv-btn pv-btn-save" type="button" data-save>
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3V12.500M6 9 10 13 14 9M3.500 14.500V17H16.500V14.500"/></svg>
+          Save safe copy
+        </button>
+      </div>
+      <p class="pv-count">
+        <svg viewBox="0 0 300 48" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M3 4 0 9 4 14 1 20 5 26 1 32 4 38 1 46 296 47 299 41 295 36 299 30 296 23 300 17 296 11 299 2Z" transform="translate(3 5)" style="fill:var(--pv-shadow)" opacity=".4"/>
+          <path d="M3 2 0 8 4 13 1 19 5 25 1 31 4 37 1 46 296 47 299 41 295 36 299 30 296 23 300 17 296 11 299 1Z" style="fill:var(--pv-tape)"/>
+          <path d="M3 2 299 1 297 7 2 8Z" style="fill:var(--pv-tape-lit)" opacity=".8"/>
+          <path d="M22 2V47M23 2V47M61 2V47M88 2V47M121 2V47M123 2V47M170 2V47M201 2V47M226 2V47M262 2V47M281 2V47" style="stroke:var(--pv-tape-shade)" stroke-width=".7" opacity=".45"/>
+        </svg>
+        <span data-count></span>
+      </p>
+      <p class="pv-live" role="status" aria-live="polite" data-live></p>
+    </div>
+
+    <div class="pv-desk">
+      <!-- Masking tape, seen from above -->
+      <svg class="pv-prop pv-roll" viewBox="0 0 300 300" aria-hidden="true">
+        <defs>
+          <radialGradient id="pv-r1" cx=".34" cy=".28" r=".85"><stop offset="0" style="stop-color:var(--pv-tape-lit)"/><stop offset=".55" style="stop-color:var(--pv-tape)"/><stop offset="1" style="stop-color:var(--pv-tape-shade)"/></radialGradient>
+          <linearGradient id="pv-r2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--pv-card-deep)"/><stop offset="1" style="stop-color:var(--pv-card)"/></linearGradient>
+          <filter id="pv-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="11"/></filter>
+        </defs>
+        <ellipse cx="172" cy="178" rx="136" ry="134" style="fill:var(--pv-shadow)" opacity=".62" filter="url(#pv-soft)"/>
+        <circle cx="158" cy="160" r="134" style="fill:var(--pv-tape-deep)"/>
+        <circle cx="154" cy="155" r="134" style="fill:var(--pv-tape-shade)"/>
+        <path d="M150 16C196 13 240 30 268 66L284 52 292 57 296 49 303 54C280 20 228-6 176 2Z" style="fill:var(--pv-tape-shade)"/>
+        <circle cx="150" cy="150" r="134" fill="url(#pv-r1)"/>
+        <g data-rings fill="none" style="stroke:var(--pv-tape-deep)"></g>
+        <circle cx="150" cy="150" r="74" style="fill:var(--pv-card)"/>
+        <circle cx="150" cy="150" r="66" fill="url(#pv-r2)"/>
+        <clipPath id="pv-hole"><circle cx="150" cy="150" r="63"/></clipPath>
+        <g clip-path="url(#pv-hole)"><rect x="80" y="80" width="140" height="140" style="fill:var(--pv-mat-deep)"/><circle cx="168" cy="172" r="63" style="fill:var(--pv-mat)"/><path d="M80 122H230M80 162H230M80 202H230M126 80V220M166 80V220M206 80V220" style="stroke:var(--pv-print)" opacity=".2"/></g>
+        <path d="M31 118A123 123 0 0 1 118 31" fill="none" style="stroke:var(--pv-gloss)" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+      </svg>
+
+      <!-- Craft knife -->
+      <svg class="pv-prop pv-knife" viewBox="0 0 480 90" aria-hidden="true">
+        <defs>
+          <linearGradient id="pv-k1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--pv-steel)"/><stop offset=".18" style="stop-color:var(--pv-steel-lit)"/><stop offset=".34" style="stop-color:var(--pv-steel)"/><stop offset=".66" style="stop-color:var(--pv-steel-shade)"/><stop offset=".86" style="stop-color:var(--pv-steel-deep)"/><stop offset="1" style="stop-color:var(--pv-steel-shade)"/></linearGradient>
+          <linearGradient id="pv-k2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--pv-steel-lit)"/><stop offset=".5" style="stop-color:var(--pv-steel)"/><stop offset="1" style="stop-color:var(--pv-steel-lit)"/></linearGradient>
+          <pattern id="pv-knurl" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5 5 0M0 0 5 5" style="stroke:var(--pv-steel-deep)" stroke-width="1.100" opacity=".75"/></pattern>
+          <filter id="pv-soft2" x="-10%" y="-60%" width="120%" height="260%"><feGaussianBlur stdDeviation="6"/></filter>
+        </defs>
+        <path d="M34 50H440V66H34L-6 78Z" transform="translate(9 12)" style="fill:var(--pv-shadow)" opacity=".7" filter="url(#pv-soft2)"/>
+        <path d="M400 31H70L14 61 6 66 74 60H400Z" fill="none"/>
+        <path d="M100 37 58 34 2 64C28 66 60 62 100 56Z" fill="url(#pv-k2)"/>
+        <path d="M2 64C28 66 60 62 100 56L98 52C62 58 34 61 8 61Z" style="fill:var(--pv-gloss)"/>
+        <path d="M58 34 2 64" style="stroke:var(--pv-steel-deep)" stroke-width="1"/>
+        <path d="M66 41 90 42 90 50 74 52Z" style="fill:var(--pv-steel-shade)"/>
+        <path d="M92 33 118 27H132V63H118L92 58Z" fill="url(#pv-k1)"/>
+        <path d="M97 45H118" style="stroke:var(--pv-steel-deep)" stroke-width="2.500"/>
+        <rect x="130" y="24" width="112" height="42" rx="3" fill="url(#pv-k1)"/>
+        <rect x="136" y="24" width="100" height="42" fill="url(#pv-knurl)"/>
+        <path d="M130 30H242" style="stroke:var(--pv-gloss)" stroke-width="2" opacity=".6"/>
+        <rect x="242" y="27" width="10" height="36" fill="url(#pv-k1)"/>
+        <rect x="252" y="25" width="196" height="40" rx="4" fill="url(#pv-k1)"/>
+        <path d="M262 33H436" style="stroke:var(--pv-gloss)" stroke-width="2.500" stroke-linecap="round" opacity=".75"/>
+        <rect x="336" y="25" width="26" height="40" style="fill:var(--pv-orange)" opacity=".92"/>
+        <rect x="336" y="25" width="26" height="40" fill="url(#pv-k1)" opacity=".28"/>
+        <path d="M448 27C464 30 470 38 470 45S464 60 448 63Z" fill="url(#pv-k1)"/>
+        <path d="M424 25V65M430 25V65" style="stroke:var(--pv-steel-deep)" opacity=".7"/>
+      </svg>
+
+      <!-- Marker cap, set down on the mat -->
+      <svg class="pv-prop pv-cap" viewBox="0 0 120 80" aria-hidden="true">
+        <rect x="14" y="20" width="104" height="58" rx="12" style="fill:var(--pv-shadow)" opacity=".6" filter="url(#pv-soft2)"/>
+        <rect x="4" y="6" width="104" height="58" rx="9" fill="url(#pv-m1)"/>
+        <path d="M22 6V64M29 6V64M36 6V64M43 6V64M50 6V64" style="stroke:var(--pv-orange-deep)" stroke-width="2" opacity=".55"/>
+        <path d="M24 6V64M31 6V64M38 6V64M45 6V64M52 6V64" style="stroke:var(--pv-orange-lit)" stroke-width="1" opacity=".5"/>
+        <path d="M10 16H100" style="stroke:var(--pv-gloss)" stroke-width="3.500" stroke-linecap="round" opacity=".55"/>
+        <ellipse cx="107" cy="35" rx="8" ry="28.500" style="fill:var(--pv-orange-deep)"/>
+        <ellipse cx="108" cy="36" rx="5" ry="23" style="fill:var(--pv-ink)"/>
+      </svg>
+
+      <div class="pv-sheet" data-sheet>
+        <svg class="pv-sheet-shadow" viewBox="0 0 660 760" preserveAspectRatio="none" aria-hidden="true">
+          <defs><filter id="pv-s1" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="17"/></filter><filter id="pv-s2"><feGaussianBlur stdDeviation="4"/></filter></defs>
+          <path d="M76 74H592L618 726 560 708 330 700 72 704Z" style="fill:var(--pv-shadow)" opacity=".7" filter="url(#pv-s1)"/>
+          <path d="M66 66H598L601 702H66Z" style="fill:var(--pv-shadow)" opacity=".55" filter="url(#pv-s2)"/>
+        </svg>
+        <div class="pv-print">
+          <div class="pv-chat" role="group" aria-label="Sample chat, printed. Each private detail is a button that hides it everywhere.">
+            <div class="pv-status"><span>14:12</span><svg viewBox="0 0 62 14" aria-hidden="true"><path d="M1 10H4V13H1ZM6 7.500H9V13H6ZM11 4.500H14V13H11ZM16 1.500H19V13H16Z" fill="currentColor"/><path d="M33 2.500H55A2 2 0 0 1 57 4.500V10.500A2 2 0 0 1 55 12.500H33A2 2 0 0 1 31 10.500V4.500A2 2 0 0 1 33 2.500ZM59.500 6V9" fill="none" stroke="currentColor" stroke-width="1.300" stroke-linecap="round"/><rect x="33" y="4.500" width="16" height="6" rx="1" fill="currentColor"/></svg></div>
+            <div class="pv-head" data-box>
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon><path d="M12.500 4 6.500 10 12.500 16"/></svg>
+              <span class="pv-face" data-box><span class="pv-t" data-key="nadia">NB</span></span>
+              <span class="pv-who"><strong><span class="pv-t" data-key="nadia">Nadia</span> <span class="pv-t" data-key="brook">Brook</span></strong><small>Sample conversation</small></span>
+              <span class="pv-icons">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round" aria-hidden="true" data-icon><path d="M4 3.500 7 3 8.500 7 6.800 8.500A9 9 0 0 0 11.500 13.200L13 11.500 17 13 16.500 16C10 17.500 2.500 10 4 3.500Z"/></svg>
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round" aria-hidden="true" data-icon><path d="M2.500 5.500H12.500V14.500H2.500ZM12.500 9 17.500 6V14L12.500 11"/></svg>
+              </span>
+            </div>
+            <div class="pv-msgs">
+              <p class="pv-day">Tuesday 14:08</p>
+              <p class="pv-b is-them" data-box>Hi <span class="pv-t" data-key="theo">Theo</span>, it’s <span class="pv-t" data-key="nadia">Nadia</span> about the flat. Want to see it on Saturday?</p>
+              <p class="pv-b is-me" data-box>Yes please! Can <span class="pv-t" data-key="priya">Priya</span> come too?</p>
+              <p class="pv-b is-them" data-box>Of course. It’s <span class="pv-t" data-key="address">48 Juniper Street, flat&nbsp;6</span>. Ring the bell marked <span class="pv-t" data-key="brook">Brook</span>.</p>
+              <p class="pv-b is-them" data-box>If <span class="pv-t" data-key="priya">Priya</span> gets lost, my number is <span class="pv-t" data-key="phone" data-phone>555 0142</span>.</p>
+              <p class="pv-b is-me" data-box><span class="pv-t" data-key="nadia">Nadia</span>, you’re a star. <span class="pv-t" data-key="priya">Priya</span> says thank you.</p>
+            </div>
+            <div class="pv-foot" data-box>
+              <span class="pv-field" data-box>Message</span>
+              <span class="pv-send" data-box><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-icon><path d="M10 16V4.500M5 9 10 4 15 9"/></svg></span>
+            </div>
+          </div>
+          <canvas class="pv-ink" data-ink aria-hidden="true"></canvas>
+          <svg class="pv-gloss" viewBox="0 0 560 660" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="pv-gl" x1="0" y1="0" x2="1" y2=".55"><stop offset="0" style="stop-color:var(--pv-gloss)" stop-opacity=".5"/><stop offset="1" style="stop-color:var(--pv-gloss)" stop-opacity="0"/></linearGradient>
+              <linearGradient id="pv-tone" x1=".1" y1="0" x2=".9" y2="1"><stop offset="0" style="stop-color:var(--pv-mat-lit)" stop-opacity=".02"/><stop offset=".5" style="stop-color:var(--pv-mat-lit)" stop-opacity=".045"/><stop offset="1" style="stop-color:var(--pv-mat-lit)" stop-opacity=".13"/></linearGradient>
+              <linearGradient id="pv-curl" x1=".55" y1=".6" x2="1" y2="1"><stop offset="0" style="stop-color:var(--pv-shadow)" stop-opacity="0"/><stop offset=".72" style="stop-color:var(--pv-shadow)" stop-opacity=".1"/><stop offset=".86" style="stop-color:var(--pv-gloss)" stop-opacity=".5"/><stop offset="1" style="stop-color:var(--pv-shadow)" stop-opacity=".16"/></linearGradient>
+            </defs>
+            <rect width="560" height="660" fill="url(#pv-tone)"/>
+            <path d="M392 0H524L248 660H86Z" fill="url(#pv-gl)" opacity=".5"/>
+            <path d="M546 0H560V28L296 660H270Z" fill="url(#pv-gl)" opacity=".6"/>
+            <path d="M300 660 560 420V660Z" fill="url(#pv-curl)"/>
+          </svg>
+        </div>
+        <svg class="pv-tab pv-tab-a" viewBox="0 0 120 42" preserveAspectRatio="none" aria-hidden="true"><path d="M4 5 1 10 5 15 1 21 4 28 1 35 3 41 116 42 119 35 115 29 119 22 116 14 119 7 117 2Z" transform="translate(2 4)" style="fill:var(--pv-shadow)" opacity=".28"/><path d="M4 2 1 8 5 13 1 19 4 26 1 33 3 40 116 41 119 34 115 28 119 21 116 13 119 6 117 1Z" style="fill:var(--pv-tape)" opacity=".94"/><path d="M4 2 117 1 116 8 2 9Z" style="fill:var(--pv-tape-lit)" opacity=".8"/><path d="M18 2V40M31 2V40M33 2V40M52 2V40M70 2V40M86 2V40M88 2V40M103 2V40" style="stroke:var(--pv-tape-deep)" stroke-width=".7" opacity=".3"/></svg>
+        <svg class="pv-tab pv-tab-b" viewBox="0 0 120 42" preserveAspectRatio="none" aria-hidden="true"><path d="M4 5 1 10 5 15 1 21 4 28 1 35 3 41 116 42 119 35 115 29 119 22 116 14 119 7 117 2Z" transform="translate(1 5)" style="fill:var(--pv-shadow)" opacity=".28"/><path d="M4 2 1 8 5 13 1 19 4 26 1 33 3 40 116 41 119 34 115 28 119 21 116 13 119 6 117 1Z" style="fill:var(--pv-tape)" opacity=".94"/><path d="M4 2 117 1 116 8 2 9Z" style="fill:var(--pv-tape-lit)" opacity=".5"/><path d="M12 2V40M27 2V40M44 2V40M47 2V40M66 2V40M81 2V40M99 2V40M101 2V40" style="stroke:var(--pv-tape-deep)" stroke-width=".7" opacity=".3"/></svg>
+
+        <!-- The marker: nib at 0,60 -->
+        <svg class="pv-marker" viewBox="0 0 520 120" data-marker aria-hidden="true">
+          <defs>
+            <linearGradient id="pv-m1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--pv-orange-shade)"/><stop offset=".07" style="stop-color:var(--pv-orange)"/><stop offset=".17" style="stop-color:var(--pv-orange-lit)"/><stop offset=".3" style="stop-color:var(--pv-orange-hot)"/><stop offset=".55" style="stop-color:var(--pv-orange)"/><stop offset=".84" style="stop-color:var(--pv-orange-shade)"/><stop offset="1" style="stop-color:var(--pv-orange-deep)"/></linearGradient>
+            <linearGradient id="pv-m2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--pv-steel-deep)"/><stop offset=".2" style="stop-color:var(--pv-steel-shade)"/><stop offset=".5" style="stop-color:var(--pv-mat-deep)"/><stop offset="1" style="stop-color:var(--pv-ink)"/></linearGradient>
+          </defs>
+          <g style="fill:var(--pv-shadow);stroke:var(--pv-shadow)" stroke-width="14" stroke-linejoin="round">
+            <path d="M12.0 66 L120 36.8 L496 68.0 L496 188.0 L120 123.2Z" opacity="0.035"/><path d="M13.6 66 L120 39.8 L492.6 72.2 L492.6 183.8 L120 120.2Z" opacity="0.040"/><path d="M15.2 66 L120 42.8 L489.2 76.4 L489.2 179.6 L120 117.2Z" opacity="0.045"/><path d="M16.8 66 L120 45.9 L485.8 80.6 L485.8 175.4 L120 114.1Z" opacity="0.050"/><path d="M18.4 66 L120 48.9 L482.4 84.8 L482.4 171.2 L120 111.1Z" opacity="0.055"/><path d="M20.0 66 L120 51.9 L479 89.0 L479 167.0 L120 108.1Z" opacity="0.060"/><path d="M21.6 66 L120 54.9 L475.6 93.2 L475.6 162.8 L120 105.1Z" opacity="0.065"/><path d="M23.2 66 L120 58.0 L472.2 97.4 L472.2 158.6 L120 102.0Z" opacity="0.070"/><path d="M24.8 66 L120 61.0 L468.8 101.6 L468.8 154.4 L120 99.0Z" opacity="0.075"/><path d="M26.4 66 L120 64.0 L465.4 105.8 L465.4 150.2 L120 96.0Z" opacity="0.080"/><path d="M28.0 66 L120 67.0 L462 110.0 L462 146.0 L120 93.0Z" opacity="0.085"/><path d="M29.6 66 L120 70.1 L458.6 114.2 L458.6 141.8 L120 89.9Z" opacity="0.090"/>
+          </g>
+          <path d="M1 73 0 57 9 45 42 40V80L12 80Z" style="fill:var(--pv-ink)"/>
+          <path d="M3 58 11 48 42 43V51Z" style="fill:var(--pv-steel-shade)" opacity=".7"/>
+          <path d="M38 36 84 26V94L38 84Z" fill="url(#pv-m2)"/>
+          <path d="M46 36V84M54 34V86M62 32V88M70 30V90" style="stroke:var(--pv-steel-shade)" stroke-width="1.600" opacity=".7"/>
+          <path d="M40 39 84 30" style="stroke:var(--pv-steel)" stroke-width="2" opacity=".6"/>
+          <rect x="82" y="20" width="26" height="80" rx="4" fill="url(#pv-m1)"/>
+          <path d="M90 20V100M96 20V100" style="stroke:var(--pv-orange-deep)" stroke-width="1.500" opacity=".5"/>
+          <rect x="106" y="13" width="376" height="94" rx="7" fill="url(#pv-m1)"/>
+          <rect x="140" y="13" width="236" height="94" style="fill:var(--pv-ink)"/>
+          <rect x="140" y="13" width="236" height="94" fill="url(#pv-m2)" opacity=".9"/>
+          <path d="M140 13H146V107H140ZM370 13H376V107H370Z" style="fill:var(--pv-white)" opacity=".9"/>
+          <text class="pv-label" x="160" y="62">Blackbar</text>
+          <text class="pv-label-sm" x="161" y="79">Opaque ink, chisel nib, 15 mm</text>
+          <path d="M291 40H356V47H291ZM291 52H334V59H291ZM291 64H348V71H291Z" style="fill:var(--pv-orange)"/>
+          <path d="M392 13V107M400 13V107M408 13V107M416 13V107M424 13V107M432 13V107" style="stroke:var(--pv-orange-deep)" stroke-width="2.400" opacity=".5"/>
+          <path d="M394.400 13V107M402.400 13V107M410.400 13V107M418.400 13V107M426.400 13V107M434.400 13V107" style="stroke:var(--pv-orange-lit)" stroke-width="1.200" opacity=".55"/>
+          <path d="M482 17C500 20 512 34 512 60S500 100 482 103Z" fill="url(#pv-m1)"/>
+          <ellipse cx="502" cy="60" rx="7" ry="22" style="fill:var(--pv-orange-deep)" opacity=".55"/>
+          <path d="M116 27H470" style="stroke:var(--pv-gloss)" stroke-width="5" stroke-linecap="round" opacity=".62"/>
+          <path d="M150 35H330" style="stroke:var(--pv-gloss)" stroke-width="1.500" stroke-linecap="round" opacity=".35"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<script>
+(() => {
+  const root = document.querySelector('.pv');
+  if (!root) return;
+  const $ = (s) => root.querySelector(s);
+  const NS = 'http://www.w3.org/2000/svg';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const css = getComputedStyle(root);
+  const tok = (n) => css.getPropertyValue('--pv-' + n).trim();
+  const rnd = (seed) => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+  /* ---------- Printed mat: ruler, numbers, old cuts ---------- */
+  (() => {
+    const r = rnd(7);
+    let ticks = '';
+    for (let i = 0; i <= 110; i++) { const x = -75 + i * 15, l = i % 5 ? 7 : 15; ticks += `M${x} 825V${825 + l}`; }
+    for (let i = 0; i <= 65; i++) { const y = 825 - i * 15, l = i % 5 ? 7 : 15; ticks += `M0 ${y}H${l}`; }
+    $('[data-ruler]').innerHTML = `<path d="M0-150V825M-75 825H1575" stroke-width="2" opacity=".6"/><path d="${ticks}" opacity=".6"/>`;
+    let nums = '';
+    for (let i = 1; i <= 20; i++) nums += `<text x="${i * 75}" y="856" text-anchor="middle">${i * 5}</text>`;
+    for (let i = 1; i <= 12; i++) nums += `<text x="20" y="${829 - i * 75}">${i * 5}</text>`;
+    nums += '<text x="1090" y="-104" transform="rotate(-45 1090 -104)">45°</text>';
+    $('[data-numbers]').innerHTML = nums;
+    let scars = '';
+    for (let i = 0; i < 46; i++) {
+      const x = r() * 1500, y = r() * 840 - 60, a = r() * 3.14, l = 20 + r() * 150;
+      scars += `<path d="M${x.toFixed(1)} ${y.toFixed(1)}l${(Math.cos(a) * l).toFixed(1)} ${(Math.sin(a) * l).toFixed(1)}" stroke-width="${(0.5 + r() * 0.9).toFixed(2)}" opacity="${(0.05 + r() * 0.16).toFixed(2)}"/>`;
+    }
+    $('[data-scars]').innerHTML = scars;
+    let rings = '';
+    for (let i = 0; i < 19; i++) rings += `<circle cx="${150 + r() * 0.8}" cy="${150 + r() * 0.8}" r="${(78 + i * 2.9 + r()).toFixed(1)}" stroke-width="${(0.4 + r() * 0.9).toFixed(2)}" opacity="${(0.14 + r() * 0.3).toFixed(2)}"/>`;
+    $('[data-rings]').innerHTML = rings;
+  })();
+
+  /* ---------- The words on the print ---------- */
+  const sheet = $('[data-sheet]'), print = $('.pv-print'), ink = $('[data-ink]'), marker = $('[data-marker]');
+  const chat = $('.pv-chat'), live = $('[data-live]'), countEl = $('[data-count]');
+  const kind = (k) => k === 'phone' ? 'phone number' : k === 'address' ? 'address' : 'name';
+
+  // Every word becomes a span we can measure. Private ones already sit in .pv-t tokens.
+  const walker = document.createTreeWalker(chat, NodeFilter.SHOW_TEXT);
+  const texts = [];
+  while (walker.nextNode()) if (walker.currentNode.data.trim()) texts.push(walker.currentNode);
+  for (const node of texts) {
+    const token = node.parentElement.closest('.pv-t');
+    const frag = document.createDocumentFragment();
+    for (const part of node.data.split(/([^\S\u00a0]+)/)) {
+      if (!part) continue;
+      if (!part.trim()) { frag.append(part); continue; }
+      const w = document.createElement('span');
+      w.className = 'pv-w';
+      w.textContent = part;
+      if (!token) w.dataset.plain = part.toLowerCase().replace(/[^\p{L}\p{N}']/gu, '');
+      frag.append(w);
+    }
+    node.replaceWith(frag);
+  }
+  const words = [...chat.querySelectorAll('.pv-w')].map((el) => {
+    const token = el.closest('.pv-t');
+    return { el, token, text: el.textContent, key: token ? token.dataset.key : el.dataset.plain ? 'word:' + el.dataset.plain : '', box: null };
+  });
+  const tokens = [...chat.querySelectorAll('.pv-t')];
+  for (const t of tokens) {
+    t.setAttribute('role', 'button');
+    t.tabIndex = 0;
+    t.setAttribute('aria-pressed', 'false');
+    t.setAttribute('aria-label', `${t.textContent}, ${t.textContent === 'NB' ? 'initials' : kind(t.dataset.key)}`);
+  }
+  const privateKeys = [...new Set(tokens.map((t) => t.dataset.key))];
+
+  // Position inside the print, untouched by the sheet's rotation.
+  function boxOf(el) {
+    let x = 0, y = 0, n = el;
+    while (n && n !== print) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; }
+    return { x, y, w: el.offsetWidth, h: el.offsetHeight };
+  }
+
+  let W = 0, H = 0, em = 16;
+  // Consecutive words of one token on one line share a stroke.
+  function runsFor(key) {
+    const runs = [];
+    let last = null;
+    for (const w of words) {
+      if (w.key !== key) { last = null; continue; }
+      const b = w.box;
+      if (last && w.token && last.token === w.token && Math.abs(last.y - b.y) < b.h * 0.4) { last.w = b.x + b.w - last.x; last.words.push(w); }
+      else { last = { key, token: w.token, x: b.x, y: b.y, w: b.w, h: b.h, words: [w] }; runs.push(last); }
+    }
+    return runs;
+  }
+
+  /* ---------- Ink ---------- */
+  const hidden = new Set();        // keys whose words are gone
+  let strokes = [];                // { key, pts, seed, width, p }
+  const base = document.createElement('canvas');   // finished strokes
+  const seedOf = (s) => { let h = 2166136261; for (const c of String(s)) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h; };
+
+  // A chisel nib is a stack of bristles. Each one starts, skips and runs dry on its own.
+  function paint(ctx, s, p = 1) {
+    const pts = s.pts;
+    if (pts.length < 2 || p <= 0) return;
+    const r = rnd(s.seed), n = Math.round(s.width / 1.05), half = s.width / 2;
+    let total = 0;
+    const at = [0];
+    for (let i = 1; i < pts.length; i++) at.push(total += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+    const end = total * p, unit = s.width / 26;
+    ctx.save();
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    for (let b = 0; b < n; b++) {
+      const o = -half + (b + 0.5) * s.width / n, rim = Math.min(b, n - 1 - b);
+      const lead = (rim < 3 ? (3 - rim) * 1.3 + r() * 2.5 : r() * 1.3) * unit, tail = (r() * r() * 4 - (rim < 3 ? (3 - rim) * 1.2 : 0)) * unit;
+      const gapAt = r(), gapLen = 5 + r() * 16, dry = r();
+      const from = p === 1 || end > total * 0.1 ? lead : 0, to = end + (p === 1 ? tail : r() * 3);
+      ctx.strokeStyle = tok('ink');
+      ctx.globalAlpha = rim === 0 ? 0.75 : 1;
+      ctx.lineWidth = 1.75 * Math.max(1, unit);
+      ctx.beginPath();
+      const seg = (a, z) => {
+        let on = false;
+        for (let i = 1; i < pts.length; i++) {
+          const d0 = at[i - 1], d1 = i === pts.length - 1 ? Math.max(at[i], z) : at[i];
+          if (d1 < a || d0 > z) continue;
+          const len = at[i] - at[i - 1] || 1, u0 = (Math.max(a, d0) - d0) / len, u1 = (Math.min(z, d1) - d0) / len;
+          const dx = pts[i][0] - pts[i - 1][0], dy = pts[i][1] - pts[i - 1][1];
+          if (!on) { ctx.moveTo(pts[i - 1][0] + dx * u0 + o * 0.16, pts[i - 1][1] + dy * u0 + o); on = true; }
+          ctx.lineTo(pts[i - 1][0] + dx * u1 + o * 0.16, pts[i - 1][1] + dy * u1 + o);
+        }
+      };
+      // Rim bristles skip; inner ones stay solid so the word is fully covered.
+      if (rim < 2 && total > 40) { const g = from + gapAt * total * 0.8; seg(from, Math.min(g, to)); if (to > g + gapLen) seg(g + gapLen, to); }
+      else seg(from, to);
+      if (p === 1 && dry > 0.6) { const g = to + (2.4 + r() * 1.6) * unit; seg(g, g + r() * 3 * unit); }
+      ctx.stroke();
+    }
+    // A wet sheen along the upper bristles, and pooling where the nib landed.
+    ctx.globalAlpha = 0.13;
+    ctx.strokeStyle = tok('gloss');
+    ctx.lineWidth = 1.1 * unit;
+    ctx.beginPath();
+    for (const o of [-half * 0.62, -half * 0.44, half * 0.2]) {
+      let on = false;
+      for (let i = 0; i < pts.length; i++) { if (at[i] > end) break; const f = on ? 'lineTo' : 'moveTo'; ctx[f](pts[i][0] + o * 0.16 + 8 * unit * (on ? 1 : 1), pts[i][1] + o); on = true; }
+      if (p < 1 && pts.length === 2) ctx.lineTo(pts[0][0] + (pts[1][0] - pts[0][0]) * p, pts[0][1] + (pts[1][1] - pts[0][1]) * p + o);
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function strokeForRun(run, i) {
+    const r = rnd(seedOf(run.key + i)), pad = em * 0.1, y = run.y + run.h * 0.52;
+    return { key: run.key, seed: seedOf(run.key + ':' + i), width: Math.min(run.h * 0.94, em * 1.5), p: 1, pts: [[run.x - pad, y + (r() - 0.5) * em * 0.16], [run.x + run.w * 0.5, y + (r() - 0.5) * em * 0.12], [run.x + run.w - pad * 0.4, y + (r() - 0.5) * em * 0.2]] };
+  }
+
+  const dpr = () => Math.min(2, window.devicePixelRatio || 1);
+  function redrawBase() {
+    const c = base.getContext('2d');
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    c.clearRect(0, 0, base.width, base.height);
+    c.scale(dpr(), dpr());
+    for (const s of strokes) if (s.p >= 1) paint(c, s);
+  }
+  function drawInk() {
+    const c = ink.getContext('2d');
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    c.clearRect(0, 0, ink.width, ink.height);
+    c.drawImage(base, 0, 0);
+    c.scale(dpr(), dpr());
+    for (const s of strokes) if (s.p < 1) paint(c, s, s.p);
+    if (drag && drag.pts.length > 1) paint(c, { pts: drag.pts, seed: drag.seed, width: drag.width });
+  }
+
+  /* ---------- Marker movement ---------- */
+  const pose = { x: 0, y: 0, a: 33, lift: 0 }, want = { x: 0, y: 0, a: 33, lift: 0 }, vel = { x: 0, y: 0 };
+  let raf = 0, drag = null, queue = [], active = null, stamp = 0, restAt = null;
+  const ANGLE = 33;
+  function placeMarker() {
+    const h = marker.clientWidth * 120 / 520;
+    marker.style.transform = `translate(${(pose.x).toFixed(2)}px, ${(pose.y - h / 2 - pose.lift).toFixed(2)}px) rotate(${pose.a.toFixed(2)}deg)`;
+  }
+  function wake() { if (!raf && !document.hidden) { stamp = performance.now(); raf = requestAnimationFrame(tick); } }
+  function tick(now) {
+    raf = 0;
+    const dt = Math.min(0.034, (now - stamp) / 1000 || 0.016);
+    stamp = now;
+    let busy = false;
+
+    if (!active && queue.length) {
+      active = queue.shift();
+      active.t = 0;
+      active.hop = active.instant ? 0 : 0.13;
+      strokes.push(active.s);
+    }
+    if (active) {
+      busy = true;
+      active.t += dt;
+      const [a, , b] = active.s.pts, len = b[0] - a[0], dur = clamp(len / (em * 62), 0.13, 0.34);
+      if (active.t < active.hop) { want.x = a[0]; want.y = a[1]; want.lift = em * 0.9; }
+      else {
+        const u = clamp((active.t - active.hop) / dur, 0, 1), e = u * u * (3 - 2 * u);
+        active.s.p = Math.max(0.001, Math.min(0.999, e));
+        pose.x = want.x = a[0] + len * e; pose.y = want.y = a[1] + (b[1] - a[1]) * e; pose.lift = want.lift = 0; vel.x = vel.y = 0;
+        if (u >= 1) { active.s.p = 1; const c = base.getContext('2d'); paint(c, active.s); landed(active); active = null; }
+      }
+      drawInk();
+    }
+    // Spring toward the target, so the barrel has weight.
+    const k = drag ? 1400 : 420, d = drag ? 70 : 34;
+    for (const ax of ['x', 'y']) { vel[ax] += ((want[ax] - pose[ax]) * k - vel[ax] * d) * dt; pose[ax] += vel[ax] * dt; }
+    pose.lift += (want.lift - pose.lift) * Math.min(1, dt * 22);
+    const lean = clamp(vel.x * 0.012, -7, 7);
+    pose.a += (ANGLE + lean - pose.a) * Math.min(1, dt * 14);
+    placeMarker();
+    if (busy || queue.length || Math.abs(vel.x) + Math.abs(vel.y) > 2 || Math.abs(want.x - pose.x) + Math.abs(want.y - pose.y) > 0.4 || Math.abs(want.lift - pose.lift) > 0.2 || Math.abs(pose.a - ANGLE) > 0.2) wake();
+  }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); });
+  function rest(jump) {
+    if (!restAt) restAt = [W * 0.86, H * 0.9];
+    want.x = restAt[0]; want.y = restAt[1]; want.lift = 0;
+    if (jump || reduce.matches) { Object.assign(pose, { x: want.x, y: want.y, lift: 0, a: ANGLE }); vel.x = vel.y = 0; placeMarker(); } else wake();
+  }
+
+  /* ---------- Hiding and showing ---------- */
+  const runsCount = (key) => key.startsWith('word:') ? words.filter((w) => w.key === key).length : tokens.filter((t) => t.dataset.key === key).length;
+  const covered = () => { let n = 0; for (const k of hidden) n += runsCount(k); return n; };
+  let shown = 0, sayTimer = 0;
+  function say(text) { clearTimeout(sayTimer); sayTimer = setTimeout(() => { live.textContent = text; }, 350); }
+  function writeCount(n, note) {
+    shown = n;
+    countEl.replaceChildren();
+    if (note) { countEl.textContent = note; return; }
+    if (!n) { countEl.textContent = 'Nothing covered yet'; return; }
+    const b = document.createElement('strong');
+    b.textContent = n;
+    countEl.append(b, n === 1 ? ' mention covered' : ' mentions covered');
+  }
+  function landed(job) {
+    if (job.last) writeCount(shown + 1);
+    restAt = job.s.pts[2].slice();
+    if (!queue.length) { sync(); rest(); }
+  }
+  function sync() {
+    for (const t of tokens) t.setAttribute('aria-pressed', String(hidden.has(t.dataset.key)));
+    const all = privateKeys.every((k) => hidden.has(k));
+    $('[data-all-label]').textContent = all ? 'Show it all again' : 'Hide everything private';
+    writeCount(covered());
+  }
+  function hide(keys, { instant = false, skip = null } = {}) {
+    const fresh = keys.filter((k) => !hidden.has(k));
+    if (!fresh.length) return;
+    const jobs = [];
+    for (const key of fresh) {
+      hidden.add(key);
+      const runs = runsFor(key);
+      runs.forEach((run, i) => {
+        if (skip && run.words.every((w) => skip.has(w))) { return; }
+        const lastOfToken = !runs[i + 1] || runs[i + 1].token !== run.token || !run.token;
+        jobs.push({ s: strokeForRun(run, i), last: lastOfToken, y: run.y, x: run.x });
+      });
+    }
+    for (const t of tokens) t.setAttribute('aria-pressed', String(hidden.has(t.dataset.key)));
+    jobs.sort((a, b) => Math.abs(a.y - b.y) < em * 0.5 ? a.x - b.x : a.y - b.y);
+    if (instant || reduce.matches) {
+      for (const j of jobs) strokes.push(j.s);
+      redrawBase(); drawInk();
+      if (jobs.length) restAt = jobs[jobs.length - 1].s.pts[2].slice();
+      sync(); rest(true);
+    } else if (jobs.length) {
+      for (const j of jobs) j.s.p = 0.001;
+      if (skip) shown = covered() - jobs.filter((j) => j.last).length, writeCount(shown);
+      queue.push(...jobs);
+      wake();
+    } else sync();
+    const n = fresh.reduce((a, k) => a + runsCount(k), 0);
+    if (!instant) say(`${n} ${n === 1 ? 'mention' : 'mentions'} covered. ${covered()} in total.`);
+  }
+  function finishQueue() {
+    if (active) { active.s.p = 1; active = null; }
+    for (const j of queue) { j.s.p = 1; strokes.push(j.s); }
+    queue = [];
+    redrawBase(); drawInk();
+  }
+  function reveal(key) {
+    finishQueue();
+    hidden.delete(key);
+    strokes = strokes.filter((s) => s.key !== key && !(s.keys && s.keys.has(key)));
+    // A freehand stroke may have covered other hidden words too; give those a stroke of their own.
+    for (const k of hidden) if (!strokes.some((s) => s.key === k || (s.keys && s.keys.has(k)))) runsFor(k).forEach((run, i) => strokes.push(strokeForRun(run, i)));
+    else runsFor(k).forEach((run, i) => { const st = strokeForRun(run, i); if (!strokes.some((s) => s.seed === st.seed)) strokes.push(st); });
+    redrawBase(); drawInk(); sync();
+    say(`Uncovered. ${covered()} still covered.`);
+  }
+  const toggle = (key) => hidden.has(key) ? reveal(key) : hide([key]);
+
+  /* ---------- Pointer ---------- */
+  const tilt = () => { const m = new DOMMatrix(getComputedStyle(sheet).transform); return Math.atan2(m.b, m.a); };
+  function local(e) {
+    const r = sheet.getBoundingClientRect(), a = -tilt();
+    const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+    return [dx * Math.cos(a) - dy * Math.sin(a) + W / 2, dx * Math.sin(a) + dy * Math.cos(a) + H / 2];
+  }
+  const nearest = ([x, y]) => {
+    let best = null, bd = em * 0.75;
+    for (const w of words) {
+      if (!w.key) continue;
+      const b = w.box, d = Math.hypot(Math.max(b.x - x, 0, x - b.x - b.w), Math.max(b.y - y, 0, y - b.y - b.h));
+      if (d < bd) { bd = d; best = w; }
+    }
+    return best;
+  };
+  sheet.addEventListener('pointerdown', (e) => {
+    if (e.button || !e.isPrimary) return;
+    const p = local(e);
+    if (queue.length || active) { finishQueue(); sync(); }
+    drag = { id: e.pointerId, pts: [p], start: p, seed: (Math.random() * 1e9) | 0, width: em * 1.5, moved: false };
+    sheet.setPointerCapture(e.pointerId);
+    want.x = p[0]; want.y = p[1]; want.lift = 0;
+    if (!reduce.matches) wake();
+  });
+  sheet.addEventListener('pointermove', (e) => {
+    const p = local(e);
+    if (!drag) {
+      if (e.pointerType === 'mouse' && !reduce.matches && !active && !queue.length) { want.x = p[0]; want.y = p[1]; want.lift = em * 0.55; wake(); }
+      return;
+    }
+    if (e.pointerId !== drag.id) return;
+    const q = drag.pts[drag.pts.length - 1];
+    if (Math.hypot(p[0] - q[0], p[1] - q[1]) < 3) return;
+    drag.pts.push(p);
+    if (Math.hypot(p[0] - drag.start[0], p[1] - drag.start[1]) > 6) drag.moved = true;
+    want.x = pose.x = p[0]; want.y = pose.y = p[1]; vel.x = vel.y = 0;
+    placeMarker(); drawInk();
+  });
+  function endDrag(e, cancelled) {
+    if (!drag || e.pointerId !== drag.id) return;
+    const d = drag;
+    drag = null;
+    if (cancelled) { drawInk(); rest(); return; }
+    if (!d.moved) {
+      drawInk();
+      const w = nearest(d.start);
+      if (w) toggle(w.key); else rest();
+      return;
+    }
+    // Which words did the nib pass over?
+    const hit = new Set();
+    for (const w of words) {
+      if (!w.key) continue;
+      const b = w.box;
+      let lo = Infinity, hi = -Infinity;
+      for (let i = 1; i < d.pts.length; i++) {
+        const [x0, y0] = d.pts[i - 1], [x1, y1] = d.pts[i], n = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0) / 4));
+        for (let j = 0; j <= n; j++) {
+          const x = x0 + (x1 - x0) * j / n, y = y0 + (y1 - y0) * j / n;
+          if (y > b.y - em * 0.15 && y < b.y + b.h + em * 0.15 && x > b.x - 2 && x < b.x + b.w + 2) { lo = Math.min(lo, x); hi = Math.max(hi, x); }
+        }
+      }
+      if (hi - lo > b.w * 0.42) hit.add(w);
+    }
+    const keys = new Set([...hit].map((w) => w.key));
+    const freshKeys = [...keys].filter((k) => !hidden.has(k));
+    strokes.push({ key: 'free', keys, pts: d.pts, seed: d.seed, width: d.width, p: 1 });
+    paint(base.getContext('2d'), strokes[strokes.length - 1]);
+    drawInk();
+    restAt = d.pts[d.pts.length - 1].slice();
+    if (freshKeys.length) hide(freshKeys); else rest();
+  }
+  sheet.addEventListener('pointerup', (e) => endDrag(e, false));
+  sheet.addEventListener('pointercancel', (e) => endDrag(e, true));
+  sheet.addEventListener('pointerleave', () => { if (!drag && !active && !queue.length && !reduce.matches) rest(); });
+  chat.addEventListener('keydown', (e) => {
+    const t = e.target.closest('.pv-t');
+    if (!t) return;
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(t.dataset.key); }
+    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+    if (step) { e.preventDefault(); tokens[(tokens.indexOf(t) + step + tokens.length) % tokens.length].focus(); }
+  });
+  // Assistive tech sends a click without pointer events first.
+  chat.addEventListener('click', (e) => { const t = e.target.closest('.pv-t'); if (t && e.detail === 0) toggle(t.dataset.key); });
+
+  $('[data-all]').addEventListener('click', () => privateKeys.every((k) => hidden.has(k)) ? freshPrint() : hide(privateKeys));
+  function freshPrint() {
+    finishQueue();
+    hidden.clear(); strokes = []; restAt = null;
+    redrawBase(); drawInk(); sync(); rest();
+    say('Fresh print. Nothing is covered.');
+  }
+  $('[data-reset]').addEventListener('click', freshPrint);
+
+  /* ---------- The safe copy: redrawn from scratch, hidden words are never drawn ---------- */
+  function safeCopy() {
+    const k = 1440 / W, c = document.createElement('canvas');
+    c.width = Math.round(W * k);
+    c.height = Math.round(H * k);
+    const x = c.getContext('2d');
+    x.scale(k, k);
+    x.fillStyle = tok('screen');
+    x.fillRect(0, 0, W, H);
+    for (const el of chat.querySelectorAll('[data-box]')) {
+      const b = boxOf(el), s = getComputedStyle(el);
+      const radii = [s.borderTopLeftRadius, s.borderTopRightRadius, s.borderBottomRightRadius, s.borderBottomLeftRadius].map((v) => v.endsWith('%') ? b.w / 2 : Math.min(parseFloat(v), b.h / 2));
+      x.beginPath();
+      x.roundRect(b.x, b.y, b.w, b.h, radii);
+      if (s.backgroundColor !== 'rgba(0, 0, 0, 0)') { x.fillStyle = s.backgroundColor; x.fill(); }
+      x.fillStyle = x.strokeStyle = tok('chat-line');
+      if (el.matches('.pv-field')) { x.lineWidth = 1; x.stroke(); }
+      if (el.matches('.pv-head')) x.fillRect(b.x, b.y + b.h - 1, b.w, 1);
+      if (el.matches('.pv-foot')) x.fillRect(b.x, b.y, b.w, 1);
+    }
+    for (const svg of chat.querySelectorAll('[data-icon]')) {
+      const host = svg.parentElement, hb = boxOf(host), hr = host.getBoundingClientRect(), r = svg.getBoundingClientRect(), w = parseFloat(getComputedStyle(svg).width);
+      const dx = r.left + r.width / 2 - hr.left - hr.width / 2, dy = r.top + r.height / 2 - hr.top - hr.height / 2, a = -tilt();
+      const cx = hb.x + hb.w / 2 + dx * Math.cos(a) - dy * Math.sin(a), cy = hb.y + hb.h / 2 + dx * Math.sin(a) + dy * Math.cos(a);
+      x.save();
+      x.translate(cx - w / 2, cy - w / 2);
+      x.scale(w / 20, w / 20);
+      x.strokeStyle = getComputedStyle(svg).color;
+      x.lineWidth = +svg.getAttribute('stroke-width');
+      x.lineCap = x.lineJoin = 'round';
+      x.stroke(new Path2D(svg.querySelector('path').getAttribute('d')));
+      x.restore();
+    }
+    x.textBaseline = 'alphabetic';
+    let left = 0;
+    for (const w of words) {
+      if (hidden.has(w.key)) { left++; continue; }
+      const s = getComputedStyle(w.el);
+      x.font = `${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;
+      x.letterSpacing = s.letterSpacing === 'normal' ? '0px' : s.letterSpacing;
+      x.fillStyle = s.color;
+      const m = x.measureText(w.text), b = w.box;
+      x.fillText(w.text, b.x, b.y + (b.h - m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2 + m.fontBoundingBoxAscent);
+    }
+    // Bars, for the look only: there is nothing beneath them.
+    for (const key of hidden) runsFor(key).forEach((run, i) => paint(x, strokeForRun(run, i)));
+    return { canvas: c, left };
+  }
+  $('[data-save]').addEventListener('click', () => {
+    finishQueue(); sync();
+    const { canvas, left } = safeCopy(), button = $('[data-save]');
+    button.disabled = true;
+    canvas.toBlob((blob) => {
+      button.disabled = false;
+      if (!blob) { say('The copy could not be made in this browser.'); return; }
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'safe-copy.png';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      writeCount(shown, left ? `Saved, with ${left} words left out` : 'Saved, with nothing hidden');
+      say(`Saved safe-copy.png. ${left} words were left out of the file.`);
+    }, 'image/png');
+  });
+
+  /* ---------- Layout ---------- */
+  function measure() {
+    W = print.offsetWidth; H = print.offsetHeight;
+    em = parseFloat(getComputedStyle(print).fontSize);
+    for (const w of words) w.box = boxOf(w.el);
+    for (const c of [ink, base]) { c.width = Math.round(W * dpr()); c.height = Math.round(H * dpr()); }
+  }
+  function relayout() {
+    finishQueue();
+    measure();
+    strokes = [];
+    for (const key of hidden) runsFor(key).forEach((run, i) => strokes.push(strokeForRun(run, i)));
+    const last = strokes.slice().sort((a, b) => a.pts[2][1] - b.pts[2][1] || a.pts[2][0] - b.pts[2][0]).pop();
+    restAt = last ? last.pts[2].slice() : null;
+    redrawBase(); drawInk(); rest(true);
+  }
+  root.dataset.js = '';
+  measure();
+  hidden.add('nadia');
+  sync();
+  relayout();
+  document.fonts.ready.then(relayout);
+  let sizeTimer = 0, seenW = innerWidth;
+  addEventListener('resize', () => { if (innerWidth === seenW && Math.abs(print.offsetWidth - W) < 1) return; seenW = innerWidth; clearTimeout(sizeTimer); sizeTimer = setTimeout(relayout, 120); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Streetwear Shuffle · OFFCUT</title>
+<style>
+@font-face {
+  font-family: DM;
+  src: url('../assets/dm.woff2');
+  font-weight: 100 1000;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #ff4926;
+  color: #111;
+  font:
+    600 16px DM,
+    Arial,
+    sans-serif;
+}
+button {
+  color: inherit;
+  cursor: pointer;
+  background: none;
+  border: none;
+  font: inherit;
+  padding: 0;
+}
+button:focus-visible,
+.strip:focus-visible {
+  outline: 3px solid blue;
+  outline-offset: -3px;
+}
+main {
+  min-height: 510px;
+  height: 100dvh;
+  display: grid;
+  grid-template-columns: 1fr min(44vw, 50vh) 1fr;
+  overflow: hidden;
+}
+aside {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 5vh 3vw 6vh;
+  position: relative;
+  min-width: 0;
+}
+.logo {
+  font-size: clamp(20px, 2.6vw, 56px);
+  letter-spacing: -0.08em;
+  font-weight: 1000;
+  line-height: 1;
+}
+.logo sup {
+  font: 500 0.45em DM;
+  vertical-align: top;
+}
+h1 {
+  margin: 4vh 0 3vh;
+  font-size: min(12vw, 19vh);
+  line-height: 0.79;
+  letter-spacing: -0.085em;
+  font-weight: 1000;
+  transform: scaleX(0.735);
+  transform-origin: left;
+  width: max-content;
+}
+aside p {
+  max-width: 240px;
+  font-size: clamp(13px, 1.22vw, 22px);
+  margin: 0;
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+}
+#shuffle,
+#save {
+  border-radius: 2px;
+  padding: 17px 20px;
+  background: #111;
+  color: #fff;
+  font-weight: 740;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: center;
+}
+#shuffle svg,
+#save svg {
+  width: 21px;
+  height: 21px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  fill: none;
+}
+#shuffle:hover,
+#save:hover {
+  background: white;
+  color: #111;
+  box-shadow: inset 0 0 0 2px;
+}
+#shuffle:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+#figure {
+  position: relative;
+  background: #c4c3c5;
+  display: grid;
+  grid-template-rows: 48% 42% 10%;
+  isolation: isolate;
+}
+.strip {
+  position: relative;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+.strip:active {
+  cursor: grabbing;
+}
+.strip + .strip {
+  border-top: 3px solid #111;
+}
+.strip div {
+  height: 100%;
+  width: 100%;
+  background-image: url('../assets/looks.webp');
+  background-repeat: no-repeat;
+  background-size: 300% var(--scale);
+  background-position: var(--x) var(--y);
+  pointer-events: none;
+}
+.strip:nth-child(1) {
+  --scale: 208.333%;
+  --y: 0%;
+}
+.strip:nth-child(2) {
+  --scale: 238.095%;
+  --y: 82.759%;
+}
+.strip:nth-child(3) {
+  --scale: 1000%;
+  --y: 100%;
+}
+#total {
+  position: absolute;
+  top: 5%;
+  right: -4%;
+  background: #e5ff40;
+  padding: 8px 13px;
+  transform: rotate(7deg);
+  font-weight: 1000;
+  font-size: clamp(20px, 2.4vw, 44px);
+  line-height: 1;
+  letter-spacing: -0.065em;
+  border: 2px solid;
+  pointer-events: none;
+}
+#items {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #efeee8;
+  padding: 5vh 3vw 6vh;
+  min-width: 0;
+}
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font: 600 13px monospace;
+}
+.code {
+  width: 24%;
+  height: 24px;
+  background: repeating-linear-gradient(
+    90deg,
+    #111 0 1px,
+    transparent 1px 3px,
+    #111 3px 6px,
+    transparent 6px 7px,
+    #111 7px 9px,
+    transparent 9px 11px
+  );
+}
+.slot {
+  border-top: 1px solid #171716;
+  padding-top: 1.8vh;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.name {
+  font-size: clamp(15px, 1.8vw, 34px);
+  letter-spacing: -0.05em;
+  font-weight: 820;
+  line-height: 1.12;
+}
+.price {
+  margin-left: auto;
+}
+.row + .row {
+  margin-top: 1.4vh;
+}
+.row button {
+  border: 1px solid;
+  width: clamp(33px, 3.2vw, 56px);
+  height: clamp(33px, 3.2vw, 56px);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+button svg {
+  width: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.row button:enabled:hover,
+.row button[aria-pressed='true'] {
+  background: #111;
+  color: white;
+}
+.row button:disabled {
+  opacity: 0.35;
+}
+.lock {
+  margin-left: auto;
+}
+.lock[aria-pressed='true'] path {
+  transform: translateY(0);
+}
+small {
+  font: 14px monospace;
+  margin-left: 6px;
+}
+@media (max-aspect-ratio: 3/2) and (min-aspect-ratio: 1/1) {
+  h1 {
+    font-size: 9.3vw;
+  }
+}
+@media (max-width: 940px) and (min-aspect-ratio: 1/1) {
+  #items,
+  aside {
+    padding-inline: 2vw;
+  }
+  .price {
+    display: none;
+  }
+  #total {
+    right: 4%;
+  }
+}
+@media (max-aspect-ratio: 1/1), (max-width: 680px) {
+  main {
+    grid-template-columns: 48% 52%;
+    grid-template-rows: 20% 80%;
+    min-height: 615px;
+  }
+  aside {
+    grid-column: span 2;
+    padding: 12px 4%;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 4px;
+  }
+  .logo {
+    font-size: 24px;
+  }
+  h1 {
+    font-size: min(12vw, 7.5vh);
+    margin: 0;
+    transform: none;
+    grid-column: span 2;
+  }
+  h1 br {
+    display: none;
+  }
+  aside p {
+    display: none;
+  }
+  #shuffle {
+    grid-area: 1/2/2/3;
+    padding: 10px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  #items {
+    padding: 3vh 4vw;
+    z-index: 2;
+  }
+  #figure {
+    height: min(102vw, 100%);
+    margin: auto 0;
+  }
+  main {
+    background: linear-gradient(#ff4926 20%, #bab9bb 20%);
+  }
+  .name {
+    font-size: clamp(16px, 3.5vw, 25px);
+  }
+  .price {
+    font-size: 14px;
+  }
+  .code,
+  small {
+    display: none;
+  }
+  .head {
+    font-size: 12px;
+  }
+  #total {
+    right: 5%;
+    font-size: 18px;
+    padding: 5px;
+    top: 3%;
+  }
+  #save {
+    font-size: 14px;
+    padding: 14px 8px;
+    gap: 6px;
+  }
+  .row button {
+    height: 36px;
+    width: 36px;
+  }
+  .row + .row {
+    margin-top: 10px;
+  }
+}
+@media (max-width: 360px) {
+  .price {
+    display: none;
+  }
+  .row {
+    gap: 3px;
+  }
+  .row button {
+    height: 32px;
+    width: 32px;
+  }
+}
+</style></head><body>
+<main>
+<aside>
+<div class="logo">OFFCUT<sup>®</sup></div>
+<div><h1>MIX.<br>MATCH.</h1><p>Swipe the model to swap pieces. Lock what you like, shuffle the rest.</p></div>
+<button id="shuffle"><svg viewBox="0 0 24 24"><path d="M3 5h2c6 0 6 14 13 14h3m-4-4 4 4-4 4M3 19h2c2 0 3-2 4-4m6-8q1-2 4-2h2m-4-4 4 4-4 4"/></svg>Shuffle fit</button>
+</aside>
+<div id="figure" aria-label="Mix and match model">
+<div class="strip" tabindex="0" role="group"><div></div></div>
+<div class="strip" tabindex="0" role="group"><div></div></div>
+<div class="strip" tabindex="0" role="group"><div></div></div>
+<span id="total" aria-live="polite"></span>
+</div>
+<div id="items">
+<div class="head"><span>YOUR LINEUP</span><div class="code"></div></div>
+<template><div class="slot">
+<div class="row"><span class="name"></span><span class="price"></span></div>
+<div class="row"><button><svg viewBox="0 0 24 24"><path d="m10 5-7 7 7 7m-7-7h18"/></svg></button><button><svg viewBox="0 0 24 24"><path d="m14 5 7 7-7 7m7-7H3"/></svg></button><small></small>
+<button class="lock" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path/></svg></button></div></div></template>
+<button id="save"><svg viewBox="0 0 24 24"><path d="M12 3v12m-6-6 6 6 6-6M4 16v5h16v-5"/></svg>Save look</button>
+</div></main>
+<script>
+const wardrobe = [
+  [
+    ['Track shell', 95],
+    ['Box bomber', 145],
+    ['Core hoodie', 80],
+  ],
+  [
+    ['Flight cargos', 110],
+    ['Wide denim', 90],
+    ['Parachutes', 85],
+  ],
+  [
+    ['Court lows', 75],
+    ['Crimson 01', 130],
+    ['Lug boots', 155],
+  ],
+]
+const fit = [0, 0, 0],
+  locked = [false, false, false],
+  names = ['top', 'trousers', 'shoes']
+const $ = (s) => document.querySelector(s),
+  strips = [...document.querySelectorAll('.strip')]
+const slots = strips.map((el, i) => {
+  const slot = $('template').content.firstElementChild.cloneNode(true)
+  $('#items').insertBefore(slot, $('#save'))
+  const [prev, next, lock] = slot.querySelectorAll('button')
+  prev.ariaLabel = 'Previous ' + names[i]
+  next.ariaLabel = 'Next ' + names[i]
+  lock.ariaLabel = 'Lock ' + names[i]
+  prev.onclick = () => change(i, -1)
+  next.onclick = () => change(i, 1)
+  lock.onclick = () => {
+    locked[i] = !locked[i]
+    render()
+  }
+  el.onkeydown = (e) => {
+    if (['ArrowRight', 'ArrowLeft'].includes(e.key)) {
+      e.preventDefault()
+      change(i, e.key === 'ArrowLeft' ? -1 : 1)
+    }
+  }
+  let start = null
+  el.onpointerdown = (e) => {
+    if (locked[i]) return
+    start = e.clientX
+    el.setPointerCapture(e.pointerId)
+  }
+  el.onpointermove = (e) => {
+    if (start !== null)
+      el.firstChild.style.transform = 'translateX(' + Math.max(-55, Math.min(55, e.clientX - start)) + 'px)'
+  }
+  el.onpointerup = (e) => {
+    if (start === null) return
+    el.firstChild.style.transform = ''
+    change(i, e.clientX - start > 10 ? -1 : 1)
+    start = null
+  }
+  el.onpointercancel = () => {
+    start = null
+    el.firstChild.style.transform = ''
+  }
+  return { slot, prev, next, lock }
+})
+const pieces = () => fit.map((n, i) => wardrobe[i][n])
+function render() {
+  pieces().forEach(([name, price], i) => {
+    const { slot, prev, next, lock } = slots[i],
+      el = strips[i]
+    slot.querySelector('.name').textContent = name
+    slot.querySelector('.price').textContent = '$' + price
+    slot.querySelector('small').textContent = fit[i] + 1 + ' / 3'
+    el.ariaLabel = name + (locked[i] ? ', locked' : ', use arrow keys to change')
+    el.style.setProperty('--x', fit[i] * 50 + '%')
+    prev.disabled = next.disabled = locked[i]
+    lock.setAttribute('aria-pressed', locked[i])
+    lock
+      .querySelector('path')
+      .setAttribute('d', locked[i] ? 'M8 10V7a4 4 0 0 1 8 0v3' : 'M8 10V7a4 4 0 0 1 8 0')
+    el.style.cursor = locked[i] ? 'default' : 'grab'
+  })
+  $('#total').textContent = '$' + pieces().reduce((s, [n, p]) => s + p, 0)
+  $('#shuffle').disabled = locked.every(Boolean)
+}
+function change(i, d) {
+  if (locked[i]) return
+  fit[i] = (fit[i] + d + 3) % 3
+  render()
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+    strips[i].firstChild.animate(
+      [
+        { transform: 'translateX(' + (d > 0 ? 1 : -1) * 40 + 'px)', opacity: 0.4 },
+        { transform: 'translateX(0)', opacity: 1 },
+      ],
+      { duration: 210, easing: 'ease-out' },
+    )
+}
+$('#shuffle').onclick = () => fit.forEach((_, i) => change(i, Math.random() < 0.5 ? 1 : -1))
+$('#save').onclick = () => {
+  const link = document.createElement('a')
+  link.download = 'offcut-fit-' + fit.join('') + '.txt'
+  const text =
+    'OFFCUT / ' +
+    $('#total').textContent +
+    '\n' +
+    pieces()
+      .map(([n, p]) => n + '  $' + p)
+      .join('\n')
+  link.href = URL.createObjectURL(new Blob([text], { type: 'text/plain' }))
+  link.click()
+  setTimeout(() => URL.revokeObjectURL(link.href), 5000)
+}
+render()
+</script></body></html>

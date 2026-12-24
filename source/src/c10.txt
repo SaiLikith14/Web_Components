@@ -1,0 +1,140 @@
+=== meta
+{ dir: 'cards/10-tilt-card', p: 'tc', title: 'Tilt Card', brand: 'Hum One', style: 'Layered product card', diff: 'medium', genre: 'atmospheric',
+  summary: 'One big product card that leans toward the pointer, with the name printed behind the headphones.',
+  interaction: 'Move over the card to tilt it, switch between two views, and add the headphones to the bag.',
+  fonts: ['Anybody:wdth,wght@50..150,500..900', 'Rethink Sans:wght@400;500;700'],
+  sig: 'the giant name sits between the backdrop and the headphones, although it is one ordinary photo',
+  crit: 'P5 H5 E5 S5 R5 V5 · weakest: R, tilting cards are often overdone; this one stops at seven degrees and carries no shine',
+  live: 'Add to bag · the sample product is in stock, so the button always has something to add',
+  doc: {
+    what: 'Build one large product card for Hum One, a fictional pair of headphones. The card leans toward the pointer like a sheet of thick board. The product name is set as wide as the card and seems to stand behind the headphones.',
+    comp: 'The card takes up most of the screen: up to 1240px wide and about 72% of the height. The heading is at the top left, the price at the top right, the two views at the bottom left and the button at the bottom right. The giant word crosses the middle. Three plain facts and the credit line sit under the card. On phones the card is 4:5, and the views and the button share the bottom edge.',
+    art: 'A near-black page with one bright yellow card, the yellow of the backdrop in the photo. The giant word is a deeper yellow. The photo lies on top of it with `mix-blend-mode: multiply`, so its yellow lets the word through and the black headphones cover it. Use Anybody at full width and weight 900 for the word, and Rethink Sans for the rest. No shine, glow or gradient.',
+    inter: 'The card follows the pointer with a short lag, up to 7 degrees on each axis, and returns to flat when the pointer leaves. The word, the photo and the controls move by different amounts, which gives the depth. The view switch wipes from one photo to the other. The button counts what is in the bag.',
+    acc: 'The views are native radio buttons. The button says what it adds, and the count is a status region. The giant word is decoration, so it is hidden from screen readers, and the heading carries the name. Touch can tilt the card by dragging sideways, and the page still scrolls. Reduced motion keeps the card flat. With scripting off, the card is complete and still.',
+    content: 'Heading: "Hum One, headphones for thinking." A sample price, two views named "Standing" and "Lying down", and three sample facts: battery hours, weight and charging port. Credit the photographer.',
+    accept: ['The word is hidden behind the headphones in both views.', 'All text stays sharp and readable while the card is tilted.', 'The tilt never goes over 7 degrees.', 'The card returns to flat when the pointer leaves.', 'The headphones are not cut off on a phone.'] } }
+=== css
+:root {
+  --tc-bg: oklch(16% 0.012 90);
+  --tc-ink: oklch(97% 0.015 95);
+  --tc-soft: oklch(76% 0.02 90);
+  --tc-card: oklch(88% 0.18 93);
+  --tc-word: oklch(76% 0.165 75);
+  --tc-dark: oklch(17% 0.02 90);
+  --tc-focus: var(--tc-card);
+  --tc-big: "Anybody", Impact, sans-serif;
+  --tc-font: "Rethink Sans", "Segoe UI", system-ui, sans-serif;
+}
+
+.tc { display: grid; align-content: center; gap: 28px; padding: 32px max(32px, calc((100% - 1240px) / 2)); }
+.tc-stage { perspective: 1400px; touch-action: pan-y; }
+.tc-card { position: relative; container-type: inline-size; isolation: isolate; height: clamp(440px, 72svh, 720px); border-radius: 24px; background: var(--tc-card); color: var(--tc-dark); overflow: hidden; }
+.tc-word { position: absolute; inset: 0; display: grid; place-items: center; color: var(--tc-word); font: 900 26.5cqw/0.8 var(--tc-big); font-stretch: 150%; letter-spacing: -0.06em; user-select: none; }
+/* The edges of the photo fade into the card, which has the same yellow. */
+.tc-view { position: absolute; top: 0; bottom: 0; left: 50%; aspect-ratio: 3 / 2; transform: translateX(-50%); filter: brightness(1.45); mix-blend-mode: multiply; mask: linear-gradient(90deg, transparent 15%, var(--tc-dark) 28%, var(--tc-dark) 72%, transparent 84%), linear-gradient(transparent, var(--tc-dark) 8%, var(--tc-dark) 90%, transparent); mask-composite: intersect; }
+.tc-view + .tc-view img { transform: translateX(-15%); }
+.tc-view img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.tc-view:not([data-on]) { visibility: hidden; }
+.tc-top, .tc-foot { position: absolute; inset: 28px 32px auto; z-index: 1; display: flex; align-items: start; justify-content: space-between; gap: 16px 32px; }
+.tc-foot { inset: auto 32px 28px; align-items: center; }
+.tc-title { max-width: 9em; font-size: clamp(1.75rem, 1.1rem + 1.7vw, 2.75rem); font-weight: 700; line-height: 1; letter-spacing: -0.045em; overflow-wrap: break-word; }
+.tc-price { font-size: clamp(1.75rem, 1.1rem + 1.7vw, 2.75rem); font-weight: 500; line-height: 1; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; }
+.tc-views { display: flex; gap: 24px; }
+.tc-pick { position: relative; }
+.tc-pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.tc-pick span { display: grid; align-items: center; min-height: 48px; font-weight: 700; }
+.tc-pick input:checked + span { box-shadow: inset 0 -3px 0 var(--tc-dark); }
+.tc-pick input:not(:checked):hover + span { text-decoration: underline; text-underline-offset: 5px; }
+.tc-pick input:focus-visible + span { outline: 3px solid var(--tc-dark); outline-offset: 3px; }
+.tc-go { min-height: 60px; padding: 0 32px; border: 0; border-radius: 12px; background: var(--tc-dark); color: var(--tc-ink); font: 700 1.1875rem/1 var(--tc-font); white-space: nowrap; cursor: pointer; }
+.tc-go:hover { background: var(--tc-ink); color: var(--tc-dark); }
+.tc-go:active { transform: scale(0.98); }
+.tc-go:focus-visible { outline-color: var(--tc-dark); }
+
+.tc-under { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 40px; }
+.tc-facts { display: flex; flex-wrap: wrap; gap: 4px 32px; list-style: none; font-weight: 500; }
+.tc-say { font-weight: 700; }
+.tc-credit { color: var(--tc-soft); font-size: 0.875rem; }
+.tc-credit a { color: inherit; text-underline-offset: 3px; }
+.tc-credit a:hover { color: var(--tc-ink); }
+
+@media (max-width: 767px) {
+  .tc { gap: 20px; padding: 16px 12px 24px; }
+  .tc-card { height: auto; height: 560px; border-radius: 16px; }
+  .tc-view { top: 112px; bottom: 128px; }
+  .tc-word { inset: 112px 0 128px; }
+  .tc-top { inset: 20px 20px auto; }
+  .tc-title { max-width: 7em; }
+  .tc-foot { inset: auto 20px 20px; flex-direction: column; align-items: stretch; }
+
+  .tc-under { padding-inline: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tc-go:active { transform: none; }
+}
+=== html
+<section class="tc" aria-labelledby="tc-title">
+  <div class="tc-stage" data-stage>
+    <article class="tc-card" data-card>
+      <div class="tc-word" aria-hidden="true" data-depth="-14">HUM</div>
+      <div class="tc-view" data-view data-depth="10" data-on>{{img:10-product:0:1800}}</div>
+      <div class="tc-view" data-view data-depth="10">{{img:10-product:1:1800}}</div>
+      <div class="tc-top" data-depth="22">
+        <h2 class="tc-title" id="tc-title">Hum One, headphones for thinking</h2>
+        <p class="tc-price">$189</p>
+      </div>
+      <div class="tc-foot" data-depth="22">
+        <div class="tc-views" role="radiogroup" aria-label="View">
+          <label class="tc-pick"><input type="radio" name="tc-view" value="0" checked><span>Standing</span></label>
+          <label class="tc-pick"><input type="radio" name="tc-view" value="1"><span>Lying down</span></label>
+        </div>
+        <button class="tc-go" type="button" data-add>Add to bag</button>
+      </div>
+    </article>
+  </div>
+  <div class="tc-under">
+    <ul class="tc-facts"><li>30 hours on one charge</li><li>240 grams</li><li>USB-C</li></ul>
+    <p class="tc-say" role="status" data-say></p>
+    <p class="tc-credit">Sample product. {{credit:10-product:0,1}}</p>
+  </div>
+</section>
+=== js
+const stage = $('[data-stage]'), card = $('[data-card]'), layers = $$('[data-depth]'), views = $$('[data-view]');
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const MOST = 7; // Degrees
+let x = 0, y = 0, toX = 0, toY = 0, frame = 0, then = 0, bag = 0;
+
+function step(now) {
+  const pull = 1 - Math.exp(-Math.min(64, now - then) / 120); // The same speed at any frame rate
+  then = now;
+  x += (toX - x) * pull;
+  y += (toY - y) * pull;
+  const done = Math.abs(toX - x) + Math.abs(toY - y) < 0.002;
+  if (done) { x = toX; y = toY; }
+  card.style.transform = x || y ? `rotateX(${-y * MOST}deg) rotateY(${x * MOST}deg)` : '';
+  layers.forEach((el) => { el.style.translate = `${x * el.dataset.depth}px ${y * el.dataset.depth}px`; });
+  frame = done ? 0 : requestAnimationFrame(step);
+}
+const lean = (a, b) => { toX = a; toY = b; if (!frame) { then = performance.now(); frame = requestAnimationFrame(step); } };
+stage.addEventListener('pointermove', (e) => {
+  if (still.matches) return;
+  const box = stage.getBoundingClientRect(), part = (v, from, size) => Math.max(-1, Math.min(1, ((v - from) / size) * 2 - 1));
+  lean(part(e.clientX, box.left, box.width), part(e.clientY, box.top, box.height));
+});
+['pointerleave', 'pointercancel'].forEach((name) => stage.addEventListener(name, () => lean(0, 0)));
+
+$$('[name="tc-view"]').forEach((r, i) => r.addEventListener('change', () => {
+  const next = views[i], last = views[1 - i];
+  next.setAttribute('data-on', '');
+  if (still.matches) { last.removeAttribute('data-on'); return; }
+  // The two photos are cut along the same moving edge, so they never darken each other.
+  const time = { duration: 500, easing: 'cubic-bezier(0.4, 0.1, 0.1, 1)' };
+  const cut = i ? ['inset(0 0 0 100%)', 'inset(0 0 0 0)', 'inset(0 0 0 0)', 'inset(0 100% 0 0)'] : ['inset(0 100% 0 0)', 'inset(0 0 0 0)', 'inset(0 0 0 0)', 'inset(0 0 0 100%)'];
+  next.animate([{ clipPath: cut[0] }, { clipPath: cut[1] }], time);
+  last.animate([{ clipPath: cut[2] }, { clipPath: cut[3] }], time).onfinish = () => { if (r.checked) last.removeAttribute('data-on'); };
+}));
+$('[data-add]').addEventListener('click', () => {
+  bag += 1;
+  $('[data-say]').textContent = `${bag} ${bag === 1 ? 'pair' : 'pairs'} in your bag, $${bag * 189}`;
+});

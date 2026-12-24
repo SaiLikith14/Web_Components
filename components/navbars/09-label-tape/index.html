@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Label Tape navbar for Second Spin, a used record shop</title>
+<meta name="description" content="A corkboard navbar where every link is a strip of embossed label-maker tape stuck on at an angle; hovering presses a strip flat.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · navbar · custom · component scope · nav: a corkboard strip with the wordmark disc and five hand-stuck label tapes · footer: none · signature: each link is embossed label-maker tape with notched ends, stuck on crooked, and pressing it lays the strip flat against the cork */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V5 · weakest: E, tape shadows cannot use box-shadow under a clip-path, so each strip carries a clipped shadow layer that moves with transform and fades with opacity */
+:root {
+  --lt-page: oklch(96.5% 0.012 80);
+  --lt-ink: oklch(23% 0.03 50);
+  --lt-muted: oklch(44% 0.03 55);
+  --lt-block: oklch(91% 0.015 75);
+  --lt-cork: oklch(64% 0.085 65);
+  --lt-cork-dark: oklch(49% 0.08 55);
+  --lt-cork-light: oklch(75% 0.07 78);
+  --lt-frame: oklch(36% 0.05 50);
+  --lt-tape-black: oklch(23% 0.012 260);
+  --lt-tape-blue: oklch(46% 0.15 256);
+  --lt-tape-red: oklch(52% 0.2 27);
+  --lt-letter: oklch(97% 0.008 90);
+  --lt-emboss-hi: oklch(99% 0.006 90 / 0.45);
+  --lt-emboss-lo: oklch(8% 0.01 260 / 0.6);
+  --lt-shadow: oklch(22% 0.05 45 / 0.5);
+  --lt-disc: oklch(19% 0.01 260);
+  --lt-groove: oklch(34% 0.01 260);
+  --lt-font: "Rubik", "Arial Rounded MT Bold", Arial, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--lt-page);
+  color: var(--lt-ink);
+  font-family: var(--lt-font);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Navbar: a corkboard strip in a wooden frame */
+.lt {
+  position: relative;
+  color: var(--lt-ink);
+  font-family: var(--lt-font);
+  background-color: var(--lt-cork);
+  background-image:
+    radial-gradient(circle at 30% 40%, var(--lt-cork-dark) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 70% 70%, var(--lt-cork-light) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 50% 20%, var(--lt-cork-dark) 0 1.4px, transparent 2px),
+    radial-gradient(circle at 20% 80%, var(--lt-cork-light) 0 0.8px, transparent 1.4px);
+  background-size: 7px 9px, 11px 7px, 17px 13px, 5px 6px;
+  border-bottom: 8px solid var(--lt-frame);
+}
+.lt *, .lt *::before, .lt *::after { box-sizing: border-box; }
+.lt :where(ul) { margin: 0; padding: 0; list-style: none; }
+.lt :where(a) { color: inherit; text-decoration: none; }
+
+.lt-skip {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 10;
+  padding: 12px 16px;
+  border-radius: 4px;
+  background: var(--lt-tape-black);
+  color: var(--lt-letter);
+  font-weight: 700;
+  white-space: nowrap;
+  transform: translateY(-200%);
+}
+.lt-skip:focus-visible { transform: none; outline: 3px solid var(--lt-letter); outline-offset: 2px; }
+
+.lt-wrap {
+  max-width: 1280px;
+  margin-inline: auto;
+  padding: 12px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+/* Wordmark: a record pinned to the board */
+.lt-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  border-radius: 4px;
+  font-size: 1.375rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.lt-disc { width: 44px; height: 44px; flex: none; transition: transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+.lt-disc-body { fill: var(--lt-disc); }
+.lt-disc-groove { fill: none; stroke: var(--lt-groove); stroke-width: 1; }
+.lt-disc-glint { fill: none; stroke: var(--lt-cork-light); stroke-width: 1.5; stroke-linecap: round; }
+.lt-disc-label { fill: var(--lt-tape-red); }
+.lt-disc-hole { fill: var(--lt-cork); }
+.lt-brand:hover .lt-disc, .lt-brand:focus-visible .lt-disc { transform: rotate(200deg); }
+.lt-brand:focus-visible { outline: 3px solid var(--lt-letter); outline-offset: 4px; }
+
+/* A strip of tape */
+.lt-tape {
+  --lt-color: var(--lt-tape-black);
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  min-height: 44px;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--lt-letter);
+  font: inherit;
+  cursor: pointer;
+  transform: translateY(var(--lt-y, 0px)) rotate(var(--lt-tilt, 0deg));
+  transition: transform 220ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.lt-tape::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--lt-shadow);
+  clip-path: var(--lt-notch);
+  transform: translate(3px, 5px);
+  opacity: 1;
+  transition: transform 220ms cubic-bezier(0.2, 0.7, 0.2, 1), opacity 220ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.lt-strip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 28px;
+  background: var(--lt-color);
+  clip-path: var(--lt-notch);
+  box-shadow: inset 0 2px 0 var(--lt-emboss-hi), inset 0 -3px 0 var(--lt-emboss-lo);
+  font-size: 1.0625rem;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+  text-shadow: -1px -1px 0 var(--lt-emboss-hi), 1px 1px 0 var(--lt-emboss-lo);
+}
+.lt { --lt-notch: polygon(0 0, 100% 0, calc(100% - 10px) 50%, 100% 100%, 0 100%, 10px 50%); }
+.lt-tape:hover, .lt-tape:focus-visible { transform: translateY(var(--lt-y, 0px)) rotate(0deg); }
+.lt-tape:hover::before, .lt-tape:focus-visible::before { transform: translate(1px, 1px); opacity: 0.55; }
+.lt-tape:active { transform: translateY(calc(var(--lt-y, 0px) + 1px)) rotate(0deg); }
+.lt-tape:active::before { transform: translate(0px, 0px); opacity: 0.3; }
+.lt-tape:focus-visible { outline: 3px solid var(--lt-letter); outline-offset: 4px; }
+.lt-tape:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Colours and the hand-stuck angles */
+.lt-nav li:nth-child(1) { --lt-tilt: -3deg; --lt-y: 2px; }
+.lt-nav li:nth-child(2) { --lt-tilt: 2deg; --lt-y: -2px; }
+.lt-nav li:nth-child(3) { --lt-tilt: -1.5deg; --lt-y: 3px; }
+.lt-nav li:nth-child(4) { --lt-tilt: 3deg; --lt-y: -1px; }
+.lt-nav li:nth-child(5) { --lt-tilt: -2.5deg; --lt-y: 1px; }
+.lt-nav li:nth-child(3) .lt-tape, .lt-nav li:nth-child(5) .lt-tape { --lt-color: var(--lt-tape-blue); }
+.lt-tape[aria-current="page"] { --lt-color: var(--lt-tape-red); }
+
+.lt-nav { flex-basis: 100%; min-width: 0; }
+.lt-list { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 12px; padding: 8px 4px 12px; }
+
+/* Menu tape: shown only once the script runs, on phones */
+.lt-menu { display: none; --lt-tilt: 2deg; }
+.lt-menu .lt-strip { font-size: 1.125rem; }
+.lt-menu[aria-expanded="true"] { --lt-color: var(--lt-tape-blue); }
+
+@media (max-width: 639px) {
+  .lt[data-js] .lt-wrap { row-gap: 0; }
+  .lt[data-js] .lt-menu { display: inline-flex; }
+  .lt[data-js] .lt-list { display: none; }
+  .lt[data-js] .lt-list.is-open {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px 8px 20px;
+  }
+  .lt[data-js] .lt-list.is-open li { animation: lt-stick 320ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .lt[data-js] .lt-list.is-open li:nth-child(even) { margin-left: 32px; }
+  .lt[data-js] .lt-list.is-open li:nth-child(2) { animation-delay: 50ms; }
+  .lt[data-js] .lt-list.is-open li:nth-child(3) { animation-delay: 100ms; }
+  .lt[data-js] .lt-list.is-open li:nth-child(4) { animation-delay: 150ms; }
+  .lt[data-js] .lt-list.is-open li:nth-child(5) { animation-delay: 200ms; }
+  .lt[data-js] .lt-list.is-open .lt-strip { min-height: 52px; padding-inline: 32px; font-size: 1.25rem; }
+}
+@keyframes lt-stick {
+  from { opacity: 0; transform: translateX(-24px) rotate(-6deg); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (min-width: 640px) {
+  .lt-wrap { padding: 16px 32px 12px; }
+  .lt-brand { font-size: 1.5rem; }
+  .lt-disc { width: 48px; height: 48px; }
+  .lt-list { gap: 16px; }
+}
+@media (min-width: 1024px) {
+  .lt-wrap { flex-wrap: nowrap; padding: 20px 32px; }
+  .lt-nav { flex-basis: auto; }
+  .lt-list { flex-wrap: nowrap; justify-content: flex-end; padding: 4px 0; gap: 16px; }
+  .lt-brand { font-size: 1.75rem; }
+  .lt-disc { width: 56px; height: 56px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lt-disc, .lt-tape, .lt-tape::before { transition: none; }
+  .lt-brand:hover .lt-disc, .lt-brand:focus-visible .lt-disc { transform: none; }
+  .lt[data-js] .lt-list.is-open li { animation: none; }
+}
+
+/* sample page: start. It stands in for your own page; delete up to "sample page: end". */
+.demo-page { width: 100%; box-sizing: border-box; }
+.demo-page *, .demo-page *::after { box-sizing: border-box; }
+.demo-page:focus { outline: none; }
+.demo-page :where(h1, h2, p, ul, figure, table) { margin: 0; padding: 0; list-style: none; min-width: 0; }
+.demo-page :where(h1, h2) { overflow-wrap: break-word; text-wrap: balance; }
+.demo-page :where(img) { display: block; width: 100%; object-fit: cover; }
+.demo-page :where(a) { color: inherit; text-underline-offset: 4px; }
+.demo-page :where(a, button, [tabindex="0"]):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.demo-page { max-width: 1280px; margin-inline: auto; padding: 32px 16px 64px; }
+@media (min-width: 768px) { .demo-page { padding: 56px 32px 96px; } }
+.demo-page h1 { font-size: clamp(2.5rem, 1.4rem + 4.4vw, 5rem); font-weight: 800; line-height: 0.98; letter-spacing: -0.035em; }
+.demo-sleeves { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; margin-top: 32px; }
+.demo-sleeves img { aspect-ratio: 1; box-shadow: 0 8px 20px -8px var(--lt-shadow); }
+.demo-sleeves h2 { margin-top: 16px; font-size: 1.125rem; font-weight: 700; line-height: 1.25; }
+.demo-sleeves p { color: var(--lt-muted); font-size: 1rem; }
+.demo-shop { display: grid; gap: 24px; margin-top: 64px; }
+.demo-shop img { aspect-ratio: 3 / 2; }
+.demo-shop h2 { font-size: clamp(1.75rem, 1.3rem + 2vw, 2.75rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.025em; }
+.demo-shop p { margin-top: 12px; color: var(--lt-muted); font-size: 1.125rem; line-height: 1.5; }
+@media (min-width: 768px) {
+  .demo-sleeves { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: 40px; }
+  .demo-shop { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 40px; align-items: end; }
+}
+.demo-credit { margin-top: 48px; font-size: 0.9375rem; line-height: 1.6; }
+/* sample page: end */
+</style>
+</head>
+<body>
+<header class="lt">
+  <a class="lt-skip" href="#main">Skip to content</a>
+  <div class="lt-wrap">
+    <a class="lt-brand" href="#home">
+      <svg class="lt-disc" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+        <circle class="lt-disc-body" cx="24" cy="24" r="23"/>
+        <circle class="lt-disc-groove" cx="24" cy="24" r="19.5"/>
+        <circle class="lt-disc-groove" cx="24" cy="24" r="16.5"/>
+        <circle class="lt-disc-groove" cx="24" cy="24" r="13.5"/>
+        <path class="lt-disc-glint" d="M24 6.5a17.5 17.5 0 0 1 15.2 8.8"/>
+        <circle class="lt-disc-label" cx="24" cy="24" r="8"/>
+        <circle class="lt-disc-hole" cx="24" cy="24" r="1.8"/>
+      </svg>
+      <span>Second Spin</span>
+    </a>
+    <button class="lt-tape lt-menu" type="button" aria-expanded="false" aria-controls="lt-list"><span class="lt-strip">Menu</span></button>
+    <nav class="lt-nav" aria-label="Main">
+      <ul class="lt-list" id="lt-list">
+        <li><a class="lt-tape" href="#new-in" aria-current="page"><span class="lt-strip">New in</span></a></li>
+        <li><a class="lt-tape" href="#genres"><span class="lt-strip">Genres</span></a></li>
+        <li><a class="lt-tape" href="#sell-to-us"><span class="lt-strip">Sell to us</span></a></li>
+        <li><a class="lt-tape" href="#events"><span class="lt-strip">Events</span></a></li>
+        <li><a class="lt-tape" href="#visit"><span class="lt-strip">Visit</span></a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- sample page: start. Everything up to "sample page: end" stands in for your own page; delete it, and the matching block in the CSS. -->
+<main class="demo-page" id="main" tabindex="-1">
+  <h1>New in the racks</h1>
+  <ul class="demo-sleeves">
+    <li><img src="https://images.unsplash.com/photo-1511185307590-3c29c11275ca?w=600&amp;q=80&amp;auto=format&amp;fit=crop" alt="Lone tree on red-orange desert dunes with mountains behind" style="object-position: 33% 55%"><h2>Lone Tree</h2><p>The Dry Season, £14</p></li>
+    <li><img src="https://images.unsplash.com/photo-1738330094168-6e9728731ce8?w=600&amp;q=80&amp;auto=format&amp;fit=crop" alt="Wavy multicoloured light trails on black"><h2>Static Garden</h2><p>Neon Hymns, £11</p></li>
+    <li><img src="https://images.unsplash.com/photo-1513553404607-988bf2703777?w=600&amp;q=80&amp;auto=format&amp;fit=crop" alt="Aerial view of turquoise surf meeting peach-coloured sand" style="object-position: 50% 35%"><h2>Low Tide Tapes</h2><p>Marlo Finch, £16</p></li>
+    <li><img src="https://images.unsplash.com/photo-1790714833170-59cf1daa580f?w=600&amp;q=80&amp;auto=format&amp;fit=crop" alt="Golden hazy sea with light glinting on the waves" style="object-position: 50% 45%"><h2>Gold Hour</h2><p>Sunday Division, £9</p></li>
+  </ul>
+  <div class="demo-shop">
+    <img src="https://images.unsplash.com/photo-1698230846727-99a24a391db5?w=1400&amp;q=80&amp;auto=format&amp;fit=crop" alt="Wooden crates packed with vinyl records in a warm, dim record shop" style="object-position: 50% 60%">
+    <div><h2>Dig for an hour. We will put the kettle on.</h2><p>Every record is cleaned and played once before it goes out.</p></div>
+  </div>
+  <p class="demo-credit">Sample records and prices. Photos on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a> by <a href="https://unsplash.com/@sickle?utm_source=component_library&amp;utm_medium=referral">Sergey Pesterev</a>, <a href="https://unsplash.com/@litvinov?utm_source=component_library&amp;utm_medium=referral">Egor Litvinov</a>, <a href="https://unsplash.com/@joelvodell?utm_source=component_library&amp;utm_medium=referral">Joel Vodell</a>, <a href="https://unsplash.com/@calowaii?utm_source=component_library&amp;utm_medium=referral">Shane Monarc</a> and <a href="https://unsplash.com/@laganmary?utm_source=component_library&amp;utm_medium=referral">M Lagan</a>.</p>
+</main>
+<!-- sample page: end -->
+
+<script>
+(() => {
+  const root = document.querySelector('.lt');
+  if (!root) return;
+  const toggle = root.querySelector('.lt-menu');
+  const list = root.querySelector('.lt-list');
+  const label = toggle.querySelector('.lt-strip');
+  const phone = window.matchMedia('(max-width: 639px)');
+  let isOpen = false;
+
+  root.setAttribute('data-js', '');
+
+  const open = () => {
+    isOpen = true;
+    list.classList.add('is-open');
+    toggle.setAttribute('aria-expanded', 'true');
+    label.textContent = 'Close';
+  };
+  const close = (returnFocus) => {
+    if (!isOpen) return;
+    isOpen = false;
+    list.classList.remove('is-open');
+    toggle.setAttribute('aria-expanded', 'false');
+    label.textContent = 'Menu';
+    if (returnFocus) toggle.focus({ preventScroll: true });
+  };
+
+  toggle.addEventListener('click', () => (isOpen ? close(true) : open()));
+  list.addEventListener('click', (event) => {
+    if (event.target.closest('a') && phone.matches) close(false);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && isOpen) {
+      event.preventDefault();
+      close(true);
+    }
+  });
+  document.addEventListener('pointerdown', (event) => {
+    if (isOpen && !root.contains(event.target)) close(false);
+  });
+  root.addEventListener('focusout', (event) => {
+    if (isOpen && event.relatedTarget && !root.contains(event.relatedTarget)) close(false);
+  });
+
+  const onBreakpoint = () => { if (!phone.matches) close(false); };
+  if (typeof phone.addEventListener === 'function') phone.addEventListener('change', onBreakpoint);
+  else if (typeof phone.addListener === 'function') phone.addListener(onBreakpoint);
+})();
+</script>
+</body>
+</html>

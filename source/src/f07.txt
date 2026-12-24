@@ -1,0 +1,152 @@
+=== meta
+{ dir: 'feature-sections/07-one-day-bento', p: 'ob', title: 'One Day Bento', brand: 'Slowday', style: 'Bento where every tile is linked', diff: 'hard', genre: 'modern-minimal',
+  summary: 'A calendar app in five tiles. Four of them change the same day, shown in the tall one.',
+  interaction: 'Add gaps between meetings, keep lunch free or hold a quiet hour, and watch the day rearrange.',
+  fonts: ['Reddit Sans:wght@400;500;600;800'],
+  sig: 'one real day in the middle that every feature acts on',
+  crit: 'P5 H5 E5 S5 R4 V4 · weakest: V, five blue tiles could blur together; the day itself is the only white one and the only tall one',
+  doc: {
+    what: 'Build a feature section for Slowday, a fictional calendar app. It is a grid of tiles, but the tiles are not separate pictures: the tall one shows a sample day, and the other tiles are features that change that day at once. Visitors see what the app would do to their own diary.',
+    comp: 'Three columns with 12px gaps. The tall day tile fills the middle column from top to bottom. The left column holds the headline tile and the gap tile. The right column holds three tiles: lunch, quiet time and the result. On tablets the day is on the right and the rest on the left. On phones the headline is first, then the day, then the features.',
+    art: 'Strong cobalt page, tiles in a slightly lighter blue with near-white text, and the day in white with cobalt text. Reddit Sans, 800 for the headline and the results, 500 for the rest. Meetings are solid cobalt blocks, held time is pale with a dashed outline. Tiles have 20px corners, no borders, shadows or inner cards.',
+    inter: 'Gaps can be 0, 10 or 20 minutes. Lunch is on or off and holds noon to one. Quiet time is none, one or two hours at the start of the day. Every change moves each meeting to its new place in 450ms. The result tile gives the time the last meeting ends and the longest free stretch.',
+    acc: 'Gaps and quiet time are radio groups, lunch is a switch, and all work with the keyboard. The day is an ordered list with the time of each meeting written out. Results are status text. Reduced motion moves the meetings at once. With scripting off, the default day is complete.',
+    content: 'Headline: "Give the day its edges back." Six sample meetings with a name and a length in minutes. All start times, the finishing time and the longest free stretch are worked out from that list.',
+    accept: ['No two meetings ever overlap.', 'Nothing is placed in the lunch hour when lunch is on.', 'The gap between meetings is at least the chosen one.', 'The finishing time equals the end of the last block.', 'With every feature on, the day still fits in the tile.'] } }
+=== css
+:root {
+  --ob-bg: oklch(40% 0.19 262);
+  --ob-tile: oklch(47% 0.19 261);
+  --ob-ink: oklch(98% 0.01 250);
+  --ob-day: oklch(98.5% 0.006 250);
+  --ob-pale: oklch(92% 0.03 255);
+  --ob-line: oklch(70% 0.09 258);
+  --ob-focus: var(--ob-ink);
+  --ob-font: "Reddit Sans", "Segoe UI", system-ui, sans-serif;
+}
+
+.ob { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 3.4fr); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 20px max(20px, calc((100vi - 1640px) / 2)); font-weight: 500; }
+.ob-tile { display: flex; flex-direction: column; justify-content: space-between; gap: 16px; min-width: 0; padding: 24px; border-radius: 20px; background: var(--ob-tile); }
+.ob-lead { grid-row: 1 / 3; padding: 32px; background: transparent; }
+.ob-gap { grid-row: 3; }
+.ob-day { grid-column: 2; grid-row: 1 / -1; background: var(--ob-day); color: var(--ob-bg); }
+.ob-lunch { grid-column: 3; grid-row: 1; }
+.ob-end { grid-column: 3; grid-row: 3; }
+.ob-title { font-size: clamp(3rem, 0.6rem + 5.2vw, 6.75rem); font-weight: 800; line-height: 0.93; letter-spacing: -0.05em; overflow-wrap: break-word; }
+.ob-lead p { max-width: 24em; font-size: 1.25rem; line-height: 1.4; }
+.ob-tile h3 { font-size: 1.375rem; font-weight: 600; letter-spacing: -0.02em; }
+.ob-tile h3 + p { margin-top: 4px; }
+
+.ob-picks { display: flex; gap: 8px; }
+.ob-pick { position: relative; flex: 1; }
+.ob-pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.ob-pick span { display: grid; place-items: center; min-height: 48px; border: 2px solid var(--ob-line); border-radius: 10px; font-weight: 600; white-space: nowrap; }
+.ob-pick input:hover + span { border-color: var(--ob-ink); }
+.ob-pick input:checked + span { border-color: var(--ob-ink); background: var(--ob-ink); color: var(--ob-bg); }
+.ob-pick input:focus-visible + span { outline: 3px solid var(--ob-focus); outline-offset: 3px; }
+.ob-switch { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; font-size: 1.125rem; font-weight: 600; cursor: pointer; }
+.ob-switch input { position: relative; flex: none; width: 76px; height: 44px; margin: 0; border: 2px solid var(--ob-ink); border-radius: 22px; appearance: none; cursor: pointer; }
+.ob-switch input::after { content: ""; position: absolute; left: 4px; top: 4px; width: 32px; height: 32px; border-radius: 50%; background: var(--ob-ink); transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
+.ob-switch input:checked { background: var(--ob-ink); }
+.ob-switch input:checked::after { background: var(--ob-bg); transform: translateX(32px); }
+
+.ob-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+/* The day is 9:00 to 18:00. --at and --len are minutes. */
+.ob-track { position: relative; flex: 1 0 540px; margin: 4px 0; container-type: size; list-style: none; --min: calc(100cqh / 540); }
+.ob-track li { position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; height: calc(var(--len) * var(--min) - 2px); padding: 0 12px; border-radius: 6px; background: var(--ob-bg); color: var(--ob-ink); font-size: clamp(0.8125rem, min(1.6cqh, 100%), 1.0625rem); line-height: 1; white-space: nowrap; transform: translateY(calc(var(--at) * var(--min))); transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s; }
+.ob-track li span:first-child { overflow: hidden; text-overflow: ellipsis; line-height: 1.3; }
+.ob-track li span:last-child { font-variant-numeric: tabular-nums; }
+.ob-track li[data-held] { border: 2px dashed var(--ob-bg); background: var(--ob-pale); color: var(--ob-bg); }
+.ob-track li[data-gone] { opacity: 0; visibility: hidden; }
+.ob-big { font-size: clamp(3rem, 1rem + 3vw, 4.75rem); font-weight: 800; line-height: 0.95; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
+.ob:not([data-js]) :is(.ob-picks, .ob-switch) { display: none; }
+
+@media (min-width: 1100px) { .ob { height: 100svh; min-height: 700px; max-height: 960px; } }
+@media (max-width: 1099px) {
+  .ob { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto; }
+  .ob-tile { grid-column: 1; grid-row: auto; }
+  .ob-day { grid-column: 2; grid-row: 1 / 6; }
+}
+@media (max-width: 699px) {
+  .ob { grid-template-columns: minmax(0, 1fr); padding: 12px; }
+  .ob-tile, .ob-day { grid-column: 1; grid-row: auto; padding: 20px; }
+  .ob-lead { padding: 24px 8px 12px; }
+  .ob-title { font-size: clamp(3rem, 14.5vw, 5.5rem); }
+  .ob-day { order: 1; }
+  .ob-lead ~ .ob-tile:not(.ob-day) { order: 2; }
+}
+@media (prefers-reduced-motion: reduce) { .ob-track li, .ob-switch input::after { transition: none; } }
+=== html
+<section class="ob" aria-labelledby="ob-title">
+  <div class="ob-tile ob-lead">
+    <h2 class="ob-title" id="ob-title">Give the day its edges back.</h2>
+    <p>Slowday moves your meetings so the space between them survives. Try it on this Tuesday.</p>
+  </div>
+  <div class="ob-tile ob-day">
+    <div class="ob-head"><h3>Tuesday</h3><p>Sample day</p></div>
+    <ol class="ob-track" data-track>
+      <li data-held data-kind="quiet" data-gone style="--at:0;--len:60"><span>Quiet time</span><span>9:00</span></li>
+      <li data-len="30" style="--at:0;--len:30"><span>Stand-up</span><span>9:00</span></li>
+      <li data-len="60" style="--at:30;--len:60"><span>Design review</span><span>9:30</span></li>
+      <li data-len="45" style="--at:90;--len:45"><span>Hiring call</span><span>10:30</span></li>
+      <li data-held data-kind="lunch" data-gone style="--at:180;--len:60"><span>Lunch</span><span>12:00</span></li>
+      <li data-len="30" style="--at:135;--len:30"><span>Client check-in</span><span>11:15</span></li>
+      <li data-len="45" style="--at:165;--len:45"><span>Budget</span><span>11:45</span></li>
+      <li data-len="30" style="--at:210;--len:30"><span>One to one</span><span>12:30</span></li>
+    </ol>
+  </div>
+  <div class="ob-tile ob-gap">
+    <div><h3 id="ob-gap">Breathing space</h3><p>Minutes between one meeting and the next.</p></div>
+    <div class="ob-picks" role="radiogroup" aria-labelledby="ob-gap">
+      <label class="ob-pick"><input type="radio" name="ob-gap" value="0" checked><span>None</span></label>
+      <label class="ob-pick"><input type="radio" name="ob-gap" value="10"><span>10 min</span></label>
+      <label class="ob-pick"><input type="radio" name="ob-gap" value="20"><span>20 min</span></label>
+    </div>
+  </div>
+  <div class="ob-tile ob-lunch">
+    <div><h3>Lunch is lunch</h3><p>Nobody can book noon to one.</p></div>
+    <label class="ob-switch">Keep it free<input type="checkbox" role="switch" data-lunch></label>
+  </div>
+  <div class="ob-tile">
+    <div><h3 id="ob-quiet">Quiet time</h3><p>Hours held before the first call.</p></div>
+    <div class="ob-picks" role="radiogroup" aria-labelledby="ob-quiet">
+      <label class="ob-pick"><input type="radio" name="ob-quiet" value="0" checked><span>None</span></label>
+      <label class="ob-pick"><input type="radio" name="ob-quiet" value="60"><span>One</span></label>
+      <label class="ob-pick"><input type="radio" name="ob-quiet" value="120"><span>Two</span></label>
+    </div>
+  </div>
+  <div class="ob-tile ob-end" role="status" aria-atomic="true">
+    <h3>Last call ends</h3>
+    <p class="ob-big" data-end>13:00</p>
+    <p data-free>Then five clear hours.</p>
+  </div>
+</section>
+=== js
+const meets = $$('[data-len]'), held = (k) => $(`[data-kind="${k}"]`);
+const clock = (m) => `${9 + Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`;
+const LUNCH = [180, 240], WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six'];
+
+function put(li, at, len) {
+  li.style.setProperty('--at', at);
+  li.style.setProperty('--len', len);
+  li.lastElementChild.textContent = clock(at);
+}
+function plan() {
+  const gap = Number($('[name="ob-gap"]:checked').value), quiet = Number($('[name="ob-quiet"]:checked').value), lunch = $('[data-lunch]').checked;
+  held('quiet').toggleAttribute('data-gone', !quiet);
+  if (quiet) put(held('quiet'), 0, quiet);
+  held('lunch').toggleAttribute('data-gone', !lunch);
+  let at = quiet, end = 0;
+  for (const li of meets) {
+    const len = Number(li.dataset.len);
+    if (lunch && at < LUNCH[1] && at + len > LUNCH[0]) at = LUNCH[1];
+    put(li, at, len);
+    end = at + len;
+    at = end + gap;
+  }
+  const hours = Math.floor((540 - end) / 60), rest = (540 - end) % 60;
+  $('[data-end]').textContent = clock(end);
+  $('[data-free]').textContent = `Then ${WORDS[hours]} ${rest ? `hour${hours === 1 ? '' : 's'} and ${rest} minutes clear` : `clear hour${hours === 1 ? '' : 's'}`}.`.replace('no hours and ', '');
+}
+root.addEventListener('change', plan);
+plan();

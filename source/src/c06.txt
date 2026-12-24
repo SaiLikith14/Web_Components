@@ -1,0 +1,131 @@
+=== meta
+{ dir: 'cards/06-scroll-stack', p: 'ss', title: 'Scroll Stack', brand: 'Slowline', style: 'Pinned photo cards', diff: 'medium', genre: 'editorial',
+  summary: 'Five train journeys that pin and pile up as you scroll, leaving a list of their names behind.',
+  interaction: 'Scroll to stack the cards; press any name in the pile to go back to that journey.',
+  fonts: ['Archivo:wdth,wght@62..125,400..800'],
+  sig: 'the edges of the pinned cards become the index, so scrolling builds the menu',
+  crit: 'P5 H5 E5 S5 R5 V5 · weakest: E, sticky cards can trap a short screen; the card height is worked out from the space that is left',
+  live: 'Red Lake Line · every journey can always be reached, so no name in the pile is ever switched off',
+  doc: {
+    what: 'Build a stack of wide photo cards for Slowline, a fictional guide to scenic train journeys. As the page scrolls, each card pins near the top and the next one slides over it. Only the title strip of each covered card stays visible, so the finished pile reads as a list.',
+    comp: 'A headline and one sentence at the top, then five full-width cards inside a container of 1360px. Each card has a title strip of 60px with the name on the left and the duration on the right. A landscape photo fills the rest, with one sentence and a link at its bottom left. Card number one pins at the top edge and each later card pins 60px lower. The card height is the screen height minus the strips, so the last card always fits.',
+    art: 'A signal red field with white text, and white title strips with near-black text, like station signs. Set everything in Archivo: wide and bold for names, normal width for text. Photos are sharp and full of colour. Corners are square. Use no shadow: a thin red line between strips is enough.',
+    inter: 'Pinning uses `position: sticky`, with no scroll capture. While a card arrives, its photo settles from 114% to full size. The name in each strip is a button that scrolls to that journey, forward or back. The strip of the current card is marked.',
+    acc: 'Cards are a list with a real heading in each strip. The current one carries `aria-current`. Focus is always visible on the strips. Reduced motion removes the photo zoom and the smooth scroll but keeps the stack. With scripting off, the stack still works and the names are plain headings.',
+    content: 'Headline: "Five trains worth going slow for." Five invented journeys, each with a name, a duration, one sentence about the view and a link with its own name. Say that the journeys are samples and credit the photographers.',
+    accept: ['Every pinned strip shows its whole name and duration.', 'The last card is fully visible when it pins, at 1280 by 800 and at 390 by 844.', 'Pressing a name goes to the right card from both directions.', 'Scrolling is never captured or slowed.', 'Every photographer is credited.'] } }
+=== css
+:root {
+  --ss-bg: oklch(49% 0.19 27);
+  --ss-ink: oklch(99% 0.006 30);
+  --ss-dark: oklch(18% 0.015 30);
+  --ss-soft: oklch(45% 0.02 30);
+  --ss-wait: oklch(40% 0.12 27);
+  --ss-shade: oklch(12% 0.01 30 / 0.82);
+  --ss-clear: oklch(12% 0.01 30 / 0);
+  --ss-focus: var(--ss-ink);
+  --ss-font: "Archivo", "Segoe UI", system-ui, sans-serif;
+}
+
+.ss { --ss-strip: 60px; padding: 72px max(32px, calc((100% - 1360px) / 2)) 32px; }
+.ss-head { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px 64px; align-items: end; }
+.ss-title { font-size: clamp(2.5rem, 1rem + 4.8vw, 5.5rem); font-stretch: 110%; font-weight: 700; line-height: 0.96; letter-spacing: -0.045em; overflow-wrap: break-word; }
+.ss-lede { font-size: 1.1875rem; line-height: 1.4; }
+
+.ss-list { display: grid; gap: 40px; margin-top: 56px; list-style: none; }
+.ss-card { position: sticky; top: calc(var(--i) * var(--ss-strip)); height: calc(100svh - 5 * var(--ss-strip)); min-height: 380px; display: grid; grid-template-rows: var(--ss-strip) minmax(0, 1fr); background: var(--ss-ink); color: var(--ss-dark); box-shadow: 0 -1px 0 var(--ss-bg); }
+.ss-strip { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-inline: 24px; }
+.ss-strip h3 { font-size: clamp(1.125rem, 0.9rem + 0.8vw, 1.625rem); font-stretch: 112%; font-weight: 700; letter-spacing: -0.03em; }
+.ss-go { min-height: var(--ss-strip); padding: 0; border: 0; background: transparent; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; white-space: nowrap; cursor: pointer; }
+.ss-go:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.ss-go:active { transform: translateY(1px); }
+.ss-go:focus-visible { outline-color: var(--ss-bg); outline-offset: -3px; }
+.ss-strip p { flex: none; color: var(--ss-soft); font-weight: 500; }
+.ss-photo { position: relative; background: var(--ss-wait); overflow: hidden; }
+.ss-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ss-photo::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(var(--ss-clear), var(--ss-shade)); }
+.ss-say { position: absolute; left: 24px; right: 24px; bottom: 16px; z-index: 1; display: flex; align-items: end; justify-content: space-between; gap: 8px 32px; color: var(--ss-ink); }
+.ss-say p { max-width: 26em; font-size: 1.1875rem; line-height: 1.35; }
+.ss-say a { flex: none; margin-block: -12px; padding-block: 12px; color: inherit; font-weight: 600; text-underline-offset: 4px; }
+.ss-say a:hover { text-decoration-thickness: 3px; }
+.ss-credit { margin-top: 40px; font-size: 0.875rem; }
+.ss-credit a { color: inherit; text-underline-offset: 3px; }
+.ss-credit a:hover { text-decoration-thickness: 2px; }
+
+@media (max-width: 767px) {
+  .ss { --ss-strip: 52px; padding: 40px 12px 24px; }
+  .ss-head { grid-template-columns: minmax(0, 1fr); padding-inline: 8px; }
+  .ss-list { gap: 24px; margin-top: 32px; }
+  .ss-strip { padding-inline: 16px; }
+  .ss-strip p { font-size: 1rem; }
+  .ss-say { left: 16px; right: 16px; bottom: 8px; flex-direction: column; align-items: start; }
+  .ss-say a { margin-block: 0; }
+  .ss-credit { padding-inline: 8px; }
+}
+@media (max-height: 559px) {
+  .ss-card { position: static; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ss-go:active { transform: none; }
+}
+=== html
+<section class="ss" aria-labelledby="ss-title">
+  <div class="ss-head">
+    <h2 class="ss-title" id="ss-title">Five trains worth going slow for</h2>
+    <p class="ss-lede">Sit on the left, bring lunch and leave the phone in your bag.</p>
+  </div>
+  <ol class="ss-list" data-list>
+    <li class="ss-card" style="--i:0">
+      <div class="ss-strip"><h3>Red Lake Line</h3><p>4 hours</p></div>
+      <div class="ss-photo">{{img:06-trains:0:1800}}<div class="ss-say"><p>The track hugs a lake the colour of toothpaste.</p><a href="#">Ride the Red Lake Line</a></div></div>
+    </li>
+    <li class="ss-card" style="--i:1">
+      <div class="ss-strip"><h3>Maple Trestle</h3><p>2 hours</p></div>
+      <div class="ss-photo">{{img:06-trains:1:1800}}<div class="ss-say"><p>Three weeks each autumn the whole valley turns red.</p><a href="#">Ride the Maple Trestle</a></div></div>
+    </li>
+    <li class="ss-card" style="--i:2">
+      <div class="ss-strip"><h3>Under the Peaks</h3><p>50 minutes</p></div>
+      <div class="ss-photo">{{img:06-trains:2:1800}}<div class="ss-say"><p>Short, steep and quiet enough to hear cowbells.</p><a href="#">Ride Under the Peaks</a></div></div>
+    </li>
+    <li class="ss-card" style="--i:3">
+      <div class="ss-strip"><h3>Stone Arches</h3><p>5 hours</p></div>
+      <div class="ss-photo">{{img:06-trains:3:1800:loading="lazy"}}<div class="ss-say"><p>A small orange train that takes its time on every bend.</p><a href="#">Ride the Stone Arches</a></div></div>
+    </li>
+    <li class="ss-card" style="--i:4">
+      <div class="ss-strip"><h3>Cliff Edge Pass</h3><p>3 hours</p></div>
+      <div class="ss-photo">{{img:06-trains:4:1800:loading="lazy"}}<div class="ss-say"><p>Rock on one side, a very long way down on the other.</p><a href="#">Ride the Cliff Edge Pass</a></div></div>
+    </li>
+  </ol>
+  <p class="ss-credit">Sample journeys. {{credit:06-trains}}</p>
+</section>
+=== js
+const list = $('[data-list]'), cards = [...list.children], photos = cards.map((c) => c.querySelector('img'));
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+let queued = false;
+
+// Where the page has to be for card i to sit exactly at its pinned place.
+const place = (i) => {
+  const gap = parseFloat(getComputedStyle(list).rowGap), h = cards[i].offsetHeight;
+  return list.getBoundingClientRect().top + scrollY + i * (h + gap) - parseFloat(getComputedStyle(cards[i]).top);
+};
+const names = cards.map((card, i) => {
+  const h = card.querySelector('h3'), b = Object.assign(document.createElement('button'), { type: 'button', className: 'ss-go', textContent: h.textContent });
+  b.addEventListener('click', () => scrollTo({ top: place(i) + 1, behavior: still.matches ? 'auto' : 'smooth' }));
+  h.replaceChildren(b);
+  return b;
+});
+function draw() {
+  queued = false;
+  const travel = cards[0].offsetHeight;
+  let now = 0;
+  cards.forEach((card, i) => {
+    const left = place(i) - scrollY; // Distance still to go before the card pins
+    if (left <= travel / 2) now = i;
+    photos[i].style.transform = still.matches ? '' : `scale(${1 + 0.14 * Math.min(1, Math.max(0, left / travel))})`;
+  });
+  names.forEach((b, i) => { if (i === now) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+}
+const queue = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
+addEventListener('scroll', queue, { passive: true });
+new ResizeObserver(queue).observe(list);
+draw();

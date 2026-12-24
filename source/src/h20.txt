@@ -1,0 +1,96 @@
+=== meta
+{ dir: 'hero-sections/20-plain-letter', p: 'pl', title: 'Plain Letter', brand: 'The Reading Van', style: 'One letter, one ink', diff: 'easy', genre: 'editorial',
+  summary: 'A charity hero written as a short letter, with the gift chosen inside one of its sentences.',
+  interaction: 'Change the amount or how often inside the letter, and the promise and button follow.',
+  fonts: ['Literata:opsz,wght@7..72,400;7..72,500'],
+  sig: 'the donation form is a sentence in the letter, and it reads aloud as one',
+  crit: 'P5 H5 E5 S5 R5 V5 · weakest: H, a page of one text size could be flat; only the choices are underlined and only the button is solid',
+  live: 'This is a demo · the letter always holds a complete choice, so the button always knows its amount',
+  doc: {
+    what: 'Build a hero for The Reading Van, a fictional charity that drives library books to villages. There are no photos and no numbers about need. The hero is a short, honest letter in large type, and the donation form is one of its sentences: how much, how often, and what that buys.',
+    comp: 'One column up to 1080px wide, with everything aligned left. The name of the charity stands at the top. The letter follows in four short paragraphs at the same large size, the first being the headline. The third paragraph holds the two choices. The button comes under it on its own line, with the signature and the sample note at the bottom. On phones the text is smaller and nothing else changes.',
+    art: 'Cool white paper and one deep blue ink for everything: text, underlines, button. Set the letter in Literata at weight 400 between 24 and 44px, with a comfortable line height. The headline is the same face, larger. Choices look like the words around them, with a thick underline. No photos, icons, boxes or dividing lines.',
+    inter: 'The amount and the frequency are native selects set in the sentence at the size of the letter, each just as wide as its chosen words. Changing either one rewrites the number of books and the button. The number of books is worked out from a sample cost for one book. Pressing the button answers in the page and says that no money was taken.',
+    acc: 'Both selects have spoken labels, and the whole sentence reads naturally to a screen reader. The result is a status region. Touch areas are at least 44px tall. Focus is a 3px outline. There is no animation. With scripting off, the letter shows the amount as plain text and the button still works as a link.',
+    content: 'Headline: "Dear neighbour, the van needs books." Four short paragraphs in a plain, warm voice, signed by an invented first name. Button: "Give $20 a month". Amounts of $10, $20, $50 and $100, once or a month, at a sample cost of $5 for each book.',
+    accept: ['The sentence reads correctly for every mix of amount and frequency.', 'The number of books always equals the amount divided by the cost.', 'The button repeats the exact choice.', 'The headline and button are visible at 1280 by 800 without scrolling.', 'A line never breaks inside a choice.'] } }
+=== css
+:root {
+  --pl-bg: oklch(96.5% 0.008 240);
+  --pl-ink: oklch(32% 0.12 262);
+  --pl-deep: oklch(24% 0.09 262);
+  --pl-soft: oklch(43% 0.08 262);
+  --pl-focus: var(--pl-ink);
+  --pl-font: "Literata", Georgia, serif;
+}
+
+.pl { display: grid; align-content: space-between; gap: 24px; padding: 32px max(40px, calc((100% - 1160px) / 2)) 28px; }
+.pl-top { display: flex; align-items: center; justify-content: space-between; gap: 24px; font-size: 1.125rem; }
+.pl-top a { padding-block: 12px; color: inherit; text-underline-offset: 5px; }
+.pl-top a:first-child { font-weight: 500; text-decoration: none; }
+.pl-top a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+
+.pl-letter { font-size: clamp(1.5rem, 1rem + 1.45vw, 2.25rem); line-height: 1.32; letter-spacing: -0.02em; }
+.pl-letter > * + * { margin-top: 0.62em; }
+.pl-title { font-size: 1.9em; font-weight: 400; line-height: 1.02; letter-spacing: -0.045em; overflow-wrap: break-word; }
+.pl-gap { position: relative; display: inline-block; font-weight: 500; white-space: nowrap; box-shadow: inset 0 -0.09em 0 var(--pl-ink); }
+.pl-gap:hover { box-shadow: inset 0 -0.16em 0 var(--pl-ink); }
+.pl-gap::after { content: ""; display: inline-block; width: 0.32em; height: 0.32em; margin: 0 0.12em 0.18em 0.28em; border: solid currentColor; border-width: 0 0.09em 0.09em 0; transform: rotate(45deg); }
+.pl-gap select { position: absolute; inset: 50% 0 auto; width: 100%; height: max(100%, 44px); margin: 0; font: 400 1rem/1 var(--pl-font); transform: translateY(-50%); cursor: pointer; }
+.pl-gap:focus-within { outline: 3px solid var(--pl-ink); outline-offset: 4px; }
+.pl[data-js] .pl-gap select { opacity: 0; }
+.pl:not([data-js]) .pl-gap :is(select), .pl:not([data-js]) .pl-gap::after { display: none; }
+.pl-act { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; padding-top: 0.3em; }
+.pl-go { display: inline-grid; place-items: center; min-height: 64px; padding: 0 32px; border: 0; border-radius: 4px; background: var(--pl-ink); color: var(--pl-bg); font: 500 1.375rem/1 var(--pl-font); letter-spacing: -0.015em; white-space: nowrap; cursor: pointer; }
+.pl-go:hover { background: var(--pl-deep); }
+.pl-go:active { transform: translateY(1px); }
+.pl-say { font-size: 1.125rem; }
+.pl-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; color: var(--pl-soft); font-size: 1rem; }
+
+@media (max-width: 599px) {
+  .pl { padding: 12px 20px 24px; }
+  .pl-letter { font-size: 1.375rem; }
+  .pl-title { font-size: clamp(2.5rem, 12.5vw, 3.5rem); }
+  .pl-letter > * + * { margin-top: 0.8em; }
+  .pl-go { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pl-go:active { transform: none; }
+}
+=== html
+<section class="pl" aria-labelledby="pl-title">
+  <div class="pl-top">
+    <a href="#">The Reading Van</a>
+    <a href="#">Where we stop</a>
+  </div>
+  <form class="pl-letter" data-form>
+    <h1 class="pl-title" id="pl-title">Dear neighbour, the van needs books.</h1>
+    <p>It stops in nine villages that have no library, and the shelves are looking thin. Children notice first. They have read them all.</p>
+    <p>I would like to give <span class="pl-gap"><span data-show="much">$20</span><select aria-label="Amount" data-much><option value="10">$10</option><option value="20" selected>$20</option><option value="50">$50</option><option value="100">$100</option></select></span> <span class="pl-gap"><span data-show="often">a month</span><select aria-label="How often" data-often><option value="month">a month</option><option value="once">once</option></select></span> to put <span data-books>4 more books</span> on board<span data-tail> each time</span>.</p>
+    <div class="pl-act">
+      <button class="pl-go" type="submit" data-primary>Give $20 a month</button>
+      <p class="pl-say" role="status" data-say></p>
+    </div>
+  </form>
+  <div class="pl-foot"><p>Thank you, Wilma, who drives the van</p><p>Sample charity. A book costs us $5 in this demo.</p></div>
+</section>
+=== js
+const COST = 5; // Sample cost of one book in US dollars
+const much = $('[data-much]'), often = $('[data-often]'), go = $('[data-primary]'), say = $('[data-say]');
+
+function write() {
+  const books = Math.floor(Number(much.value) / COST), monthly = often.value === 'month';
+  $('[data-show="much"]').textContent = `$${much.value}`;
+  $('[data-show="often"]').textContent = monthly ? 'a month' : 'once';
+  $('[data-books]').textContent = `${books} more ${books === 1 ? 'book' : 'books'}`;
+  $('[data-tail]').textContent = monthly ? ' each time' : '';
+  go.textContent = `Give $${much.value} ${monthly ? 'a month' : 'once'}`;
+  say.textContent = '';
+}
+much.addEventListener('change', write);
+often.addEventListener('change', write);
+$('[data-form]').addEventListener('submit', (e) => {
+  e.preventDefault();
+  say.textContent = 'Thank you. This is a demo, so no money was taken.';
+});
+write();

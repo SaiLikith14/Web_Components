@@ -1,0 +1,117 @@
+=== meta
+{ dir: 'cta-sections/17-torch', p: 'tl', title: 'Torch', brand: 'Deepwell Caves', style: 'Dark page, moving light', diff: 'medium', genre: 'atmospheric',
+  summary: 'A cave tour section in the dark, where your pointer is the torch that finds the photograph.',
+  interaction: 'Move the pointer or drag a finger to light the cave, or turn on all the lights.',
+  fonts: ['Faculty Glyphic', 'Schibsted Grotesk:wght@400;600'],
+  sig: 'a real cave you can only see where you point',
+  crit: 'P5 H5 E5 S5 R5 V5 · weakest: E, a dark page needs a hint; the light starts on the best part of the photo and drifts until you take it',
+  live: 'We hand you a torch and switch off the lights · the tour can be asked for with the lights on or off, so the button never goes dark',
+  doc: {
+    what: 'Build a call to action for Deepwell Caves, a fictional show cave that offers a tour by torchlight. The section does what the tour does: it is dark, and the visitor finds the cave with a circle of light that follows the pointer.',
+    comp: 'One photograph covers the section. A dimmed copy lies at the back, and a bright copy shows through a soft round window on top. The headline is large at the bottom left with one sentence under it. The button and the light switch share the row below. The text always sits above the light, on the darkest part. On phones the same layout is used and the light starts in the upper half.',
+    art: 'Near-black with a warm brown in it, and pale limestone text. The photograph brings the gold. Faculty Glyphic for the headline, because its flared strokes look cut in stone, and Schibsted Grotesk for the rest. The edge of the light is soft. The button is the colour of the lit rock. No bats, no lantern picture, no added glow or dust.',
+    inter: 'The circle follows the pointer with a slight lag, as if it had weight, and is about two fifths of the width across. Before the visitor moves, it drifts slowly over the formations. On touch screens it follows the finger while the page can still scroll. "Turn on the lights" shows the whole photograph and becomes "Turn them off again". The light pauses when the section is off screen.',
+    acc: 'The light switch gives everyone the full photograph without a pointer. It is a toggle button with a pressed state. The headline and buttons do not depend on the light. The photograph has a real description. Text keeps 4.5:1 contrast even when the light passes behind it, because a shade lies under the words. With reduced motion the light stands still until it is moved. With scripting off, the photograph is fully lit.',
+    content: 'Headline: "Bring your own light." Line: "We hand you a torch and switch off the lights. It takes an hour." Button: "Join the torch tour". One real photograph of golden stalactites, credited. The caves are a sample.',
+    accept: ['The light follows the pointer to every edge of the section.', 'Text stays readable with the light behind it and with all lights on.', 'The switch works by keyboard and says what it will do.', 'A finger can scroll the page from anywhere in the section.', 'No animation runs while the section is off screen.'] } }
+=== css
+:root {
+  --tl-bg: oklch(15% 0.018 60);
+  --tl-ink: oklch(94% 0.025 82);
+  --tl-gold: oklch(83% 0.115 78);
+  --tl-lift: oklch(90% 0.085 82);
+  --tl-focus: var(--tl-ink);
+  --tl-font: "Schibsted Grotesk", "Segoe UI", sans-serif;
+  --tl-face: "Faculty Glyphic", Georgia, serif;
+}
+
+.tl { position: relative; display: grid; align-items: end; overflow: clip; isolation: isolate; }
+.tl > img { position: absolute; inset: 0; z-index: -3; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+/* The torch: a soft round window that moves one way while the bright photo inside it moves the other. */
+.tl-beam { --r: clamp(150px, 21vw, 400px); position: absolute; left: calc(var(--r) * -1); top: calc(var(--r) * -1); z-index: -2; display: none; width: calc(var(--r) * 2); height: calc(var(--r) * 2); overflow: clip; mask: radial-gradient(circle closest-side, black 62%, transparent); pointer-events: none; will-change: transform; }
+.tl-beam img { position: absolute; left: var(--r); top: var(--r); width: var(--w); max-width: none; height: var(--h); object-fit: cover; object-position: 50% 30%; filter: brightness(1.45); will-change: transform; }
+.tl[data-js] .tl-beam { display: block; }
+.tl[data-on] .tl-beam { visibility: hidden; }
+.tl[data-js] > img { opacity: 0.13; transition: opacity 600ms ease-out; }
+.tl[data-js][data-on] > img { opacity: 1; }
+.tl::after { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse 72% 104% at 0 100%, var(--tl-bg) 62%, transparent); opacity: 0.88; pointer-events: none; }
+
+.tl-words { padding: 0 max(40px, calc((100% - 1560px) / 2)) 40px; }
+.tl-title { max-width: 12ch; font: 400 clamp(3.25rem, 1rem + 7vw, 8.5rem)/1.04 var(--tl-face); letter-spacing: -0.035em; overflow-wrap: break-word; }
+.tl-line { max-width: 44ch; margin-top: 20px; font-size: 1.25rem; line-height: 1.4; }
+.tl-act { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; margin-top: 28px; }
+.tl-go { min-height: 60px; padding: 0 28px; border: 0; border-radius: 6px; background: var(--tl-gold); color: var(--tl-bg); font: 600 1.1875rem/1 var(--tl-font); white-space: nowrap; cursor: pointer; }
+.tl-go:hover { background: var(--tl-lift); }
+.tl-go:active, .tl-all:active { transform: translateY(1px); }
+.tl-all { min-height: 48px; padding: 0; border: 0; background: none; color: inherit; font: 600 1.0625rem/1 var(--tl-font); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; white-space: nowrap; cursor: pointer; }
+.tl-all:hover { color: var(--tl-gold); }
+.tl:not([data-js]) .tl-all { display: none; }
+.tl-credit { margin-top: 12px; font-size: 0.875rem; }
+.tl-credit a { display: inline-block; padding-block: 8px; color: inherit; }
+
+@media (max-width: 799px) {
+  .tl::after { background: linear-gradient(to top, var(--tl-bg) 56%, transparent 82%); }
+  .tl-words { padding: 0 20px 20px; }
+  .tl-title { font-size: clamp(3rem, 15vw, 6rem); }
+  .tl-line { font-size: 1.125rem; }
+}
+@media (max-width: 479px) {
+  .tl-go { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tl[data-js] > img { transition: none; }
+}
+=== html
+<section class="tl" aria-labelledby="tl-title">
+  {{img:t17-cave:0:2000}}
+  <div class="tl-beam" aria-hidden="true" data-beam>{{img:t17-cave:0:2000:data-lit}}</div>
+  <div class="tl-words">
+    <h2 class="tl-title" id="tl-title">Bring your own light.</h2>
+    <p class="tl-line">We hand you a torch and switch off the lights. It takes an hour.</p>
+    <div class="tl-act">
+      <button class="tl-go" type="button" data-primary>Join the torch tour</button>
+      <button class="tl-all" type="button" aria-pressed="false" data-all>Turn on the lights</button>
+      <p role="status" data-say></p>
+    </div>
+    <p class="tl-credit">Sample caves. Photo by {{by:t17-cave:0}} on {{unsplash}}</p>
+  </div>
+</section>
+=== js
+const beam = $('[data-beam]'), lit = $('[data-lit]'), all = $('[data-all]');
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+let aim = null, x = 0, y = 0, seen = false, frame = 0, before = 0;
+
+// Until someone takes the torch, it drifts over the formations.
+const drift = (t) => ({ x: root.clientWidth * (0.6 + 0.2 * Math.sin(t / 2600)), y: root.clientHeight * (0.3 + 0.08 * Math.sin(t / 1700)) });
+const put = () => {
+  beam.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+  lit.style.transform = `translate3d(${(-x).toFixed(1)}px, ${(-y).toFixed(1)}px, 0)`;
+};
+function step(t) {
+  // The same speed on slow and fast screens
+  const to = aim || drift(t), gap = Math.min(100, t - before), pull = still.matches ? 1 : 1 - Math.exp(-gap / (aim ? 95 : 320));
+  before = t;
+  x += (to.x - x) * pull;
+  y += (to.y - y) * pull;
+  put();
+  const resting = aim && Math.hypot(to.x - x, to.y - y) < 0.3;
+  frame = seen && !resting && !root.hasAttribute('data-on') && !(still.matches && !aim) ? requestAnimationFrame(step) : 0;
+}
+const wake = () => { if (!frame && seen) { before = performance.now() - 16; frame = requestAnimationFrame(step); } };
+const point = (e) => { const b = root.getBoundingClientRect(); aim = { x: e.clientX - b.left, y: e.clientY - b.top }; wake(); };
+root.addEventListener('pointermove', point);
+root.addEventListener('pointerdown', point);
+// A finger may scroll the page and still move the light.
+root.addEventListener('touchmove', (e) => point(e.touches[0]), { passive: true });
+
+all.addEventListener('click', () => {
+  const on = root.toggleAttribute('data-on');
+  all.setAttribute('aria-pressed', on);
+  all.textContent = on ? 'Turn them off again' : 'Turn on the lights';
+  wake();
+});
+$('[data-primary]').addEventListener('click', () => { $('[data-say]').textContent = 'This is a demo, so no tour was booked.'; });
+new IntersectionObserver(([e]) => { seen = e.isIntersecting; wake(); }).observe(root);
+new ResizeObserver(() => { beam.style.setProperty('--w', `${root.clientWidth}px`); beam.style.setProperty('--h', `${root.clientHeight}px`); }).observe(root);
+({ x, y } = drift(0));
+put();

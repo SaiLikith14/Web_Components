@@ -1,0 +1,201 @@
+=== meta
+{ dir: 'feature-sections/03-working-tabs', p: 'wt', title: 'Working Tabs', brand: 'Runsheet', style: 'Tabs with live tools', diff: 'medium', genre: 'modern-minimal',
+  summary: 'Four features of a wedding planning app, and each tab holds a small tool that really works.',
+  interaction: 'Delay the whole day, change meals, move guests between tables and watch the budget add up.',
+  fonts: ['Gantari:wght@400;500;600;800'],
+  sig: 'one button that pushes the whole wedding back ten minutes',
+  crit: 'P5 H5 E5 S5 R4 V4 · weakest: R, four different tools in one frame; they share one row style and one button style',
+  doc: {
+    what: 'Build a feature section for Runsheet, a fictional planning app for weddings and other long days. Each of the four features is a tab, and behind each tab is a small tool with sample data that visitors can use at once. It should feel like borrowing the app for a minute.',
+    comp: 'Two columns. The left one, four parts of twelve, holds the headline and the four tabs as big words, one under another, with a sentence under the chosen one. The right one, eight parts, is a solid panel to the top, right and bottom edges, holding the tool. On phones the tabs become a row that scrolls sideways, above the tool.',
+    art: 'Soft rose field with deep burgundy type, and a burgundy panel with rose type. Gantari at 800 for the headline and the tab names, 500 for the rest, tabular figures for times and money. Rows are divided by thin lines. Buttons inside the tools are outlined. No icons, cards or shadows.',
+    inter: 'Timeline: "Running late" adds ten minutes to everything that has not happened, and "Back on time" undoes it. Guests: choose a meal for each guest and the totals for the kitchen change. Seating: press a guest to move them to the other table, which has six chairs at most. Budget: change any amount and the sum left over changes, with a plain warning if it goes below zero.',
+    acc: 'Tabs follow the tabs pattern with arrow keys, Home and End. Each panel is labelled by its tab. Totals are status text. Selects and number fields are native with real labels. With scripting off, all four panels are shown one after another.',
+    content: 'Headline: "Run the day, not after it." Tabs: "Timeline", "Guests", "Seating", "Budget". All names, times and sums are samples and are labelled so. Every total is worked out from the sample data.',
+    accept: ['Two presses of "Running late" move every later time by twenty minutes.', 'Meal totals always add up to the number of guests.', 'A full table refuses another guest and says so.', 'The money left is always the budget minus the amounts.', 'Arrow keys move between tabs.'] } }
+=== css
+:root {
+  --wt-bg: oklch(88% 0.055 5);
+  --wt-ink: oklch(28% 0.1 10);
+  --wt-dim: oklch(44% 0.1 8);
+  --wt-line: oklch(46% 0.1 8);
+  --wt-over: oklch(36% 0.11 10);
+  --wt-focus: var(--wt-ink);
+  --wt-font: "Gantari", "Segoe UI", system-ui, sans-serif;
+}
+
+.wt { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); font-weight: 500; }
+.wt-side { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; padding: 48px 40px 40px max(48px, calc((100vi - 1560px) / 2)); }
+.wt-title { max-width: 9ch; font-size: clamp(2.75rem, 0.8rem + 3.7vw, 5.25rem); font-weight: 800; line-height: 0.95; letter-spacing: -0.045em; overflow-wrap: break-word; }
+.wt-tab { display: block; width: 100%; min-height: 56px; padding: 0; border: 0; background: transparent; color: var(--wt-dim); font: 800 clamp(1.625rem, 1rem + 1.35vw, 2.375rem)/1.1 var(--wt-font); letter-spacing: -0.035em; text-align: left; cursor: pointer; }
+.wt-tab:hover { color: var(--wt-ink); }
+.wt-tab[aria-selected="true"] { color: var(--wt-ink); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 8px; }
+.wt-about { max-width: 30ch; min-height: 4.4em; margin-top: 16px; }
+
+.wt-stage { display: grid; padding: 48px max(48px, calc((100vi - 1560px) / 2)) 32px 56px; background: var(--wt-ink); color: var(--wt-bg); --wt-focus: var(--wt-bg); }
+.wt-panel { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 20px; }
+.wt[data-js] .wt-panel { grid-area: 1 / 1; }
+.wt-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; min-height: 48px; }
+.wt-sum { font-size: clamp(1.375rem, 1rem + 1.2vw, 2rem); font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.wt-acts { display: flex; gap: 8px; }
+.wt-btn { min-height: 48px; padding: 0 20px; border: 2px solid currentColor; border-radius: 4px; background: transparent; color: inherit; font: 600 1rem/1 var(--wt-font); white-space: nowrap; cursor: pointer; }
+.wt-btn:hover { background: var(--wt-bg); color: var(--wt-ink); }
+.wt-btn:disabled { border-color: var(--wt-line); background: transparent; color: var(--wt-bg); cursor: default; }
+.wt-rows { display: grid; grid-auto-rows: minmax(60px, 88px); align-content: start; list-style: none; }
+.wt-rows > li { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 60px; border-top: 1px solid var(--wt-line); font-size: clamp(1.0625rem, 0.95rem + 0.4vw, 1.3125rem); }
+.wt-time { flex: none; width: 5.6em; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.wt-rows > li > span:nth-child(2) { flex: 1; }
+.wt-note { font-size: 1rem; }
+.wt select, .wt input { height: 44px; padding: 0 12px; border: 2px solid var(--wt-line); border-radius: 4px; background: var(--wt-ink); color: inherit; font: 600 1rem/1 var(--wt-font); }
+.wt select:hover, .wt input:hover { border-color: currentColor; }
+.wt input { width: 7.5em; text-align: right; font-variant-numeric: tabular-nums; }
+.wt-tables { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 32px; }
+.wt-tables h3 { margin: 0 0 12px; font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; }
+.wt-tables ul { display: grid; list-style: none; }
+.wt-guest { width: 100%; min-height: 52px; padding: 0 8px 0 0; border: 0; border-top: 1px solid var(--wt-line); background: transparent; color: inherit; font: 500 clamp(1.0625rem, 0.95rem + 0.4vw, 1.3125rem)/1.1 var(--wt-font); text-align: left; cursor: pointer; }
+.wt-guest:hover { background: var(--wt-over); }
+.wt-foot { font-size: 0.9375rem; }
+
+@media (max-width: 899px) {
+  .wt { grid-template-columns: minmax(0, 1fr); }
+  .wt-side { gap: 24px; padding: 36px 20px 20px; }
+  .wt-title { font-size: clamp(2.75rem, 13vw, 5rem); }
+  .wt-tabs { display: flex; gap: 24px; margin-inline: -20px; padding-inline: 20px; overflow-x: auto; scrollbar-width: none; }
+  .wt-tab { flex: none; width: auto; font-size: 1.5rem; }
+  .wt-about { min-height: 0; margin-top: 8px; }
+  .wt-stage { padding: 28px 20px 24px; }
+}
+@media (max-width: 479px) {
+  .wt-tables { gap: 16px; }
+  .wt-acts { width: 100%; }
+  .wt-btn { padding: 0 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .wt :is(button, summary):active { translate: none; } }
+=== html
+<section class="wt" aria-labelledby="wt-title">
+  <div class="wt-side">
+    <h2 class="wt-title" id="wt-title">Run the day, not after it.</h2>
+    <div>
+      <div class="wt-tabs" role="tablist" aria-label="Features" aria-orientation="vertical" data-tabs>
+        <button class="wt-tab" type="button" role="tab" id="wt-t1" aria-controls="wt-p1" aria-selected="true" data-about="When one thing slips, everything after it moves too, and everyone is told.">Timeline</button>
+        <button class="wt-tab" type="button" role="tab" id="wt-t2" aria-controls="wt-p2" aria-selected="false" data-about="Change a meal and the kitchen's list is right a second later.">Guests</button>
+        <button class="wt-tab" type="button" role="tab" id="wt-t3" aria-controls="wt-p3" aria-selected="false" data-about="Press a name to move them. Uncle Rob is a problem for table two now.">Seating</button>
+        <button class="wt-tab" type="button" role="tab" id="wt-t4" aria-controls="wt-p4" aria-selected="false" data-about="Type what things really cost and see what is left before you say yes.">Budget</button>
+      </div>
+      <p class="wt-about" data-about-text>When one thing slips, everything after it moves too, and everyone is told.</p>
+    </div>
+  </div>
+  <div class="wt-stage">
+    <div class="wt-panel" role="tabpanel" id="wt-p1" aria-labelledby="wt-t1">
+      <div class="wt-head">
+        <p class="wt-sum" role="status" data-late>On time</p>
+        <div class="wt-acts"><button class="wt-btn" type="button" data-delay>Running late</button><button class="wt-btn" type="button" data-reset disabled>Back on time</button></div>
+      </div>
+      <ol class="wt-rows" data-day>
+        <li><span class="wt-time" data-at="780">1:00 pm</span><span>Ceremony</span></li>
+        <li><span class="wt-time" data-at="825">1:45 pm</span><span>Photos by the oak</span></li>
+        <li><span class="wt-time" data-at="870">2:30 pm</span><span>Drinks on the lawn</span></li>
+        <li><span class="wt-time" data-at="960">4:00 pm</span><span>Dinner is served</span></li>
+        <li><span class="wt-time" data-at="1065">5:45 pm</span><span>Speeches</span></li>
+        <li><span class="wt-time" data-at="1140">7:00 pm</span><span>First dance</span></li>
+      </ol>
+      <p class="wt-foot">Sample day. Each press moves everything by ten minutes.</p>
+    </div>
+    <div class="wt-panel" role="tabpanel" id="wt-p2" aria-labelledby="wt-t2">
+      <div class="wt-head"><p class="wt-sum" role="status" data-meals>2 beef, 2 fish, 2 vegetarian</p></div>
+      <ul class="wt-rows" data-guests>
+        <li><span>Priya Nair</span><select aria-label="Meal for Priya Nair"><option>beef</option><option>fish</option><option selected>vegetarian</option></select></li>
+        <li><span>Tom Alder</span><select aria-label="Meal for Tom Alder"><option selected>beef</option><option>fish</option><option>vegetarian</option></select></li>
+        <li><span>Uncle Rob</span><select aria-label="Meal for Uncle Rob"><option selected>beef</option><option>fish</option><option>vegetarian</option></select></li>
+        <li><span>Ines Moura</span><select aria-label="Meal for Ines Moura"><option>beef</option><option selected>fish</option><option>vegetarian</option></select></li>
+        <li><span>Jun Park</span><select aria-label="Meal for Jun Park"><option>beef</option><option selected>fish</option><option>vegetarian</option></select></li>
+        <li><span>Ada Quill</span><select aria-label="Meal for Ada Quill"><option>beef</option><option>fish</option><option selected>vegetarian</option></select></li>
+      </ul>
+      <p class="wt-foot">Sample guests.</p>
+    </div>
+    <div class="wt-panel" role="tabpanel" id="wt-p3" aria-labelledby="wt-t3">
+      <div class="wt-head"><p class="wt-sum" role="status" data-seats>5 at one, 3 at two</p></div>
+      <div class="wt-tables">
+        <div><h3>Table one</h3><ul data-table="one">
+          <li><button class="wt-guest" type="button">Priya Nair</button></li>
+          <li><button class="wt-guest" type="button">Tom Alder</button></li>
+          <li><button class="wt-guest" type="button">Uncle Rob</button></li>
+          <li><button class="wt-guest" type="button">Ines Moura</button></li>
+          <li><button class="wt-guest" type="button">Jun Park</button></li>
+        </ul></div>
+        <div><h3>Table two</h3><ul data-table="two">
+          <li><button class="wt-guest" type="button">Ada Quill</button></li>
+          <li><button class="wt-guest" type="button">Leo Brandt</button></li>
+          <li><button class="wt-guest" type="button">Mina Sato</button></li>
+        </ul></div>
+      </div>
+      <p class="wt-foot">Sample guests. Each table has six chairs. Press a name to move them.</p>
+    </div>
+    <div class="wt-panel" role="tabpanel" id="wt-p4" aria-labelledby="wt-t4">
+      <div class="wt-head"><p class="wt-sum" role="status" data-left>$1,350 left of $12,000</p></div>
+      <ul class="wt-rows" data-costs>
+        <li><label for="wt-c1">Barn and garden</label><input id="wt-c1" type="number" min="0" step="50" value="4200" inputmode="numeric"></li>
+        <li><label for="wt-c2">Dinner for sixty</label><input id="wt-c2" type="number" min="0" step="50" value="3900" inputmode="numeric"></li>
+        <li><label for="wt-c3">The band</label><input id="wt-c3" type="number" min="0" step="50" value="1400" inputmode="numeric"></li>
+        <li><label for="wt-c4">Flowers</label><input id="wt-c4" type="number" min="0" step="50" value="650" inputmode="numeric"></li>
+        <li><label for="wt-c5">Buses home</label><input id="wt-c5" type="number" min="0" step="50" value="500" inputmode="numeric"></li>
+      </ul>
+      <p class="wt-foot">Sample amounts in dollars.</p>
+    </div>
+  </div>
+</section>
+=== js
+const tabs = $$('.wt-tab'), panels = $$('.wt-panel');
+function open(i, focus) {
+  tabs.forEach((t, n) => { t.setAttribute('aria-selected', n === i); t.tabIndex = n === i ? 0 : -1; panels[n].hidden = n !== i; });
+  $('[data-about-text]').textContent = tabs[i].dataset.about;
+  if (focus) { tabs[i].focus(); tabs[i].scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+}
+tabs.forEach((t, i) => {
+  t.addEventListener('click', () => open(i));
+  t.addEventListener('keydown', (e) => {
+    const to = { ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i - 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+    if (to === undefined) return;
+    e.preventDefault();
+    open((to + tabs.length) % tabs.length, true);
+  });
+});
+open(0);
+
+// Timeline
+let late = 0;
+const clock = (m) => `${(Math.floor(m / 60) + 11) % 12 + 1}:${String(m % 60).padStart(2, '0')} ${m % 1440 < 720 ? 'am' : 'pm'}`;
+function day() {
+  $$('[data-at]').forEach((t) => { t.textContent = clock(Number(t.dataset.at) + late); });
+  $('[data-late]').textContent = late ? `${late} minutes late` : 'On time';
+  $('[data-reset]').disabled = !late;
+  $('[data-delay]').disabled = late >= 120;
+}
+$('[data-delay]').addEventListener('click', () => { late += 10; day(); });
+$('[data-reset]').addEventListener('click', () => { late = 0; day(); $('[data-delay]').focus(); });
+
+// Guests
+const picks = $$('[data-guests] select');
+$('[data-guests]').addEventListener('change', () => {
+  const n = (m) => picks.filter((s) => s.value === m).length;
+  $('[data-meals]').textContent = ['beef', 'fish', 'vegetarian'].map((m) => `${n(m)} ${m}`).join(', ');
+});
+
+// Seating
+const table = (n) => $(`[data-table="${n}"]`);
+$('.wt-tables').addEventListener('click', (e) => {
+  const who = e.target.closest('.wt-guest');
+  if (!who) return;
+  const row = who.parentElement, to = row.parentElement === table('one') ? 'two' : 'one';
+  if (table(to).children.length >= 6) { $('[data-seats]').textContent = `Table ${to} is full`; return; }
+  table(to).append(row);
+  who.focus();
+  $('[data-seats]').textContent = `${table('one').children.length} at one, ${table('two').children.length} at two`;
+});
+
+// Budget
+const BUDGET = 12000, usd = (n) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(n);
+$('[data-costs]').addEventListener('input', () => {
+  const left = BUDGET - $$('[data-costs] input').reduce((n, i) => n + Math.max(0, Number(i.value) || 0), 0);
+  $('[data-left]').textContent = left < 0 ? `${usd(-left)} over ${usd(BUDGET)}` : `${usd(left)} left of ${usd(BUDGET)}`;
+});

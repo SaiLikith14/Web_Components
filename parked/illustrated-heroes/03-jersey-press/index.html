@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jersey Press hero for Northpaw Kits</title>
+<meta name="description" content="A football shirt hangs over a floodlit pitch. Type a name and number, pick a kit and press the print on.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Extra+Condensed:wght@700;800&family=Saira:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · hero · custom · component scope · signature: a football shirt shaded fold by fold that takes your name, then a heat press drops on it and lifts to show glossy vinyl */
+/* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V5 · weakest: H, the form could compete with the shirt; it is kept to one narrow column of plain chalk fields */
+/* Hallmark · dismissed F4 · Save shirt sits alone in the top row, a screen away from the saffron press button; its dark fill only keeps the label off the chalk line drawn behind it */
+:root {
+  --jp-pitch: oklch(38% 0.095 152);
+  --jp-pitch-deep: oklch(24% 0.06 156);
+  --jp-pitch-edge: oklch(16% 0.04 158);
+  --jp-chalk: oklch(97% 0.012 120);
+  --jp-chalk-dim: oklch(88% 0.03 135);
+  --jp-ink: oklch(21% 0.045 268);
+  --jp-ink-soft: oklch(38% 0.05 268);
+  --jp-coral: oklch(68% 0.19 33);
+  --jp-coral-deep: oklch(50% 0.17 30);
+  --jp-sky: oklch(79% 0.09 233);
+  --jp-saffron: oklch(82% 0.16 80);
+  --jp-saffron-lit: oklch(90% 0.13 88);
+  --jp-saffron-deep: oklch(62% 0.14 66);
+  --jp-line: oklch(97% 0.012 120 / 0.42);
+  --jp-shadow: oklch(12% 0.035 160 / 0.62);
+  --jp-shadow-soft: oklch(12% 0.035 160 / 0.35);
+  --jp-steel-0: oklch(97% 0.006 230);
+  --jp-steel-1: oklch(86% 0.01 235);
+  --jp-steel-2: oklch(68% 0.014 240);
+  --jp-steel-3: oklch(46% 0.018 245);
+  --jp-steel-4: oklch(28% 0.02 250);
+  --jp-steel-5: oklch(19% 0.02 255);
+  --jp-lamp: oklch(80% 0.17 60);
+  --jp-steam: oklch(98% 0.01 150 / 0.75);
+  --jp-clear: oklch(98% 0.01 150 / 0);
+  --jp-font-display: "Saira Extra Condensed", "Arial Narrow", Impact, sans-serif;
+  --jp-font: "Saira", "Segoe UI", system-ui, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body { background: var(--jp-pitch-deep); color: var(--jp-chalk); font-family: var(--jp-font); -webkit-font-smoothing: antialiased; }
+
+.jp {
+  --jp-size: min(108svh, 64vw, 1180px);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-height: 100svh;
+  overflow: clip;
+  background: var(--jp-pitch);
+  color: var(--jp-chalk);
+  font-family: var(--jp-font);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+.jp *, .jp *::before, .jp *::after { box-sizing: border-box; }
+.jp :where(h1, p, form, fieldset, legend) { margin: 0; padding: 0; border: 0; min-width: 0; }
+.jp [hidden] { display: none; }
+.jp :focus-visible { outline: 3px solid var(--jp-saffron); outline-offset: 3px; }
+
+.jp-pitch { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; }
+
+.jp-top {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: min(100%, 1560px);
+  margin-inline: auto;
+  padding: 24px clamp(20px, 4vw, 56px) 0;
+}
+.jp-brand { display: inline-flex; align-items: center; gap: 12px; font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; }
+.jp-brand svg { width: 36px; height: 36px; }
+.jp-quiet {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 2px solid var(--jp-chalk);
+  border-radius: 8px;
+  background: var(--jp-pitch-deep);
+  color: var(--jp-chalk);
+  font: 600 0.9375rem/1 var(--jp-font);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.jp-quiet svg { width: 18px; height: 18px; }
+.jp-quiet:hover { background: var(--jp-chalk); color: var(--jp-ink); }
+
+.jp-body {
+  display: grid;
+  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+  align-items: center;
+  width: min(100%, 1560px);
+  margin-inline: auto;
+  padding: 0 clamp(20px, 4vw, 56px) 32px;
+}
+.jp-panel { display: grid; gap: 20px; }
+.jp-title, .jp-lede, .jp-form { position: relative; z-index: 3; }
+.jp-title {
+  font-family: var(--jp-font-display);
+  font-size: clamp(6rem, min(13.4vw, 24svh), 13rem);
+  font-weight: 800;
+  line-height: 0.8;
+  text-wrap: balance;
+  letter-spacing: -0.015em;
+  overflow-wrap: break-word;
+  text-shadow: 0 3px 0 var(--jp-pitch-edge), 0 10px 24px var(--jp-shadow);
+}
+.jp-title span { display: block; white-space: nowrap; }
+.jp-lede { max-width: 28ch; margin-top: 12px; font-size: 1.125rem; font-weight: 500; line-height: 1.4; text-shadow: 0 1px 6px var(--jp-pitch-edge); }
+
+.jp-form { display: grid; gap: 16px; }
+.jp-fields { display: grid; grid-template-columns: minmax(0, 1fr) 88px; gap: 12px; }
+.jp-field { display: grid; gap: 4px; }
+.jp-field label, .jp-kits legend { font-size: 0.9375rem; font-weight: 600; text-shadow: 0 1px 4px var(--jp-pitch-edge); }
+.jp-field input {
+  width: 100%;
+  height: 52px;
+  padding: 0 12px;
+  border: 2px solid var(--jp-chalk);
+  border-radius: 8px;
+  background: var(--jp-chalk);
+  color: var(--jp-ink);
+  font: 700 1.625rem/1 var(--jp-font-display);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.jp-kits legend { margin-bottom: 8px; }
+.jp-kitrow { display: flex; gap: 8px; }
+.jp-kit { position: relative; flex: 0 1 76px; }
+.jp-kit input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.jp-kit svg { display: block; width: 100%; height: auto; padding: 8px; border-radius: 8px; border: 2px solid transparent; background: var(--jp-shadow-soft); }
+.jp-kit input:hover + svg { border-color: var(--jp-line); }
+.jp-kit input:checked + svg { border-color: var(--jp-chalk); background: var(--jp-pitch-deep); }
+.jp-kit input:focus-visible + svg { outline: 3px solid var(--jp-saffron); outline-offset: 3px; }
+.jp-k-coral { fill: var(--jp-coral); } .jp-k-ink { fill: var(--jp-ink); } .jp-k-sky { fill: var(--jp-sky); } .jp-k-saffron { fill: var(--jp-saffron); }
+.jp-k-chalk { fill: var(--jp-chalk); } .jp-k-cd { fill: var(--jp-coral-deep); } .jp-k-sd { fill: var(--jp-saffron-deep); }
+
+.jp-press {
+  justify-self: start;
+  min-height: 60px;
+  padding: 0 32px;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(var(--jp-saffron-lit), var(--jp-saffron));
+  color: var(--jp-ink);
+  font: 700 1.25rem/1 var(--jp-font);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  box-shadow: inset 0 2px 0 var(--jp-saffron-lit), 0 6px 0 var(--jp-saffron-deep), 0 16px 20px var(--jp-shadow);
+  cursor: pointer;
+}
+.jp-press:hover { background: var(--jp-saffron-lit); }
+.jp-press:active { transform: translateY(4px); box-shadow: inset 0 2px 0 var(--jp-saffron-lit), 0 2px 0 var(--jp-saffron-deep), 0 6px 10px var(--jp-shadow); }
+.jp-press[aria-disabled="true"] { background: var(--jp-saffron-deep); color: var(--jp-ink); cursor: progress; }
+
+/* The shirt and everything that hangs with it */
+.jp-stage {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: calc(50% + min(15.5vw, 250px));
+  width: var(--jp-size);
+  height: var(--jp-size);
+  margin-left: calc(var(--jp-size) / -2);
+  margin-top: calc(var(--jp-size) * -0.505);
+}
+.jp-swing { position: absolute; inset: 0; transform-origin: 50% -30%; cursor: grab; touch-action: pan-y; }
+.jp-swing.is-held { cursor: grabbing; }
+.jp-cast { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.jp-cast-far { transform: translate(9%, 7.5%); filter: blur(22px); fill: var(--jp-shadow); }
+.jp-cast-near { transform: translate(2.2%, 2.6%); filter: blur(7px); fill: var(--jp-shadow-soft); }
+.jp-shirt { position: absolute; inset: 0; width: 100%; height: 100%; }
+.jp-peg { display: none; }
+.jp-hook { position: absolute; left: 43%; top: -30%; width: 14%; height: 41.5%; overflow: visible; }
+
+/* The heat press */
+.jp-platen { position: absolute; left: 17%; top: 9%; width: 66%; height: 66%; pointer-events: none; opacity: 0; }
+.jp-platen svg { position: relative; display: block; width: 100%; height: 100%; overflow: visible; }
+.jp-platen-cast { position: absolute; inset: 3% 2%; border-radius: 8%; background: var(--jp-shadow); filter: blur(16px); }
+.jp-time { font-family: var(--jp-font-display); font-weight: 800; }
+.jp-steam { position: absolute; left: 12%; top: 4%; width: 76%; height: 76%; pointer-events: none; }
+.jp-steam i {
+  position: absolute;
+  width: 26%;
+  height: 26%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--jp-steam), var(--jp-clear));
+  opacity: 0;
+}
+.jp-sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 1023px) {
+  .jp { --jp-size: min(112vw, 860px); }
+  .jp-body { display: contents; }
+  .jp { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; align-content: start; padding-bottom: 32px; }
+  .jp-panel { display: contents; }
+  .jp-title { padding: 20px clamp(20px, 4vw, 56px) 0; font-size: min(20.5vw, 11rem); white-space: nowrap; position: relative; z-index: 3; }
+  .jp-title span { display: inline; }
+  .jp-lede { padding: 8px clamp(20px, 4vw, 56px) 0; position: relative; z-index: 3; }
+  .jp-peg { display: inline; }
+  .jp-cable { display: none; }
+  .jp-stage { position: relative; left: 50%; top: 0; margin-top: -2vw; margin-bottom: 8px; }
+  .jp-form { position: relative; z-index: 3; width: min(100%, 560px); margin-inline: auto; padding: 0 20px; }
+  .jp-press { justify-self: stretch; }
+}
+@media (max-width: 599px) {
+  .jp { --jp-size: min(98vw, 46svh); }
+  .jp-top { padding-top: 12px; }
+  .jp-title { padding-top: 16px; }
+  .jp-lede { max-width: none; margin-top: 4px; font-size: 1rem; }
+  .jp-stage { margin-top: 24px; margin-bottom: 0; }
+  .jp-form { gap: 12px; }
+  .jp-kits legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .jp-kit { flex: 1 1 0; }
+  .jp-kit svg { height: 60px; }
+  .jp-field input { height: 48px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jp-press:active { transform: none; }
+}
+</style>
+</head>
+<body>
+<main>
+<section class="jp" aria-labelledby="jp-title">
+  <canvas class="jp-pitch" aria-hidden="true"></canvas>
+
+  <div class="jp-top">
+    <span class="jp-brand">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path class="jp-k-saffron" d="M20 2 36 9v12c0 9-7 14-16 17C11 35 4 30 4 21V9Z"/><g class="jp-k-ink"><ellipse cx="20" cy="25" rx="7" ry="5.6"/><ellipse cx="11.4" cy="18.4" rx="2.7" ry="3.7" transform="rotate(-24 11.4 18.4)"/><ellipse cx="17" cy="13.6" rx="2.7" ry="4"/><ellipse cx="23" cy="13.6" rx="2.7" ry="4"/><ellipse cx="28.6" cy="18.4" rx="2.7" ry="3.7" transform="rotate(24 28.6 18.4)"/></g></svg>
+      Northpaw Kits
+    </span>
+    <button class="jp-quiet" type="button" data-jp-save>
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9m-4-4 4 4 4-4M3.5 14v2.500h13V14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Save shirt
+    </button>
+  </div>
+
+  <div class="jp-body">
+    <div class="jp-panel">
+      <h1 class="jp-title" id="jp-title"><span>Make it</span> <span>yours.</span></h1>
+      <p class="jp-lede">Type a name and number, then press them on.</p>
+
+      <div class="jp-stage" data-jp-stage>
+        <div class="jp-swing" data-jp-swing>
+          <svg class="jp-cast jp-cast-far" viewBox="0 0 1000 1000" aria-hidden="true"><path data-jp-outline/></svg>
+          <svg class="jp-cast jp-cast-near" viewBox="0 0 1000 1000" aria-hidden="true"><path data-jp-outline/></svg>
+          <svg class="jp-hook" viewBox="0 0 140 415" aria-hidden="true">
+            <defs>
+              <linearGradient id="jp-g-wire" x1="0" x2="1"><stop offset="0" style="stop-color:var(--jp-steel-3)"/><stop offset=".3" style="stop-color:var(--jp-steel-0)"/><stop offset=".6" style="stop-color:var(--jp-steel-2)"/><stop offset="1" style="stop-color:var(--jp-steel-4)"/></linearGradient>
+            </defs>
+            <g class="jp-peg"><circle cx="72" cy="272" r="17" fill="var(--jp-shadow)"/><circle cx="70" cy="266" r="15" fill="var(--jp-steel-3)"/><circle cx="68" cy="263" r="10" fill="var(--jp-steel-1)"/></g>
+            <g class="jp-cable"><path d="M70 0V252" fill="none" stroke="var(--jp-steel-4)" stroke-width="5"/>
+            <path d="M69 0V252" fill="none" stroke="var(--jp-steel-1)" stroke-width="1.6" stroke-dasharray="5 4"/></g>
+            <path d="M70 415V352c0-20 34-24 34-56a34 34 0 0 0-68 0" fill="none" stroke="var(--jp-steel-4)" stroke-width="13" stroke-linecap="round"/>
+            <path d="M70 415V352c0-20 34-24 34-56a34 34 0 0 0-68 0" fill="none" stroke="var(--jp-steel-2)" stroke-width="9" stroke-linecap="round"/>
+            <path d="M68 415V351c0-20 34-24 34-56a32 32 0 0 0-64-2" fill="none" stroke="var(--jp-steel-0)" stroke-width="3" stroke-linecap="round"/>
+            <rect class="jp-cable" x="60" y="244" width="20" height="26" rx="5" fill="url(#jp-g-wire)"/>
+          </svg>
+          <canvas class="jp-shirt" data-jp-shirt role="img" aria-label="Back of a football shirt"></canvas>
+        </div>
+
+        <div class="jp-platen" data-jp-platen aria-hidden="true">
+          <div class="jp-platen-cast" data-jp-cast></div>
+          <svg viewBox="0 0 660 660">
+            <defs>
+              <linearGradient id="jp-g-top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--jp-steel-0)"/><stop offset=".28" style="stop-color:var(--jp-steel-1)"/><stop offset=".55" style="stop-color:var(--jp-steel-2)"/><stop offset="1" style="stop-color:var(--jp-steel-3)"/></linearGradient>
+              <linearGradient id="jp-g-lid" x1="0" y1="0" x2=".9" y2="1"><stop offset="0" style="stop-color:var(--jp-saffron-lit)"/><stop offset=".25" style="stop-color:var(--jp-coral)"/><stop offset="1" style="stop-color:var(--jp-coral-deep)"/></linearGradient>
+              <linearGradient id="jp-g-bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--jp-steel-2)"/><stop offset=".22" style="stop-color:var(--jp-steel-0)"/><stop offset=".5" style="stop-color:var(--jp-steel-2)"/><stop offset=".78" style="stop-color:var(--jp-steel-4)"/><stop offset="1" style="stop-color:var(--jp-steel-3)"/></linearGradient>
+            </defs>
+            <rect x="6" y="10" width="648" height="648" rx="40" fill="var(--jp-steel-5)"/>
+            <rect x="6" y="2" width="648" height="644" rx="40" fill="url(#jp-g-top)"/>
+            <rect x="9" y="5" width="642" height="638" rx="37" fill="none" stroke="var(--jp-steel-0)" stroke-width="3" opacity=".8"/>
+            <rect x="44" y="44" width="572" height="560" rx="26" fill="var(--jp-steel-4)"/>
+            <rect x="50" y="50" width="560" height="548" rx="22" fill="url(#jp-g-lid)"/>
+            <rect x="53" y="53" width="554" height="542" rx="20" fill="none" stroke="var(--jp-saffron-lit)" stroke-width="2.5" opacity=".7"/>
+            <g data-jp-vents></g>
+            <g data-jp-bolts></g>
+            <rect x="110" y="286" width="440" height="82" rx="41" fill="var(--jp-steel-5)" opacity=".45"/>
+            <rect x="96" y="262" width="44" height="98" rx="12" fill="var(--jp-steel-4)"/><rect x="99" y="262" width="38" height="92" rx="10" fill="url(#jp-g-top)"/>
+            <rect x="520" y="262" width="44" height="98" rx="12" fill="var(--jp-steel-4)"/><rect x="523" y="262" width="38" height="92" rx="10" fill="url(#jp-g-top)"/>
+            <rect x="60" y="276" width="540" height="58" rx="29" fill="url(#jp-g-bar)"/>
+            <rect x="190" y="272" width="280" height="66" rx="20" fill="var(--jp-steel-5)"/>
+            <g data-jp-grip></g>
+            <rect x="214" y="426" width="232" height="112" rx="16" fill="var(--jp-steel-4)"/>
+            <rect x="220" y="432" width="220" height="100" rx="12" fill="var(--jp-steel-5)"/>
+            <text class="jp-time" data-jp-time x="330" y="508" text-anchor="middle" font-size="84" fill="var(--jp-lamp)">3.0</text>
+            <text class="jp-time" x="330" y="150" text-anchor="middle" font-size="64" fill="var(--jp-chalk)">NORTHPAW</text>
+            <path d="M206 176h248" stroke="var(--jp-chalk)" stroke-width="4"/>
+          </svg>
+        </div>
+        <div class="jp-steam" data-jp-steam aria-hidden="true"></div>
+      </div>
+
+      <form class="jp-form" data-jp-form novalidate>
+        <div class="jp-fields">
+          <div class="jp-field"><label for="jp-name">Name</label><input id="jp-name" type="text" value="Juniper" maxlength="12" autocomplete="off" spellcheck="false"></div>
+          <div class="jp-field"><label for="jp-num">Number</label><input id="jp-num" type="text" inputmode="numeric" value="14" maxlength="2" autocomplete="off"></div>
+        </div>
+        <fieldset class="jp-kits">
+          <legend>Kit</legend>
+          <div class="jp-kitrow">
+            <label class="jp-kit"><input type="radio" name="jp-kit" value="coral" aria-label="Coral, contour lines" checked><svg viewBox="0 0 60 56" aria-hidden="true"><path class="jp-k-coral" d="M22 4 6 11 1 27l9 4 4-7v28h32V24l4 7 9-4-5-16-16-7q-8 5-16 0Z"/><path class="jp-k-cd" d="M14 30q16-9 32 0v3q-16-9-32 0Zm0 8q16-9 32 0v3q-16-9-32 0Zm0 8q16-9 32 0v3q-16-9-32 0Z"/><path class="jp-k-ink" d="M1 27l9 4 1-3-9-4Zm58 0-9 4-1-3 9-4ZM22 4q8 5 16 0l1 3q-9 5-18 0Z"/></svg></label>
+            <label class="jp-kit"><input type="radio" name="jp-kit" value="ink" aria-label="Ink, falling dashes"><svg viewBox="0 0 60 56" aria-hidden="true"><path class="jp-k-ink" d="M22 4 6 11 1 27l9 4 4-7v28h32V24l4 7 9-4-5-16-16-7q-8 5-16 0Z"/><path class="jp-k-sky" d="m20 20 3-6 1.5.8-3 6Zm9 10 3-6 1.5.8-3 6Zm9-10 3-6 1.5.8-3 6ZM20 44l3-6 1.5.8-3 6Zm18 0 3-6 1.5.8-3 6Z"/><path class="jp-k-coral" d="M1 27l9 4 1-3-9-4Zm58 0-9 4-1-3 9-4ZM22 4q8 5 16 0l1 3q-9 5-18 0Zm-3 28 3-6 1.5.8-3 6Zm19 2 3-6 1.5.8-3 6Zm-10 12 3-6 1.5.8-3 6Z"/></svg></label>
+            <label class="jp-kit"><input type="radio" name="jp-kit" value="sky" aria-label="Sky, dissolving checks"><svg viewBox="0 0 60 56" aria-hidden="true"><path class="jp-k-sky" d="M22 4 6 11 1 27l9 4 4-7v28h32V24l4 7 9-4-5-16-16-7q-8 5-16 0Z"/><path class="jp-k-chalk" d="M14 44h8v8h-8Zm16 0h8v8h-8Zm-8-8h7v7h-7Zm16 0h7v7h-7Zm-23-7h5v5h-5Zm16 0h5v5h-5Zm-8-6h4v4h-4Zm16 0h4v4h-4Z"/><path class="jp-k-ink" d="M1 27l9 4 1-3-9-4Zm58 0-9 4-1-3 9-4ZM22 4q8 5 16 0l1 3q-9 5-18 0Z"/></svg></label>
+            <label class="jp-kit"><input type="radio" name="jp-kit" value="saffron" aria-label="Saffron, sunrise rays"><svg viewBox="0 0 60 56" aria-hidden="true"><path class="jp-k-saffron" d="M22 4 6 11 1 27l9 4 4-7v28h32V24l4 7 9-4-5-16-16-7q-8 5-16 0Z"/><path class="jp-k-sd" d="M30 52 14 40v-6Zm0 0L20 18h5Zm0 0 5-34h5Zm0 0 16-18v6Z"/><path class="jp-k-ink" d="M1 27l9 4 1-3-9-4Zm58 0-9 4-1-3 9-4ZM22 4q8 5 16 0l1 3q-9 5-18 0Z"/></svg></label>
+          </div>
+        </fieldset>
+        <button class="jp-press" type="submit" data-primary>Press the print</button>
+      </form>
+    </div>
+  </div>
+  <p class="jp-sr" role="status" aria-live="polite" data-jp-live></p>
+</section>
+</main>
+
+<script>
+(() => {
+  // Art ramp: cloth, vinyl and grass colours used only for shading the canvases.
+  const ART = {
+    grass: ['#1d5a35', '#226540', '#2a7346', '#327f4c', '#3c8c52', '#184d2e', '#48995a', '#134226'],
+    chalk: '#f4f7ea', night: '#06170f',
+    steel: ['#474d57', '#a9b0ba', '#f3f6f8'],
+    kits: {
+      coral:   { base: '#f1583c', deep: '#cf3b25', lit: '#ff7a58', trim: '#1c2140', pipe: '#f7f5ea', print: '#fbf8ee', edge: '#1c2140', label: 'Coral shirt with contour lines' },
+      ink:     { base: '#232a4e', deep: '#171c38', lit: '#33406f', trim: '#f1583c', pipe: '#8fd0ee', print: '#f7b733', edge: '#0f1328', label: 'Ink shirt with falling dashes' },
+      sky:     { base: '#7cc5ea', deep: '#55a6d2', lit: '#a5dbf5', trim: '#1c2140', pipe: '#f7f5ea', print: '#1c2140', edge: '#fbf8ee', label: 'Sky shirt with dissolving checks' },
+      saffron: { base: '#f5b22e', deep: '#df8f17', lit: '#ffd05e', trim: '#1c2140', pipe: '#f7f5ea', print: '#1c2140', edge: '#fbf8ee', label: 'Saffron shirt with sunrise rays' },
+    },
+  };
+  // Shirt geometry in a 1000 x 1000 art space.
+  const OUTLINE = 'M404 100C398 98 416 84 420 78Q500 112 580 78C584 84 602 98 596 100C650 116 712 132 764 152C800 166 818 192 836 228C872 292 910 350 940 404C904 440 854 462 806 470C786 432 760 392 737 354C731 440 729 520 734 622C739 730 746 836 755 926C680 950 592 963 505 965C418 965 330 955 247 930C256 840 262 730 268 620C273 520 271 440 265 354C240 392 216 432 196 471C148 463 98 440 60 408C92 350 130 292 166 228C184 192 202 166 238 152C290 132 350 116 404 100Z';
+  const LIGHT = [-0.52, -0.55, 0.65];
+
+  const root = document.querySelector('.jp');
+  if (!root) return;
+  root.setAttribute('data-js', '');
+  const $ = (s) => root.querySelector(s);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const shirt = $('[data-jp-shirt]'), pitch = $('.jp-pitch'), stage = $('[data-jp-stage]'), swing = $('[data-jp-swing]');
+  const nameIn = $('#jp-name'), numIn = $('#jp-num'), live = $('[data-jp-live]'), form = $('[data-jp-form]');
+  const btn = $('[data-primary]'), platen = $('[data-jp-platen]'), timeEl = $('[data-jp-time]'), steam = $('[data-jp-steam]');
+  root.querySelectorAll('[data-jp-outline]').forEach((p) => p.setAttribute('d', OUTLINE));
+
+  const rng = (s) => () => { s |= 0; s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+  const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+  const canvas = (w, h) => { const c = document.createElement('canvas'); c.width = Math.round(w); c.height = Math.round(h); return c; };
+
+  // ---------- cloth: a height field, then normals ----------
+  const N = 560, U = 1000 / N;
+  const lat = new Float32Array(256 * 256); { const r = rng(7); for (let i = 0; i < lat.length; i++) lat[i] = r() * 2 - 1; }
+  const noise = (x, y) => {
+    const xi = Math.floor(x), yi = Math.floor(y); let fx = x - xi, fy = y - yi;
+    fx = fx * fx * (3 - 2 * fx); fy = fy * fy * (3 - 2 * fy);
+    const a = (yi & 255) << 8, b = ((yi + 1) & 255) << 8, c = xi & 255, d = (xi + 1) & 255;
+    const t = lat[a + c] + (lat[a + d] - lat[a + c]) * fx, u = lat[b + c] + (lat[b + d] - lat[b + c]) * fx;
+    return t + (u - t) * fy;
+  };
+  const blur = (src, r) => {
+    const out = new Float32Array(src), tmp = new Float32Array(src.length);
+    for (let k = 0; k < 3; k++) {
+      for (let y = 0; y < N; y++) { let s = 0; const o = y * N; for (let x = -r; x <= r; x++) s += out[o + clamp(x, 0, N - 1)]; for (let x = 0; x < N; x++) { tmp[o + x] = s / (2 * r + 1); s += out[o + Math.min(N - 1, x + r + 1)] - out[o + Math.max(0, x - r)]; } }
+      for (let x = 0; x < N; x++) { let s = 0; for (let y = -r; y <= r; y++) s += tmp[clamp(y, 0, N - 1) * N + x]; for (let y = 0; y < N; y++) { out[y * N + x] = s / (2 * r + 1); s += tmp[Math.min(N - 1, y + r + 1) * N + x] - tmp[Math.max(0, y - r) * N + x]; } }
+    }
+    return out;
+  };
+  // Folds: x0,y0, cx,cy, x1,y1, width start, width end, height start, height end
+  const FOLDS = [
+    // drapes from the shoulder tips
+    [262, 168, 318, 290, 352, 470, 16, 30, 9, 1], [306, 146, 372, 230, 396, 372, 14, 26, 6, 0], [742, 170, 690, 300, 662, 480, 16, 32, 9, 1], [700, 148, 640, 230, 612, 360, 14, 24, 6, 0],
+    // hammock under the collar
+    [366, 176, 500, 262, 640, 178, 14, 14, 5, 5], [330, 214, 500, 330, 676, 216, 20, 20, 5, 5],
+    // pulls out of the armpits
+    [270, 352, 340, 392, 446, 404, 11, 24, 13, 0], [272, 372, 332, 450, 430, 520, 12, 28, 12, 0], [276, 402, 318, 520, 350, 650, 12, 26, 9, 0],
+    [734, 352, 660, 398, 560, 420, 11, 24, 13, 0], [730, 374, 672, 460, 578, 548, 12, 28, 12, 0], [728, 404, 690, 520, 664, 664, 12, 26, 9, 0],
+    // long drapes to the hem
+    [330, 610, 306, 780, 330, 962, 16, 36, 1, 17], [398, 560, 420, 770, 400, 970, 18, 34, 0, 13], [486, 640, 470, 800, 494, 972, 20, 38, 0, 16], [566, 560, 588, 760, 566, 972, 18, 32, 0, 11], [640, 620, 632, 800, 652, 962, 18, 38, 1, 17], [704, 640, 712, 800, 706, 950, 12, 24, 1, 12],
+    // waist creases
+    [276, 640, 380, 690, 470, 676, 9, 18, 8, 0], [728, 700, 640, 742, 540, 726, 9, 20, 8, 0], [280, 760, 350, 790, 420, 780, 8, 16, 6, 0], [730, 580, 660, 610, 600, 600, 8, 16, 6, 0],
+    // sleeves
+    [256, 338, 206, 300, 186, 214, 10, 18, 12, 1], [244, 366, 176, 326, 146, 288, 10, 18, 13, 1], [226, 398, 158, 372, 116, 340, 9, 18, 12, 1], [206, 436, 150, 420, 92, 386, 8, 14, 8, 2], [214, 176, 190, 250, 128, 340, 14, 20, 6, 3],
+    [746, 338, 796, 300, 816, 214, 10, 18, 12, 1], [758, 366, 826, 326, 856, 286, 10, 18, 13, 1], [776, 398, 842, 372, 886, 342, 9, 18, 12, 1], [796, 436, 850, 420, 908, 384, 8, 14, 8, 2], [788, 178, 812, 250, 874, 342, 14, 20, 6, 3],
+  ];
+  const buildCloth = () => {
+    const mc = canvas(N, N), mx = mc.getContext('2d', { willReadFrequently: true });
+    mx.scale(N / 1000, N / 1000); mx.fill(new Path2D(OUTLINE));
+    const md = mx.getImageData(0, 0, N, N).data, m = new Float32Array(N * N);
+    for (let i = 0; i < m.length; i++) m[i] = md[i * 4 + 3] / 255;
+    const soft = blur(m, 12), wide = blur(m, 30), H = new Float32Array(N * N);
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+      const i = y * N + x; if (soft[i] < 0.02) continue;
+      const X = x * U, Y = y * U;
+      const wx = noise(X / 150 + 3, Y / 210) * 34, wy = noise(X / 170, Y / 190 + 9) * 34;
+      let h = 34 * Math.sqrt(smooth(0.3, 1, soft[i])) + 30 * smooth(0.35, 1, wide[i]);
+      h += noise((X + wx) / 96, (Y + wy) / 330 + 4) * 9 * smooth(140, 420, Y);
+      h += noise((X + wy) / 52 + 20, (Y + wx) / 170) * 2.6;
+      const r = 1 - Math.abs(noise((X + wx * 1.4) / 62 + 40, (Y + wy * 1.4) / 74)); h += r * r * r * 2.6;
+      h += noise(X / 19 + 11, Y / 30) * 0.45;
+      // puckers along hem and cuffs
+      const hem = smooth(886, 926, Y) * (1 - smooth(956, 990, Y)); if (hem) h += Math.sin(X / 6.4 + noise(X / 30, 2) * 4) * 0.9 * hem;
+      H[i] = h;
+    }
+    for (const [x0, y0, cx, cy, x1, y1, wa, wb, ha, hb] of FOLDS) {
+      const S = 16, px = [], py = [];
+      for (let k = 0; k <= S; k++) { const t = k / S, q = 1 - t; px.push(q * q * x0 + 2 * q * t * cx + t * t * x1); py.push(q * q * y0 + 2 * q * t * cy + t * t * y1); }
+      const pad = Math.max(wa, wb) * 2.6;
+      const ax = clamp(Math.floor((Math.min(...px) - pad) / U), 0, N - 1), bx = clamp(Math.ceil((Math.max(...px) + pad) / U), 0, N - 1);
+      const ay = clamp(Math.floor((Math.min(...py) - pad) / U), 0, N - 1), by = clamp(Math.ceil((Math.max(...py) + pad) / U), 0, N - 1);
+      for (let y = ay; y <= by; y++) for (let x = ax; x <= bx; x++) {
+        const X = x * U + noise(x / 60, y / 60) * 9, Y = y * U + noise(x / 60 + 50, y / 60) * 9; let best = 1e9, bt = 0, side = 1;
+        for (let k = 0; k < S; k++) {
+          const dx = px[k + 1] - px[k], dy = py[k + 1] - py[k], t = clamp(((X - px[k]) * dx + (Y - py[k]) * dy) / (dx * dx + dy * dy), 0, 1);
+          const ex = X - px[k] - t * dx, ey = Y - py[k] - t * dy, d = ex * ex + ey * ey;
+          if (d < best) { best = d; bt = (k + t) / S; side = dx * ey - dy * ex > 0 ? 1 : -1; }
+        }
+        const w = (wa + (wb - wa) * bt) * (side > 0 ? 0.62 : 1.15), d = Math.sqrt(best) / w;
+        if (d < 2.6) H[y * N + x] += (ha + (hb - ha) * bt) * smooth(0, 0.24, bt) * (y1 > 930 ? 1 : 1 - smooth(0.8, 1, bt)) * Math.exp(-d * d);
+      }
+    }
+    const HB = blur(H, 9), HS = blur(H, 5), D = { lum: new Float32Array(N * N), spec: new Float32Array(N * N), gx: new Float32Array(N * N), gy: new Float32Array(N * N) };
+    const [lx, ly, lz] = LIGHT, hx = lx, hy = ly, hz = lz + 1, hl = Math.hypot(hx, hy, hz);
+    for (let y = 1; y < N - 1; y++) for (let x = 1; x < N - 1; x++) {
+      const i = y * N + x, gx = (H[i + 1] - H[i - 1]) / (2 * U), gy = (H[i + N] - H[i - N]) / (2 * U);
+      const inv = 1 / Math.sqrt(gx * gx + gy * gy + 1), ndl = (-gx * lx - gy * ly + lz) * inv, ndh = (-gx * hx - gy * hy + hz) * inv / hl;
+      const ao = clamp(1 + (H[i] - HB[i]) * 0.045, 0.62, 1.1);
+      D.lum[i] = (0.3 + 0.7 * Math.max(0, ndl) / lz) * ao;
+      D.spec[i] = Math.pow(Math.max(0, ndh), 26) * 0.16;
+      D.gx[i] = (HS[i + 1] - HS[i - 1]) / (2 * U); D.gy[i] = (HS[i + N] - HS[i - N]) / (2 * U);
+    }
+    return D;
+  };
+
+  // ---------- kit artwork, flat ----------
+  const SLEEVE_L = 'M238 140C200 160 180 190 162 226L40 408L210 486L268 352C250 290 244 210 262 138Z';
+  const SLEEVE_R = 'M764 140C802 160 822 190 840 226L960 404L792 486L734 352C752 290 758 210 740 138Z';
+  const SEAMS = ['M252 146C236 210 240 290 266 356', 'M750 146C766 210 762 290 736 356'];
+  const YOKE = 'M262 176C340 150 420 158 500 160C580 158 660 150 740 176';
+  const stitch = (c, p, off) => { c.save(); c.translate(off || 0, 0); c.lineWidth = 1.7; c.setLineDash([6, 4]); c.stroke(p); c.restore(); };
+  const drawKit = (id, px) => {
+    const K = ART.kits[id], cv = canvas(px, px), c = cv.getContext('2d', { willReadFrequently: true });
+    c.scale(px / 1000, px / 1000);
+    c.fillStyle = K.base; c.fillRect(0, 0, 1000, 1000);
+    const pattern = () => {
+      if (id === 'coral') {
+        c.lineWidth = 7; c.strokeStyle = K.deep; c.globalAlpha = 0.62;
+        for (let k = 0; k < 34; k++) { c.beginPath(); for (let a = 0; a <= 120; a++) { const t = a / 120 * Math.PI * 2, r = 26 + k * 21 + noise(Math.cos(t) * 1.5 + 5 + k * 0.05, Math.sin(t) * 1.5 + 5) * (22 + k * 3.4) + noise(Math.cos(t) * 3 + 9, Math.sin(t) * 3 + k * 0.08) * 16; const X = 640 + Math.cos(t) * r * 1.05, Y = 720 + Math.sin(t) * r * 0.86; a ? c.lineTo(X, Y) : c.moveTo(X, Y); } c.stroke(); }
+        c.globalAlpha = 1;
+      } else if (id === 'ink') {
+        const r = rng(21); c.lineCap = 'round';
+        for (let y = 60; y < 1000; y += 46) for (let x = 60; x < 960; x += 44) {
+          const X = x + (r() - 0.5) * 24 + ((y / 46) % 2) * 22, Y = y + (r() - 0.5) * 24, L = 13 + r() * 26, q = r();
+          c.strokeStyle = q < 0.16 ? K.trim : q < 0.4 ? K.pipe : K.lit; c.lineWidth = 6.5; c.beginPath(); c.moveTo(X, Y); c.lineTo(X + L * 0.5, Y - L); c.stroke();
+        }
+      } else if (id === 'sky') {
+        for (let j = 0; j < 17; j++) for (let i = 0; i < 20; i++) {
+          const S = 52, y = 985 - j * S, k = clamp(1.04 - j / 15 + noise(i * 0.9, j * 0.9 + 4) * 0.12, 0, 1); if ((i + j) % 2) continue;
+          const s = S * k; if (s < 5) continue; c.fillStyle = j % 4 === 3 ? K.deep : K.pipe; c.fillRect(i * S + 6 + (S - s) / 2, y - S + (S - s) / 2, s, s);
+        }
+      } else {
+        for (let k = 0; k < 30; k++) { const a = Math.PI + (k + 0.15) / 30 * Math.PI, b = a + Math.PI / 30 * 0.52; c.fillStyle = k % 3 === 1 ? K.lit : K.deep; c.globalAlpha = 0.85; c.beginPath(); c.moveTo(500 + Math.cos(a) * 150, 985 + Math.sin(a) * 150); c.lineTo(500 + Math.cos(a) * 1200, 985 + Math.sin(a) * 1200); c.lineTo(500 + Math.cos(b) * 1200, 985 + Math.sin(b) * 1200); c.lineTo(500 + Math.cos(b) * 150, 985 + Math.sin(b) * 150); c.fill(); }
+        c.globalAlpha = 1; c.fillStyle = K.trim; c.beginPath(); c.arc(500, 985, 128, 0, 7); c.fill(); c.lineWidth = 9; c.strokeStyle = K.pipe; c.beginPath(); c.arc(500, 985, 142, 0, 7); c.stroke();
+      }
+    };
+    pattern();
+    // side panels with mesh
+    for (const s of [1, -1]) {
+      c.save(); if (s < 0) { c.translate(1002, 0); c.scale(-1, 1); }
+      const p = new Path2D('M259 344L266 352C316 470 326 640 296 950L200 950L256 480Z');
+      c.fillStyle = K.trim; c.fill(p); c.save(); c.clip(p); c.fillStyle = K.base; c.globalAlpha = 0.5;
+      for (let y = 350; y < 960; y += 11) for (let x = 236 + (y / 11 % 2) * 5.5; x < 330; x += 11) { c.beginPath(); c.arc(x, y, 2.3, 0, 7); c.fill(); }
+      c.restore(); c.strokeStyle = K.pipe; c.lineWidth = 6; c.stroke(new Path2D('M266 352C316 470 326 640 296 950')); c.restore();
+    }
+    // sleeves
+    for (const [d, s] of [[SLEEVE_L, 1], [SLEEVE_R, -1]]) {
+      const p = new Path2D(d); c.save(); c.clip(p);
+      if (id !== 'coral' && id !== 'ink') { c.fillStyle = K.base; c.fillRect(0, 100, 1000, 420); }
+      if (s < 0) { c.translate(1001, 0); c.scale(-1, 1); }
+      const band = (o, w, col) => { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(20 + o * 0.5, 392 - o * 0.87); c.quadraticCurveTo(120 + o * 0.5, 470 - o * 0.87, 226 + o * 0.5, 484 - o * 0.87); c.stroke(); };
+      if (id === 'saffron') { band(104, 13, K.trim); band(80, 13, K.pipe); }
+      if (id === 'sky') band(86, 24, K.pipe);
+      if (id === 'coral') band(70, 7, K.pipe);
+      band(16, 44, K.trim);
+      c.strokeStyle = K.pipe; c.globalAlpha = 0.18; c.lineWidth = 1.6; for (let k = 0; k < 60; k++) { c.beginPath(); c.moveTo(30 + k * 3.4, 384 + k * 1.5); c.lineTo(56 + k * 3.4, 340 + k * 1.5); c.stroke(); }
+      c.globalAlpha = 1; c.strokeStyle = K.pipe; c.lineWidth = 1.8; c.setLineDash([6, 4]); c.beginPath(); c.moveTo(20 + 45 * 0.5, 392 - 45 * 0.87); c.quadraticCurveTo(120 + 45 * 0.5, 470 - 45 * 0.87, 226 + 45 * 0.5, 484 - 45 * 0.87); c.stroke();
+      c.restore();
+    }
+    // seams and twin-needle stitching
+    for (const d of [...SEAMS, YOKE]) { const p = new Path2D(d); c.strokeStyle = 'rgba(0,0,0,.42)'; c.lineWidth = 3.4; c.stroke(p); c.strokeStyle = K.lit; c.globalAlpha = 0.9; stitch(c, p, 6); stitch(c, p, -6); c.globalAlpha = 1; }
+    for (const y of [0, -11]) { c.strokeStyle = K.lit; c.lineWidth = 1.8; c.setLineDash([6, 4]); c.beginPath(); c.moveTo(240, 903 + y); c.quadraticCurveTo(500, 972 + y, 762, 899 + y); c.stroke(); } c.setLineDash([]);
+    c.strokeStyle = 'rgba(0,0,0,.28)'; c.lineWidth = 2.4; c.beginPath(); c.moveTo(240, 886); c.quadraticCurveTo(500, 955, 762, 882); c.stroke();
+    // ribbed collar
+    const col = new Path2D('M396 104Q500 168 604 104L586 70Q500 108 414 70Z');
+    c.fillStyle = K.trim; c.fill(col); c.save(); c.clip(col); c.lineWidth = 1.7;
+    for (let k = -28; k <= 28; k++) { const x = 500 + k * 3.8, b = 142 - k * k * 0.052; c.strokeStyle = k % 2 ? 'rgba(255,255,255,.17)' : 'rgba(0,0,0,.3)'; c.beginPath(); c.moveTo(500 + k * 3.2, b - 50); c.lineTo(x, b); c.stroke(); }
+    c.restore(); c.strokeStyle = K.pipe; c.lineWidth = 4; c.beginPath(); c.moveTo(396, 104); c.quadraticCurveTo(500, 168, 604, 104); c.stroke();
+    // nape badge and woven hem tag
+    c.save(); c.translate(500, 181); c.fillStyle = K.pipe; c.beginPath(); c.ellipse(0, 6, 8.5, 6.6, 0, 0, 7); c.fill(); for (const [x, y, a] of [[-10.5, -2, -0.4], [-3.8, -8, 0], [3.8, -8, 0], [10.5, -2, 0.4]]) { c.beginPath(); c.ellipse(x, y, 3.1, 4.4, a, 0, 7); c.fill(); } c.restore();
+    c.save(); c.translate(610, 894); c.rotate(-0.09); c.fillStyle = 'rgba(0,0,0,.35)'; c.fillRect(-1, 2, 88, 40); c.fillStyle = K.pipe; c.fillRect(-3, -2, 88, 40); c.strokeStyle = K.trim; c.lineWidth = 1.6; c.strokeRect(1, 2, 80, 32); c.fillStyle = K.trim; c.font = '800 20px "Saira Extra Condensed", sans-serif'; c.textAlign = 'center'; c.fillText('NORTHPAW', 41, 19); c.font = '700 11px "Saira Extra Condensed", sans-serif'; c.fillText('KNIT TO PLAY', 41, 30); c.restore();
+    return cv;
+  };
+
+  // ---------- print layer ----------
+  const BOX = { x: 250, y: 185, w: 500, h: 530 };
+  const drawPrint = (id, name, num, px, film) => {
+    const K = ART.kits[id], s = px / 1000, cv = canvas(BOX.w * s, BOX.h * s), c = cv.getContext('2d', { willReadFrequently: true });
+    c.scale(s, s); c.translate(-BOX.x, -BOX.y); c.textAlign = 'center'; c.lineJoin = 'round';
+    if (film) { c.fillStyle = 'rgba(255,255,255,.17)'; c.beginPath(); c.roundRect(284, 206, 432, 484, 10); c.fill(); c.strokeStyle = 'rgba(255,255,255,.5)'; c.lineWidth = 2; c.stroke(); c.strokeStyle = 'rgba(255,255,255,.85)'; for (const [x, y] of [[302, 224], [698, 224], [302, 672], [698, 672]]) { c.beginPath(); c.moveTo(x - 9, y); c.lineTo(x + 9, y); c.moveTo(x, y - 9); c.lineTo(x, y + 9); c.stroke(); } }
+    const face = '"Saira Extra Condensed", "Arial Narrow", sans-serif';
+    const put = (t, x, y, size, maxW, line, track) => {
+      c.font = '800 ' + size + 'px ' + face; try { c.letterSpacing = track + 'px'; } catch (e) { /* older engines */ }
+      const w = Math.max(1, c.measureText(t).width - track), k = Math.min(1, maxW / w);
+      c.save(); c.translate(x + track * k / 2, y); c.scale(k, 1);
+      c.strokeStyle = K.edge; c.lineWidth = line; c.strokeText(t, 0, 0); c.fillStyle = K.print; c.fillText(t, 0, 0); c.restore();
+    };
+    if (name) put(name, 500, 292, 104, 376, 13, 7);
+    if (num) put(num, 500, 642, 452, 392, 20, 4);
+    return cv;
+  };
+
+  // ---------- compose ----------
+  let D = null, size = 0, SH = null, base = null, baseKey = '', cutout = null;
+  const state = { kit: 'coral', name: 'JUNIPER', num: '14', pressed: true, sweep: 0 };
+  const bil = (F, x, y) => { const xi = x | 0, yi = y | 0, fx = x - xi, fy = y - yi, i = yi * N + xi; const a = F[i] + (F[i + 1] - F[i]) * fx, b = F[i + N] + (F[i + N + 1] - F[i + N]) * fx; return a + (b - a) * fy; };
+  const prepare = (px) => {
+    size = px; base = null; baseKey = '';
+    SH = { lum: new Float32Array(px * px), sp: new Float32Array(px * px), gx: new Float32Array(px * px), gy: new Float32Array(px * px) };
+    const k = (N - 2) / px;
+    for (let y = 0; y < px; y++) for (let x = 0; x < px; x++) { const i = y * px + x, u = x * k, v = y * k; SH.lum[i] = bil(D.lum, u, v); SH.sp[i] = bil(D.spec, u, v); SH.gx[i] = bil(D.gx, u, v); SH.gy[i] = bil(D.gy, u, v); }
+    const cc = canvas(px, px), c = cc.getContext('2d', { willReadFrequently: true }); c.scale(px / 1000, px / 1000); c.fill(new Path2D(OUTLINE)); cutout = c.getImageData(0, 0, px, px).data;
+  };
+  const DISP = 15;
+  const composeBase = () => {
+    const key = state.kit + size; if (key === baseKey) return; baseKey = key;
+    const px = size, s = px / 1000, src = drawKit(state.kit, px).getContext('2d').getImageData(0, 0, px, px).data, out = new ImageData(px, px), o = out.data;
+    const knit = Math.max(3, Math.round(3.2 * s * 1.4));
+    for (let y = 0; y < px; y++) for (let x = 0; x < px; x++) {
+      const i = y * px + x, a = cutout[i * 4 + 3]; if (!a) continue;
+      const fx = clamp(x + SH.gx[i] * DISP * s, 0, px - 2), fy = clamp(y + SH.gy[i] * DISP * s, 0, px - 2), sx = fx | 0, sy = fy | 0, u = fx - sx, v = fy - sy, j = (sy * px + sx) * 4, n = px * 4;
+      const A = (1 - u) * (1 - v), B = u * (1 - v), C = (1 - u) * v, E = u * v;
+      const wv = ((x + y) % knit === 0 || (x - y + 9000) % knit === 0 ? 0.945 : 1.01) + (lat[(x * 7 + y * 131) & 65535]) * 0.022;
+      const L = SH.lum[i] * wv, sp = SH.sp[i] * 255, dk = Math.min(1, L);
+      // shade falls cooler than light, so the cloth keeps its colour in the folds
+      o[i * 4] = (src[j] * A + src[j + 4] * B + src[j + n] * C + src[j + n + 4] * E) * L * (0.9 + 0.1 * dk) + sp; o[i * 4 + 1] = (src[j + 1] * A + src[j + 5] * B + src[j + n + 1] * C + src[j + n + 5] * E) * L * (0.95 + 0.05 * dk) + sp; o[i * 4 + 2] = (src[j + 2] * A + src[j + 6] * B + src[j + n + 2] * C + src[j + n + 6] * E) * L * (1.06 - 0.06 * dk) + sp * 0.92 + 5 * (1 - dk); o[i * 4 + 3] = a;
+    }
+    base = out;
+  };
+  const composePrint = (target) => {
+    const px = size, s = px / 1000, pc = drawPrint(state.kit, state.name, state.num, px, !state.pressed), w = pc.width, h = pc.height;
+    const src = pc.getContext('2d').getImageData(0, 0, w, h).data, bx = Math.round(BOX.x * s), by = Math.round(BOX.y * s), o = target.data, e = Math.max(1, Math.round(1.6 * s));
+    const gloss = state.pressed ? 1 : 0, sweep = state.sweep;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const X = x + bx, Y = y + by, i = Y * px + X, gx = SH.gx[i], gy = SH.gy[i];
+      const fx = clamp(x + gx * DISP * s, e, w - 2 - e), fy = clamp(y + gy * DISP * s, e, h - 2 - e), sx = fx | 0, sy = fy | 0, u = fx - sx, v = fy - sy, j = (sy * w + sx) * 4, n = w * 4;
+      if (!(src[j + 3] | src[j + 7] | src[j + n + 3] | src[j + n + 7])) continue;
+      const mix = (o) => (src[j + o] * (1 - u) + src[j + 4 + o] * u) * (1 - v) + (src[j + n + o] * (1 - u) + src[j + n + 4 + o] * u) * v;
+      const a = mix(3) / 255, L = 0.12 + SH.lum[i] * (gloss ? 0.86 : 0.8), t = i * 4;
+      let r = mix(0) * L, g = mix(1) * L, b = mix(2) * L * (1.03 - 0.03 * Math.min(1, L));
+      if (gloss) {
+        const lx = X / px, ly = Y / px;
+        // studio strip lights mirrored in the vinyl, bent by the folds
+        const p = lx * 0.9 + ly * 0.55 + gx * 0.5 + gy * 0.34;
+        const band = Math.exp(-Math.pow((p - 0.62) / 0.05, 2)) * 0.3 + Math.exp(-Math.pow((p - 0.9) / 0.028, 2)) * 0.2 + Math.exp(-Math.pow((p - 0.74) / 0.012, 2)) * 0.16;
+        const hot = sweep ? Math.exp(-Math.pow((p - (0.2 + sweep * 1.1)) / 0.075, 2)) * 0.75 : 0;
+        const at = (q) => (src[q] * (1 - u) + src[q + 4] * u) * (1 - v) + (src[q + n] * (1 - u) + src[q + n + 4] * u) * v, off = (e * w + e) * 4;
+        const lip = a * 0.15 - at(j - off + 3) / 255 * 0.5 + at(j + off + 3) / 255 * 0.35;
+        const q = clamp((band * (0.4 + L * 0.6) + hot + lip + SH.sp[i] * 1.1) * 255, -90, 235);
+        r += q; g += q; b += q;
+      } else { const d = lat[(x * 13 + y * 57) & 65535] * 6; r = r * 0.95 + 6 + d; g = g * 0.95 + 6 + d; b = b * 0.95 + 6 + d; }
+      o[t] += (r - o[t]) * a; o[t + 1] += (g - o[t + 1]) * a; o[t + 2] += (b - o[t + 2]) * a;
+    }
+  };
+  const render = () => {
+    if (!D) return;
+    composeBase();
+    const f = new ImageData(new Uint8ClampedArray(base.data), size, size); composePrint(f);
+    if (shirt.width !== size) { shirt.width = size; shirt.height = size; }
+    shirt.getContext('2d').putImageData(f, 0, 0);
+    shirt.setAttribute('aria-label', ART.kits[state.kit].label + ', back view, printed ' + (state.name || 'with no name') + ' ' + state.num);
+  };
+  let queued = 0; const draw = () => { if (!queued) queued = requestAnimationFrame(() => { queued = 0; render(); }); };
+
+  // ---------- pitch ----------
+  const drawPitch = (c, w, h, k) => {
+    const G = ART.grass, r = rng(99), wide = 176 * k, ang = -0.5;
+    c.fillStyle = G[1]; c.fillRect(0, 0, w, h);
+    const diag = Math.hypot(w, h), ca = Math.cos(ang), sa = Math.sin(ang);
+    const band = (x, y) => Math.floor((x * ca + y * sa + 5000 * k) / wide) & 1;
+    for (let i = 0; i < 60; i++) { c.save(); c.rotate(ang); c.fillStyle = i & 1 ? G[2] : G[0]; c.fillRect(i * wide - 5000 * k, -diag * 2, wide + 1, diag * 5); c.restore(); }
+    const n = Math.min(64000, Math.round(w * h / (24 * k * k))), P = G.map(() => new Path2D());
+    for (let i = 0; i < n; i++) { const x = r() * w, y = r() * h, b = band(x, y), l = (4 + r() * 8) * k, a = (b ? -1.15 : 2.2) + (r() - 0.5) * 0.9, q = Math.floor(r() * 4) + (b ? 2 : 0); const p = P[b ? [2, 3, 4, 6][q - 2] : [0, 1, 5, 7][q]]; p.moveTo(x, y); p.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); }
+    c.lineWidth = 1.25 * k; P.forEach((p, i) => { c.strokeStyle = G[i]; c.stroke(p); });
+    // chalk lines, worn at the edges
+    const R = Math.min(w, h) * 0.5; c.save(); c.strokeStyle = ART.chalk; c.lineWidth = 15 * k;
+    const chalk = () => { c.globalAlpha = 0.78; c.stroke(); };
+    const phone = w < h * 0.7, X = w * 0.985, Y = h * (phone ? 0.5 : 0.36), tx = Math.sin(-ang), ty = Math.cos(ang); c.beginPath(); c.arc(X, Y, R * 0.98, 0, 7); chalk(); if (!phone) { c.beginPath(); c.moveTo(X - tx * diag, Y - ty * diag); c.lineTo(X + tx * diag, Y + ty * diag); chalk(); } c.fillStyle = ART.chalk; c.beginPath(); c.arc(X, Y, 19 * k, 0, 7); c.fill(); c.restore();
+    const W = new Path2D(); for (let i = 0; i < n * 0.32; i++) { const x = r() * w, y = r() * h, l = (4 + r() * 7) * k, a = (band(x, y) ? -1.15 : 2.2) + (r() - 0.5); W.moveTo(x, y); W.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); }
+    c.strokeStyle = G[1]; c.globalAlpha = 0.75; c.stroke(W); c.globalAlpha = 1;
+    // floodlight from the upper left, night at the edges
+    let g = c.createRadialGradient(w * 0.42, h * 0.12, 0, w * 0.5, h * 0.42, Math.max(w, h) * 0.8); g.addColorStop(0, 'rgba(222,255,200,.3)'); g.addColorStop(0.35, 'rgba(190,240,180,.08)'); g.addColorStop(0.6, 'rgba(6,23,15,.16)'); g.addColorStop(1, 'rgba(6,23,15,.84)'); c.fillStyle = g; c.fillRect(0, 0, w, h);
+    g = c.createLinearGradient(0, 0, w * 0.46, 0); g.addColorStop(0, 'rgba(6,23,15,.5)'); g.addColorStop(1, 'rgba(6,23,15,0)'); c.fillStyle = g; c.fillRect(0, 0, w, h);
+  };
+
+  // ---------- sizes ----------
+  let pw = 0, ph = 0;
+  const fit = () => {
+    const dpr = Math.min(2, devicePixelRatio || 1), w = root.clientWidth, h = root.clientHeight;
+    if (w !== pw || Math.abs(h - ph) > 2) { pw = w; ph = h; const q = Math.min(dpr, 1.5); pitch.width = w * q; pitch.height = h * q; drawPitch(pitch.getContext('2d'), pitch.width, pitch.height, q * (w < 600 ? 0.62 : 1)); }
+    const px = clamp(Math.round(stage.clientWidth * dpr), 320, 1500);
+    if (px !== size) { if (!D) D = buildCloth(); prepare(px); render(); }
+  };
+  let rt = 0; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(fit, 120); });
+
+  // ---------- typing, kits ----------
+  let sayT = 0; const say = (t) => { clearTimeout(sayT); sayT = setTimeout(() => { live.textContent = t; }, 500); };
+  const changed = () => { state.name = nameIn.value.toUpperCase().replace(/[^\p{L}\p{N} .'-]/gu, '').trim(); state.num = numIn.value.replace(/\D/g, '').slice(0, 2); if (numIn.value !== state.num) numIn.value = state.num; state.pressed = false; draw(); say('Preview: ' + (state.name || 'no name') + ' ' + state.num + '. Not pressed yet.'); };
+  nameIn.addEventListener('input', changed); numIn.addEventListener('input', changed);
+  root.querySelectorAll('[name="jp-kit"]').forEach((k) => k.addEventListener('change', () => { state.kit = k.value; draw(); push(2.2); say(ART.kits[k.value].label + '.'); }));
+
+  // ---------- the shirt swings from its hook ----------
+  let ang = 0, vel = 0, spin = 0, held = null, last = 0;
+  const step = (t) => {
+    const dt = Math.min(0.032, (t - last) / 1000 || 0.016); last = t;
+    if (!held) { vel += (-46 * ang - 3.1 * vel) * dt; ang += vel * dt; }
+    swing.style.transform = 'rotate(' + ang.toFixed(3) + 'deg)';
+    if (held || Math.abs(ang) > 0.01 || Math.abs(vel) > 0.05) spin = requestAnimationFrame(step); else { ang = vel = 0; swing.style.transform = ''; spin = 0; }
+  };
+  const wake = () => { if (!spin) { last = performance.now(); spin = requestAnimationFrame(step); } };
+  const push = (v) => { if (reduce.matches) return; vel += v * 5; wake(); };
+  swing.addEventListener('pointerdown', (e) => { if (e.button || busy) return; held = { x: e.clientX, y: e.clientY, a: ang, id: e.pointerId, moved: false }; swing.setPointerCapture(e.pointerId); swing.classList.add('is-held'); });
+  swing.addEventListener('pointermove', (e) => { if (!held || held.id !== e.pointerId) return; const dx = e.clientX - held.x; if (Math.abs(dx) > 5) held.moved = true; if (reduce.matches || !held.moved) return; const n = clamp(held.a - dx * 0.035, -11, 11); vel = (n - ang) * 20; ang = n; wake(); });
+  const drop = (e) => {
+    if (!held) return; const h = held; held = null; swing.classList.remove('is-held'); if (e.type === 'pointercancel') { wake(); return; }
+    if (!h.moved) { const b = stage.getBoundingClientRect(), y = (e.clientY - b.top) / b.height * 1000, x = (e.clientX - b.left) / b.width * 1000; if (x > 290 && x < 710 && y > 195 && y < 700) { const f = y < 315 ? nameIn : numIn; f.focus({ preventScroll: true }); f.select(); } }
+    wake();
+  };
+  swing.addEventListener('pointerup', drop); swing.addEventListener('pointercancel', drop);
+
+  // ---------- the press ----------
+  const NS = 'http://www.w3.org/2000/svg';
+  const add = (g, tag, at) => { const n = document.createElementNS(NS, tag); for (const k in at) n.setAttribute(k, at[k]); g.append(n); };
+  { const v = $('[data-jp-vents]'), b = $('[data-jp-bolts]'), g = $('[data-jp-grip]');
+    for (let i = 0; i < 9; i++) for (const x of [84, 490]) { add(v, 'rect', { x, y: 396 + i * 19, width: 86, height: 9, rx: 4.5, fill: 'var(--jp-steel-5)', opacity: 0.75 }); add(v, 'rect', { x: x + 2, y: 404 + i * 19, width: 82, height: 1.8, rx: 1, fill: 'var(--jp-saffron-lit)', opacity: 0.55 }); }
+    for (const [x, y, r] of [[27, 27, 20], [633, 27, 64], [27, 620, 110], [633, 620, 8], [27, 324, 45], [633, 324, 80]]) { add(b, 'circle', { cx: x, cy: y + 1.5, r: 11, fill: 'var(--jp-steel-4)' }); add(b, 'circle', { cx: x, cy: y, r: 10, fill: 'url(#jp-g-top)' }); add(b, 'path', { d: 'M-7 0H7', transform: 'translate(' + x + ' ' + y + ') rotate(' + r + ')', stroke: 'var(--jp-steel-5)', 'stroke-width': 2.6 }); }
+    for (let i = 0; i < 19; i++) add(g, 'rect', { x: 202 + i * 14, y: 276, width: 6, height: 58, rx: 3, fill: 'var(--jp-steel-3)', opacity: 0.75 }); }
+  const puffs = []; { const r = rng(5); for (let i = 0; i < 18; i++) { const p = document.createElement('i'), side = i % 4; const x = side === 0 ? 0 : side === 1 ? 76 : r() * 76, y = side === 2 ? 0 : side === 3 ? 78 : r() * 72; p.style.left = x + '%'; p.style.top = y + '%'; steam.append(p); puffs.push([p, (x - 38) * 1.3, (y - 38) * 1.1 - 46, r()]); } }
+  const HOLD = 1500; let busy = false;
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const move = (el, frames, o) => el.animate(frames, { fill: 'forwards', ...o }).finished;
+  const vent = (k) => puffs.forEach(([p, dx, dy, r]) => p.animate([{ opacity: 0, transform: 'translate(0,0) scale(.4)' }, { opacity: 0.8 * k, transform: 'translate(' + dx * 0.4 + '%,' + dy * 0.4 + '%) scale(1)', offset: 0.25 }, { opacity: 0, transform: 'translate(' + dx * 1.6 + '%,' + dy * 2.2 + '%) scale(2.1)' }], { duration: 1100 + r * 900, delay: r * 260, easing: 'cubic-bezier(.2,.7,.3,1)' }));
+  const pressIt = async () => {
+    if (busy) return;
+    if (!state.name && !state.num) { live.textContent = 'Type a name or a number first.'; nameIn.focus(); return; }
+    const done = 'Pressed. ' + [state.name, state.num].filter(Boolean).join(' ') + ' is on the shirt.';
+    if (reduce.matches) { state.pressed = true; render(); live.textContent = done; return; }
+    busy = true; btn.setAttribute('aria-disabled', 'true'); btn.textContent = 'Pressing'; live.textContent = 'The press is coming down.';
+    platen.style.opacity = 1; timeEl.textContent = (HOLD / 500).toFixed(1);
+    const cast = $('[data-jp-cast]');
+    move(cast, [{ transform: 'translate(14%,16%)', opacity: 0.5 }, { transform: 'translate(10%,12%)', opacity: 0.7 }], { duration: 620 });
+    await move(platen, [{ transform: 'translateY(-175%) scale(1.09) rotate(-2.4deg)' }, { transform: 'translateY(-2%) scale(1.09) rotate(0deg)' }], { duration: 620, easing: 'cubic-bezier(.16,.84,.3,1)' });
+    move(cast, [{ transform: 'translate(10%,12%)', opacity: 0.7 }, { transform: 'translate(2%,3%)', opacity: 1 }], { duration: 190 });
+    await move(platen, [{ transform: 'translateY(-2%) scale(1.09)' }, { transform: 'translateY(0) scale(1)' }], { duration: 190, easing: 'cubic-bezier(.6,0,.9,.5)' });
+    vent(1); setTimeout(() => vent(0.8), 620); push(0.7); state.pressed = true; state.sweep = 0.001; render();
+    const t0 = performance.now(); await new Promise((r) => { const f = (t) => { const k = clamp((t - t0) / HOLD, 0, 1); timeEl.textContent = ((1 - k) * HOLD / 500).toFixed(1); k < 1 ? requestAnimationFrame(f) : r(); }; requestAnimationFrame(f); });
+    vent(1);
+    move(cast, [{ transform: 'translate(2%,3%)', opacity: 1 }, { transform: 'translate(12%,14%)', opacity: 0.6 }], { duration: 260 });
+    await move(platen, [{ transform: 'scale(1)' }, { transform: 'translateY(-2%) scale(1.09)' }], { duration: 240, easing: 'cubic-bezier(.2,.8,.3,1)' });
+    const g0 = performance.now(), D2 = 1250; const glint = (t) => { const k = clamp((t - g0) / D2, 0, 1); state.sweep = k < 1 ? 0.001 + k : 0; render(); if (k < 1) requestAnimationFrame(glint); }; requestAnimationFrame(glint);
+    push(-1.2);
+    await move(platen, [{ transform: 'translateY(-2%) scale(1.09)' }, { transform: 'translateY(-180%) scale(1.09) rotate(2deg)' }], { duration: 560, easing: 'cubic-bezier(.5,0,.8,.4)' });
+    platen.style.opacity = 0; busy = false; btn.removeAttribute('aria-disabled'); btn.textContent = 'Press the print'; live.textContent = done;
+  };
+  form.addEventListener('submit', (e) => { e.preventDefault(); pressIt(); });
+
+  // ---------- save ----------
+  $('[data-jp-save]').addEventListener('click', () => {
+    const S = 1600, out = canvas(S, S), c = out.getContext('2d'); drawPitch(c, S, S, 1.5);
+    c.save(); c.translate(S * 0.04, S * 0.05); c.scale(S * 0.92 / 1000, S * 0.92 / 1000); c.shadowColor = 'rgba(4,18,11,.75)'; c.shadowBlur = 70; c.shadowOffsetX = 110; c.shadowOffsetY = 95; c.fill(new Path2D(OUTLINE));
+    c.shadowColor = 'transparent'; c.lineCap = 'round'; const hook = new Path2D('M500 120V44c0-16 30-18 30-44'); [[12, ART.steel[0]], [8, ART.steel[1]], [2.5, ART.steel[2]]].forEach(([w, s]) => { c.lineWidth = w; c.strokeStyle = s; c.stroke(hook); });
+    c.imageSmoothingQuality = 'high'; c.drawImage(shirt, 0, 0, 1000, 1000); c.restore();
+    out.toBlob((b) => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'northpaw-' + ([state.name, state.num].filter(Boolean).join('-') || 'shirt').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9-]+/g, '-') + '.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); live.textContent = 'Shirt saved as a PNG.'; }, 'image/png');
+  });
+
+  changedKitFromForm(); fit();
+  function changedKitFromForm() { const c = root.querySelector('[name="jp-kit"]:checked'); if (c) state.kit = c.value; state.name = nameIn.value.toUpperCase().trim(); state.num = numIn.value.replace(/\D/g, ''); }
+  if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('800 100px "Saira Extra Condensed"', 'A1'), document.fonts.load('700 20px "Saira Extra Condensed"', 'A1')]).then(() => { baseKey = ''; render(); }).catch(() => {});
+})();
+</script>
+</body>
+</html>

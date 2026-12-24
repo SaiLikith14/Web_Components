@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A travel magazine footer laid out as a split-flap departures board whose rows flip their characters when you point at them.">
+<title>Departures Board footer for Interline</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@500&family=Chivo:wght@400;600;800&display=swap">
+<style>
+/* Hallmark · footer · custom · component scope · signature: every site link is a row on a split-flap departures board whose characters clatter through random letters before settling */
+/* Hallmark · pre-emit critique: P5 H4 E5 S4 R4 V5 · weakest: R, three flap columns cannot fit 390px, so each row folds into destination over gate and status on phones */
+
+:root {
+  --db-field: oklch(0.17 0.006 80);
+  --db-row-hover: oklch(0.21 0.008 80);
+  --db-flap: oklch(0.24 0.006 80);
+  --db-flap-top: oklch(0.27 0.006 80);
+  --db-seam: oklch(0.11 0.004 80);
+  --db-yellow: oklch(0.87 0.15 90);
+  --db-dim: oklch(0.74 0.03 85);
+  --db-page: oklch(0.955 0.01 85);
+  --db-page-ink: oklch(0.42 0.01 80);
+  --db-font-mono: "Chivo Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --db-font-text: "Chivo", system-ui, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--db-page);
+  font-family: var(--db-font-text);
+}
+.demo-page { padding: 48px 24px; color: var(--db-page-ink); text-align: center; }
+.demo-page p { margin: 0; font-size: 1.375rem; line-height: 1.4; text-wrap: balance; }
+
+.db {
+  --db-w: 19px;
+  --db-h: 30px;
+  --db-size: 16px;
+  margin-top: auto;
+  background: var(--db-field);
+  color: var(--db-yellow);
+  font-family: var(--db-font-text);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.db *, .db *::before, .db *::after { box-sizing: border-box; }
+.db-vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.db-wrap {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: 48px clamp(16px, 5vw, 64px) 32px;
+}
+
+/* Masthead and clock */
+.db-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 24px;
+  border-bottom: 2px solid var(--db-flap);
+}
+.db-mark {
+  margin: 0;
+  font-weight: 800;
+  font-size: clamp(40px, 6vw, 72px);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+.db-tag { margin: 8px 0 0; color: var(--db-dim); max-width: 34ch; text-wrap: balance; }
+.db-clock { margin: 0; display: grid; gap: 8px; justify-items: start; }
+.db-clock-label { font-size: 15px; color: var(--db-dim); }
+
+/* Board */
+.db-board { margin-top: 24px; }
+.db-head, .db-row {
+  display: grid;
+  grid-template-columns: max-content max-content;
+  grid-template-areas: "dest dest" "gate status";
+  justify-content: start;
+  align-items: center;
+  gap: 8px 16px;
+}
+.db-head {
+  padding: 0 12px 8px;
+  font-size: 15px;
+  color: var(--db-dim);
+}
+.db-head .db-c-dest { grid-area: dest; }
+.db-head .db-c-gate { grid-area: gate; }
+.db-head .db-c-status { grid-area: status; }
+/* Column widths match the tile count, so header and rows line up with or without tiles */
+.db-c-dest, .db-dest { min-width: calc(12 * var(--db-w) + 22px); }
+.db-c-gate, .db-gate { min-width: calc(2 * var(--db-w) + 2px); }
+.db-c-status, .db-status { min-width: calc(10 * var(--db-w) + 18px); }
+.db-board ol { margin: 0; padding: 0; list-style: none; }
+.db-row {
+  min-height: 56px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--db-flap);
+  color: var(--db-yellow);
+  text-decoration: none;
+  position: relative;
+}
+.db-row .db-dest { grid-area: dest; }
+.db-row .db-gate { grid-area: gate; }
+.db-row .db-status { grid-area: status; }
+.db-row:hover { background: var(--db-row-hover); }
+.db-row:hover::before, .db-row[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  background: var(--db-yellow);
+}
+.db-row:active { transform: translateY(1px); }
+.db-row:focus-visible { outline: 2px solid var(--db-yellow); outline-offset: -2px; background: var(--db-row-hover); }
+
+.db-flap {
+  display: inline-flex;
+  gap: 2px;
+  font-family: var(--db-font-mono);
+  font-weight: 500;
+  font-size: var(--db-size);
+  line-height: 1;
+  white-space: pre;
+}
+.db-tile {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: var(--db-w);
+  height: var(--db-h);
+  overflow: hidden;
+  border-radius: 3px;
+  background: linear-gradient(var(--db-flap-top) 0 50%, var(--db-flap) 50% 100%);
+}
+.db-tile::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: var(--db-seam);
+  opacity: 0.55;
+}
+.db-glyph { display: block; transform-origin: 50% 0; }
+.db-tile.is-flip .db-glyph { animation: db-flip 110ms cubic-bezier(0.3, 0, 0.2, 1); }
+@keyframes db-flip {
+  from { transform: scaleY(0.15); opacity: 0.35; }
+  to { transform: scaleY(1); opacity: 1; }
+}
+.db-flap--alert .db-tile { background: var(--db-yellow); color: var(--db-field); }
+.db-flap--alert .db-tile::after { opacity: 0.5; }
+.db-flap--alert:not(:has(.db-tile)) { background: var(--db-yellow); color: var(--db-field); padding: 4px 8px; }
+
+/* Base */
+.db-base {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 32px;
+  margin-top: 32px;
+  padding-top: 16px;
+  border-top: 2px solid var(--db-flap);
+}
+.db-social ul { display: flex; flex-wrap: wrap; gap: 0 24px; margin: 0; padding: 0; list-style: none; }
+.db-social a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--db-yellow);
+  text-decoration: underline;
+  text-decoration-color: var(--db-dim);
+  text-underline-offset: 5px;
+  white-space: nowrap;
+}
+.db-social a:hover { text-decoration-color: var(--db-yellow); }
+.db-social a:active { color: var(--db-dim); }
+.db-social a:focus-visible { outline: 2px solid var(--db-yellow); outline-offset: 2px; }
+.db-legal { margin: 0; font-size: 14px; color: var(--db-dim); }
+
+@media (min-width: 360px) {
+  .db { --db-w: 22px; --db-h: 34px; --db-size: 18px; }
+}
+@media (min-width: 720px) {
+  .db { --db-w: 20px; --db-h: 32px; --db-size: 17px; }
+  .db-head, .db-row {
+    grid-template-columns: max-content max-content max-content;
+    grid-template-areas: "dest gate status";
+    justify-content: space-between;
+    gap: 0 24px;
+  }
+  .db-clock { justify-items: end; }
+}
+@media (min-width: 1100px) {
+  .db { --db-w: 28px; --db-h: 44px; --db-size: 24px; }
+  .db-row { min-height: 64px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .db-tile.is-flip .db-glyph { animation: none; }
+  .db-row:active { transform: none; }
+}
+</style>
+</head>
+<body>
+<!-- sample page: start. It stands in for your own page; delete it, and the .demo-page rules in the CSS. -->
+<main class="demo-page">
+  <p>That is the last page of this issue. Mind the gap on your way out.</p>
+</main>
+<!-- sample page: end -->
+
+<footer class="db">
+  <div class="db-wrap">
+    <div class="db-top">
+      <div>
+        <p class="db-mark">Interline</p>
+        <p class="db-tag">A magazine about the long way round.</p>
+      </div>
+      <p class="db-clock">
+        <span class="db-clock-label">Your local time</span>
+        <span class="db-flap" data-flap="5" data-db-clock>--:--</span>
+      </p>
+    </div>
+
+    <nav class="db-board" aria-label="Sections">
+      <div class="db-head" aria-hidden="true">
+        <span class="db-c-dest">Destination</span>
+        <span class="db-c-gate">Gate</span>
+        <span class="db-c-status">Status</span>
+      </div>
+      <ol>
+        <li><a class="db-row" href="#features" aria-current="page"><span class="db-flap db-dest" data-flap="12">Features</span><span class="db-vh">, gate </span><span class="db-flap db-gate" data-flap="2">01</span><span class="db-vh">, </span><span class="db-flap db-status" data-flap="10">Boarding</span></a></li>
+        <li><a class="db-row" href="#destinations"><span class="db-flap db-dest" data-flap="12">Destinations</span><span class="db-vh">, gate </span><span class="db-flap db-gate" data-flap="2">02</span><span class="db-vh">, </span><span class="db-flap db-status" data-flap="10">On time</span></a></li>
+        <li><a class="db-row" href="#field-notes"><span class="db-flap db-dest" data-flap="12">Field notes</span><span class="db-vh">, gate </span><span class="db-flap db-gate" data-flap="2">03</span><span class="db-vh">, </span><span class="db-flap db-status" data-flap="10">On time</span></a></li>
+        <li><a class="db-row" href="#print"><span class="db-flap db-dest" data-flap="12">Print issue</span><span class="db-vh">, gate </span><span class="db-flap db-gate" data-flap="2">04</span><span class="db-vh">, </span><span class="db-flap db-status" data-flap="10">On time</span></a></li>
+        <li><a class="db-row" href="#about"><span class="db-flap db-dest" data-flap="12">About</span><span class="db-vh">, gate </span><span class="db-flap db-gate" data-flap="2">05</span><span class="db-vh">, </span><span class="db-flap db-status" data-flap="10">On time</span></a></li>
+        <li><a class="db-row" href="#subscribe"><span class="db-flap db-dest" data-flap="12">Subscribe</span><span class="db-vh">, gate </span><span class="db-flap db-gate" data-flap="2">06</span><span class="db-vh">, </span><span class="db-flap db-status db-flap--alert" data-flap="10">Final call</span></a></li>
+      </ol>
+    </nav>
+
+    <div class="db-base">
+      <nav class="db-social" aria-label="Elsewhere">
+        <ul>
+          <li><a href="#instagram">Instagram</a></li>
+          <li><a href="#pinterest">Pinterest</a></li>
+          <li><a href="#rss">RSS</a></li>
+        </ul>
+      </nav>
+      <p class="db-legal">© 2026 Interline, a fictional demo magazine.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.querySelector('.db');
+  if (!root) return;
+  var CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+  var NBSP = '\u00a0';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var flaps = Array.prototype.slice.call(root.querySelectorAll('[data-flap]'));
+  var rows = Array.prototype.slice.call(root.querySelectorAll('.db-row'));
+  var clock = root.querySelector('[data-db-clock]');
+
+  function randomChar() { return CHARS.charAt(Math.floor(Math.random() * CHARS.length)); }
+
+  function setGlyph(tile, ch, animate) {
+    tile.ch = ch;
+    tile.glyph.textContent = ch === ' ' ? NBSP : ch;
+    if (!animate) return;
+    tile.classList.remove('is-flip');
+    void tile.offsetWidth;
+    tile.classList.add('is-flip');
+  }
+
+  // Split each flap's text into tiles. The real text stays for assistive tech.
+  function build(el) {
+    var size = parseInt(el.getAttribute('data-flap'), 10);
+    var text = el.textContent.trim();
+    el.textContent = '';
+    var label = document.createElement('span');
+    label.className = 'db-vh';
+    label.textContent = text;
+    var strip = document.createElement('span');
+    strip.setAttribute('aria-hidden', 'true');
+    strip.style.display = 'contents';
+    el.tiles = [];
+    for (var i = 0; i < size; i++) {
+      var tile = document.createElement('span');
+      tile.className = 'db-tile';
+      tile.glyph = document.createElement('span');
+      tile.glyph.className = 'db-glyph';
+      tile.appendChild(tile.glyph);
+      setGlyph(tile, text.charAt(i) || ' ', false);
+      el.tiles.push(tile);
+      strip.appendChild(tile);
+    }
+    el.text = text;
+    el.label = label;
+    el.token = 0;
+    el.appendChild(label);
+    el.appendChild(strip);
+  }
+
+  // spin: run every tile in the text through random letters; otherwise only flip tiles that change.
+  function flipTo(el, text, spin, delay) {
+    var token = ++el.token;
+    el.text = text;
+    el.label.textContent = text;
+    el.tiles.forEach(function (tile, i) {
+      var target = text.charAt(i) || ' ';
+      if (reduce.matches) { setGlyph(tile, target, false); return; }
+      var steps;
+      if (spin) steps = i < text.length ? 3 + Math.floor(Math.random() * 4) : (tile.ch !== target ? 1 : 0);
+      else steps = tile.ch !== target ? 2 : 0;
+      for (var s = 0; s < steps; s++) {
+        (function (s, last) {
+          setTimeout(function () {
+            if (el.token !== token) return;
+            setGlyph(tile, last ? target : randomChar(), true);
+          }, (delay || 0) + i * 32 + s * 64);
+        })(s, s === steps - 1);
+      }
+    });
+  }
+
+  flaps.forEach(build);
+
+  function flipRow(row, delay) {
+    Array.prototype.forEach.call(row.querySelectorAll('[data-flap]'), function (el, k) {
+      flipTo(el, el.text, true, (delay || 0) + k * 90);
+    });
+  }
+
+  rows.forEach(function (row) {
+    row.addEventListener('pointerenter', function () { flipRow(row, 0); });
+    row.addEventListener('focus', function () { flipRow(row, 0); });
+  });
+
+  // Arrival: the whole board flips once when it first scrolls into view.
+  if ('IntersectionObserver' in window && !reduce.matches) {
+    var io = new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting) return;
+      io.disconnect();
+      rows.forEach(function (row, r) { flipRow(row, r * 140); });
+    }, { threshold: 0.4 });
+    io.observe(root.querySelector('.db-board'));
+  }
+
+  var timeFmt = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+  function tick() {
+    var t = timeFmt.format(new Date()).replace(/[^0-9:]/g, '');
+    if (t !== clock.text) flipTo(clock, t, false, 0);
+  }
+  tick();
+  setInterval(tick, 5000);
+})();
+</script>
+</body>
+</html>

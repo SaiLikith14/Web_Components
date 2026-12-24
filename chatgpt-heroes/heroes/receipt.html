@@ -1,0 +1,784 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tally — Receipt Reader</title>
+<style>
+@font-face {
+  font-family: DM;
+  src: url('../assets/dm.woff2') format('woff2');
+  font-weight: 100 1000;
+  font-display: swap;
+}
+* {
+  box-sizing: border-box;
+}
+:root {
+  --green: #006340;
+  --base: #047548;
+  --paper: #fffcf0;
+  --mint: #b6f4bc;
+  --yellow: #ffe995;
+  --ink: #003925;
+  font:
+    500 16px/1.25 DM,
+    Arial,
+    sans-serif;
+  color: var(--paper);
+  background: var(--green);
+}
+body,
+h1,
+h2,
+p {
+  margin: 0;
+}
+body {
+  background: radial-gradient(ellipse at 30% 10%, #0d8558, #006c45 60%, #005738);
+  min-height: 100svh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+main {
+  display: grid;
+  grid-template-columns: 44% 46%;
+  grid-template-rows: auto auto;
+  column-gap: 10%;
+  width: min(86vw, 1350px);
+  align-items: center;
+  padding: clamp(20px, 4.3svh, 65px) 0;
+  position: relative;
+  isolation: isolate;
+}
+header,
+.brand,
+button,
+.printRow,
+.bill,
+.row,
+.summary,
+.total,
+.go,
+.editable,
+.info,
+.record,
+.amount,
+.status {
+  display: flex;
+  align-items: center;
+}
+header {
+  justify-content: space-between;
+  gap: 10px;
+}
+.brand {
+  font-size: clamp(31px, 3.4vw, 60px);
+  font-weight: 850;
+  letter-spacing: -0.07em;
+  gap: 0.2em;
+}
+.brand svg {
+  width: 1em;
+  height: 1em;
+}
+button,
+input {
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  background: none;
+  cursor: pointer;
+}
+button {
+  font-size: clamp(14px, 1.17vw, 20px);
+  font-weight: 660;
+  gap: 0.55em;
+  justify-content: center;
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #ffdf5b;
+  outline-offset: 4px;
+}
+button svg {
+  width: 1.22em;
+  height: 1.22em;
+}
+#reset:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+h1 {
+  font-size: clamp(47px, min(5.8vw, 9svh), 110px);
+  font-weight: 700;
+  letter-spacing: -0.07em;
+  line-height: 0.97;
+  margin: clamp(20px, 4vh, 52px) 0 13px;
+  max-width: 11ch;
+}
+.lede {
+  font-size: clamp(15px, 1.35vw, 24px);
+  max-width: 37ch;
+  line-height: 1.45;
+  color: #d6f8e4;
+  letter-spacing: -0.02em;
+}
+.preview {
+  grid-row: 1/3;
+  grid-column: 1;
+  align-self: center;
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+.roll {
+  position: relative;
+  width: 90%;
+  max-width: 49svh;
+  min-width: 300px;
+  filter: drop-shadow(15px 23px 16px #00291563);
+}
+.receipt {
+  position: relative;
+  isolation: isolate;
+  transform: rotate(-4deg);
+  font:
+    600 clamp(14px, min(1.34vw, 2.05svh), 24px)/1.25 'Courier New',
+    monospace;
+  color: #28352f;
+  box-shadow: 0 28px 18px -26px #002a1b99;
+}
+.paper {
+  background: linear-gradient(
+    176deg,
+    #c8c8b8,
+    #fffefa 9%,
+    #fffeef 21%,
+    #f7f5e9 34%,
+    #fffef4 53%,
+    #edece3 72%,
+    #fffef5 86%,
+    #dbd8cc 99%
+  );
+  padding: 12% 8% 6%;
+  position: relative;
+}
+.paper::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.15;
+  mix-blend-mode: multiply;
+  background: url("data:image/svg+xml,%3Csvg width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.74' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' fill='white' d='M0 0H200V200H0Z'/%3E%3C/svg%3E");
+}
+.rollTop {
+  position: absolute;
+  z-index: 1;
+  width: 100%;
+  height: 12%;
+  left: 0;
+  top: -2%;
+  background: linear-gradient(#e7e3d4, #fffef8 35%, #deddd1 75%, #b4b3a8);
+  border-radius: 3% 2% 90% 5%/28% 54% 12% 29%;
+  box-shadow: 0 8px 10px #26221e33;
+  transform: skewX(-4deg);
+  pointer-events: none;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 22%,
+    96% 10%,
+    94% 48%,
+    88% 20%,
+    80% 52%,
+    73% 12%,
+    68% 55%,
+    62% 22%,
+    52% 52%,
+    40% 58%,
+    30% 88%,
+    25% 52%,
+    13% 79%,
+    6% 66%,
+    0 93%
+  );
+}
+.curl {
+  height: 16px;
+  position: absolute;
+  bottom: -14px;
+  width: 100%;
+  background: #dbd8cc;
+  mask: linear-gradient(135deg, #000 67%, transparent 68%) 0 0/12px 100% repeat-x;
+}
+.merchant {
+  text-align: center;
+  margin-bottom: 6%;
+  padding-top: 4%;
+}
+.merchant svg {
+  width: 2.6em;
+  height: 2.5em;
+}
+h2 {
+  font-family: DM, Arial, sans-serif;
+  font-weight: 920;
+  letter-spacing: -0.065em;
+  font-size: 2.2em;
+  line-height: 1.05;
+  margin: 3px auto 6px;
+}
+.merchant p {
+  font-size: 0.83em;
+  letter-spacing: 0.12em;
+}
+.record {
+  justify-content: space-between;
+  font-size: 0.8em;
+  margin-bottom: 1.1em;
+}
+.printRows {
+  border-block: 1.8px dashed #26342e;
+  padding: 0.8em 0;
+}
+.printRow {
+  font: inherit;
+  font-size: 1em;
+  letter-spacing: -0.035em;
+  width: calc(100% + 14px);
+  margin-inline: -7px;
+  justify-content: space-between;
+  gap: 3px;
+  text-align: left;
+  padding: 0.52em 7px;
+  position: relative;
+}
+.printRow span:first-child {
+  font-size: 0.83em;
+}
+.printRow span:nth-child(2) {
+  flex: 1;
+  margin-left: 5px;
+}
+.printRow[aria-pressed='true'] {
+  background: #d2ed9e;
+  box-shadow: -3px 0 #44803c;
+}
+.printRow:hover {
+  background: #e7f1ce;
+}
+.printRow:focus-visible {
+  outline-color: #09693f;
+}
+.printRow.bad {
+  background: #ffe48b;
+  box-shadow: -3px 0 #ac7528;
+}
+.bill {
+  justify-content: space-between;
+  margin: 1.1em 0;
+  font-size: 1.28em;
+}
+.barcode {
+  width: 78%;
+  height: clamp(33px, 5svh, 82px);
+  margin: 1.45em auto 6px;
+  background: repeating-linear-gradient(
+    90deg,
+    #28352f 0 2px,
+    transparent 2px 4px,
+    #28352f 4px 8px,
+    transparent 8px 10px,
+    #28352f 10px 11px,
+    transparent 11px 15px,
+    #28352f 15px 18px,
+    transparent 18px 19px,
+    #28352f 19px 20px,
+    transparent 20px 23px
+  );
+}
+.thanks {
+  font-size: 0.78em;
+  text-align: center;
+  letter-spacing: 0.12em;
+}
+.rows {
+  margin: clamp(13px, 2.8svh, 39px) 0 0;
+}
+.row {
+  border-bottom: 1px solid #e9fff64f;
+  justify-content: space-between;
+  font-size: clamp(15px, 1.46vw, 23px);
+  letter-spacing: -0.025em;
+  gap: 7px;
+  padding: clamp(5px, 0.85svh, 15px) 0;
+}
+.editable {
+  cursor: pointer;
+  gap: 11px;
+  justify-content: space-between;
+  flex: 1;
+}
+.amount {
+  background: #00503580;
+  color: white;
+  border: 1px solid #d2f7e659;
+  padding: 0.36em 0.57em 0.36em 0.65em;
+  border-radius: 8px;
+  gap: 0;
+  align-items: center;
+}
+.amount input {
+  width: 6ch;
+  text-align: right;
+  cursor: text;
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+  font-weight: 630;
+  line-height: 1.12;
+}
+.amount input:focus-visible {
+  outline: none;
+}
+.amount:focus-within {
+  outline: 2px solid var(--mint);
+  outline-offset: 2px;
+}
+.active .amount {
+  background: var(--mint);
+  color: var(--ink);
+}
+.active .amount.invalid {
+  background: var(--yellow);
+  color: #3b2703;
+}
+.invalid:not(.amount) {
+  color: var(--yellow);
+}
+.row svg {
+  width: 1.1em;
+  height: 1.1em;
+  flex-shrink: 0;
+}
+.info {
+  gap: 10px;
+}
+.info .good {
+  color: #a5e5ba;
+}
+.amount span {
+  font-size: 0.9em;
+  font-weight: 600;
+}
+.summary {
+  justify-content: space-between;
+  gap: 12px;
+  padding: clamp(13px, 2svh, 26px) 0;
+}
+.summary strong {
+  font-size: clamp(23px, 2vw, 40px);
+  letter-spacing: -0.055em;
+}
+.status {
+  gap: 0.45em;
+  font-size: clamp(12px, 1.06vw, 20px);
+  color: #d9ffe0;
+}
+.status.warn {
+  color: var(--yellow);
+}
+.status svg {
+  width: 1.3em;
+}
+.go {
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: clamp(6px, 1vh, 24px);
+}
+.go button {
+  font-size: clamp(14px, 1.17vw, 20px);
+  border-radius: 12px;
+  min-height: 44px;
+  padding: 0.86em 1.2em;
+  font-weight: 750;
+}
+#export {
+  background: var(--paper);
+  color: var(--ink);
+}
+#export:hover {
+  background: #cdf0bd;
+}
+#export:disabled {
+  opacity: 0.52;
+  cursor: default;
+}
+#fix {
+  color: var(--yellow);
+  border: 1px solid #ffe995ab;
+}
+#fix:hover {
+  background: #d2eece28;
+}
+.go button[hidden] {
+  display: none;
+}
+#line {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 2;
+}
+@media (max-width: 970px) {
+  main {
+    width: 91vw;
+    grid-template-columns: 45% 47%;
+    column-gap: 8%;
+  }
+  .roll {
+    min-width: 0;
+    width: 95%;
+  }
+  .receipt {
+    font-size: 1.6vw;
+  }
+  h1 {
+    font-size: 5.8vw;
+  }
+  .go button {
+    font-size: 13px;
+    padding: 0.8em 1em;
+  }
+}
+@media (max-width: 735px) {
+  main {
+    width: 91%;
+    grid-template-columns: 50% 46%;
+    column-gap: 4%;
+    row-gap: clamp(28px, 5vh, 60px);
+    padding: 25px 0;
+  }
+  .preview {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .title {
+    grid-column: 1/-1;
+  }
+  .roll {
+    width: 100%;
+  }
+  .receipt {
+    font-size: clamp(9px, 2.18vw, 14px);
+    transform: rotate(-2deg);
+  }
+  .paper {
+    padding-inline: 7%;
+  }
+  .brand {
+    font-size: 29px;
+  }
+  .rows {
+    margin: 0;
+  }
+  h1 {
+    font-size: clamp(38px, 8.8vw, 57px);
+    max-width: none;
+    margin: 21px 0 8px;
+  }
+  .lede {
+    font-size: 15px;
+    max-width: 40ch;
+    line-height: 1.4;
+  }
+  .merchant {
+    padding-top: 6%;
+  }
+  .merchant p {
+    font-size: 0.77em;
+  }
+  h2 {
+    font-size: 2em;
+  }
+  .printRow {
+    padding: 1.2em 3px;
+    width: 100%;
+    margin-inline: 0;
+    letter-spacing: -0.035em;
+  }
+  .printRow span:first-child {
+    display: none;
+  }
+  .printRow span:nth-child(2) {
+    margin: 0;
+  }
+  .barcode {
+    height: 30px;
+  }
+  .row {
+    font-size: 14px;
+    padding: 7px 0;
+  }
+  .editable {
+    display: grid;
+    gap: 4px;
+    width: 100%;
+    grid-template-columns: 1fr;
+  }
+  .amount {
+    justify-content: space-between;
+    padding: 0.42em 0.65em;
+  }
+  .info {
+    gap: 5px;
+    font-size: 13px;
+  }
+  .summary {
+    display: grid;
+    gap: 5px;
+    padding: 12px 0;
+  }
+  .summary strong {
+    font-size: 22px;
+  }
+  .status {
+    font-size: 12px;
+  }
+  .go {
+    display: grid;
+    gap: 7px;
+    padding: 0;
+  }
+  .go button {
+    padding: 0.72em 1em;
+    min-height: 37px;
+  }
+  .go button svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+@media (max-width: 355px) {
+  .go button {
+    font-size: 12px;
+  }
+  .receipt {
+    font-size: 8.35px;
+  }
+  .info {
+    font-size: 12px;
+  }
+  .row {
+    padding: 5px 0;
+  }
+  .status {
+    font-size: 11px;
+  }
+  .record {
+    font-size: 0.77em;
+  }
+  #reset {
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+</style>
+</head>
+<body>
+<main>
+ <div class="title">
+  <header>
+   <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true" stroke="#b6f4bc" stroke-width="4.6" stroke-linecap="round"><path d="M7 7v26M16 7v26M25 7v26M34 7v26M3 29 37 11"/></svg>Tally</div>
+   <button id="reset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 3v7h7M3 10a9 9 0 1 1 1 7"/></svg>Reset sample</button>
+  </header>
+  <h1>Every cent counts.</h1>
+  <p class="lede">Check the scanned amounts against your receipt. Select a line to correct it.</p>
+ </div>
+ <div class="preview">
+  <div class="roll">
+   <article class="receipt" aria-label="Original receipt">
+    <div class="rollTop"></div>
+    <div class="paper">
+     <div class="merchant">
+      <svg viewBox="0 0 50 50" fill="currentColor" aria-hidden="true"><path d="M22 15C19 7 22 1 35 0c1 9-4 12-10 14C31 6 32 5 30 6L22 15ZM23 20C-4 6-1 45 16 48q8-5 15 0c15-1 26-45-8-28"/><path d="M24 26Q21 11 12 8" fill="none" stroke="currentColor" stroke-width="4"/></svg>
+      <h2>Market Lane</h2>
+      <p>NEIGHBORHOOD GROCERY</p>
+     </div>
+     <div class="record"><span>08/16/2026</span><span>11:42 AM</span><span>#0281</span></div>
+     <div class="printRows"></div>
+     <div class="bill"><span>TOTAL</span><strong id="printed"></strong></div>
+     <div class="record"><span>VISA •••• 4057</span><span>APPROVED</span></div>
+     <div class="barcode"></div>
+     <p class="thanks">THANK YOU FOR SHOPPING</p>
+    </div>
+    <div class="curl"></div>
+   </article>
+  </div>
+ </div>
+ <section class="editor" aria-label="Scanned amounts">
+  <div class="rows"></div>
+  <div class="summary"><strong id="total"></strong><span class="status" role="status"></span></div>
+  <div class="go">
+   <button id="fix">Use receipt price</button>
+   <button id="export"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v14m-6-6 6 6 6-6M4 15v6h16v-6"/></svg>Export CSV</button>
+  </div>
+ </section>
+ <svg id="line" aria-hidden="true"><path fill="none" stroke="#fff2ac" stroke-width="1.7" stroke-dasharray="4 5" stroke-linecap="round"/><circle r="3.5" fill="#fff2ac"/></svg>
+</main>
+<script>
+const $ = (s) => document.querySelector(s)
+const items = [
+  ['Gala apples', 340],
+  ['Sourdough', 625],
+  ['Oat milk', 489],
+  ['Olive oil', 1195],
+]
+const rows = [],
+  fields = [],
+  paper = []
+const money = (n) => '$' + (n / 100).toFixed(2)
+const total = items.reduce((sum, item) => sum + item[1], 0)
+const icon = (bad) =>
+  '<svg viewBox="0 0 24 24" class="' +
+  (bad ? 'invalid' : 'good') +
+  '" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="' +
+  (bad ? 'M12 6v8m0 1.5V18' : 'm7 12 3 3 7-7') +
+  '"/></svg>'
+let active = 1
+$('#printed').textContent = money(total)
+for (const [i, [name, price]] of items.entries()) {
+  const button = document.createElement('button')
+  button.className = 'printRow'
+  button.innerHTML =
+    '<span>1×</span><span>' + name.toUpperCase() + '</span><span>' + money(price) + '</span>'
+  $('.printRows').append(button)
+  paper.push(button)
+  const row = document.createElement('div')
+  row.className = 'row'
+  row.innerHTML =
+    '<label class="editable"><span class="info"><i></i>' +
+    name +
+    '</span><span class="amount"><span>$</span><input type="text" maxlength="7" inputmode="decimal" autocomplete="off" aria-label="' +
+    name +
+    ' amount in dollars"></span></label>'
+  $('.rows').append(row)
+  rows.push(row)
+  const field = row.querySelector('input')
+  fields.push(field)
+  field.onfocus = () => {
+    active = i
+    field.select()
+    render()
+  }
+  field.oninput = render
+  field.onblur = () => {
+    const value = cents(field)
+    if (value !== null) field.value = (value / 100).toFixed(2)
+    render()
+  }
+  field.onkeydown = (e) => {
+    if (e.key === 'Enter') {
+      field.blur()
+    }
+  }
+  button.onclick = () => {
+    active = i
+    field.focus({ preventScroll: true })
+    field.select()
+    render()
+  }
+}
+function cents(el) {
+  const value = el.value.trim().replace(',', '.')
+  if (!/^\d{1,4}(\.\d{0,2})?$/.test(value)) return null
+  const [whole, fraction = ''] = value.split('.')
+  return +whole * 100 + Number(fraction.padEnd(2, '0'))
+}
+function connector() {
+  const [a, b, c] = [paper[active], rows[active], $('main')].map((el) => el.getBoundingClientRect())
+  const x = a.right - c.left,
+    y = a.top + a.height / 2 - c.top,
+    u = b.left - c.left - 5,
+    v = b.top + b.height / 2 - c.top
+  const mid = (x + u) / 2
+  $('#line path').setAttribute(
+    'd',
+    'M' + x + ' ' + y + ' C' + mid + ' ' + y + ' ' + mid + ' ' + v + ' ' + u + ' ' + v,
+  )
+  $('#line circle').setAttribute('cx', x)
+  $('#line circle').setAttribute('cy', y)
+}
+function render() {
+  const amounts = fields.map(cents)
+  const invalid = amounts.includes(null)
+  const sum = amounts.reduce((a, b) => a + b, 0),
+    diff = sum - total
+  const wrong = amounts.map((v, i) => v !== items[i][1])
+  for (const [i, row] of rows.entries()) {
+    row.classList.toggle('active', active === i)
+    row.querySelector('.amount').classList.toggle('invalid', wrong[i])
+    row.querySelector('.info i').innerHTML = icon(wrong[i])
+    fields[i].setAttribute('aria-invalid', String(amounts[i] === null))
+    paper[i].setAttribute('aria-pressed', String(active === i))
+    paper[i].classList.toggle('bad', active === i && wrong[i])
+  }
+  $('#total').textContent = invalid ? 'Check input' : money(sum)
+  $('.status').classList.toggle('warn', wrong.includes(true))
+  $('.status').textContent = invalid
+    ? 'Enter 0 to 9999.99'
+    : diff
+      ? money(Math.abs(diff)) + (diff > 0 ? ' over receipt' : ' under receipt')
+      : wrong.includes(true)
+        ? 'Check line items'
+        : 'Receipt matched'
+  $('#fix').hidden = !wrong.includes(true)
+  $('#fix').textContent = wrong[active] ? 'Use receipt price' : 'Find mismatch'
+  $('#export').disabled = invalid
+  connector()
+}
+$('#fix').onclick = () => {
+  if (cents(fields[active]) === items[active][1]) {
+    const next = fields.findIndex((el, i) => cents(el) !== items[i][1])
+    if (next >= 0) fields[next].focus()
+  } else {
+    fields[active].value = (items[active][1] / 100).toFixed(2)
+    render()
+  }
+}
+function reset() {
+  active = 1
+  fields.forEach((el, i) => (el.value = i === 1 ? '8.25' : (items[i][1] / 100).toFixed(2)))
+  render()
+}
+$('#reset').onclick = reset
+$('#export').onclick = () => {
+  const values = fields.map(cents)
+  if (values.includes(null)) return
+  const lines = [
+    'Item,Amount (USD)',
+    ...items.map(([name], i) => name + ',' + (values[i] / 100).toFixed(2)),
+    'Total,' + (values.reduce((a, b) => a + b, 0) / 100).toFixed(2),
+  ]
+  const a = document.createElement('a')
+  a.href = URL.createObjectURL(new Blob([lines.join('\r\n')], { type: 'text/csv' }))
+  a.download = 'market-lane.csv'
+  a.click()
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500)
+}
+new ResizeObserver(connector).observe($('main'))
+document.fonts.ready.then(connector)
+reset()
+</script>
+</body>
+</html>

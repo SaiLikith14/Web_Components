@@ -1,0 +1,132 @@
+=== meta
+{ dir: 'cards/09-flip-cards', p: 'fc', title: 'Flip Cards', brand: 'Eight Birds', style: 'Photo quiz cards', diff: 'medium', genre: 'playful',
+  summary: 'Eight bird portraits that work as a quiz: guess the name, then turn the card for the answer.',
+  interaction: 'Press a card to turn it over, or turn the whole set at once and turn it back.',
+  fonts: ['Albert Sans:wght@400;500;700;800'],
+  sig: 'the back of every card takes its colour from the bird on the front',
+  crit: 'P5 H5 E5 S5 R5 V5 · weakest: R, eight colours could turn into noise; only the turned cards show them and the fronts stay pure photo',
+  live: 'Turn them all over · every card can always be turned, in either direction',
+  doc: {
+    what: 'Build a set of eight flip cards about birds. The front is a portrait photo with nothing written on it. The back has the name of the bird, its size, where it lives and one true fact. It works as a small quiz: guess first, then turn the card.',
+    comp: 'A headline on the left and one button on the right, then four columns by two rows of cards at 3:4. The back has the name set large at the top, the fact in the middle, and size and place at the bottom. Text is aligned left. On phones there are two columns, and the back drops the place to stay readable.',
+    art: 'A dusk blue field, so the bright photos stand out. Each back is one flat colour taken from its bird: puffin orange, robin rust, cardinal red, bee-eater teal, kingfisher blue, owl sand, toucan yellow and slate grey. Set everything in Albert Sans, 800 for names. Corners are 14px. No borders and no icons.',
+    inter: 'A card turns with `rotateY` in half a second. The button in the head turns the whole set one after another, 40 milliseconds apart, and then offers to turn it back. Pointing at a card leans it by 8 degrees to show that it can turn.',
+    acc: 'Each card has one button that covers it, with `aria-expanded` and a label that never gives away the answer. The back is hidden from everyone until it is turned. Reduced motion swaps the sides at once. With scripting off, the name and fact are printed under each photo.',
+    content: 'Headline: "Do you know these eight?" Eight species with true and general facts: size, region and one sentence. Credit the photographers.',
+    accept: ['The back can never be read or tabbed to before the card is turned.', 'All cards can be turned at once and back.', 'Every fact is true.', 'Text on every back reaches 4.5 to 1.', 'Backs stay readable at 320px.'] } }
+=== css
+:root {
+  --fc-bg: oklch(33% 0.055 250);
+  --fc-ink: oklch(97% 0.01 240);
+  --fc-soft: oklch(84% 0.025 245);
+  --fc-dark: oklch(18% 0.03 250);
+  --fc-puffin: oklch(76% 0.16 55);
+  --fc-robin: oklch(72% 0.13 48);
+  --fc-cardinal: oklch(68% 0.19 28);
+  --fc-beeeater: oklch(76% 0.11 185);
+  --fc-kingfisher: oklch(75% 0.12 240);
+  --fc-barn: oklch(84% 0.05 75);
+  --fc-toucan: oklch(89% 0.16 100);
+  --fc-grey: oklch(80% 0.015 250);
+  --fc-focus: var(--fc-ink);
+  --fc-font: "Albert Sans", "Segoe UI", system-ui, sans-serif;
+}
+
+.fc { padding: 64px max(32px, calc((100% - 1280px) / 2)) 32px; }
+.fc-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px 40px; }
+.fc-title { max-width: 9em; font-size: clamp(2.5rem, 1.2rem + 4vw, 4.75rem); font-weight: 800; line-height: 0.96; letter-spacing: -0.05em; overflow-wrap: break-word; }
+.fc-all { min-height: 52px; padding: 0 24px; border: 2px solid var(--fc-ink); border-radius: 14px; background: transparent; color: inherit; font: 700 1.0625rem/1 var(--fc-font); white-space: nowrap; cursor: pointer; }
+.fc-all:hover { background: var(--fc-ink); color: var(--fc-dark); }
+.fc-all:active { transform: scale(0.98); }
+.fc:not([data-js]) .fc-all, .fc:not([data-js]) .fc-turn { display: none; }
+
+.fc-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin-top: 40px; list-style: none; }
+.fc-front { border-radius: 14px; background: var(--fc-dark); overflow: hidden; }
+.fc-front img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+.fc-back { display: flex; flex-direction: column; padding: 20px; border-radius: 14px; background: var(--c); color: var(--fc-dark); }
+.fc-back h3 { font-size: clamp(1.625rem, 1rem + 1.5vw, 2.25rem); font-weight: 800; line-height: 0.98; letter-spacing: -0.045em; overflow-wrap: break-word; }
+.fc-back p { margin-block: 12px auto; font-size: 1.125rem; font-weight: 500; line-height: 1.35; }
+.fc-back dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 16px; padding-top: 12px; }
+.fc-back dd { font-weight: 700; }
+
+.fc[data-js] .fc-card { position: relative; aspect-ratio: 3 / 4; perspective: 1200px; }
+.fc[data-js] .fc-turner { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 0.52s cubic-bezier(0.3, 0.7, 0.2, 1); }
+.fc[data-js] :is(.fc-front, .fc-back) { position: absolute; inset: 0; backface-visibility: hidden; }
+.fc[data-js] .fc-front img { height: 100%; }
+.fc[data-js] .fc-back { transform: rotateY(180deg); visibility: hidden; transition: visibility 0s 0.52s; }
+.fc[data-js] .fc-card[data-over] .fc-back { visibility: visible; transition-delay: 0s; }
+.fc[data-js] .fc-card[data-over] .fc-turner { transform: rotateY(180deg); }
+.fc-turn { position: absolute; inset: 0; z-index: 1; width: 100%; padding: 0; border: 0; border-radius: 14px; background: transparent; cursor: pointer; }
+.fc-credit { margin-top: 32px; color: var(--fc-soft); font-size: 0.875rem; }
+.fc-credit a { color: inherit; text-underline-offset: 3px; }
+.fc-credit a:hover { color: var(--fc-ink); }
+
+@media (hover: hover) {
+  .fc[data-js] .fc-card:hover .fc-turner { transform: rotateY(8deg); }
+  .fc[data-js] .fc-card[data-over]:hover .fc-turner { transform: rotateY(172deg); }
+}
+@media (max-width: 1099px) {
+  .fc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 799px) {
+  .fc { padding: 40px 16px 24px; }
+  .fc-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; margin-top: 24px; }
+  .fc-back { padding: 16px 12px; }
+  .fc-back h3 { font-size: clamp(1.25rem, 6vw, 2rem); }
+  .fc-back p { margin-top: 8px; font-size: clamp(0.9375rem, 3.9vw, 1.25rem); line-height: 1.3; }
+  .fc-back dl { padding-top: 8px; font-size: 0.9375rem; }
+}
+@media (max-width: 479px) {
+  .fc-place { display: none; }
+}
+@media (max-width: 359px) {
+  .fc-back { padding: 12px; }
+  .fc-back h3 { font-size: 1.125rem; }
+  .fc-back p { font-size: 0.875rem; }
+  .fc-back dl { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fc[data-js] :is(.fc-turner, .fc-back) { transition: none; }
+  .fc[data-js] .fc-card:not([data-over]):hover .fc-turner { transform: none; }
+  .fc-all:active { transform: none; }
+}
+=== html
+<section class="fc" aria-labelledby="fc-title">
+  <div class="fc-head">
+    <h2 class="fc-title" id="fc-title">Do you know these eight?</h2>
+    <button class="fc-all" type="button" data-all>Turn them all over</button>
+  </div>
+  <ul class="fc-grid">
+    <li class="fc-card" style="--c:var(--fc-puffin)"><div class="fc-turner"><div class="fc-front">{{img:09-birds:0:700}}</div><div class="fc-back"><h3>Atlantic puffin</h3><p>The bright plates of its beak fall off after summer and grow back.</p><dl><dt>Size</dt><dd>About 28 cm</dd><dt class="fc-place">Home</dt><dd class="fc-place">North Atlantic</dd></dl></div></div></li>
+    <li class="fc-card" style="--c:var(--fc-kingfisher)"><div class="fc-turner"><div class="fc-front">{{img:09-birds:4:700}}</div><div class="fc-back"><h3>Common kingfisher</h3><p>There is no blue pigment in it. The feathers scatter light.</p><dl><dt>Size</dt><dd>About 17 cm</dd><dt class="fc-place">Home</dt><dd class="fc-place">Europe, Asia</dd></dl></div></div></li>
+    <li class="fc-card" style="--c:var(--fc-cardinal)"><div class="fc-turner"><div class="fc-front">{{img:09-birds:2:700}}</div><div class="fc-back"><h3>Northern cardinal</h3><p>Females sing too, often while sitting on the nest.</p><dl><dt>Size</dt><dd>About 22 cm</dd><dt class="fc-place">Home</dt><dd class="fc-place">North America</dd></dl></div></div></li>
+    <li class="fc-card" style="--c:var(--fc-barn)"><div class="fc-turner"><div class="fc-front">{{img:09-birds:5:700}}</div><div class="fc-back"><h3>Barn owl</h3><p>Its round face collects sound, so it can hunt in the dark.</p><dl><dt>Size</dt><dd>About 35 cm</dd><dt class="fc-place">Home</dt><dd class="fc-place">Most of the world</dd></dl></div></div></li>
+    <li class="fc-card" style="--c:var(--fc-toucan)"><div class="fc-turner"><div class="fc-front">{{img:09-birds:6:700:loading="lazy"}}</div><div class="fc-back"><h3>Keel-billed toucan</h3><p>That beak is mostly hollow and far lighter than it looks.</p><dl><dt>Size</dt><dd>About 50 cm</dd><dt class="fc-place">Home</dt><dd class="fc-place">Central America</dd></dl></div></div></li>
+    <li class="fc-card" style="--c:var(--fc-robin)"><div class="fc-turner"><div class="fc-front">{{img:09-birds:1:700:loading="lazy"}}</div><div class="fc-back"><h3>European robin</h3><p>It sings in winter as well, to guard its own patch.</p><dl><dt>Size</dt><dd>About 14 cm</dd><dt class="fc-place">Home</dt><dd class="fc-place">Europe</dd></dl></div></div></li>
+    <li class="fc-card" style="--c:var(--fc-beeeater)"><div class="fc-turner"><div class="fc-front">{{img:09-birds:3:700:loading="lazy"}}</div><div class="fc-back"><h3>European bee-eater</h3><p>It rubs a bee on a branch to lose the sting, then eats it.</p><dl><dt>Size</dt><dd>About 28 cm</dd><dt class="fc-place">Home</dt><dd class="fc-place">Europe, Africa</dd></dl></div></div></li>
+    <li class="fc-card" style="--c:var(--fc-grey)"><div class="fc-turner"><div class="fc-front">{{img:09-birds:7:700:loading="lazy"}}</div><div class="fc-back"><h3>Great grey owl</h3><p>It hears voles under deep snow and dives through to catch them.</p><dl><dt>Size</dt><dd>About 70 cm</dd><dt class="fc-place">Home</dt><dd class="fc-place">Northern forests</dd></dl></div></div></li>
+  </ul>
+  <p class="fc-credit">{{credit:09-birds}}</p>
+</section>
+=== js
+const cards = $$('.fc-card'), all = $('[data-all]');
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+
+const turns = cards.map((card, i) => {
+  const b = Object.assign(document.createElement('button'), { type: 'button', className: 'fc-turn' });
+  card.append(b);
+  b.addEventListener('click', () => { turn(i, !card.hasAttribute('data-over')); label(); });
+  return b;
+});
+function turn(i, over) {
+  cards[i].toggleAttribute('data-over', over);
+  turns[i].setAttribute('aria-expanded', over);
+  turns[i].setAttribute('aria-label', over ? `Card ${i + 1}: ${cards[i].querySelector('h3').textContent}. Turn back` : `Card ${i + 1}: show the answer`);
+}
+const allOver = () => cards.every((c) => c.hasAttribute('data-over'));
+const label = () => { all.textContent = allOver() ? 'Turn them back' : 'Turn them all over'; };
+all.addEventListener('click', () => {
+  const over = !allOver();
+  cards.forEach((_, i) => setTimeout(() => { turn(i, over); label(); }, still.matches ? 0 : i * 40));
+});
+cards.forEach((_, i) => turn(i, false));

@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Before and After testimonials for Tidyhouse</title>
+<meta name="description" content="A testimonials section where each customer describes a room before and after, split by a draggable divider over a messy and a tidy shelf.">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · testimonials · custom · component scope · signature: one photo of the mess and one of the calm share a stage, split by a divider you drag, with the customer’s before and after words under their own sides */
+/* Hallmark · pre-emit critique: P5 H4 E5 S4 R4 V5 · weakest: V, photo sliders are common; the pair of quotes makes it a story told twice instead of a trick */
+:root {
+  --ba-paper: oklch(98.5% 0.004 95);
+  --ba-white: oklch(99.6% 0.003 95);
+  --ba-ink: oklch(21% 0.015 265);
+  --ba-muted: oklch(42% 0.012 265);
+  --ba-grey-3: oklch(63% 0.008 250);
+  --ba-yellow: oklch(90% 0.15 96);
+  --ba-font: "Archivo", "Arial Narrow", system-ui, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--ba-paper);
+  color: var(--ba-ink);
+  font-family: var(--ba-font);
+  -webkit-font-smoothing: antialiased;
+}
+
+.ba {
+  padding: 56px 24px 80px;
+  background: var(--ba-paper);
+  color: var(--ba-ink);
+  font-family: var(--ba-font);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.ba *, .ba *::before, .ba *::after { box-sizing: border-box; }
+.ba :where(h2, h3, p, blockquote, figure) { margin: 0; }
+.ba :where(h2) { text-wrap: balance; }
+.ba :focus-visible { outline: 3px solid var(--ba-ink); outline-offset: 3px; }
+
+.ba-wrap { max-width: 1160px; margin-inline: auto; }
+
+.ba-top {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 16px 64px;
+  align-items: end;
+  margin-bottom: 32px;
+}
+.ba-head { container-type: inline-size; min-width: 0; }
+.ba-title {
+  font-size: min(clamp(2.25rem, 1.3rem + 3.4vw, 4.25rem), 11cqi);
+  font-weight: 850;
+  font-stretch: 115%;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+.ba-title span { padding: 0 8px; background: var(--ba-yellow); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.ba-sample { color: var(--ba-muted); font-size: 0.9375rem; max-width: 46ch; }
+
+/* Controls row: room tabs on the left, quick positions on the right */
+.ba-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 24px;
+  margin-bottom: 20px;
+}
+.ba:not([data-js]) .ba-controls { display: none; }
+.ba-tabs, .ba-quick { display: flex; flex-wrap: wrap; gap: 8px; }
+.ba-quick { align-items: center; }
+.ba-quick-label { margin-right: 4px; color: var(--ba-muted); font-size: 0.9375rem; }
+.ba-tab, .ba-qbtn {
+  min-height: 44px;
+  padding: 0 20px;
+  border: 2px solid var(--ba-ink);
+  border-radius: 999px;
+  background: var(--ba-white);
+  color: var(--ba-ink);
+  font: 700 0.9375rem/1 var(--ba-font);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.ba-qbtn { padding: 0 16px; font-weight: 600; }
+.ba-tab:hover, .ba-qbtn:hover { background: var(--ba-yellow); }
+.ba-tab[aria-selected="true"] { background: var(--ba-ink); color: var(--ba-white); }
+.ba-tab:active, .ba-qbtn:active { transform: translateY(1px); }
+.ba-tab:disabled, .ba-qbtn:disabled { border-color: var(--ba-grey-3); color: var(--ba-muted); cursor: not-allowed; }
+
+.ba-panel + .ba-panel { margin-top: 48px; }
+.ba[data-js] .ba-panel + .ba-panel { margin-top: 0; }
+.ba .ba-panel[hidden] { display: none; }
+.ba-room { margin-bottom: 12px; font-size: 1.375rem; font-weight: 800; font-stretch: 110%; }
+.ba[data-js] .ba-room {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+/* Stage, no script: two photos side by side */
+.ba-stage {
+  --ba-pos: 50;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  aspect-ratio: 2 / 1;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--ba-ink);
+}
+.ba-layer { min-height: 0; }
+.ba-layer img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+
+/* Stage, with script: both photos in one cell, the before photo clipped by the divider */
+.ba[data-js] .ba-stage { touch-action: pan-y; user-select: none; cursor: ew-resize; }
+.ba[data-js] .ba-layer { position: absolute; inset: 0; }
+.ba[data-js] .ba-before {
+  z-index: 1;
+  clip-path: inset(0 calc(100% - var(--ba-pos) * 1%) 0 0);
+  transition: clip-path 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* The two quotes, each under its own side */
+.ba-words { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 64px; margin-top: 32px; }
+.ba-label { display: inline-block; margin-bottom: 12px; padding: 4px 12px; border-radius: 8px; background: var(--ba-ink); color: var(--ba-white); font-weight: 700; }
+.ba-label--after { background: var(--ba-yellow); color: var(--ba-ink); }
+.ba-quote { max-width: 26ch; font-size: clamp(1.25rem, 0.95rem + 1.2vw, 1.875rem); font-weight: 600; line-height: 1.25; letter-spacing: -0.015em; }
+
+.ba-divider { display: none; }
+.ba[data-js] .ba-divider {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  transform: translateX(calc(var(--ba-pos) * 1%));
+  transition: transform 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.ba-divider::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -2px;
+  width: 4px;
+  background: var(--ba-white);
+}
+.ba-handle {
+  position: absolute;
+  top: 50%;
+  left: -28px;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-top: -28px;
+  border: 3px solid var(--ba-white);
+  border-radius: 50%;
+  background: var(--ba-ink);
+  color: var(--ba-white);
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+}
+.ba-handle svg { width: 28px; height: 28px; }
+.ba-handle:focus-visible { outline: 3px solid var(--ba-yellow); outline-offset: 3px; }
+.ba-stage.is-dragging .ba-before, .ba-stage.is-dragging .ba-divider { transition: none; }
+.ba-stage.is-dragging .ba-handle { cursor: grabbing; }
+
+.ba-who { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 24px; font-size: 1.0625rem; }
+.ba-name { font-weight: 700; }
+.ba-role { color: var(--ba-muted); }
+.ba-sample a { color: inherit; }
+
+.ba-sr {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+@media (max-width: 859px) {
+  .ba-top { grid-template-columns: minmax(0, 1fr); align-items: start; }
+}
+@media (max-width: 599px) {
+  .ba { padding: 40px 16px 64px; }
+  .ba-stage { aspect-ratio: 1; }
+  .ba-words { grid-template-columns: minmax(0, 1fr); }
+  .ba-quote { max-width: none; }
+  .ba-quick-label { flex-basis: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ba[data-js] .ba-before, .ba[data-js] .ba-divider { transition: none; }
+  .ba-tab:active, .ba-qbtn:active { transform: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="ba" aria-labelledby="ba-title">
+    <div class="ba-wrap">
+      <div class="ba-top">
+        <div class="ba-head">
+          <h2 class="ba-title" id="ba-title">Before and after, <span>in their own words</span></h2>
+        </div>
+        <p class="ba-sample">Sample quotes for a fictional brand. Photos on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a> by <a href="https://unsplash.com/@lloyd_williams?utm_source=component_library&amp;utm_medium=referral">Lloyd Williams</a>, <a href="https://unsplash.com/@orgalux?utm_source=component_library&amp;utm_medium=referral">Orgalux</a>, <a href="https://unsplash.com/@matildaonthemove?utm_source=component_library&amp;utm_medium=referral">Matilda Alloway</a> and <a href="https://unsplash.com/@artnok?utm_source=component_library&amp;utm_medium=referral">Nicolas Picard</a>.</p>
+      </div>
+
+      <div class="ba-controls">
+        <div class="ba-tabs" role="tablist" aria-label="Rooms">
+          <button class="ba-tab" type="button" role="tab" id="ba-tab-1" aria-controls="ba-panel-1" aria-selected="true">Kitchen</button>
+          <button class="ba-tab" type="button" role="tab" id="ba-tab-2" aria-controls="ba-panel-2" aria-selected="false" tabindex="-1">Workshop</button>
+        </div>
+        <div class="ba-quick" role="group" aria-label="Move the divider">
+          <span class="ba-quick-label" aria-hidden="true">Show</span>
+          <button class="ba-qbtn" type="button" data-ba-set="100">Before</button>
+          <button class="ba-qbtn" type="button" data-ba-set="50">Both</button>
+          <button class="ba-qbtn" type="button" data-ba-set="0">After</button>
+        </div>
+      </div>
+
+      <div class="ba-panel" id="ba-panel-1" role="tabpanel" aria-labelledby="ba-tab-1">
+        <h3 class="ba-room">Kitchen</h3>
+        <figure class="ba-fig">
+          <div class="ba-stage" data-ba-stage>
+            <div class="ba-layer ba-before"><img src="https://images.unsplash.com/photo-1773526535649-e89045ea57c0?w=1800&amp;q=80&amp;auto=format&amp;fit=crop" alt="Kitchen counter crowded with a full bowl of dishes, knives, glasses and cloths" style="object-position: 45% 55%" draggable="false"></div>
+            <div class="ba-layer ba-after"><img src="https://images.unsplash.com/photo-1678108429557-546cf9a84c35?w=1800&amp;q=80&amp;auto=format&amp;fit=crop" alt="Open kitchen drawer with cutlery and utensils sorted into neat wooden trays" draggable="false"></div>
+            <div class="ba-divider"><span class="ba-handle" data-ba-handle></span></div>
+          </div>
+          <div class="ba-words">
+            <div><p class="ba-label">Before</p><blockquote class="ba-quote"><p>“I bought a third tin opener because finding the other two took longer.”</p></blockquote></div>
+            <div><p class="ba-label ba-label--after">After</p><blockquote class="ba-quote"><p>“I get home from a night shift, open the drawer, and it is just there.”</p></blockquote></div>
+          </div>
+          <figcaption class="ba-who"><span class="ba-name">Amara Osei</span><span class="ba-role">Night-shift nurse, Kestrel Lane Clinic</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="ba-panel" id="ba-panel-2" role="tabpanel" aria-labelledby="ba-tab-2">
+        <h3 class="ba-room">Workshop</h3>
+        <figure class="ba-fig">
+          <div class="ba-stage" data-ba-stage>
+            <div class="ba-layer ba-before"><img src="https://images.unsplash.com/photo-1692091192613-20b1c3791677?w=1800&amp;q=80&amp;auto=format&amp;fit=crop" alt="Cluttered workshop wall and bench covered in tools, tins and loose parts" style="object-position: 45% 60%" draggable="false"></div>
+            <div class="ba-layer ba-after"><img src="https://images.unsplash.com/photo-1569183839911-5a9e0ef9c74e?w=1800&amp;q=80&amp;auto=format&amp;fit=crop" alt="Old wooden-handled hand tools hung in tidy rows on a plank wall" style="object-position: 50% 60%" draggable="false"></div>
+            <div class="ba-divider"><span class="ba-handle" data-ba-handle></span></div>
+          </div>
+          <div class="ba-words">
+            <div><p class="ba-label">Before</p><blockquote class="ba-quote"><p>“I owned four tape measures and could never find one of them.”</p></blockquote></div>
+            <div><p class="ba-label ba-label--after">After</p><blockquote class="ba-quote"><p>“Every tool has its own nail. I fixed the gate in ten minutes.”</p></blockquote></div>
+          </div>
+          <figcaption class="ba-who"><span class="ba-name">Gregor Lind</span><span class="ba-role">Geography teacher, Fernbrook Academy</span></figcaption>
+        </figure>
+      </div>
+      <p class="ba-sr" role="status" aria-live="polite" data-ba-live></p>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const root = document.querySelector('.ba');
+  if (!root) return;
+  root.setAttribute('data-js', '');
+
+  const live = root.querySelector('[data-ba-live]');
+  const tabs = Array.from(root.querySelectorAll('[role="tab"]'));
+  const panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')));
+  const ARROWS = '<svg viewBox="0 0 28 28" aria-hidden="true" focusable="false"><path d="M11 8 5 14l6 6M17 8l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  const describe = (pos) => 'Before ' + pos + ' percent, after ' + (100 - pos) + ' percent';
+
+  const stages = Array.from(root.querySelectorAll('[data-ba-stage]')).map((stage) => {
+    const handle = stage.querySelector('[data-ba-handle]');
+    handle.innerHTML = ARROWS;
+    handle.tabIndex = 0;
+    handle.setAttribute('role', 'slider');
+    handle.setAttribute('aria-label', 'Before and after divider');
+    handle.setAttribute('aria-orientation', 'horizontal');
+    handle.setAttribute('aria-valuemin', '0');
+    handle.setAttribute('aria-valuemax', '100');
+    return { stage, handle, pos: 50 };
+  });
+
+  const setPos = (s, value) => {
+    s.pos = Math.round(Math.min(100, Math.max(0, value)));
+    s.stage.style.setProperty('--ba-pos', String(s.pos));
+    s.handle.setAttribute('aria-valuenow', String(s.pos));
+    s.handle.setAttribute('aria-valuetext', describe(s.pos));
+  };
+
+  const fromPointer = (s, e) => {
+    const r = s.stage.getBoundingClientRect();
+    return ((e.clientX - r.left) / r.width) * 100;
+  };
+
+  stages.forEach((s) => {
+    setPos(s, 50);
+    let dragId = null;
+    s.stage.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0) return;
+      e.preventDefault();
+      dragId = e.pointerId;
+      s.stage.setPointerCapture(e.pointerId);
+      s.stage.classList.add('is-dragging');
+      s.handle.focus({ preventScroll: true });
+      setPos(s, fromPointer(s, e));
+    });
+    s.stage.addEventListener('pointermove', (e) => {
+      if (dragId !== e.pointerId) return;
+      setPos(s, fromPointer(s, e));
+    });
+    const end = (e) => {
+      if (dragId !== e.pointerId) return;
+      dragId = null;
+      s.stage.classList.remove('is-dragging');
+    };
+    s.stage.addEventListener('pointerup', end);
+    s.stage.addEventListener('pointercancel', end);
+
+    // Keys move the divider in the direction of the arrow.
+    s.handle.addEventListener('keydown', (e) => {
+      const steps = {
+        ArrowLeft: -5, ArrowUp: -5, ArrowRight: 5, ArrowDown: 5, PageUp: -20, PageDown: 20,
+      };
+      let next = null;
+      if (e.key in steps) next = s.pos + steps[e.key];
+      else if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = 100;
+      if (next === null) return;
+      e.preventDefault();
+      setPos(s, next);
+    });
+  });
+
+  // Tabs: roving tabindex, arrow keys, automatic activation.
+  const select = (i, focus) => {
+    tabs.forEach((t, j) => {
+      const on = i === j;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      panels[j].hidden = !on;
+    });
+    if (focus) tabs[i].focus();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(i, false));
+    t.addEventListener('keydown', (e) => {
+      let next = null;
+      if (e.key === 'ArrowRight') next = (i + 1) % tabs.length;
+      else if (e.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
+      else if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = tabs.length - 1;
+      if (next === null) return;
+      e.preventDefault();
+      select(next, true);
+    });
+  });
+
+  root.querySelectorAll('[data-ba-set]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const i = tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true');
+      const s = stages[Math.max(i, 0)];
+      setPos(s, Number(btn.dataset.baSet));
+      live.textContent = s.pos === 100 ? 'Showing before.' : s.pos === 0 ? 'Showing after.' : 'Showing both halves.';
+    });
+  });
+
+  select(0, false);
+})();
+</script>
+</body>
+</html>

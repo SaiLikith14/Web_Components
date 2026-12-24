@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Letters Page testimonials for The Parish Pump</title>
+<meta name="description" content="A newspaper letters page testimonial section for a fictional local newsletter: headlined letters in columns, a star letter and a sort switch.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;700&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · testimonials · custom · component scope · signature: readers’ letters set as a real newsprint letters page, headlined and signed with their town, in ruled columns with one boxed star letter */
+/* Hallmark · pre-emit critique: P5 H4 E4 S4 R5 V4 · weakest: E, columns of text can feel static; the boxed star letter with its drop cap, the in-place Read the rest and the sort switch give the page a way in */
+:root {
+  --lp-paper: oklch(92.5% 0.005 95);
+  --lp-paper-light: oklch(96% 0.004 95);
+  --lp-ink: oklch(17% 0.004 95);
+  --lp-muted: oklch(38% 0.006 95);
+  --lp-rule: oklch(62% 0.006 95);
+  --lp-red: oklch(40% 0.14 25);
+  --lp-font-head: "Old Standard TT", "Times New Roman", Times, serif;
+  --lp-font-body: "Libre Franklin", "Franklin Gothic Book", "Segoe UI", system-ui, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--lp-paper);
+  color: var(--lp-ink);
+  font-family: var(--lp-font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+.lp {
+  padding: 64px 24px 96px;
+  background: var(--lp-paper);
+  color: var(--lp-ink);
+  font-family: var(--lp-font-body);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+.lp *, .lp *::before, .lp *::after { box-sizing: border-box; }
+.lp :where(h2, h3) { margin: 0; text-wrap: balance; }
+.lp :where(p, blockquote, figure, fieldset) { margin: 0; }
+.lp :where(fieldset) { padding: 0; border: 0; min-width: 0; }
+.lp :focus-visible { outline: 2px solid var(--lp-red); outline-offset: 3px; }
+
+.lp-wrap { max-width: 1160px; margin-inline: auto; }
+
+/* Masthead */
+.lp-mast {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
+  align-items: end;
+  gap: 16px 48px;
+  padding-bottom: 16px;
+  border-bottom: 4px solid var(--lp-red);
+  container-type: inline-size;
+}
+.lp-title {
+  font-family: var(--lp-font-head);
+  font-size: min(clamp(2.75rem, 1.6rem + 4.6vw, 5.5rem), 11.5cqi);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+.lp-dek {
+  font-family: var(--lp-font-head);
+  font-size: 1.1875rem;
+  font-style: italic;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+.lp-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 32px;
+  margin-top: 4px;
+  padding: 12px 0;
+  border-top: 1px solid var(--lp-ink);
+  border-bottom: 1px solid var(--lp-ink);
+}
+.lp-sample { max-width: 60ch; color: var(--lp-muted); font-size: 0.875rem; }
+
+/* Sort switch, only with scripting */
+.lp-sort { display: flex; align-items: center; gap: 12px; }
+.lp:not([data-js]) .lp-sort { display: none; }
+.lp-sort legend { float: left; padding: 0; font-size: 0.875rem; font-weight: 600; }
+.lp-seg { display: flex; border: 1px solid var(--lp-ink); }
+.lp-opt { position: relative; display: block; }
+.lp-opt + .lp-opt { border-left: 1px solid var(--lp-ink); }
+.lp-opt input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.lp-opt span {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.lp-opt input:hover + span { background: var(--lp-paper-light); }
+.lp-opt input:checked + span { background: var(--lp-ink); color: var(--lp-paper); }
+.lp-opt input:focus-visible + span { outline: 2px solid var(--lp-red); outline-offset: 2px; }
+.lp-opt input:active + span { background: var(--lp-rule); color: var(--lp-ink); }
+.lp-opt input:disabled { cursor: not-allowed; }
+.lp-opt input:disabled + span { background: var(--lp-paper); color: var(--lp-muted); text-decoration: line-through; }
+
+/* Columns of letters */
+.lp-cols {
+  margin-top: 32px;
+  columns: 3 264px;
+  column-gap: 48px;
+  column-rule: 1px solid var(--lp-rule);
+}
+.lp-cols.is-sorted { animation: lp-in 320ms ease; }
+@keyframes lp-in { from { opacity: 0; } to { opacity: 1; } }
+
+.lp-letter {
+  display: block;
+  break-inside: avoid;
+  padding-bottom: 24px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--lp-rule);
+}
+.lp-head3 {
+  font-family: var(--lp-font-head);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.12;
+  overflow-wrap: break-word;
+}
+.lp-date { margin-top: 4px; color: var(--lp-muted); font-size: 0.8125rem; }
+.lp-text { margin-top: 12px; }
+.lp-text p { text-wrap: pretty; hyphens: auto; }
+.lp-text p + p { margin-top: 8px; }
+.lp-sign { display: block; margin-top: 12px; font-size: 0.9375rem; line-height: 1.4; }
+.lp-name { font-weight: 700; }
+.lp-town { font-family: var(--lp-font-head); font-style: italic; }
+
+/* Read the rest */
+.lp-more { display: flex; flex-direction: column; }
+.lp-more summary {
+  order: 2;
+  display: inline-flex;
+  align-items: center;
+  align-self: start;
+  min-height: 44px;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  white-space: nowrap;
+  cursor: pointer;
+  list-style: none;
+}
+.lp-more summary::-webkit-details-marker { display: none; }
+.lp-more summary:hover { color: var(--lp-red); }
+.lp-more summary:active { color: var(--lp-red); text-decoration-thickness: 2px; }
+.lp-more p { margin-top: 8px; }
+.lp-more[open] p { animation: lp-in 240ms ease; }
+.lp-more .lp-less { display: none; }
+.lp-more[open] .lp-less { display: inline; }
+.lp-more[open] .lp-open { display: none; }
+
+/* Star letter */
+.lp-letter.is-star {
+  padding: 20px 20px 24px;
+  border: 2px solid var(--lp-red);
+  border-top-width: 8px;
+  background: var(--lp-paper-light);
+}
+.lp-letter.is-star .lp-head3 { font-size: 1.75rem; }
+.lp-star {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  color: var(--lp-red);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+.lp-star svg { width: 16px; height: 16px; }
+.lp-letter.is-star .lp-text > p:first-child::first-letter {
+  float: left;
+  margin: 4px 8px 0 0;
+  font-family: var(--lp-font-head);
+  font-size: 3.4em;
+  font-weight: 700;
+  line-height: 0.8;
+  color: var(--lp-red);
+}
+
+.lp-sr {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+@media (max-width: 759px) {
+  .lp-mast { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 559px) {
+  .lp { padding: 48px 16px 64px; }
+  .lp-bar { align-items: start; }
+  .lp-sort { flex-wrap: wrap; gap: 8px; }
+  .lp-letter.is-star { padding: 16px 16px 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-cols.is-sorted, .lp-more[open] p { animation: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="lp" aria-labelledby="lp-title">
+    <div class="lp-wrap">
+      <header>
+        <div class="lp-mast">
+          <h2 class="lp-title" id="lp-title">Letters to the Pump</h2>
+          <p class="lp-dek">What readers wrote in about the newsletter that comes through the door.</p>
+        </div>
+        <div class="lp-bar">
+          <p class="lp-sample">Sample letters for a fictional newsletter.</p>
+          <fieldset class="lp-sort">
+            <legend>Order</legend>
+            <div class="lp-seg">
+              <label class="lp-opt"><input type="radio" name="lp-order" value="recent" checked><span>Most recent</span></label>
+              <label class="lp-opt"><input type="radio" name="lp-order" value="star"><span>Star letter first</span></label>
+            </div>
+          </fieldset>
+        </div>
+      </header>
+
+      <div class="lp-cols" data-lp-list>
+        <figure class="lp-letter" data-lp-date="2026-04-02">
+          <h3 class="lp-head3">Bin day, finally explained</h3>
+          <p class="lp-date">Sample, received 2 April</p>
+          <blockquote class="lp-text">
+            <p>For eleven years I put the green bin out on the wrong Thursday. Your little calendar on page four now lives inside my larder door, and the bin men wave again.</p>
+          </blockquote>
+          <figcaption class="lp-sign"><span class="lp-name">Rajesh Nair</span>, pharmacist, <span class="lp-town">Lower Hambling</span></figcaption>
+        </figure>
+
+        <figure class="lp-letter" data-lp-date="2026-03-28">
+          <h3 class="lp-head3">Paper, please, always</h3>
+          <p class="lp-date">Sample, received 28 March</p>
+          <blockquote class="lp-text">
+            <p>My grandson keeps telling me it’s all online now. It isn’t online on my kitchen table next to a cup of tea, is it? Keep the paper copy coming.</p>
+          </blockquote>
+          <figcaption class="lp-sign"><span class="lp-name">Edna Mwangi</span>, retired seamstress, <span class="lp-town">Stoke Fallow</span></figcaption>
+        </figure>
+
+        <figure class="lp-letter is-star" data-lp-date="2026-03-21" data-lp-star="true">
+          <h3 class="lp-head3">The lost tortoise came home</h3>
+          <p class="lp-star">
+            <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="m8 1 2.1 4.4 4.8.6-3.5 3.3.9 4.7L8 11.7 3.7 14l.9-4.7L1.1 6l4.8-.6Z"/></svg>
+            <span>Star letter</span>
+          </p>
+          <p class="lp-date">Sample, received 21 March</p>
+          <blockquote class="lp-text">
+            <p>Dear Pump, a day after your notice in the March issue, Gerald the tortoise was carried home by a boy from Mill Lane who had read it aloud to his grandad.</p>
+            <details class="lp-more">
+              <summary><span class="lp-open">Read the rest</span><span class="lp-less">Fold it back</span></summary>
+              <p>Gerald had walked a quarter of a mile, a personal best. Thank you for printing a lost tortoise between the planning notices and the fete. Nobody else would have.</p>
+            </details>
+          </blockquote>
+          <figcaption class="lp-sign"><span class="lp-name">Dorothy Pembury</span>, retired head teacher, <span class="lp-town">Ashcombe</span></figcaption>
+        </figure>
+
+        <figure class="lp-letter" data-lp-date="2026-03-14">
+          <h3 class="lp-head3">A timetable worth framing</h3>
+          <p class="lp-date">Sample, received 14 March</p>
+          <blockquote class="lp-text">
+            <p>Printing the 47 bus times beside the surgery hours was a small stroke of genius. I saw the nurse and caught the bus home in a single morning.</p>
+            <details class="lp-more">
+              <summary><span class="lp-open">Read the rest</span><span class="lp-less">Fold it back</span></summary>
+              <p>My late husband set the timetables for the old Pump years ago, so it was lovely to see them back. Please keep the bus on page two.</p>
+            </details>
+          </blockquote>
+          <figcaption class="lp-sign"><span class="lp-name">Winifred Achebe</span>, volunteer driver, <span class="lp-town">Stoke Fallow</span></figcaption>
+        </figure>
+
+        <figure class="lp-letter" data-lp-date="2026-03-07">
+          <h3 class="lp-head3">From the new people at number 9</h3>
+          <p class="lp-date">Sample, received 7 March</p>
+          <blockquote class="lp-text">
+            <p>We moved here in February knowing nobody. Your ‘Who to ask’ box told us who mends bikes, who has spare jam jars, and that the choir meets on Tuesdays.</p>
+            <details class="lp-more">
+              <summary><span class="lp-open">Read the rest</span><span class="lp-less">Fold it back</span></summary>
+              <p>So we went to choir. We can’t sing. They let us stay anyway, and now we bring the biscuits.</p>
+            </details>
+          </blockquote>
+          <figcaption class="lp-sign"><span class="lp-name">Priya Halloran</span>, garden designer, <span class="lp-town">Ashcombe</span></figcaption>
+        </figure>
+
+        <figure class="lp-letter" data-lp-date="2026-02-28">
+          <h3 class="lp-head3">A correction, kindly meant</h3>
+          <p class="lp-date">Sample, received 28 February</p>
+          <blockquote class="lp-text">
+            <p>Your February issue gave the quiz night as Friday. It was Saturday. Half the parish came anyway, because you ran the correction on the front the very next week.</p>
+          </blockquote>
+          <figcaption class="lp-sign"><span class="lp-name">Geoffrey Lusk</span>, landlord of the Wheatsheaf, <span class="lp-town">Lower Hambling</span></figcaption>
+        </figure>
+      </div>
+      <p class="lp-sr" aria-live="polite" data-lp-live></p>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const root = document.querySelector('.lp');
+  if (!root) return;
+  const list = root.querySelector('[data-lp-list]');
+  const live = root.querySelector('[data-lp-live]');
+  const radios = Array.from(root.querySelectorAll('input[name="lp-order"]'));
+  if (!list || !radios.length) return;
+  const letters = Array.from(list.querySelectorAll('.lp-letter'));
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  root.setAttribute('data-js', '');
+
+  const isStar = (el) => el.dataset.lpStar === 'true';
+  const order = (mode) => letters.slice().sort((a, b) => {
+    if (mode === 'star') {
+      const s = Number(isStar(b)) - Number(isStar(a));
+      if (s) return s;
+    }
+    return b.dataset.lpDate.localeCompare(a.dataset.lpDate);
+  });
+
+  const apply = (mode, announce) => {
+    order(mode).forEach((el) => list.append(el));
+    if (!reduce.matches) {
+      list.classList.remove('is-sorted');
+      void list.offsetWidth;
+      list.classList.add('is-sorted');
+    }
+    if (announce) {
+      live.textContent = mode === 'star'
+        ? 'Letters reordered: star letter first, then most recent.'
+        : 'Letters reordered: most recent first.';
+    }
+  };
+
+  radios.forEach((radio) => radio.addEventListener('change', () => {
+    if (radio.checked) apply(radio.value, true);
+  }));
+
+  const start = radios.find((r) => r.checked);
+  apply(start ? start.value : 'recent', false);
+  list.classList.remove('is-sorted');
+})();
+</script>
+</body>
+</html>

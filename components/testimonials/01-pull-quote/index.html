@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pull Quote testimonials for Fieldnote Press</title>
+<meta name="description" content="A magazine pull quote testimonial section for a fictional book design studio: one quote at a time, a red quote mark and a numbered index.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Bodoni:wght@400;500&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · testimonials · custom · component scope · signature: one quote set like a magazine pull quote under a single red Bodoni-style quote mark that drifts a little with each turn of the numbered index */
+/* Hallmark · pre-emit critique: P4 H5 E5 S4 R4 V4 · weakest: V, a cool white page with black text risks reading as a plain article; the red mark, the large Bodoni quote and the drawn progress hairline carry it */
+:root {
+  --pq-paper: oklch(98.4% 0.004 250);
+  --pq-ink: oklch(17% 0.012 260);
+  --pq-muted: oklch(44% 0.014 260);
+  --pq-rule: oklch(85% 0.008 260);
+  --pq-red: oklch(55% 0.21 27);
+  --pq-font-quote: "Libre Bodoni", "Bodoni 72", "Didot", Georgia, serif;
+  --pq-font-ui: "Public Sans", "Segoe UI", system-ui, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--pq-paper);
+  color: var(--pq-ink);
+  font-family: var(--pq-font-ui);
+  -webkit-font-smoothing: antialiased;
+}
+
+.pq {
+  padding: 80px 24px 96px;
+  background: var(--pq-paper);
+  color: var(--pq-ink);
+  font-family: var(--pq-font-ui);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.pq *, .pq *::before, .pq *::after { box-sizing: border-box; }
+.pq :where(h2) { margin: 0; text-wrap: balance; }
+.pq :where(p, blockquote, figure) { margin: 0; }
+.pq :where(button) { font: inherit; color: inherit; }
+.pq :focus-visible { outline: 2px solid var(--pq-ink); outline-offset: 3px; }
+
+.pq-wrap {
+  max-width: 1200px;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 40px 64px;
+  padding-top: 32px;
+  border-top: 1px solid var(--pq-ink);
+}
+
+.pq-head { display: grid; gap: 16px; align-content: start; }
+.pq-title {
+  max-width: 16ch;
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2.125rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+.pq-sample { max-width: 34ch; color: var(--pq-muted); font-size: 0.875rem; }
+
+/* The quote */
+.pq-carousel { position: relative; min-width: 0; container-type: inline-size; }
+.pq-mark {
+  display: block;
+  width: clamp(88px, 18cqi, 168px);
+  height: auto;
+  margin-bottom: 24px;
+  color: var(--pq-red);
+  transition: transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.pq-slides { display: grid; gap: 56px; }
+.pq-slide { display: grid; gap: 32px; align-content: start; min-width: 0; }
+.pq-quote p {
+  max-width: 24ch;
+  font-family: var(--pq-font-quote);
+  font-size: min(clamp(1.625rem, 1.05rem + 2.1vw, 2.875rem), 8.4cqi);
+  font-weight: 400;
+  line-height: 1.16;
+  letter-spacing: -0.012em;
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+.pq-cap { display: grid; gap: 2px; padding-top: 16px; border-top: 1px solid var(--pq-ink); width: min(100%, 320px); }
+.pq-name { font-size: 0.9375rem; font-weight: 700; }
+.pq-role { color: var(--pq-muted); font-size: 0.875rem; }
+
+/* Controls, only with scripting */
+.pq-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 16px 24px;
+  margin-top: 48px;
+}
+.pq:not([data-js]) .pq-controls { display: none; }
+.pq-index { min-width: 0; }
+.pq-nums { display: flex; gap: 4px; }
+.pq-num {
+  display: inline-grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  color: var(--pq-muted);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.pq-num:hover { color: var(--pq-ink); }
+.pq-num[aria-current="true"] { color: var(--pq-ink); font-weight: 700; }
+.pq-track { position: relative; height: 2px; margin-top: 4px; background: var(--pq-rule); overflow: hidden; }
+.pq-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--pq-ink);
+  transform-origin: left center;
+  transform: scaleX(0.2);
+  transition: transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.pq-step { display: flex; gap: 8px; }
+.pq-arrow {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--pq-ink);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+.pq-arrow svg { width: 20px; height: 20px; }
+.pq-arrow:hover { background: var(--pq-ink); color: var(--pq-paper); }
+.pq-arrow:active { transform: scale(0.96); }
+.pq-arrow:disabled, .pq-num:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* Scripted state: the slides share one cell and crossfade */
+.pq[data-js] .pq-slides { gap: 0; }
+.pq[data-js] .pq-slide {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transition: opacity 380ms ease;
+}
+.pq[data-js] .pq-slide.is-current { opacity: 1; transition: opacity 520ms ease 140ms; }
+
+.pq-sr {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+@media (max-width: 899px) {
+  .pq-wrap { grid-template-columns: minmax(0, 1fr); }
+  .pq-title { max-width: 22ch; }
+}
+@media (max-width: 559px) {
+  .pq { padding: 48px 16px 64px; }
+  .pq-wrap { gap: 32px; padding-top: 24px; }
+  .pq-controls { grid-template-columns: minmax(0, 1fr); margin-top: 40px; }
+  .pq-nums { justify-content: space-between; }
+  .pq-step { justify-content: space-between; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pq-mark, .pq-fill, .pq[data-js] .pq-slide, .pq[data-js] .pq-slide.is-current { transition: none; }
+  .pq-arrow:active { transform: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="pq" aria-labelledby="pq-title">
+    <div class="pq-wrap">
+      <header class="pq-head">
+        <h2 class="pq-title" id="pq-title">What authors said when the proofs came back</h2>
+        <p class="pq-sample">Sample quotes for a fictional brand.</p>
+      </header>
+
+      <div class="pq-carousel" id="pq-carousel" role="region" aria-roledescription="carousel" aria-label="Client quotes">
+        <svg class="pq-mark" viewBox="0 0 118 90" aria-hidden="true" focusable="false"><path fill="currentColor" d="M30 88C14 88 4 76 4 62 4 40 18 16 46 2l4 6C32 20 24 34 24 44c2-2 5-3 9-3 12 0 21 9 21 23s-10 24-24 24Zm62 0c-16 0-26-12-26-26 0-22 14-46 42-60l4 6C94 20 86 34 86 44c2-2 5-3 9-3 12 0 21 9 21 23s-10 24-24 24Z"/></svg>
+
+        <div class="pq-slides">
+          <figure class="pq-slide" id="pq-s1" role="group" aria-roledescription="slide" aria-label="1 of 5">
+            <blockquote class="pq-quote"><p>We sent a messy manuscript with forty-one footnotes. The proofs came back with every note hung in the margin, where you can read it without losing your place.</p></blockquote>
+            <figcaption class="pq-cap"><span class="pq-name">Ines Haverford</span><span class="pq-role">Author, Low Tide Books</span></figcaption>
+          </figure>
+          <figure class="pq-slide" id="pq-s2" role="group" aria-roledescription="slide" aria-label="2 of 5">
+            <blockquote class="pq-quote"><p>They talked me out of a second typeface on the first call. I was annoyed for a day. Then I saw the spreads.</p></blockquote>
+            <figcaption class="pq-cap"><span class="pq-name">Marcus Odede</span><span class="pq-role">Managing editor, Kestrel Quarterly</span></figcaption>
+          </figure>
+          <figure class="pq-slide" id="pq-s3" role="group" aria-roledescription="slide" aria-label="3 of 5">
+            <blockquote class="pq-quote"><p>Our cookbook kept splitting recipes across a page turn. They rebuilt the grid so each one opens flat on a single spread, and the printer sent back no corrections.</p></blockquote>
+            <figcaption class="pq-cap"><span class="pq-name">Priya Lindqvist</span><span class="pq-role">Publisher, Copper Pot Editions</span></figcaption>
+          </figure>
+          <figure class="pq-slide" id="pq-s4" role="group" aria-roledescription="slide" aria-label="4 of 5">
+            <blockquote class="pq-quote"><p>The index used to be the part of a book I dreaded. This time it’s the part I keep showing people.</p></blockquote>
+            <figcaption class="pq-cap"><span class="pq-name">Tomasz Reyes</span><span class="pq-role">Historian, Hollow Field Press</span></figcaption>
+          </figure>
+          <figure class="pq-slide" id="pq-s5" role="group" aria-roledescription="slide" aria-label="5 of 5">
+            <blockquote class="pq-quote"><p>I asked for something quiet for a first collection of poems. The cover is mostly white with one red line, and my mother cried when she held it.</p></blockquote>
+            <figcaption class="pq-cap"><span class="pq-name">Adaeze Morrow</span><span class="pq-role">Poet, Pell Lane Press</span></figcaption>
+          </figure>
+        </div>
+
+        <div class="pq-controls">
+          <div class="pq-index">
+            <div class="pq-nums" role="group" aria-label="Choose a quote">
+              <button class="pq-num" type="button" aria-controls="pq-s1" aria-label="Quote 1">01</button>
+              <button class="pq-num" type="button" aria-controls="pq-s2" aria-label="Quote 2">02</button>
+              <button class="pq-num" type="button" aria-controls="pq-s3" aria-label="Quote 3">03</button>
+              <button class="pq-num" type="button" aria-controls="pq-s4" aria-label="Quote 4">04</button>
+              <button class="pq-num" type="button" aria-controls="pq-s5" aria-label="Quote 5">05</button>
+            </div>
+            <div class="pq-track" aria-hidden="true"><span class="pq-fill"></span></div>
+          </div>
+          <div class="pq-step">
+            <button class="pq-arrow" type="button" data-pq-step="-1" aria-label="Previous quote">
+              <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M16 10H4m5-5-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button class="pq-arrow" type="button" data-pq-step="1" aria-label="Next quote">
+              <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h12m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+        <p class="pq-sr" aria-live="polite" data-pq-live></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const root = document.querySelector('.pq');
+  if (!root) return;
+  const carousel = root.querySelector('.pq-carousel');
+  const slides = Array.from(root.querySelectorAll('.pq-slide'));
+  const nums = Array.from(root.querySelectorAll('.pq-num'));
+  const mark = root.querySelector('.pq-mark');
+  const fill = root.querySelector('.pq-fill');
+  const live = root.querySelector('[data-pq-live]');
+  if (!slides.length) return;
+
+  // Small sideways drift for the quote mark, one value per quote, in px.
+  const DRIFT = [0, 14, -6, 22, 6];
+  let current = 0;
+
+  root.setAttribute('data-js', '');
+
+  const show = (index, announce) => {
+    const total = slides.length;
+    current = (index + total) % total;
+    slides.forEach((slide, i) => {
+      const on = i === current;
+      slide.classList.toggle('is-current', on);
+      slide.inert = !on;
+      slide.setAttribute('aria-hidden', on ? 'false' : 'true');
+    });
+    nums.forEach((btn, i) => {
+      if (i === current) btn.setAttribute('aria-current', 'true');
+      else btn.removeAttribute('aria-current');
+    });
+    const drift = DRIFT[current % DRIFT.length];
+    mark.style.transform = 'translateX(' + drift + 'px) rotate(' + (drift / 10).toFixed(1) + 'deg)';
+    fill.style.transform = 'scaleX(' + ((current + 1) / total) + ')';
+    if (announce) {
+      const name = slides[current].querySelector('.pq-name');
+      live.textContent = 'Quote ' + (current + 1) + ' of ' + total + (name ? ', ' + name.textContent : '');
+    }
+  };
+
+  nums.forEach((btn, i) => btn.addEventListener('click', () => show(i, true)));
+  root.querySelectorAll('[data-pq-step]').forEach((btn) => {
+    btn.addEventListener('click', () => show(current + Number(btn.dataset.pqStep), true));
+  });
+
+  carousel.addEventListener('keydown', (e) => {
+    let next = null;
+    if (e.key === 'ArrowRight') next = current + 1;
+    else if (e.key === 'ArrowLeft') next = current - 1;
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = slides.length - 1;
+    if (next === null) return;
+    e.preventDefault();
+    const onNumber = nums.includes(document.activeElement);
+    show(next, true);
+    if (onNumber) nums[current].focus();
+  });
+
+  show(0, false);
+})();
+</script>
+</body>
+</html>

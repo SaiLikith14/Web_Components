@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Velvet Membership pricing for The Hollis Club</title>
+<meta name="description" content="Two members' cards engraved in gold foil rest on burgundy velvet; choosing one shows its fees and a short invitation request form.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · pricing · custom · component scope · signature: two engraved members' cards resting on crushed burgundy velvet, each tilting toward your hand as if lifted off the cloth */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V5 · weakest: E, luxury can turn into a costume; the copy stays plain, the fees are honest arithmetic and the gold is held to the cards */
+/* Hallmark · waive 2b · single-hue ramp at hue 82 between two tokens, --vm-gold-1 and --vm-gold-3, on the lacquer card where 40 and 41 pass · the Hollis Club cards are engraved in gold foil, and flat gold would read as printed ink instead of foil */
+:root {
+  --vm-velvet: oklch(29% 0.1 16);
+  --vm-velvet-deep: oklch(21% 0.08 16);
+  --vm-sheen: oklch(40% 0.12 16 / 0.55);
+  --vm-shade: oklch(14% 0.06 16 / 0.6);
+  --vm-fibre: oklch(36% 0.1 16 / 0.35);
+  --vm-shadow: oklch(10% 0.05 16 / 0.7);
+  --vm-ivory: oklch(95% 0.02 85);
+  --vm-ivory-soft: oklch(84% 0.03 70);
+  --vm-gold-1: oklch(88% 0.08 82);
+  --vm-gold-2: oklch(75% 0.11 82);
+  --vm-gold-3: oklch(63% 0.1 82);
+  --vm-lacquer: oklch(18% 0.045 16);
+  --vm-garnet-ink: oklch(24% 0.08 16);
+  --vm-glint: oklch(98% 0.02 88 / 0.22);
+  --vm-error: oklch(84% 0.09 40);
+  --vm-font-display: "Gilda Display", "Didot", Georgia, serif;
+  --vm-font-text: "Lato", "Segoe UI", system-ui, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--vm-velvet-deep);
+  color: var(--vm-ivory);
+  font-family: var(--vm-font-text);
+  -webkit-font-smoothing: antialiased;
+}
+main { flex: 1; display: flex; flex-direction: column; }
+
+/* Velvet: crushed bands of sheen and shade over a fine fibre */
+.vm {
+  flex: 1;
+  padding: 48px 16px 64px;
+  color: var(--vm-ivory);
+  font-family: var(--vm-font-text);
+  font-size: 1rem;
+  line-height: 1.55;
+  background-color: var(--vm-velvet);
+  background-image:
+    repeating-linear-gradient(90deg, var(--vm-fibre) 0 1px, transparent 1px 3px),
+    linear-gradient(160deg, var(--vm-shade) 0%, transparent 22%, var(--vm-sheen) 38%, transparent 52%, var(--vm-shade) 70%, transparent 84%, var(--vm-sheen) 100%),
+    linear-gradient(20deg, transparent 30%, var(--vm-shade) 60%, transparent 90%);
+}
+.vm *, .vm *::before, .vm *::after { box-sizing: border-box; }
+.vm :where(h2, h3, p, dl, dd) { margin: 0; }
+.vm :where(a) { color: inherit; }
+.vm :focus-visible { outline: 2px solid var(--vm-gold-1); outline-offset: 4px; }
+
+.vm-wrap {
+  max-width: 1200px;
+  margin-inline: auto;
+  display: grid;
+  gap: 40px;
+}
+
+/* Intro */
+.vm-intro { display: grid; gap: 16px; align-content: start; max-width: 34rem; }
+.vm-intro { container-type: inline-size; }
+.vm-intro h2 {
+  font-family: var(--vm-font-display);
+  font-weight: 400;
+  font-size: min(clamp(2.5rem, 1.7rem + 3.2vw, 4.5rem), 16.5cqi);
+  line-height: 1.02;
+  overflow-wrap: break-word;
+  min-width: 0;
+  text-wrap: balance;
+}
+.vm-lede { font-size: 1.125rem; color: var(--vm-ivory-soft); }
+.vm-sample { font-size: 0.9375rem; color: var(--vm-ivory-soft); }
+
+/* The two cards */
+.vm-choose { display: grid; gap: 48px; border: 0; margin: 0; padding: 0; min-width: 0; }
+.vm-option { position: relative; display: grid; gap: 20px; justify-items: start; min-width: 0; }
+.vm-radio { position: absolute; top: 24px; left: 24px; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+
+.vm-card {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  perspective: 900px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.vm-overseas .vm-card { max-width: 380px; }
+.vm-face {
+  --vm-rx: 0deg;
+  --vm-ry: 0deg;
+  --vm-lift: 0px;
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  aspect-ratio: 1.586;
+  padding: 20px 24px;
+  border-radius: 16px;
+  overflow: hidden;
+  transform: rotate(var(--vm-rest, 0deg)) translateY(var(--vm-lift)) rotateX(var(--vm-rx)) rotateY(var(--vm-ry));
+  transition: transform 420ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  box-shadow: 0 24px 40px -16px var(--vm-shadow), 0 2px 4px var(--vm-shadow);
+}
+.vm-resident .vm-face {
+  --vm-rest: -2deg;
+  background: var(--vm-lacquer);
+  border: 1px solid var(--vm-gold-3);
+}
+.vm-overseas .vm-face {
+  --vm-rest: 2deg;
+  background: linear-gradient(115deg, var(--vm-gold-1), var(--vm-gold-2) 45%, var(--vm-gold-1) 70%, var(--vm-gold-2));
+  color: var(--vm-garnet-ink);
+}
+.vm-face.is-tilting { transition: transform 80ms linear; }
+.vm-face::after {
+  content: "";
+  position: absolute;
+  inset: -40% -60%;
+  background: linear-gradient(105deg, transparent 42%, var(--vm-glint) 50%, transparent 58%);
+  opacity: 0;
+  transform: translateX(var(--vm-glide, 0%));
+  transition: opacity 300ms ease;
+  pointer-events: none;
+}
+.vm-card:hover .vm-face::after, .vm-radio:focus-visible + .vm-card .vm-face::after { opacity: 1; }
+
+/* Engraving: gold foil on the lacquer card, a single-hue ramp */
+.vm-foil {
+  background: linear-gradient(100deg, var(--vm-gold-1), var(--vm-gold-3));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.vm-overseas .vm-foil { background: none; color: var(--vm-garnet-ink); }
+.vm-face-top { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
+.vm-club { font-family: var(--vm-font-display); font-size: 1.25rem; line-height: 1.2; }
+.vm-mono { width: 40px; height: 40px; flex: none; color: var(--vm-gold-2); }
+.vm-overseas .vm-mono { color: var(--vm-garnet-ink); }
+.vm-kind {
+  align-self: end;
+  font-family: var(--vm-font-display);
+  font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+  line-height: 1.05;
+}
+.vm-face-foot { display: flex; justify-content: space-between; gap: 12px; padding-top: 8px; font-size: 0.8125rem; }
+.vm-resident .vm-face-foot { color: var(--vm-gold-1); }
+.vm-face-rule { position: absolute; left: 24px; right: 24px; bottom: 44px; height: 1px; background: currentColor; opacity: 0.4; }
+.vm-resident .vm-face-rule { background: var(--vm-gold-3); opacity: 1; }
+
+/* Selected and focused states */
+.vm-radio:checked + .vm-card .vm-face { --vm-lift: -8px; }
+.vm-radio:checked + .vm-card .vm-face { box-shadow: 0 0 0 2px var(--vm-gold-1), 0 32px 48px -16px var(--vm-shadow); }
+.vm-radio:focus-visible + .vm-card .vm-face { --vm-rx: 3deg; --vm-ry: -4deg; outline: 2px solid var(--vm-gold-1); outline-offset: 6px; }
+.vm-radio:disabled + .vm-card { cursor: not-allowed; opacity: 0.6; }
+
+/* Fees under each card, on the velvet */
+.vm-fees { display: grid; gap: 4px; width: 100%; max-width: 420px; font-variant-numeric: tabular-nums lining-nums; }
+.vm-fees div { display: flex; justify-content: space-between; gap: 16px; padding: 4px 0; border-bottom: 1px solid var(--vm-fibre); }
+.vm-fees dt { color: var(--vm-ivory-soft); }
+.vm-fees dd { font-weight: 700; }
+.vm-fees .vm-first dd { font-family: var(--vm-font-display); font-weight: 400; font-size: 1.375rem; line-height: 1.2; }
+.vm-who { max-width: 420px; color: var(--vm-ivory-soft); font-size: 0.9375rem; min-height: 3.1em; }
+.vm-pick { display: none; font-weight: 700; color: var(--vm-gold-1); }
+.vm[data-js] .vm-pick { display: block; }
+
+/* Invitation request */
+.vm-request {
+  display: grid;
+  gap: 16px;
+  padding: 24px;
+  border: 1px solid var(--vm-gold-3);
+  border-radius: 4px;
+  background: var(--vm-velvet-deep);
+}
+.vm[data-js]:not([data-chosen]) .vm-request { display: none; }
+.vm-request.is-in { animation: vm-in 520ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+@keyframes vm-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.vm-request h3 { font-family: var(--vm-font-display); font-weight: 400; font-size: 1.75rem; line-height: 1.15; }
+.vm-request-for { color: var(--vm-ivory-soft); }
+.vm-fields { display: grid; gap: 16px; }
+.vm-field { display: grid; gap: 4px; min-width: 0; }
+.vm-field label { font-weight: 700; font-size: 0.9375rem; }
+.vm-field input {
+  min-height: 48px;
+  padding: 0 12px;
+  border: 1px solid var(--vm-ivory-soft);
+  border-radius: 4px;
+  background: var(--vm-lacquer);
+  color: var(--vm-ivory);
+  font: 400 1rem/1.3 var(--vm-font-text);
+}
+.vm-field input:focus-visible { outline-offset: 2px; border-color: var(--vm-gold-1); }
+.vm-field input[aria-invalid="true"] { border-color: var(--vm-error); }
+.vm-err { min-height: 1.4em; font-size: 0.875rem; color: var(--vm-error); }
+.vm-send {
+  justify-self: start;
+  min-height: 48px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--vm-gold-2);
+  color: var(--vm-garnet-ink);
+  font: 700 1rem/1.2 var(--vm-font-text);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.vm-send:hover { background: var(--vm-gold-1); }
+.vm-send:active { transform: translateY(1px); }
+.vm-send:disabled { opacity: 0.5; cursor: not-allowed; }
+.vm-done { color: var(--vm-gold-1); font-weight: 700; }
+.vm-done:empty { display: none; }
+
+.vm-sr {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+@media (min-width: 768px) {
+  .vm { padding: 64px 24px 80px; }
+  .vm-choose { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+  .vm-overseas { padding-top: 48px; }
+  .vm-fields { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; align-items: start; }
+  .vm-send { margin-top: 28px; }
+}
+
+@media (min-width: 1100px) {
+  .vm-wrap { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: 64px; row-gap: 40px; }
+  .vm-intro { grid-row: 1 / span 2; align-self: start; position: sticky; top: 48px; }
+  .vm-choose, .vm-request { grid-column: 2; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vm-face, .vm-face.is-tilting { transition: none; }
+  .vm-face { transform: rotate(var(--vm-rest, 0deg)); }
+  .vm-face::after { display: none; }
+  .vm-request.is-in { animation: none; }
+  .vm-send:active { transform: none; }
+}
+</style>
+</head>
+<body>
+<main>
+<section class="vm" aria-labelledby="vm-title">
+  <div class="vm-wrap">
+    <div class="vm-intro">
+      <h2 id="vm-title">Membership of The Hollis Club</h2>
+      <p class="vm-lede">Two ways to belong. Both open every room, the library and the roof garden, and both begin with an invitation.</p>
+      <p class="vm-sample">Sample fees in US dollars.</p>
+    </div>
+
+    <div class="vm-choose" role="radiogroup" aria-labelledby="vm-choose-label">
+      <span class="vm-sr" id="vm-choose-label">Choose a membership</span>
+
+      <div class="vm-option vm-resident">
+        <input class="vm-radio" type="radio" name="vm-plan" id="vm-p-resident" value="resident" aria-describedby="vm-fees-resident vm-who-resident">
+        <label class="vm-card" for="vm-p-resident">
+          <span class="vm-face" aria-hidden="true">
+            <span class="vm-face-top">
+              <span class="vm-club vm-foil">The Hollis Club</span>
+              <svg class="vm-mono" viewBox="0 0 40 40" focusable="false"><path d="M12 8v24M28 8v24M12 20h16M20 4c8 0 15 7 15 16s-7 16-15 16S5 29 5 20 12 4 20 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+            </span>
+            <span class="vm-kind vm-foil">Resident</span>
+            <span class="vm-face-rule"></span>
+            <span class="vm-face-foot"><span>Member since</span><span>No. 0000</span></span>
+          </span>
+          <span class="vm-sr">Resident membership</span>
+        </label>
+        <dl class="vm-fees" id="vm-fees-resident" data-vm-fees="resident">
+          <div><dt>Yearly fee</dt><dd data-vm-yearly>$2,400</dd></div>
+          <div><dt>Joining fee, once</dt><dd data-vm-joining>$1,200</dd></div>
+          <div class="vm-first"><dt>First year in all</dt><dd data-vm-first>$3,600</dd></div>
+        </dl>
+        <p class="vm-who" id="vm-who-resident">For members who live or work within 50 miles of the club. <span data-vm-month>About $200 a month after the first year.</span></p>
+      </div>
+
+      <div class="vm-option vm-overseas">
+        <input class="vm-radio" type="radio" name="vm-plan" id="vm-p-overseas" value="overseas" aria-describedby="vm-fees-overseas vm-who-overseas">
+        <label class="vm-card" for="vm-p-overseas">
+          <span class="vm-face" aria-hidden="true">
+            <span class="vm-face-top">
+              <span class="vm-club vm-foil">The Hollis Club</span>
+              <svg class="vm-mono" viewBox="0 0 40 40" focusable="false"><path d="M12 8v24M28 8v24M12 20h16M20 4c8 0 15 7 15 16s-7 16-15 16S5 29 5 20 12 4 20 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+            </span>
+            <span class="vm-kind vm-foil">Overseas</span>
+            <span class="vm-face-rule"></span>
+            <span class="vm-face-foot"><span>Member since</span><span>No. 0000</span></span>
+          </span>
+          <span class="vm-sr">Overseas membership</span>
+        </label>
+        <dl class="vm-fees" id="vm-fees-overseas" data-vm-fees="overseas">
+          <div><dt>Yearly fee</dt><dd data-vm-yearly>$1,100</dd></div>
+          <div><dt>Joining fee, once</dt><dd data-vm-joining>$600</dd></div>
+          <div class="vm-first"><dt>First year in all</dt><dd data-vm-first>$1,700</dd></div>
+        </dl>
+        <p class="vm-who" id="vm-who-overseas">Recommended if you live more than 50 miles away. <span data-vm-month>About $91.67 a month after the first year.</span></p>
+      </div>
+    </div>
+
+    <form class="vm-request" data-vm-form novalidate aria-labelledby="vm-req-title">
+      <h3 id="vm-req-title">Request an invitation</h3>
+      <p class="vm-request-for" data-vm-for>Tell us who you are, and the membership secretary will write to you.</p>
+      <div class="vm-fields">
+        <div class="vm-field">
+          <label for="vm-name">Your name</label>
+          <input id="vm-name" name="name" type="text" autocomplete="name" aria-describedby="vm-name-err">
+          <span class="vm-err" id="vm-name-err"></span>
+        </div>
+        <div class="vm-field">
+          <label for="vm-email">Email</label>
+          <input id="vm-email" name="email" type="email" autocomplete="email" aria-describedby="vm-email-err">
+          <span class="vm-err" id="vm-email-err"></span>
+        </div>
+        <button class="vm-send" type="submit">Request an invitation</button>
+      </div>
+      <p class="vm-done" role="status" data-vm-done></p>
+    </form>
+
+    <p class="vm-sr" role="status" aria-live="polite" data-vm-live></p>
+  </div>
+</section>
+</main>
+
+<script>
+(() => {
+  const root = document.querySelector('.vm');
+  if (!root) return;
+  root.setAttribute('data-js', '');
+
+  // Sample fees in US dollars.
+  const PLANS = {
+    resident: { name: 'Resident', yearly: 2400, joining: 1200 },
+    overseas: { name: 'Overseas', yearly: 1100, joining: 600 },
+  };
+  const TILT_MAX = 6;
+
+  const cents = (n) => Math.round(n * 100) / 100;
+  const fees = (id) => {
+    const p = PLANS[id];
+    return { yearly: p.yearly, joining: p.joining, first: p.yearly + p.joining, monthly: cents(p.yearly / 12) };
+  };
+  const fmt = {};
+  const money = (n) => {
+    const whole = Math.abs(n - Math.round(n)) < 0.005;
+    const key = whole ? 'w' : 'c';
+    if (!fmt[key]) {
+      fmt[key] = new Intl.NumberFormat('en-US', {
+        style: 'currency', currency: 'USD',
+        minimumFractionDigits: whole ? 0 : 2, maximumFractionDigits: whole ? 0 : 2,
+      });
+    }
+    return fmt[key].format(whole ? Math.round(n) : n);
+  };
+  // Tilt toward the pointer: offsets from the centre, each in -1..1, capped at TILT_MAX degrees.
+  const tiltFor = (dx, dy) => {
+    const c = (v) => Math.max(-1, Math.min(1, v));
+    return { rx: cents(-c(dy) * TILT_MAX), ry: cents(c(dx) * TILT_MAX) };
+  };
+
+  // Fill every figure from the data.
+  Object.keys(PLANS).forEach((id) => {
+    const f = fees(id);
+    const box = root.querySelector('[data-vm-fees="' + id + '"]');
+    box.querySelector('[data-vm-yearly]').textContent = money(f.yearly);
+    box.querySelector('[data-vm-joining]').textContent = money(f.joining);
+    box.querySelector('[data-vm-first]').textContent = money(f.first);
+    root.querySelector('#vm-who-' + id + ' [data-vm-month]').textContent =
+      'About ' + money(f.monthly) + ' a month after the first year.';
+  });
+
+  const live = root.querySelector('[data-vm-live]');
+  let liveTimer = 0;
+  const announce = (text) => {
+    window.clearTimeout(liveTimer);
+    liveTimer = window.setTimeout(() => { live.textContent = text; }, 300);
+  };
+
+  const form = root.querySelector('[data-vm-form]');
+  const forLine = root.querySelector('[data-vm-for]');
+  const done = root.querySelector('[data-vm-done]');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  // Selection reveals the request form for that membership.
+  root.querySelectorAll('.vm-radio').forEach((radio) => {
+    radio.addEventListener('change', () => {
+      if (!radio.checked) return;
+      const id = radio.value;
+      const f = fees(id);
+      const first = !root.hasAttribute('data-chosen');
+      root.setAttribute('data-chosen', id);
+      forLine.textContent = 'For ' + PLANS[id].name + ' membership: ' + money(f.first) + ' in the first year, then ' + money(f.yearly) + ' a year.';
+      done.textContent = '';
+      if (first && !reduce.matches) {
+        form.classList.remove('is-in');
+        void form.offsetWidth;
+        form.classList.add('is-in');
+      }
+      announce(PLANS[id].name + ' membership selected. First year ' + money(f.first) + ', then ' + money(f.yearly) + ' a year. The invitation form follows the cards.');
+    });
+  });
+
+  // Pointer tilt, transform only. Touch and pen tilt while pressed.
+  root.querySelectorAll('.vm-card').forEach((card) => {
+    const face = card.querySelector('.vm-face');
+    const move = (e) => {
+      if (reduce.matches) return;
+      const r = card.getBoundingClientRect();
+      const t = tiltFor((e.clientX - (r.left + r.width / 2)) / (r.width / 2), (e.clientY - (r.top + r.height / 2)) / (r.height / 2));
+      face.classList.add('is-tilting');
+      face.style.setProperty('--vm-rx', t.rx + 'deg');
+      face.style.setProperty('--vm-ry', t.ry + 'deg');
+      face.style.setProperty('--vm-glide', Math.round(t.ry * 4) + '%');
+    };
+    const reset = () => {
+      face.classList.remove('is-tilting');
+      face.style.removeProperty('--vm-rx');
+      face.style.removeProperty('--vm-ry');
+      face.style.removeProperty('--vm-glide');
+    };
+    card.addEventListener('pointermove', move);
+    card.addEventListener('pointerleave', reset);
+    card.addEventListener('pointercancel', reset);
+    card.addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse') reset(); });
+  });
+
+  // Request form: validates, then says plainly that nothing was sent.
+  const nameIn = form.querySelector('#vm-name');
+  const emailIn = form.querySelector('#vm-email');
+  const setErr = (input, msg) => {
+    const el = form.querySelector('#' + input.id + '-err');
+    el.textContent = msg;
+    if (msg) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
+  };
+  const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = nameIn.value.trim();
+    const email = emailIn.value.trim();
+    setErr(nameIn, name ? '' : 'Please add your name.');
+    setErr(emailIn, EMAIL.test(email) ? '' : 'Please add an email like name@example.com.');
+    if (!name) { nameIn.focus(); done.textContent = ''; return; }
+    if (!EMAIL.test(email)) { emailIn.focus(); done.textContent = ''; return; }
+    const id = root.getAttribute('data-chosen');
+    const plan = id ? PLANS[id].name + ' membership' : 'membership';
+    done.textContent = 'Demo: nothing was sent. A real request for ' + plan + ' would go to the membership secretary, who writes to ' + email + '.';
+  });
+  [nameIn, emailIn].forEach((input) => {
+    input.addEventListener('input', () => { if (input.getAttribute('aria-invalid')) setErr(input, ''); });
+  });
+})();
+</script>
+</body>
+</html>

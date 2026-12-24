@@ -1,0 +1,113 @@
+=== meta
+{ dir: 'feature-sections/04-photo-hotspots', p: 'hs', title: 'Photo Hotspots', brand: 'Oblong', style: 'Product photo with hotspots', diff: 'medium', genre: 'modern-minimal',
+  summary: 'One photo of a backpack with four points on it. Press one and the camera moves in.',
+  interaction: 'Press a point on the bag or a line in the list. The photo zooms to that part and the text follows.',
+  fonts: ['Geologica:wght@300;500;800'],
+  sig: 'the photo itself moves in on the part you ask about',
+  crit: 'P5 H5 E5 S5 R4 V5 · weakest: R, hotspots alone are hard to find by touch; the same four names are a list beside the photo',
+  doc: {
+    what: 'Build a feature section for the Oblong, a fictional leather backpack. One strong product photo carries four points. Choosing a point moves the photo in on that part of the bag and explains it. It should feel like picking the bag up and turning it in your hands.',
+    comp: 'A hard split. The left half is black and holds the headline at the top, the explanation in the middle and the four parts as a list at the bottom. The right half is the photo, edge to edge. On phones the photo comes after the headline in a square frame, followed by the list and the explanation.',
+    art: 'Black and the lime yellow of the photo background, nothing else. Geologica at 800 for the headline, 300 for the large explanation, 500 for the list. The points are 44px lime discs with a black plus. The chosen point turns into a ring. No shadows, borders or cards.',
+    inter: 'Choosing a part scales the photo to 1.5 and slides it so that part comes near the centre, in 700ms with a strong ease-out. The points stay the same size. The explanation changes. Pressing the chosen part again, or "Whole bag", moves back out. Escape also moves back out.',
+    acc: 'Points and list lines are buttons with the same names, and both show the pressed state. The points are kept out of the tab order, since the list does the same job. The explanation is a polite live region. Reduced motion jumps straight to the new view. With scripting off, all four explanations are listed.',
+    content: 'Headline: "Four things, done properly." Parts: "Handle", "Clasp", "Straps", "Base", each with one sentence about what it is made of and why. The bag and the brand are fictional. Point positions are written as percentages of the photo.',
+    accept: ['Each point sits on the part it names at every screen size.', 'The photo never shows an empty edge while zoomed.', 'The list and the points always agree.', 'Escape returns to the whole bag.', 'A new photo only needs four new positions.'] } }
+=== css
+:root {
+  --hs-bg: oklch(16% 0.01 110);
+  --hs-ink: oklch(92% 0.17 112);
+  --hs-line: oklch(42% 0.03 110);
+  --hs-focus: var(--hs-ink);
+  --hs-font: "Geologica", "Segoe UI", system-ui, sans-serif;
+}
+
+.hs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.hs-text { display: grid; grid-template-rows: auto 1fr auto; gap: 32px; padding: 48px 48px 36px max(48px, calc((100vi - 1560px) / 2)); }
+.hs-title { max-width: 9ch; font-size: clamp(2.75rem, 0.6rem + 4.3vw, 5.75rem); font-weight: 800; line-height: 0.96; letter-spacing: -0.055em; overflow-wrap: break-word; }
+.hs-say { align-self: center; max-width: 25ch; min-height: 6.6em; font-size: clamp(1.375rem, 1rem + 1vw, 1.875rem); font-weight: 300; line-height: 1.32; }
+.hs-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; list-style: none; }
+.hs-list li { border-top: 1px solid var(--hs-line); }
+.hs-part { width: 100%; min-height: 56px; padding: 0; border: 0; background: transparent; color: inherit; font: 500 1.25rem/1 var(--hs-font); letter-spacing: -0.02em; text-align: left; cursor: pointer; }
+.hs-part:hover { text-decoration: underline; text-underline-offset: 6px; }
+.hs-part[aria-pressed="true"] { font-weight: 800; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 8px; }
+
+.hs-view { position: relative; min-height: 420px; overflow: clip; container-type: size; background: var(--hs-ink); }
+/* Always as large as the photo needs to be to cover the frame, so points can be placed in % of the photo. */
+.hs-photo { position: absolute; left: 50%; top: 50%; width: max(100cqw, 66.67cqh); aspect-ratio: 2 / 3; transform: translate(-50%, -50%); }
+.hs-move { position: absolute; inset: 0; transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+.hs-move img { width: 100%; height: 100%; object-fit: cover; }
+.hs-dot { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); display: grid; place-items: center; width: 44px; height: 44px; translate: -50% -50%; padding: 0; border: 3px solid var(--hs-bg); border-radius: 50%; background: var(--hs-ink); color: var(--hs-bg); cursor: pointer; transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+.hs-dot:active { translate: -50% -50% !important; }
+.hs-dot svg { width: 20px; height: 20px; }
+.hs-dot:hover { background: var(--hs-bg); color: var(--hs-ink); }
+.hs-dot[aria-pressed="true"] { border-color: var(--hs-ink); background: transparent; }
+.hs-dot[aria-pressed="true"] svg { opacity: 0; }
+.hs-out { position: absolute; left: 24px; bottom: 24px; min-height: 48px; padding: 0 20px; border: 0; background: var(--hs-bg); color: var(--hs-ink); font: 500 1rem/1 var(--hs-font); white-space: nowrap; cursor: pointer; }
+.hs-out:hover { text-decoration: underline; text-underline-offset: 4px; }
+.hs-by { position: absolute; right: 0; bottom: 0; padding: 4px 12px; background: var(--hs-bg); font-size: 0.8125rem; }
+.hs-by a { color: inherit; }
+.hs-view :focus-visible { outline-color: var(--hs-bg); }
+.hs:not([data-js]) :is(.hs-dot, .hs-out) { display: none; }
+
+@media (max-width: 899px) {
+  .hs { grid-template-columns: minmax(0, 1fr); }
+  .hs-text { display: contents; }
+  .hs-title { order: 1; padding: 36px 20px 24px; font-size: clamp(2.75rem, 13vw, 5rem); }
+  .hs-view { order: 2; min-height: 0; aspect-ratio: 1; }
+  .hs-list { order: 3; padding: 12px 20px 0; }
+  .hs-list li:nth-child(-n + 2) { border-top: 0; }
+  .hs-say { order: 4; max-width: none; min-height: 7em; padding: 16px 20px 28px; font-size: 1.25rem; }
+}
+@media (prefers-reduced-motion: reduce) { .hs-move, .hs-dot { transition: none; } }
+=== html
+<section class="hs" aria-labelledby="hs-title">
+  <div class="hs-text">
+    <h2 class="hs-title" id="hs-title">Four things, done properly.</h2>
+    <p class="hs-say" aria-live="polite" data-say>The Oblong is one bag for work and weekends. Press a part to look closer.</p>
+    <ul class="hs-list">
+      <li><button class="hs-part" type="button" data-part="0" aria-pressed="false">Handle</button></li>
+      <li><button class="hs-part" type="button" data-part="1" aria-pressed="false">Clasp</button></li>
+      <li><button class="hs-part" type="button" data-part="2" aria-pressed="false">Straps</button></li>
+      <li><button class="hs-part" type="button" data-part="3" aria-pressed="false">Base</button></li>
+    </ul>
+  </div>
+  <div class="hs-view">
+    <div class="hs-photo"><div class="hs-move" data-move>
+      {{img:f04-backpack:0:1600}}
+      <button class="hs-dot" type="button" tabindex="-1" aria-label="Handle" aria-pressed="false" data-part="0" style="--x:50;--y:28"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></button>
+      <button class="hs-dot" type="button" tabindex="-1" aria-label="Clasp" aria-pressed="false" data-part="1" style="--x:55.5;--y:48"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></button>
+      <button class="hs-dot" type="button" tabindex="-1" aria-label="Straps" aria-pressed="false" data-part="2" style="--x:26.5;--y:57"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></button>
+      <button class="hs-dot" type="button" tabindex="-1" aria-label="Base" aria-pressed="false" data-part="3" style="--x:42;--y:68"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></button>
+    </div></div>
+    <button class="hs-out" type="button" data-out hidden>Whole bag</button>
+    <p class="hs-by">{{credit:f04-backpack}}</p>
+  </div>
+</section>
+=== js
+// One line for each part, in the order of the points.
+const SAY = [
+  'The handle is one folded strip, stitched through to the back panel, so a full bag hangs straight.',
+  'The braid is leather over a magnet. It closes by itself and opens with one thumb.',
+  'The straps unclip at the bottom. Swap them over and it carries on one shoulder.',
+  'The base is a double layer with rounded corners, because corners wear out first.',
+];
+const HINT = $('[data-say]').textContent, ZOOM = 1.5;
+const dots = $$('.hs-dot'), move = $('[data-move]'), out = $('[data-out]');
+let on = -1;
+
+function look(i) {
+  on = i === on ? -1 : i;
+  $$('[data-part]').forEach((b) => b.setAttribute('aria-pressed', Number(b.dataset.part) === on));
+  out.hidden = on < 0;
+  $('[data-say]').textContent = on < 0 ? HINT : SAY[on];
+  const at = on < 0 ? null : ['--x', '--y'].map((n) => Number(dots[on].style.getPropertyValue(n)));
+  // Slide towards the middle, but never so far that an edge of the photo shows.
+  const slide = (n) => Math.max(-16, Math.min(16, (50 - n) * 0.7));
+  move.style.transform = at ? `scale(${ZOOM}) translate(${slide(at[0])}%, ${slide(at[1])}%)` : '';
+  dots.forEach((d) => { d.style.transform = at ? `scale(${1 / ZOOM})` : ''; });
+}
+$$('[data-part]').forEach((b) => b.addEventListener('click', () => look(Number(b.dataset.part))));
+const back = () => { if (on < 0) return; const from = $(`.hs-part[data-part="${on}"]`); look(on); from.focus({ preventScroll: true }); };
+out.addEventListener('click', back);
+root.addEventListener('keydown', (e) => { if (e.key === 'Escape') back(); });

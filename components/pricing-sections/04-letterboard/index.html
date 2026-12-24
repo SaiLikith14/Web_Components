@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Letterboard pricing section for Common Room</title>
+<meta name="description" content="Coworking passes spelled out in white plastic letters on a grooved felt letterboard; pick a row to see what the pass includes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · pricing · custom · component scope · signature: a brass-framed felt letterboard where each pass is a row of plastic letters that lift off the felt when you pick it */
+/* Hallmark · pre-emit critique: P4 H4 E5 S5 R4 V5 · weakest: R, a board of four rows could read as a plain list; the pointer peg, the lifted letters and the side panel with computed per-day figures make the choice feel physical */
+:root {
+  --lb-wall: oklch(95.5% 0.012 85);
+  --lb-wall-deep: oklch(91% 0.016 82);
+  --lb-ink: oklch(24% 0.012 60);
+  --lb-muted: oklch(44% 0.014 60);
+  --lb-rule: oklch(82% 0.02 80);
+  --lb-felt: oklch(20% 0.004 60);
+  --lb-groove: oklch(14% 0.004 60);
+  --lb-groove-lit: oklch(25% 0.005 60);
+  --lb-letter: oklch(97% 0.004 90);
+  --lb-letter-shade: oklch(62% 0.006 90);
+  --lb-brass: oklch(72% 0.11 80);
+  --lb-brass-lit: oklch(84% 0.09 88);
+  --lb-brass-deep: oklch(50% 0.09 70);
+  --lb-action: oklch(24% 0.012 60);
+  --lb-action-ink: oklch(97% 0.008 85);
+  --lb-action-hover: oklch(34% 0.03 70);
+  --lb-font-board: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --lb-font: "Barlow", "Segoe UI", system-ui, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--lb-wall);
+  color: var(--lb-ink);
+  font-family: var(--lb-font);
+  -webkit-font-smoothing: antialiased;
+}
+
+.lb {
+  padding: 64px 16px 80px;
+  font-family: var(--lb-font);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--lb-ink);
+}
+.lb *, .lb *::before, .lb *::after { box-sizing: border-box; }
+.lb :where(h2, h3, p, dl, dd, ul) { margin: 0; }
+.lb ul { padding: 0; list-style: none; }
+.lb h2, .lb h3 { text-wrap: balance; }
+.lb :where(a) { color: inherit; }
+.lb :focus-visible { outline: 3px solid var(--lb-brass-deep); outline-offset: 3px; }
+
+.lb-wrap { max-width: 1200px; margin-inline: auto; }
+
+.lb-head { display: grid; gap: 12px; max-width: 640px; margin-bottom: 40px; }
+.lb-title {
+  font-family: var(--lb-font-board);
+  font-weight: 600;
+  font-size: clamp(2.5rem, 4vw + 1rem, 4rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  overflow-wrap: break-word;
+  min-width: 0;
+  text-wrap: balance;
+}
+.lb-intro { font-size: 1.125rem; color: var(--lb-muted); max-width: 52ch; }
+.lb-sample { font-size: 0.875rem; color: var(--lb-muted); }
+
+.lb-body {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 48px;
+  align-items: start;
+}
+
+/* The board: brass frame around grooved felt */
+.lb-frame {
+  padding: 12px;
+  border-radius: 6px;
+  background: linear-gradient(160deg, var(--lb-brass-lit), var(--lb-brass) 40%, var(--lb-brass-deep));
+  box-shadow: 0 2px 0 var(--lb-brass-deep), 0 24px 40px -28px var(--lb-ink);
+}
+.lb-board {
+  container-type: inline-size;
+  margin: 0;
+  min-width: 0;
+  padding: 20px 24px 24px;
+  border: 0;
+  border-radius: 2px;
+  background:
+    repeating-linear-gradient(to bottom, var(--lb-felt) 0 7px, var(--lb-groove) 7px 9px, var(--lb-groove-lit) 9px 10px);
+  box-shadow: inset 0 0 0 1px var(--lb-groove), inset 0 6px 12px -6px var(--lb-groove);
+}
+.lb-mark {
+  padding: 0 0 12px 32px;
+  margin-bottom: 8px;
+  color: var(--lb-letter);
+  font-family: var(--lb-font-board);
+  font-weight: 500;
+  font-size: clamp(0.9375rem, 3.6cqi, 1.375rem);
+  text-transform: uppercase;
+  text-shadow: 0 1px 0 var(--lb-groove);
+}
+.lb-rows { display: grid; gap: 4px; }
+
+.lb-row {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 56px;
+  padding: 8px 8px 8px 32px;
+  border-radius: 4px;
+  color: var(--lb-letter);
+  font-family: var(--lb-font-board);
+  font-weight: 600;
+  font-size: clamp(1.125rem, 6.2cqi, 2.125rem);
+  line-height: 1.2;
+  text-transform: uppercase;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.lb-row:hover .lb-letters, .lb-row:hover .lb-price { opacity: 1; }
+.lb-letters, .lb-price { opacity: 0.86; white-space: nowrap; transition: opacity 160ms ease; }
+.lb-price { flex: none; }
+.lb-letters { min-width: 0; }
+.lb-ch {
+  display: inline-block;
+  text-shadow: 0 1px 0 var(--lb-letter-shade), 0 2px 1px var(--lb-groove);
+  transition: transform 220ms cubic-bezier(0.3, 1.6, 0.5, 1);
+  transition-delay: calc(var(--lb-i, 0) * 16ms);
+}
+
+/* Pointer peg: a brass triangle marks the chosen row (shape, not just colour) */
+.lb-row::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 0;
+  bottom: 0;
+  width: 14px;
+  height: 20px;
+  margin: auto 0;
+  background: var(--lb-brass);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 160ms ease, transform 200ms ease;
+}
+.lb-radio {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  pointer-events: none;
+}
+.lb-row:has(.lb-radio:checked)::before { opacity: 1; transform: none; }
+.lb-row:has(.lb-radio:checked) .lb-letters,
+.lb-row:has(.lb-radio:checked) .lb-price { opacity: 1; }
+.lb-row:has(.lb-radio:checked) .lb-ch { transform: translateY(-3px); text-shadow: 0 1px 0 var(--lb-letter-shade), 0 5px 3px var(--lb-groove); }
+.lb-row:has(.lb-radio:focus-visible) { outline: 3px solid var(--lb-brass); outline-offset: 0; }
+.lb-row:has(.lb-radio:disabled) { cursor: default; }
+
+/* Detail panel on the wall, beside the board */
+.lb-detail { display: grid; gap: 20px; padding-top: 12px; border-top: 4px solid var(--lb-brass); }
+.lb-detail.is-swap { animation: lb-fade 260ms ease both; }
+@keyframes lb-fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.lb-pass { text-wrap: balance; font-family: var(--lb-font-board); font-weight: 600; font-size: 1.75rem; line-height: 1.1; }
+.lb-cost { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.lb-amount { font-family: var(--lb-font-board); font-weight: 600; font-size: 3.5rem; line-height: 1; }
+.lb-unit { color: var(--lb-muted); }
+.lb-calc { font-weight: 500; }
+.lb-facts { display: grid; border-top: 1px solid var(--lb-rule); }
+.lb-fact { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--lb-rule); }
+.lb-fact dt { color: var(--lb-muted); }
+
+.lb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: start;
+  min-height: 48px;
+  padding: 0 24px;
+  border: 2px solid var(--lb-action);
+  border-radius: 4px;
+  background: var(--lb-action);
+  color: var(--lb-action-ink);
+  font: 600 1rem/1 var(--lb-font);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 120ms ease;
+}
+.lb-btn:hover { background: var(--lb-action-hover); border-color: var(--lb-action-hover); }
+.lb-btn:active { transform: translateY(1px); }
+.lb-btn--ghost { background: transparent; color: var(--lb-ink); }
+.lb-btn--ghost:hover { background: var(--lb-wall-deep); }
+
+.lb-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 32px;
+  margin-top: 32px;
+}
+.lb-includes { max-width: 56ch; color: var(--lb-muted); }
+.lb-includes strong { color: var(--lb-ink); font-weight: 600; }
+
+.lb-sr {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+@media (max-width: 899px) {
+  .lb-body { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+}
+@media (max-width: 479px) {
+  .lb { padding: 40px 16px 56px; }
+  .lb-frame { padding: 8px; }
+  .lb-board { padding: 16px 12px 16px; }
+  .lb-row { padding-left: 28px; gap: 12px; min-height: 48px; }
+  .lb-mark { padding-left: 28px; }
+  .lb-amount { font-size: 3rem; }
+  .lb-fact { grid-template-columns: 80px minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lb-ch, .lb-row::before, .lb-letters, .lb-price, .lb-btn { transition: none; }
+  .lb-detail.is-swap { animation: none; }
+  .lb-btn:active { transform: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="lb" aria-labelledby="lb-title">
+    <div class="lb-wrap">
+      <div class="lb-head">
+        <h2 class="lb-title" id="lb-title">Passes on the board</h2>
+        <p class="lb-intro">Drop in for a day or settle in for the month. Pick a row on the board to see what that pass comes with.</p>
+        <p class="lb-sample">Sample prices in US dollars</p>
+      </div>
+
+      <div class="lb-body">
+        <div class="lb-frame">
+          <fieldset class="lb-board">
+            <legend class="lb-sr">Choose a pass</legend>
+            <p class="lb-mark" aria-hidden="true">Common Room passes</p>
+            <div class="lb-rows">
+              <label class="lb-row">
+                <input class="lb-radio" type="radio" name="lb-pass" value="day" disabled>
+                <span class="lb-sr" data-lb-name="day">Day pass, $25 a day</span>
+                <span class="lb-letters" aria-hidden="true">Day pass</span>
+                <span class="lb-price" aria-hidden="true" data-lb-board="day">$25</span>
+              </label>
+              <label class="lb-row">
+                <input class="lb-radio" type="radio" name="lb-pass" value="ten" checked disabled>
+                <span class="lb-sr" data-lb-name="ten">Ten-day pack, $200 for ten days</span>
+                <span class="lb-letters" aria-hidden="true">Ten-day pack</span>
+                <span class="lb-price" aria-hidden="true" data-lb-board="ten">$200</span>
+              </label>
+              <label class="lb-row">
+                <input class="lb-radio" type="radio" name="lb-pass" value="desk" disabled>
+                <span class="lb-sr" data-lb-name="desk">Fixed desk, $340 a month</span>
+                <span class="lb-letters" aria-hidden="true">Fixed desk</span>
+                <span class="lb-price" aria-hidden="true" data-lb-board="desk">$340/mo</span>
+              </label>
+              <label class="lb-row">
+                <input class="lb-radio" type="radio" name="lb-pass" value="room" disabled>
+                <span class="lb-sr" data-lb-name="room">Private room, $890 a month</span>
+                <span class="lb-letters" aria-hidden="true">Private room</span>
+                <span class="lb-price" aria-hidden="true" data-lb-board="room">$890/mo</span>
+              </label>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="lb-detail" id="lb-detail">
+          <h3 class="lb-pass" data-lb="name">Ten-day pack</h3>
+          <p class="lb-cost"><span class="lb-amount" data-lb="price">$200</span> <span class="lb-unit" data-lb="unit">for any 10 days in 3 months</span></p>
+          <p class="lb-calc" data-lb="calc">$20 a day, $50 less than ten day passes.</p>
+          <dl class="lb-facts">
+            <div class="lb-fact"><dt>Hours</dt><dd data-lb="hours">8am to 7pm, weekdays</dd></div>
+            <div class="lb-fact"><dt>Guests</dt><dd data-lb="guests">One guest a day</dd></div>
+            <div class="lb-fact"><dt>Lockers</dt><dd data-lb="lockers">A day locker each visit</dd></div>
+          </dl>
+          <a class="lb-btn" href="#buy-ten" data-lb="action">Buy a ten-day pack</a>
+        </div>
+      </div>
+
+      <div class="lb-foot">
+        <a class="lb-btn lb-btn--ghost" href="#tour">Book a tour</a>
+        <p class="lb-includes"><strong>Every pass includes</strong> fast Wi-Fi, coffee and tea, the phone booths and 20 printed pages a day.</p>
+      </div>
+      <p class="lb-sr" aria-live="polite" data-lb-live></p>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const root = document.querySelector('.lb');
+  if (!root) return;
+  root.setAttribute('data-js', '');
+
+  // Pricing data and arithmetic. Every derived figure is computed from these sample numbers.
+  const WORKING_DAYS = 21;
+  const PASSES = {
+    day: { name: 'Day pass', board: 'Day pass', price: 25, unit: 'a day', days: 1, hours: '8am to 7pm, weekdays', guests: 'No guests', lockers: 'A day locker', action: 'Buy a day pass', href: '#buy-day' },
+    ten: { name: 'Ten-day pack', board: 'Ten-day pack', price: 200, unit: 'for any 10 days in 3 months', days: 10, hours: '8am to 7pm, weekdays', guests: 'One guest a day', lockers: 'A day locker each visit', action: 'Buy a ten-day pack', href: '#buy-ten' },
+    desk: { name: 'Fixed desk', board: 'Fixed desk', price: 340, unit: 'a month', monthly: true, hours: 'Any time, 24 hours', guests: 'Two guests a day', lockers: 'Your own locker', action: 'Reserve a fixed desk', href: '#buy-desk' },
+    room: { name: 'Private room', board: 'Private room', price: 890, unit: 'a month, seats 4', monthly: true, seats: 4, hours: 'Any time, 24 hours', guests: 'Four guests a day', lockers: 'The room locks', action: 'Reserve a private room', href: '#buy-room' },
+  };
+
+  const money = (n) => new Intl.NumberFormat('en-US', {
+    style: 'currency', currency: 'USD',
+    minimumFractionDigits: Number.isInteger(n) ? 0 : 2,
+    maximumFractionDigits: 2,
+  }).format(n);
+  const round2 = (n) => Math.round(n * 100) / 100;
+
+  const calc = (key) => {
+    const p = PASSES[key];
+    const day = PASSES.day.price;
+    if (p.seats) return money(round2(p.price / p.seats)) + ' a person for a team of ' + p.seats + '.';
+    if (p.monthly) {
+      const perDay = round2(p.price / WORKING_DAYS);
+      return money(perDay) + ' a day if you come in ' + WORKING_DAYS + ' days a month.';
+    }
+    if (p.days > 1) {
+      const perDay = round2(p.price / p.days);
+      const saving = round2(day * p.days - p.price);
+      return money(perDay) + ' a day, ' + money(saving) + ' less than ten day passes.';
+    }
+    return 'Pay on the day you come in.';
+  };
+  // End of pricing arithmetic
+
+  // Board prices and accessible names from the sample data
+  Object.keys(PASSES).forEach((key) => {
+    const p = PASSES[key];
+    const board = root.querySelector('[data-lb-board="' + key + '"]');
+    const name = root.querySelector('[data-lb-name="' + key + '"]');
+    if (board) board.textContent = money(p.price) + (p.monthly ? '/mo' : '');
+    if (name) name.textContent = p.name + ', ' + money(p.price) + ' ' + (p.days === 10 ? 'for ten days' : p.monthly ? 'a month' : 'a day');
+  });
+
+  // Split board text into single plastic letters so they can lift one by one
+  root.querySelectorAll('.lb-letters, .lb-price').forEach((el) => {
+    const text = el.textContent;
+    el.textContent = '';
+    [...text].forEach((ch, i) => {
+      const s = document.createElement('span');
+      s.className = 'lb-ch';
+      s.style.setProperty('--lb-i', String(i));
+      s.textContent = ch === ' ' ? '\u00a0' : ch;
+      el.append(s);
+    });
+  });
+
+  const detail = root.querySelector('#lb-detail');
+  const field = (k) => detail.querySelector('[data-lb="' + k + '"]');
+  const live = root.querySelector('[data-lb-live]');
+  const radios = [...root.querySelectorAll('.lb-radio')];
+
+  let timer = 0;
+  const announce = (text) => {
+    window.clearTimeout(timer);
+    timer = window.setTimeout(() => { live.textContent = text; }, 300);
+  };
+
+  const render = (key, animate) => {
+    const p = PASSES[key];
+    field('name').textContent = p.name;
+    field('price').textContent = money(p.price);
+    field('unit').textContent = p.unit;
+    field('calc').textContent = calc(key);
+    field('hours').textContent = p.hours;
+    field('guests').textContent = p.guests;
+    field('lockers').textContent = p.lockers;
+    const action = field('action');
+    action.textContent = p.action;
+    action.setAttribute('href', p.href);
+    if (animate) {
+      detail.classList.remove('is-swap');
+      void detail.offsetWidth;
+      detail.classList.add('is-swap');
+      announce(p.name + ' selected. ' + money(p.price) + ' ' + p.unit + '. ' + calc(key));
+    }
+  };
+
+  radios.forEach((r) => {
+    r.disabled = false;
+    r.addEventListener('change', () => { if (r.checked) render(r.value, true); });
+  });
+  const start = radios.find((r) => r.checked);
+  render(start ? start.value : 'ten', false);
+})();
+</script>
+</body>
+</html>

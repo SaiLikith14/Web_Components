@@ -1,0 +1,815 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Midnight Frequency • Nightwave</title>
+<style>
+@font-face {
+  font-family: DM;
+  src: url('../assets/dm.woff2') format('woff2');
+  font-display: swap;
+}
+* {
+  box-sizing: border-box;
+}
+:root {
+  color-scheme: dark;
+  --amber: #ffb35b;
+  --light: #fff1cd;
+}
+body {
+  margin: 0;
+  font:
+    500 clamp(14px, 1.23vw, 20px)/1.4 DM,
+    Arial,
+    sans-serif;
+  background: #0f101b;
+  color: var(--light);
+}
+main {
+  position: relative;
+  isolation: isolate;
+  min-height: max(100svh, 56vw);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2.55vw 4vw 4vw;
+  background: linear-gradient(#0b1123 2%, #1b263c 34%, #603744 62%, #f08953 75%, #171d2c 75.2%, #0c0b10);
+}
+.sky {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  z-index: -1;
+}
+header,
+.masthead,
+.clock,
+.now,
+#play,
+.player,
+.steps,
+.volume,
+footer {
+  display: flex;
+  align-items: center;
+}
+header {
+  width: 100%;
+  justify-content: space-between;
+}
+.masthead {
+  gap: 0.4em;
+  font-size: 1.45em;
+  font-weight: 850;
+  letter-spacing: -0.055em;
+}
+.masthead svg {
+  width: 1.5em;
+}
+.clock {
+  gap: 0.68em;
+  font:
+    600 0.86em 'Courier New',
+    monospace;
+  letter-spacing: 0.08em;
+}
+.clock:before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background: #ff9054;
+  border-radius: 50%;
+  box-shadow: 0 0 12px #ff6e3b;
+}
+.intro {
+  text-align: center;
+  margin: 1vw 0 2vw;
+}
+h1 {
+  margin: 0;
+  font:
+    italic normal 9.6vw/0.98 'Times New Roman',
+    serif;
+  letter-spacing: -0.067em;
+  text-shadow: 0 5px 30px #ffad5f50;
+}
+.intro p {
+  margin: 0.85em auto 0;
+  font-size: 1.06em;
+  letter-spacing: 0.02em;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid #ffeaaf;
+  outline-offset: 5px;
+}
+.deck {
+  position: relative;
+  width: min(79vw, 1450px);
+  font-size: min(1vw, 18.35px);
+  padding: 1.45em;
+  border-radius: 2.25em;
+  background:
+    repeating-linear-gradient(
+      176deg,
+      #341a0e44 0 1px,
+      #944e2533 1px 3px,
+      #35170544 3px 5px,
+      transparent 6px 11px
+    ),
+    linear-gradient(90deg, #422010, #9c5431 7%, #68331d 18%, #9c5530 40%, #703817 65%, #643118 95%, #3c1b0e);
+  box-shadow:
+    inset 0 3px 1px #ffc29099,
+    inset 1px 0 3px #ffca9a88,
+    inset -1px -4px 3px #260f07,
+    0 0.75em #2c150f,
+    0 1.8em 2em #06050bb0,
+    0 3em 4em #06050b90;
+}
+.panel {
+  background:
+    repeating-linear-gradient(0deg, transparent 0 1px, #0002 1px 2px),
+    linear-gradient(115deg, #373638, #19191b 33%, #262427 64%, #141416);
+  border-radius: 1.15em;
+  padding: 2.35em 3.65em 2.3em;
+  box-shadow:
+    inset 0 0 0 0.18em #0b0807,
+    inset 0 0.35em 0.1em #a89576,
+    inset 0 -0.3em 0.1em #7b6858,
+    0 0.1em 0.12em #e89555aa;
+  position: relative;
+}
+.screw {
+  position: absolute;
+  width: 0.79em;
+  height: 0.79em;
+  border-radius: 50%;
+  background: linear-gradient(43deg, #654f3b, #d4ac7f 35%, #20150f 41% 55%, #93806b 57%, #665446);
+  box-shadow: 0 1px 2px #060606;
+}
+.screw:nth-child(1) {
+  top: 1.2em;
+  left: 1.3em;
+}
+.screw:nth-child(2) {
+  right: 1.3em;
+  top: 1.2em;
+  transform: rotate(74deg);
+}
+.screw:nth-child(3) {
+  bottom: 1.2em;
+  left: 1.3em;
+  transform: rotate(30deg);
+}
+.screw:nth-child(4) {
+  bottom: 1.2em;
+  right: 1.3em;
+  transform: rotate(109deg);
+}
+.now {
+  justify-content: space-between;
+  gap: 1em;
+  padding-bottom: 1.1em;
+}
+#show {
+  margin: 0;
+  letter-spacing: -0.035em;
+  font-size: 2.15em;
+  font-weight: 700;
+  line-height: 1.12;
+}
+#host {
+  margin-top: 0.3em;
+  color: #d9c6ad;
+  font-size: 1.1em;
+}
+#reading {
+  font:
+    600 3.4em/1 'Courier New',
+    monospace;
+  letter-spacing: -0.085em;
+  text-shadow: 0 0 0.3em #f9812f;
+  color: var(--amber);
+}
+#reading small {
+  font-size: 0.32em;
+  letter-spacing: 0.03em;
+  padding-left: 0.6em;
+}
+#glass {
+  position: relative;
+  isolation: isolate;
+  padding: 0 4%;
+  height: 10.6em;
+  border: solid 0.35em #100d0a;
+  border-radius: 0.6em;
+  box-shadow:
+    inset 0 0 2.1em #150600,
+    inset 0 -0.45em 0.7em #100600,
+    0 1px 2px #b29778,
+    0 -2px 5px #040000;
+  background:
+    linear-gradient(110deg, #ffffff14, transparent 31%, #ffffff08 49%, transparent 50%),
+    radial-gradient(ellipse at 48% 140%, #ff971a6b, transparent 77%),
+    linear-gradient(#28140f, #5f2d0e 56%, #341608);
+  overflow: hidden;
+  color: var(--amber);
+}
+#glass:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border: 0.08em solid #d1965c45;
+  border-radius: 0.4em;
+  background: linear-gradient(
+    117deg,
+    transparent,
+    #ffc88308 51%,
+    transparent 51.1% 63%,
+    #ffffff06 63.1%,
+    transparent 80%
+  );
+}
+.track {
+  height: 100%;
+  position: relative;
+}
+.ticks {
+  position: absolute;
+  inset: 36% 0 22%;
+  border-bottom: 0.13em solid var(--amber);
+  opacity: 0.88;
+  filter: drop-shadow(0 0 0.22em #fa7419);
+}
+.ticks i,
+.digits span,
+.dots i {
+  position: absolute;
+  bottom: 0;
+  transform: translateX(-50%);
+}
+.ticks i {
+  width: 1px;
+  background: #ffbe67;
+}
+.ticks i.major {
+  width: 2px;
+}
+.digits,
+.dots {
+  position: absolute;
+  width: 100%;
+  top: 31%;
+  font:
+    600 1.37em/1 'Courier New',
+    monospace;
+  letter-spacing: -0.02em;
+  color: #ffc070;
+  text-shadow: 0 0 0.33em #f98631;
+}
+.dots {
+  top: 93%;
+}
+.dots i {
+  height: 0.34em;
+  width: 0.34em;
+  border-radius: 50%;
+  background: #ffe896;
+  box-shadow: 0 0 0.4em #ff801e;
+}
+#needle {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0.28em;
+  transform: translateX(-50%);
+  background: #ffe8a5;
+  box-shadow:
+    0 0 0.5em 0.18em #ff5933,
+    0 0 1.2em 0.4em #ff693326;
+}
+#needle:before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -0.62em;
+  border: 0.76em solid transparent;
+  border-top-color: #ff7b35;
+}
+#tune {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+#glass:focus-within {
+  outline: 2px solid var(--light);
+  outline-offset: 4px;
+}
+.player {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr 1fr;
+  align-items: center;
+  gap: 1.6em;
+  margin-top: 1.95em;
+}
+.steps {
+  gap: 1.1em;
+}
+.step,
+#play {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.step {
+  width: 3.55em;
+  height: 3.55em;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 24%, #555358, #242124 68%);
+  box-shadow:
+    inset 0 1px 2px #cfbda4aa,
+    inset -2px -3px 4px #111,
+    0 0 0 3px #101013,
+    0 3px 3px 3px #09090d;
+}
+.step:hover {
+  filter: brightness(1.4);
+}
+.step:active,
+#play:active {
+  transform: translateY(2px);
+}
+.step svg,
+#play svg,
+.volume svg {
+  width: 1.53em;
+  height: 1.53em;
+}
+#play {
+  justify-self: center;
+  gap: 0.7em;
+  padding: 0.86em 1.42em;
+  border-radius: 0.5em;
+  background: linear-gradient(#ffcd88, #ff9e4d);
+  box-shadow:
+    inset 0 2px 1px #ffe6a1,
+    0 0.2em #ad5c29,
+    0 0.32em 0.5em #060506;
+  color: #301a11;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-size: 1.28em;
+  white-space: nowrap;
+}
+#play:hover {
+  filter: brightness(1.09);
+}
+.volume {
+  justify-content: flex-end;
+  gap: 1em;
+}
+#volume {
+  margin: 0;
+  width: 9.6em;
+  accent-color: #e5ac6e;
+}
+.grille {
+  display: block;
+  width: 7.8em;
+  height: 3em;
+  background: radial-gradient(ellipse at 50% 50%, #070707 0 32%, #706056 33% 38%, transparent 42%) 0
+    0/0.55em 0.55em;
+}
+footer {
+  gap: 1.15em;
+  justify-content: center;
+  font-size: 0.92em;
+  margin-top: 2.7vw;
+  color: #ffe3be;
+  z-index: 1;
+}
+#progress {
+  width: 8em;
+  accent-color: var(--amber);
+  height: 0.4em;
+}
+footer span {
+  font-family: 'Courier New', monospace;
+}
+@media (max-width: 850px) {
+  .deck {
+    width: 91vw;
+    font-size: 1.15vw;
+  }
+  main {
+    padding: 4vw 4vw 8vw;
+    min-height: max(100svh, 69vw);
+    justify-content: center;
+    gap: 5vw;
+  }
+  header {
+    position: absolute;
+    top: 24px;
+    padding: 0 5vw;
+  }
+  h1 {
+    font-size: 12vw;
+  }
+  .intro {
+    margin-top: 55px;
+  }
+}
+@media (max-width: 620px) {
+  main {
+    justify-content: space-around;
+    gap: 1em;
+    padding: 24px 0 38px;
+  }
+  header {
+    position: relative;
+    top: auto;
+    font-size: 13px;
+  }
+  h1 {
+    font-size: 16vw;
+    line-height: 0.87;
+    max-width: 7em;
+  }
+  .intro {
+    margin: 1.35em auto 0.7em;
+  }
+  .intro p {
+    font-size: 14px;
+    max-width: 19em;
+    margin-top: 1.2em;
+  }
+  .deck {
+    width: 93vw;
+    font-size: clamp(9px, 2.75vw, 13px);
+    border-radius: 1.9em;
+    padding: 0.86em;
+  }
+  .panel {
+    padding: 2.6em 1.6em 2em;
+  }
+  .screw {
+    font-size: 0.76em;
+  }
+  .now {
+    display: block;
+  }
+  .now div {
+    text-align: center;
+  }
+  #show {
+    font-size: 2.1em;
+  }
+  #reading {
+    display: block;
+    margin: 0.45em auto 0.1em;
+    text-align: center;
+    font-size: 2.7em;
+  }
+  #glass {
+    height: 9.4em;
+    padding: 0 6%;
+  }
+  .digits {
+    font-size: 1.16em;
+  }
+  .digits span:nth-child(even) {
+    display: none;
+  }
+  .player {
+    grid-template-columns: auto 1fr;
+    gap: 2em 0.8em;
+  }
+  .volume {
+    grid-column: 1/-1;
+    justify-content: center;
+  }
+  .grille {
+    display: none;
+  }
+  .step {
+    width: 3.6em;
+    height: 3.6em;
+  }
+  #play {
+    padding: 1em 1.1em;
+    font-size: 1.19em;
+    justify-self: end;
+  }
+  .steps {
+    gap: 1.1em;
+  }
+  #volume {
+    width: 14em;
+  }
+  footer {
+    margin-top: 1.6em;
+    gap: 0.8em;
+    font-size: 0.9em;
+  }
+  #progress {
+    width: 6em;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+</style>
+</head>
+<body>
+<main>
+<svg class="sky" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs>
+ <radialGradient id="halo"><stop stop-color="#ffd9a2" stop-opacity=".3"/><stop offset="1" stop-color="#fb9852" stop-opacity="0"/></radialGradient>
+ <filter id="noise"><feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="2"/></filter>
+ <linearGradient id="reflection" x2="0" y2="1"><stop stop-color="#fbb26a" stop-opacity=".23"/><stop offset="1" stop-color="#f4935d" stop-opacity="0"/></linearGradient>
+</defs>
+<g id="stars"></g>
+<circle cx="1235" cy="165" r="152" fill="url(#halo)"/>
+<path d="M1262 127a48 48 0 1 0 19 66 42 42 0 0 1-19-66" fill="#ffe3ac"/>
+<g id="city"></g>
+<rect width="1440" height="900" filter="url(#noise)" opacity=".1" style="mix-blend-mode:screen"/>
+</svg>
+<header><div class="masthead"><svg viewBox="0 0 42 30" stroke="#ffc17d" stroke-linecap="round" stroke-width="3.5" aria-hidden="true"><path d="M3 13v4m6-9v14m6-17v20m6-23v26m6-22v18m6-14v10m6-7v4"/></svg>Nightwave</div><time class="clock" aria-label="Local time"></time></header>
+<div class="intro"><h1>Midnight FM</h1><p>Slide the dial to find your late-night soundtrack.</p></div>
+<section class="deck" aria-label="FM receiver">
+ <div class="panel">
+ <i class="screw"></i><i class="screw"></i><i class="screw"></i><i class="screw"></i>
+ <div class="now" aria-live="polite"><div><h2 id="show"></h2><div id="host"></div></div><div id="reading"></div></div>
+ <div id="glass">
+  <div class="track"><div class="digits"></div><div class="ticks"></div><div class="dots"></div><div id="needle"></div></div>
+  <input type="range" min="88" max="108" step=".1" id="tune" aria-label="Station frequency in megahertz">
+ </div>
+ <div class="player">
+  <div class="steps">
+   <button class="step" id="prev" aria-label="Previous station"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 4h3v16H5Zm4 8 11-8v16Z"/></svg></button>
+   <button class="step" id="next" aria-label="Next station"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 4h3v16h-3ZM15 12 4 4v16Z"/></svg></button>
+   <span class="grille"></span>
+  </div>
+  <button id="play" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3 21 12 6 21Z"/></svg><span>Play preview</span></button>
+  <label class="volume" aria-label="Volume"><span class="grille"></span><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" aria-hidden="true"><path d="M3 9h4l6-5v16l-6-5H3ZM16 8q4 4 0 8m3-11q7 7 0 14"/></svg><input type="range" id="volume" min="0" max="100" value="46"></label>
+ </div>
+ </div>
+</section>
+<footer><div id="status">Studio preview</div><progress id="progress" value="0" max="20" aria-label="Preview progress"></progress><span id="elapsed">0:00 / 0:20</span></footer>
+</main>
+<script>
+const $ = (s) => document.querySelector(s)
+const each = (n, fn) => Array.from({ length: n }, (_, i) => fn(i)).join('')
+let seed = 721
+const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647
+$('#stars').innerHTML = each(
+  240,
+  () =>
+    '<circle fill="#ffe9c1" cx="' +
+    rand() * 1440 +
+    '" cy="' +
+    rand() * 460 +
+    '" r="' +
+    (rand() * 1.3 + 0.35) +
+    '" opacity="' +
+    rand() +
+    '"/>',
+)
+$('#city').innerHTML =
+  each(2, (k) =>
+    each(41, (i) => {
+      const x = i * 36,
+        y = 340 + Math.round(rand() * 220) + k * 72
+      return (
+        '<g transform="translate(' +
+        x +
+        ' ' +
+        y +
+        ')"><rect width="43" height="' +
+        (675 - y) +
+        '" fill="' +
+        (k ? '#101626' : '#292337') +
+        '"/><rect x="9" y="-13" width="22" height="14" fill="' +
+        (k ? '#101626' : '#292337') +
+        '"/>' +
+        (i % 3
+          ? ''
+          : '<path d="M19-13V-60" stroke="#211a2a" stroke-width="2"/><circle cx="19" cy="-60" r="2" fill="#ff855a"/>') +
+        each(Math.floor((672 - y) / 14), (r) =>
+          each(4, (c) =>
+            rand() > 0.35
+              ? ''
+              : '<rect x="' +
+                (5 + 9 * c) +
+                '" y="' +
+                (6 + r * 14) +
+                '" width="4" height="6" fill="#ffd287" opacity="' +
+                rand() +
+                '"/>',
+          ),
+        ) +
+        '</g>'
+      )
+    }),
+  ) +
+  each(
+    26,
+    (i) =>
+      '<rect x="' +
+      (i * 57 + rand() * 24) +
+      '" y="675" width="' +
+      (5 + rand() * 23) +
+      '" height="' +
+      (70 + rand() * 140) +
+      '" fill="url(#reflection)"/>',
+  ) +
+  each(
+    220,
+    () =>
+      '<path d="M' +
+      rand() * 1430 +
+      ' ' +
+      (677 + rand() * 190) +
+      'h' +
+      rand() * 36 +
+      '" stroke="#fbb26a" opacity="' +
+      rand() * 0.33 +
+      '"/>',
+  )
+const tick = () =>
+  ($('.clock').textContent = new Date().toLocaleTimeString('en-GB', {
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+  }))
+tick()
+setInterval(tick, 1000)
+const stations = [
+  [89.4, 'Harbour Lights', 'Mei Tan', 'Ambient', 45, [0, 7, 10, 14, 5, 7, 3, 10], 0.75, 'sine'],
+  [93.2, 'Neon Overpass', 'Dom Reyes', 'Synth pop', 40, [0, 12, 7, 10, 5, 12, 3, 7], 0.25, 'triangle'],
+  [97.6, 'The Night Shift', 'Sora Bell', 'Lo-fi soul', 43, [0, 7, 10, 14, 12, 7, 3, 7], 0.4, 'sine'],
+  [102.4, 'After Hours', 'Jules West', 'Jazz keys', 48, [0, 4, 7, 11, 14, 11, 7, 9], 0.32, 'triangle'],
+  [106.8, 'Window Seat', 'Ari Lane', 'Dream pop', 46, [0, 3, 10, 15, 14, 12, 7, 5], 0.5, 'sine'],
+]
+const pos = (f) => ((f - 88) / 20) * 100 + '%'
+$('.ticks').innerHTML = each(
+  101,
+  (i) =>
+    '<i class="' +
+    (i % 5 ? '' : 'major') +
+    '" style="left:' +
+    i +
+    '%;height:' +
+    (i % 10 === 0 ? '100' : i % 5 === 0 ? '74' : '38') +
+    '%"></i>',
+)
+$('.digits').innerHTML = each(11, (i) => '<span style="left:' + i * 10 + '%">' + (88 + i * 2) + '</span>')
+$('.dots').innerHTML = stations.map((s) => '<i style="left:' + pos(s[0]) + '"></i>').join('')
+const tune = $('#tune'),
+  play = $('#play')
+let index = 2,
+  ctx,
+  gain,
+  interval,
+  started = 0,
+  playing = false,
+  voices = []
+function setUI(active) {
+  playing = active
+  play.setAttribute('aria-pressed', active)
+  play.querySelector('span').textContent = active ? 'Stop preview' : 'Play preview'
+  play.querySelector('path').setAttribute('d', active ? 'M5 5H19V19H5Z' : 'M6 3 21 12 6 21Z')
+  $('#status').textContent = active ? 'Now playing' : 'Studio preview'
+}
+function stop(finished = false) {
+  clearInterval(interval)
+  if (ctx)
+    voices.forEach((node) => {
+      try {
+        node.stop()
+      } catch {}
+    })
+  voices = []
+  setUI(false)
+  progress(finished ? 20 : 0)
+}
+function progress(t) {
+  $('#progress').value = t
+  $('#elapsed').textContent = '0:' + String(Math.floor(t)).padStart(2, '0') + ' / 0:20'
+}
+function volume() {
+  if (gain)
+    gain.gain.setTargetAtTime(Math.pow($('#volume').value / 100, 1.65) * 0.42, ctx.currentTime, 0.015)
+}
+$('#volume').oninput = volume
+function tone(midi, start, duration, level, wave) {
+  const oscillator = ctx.createOscillator(),
+    envelope = ctx.createGain()
+  oscillator.type = wave
+  oscillator.frequency.value = 440 * 2 ** ((midi - 69) / 12)
+  envelope.gain.setValueAtTime(0.0001, start)
+  envelope.gain.exponentialRampToValueAtTime(level, start + 0.026)
+  envelope.gain.exponentialRampToValueAtTime(0.0001, start + duration)
+  oscillator.connect(envelope).connect(gain)
+  oscillator.start(start)
+  oscillator.stop(start + duration + 0.01)
+  voices.push(oscillator)
+}
+async function begin() {
+  try {
+    if (!ctx) {
+      ctx = new AudioContext()
+      gain = ctx.createGain()
+      gain.connect(ctx.destination)
+      volume()
+    }
+    await ctx.resume()
+    stop()
+    const [, , , , root, notes, step, wave] = stations[index]
+    started = ctx.currentTime + 0.04
+    for (let i = 0; i * step < 19.8; i++) {
+      const t = started + i * step,
+        base = root + [0, -5, 3, -2][Math.floor(i / 8) % 4]
+      const note = (offset, d, amplitude, type) =>
+        tone(base + offset, t, Math.min(d, 20 - i * step), amplitude, type)
+      note(12 + notes[i % 8], step * 3, 0.32, wave)
+      if (i % 4 === 0) {
+        note(0, step * 6, 0.45, 'sine')
+        note(7, step * 4, 0.2, 'sine')
+        note(15, step * 5, 0.16, 'sine')
+      }
+      if (i % 2 && index > 0) note(24 + notes[(i + 3) % 8], step * 1.4, 0.09, 'triangle')
+    }
+    setUI(true)
+    interval = setInterval(() => {
+      const t = ctx.currentTime - started
+      if (t >= 20) stop(true)
+      else progress(Math.max(0, t))
+    }, 90)
+  } catch {
+    stop()
+    $('#status').textContent = 'Audio unavailable'
+  }
+}
+function select(next) {
+  const changed = index !== next
+  index = next
+  const [freq, show, host, genre] = stations[index]
+  $('#show').textContent = show
+  $('#host').textContent = genre + ' with ' + host
+  $('#reading').innerHTML = freq.toFixed(1) + '<small>MHz</small>'
+  tune.value = freq
+  tune.setAttribute('aria-valuetext', freq + ' megahertz, ' + show)
+  $('#needle').style.left = pos(freq)
+  if (changed) playing ? begin() : stop()
+}
+const find = (f) =>
+  stations.reduce((best, s, i) => (Math.abs(f - s[0]) < Math.abs(f - stations[best][0]) ? i : best), 0)
+tune.oninput = () => {
+  $('#needle').style.left = pos(+tune.value)
+  $('#reading').innerHTML = (+tune.value).toFixed(1) + '<small>MHz</small>'
+}
+tune.onchange = () => select(find(+tune.value))
+tune.onkeydown = (e) => {
+  const direction = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1, PageUp: 1, PageDown: -1 }[
+    e.key
+  ]
+  if (direction) {
+    e.preventDefault()
+    select((index + direction + stations.length) % stations.length)
+  }
+}
+$('#prev').onclick = () => select((index + stations.length - 1) % stations.length)
+$('#next').onclick = () => select((index + 1) % stations.length)
+play.onclick = () => (playing ? stop() : begin())
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) stop()
+})
+window.addEventListener('pagehide', () => stop())
+select(index)
+</script>
+</body>
+</html>

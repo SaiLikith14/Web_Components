@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixel Menu navbar for Lowpoly Games, an indie game studio</title>
+<meta name="description" content="An 8-bit menu bar with a pixel cursor that hops between items in steps, arrow-key navigation, an optional blip sound, and a pixel dialog box menu on mobile.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · navbar · custom · component scope · nav: 8-bit menu bar with a free-moving pixel cursor, sound toggle on the right · footer: none · signature: a separate pixel arrow hops to whatever item you point at or tab to, in four hard steps, and on phones the menu opens as a game dialog box */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: E, a cursor measured from layout can drift after fonts load or the bar reflows; it is placed from offsetLeft and offsetTop (immune to transforms) and re-placed on resize, on font load and whenever the dialog opens */
+:root {
+  --px-black: oklch(14% 0.012 300);
+  --px-block: oklch(23% 0.02 300);
+  --px-magenta: oklch(65% 0.27 340);
+  --px-cyan: oklch(87% 0.14 200);
+  --px-white: oklch(97% 0.006 300);
+  --px-muted: oklch(78% 0.02 300);
+  --px-scrim: oklch(14% 0.012 300 / 0.78);
+  --px-font-pixel: "Press Start 2P", "Courier New", monospace;
+  --px-font-term: "VT323", "Courier New", monospace;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--px-black);
+  color: var(--px-white);
+  font-family: var(--px-font-term);
+  -webkit-font-smoothing: none;
+}
+
+/* Navbar */
+.px {
+  position: relative;
+  z-index: 20;
+  background: var(--px-black);
+  color: var(--px-white);
+  font-family: var(--px-font-term);
+  border-bottom: 4px solid var(--px-white);
+  box-shadow: 0 4px 0 var(--px-magenta);
+  margin-bottom: 4px;
+}
+.px *, .px *::before, .px *::after { box-sizing: border-box; }
+.px :where(ul) { margin: 0; padding: 0; list-style: none; }
+.px :where(a) { color: inherit; text-decoration: none; }
+.px svg { display: block; flex: none; shape-rendering: crispEdges; }
+
+.px-skip {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 200;
+  padding: 12px 16px;
+  border: 4px solid var(--px-cyan);
+  background: var(--px-black);
+  color: var(--px-cyan);
+  font-family: var(--px-font-pixel);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  white-space: nowrap;
+  transform: translateY(-200%);
+}
+.px-skip:focus-visible { transform: none; outline: none; }
+
+.px-bar {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: 12px 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-areas: "brand sound toggle" "nav nav nav";
+  align-items: center;
+  gap: 8px 8px;
+}
+
+/* Wordmark */
+.px-brand {
+  grid-area: brand;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  white-space: nowrap;
+}
+.px-logo { width: 32px; height: 32px; }
+.px-logo-a { fill: var(--px-cyan); }
+.px-logo-b { fill: var(--px-magenta); }
+.px-logo-c { fill: var(--px-white); }
+.px-brand-text { display: grid; gap: 4px; }
+.px-brand-name {
+  font-family: var(--px-font-pixel);
+  font-size: 0.75rem;
+  line-height: 1;
+  text-shadow: 2px 2px 0 var(--px-magenta);
+}
+.px-brand-sub { font-size: 1.25rem; line-height: 0.8; color: var(--px-cyan); }
+.px-brand:focus-visible { outline: 4px solid var(--px-cyan); outline-offset: 4px; }
+
+/* Sound toggle */
+.px-sound {
+  grid-area: sound;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  color: var(--px-muted);
+  font: inherit;
+  font-size: 1.375rem;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.px-sound svg { width: 24px; height: 24px; fill: currentColor; }
+.px-sound-state { display: none; }
+.px-sound[aria-pressed="false"] .px-wave { opacity: 0; }
+.px-sound[aria-pressed="true"] { color: var(--px-cyan); }
+.px-sound:hover { color: var(--px-white); }
+.px-sound:focus-visible { outline: 4px solid var(--px-cyan); outline-offset: 0; }
+.px-sound:active { transform: translate(2px, 2px); }
+.px-sound:disabled { opacity: 0.5; cursor: not-allowed; }
+.px-sound { display: none; }
+.px[data-js] .px-sound { display: inline-flex; }
+
+/* Menu button (scripted, below 1100px) */
+.px-toggle {
+  grid-area: toggle;
+  display: none;
+  align-items: center;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 12px;
+  border: 4px solid var(--px-white);
+  background: var(--px-black);
+  color: var(--px-white);
+  font-family: var(--px-font-pixel);
+  font-size: 0.75rem;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.px-toggle:hover, .px-toggle[aria-expanded="true"] { border-color: var(--px-cyan); color: var(--px-cyan); }
+.px-toggle:focus-visible { outline: 4px solid var(--px-magenta); outline-offset: 2px; }
+.px-toggle:active { transform: translate(2px, 2px); }
+.px-toggle:disabled { opacity: 0.5; cursor: not-allowed; }
+.px[data-js] .px-toggle { display: inline-flex; }
+
+/* Menu items and the cursor */
+.px-nav { grid-area: nav; min-width: 0; }
+.px-panel { position: relative; }
+.px-panel-head { display: none; }
+.px-list { display: flex; flex-wrap: wrap; gap: 4px 8px; }
+.px-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 12px 8px 32px;
+  font-family: var(--px-font-pixel);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.px-item[aria-current="page"] { color: var(--px-magenta); }
+.px-item[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 32px;
+  right: 12px;
+  bottom: 4px;
+  height: 4px;
+  background: var(--px-magenta);
+}
+.px-item:hover, .px-item:focus-visible, .px-item.is-pointed { color: var(--px-cyan); }
+.px-item:focus-visible { outline: 4px solid var(--px-cyan); outline-offset: -4px; }
+.px-item:active { transform: translate(2px, 2px); }
+
+.px-cursor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: none;
+  width: 16px;
+  height: 16px;
+  color: var(--px-cyan);
+  pointer-events: none;
+  transform: translate(var(--px-x, 0px), var(--px-y, 0px));
+  transition: transform 160ms steps(4, end);
+}
+.px-cursor svg { width: 16px; height: 16px; fill: currentColor; }
+.px[data-js] .px-cursor { display: block; }
+.px-panel:hover .px-cursor svg,
+.px-panel:focus-within .px-cursor svg { animation: px-bob 640ms steps(2, jump-none) infinite; }
+@keyframes px-bob { from { transform: translateX(0); } to { transform: translateX(4px); } }
+
+/* Scripted, below 1100px: the list becomes a pixel dialog box */
+@media (max-width: 1099px) {
+  .px[data-js] .px-bar { row-gap: 0; }
+  .px[data-js] .px-nav::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    background: var(--px-scrim);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 120ms steps(2, jump-none), visibility 0s linear 120ms;
+  }
+  .px[data-js] .px-nav.is-open::before { opacity: 1; visibility: visible; transition: opacity 120ms steps(2, jump-none), visibility 0s; }
+  .px[data-js] .px-panel {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    z-index: 100;
+    width: min(360px, calc(100% - 32px));
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
+    padding: 16px 16px 20px;
+    background: var(--px-black);
+    color: var(--px-white);
+    border: 4px solid var(--px-white);
+    box-shadow: 0 0 0 4px var(--px-black), 0 0 0 8px var(--px-magenta);
+    transform: translate(-50%, -50%) scale(0.7);
+    opacity: 0;
+    visibility: hidden;
+    transition: transform 160ms steps(3, end), opacity 160ms steps(3, end), visibility 0s linear 160ms;
+  }
+  .px[data-js] .px-nav.is-open .px-panel {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+    visibility: visible;
+    transition: transform 160ms steps(3, end), opacity 160ms steps(3, end), visibility 0s;
+  }
+  .px[data-js] .px-panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+    border-bottom: 4px dashed var(--px-block);
+  }
+  .px[data-js] .px-list { flex-direction: column; flex-wrap: nowrap; gap: 4px; }
+  .px[data-js] .px-item { min-height: 48px; font-size: 0.875rem; }
+}
+.px-panel-title { margin: 0; color: var(--px-cyan); font-size: 1.5rem; line-height: 1; }
+.px-close {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 12px;
+  border: 4px solid var(--px-white);
+  background: var(--px-black);
+  color: var(--px-white);
+  font: inherit;
+  font-size: 1.5rem;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.px-close:hover { border-color: var(--px-cyan); color: var(--px-cyan); }
+.px-close:focus-visible { outline: 4px solid var(--px-magenta); outline-offset: 2px; }
+.px-close:active { transform: translate(2px, 2px); }
+.px-close:disabled { opacity: 0.5; cursor: not-allowed; }
+
+@media (max-width: 379px) {
+  .px-brand-name { font-size: 0.625rem; }
+  .px-logo { width: 24px; height: 24px; }
+}
+@media (min-width: 640px) {
+  .px-bar { padding: 16px 24px; gap: 8px 16px; }
+  .px-sound-state { display: inline; }
+  .px-brand-name { font-size: 1rem; }
+  .px-brand-sub { font-size: 1.5rem; }
+  .px-toggle { padding: 0 16px; font-size: 0.875rem; }
+}
+@media (min-width: 1100px) {
+  .px-bar { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); grid-template-areas: "brand nav sound"; padding: 16px 32px; }
+  .px-sound { justify-self: end; }
+  .px[data-js] .px-toggle { display: none; }
+  .px-list { flex-wrap: nowrap; }
+  .px-item { font-size: 0.875rem; }
+}
+@media (min-width: 1280px) {
+  .px-item { font-size: 1rem; padding-right: 16px; }
+  .px-item[aria-current="page"]::after { right: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .px-cursor,
+  .px[data-js] .px-nav::before,
+  .px[data-js] .px-nav.is-open::before,
+  .px[data-js] .px-panel,
+  .px[data-js] .px-nav.is-open .px-panel { transition: none; }
+  .px-panel:hover .px-cursor svg,
+  .px-panel:focus-within .px-cursor svg { animation: none; }
+  .px-item:active, .px-sound:active, .px-toggle:active, .px-close:active { transform: none; }
+}
+
+/* sample page: start. It stands in for your own page; delete up to "sample page: end". */
+.demo-page { width: 100%; box-sizing: border-box; }
+.demo-page *, .demo-page *::after { box-sizing: border-box; }
+.demo-page:focus { outline: none; }
+.demo-page :where(h1, h2, p, ul, figure, table) { margin: 0; padding: 0; list-style: none; min-width: 0; }
+.demo-page :where(h1, h2) { overflow-wrap: break-word; text-wrap: balance; }
+.demo-page :where(img) { display: block; width: 100%; object-fit: cover; }
+.demo-page :where(a) { color: inherit; text-underline-offset: 4px; }
+.demo-page :where(a, button, [tabindex="0"]):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.demo-page { max-width: 1200px; margin-inline: auto; padding: 32px 16px 64px; }
+@media (min-width: 768px) { .demo-page { padding: 56px 32px 96px; } }
+.demo-page h1 { font-family: var(--px-font-pixel); font-size: clamp(1.625rem, 0.9rem + 3.2vw, 3.5rem); font-weight: 400; line-height: 1.3; }
+.demo-page h1 + p { margin-top: 20px; color: var(--px-muted); font-size: 1.75rem; line-height: 1.15; }
+.demo-cab { margin-top: 32px; border: 4px solid var(--px-white); box-shadow: 8px 8px 0 var(--px-magenta); }
+.demo-cab img { aspect-ratio: 4 / 3; }
+.demo-games { display: grid; gap: 32px 24px; margin-top: 56px; }
+.demo-games h2 { color: var(--px-cyan); font-family: var(--px-font-pixel); font-size: 1rem; font-weight: 400; line-height: 1.5; }
+.demo-games p { margin-top: 8px; color: var(--px-muted); font-size: 1.5rem; line-height: 1.15; }
+@media (min-width: 768px) {
+  .demo-cab img { aspect-ratio: 21 / 9; }
+  .demo-games { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.demo-credit { margin-top: 48px; font-size: 0.9375rem; line-height: 1.6; }
+/* sample page: end */
+</style>
+</head>
+<body>
+<header class="px">
+  <a class="px-skip" href="#main">Skip to content</a>
+  <div class="px-bar">
+    <a class="px-brand" href="#home">
+      <svg class="px-logo" viewBox="0 0 8 8" aria-hidden="true" focusable="false">
+        <path class="px-logo-a" d="M3 1h1v7H0V7h1V5h1V3h1Z"/>
+        <path class="px-logo-b" d="M4 1h1v2h1v2h1v2h1v1H4Z"/>
+        <path class="px-logo-c" d="M3 2h1v1H3ZM2 4h1v1H2Z"/>
+      </svg>
+      <span class="px-brand-text"><span class="px-brand-name">Lowpoly</span><span class="px-brand-sub">games</span></span>
+    </a>
+    <nav class="px-nav" aria-label="Main">
+      <div class="px-panel" id="px-panel">
+        <div class="px-panel-head">
+          <p class="px-panel-title" id="px-panel-title">Select a page</p>
+          <button class="px-close" type="button">Close</button>
+        </div>
+        <span class="px-cursor" aria-hidden="true"><svg viewBox="0 0 8 8" focusable="false"><path d="M1 0h1v1h1v1h1v1h1v2H4v1H3v1H2v1H1Z"/></svg></span>
+        <ul class="px-list">
+          <li><a class="px-item" href="#games" aria-current="page">Games</a></li>
+          <li><a class="px-item" href="#devlog">Devlog</a></li>
+          <li><a class="px-item" href="#press-kit">Press kit</a></li>
+          <li><a class="px-item" href="#jobs">Jobs</a></li>
+          <li><a class="px-item" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+    <button class="px-sound" type="button" aria-pressed="false">
+      <svg viewBox="0 0 8 8" aria-hidden="true" focusable="false"><path d="M0 3h2V2h1V1h1v6H3V6H2V5H0Z"/><path class="px-wave" d="M5 3h1v2H5ZM7 2h1v4H7Z"/></svg>
+      <span class="px-sound-label">Sound</span><span class="px-sound-state" aria-hidden="true">: off</span>
+    </button>
+    <button class="px-toggle" type="button" aria-expanded="false" aria-controls="px-panel">Menu</button>
+  </div>
+</header>
+
+<!-- sample page: start. Everything up to "sample page: end" stands in for your own page; delete it, and the matching block in the CSS. -->
+<main class="demo-page" id="main" tabindex="-1">
+  <h1>Small games. Loud buttons.</h1>
+  <p>Made by four people and one very old joystick.</p>
+  <figure class="demo-cab"><img src="https://images.unsplash.com/photo-1511882150382-421056c89033?w=1800&amp;q=80&amp;auto=format&amp;fit=crop" alt="Dark amusement arcade with coin machines glowing in magenta and blue neon" style="object-position: 60% 55%"></figure>
+  <ul class="demo-games">
+    <li><h2>Moth Run</h2><p>Dodge every lamp in the city.</p></li>
+    <li><h2>Tiny Ferry</h2><p>Six goats, one boat, no plan.</p></li>
+    <li><h2>Last Bus</h2><p>It leaves in ninety seconds.</p></li>
+  </ul>
+  <p class="demo-credit">Sample games. Photos on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a> by <a href="https://unsplash.com/@carltraw?utm_source=component_library&amp;utm_medium=referral">Carl Raw</a>.</p>
+</main>
+<!-- sample page: end -->
+
+<script>
+(() => {
+  const root = document.querySelector('.px');
+  if (!root) return;
+  const nav = root.querySelector('.px-nav');
+  const panel = root.querySelector('.px-panel');
+  const cursor = root.querySelector('.px-cursor');
+  const items = Array.from(root.querySelectorAll('.px-item'));
+  const toggle = root.querySelector('.px-toggle');
+  const closeBtn = root.querySelector('.px-close');
+  const sound = root.querySelector('.px-sound');
+  const soundState = root.querySelector('.px-sound-state');
+  const wide = window.matchMedia('(min-width: 1100px)');
+  if (!nav || !panel || !cursor || !items.length) return;
+
+  root.setAttribute('data-js', '');
+
+  const currentIndex = Math.max(0, items.findIndex((a) => a.getAttribute('aria-current') === 'page'));
+  let pointed = -1;
+  let isOpen = false;
+
+  // Sound: off until the visitor asks for it.
+  let soundOn = false;
+  let audio = null;
+  const blip = (freq) => {
+    if (!soundOn) return;
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      audio = audio || new Ctx();
+      if (audio.state === 'suspended') audio.resume();
+      const t = audio.currentTime;
+      const osc = audio.createOscillator();
+      const gain = audio.createGain();
+      osc.type = 'square';
+      osc.frequency.setValueAtTime(freq, t);
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.exponentialRampToValueAtTime(0.05, t + 0.005);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.06);
+      osc.connect(gain);
+      gain.connect(audio.destination);
+      osc.start(t);
+      osc.stop(t + 0.08);
+    } catch (err) { /* audio unavailable */ }
+  };
+  sound.addEventListener('click', () => {
+    soundOn = !soundOn;
+    sound.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+    soundState.textContent = soundOn ? ': on' : ': off';
+    blip(990);
+  });
+
+  // The cursor: placed from layout offsets, so transforms never skew it.
+  const place = (index) => {
+    const item = items[index];
+    if (!item) return;
+    const x = item.offsetLeft + 8;
+    const y = item.offsetTop + Math.round((item.offsetHeight - 16) / 2);
+    cursor.style.setProperty('--px-x', x + 'px');
+    cursor.style.setProperty('--px-y', y + 'px');
+  };
+  const point = (index) => {
+    if (index === pointed) return;
+    if (pointed !== -1) items[pointed].classList.remove('is-pointed');
+    pointed = index;
+    items[index].classList.add('is-pointed');
+    place(index);
+    blip(520 + index * 110);
+  };
+  const rest = () => {
+    const focused = items.indexOf(document.activeElement);
+    if (pointed !== -1) items[pointed].classList.remove('is-pointed');
+    pointed = -1;
+    place(focused === -1 ? currentIndex : focused);
+  };
+
+  items.forEach((item, i) => {
+    item.addEventListener('pointerenter', () => point(i));
+    item.addEventListener('focus', () => point(i));
+  });
+  panel.addEventListener('pointerleave', rest);
+  panel.addEventListener('focusout', (event) => {
+    if (!panel.contains(event.relatedTarget)) rest();
+  });
+
+  // Arrow keys walk the bar (and the dialog list).
+  panel.addEventListener('keydown', (event) => {
+    const at = items.indexOf(document.activeElement);
+    if (at === -1) return;
+    let next = null;
+    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (at + 1) % items.length;
+    else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = (at - 1 + items.length) % items.length;
+    else if (event.key === 'Home') next = 0;
+    else if (event.key === 'End') next = items.length - 1;
+    if (next === null) return;
+    event.preventDefault();
+    items[next].focus();
+  });
+
+  // Dialog box below 1100px.
+  const trapList = () => [closeBtn, ...items];
+  const open = () => {
+    if (isOpen) return;
+    isOpen = true;
+    nav.classList.add('is-open');
+    panel.setAttribute('role', 'dialog');
+    panel.setAttribute('aria-modal', 'true');
+    panel.setAttribute('aria-labelledby', 'px-panel-title');
+    toggle.setAttribute('aria-expanded', 'true');
+    document.documentElement.style.overflow = 'hidden';
+    place(currentIndex);
+    items[currentIndex].focus({ preventScroll: true });
+  };
+  const close = (returnFocus) => {
+    if (!isOpen) return;
+    isOpen = false;
+    nav.classList.remove('is-open');
+    panel.removeAttribute('role');
+    panel.removeAttribute('aria-modal');
+    panel.removeAttribute('aria-labelledby');
+    toggle.setAttribute('aria-expanded', 'false');
+    document.documentElement.style.overflow = '';
+    if (returnFocus) toggle.focus({ preventScroll: true });
+    window.requestAnimationFrame(rest);
+  };
+
+  toggle.addEventListener('click', () => (isOpen ? close(true) : open()));
+  closeBtn.addEventListener('click', () => close(true));
+  items.forEach((item) => item.addEventListener('click', () => close(false)));
+  nav.addEventListener('click', (event) => {
+    if (isOpen && event.target === nav) close(true);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (!isOpen) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      close(true);
+      return;
+    }
+    if (event.key !== 'Tab') return;
+    const list = trapList();
+    const first = list[0];
+    const last = list[list.length - 1];
+    if (!list.includes(document.activeElement)) {
+      event.preventDefault();
+      first.focus();
+    } else if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+
+  const replace = () => place(pointed === -1 ? currentIndex : pointed);
+  const onBreakpoint = () => {
+    if (wide.matches) close(false);
+    replace();
+  };
+  if (typeof wide.addEventListener === 'function') wide.addEventListener('change', onBreakpoint);
+  else if (typeof wide.addListener === 'function') wide.addListener(onBreakpoint);
+  window.addEventListener('resize', replace);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(replace);
+  replace();
+})();
+</script>
+</body>
+</html>

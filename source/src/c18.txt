@@ -1,0 +1,117 @@
+=== meta
+{ dir: 'cards/18-polaroid-fan', p: 'pn', title: 'Polaroid Fan', brand: 'Long Weekend', style: 'Fanned instant photos', diff: 'medium', genre: 'playful',
+  summary: 'Seven instant photos held like a hand of cards, each with a handwritten line on its white edge.',
+  interaction: 'Press a photo to pull it out, step with the arrow keys, or gather the fan into a pile.',
+  fonts: ['Work Sans:wght@400;500;600;700', 'Reenie Beanie'],
+  sig: 'the handwriting on the photos tells the whole weekend in order, from Friday to Monday',
+  crit: 'P5 H5 E5 S5 R5 V4 · weakest: V, polaroids are a familiar device; the fan, the single story and the clean field keep it fresh',
+  live: 'Gather them up · all photos of the weekend can always be gathered or spread again, so the button is never switched off',
+  doc: {
+    what: 'Build a photo story for Long Weekend, a fictional travel club. Seven instant photos are held like a hand of cards. Each has a handwritten line, and read from left to right they tell one weekend by the sea.',
+    comp: 'The headline is centred at the top, and the fan takes the middle of the section. The photos are up to 270px wide and turn around one point far below them, so they form an even arc. One button sits under the fan, with the credit line at the bottom. On phones the photos are 150px wide and the arc is tighter.',
+    art: 'A flat coral field with near-black text. The photos have a clean white frame with a wide lower edge, square corners and a soft shadow, because they are objects lying on each other. Handwriting is Reenie Beanie at a large size. The rest is Work Sans, 700 for the headline. The blues in the photos are the only cold colours.',
+    inter: 'Pressing a photo pulls it up out of the fan, straightens it and grows it by a quarter, while the others make a little room. Pressing it again puts it back. The button slides all photos into one untidy pile and spreads them out again. The movement is short, with a slight overshoot.',
+    acc: 'Each photo is a button named after its caption, with `aria-expanded` for the pulled one. The left and right arrows pull the next photo, and Escape puts it back. Reduced motion changes places at once. With scripting off, the photos lie in rows with a small turn each.',
+    content: 'Headline: "We only went for the weekend." Seven handwritten captions of two to five words in one voice. Credit the photographers.',
+    accept: ['The fan is centred at every width and never leaves the screen.', 'The pulled photo is fully visible and on top.', 'Every caption fits on one line.', 'The order of the photos stays the same after gathering.', 'All photos can be reached by keyboard.'] } }
+=== css
+:root {
+  --pn-bg: oklch(74% 0.155 32);
+  --pn-ink: oklch(18% 0.035 30);
+  --pn-soft: oklch(28% 0.06 30);
+  --pn-paper: oklch(98.5% 0.006 80);
+  --pn-wait: oklch(80% 0.03 220);
+  --pn-shadow: oklch(35% 0.12 30 / 0.3);
+  --pn-focus: var(--pn-ink);
+  --pn-hand: "Reenie Beanie", "Segoe Print", cursive;
+  --pn-font: "Work Sans", "Segoe UI", system-ui, sans-serif;
+}
+
+.pn { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; justify-items: center; padding: 36px 32px 20px; overflow: clip; }
+.pn-title { font-size: clamp(2.25rem, 1.2rem + 3.2vw, 4rem); font-weight: 700; line-height: 0.98; letter-spacing: -0.055em; text-align: center; overflow-wrap: break-word; }
+.pn-fan { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; width: 100%; margin-block: 32px; list-style: none; }
+.pn-photo { display: block; width: var(--w, 220px); padding: 12px 12px 0; border: 0; background: var(--pn-paper); color: var(--pn-ink); box-shadow: 0 8px 24px var(--pn-shadow); text-align: center; cursor: pointer; }
+.pn-photo img { display: block; width: 100%; aspect-ratio: 1; background: var(--pn-wait); object-fit: cover; }
+.pn-photo span { display: block; padding: 8px 0 12px; font: 400 clamp(1.25rem, calc(var(--w, 220px) * 0.135), 2.25rem)/1 var(--pn-hand); white-space: nowrap; }
+.pn-fan li:nth-child(odd) { rotate: -2deg; }
+.pn-fan li:nth-child(even) { rotate: 2deg; }
+.pn-photo:active { filter: brightness(0.96); }
+
+.pn[data-js] .pn-fan { --w: clamp(150px, min(21vw, 35svh), 300px); position: relative; display: block; align-self: center; height: calc(var(--w) * 1.66); margin-block: 8px 20px; }
+.pn[data-js] .pn-fan li { --turn: calc(var(--i) * var(--step, 9.5deg)); position: absolute; left: calc(50% - var(--w) / 2); top: calc(var(--w) * 0.12); z-index: var(--z, 0); rotate: none; transform: rotate(var(--turn)); transform-origin: 50% var(--far, 340%); transition: transform 0.5s cubic-bezier(0.3, 1.25, 0.5, 1); }
+.pn[data-js] .pn-fan li:hover:not([data-on]) { transform: rotate(var(--turn)) translateY(-14px); }
+.pn[data-js] .pn-fan li[data-on] { z-index: 20; transform: rotate(0deg) translateY(calc(var(--w) * 0.6)) scale(1.2); }
+.pn[data-js] .pn-fan[data-pile] li { transform: rotate(calc(var(--i) * 0.5deg)) rotate(var(--messy)); }
+
+.pn-foot { display: grid; justify-items: center; gap: 16px; }
+.pn-all { min-width: 212px; min-height: 52px; padding: 0 28px; border: 0; border-radius: 26px; background: var(--pn-ink); color: var(--pn-paper); font: 600 1.0625rem/1 var(--pn-font); white-space: nowrap; cursor: pointer; }
+.pn-all:hover { background: var(--pn-paper); color: var(--pn-ink); }
+.pn-all:active { transform: scale(0.98); }
+.pn:not([data-js]) .pn-all { display: none; }
+.pn-credit { color: var(--pn-soft); font-size: 0.875rem; text-align: center; }
+.pn-credit a { color: inherit; text-underline-offset: 3px; }
+.pn-credit a:hover { color: var(--pn-ink); }
+
+@media (max-width: 767px) {
+  .pn { padding: 32px 16px 20px; }
+  .pn[data-js] .pn-fan { --step: 9deg; --far: 210%; --w: clamp(120px, 37vw, 210px); height: calc(var(--w) * 2); }
+  .pn[data-js] .pn-fan li[data-on] { transform: rotate(0deg) translateY(calc(var(--w) * 0.6)) scale(1.5); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pn[data-js] .pn-fan li { transition: none; }
+  .pn-all:active { transform: none; }
+}
+=== html
+<section class="pn" aria-labelledby="pn-title">
+  <h2 class="pn-title" id="pn-title">We only went for the weekend</h2>
+  <ul class="pn-fan" data-fan>
+    <li><button class="pn-photo" type="button">{{img:18-summer:0:640}}<span>friday, shoes off</span></button></li>
+    <li><button class="pn-photo" type="button">{{img:18-summer:3:640}}<span>found the shade</span></button></li>
+    <li><button class="pn-photo" type="button">{{img:18-summer:5:640}}<span>lunch, all of it</span></button></li>
+    <li><button class="pn-photo" type="button">{{img:18-summer:2:640}}<span>too slow!</span></button></li>
+    <li><button class="pn-photo" type="button">{{img:18-summer:6:640}}<span>guess who</span></button></li>
+    <li><button class="pn-photo" type="button">{{img:18-summer:4:640}}<span>not our boat</span></button></li>
+    <li><button class="pn-photo" type="button">{{img:18-summer:1:640}}<span>monday. already?</span></button></li>
+  </ul>
+  <div class="pn-foot">
+    <button class="pn-all" type="button" data-all>Gather them up</button>
+    <p class="pn-credit">{{credit:18-summer}}</p>
+  </div>
+</section>
+=== js
+const fan = $('[data-fan]'), items = [...fan.children], buttons = $$('.pn-photo'), all = $('[data-all]');
+const MESSY = [-4, 5, -2, 3, -6, 2, -3]; // Degrees, so the pile looks thrown down
+const middle = (items.length - 1) / 2;
+let on = -1;
+
+items.forEach((li, i) => {
+  li.style.setProperty('--i', i - middle);
+  li.style.setProperty('--z', i);
+  li.style.setProperty('--messy', `${MESSY[i % MESSY.length]}deg`);
+});
+const spread = (yes) => {
+  fan.toggleAttribute('data-pile', !yes);
+  all.textContent = yes ? 'Gather them up' : 'Spread them out';
+};
+function pull(i) {
+  on = i;
+  if (i >= 0) spread(true);
+  items.forEach((li, n) => {
+    li.toggleAttribute('data-on', n === i);
+    buttons[n].setAttribute('aria-expanded', n === i);
+    // The neighbours lean away to make room for the one that is out.
+    li.style.setProperty('--i', n - middle + (i < 0 || n === i ? 0 : Math.sign(n - i) * 0.35));
+  });
+}
+buttons.forEach((b, i) => b.addEventListener('click', () => pull(i === on ? -1 : i)));
+all.addEventListener('click', () => { const pile = fan.hasAttribute('data-pile'); pull(-1); spread(pile); });
+fan.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') { pull(-1); return; }
+  const by = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+  if (!by) return;
+  e.preventDefault();
+  const at = buttons.indexOf(document.activeElement), to = Math.max(0, Math.min(items.length - 1, at + by));
+  buttons[to].focus();
+  pull(to);
+});
+pull(-1);

@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Postmarked · Lisbon Weekends</title>
+<style>
+@font-face {
+  font-family: DM;
+  src: url('../assets/dm.woff2');
+  font-weight: 100 1000;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f8e3bf;
+  color: #20396b;
+  font:
+    550 15px DM,
+    Arial,
+    sans-serif;
+}
+main {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 4.2vh 5vw 6vh;
+  background-color: #f8e6c9;
+  background-image:
+    repeating-linear-gradient(0deg, #bc8b5c0c 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, #fff5 0 1px, transparent 1px 3px);
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: none;
+  padding: 0;
+  background: none;
+}
+button:focus-visible {
+  outline: 3px solid #0862cf;
+  outline-offset: 5px;
+}
+header,
+.brand,
+#stamps,
+.body,
+#save,
+#flip,
+.backhead {
+  display: flex;
+  align-items: center;
+}
+header,
+.body,
+.backhead {
+  justify-content: space-between;
+}
+.brand {
+  font: italic 700 clamp(25px, 2.4vw, 50px) Georgia;
+  letter-spacing: -0.065em;
+  gap: 9px;
+}
+.brand svg {
+  width: 1.24em;
+  height: 1.24em;
+}
+#save {
+  gap: 10px;
+  padding: 11px 18px;
+  border: 1.5px solid;
+  border-radius: 30px;
+  font-size: 14px;
+}
+#save:hover {
+  background: #fff6;
+}
+.body {
+  margin: auto 0;
+  gap: 5vw;
+  padding: 7vh 0;
+}
+section {
+  width: 35%;
+  flex: none;
+}
+h1 {
+  font: 700 min(6.9vw, 12vh)/0.96 Georgia;
+  letter-spacing: -0.075em;
+  margin: 0;
+}
+h1 span {
+  white-space: nowrap;
+}
+p {
+  font-weight: 470;
+  max-width: 26em;
+  line-height: 1.5;
+  margin: 24px 0 0;
+  font-size: clamp(15px, 1.26vw, 21px);
+  text-wrap: balance;
+}
+#stamps {
+  gap: 1.3vw;
+  margin: 3.6vh 0 4.5vh;
+}
+.stamp {
+  width: clamp(78px, 7.5vw, 145px);
+  aspect-ratio: 0.92;
+  color: #fff3d8;
+  padding: 7px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: var(--ink);
+  outline: 5px dotted #fffaf0;
+  border: 4px solid #fffaf0;
+  box-shadow: 0 4px 9px #764c2130;
+  transform: rotate(var(--tilt));
+  transition: transform 0.22s;
+  position: relative;
+}
+.stamp svg {
+  display: block;
+  width: 70%;
+  margin: 0 auto 4px;
+}
+.stamp span {
+  font: 600 clamp(12px, 1vw, 18px) Georgia;
+}
+.stamp:hover,
+.stamp[aria-pressed='true'] {
+  transform: translateY(-7px) rotate(0deg);
+}
+.stamp[aria-pressed='true']:after {
+  content: '✓';
+  display: grid;
+  place-items: center;
+  position: absolute;
+  right: -10px;
+  top: -11px;
+  background: #153779;
+  color: white;
+  border-radius: 100%;
+  width: 25px;
+  height: 25px;
+}
+.stamp:focus-visible {
+  box-shadow: 0 0 0 9px #659ed1;
+}
+#flip {
+  background: #173974;
+  color: #fff6df;
+  gap: 16px;
+  border-radius: 30px;
+  font-weight: 650;
+  padding: 14px 24px;
+}
+#flip:hover {
+  background: #0f2b5a;
+}
+#paper {
+  flex: 1;
+  perspective: 1500px;
+  transform: rotate(3deg);
+  position: relative;
+}
+#paper:before {
+  content: '';
+  position: absolute;
+  inset: 1% 2% 0;
+  background: #fff6de;
+  transform: rotate(-8deg);
+  box-shadow: 0 18px 26px #8f663739;
+}
+.card {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.17, 0.76, 0.25, 1);
+}
+.turned .card {
+  transform: rotateY(180deg);
+}
+.front,
+.back {
+  grid-area: 1/1;
+  backface-visibility: hidden;
+  padding: 1.3vw;
+  background: #fffbef;
+  box-shadow: 0 8px 22px #74562a35;
+  position: relative;
+}
+.front {
+  display: flex;
+  flex-direction: column;
+}
+.front img {
+  width: 100%;
+  flex: 1;
+  object-fit: cover;
+  min-height: 0;
+  aspect-ratio: 1.53;
+}
+.caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0 0;
+  font: italic bold 2.5vw Georgia;
+  letter-spacing: -0.065em;
+}
+.caption small {
+  font: 600 1vw DM;
+  letter-spacing: 0;
+}
+.back {
+  transform: rotateY(180deg);
+  padding: 3vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.6vw;
+}
+.backhead {
+  border-bottom: 1px solid #aaa387;
+  padding-bottom: 12px;
+}
+h2 {
+  font: italic bold 3.1vw Georgia;
+  letter-spacing: -0.06em;
+  margin: 0;
+}
+.backhead span {
+  padding: 9px;
+  border: 1px dashed currentColor;
+  transform: rotate(6deg);
+  font: 600 1.1vw DM;
+}
+h3 {
+  margin: 0;
+  font-size: clamp(16px, 1.5vw, 30px);
+  letter-spacing: -0.04em;
+}
+.back p {
+  margin-top: 6px;
+  font-size: clamp(14px, 1.24vw, 24px);
+  line-height: 1.45;
+  max-width: unset;
+}
+footer {
+  text-align: right;
+  font-size: 13px;
+}
+@media (max-width: 1000px) {
+  .back {
+    gap: 14px;
+    padding: 22px;
+  }
+  #stamps {
+    gap: 18px;
+  }
+  .stamp {
+    width: 72px;
+  }
+  #paper {
+    transform: rotate(2deg);
+  }
+}
+@media (max-width: 810px), (max-aspect-ratio: 1/1) {
+  main {
+    padding: 20px 5vw 28px;
+  }
+  .body {
+    flex-direction: column-reverse;
+    gap: 6vh;
+    padding: 5vh 0 3vh;
+  }
+  #paper {
+    width: min(93%, 550px);
+    flex: none;
+  }
+  section {
+    width: 100%;
+    text-align: center;
+  }
+  h1 {
+    font-size: clamp(37px, 8.8vw, 65px);
+  }
+  h1 br {
+    display: none;
+  }
+  p {
+    margin: 14px auto 0;
+    font-size: 15px;
+  }
+  #stamps,
+  #flip {
+    justify-content: center;
+  }
+  #stamps {
+    margin: 26px 0;
+    gap: 23px;
+  }
+  #flip {
+    margin: auto;
+  }
+  .front {
+    padding: 10px;
+  }
+  .front img {
+    min-height: 210px;
+  }
+  .caption {
+    font-size: 24px;
+  }
+  .caption small,
+  .backhead span {
+    font-size: 11px;
+  }
+  .back {
+    gap: 12px;
+    padding: 16px;
+  }
+  h2 {
+    font-size: 27px;
+  }
+  .back p {
+    margin-top: 4px;
+    font-size: 13px;
+  }
+  footer {
+    text-align: center;
+    margin-top: 8px;
+  }
+  #save {
+    padding: 9px 13px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 460px) {
+  .brand {
+    font-size: 22px;
+    gap: 4px;
+  }
+  #save {
+    padding: 9px 11px;
+    gap: 5px;
+  }
+  .caption {
+    font-size: 20px;
+  }
+  .caption small {
+    font-size: 10px;
+  }
+}
+@media (max-width: 350px) {
+  .brand {
+    font-size: 19px;
+  }
+  #save svg {
+    display: none;
+  }
+  .stamp {
+    width: 65px;
+  }
+  h2 {
+    font-size: 24px;
+  }
+  .backhead span {
+    font-size: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+</style></head><body><main>
+<header><div class="brand"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="18" r="16"/><ellipse cx="18" cy="18" rx="7.5" ry="16"/><path d="M2 18h32M6 8q12 6 24 0M6 28q12-6 24 0"/></svg>Postmarked</div>
+<button id="save"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 1v13m-5-5 5 5 5-5M2 13v5h16v-5"/></svg>Save itinerary</button></header>
+<div class="body">
+<section><h1>48 hours <br><span>in Lisbon.</span></h1><p>Pick a stamp and flip the postcard for a weekend built around what you love.</p>
+<div id="stamps" role="group" aria-label="Choose a weekend theme">
+<button class="stamp" style="--ink:#c34727;--tilt:-4deg"><svg viewBox="0 0 50 44" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14Q25-8 46 14l-5 20Q26 43 9 34zM4 14Q24 30 46 14M12 21l3 13m5-10 1 12m7-12v12m9-15-2 14"/><ellipse cx="25" cy="13" rx="13" ry="6"/></svg><span>Food</span></button>
+<button class="stamp" style="--ink:#1e5c99;--tilt:5deg"><svg viewBox="0 0 50 44" fill="none" stroke="currentColor" stroke-width="2"><path d="M25 3v28H5zM30 10l11 20H30zM3 34q5-3 10 0t10 0 10 0 10 0M3 40q5-3 10 0t10 0 10 0 10 0"/></svg><span>Coast</span></button>
+<button class="stamp" style="--ink:#537647;--tilt:-3deg"><svg viewBox="0 0 50 44" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14 25 2l21 12zM6 18h38M10 20v14m10-14v14m10-14v14m10-14v14M6 36h38M3 41h44"/></svg><span>Culture</span></button>
+</div>
+<button id="flip"><span>Flip postcard</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 9c5-7 17-7 20 0m-7 0h7V2M2 15c5 7 17 7 20 0M2 22v-7h7"/></svg></button></section>
+<div id="paper"><div class="card">
+<div class="front"><img src="../assets/postcard.webp" alt="Yellow tram on a sunny hillside above the Lisbon waterfront"><div class="caption">Lisboa, Portugal<small id="edition"></small></div></div>
+<div class="back" aria-hidden="true"><div class="backhead"><h2 id="trip"></h2><span>Lisboa<br>48h</span></div><div><h3>Day one</h3><p id="first"></p></div><div><h3>Day two</h3><p id="second"></p></div></div>
+</div></div></div><footer>Weekend guides &nbsp; / &nbsp; Portugal</footer>
+</main><script>
+const $ = (s) => document.querySelector(s)
+const guides = [
+  [
+    'Food',
+    'A table for two',
+    'Begin in Belém with a warm custard tart. Walk by the river, then head for the food stalls at Mercado da Ribeira.',
+    'Find a neighborhood café in Graça. Take a long lunch in Alfama and end the day with a cherry liqueur in Rossio.',
+  ],
+  [
+    'Coast',
+    'Along the water',
+    'Walk the riverfront from the Tower of Belém toward the MAAT. Stay for the sunset over the Tagus.',
+    'Take the train west to Cascais. Walk the promenade toward Estoril with a picnic stop at the beach.',
+  ],
+  [
+    'Culture',
+    'Tiles & tales',
+    'Explore the courtyards and painted tiles at the National Tile Museum. Wander the lanes of Alfama after lunch.',
+    'Look for contemporary art in Chiado. Browse the bookshops and spend the evening listening to fado.',
+  ],
+]
+const stamps = [...document.querySelectorAll('.stamp')]
+let choice = 0,
+  flipped = false
+function show(turn) {
+  flipped = turn
+  $('#paper').classList.toggle('turned', turn)
+  $('.front').setAttribute('aria-hidden', turn)
+  $('.back').setAttribute('aria-hidden', !turn)
+  $('#flip span').textContent = turn ? 'Show postcard' : 'Flip postcard'
+  $('#flip').setAttribute('aria-expanded', turn)
+}
+function select(i) {
+  choice = i
+  stamps.forEach((b, j) => b.setAttribute('aria-pressed', i === j))
+  const [theme, title, first, second] = guides[i]
+  $('#edition').textContent = theme + ' edition'
+  $('#trip').textContent = title
+  $('#first').textContent = first
+  $('#second').textContent = second
+}
+stamps.forEach((el, i) => (el.onclick = () => select(i)))
+$('#flip').onclick = () => show(!flipped)
+$('#save').onclick = () => {
+  const [theme, title, first, second] = guides[choice]
+  const a = document.createElement('a')
+  a.download = 'lisbon-' + theme.toLowerCase() + '.txt'
+  a.href = URL.createObjectURL(
+    new Blob(
+      [
+        '48 hours in Lisbon / ' +
+          title +
+          '\n\nDay one\n' +
+          first +
+          '\n\nDay two\n' +
+          second +
+          '\n\nCheck local opening hours before setting out.',
+      ],
+      { type: 'text/plain;charset=utf-8' },
+    ),
+  )
+  a.click()
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000)
+}
+select(0)
+show(false)
+</script></body></html>

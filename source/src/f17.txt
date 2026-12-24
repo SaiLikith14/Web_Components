@@ -1,0 +1,160 @@
+=== meta
+{ dir: 'feature-sections/17-working-recipe', p: 'wr', title: 'Working Recipe', brand: 'Ladle', style: 'The product page as the demo', diff: 'medium', genre: 'editorial',
+  summary: 'A recipe page that scales itself, changes units and times the pan. That is the feature list.',
+  interaction: 'Change the number of people, switch between grams and cups, tick off steps and start the timer.',
+  fonts: ['Alike', 'Cabin:wght@400;600;700'],
+  sig: 'one real recipe, with each feature working exactly where you would need it',
+  crit: 'P5 H4 E5 S5 R5 V5 · weakest: H, recipe and features share the page; only the features are tomato red',
+  doc: {
+    what: 'Build a feature section for Ladle, a fictional cooking app. It shows one recipe page, for eggs in tomato sauce, and the features are the parts of that page that work: it does the sums, converts the units and times the pan. No separate explanation is needed, because visitors just use it.',
+    comp: 'Two columns. A tall photo of the pan fills the left five parts of twelve, from top to bottom. The right seven parts hold the headline and, under it, two columns: ingredients with the people and unit controls, and the four steps with the timer. On phones the photo comes after the headline and everything is one column.',
+    art: 'White page, near-black text, and tomato red for everything that can be used. Alike, a calm serif, for the headline and column heads, and Cabin for the text. Amounts are bold and line up in their own column. Thin rules between lines. No cards, tags, stars or cooking icons.',
+    inter: 'People go from 1 to 8 and every amount follows, rounded to something a kitchen can measure, with proper fractions. Units switch between metric and US cups and ounces. Steps can be ticked and are then crossed out. The timer counts down ten minutes, can be paused, and says when it is done.',
+    acc: 'The amount of people is announced when it changes. Units are radio buttons and steps are checkboxes with the full step as the label. The timer is spoken only when it starts, pauses and ends, not every second. Buttons are 44px or larger. With scripting off, the recipe for two is complete.',
+    content: 'Headline: "A recipe that does the sums." Six ingredients with an amount for two people and a unit, and four short steps. The recipe is real enough to cook. The app is fictional.',
+    accept: ['Amounts for four people are exactly double those for two.', 'No amount ever shows more than one fraction.', 'Switching units and back gives the same amounts.', 'The timer keeps the right time even if the tab was in the background.', 'A ticked step can be read by a screen reader as done.'] } }
+=== css
+:root {
+  --wr-bg: oklch(99% 0.002 60);
+  --wr-ink: oklch(21% 0.015 40);
+  --wr-red: oklch(52% 0.19 30);
+  --wr-deep: oklch(42% 0.16 29);
+  --wr-line: oklch(87% 0.008 60);
+  --wr-focus: var(--wr-red);
+  --wr-font: "Cabin", "Segoe UI", system-ui, sans-serif;
+  --wr-font-display: "Alike", Georgia, serif;
+}
+
+.wr { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); }
+.wr-pic { position: relative; min-height: 100%; background: var(--wr-line); }
+.wr-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.wr-by { position: absolute; left: 0; bottom: 0; padding: 4px 12px; background: var(--wr-bg); font-size: 0.8125rem; }
+.wr-by a { color: inherit; }
+.wr-page { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: space-between; gap: 32px 56px; padding: 44px max(48px, calc((100vi - 1640px) / 2)) 32px 56px; }
+.wr-title { grid-column: 1 / -1; font: 400 clamp(2.75rem, 1rem + 4.9vw, 6.5rem)/1.06 var(--wr-font-display); letter-spacing: -0.035em; overflow-wrap: break-word; }
+.wr-col { display: flex; flex-direction: column; }
+.wr-col h3 { margin-bottom: 16px; font: 400 1.75rem/1.1 var(--wr-font-display); letter-spacing: -0.02em; }
+.wr-set { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 12px; color: var(--wr-red); font-weight: 700; }
+.wr-step { display: flex; align-items: center; gap: 4px; }
+.wr-step output { min-width: 5.2em; text-align: center; white-space: nowrap; }
+.wr-btn { display: grid; place-items: center; min-width: 44px; height: 44px; padding: 0; border: 2px solid var(--wr-red); border-radius: 22px; background: transparent; color: var(--wr-red); font: 700 1rem/1 var(--wr-font); white-space: nowrap; cursor: pointer; }
+.wr-btn:hover { background: var(--wr-red); color: var(--wr-bg); }
+.wr-btn svg { width: 18px; height: 18px; }
+.wr-units { display: flex; }
+.wr-unit { position: relative; }
+.wr-unit input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.wr-unit span { display: grid; place-items: center; min-height: 44px; padding: 0 12px; border-radius: 22px; }
+.wr-unit input:hover + span { text-decoration: underline; text-underline-offset: 4px; }
+.wr-unit input:checked + span { background: var(--wr-red); color: var(--wr-bg); text-decoration: none; }
+.wr-unit input:focus-visible + span { outline: 3px solid var(--wr-focus); outline-offset: 2px; }
+.wr-list { list-style: none; }
+.wr-list li { border-top: 1px solid var(--wr-line); }
+.wr-food li { display: grid; grid-template-columns: 6.4em minmax(0, 1fr); align-items: center; min-height: 48px; }
+.wr-food b { font-weight: 700; font-variant-numeric: tabular-nums; }
+.wr-do label { display: grid; grid-template-columns: 24px minmax(0, 1fr); align-items: start; gap: 16px; padding: 12px 0; cursor: pointer; }
+.wr-do input { width: 24px; height: 24px; margin: 0; accent-color: var(--wr-red); cursor: pointer; }
+.wr-do label:has(:checked) span { text-decoration: line-through; }
+.wr-time { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 4px 0 16px 40px; color: var(--wr-red); }
+.wr-time output { font-size: 2.25rem; font-weight: 700; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.wr-time .wr-btn { min-width: 128px; background: var(--wr-red); color: var(--wr-bg); }
+.wr-time .wr-btn:hover { border-color: var(--wr-deep); background: var(--wr-deep); }
+.wr-quiet { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.wr:not([data-js]) :is(.wr-set, .wr-time) { display: none; }
+
+@media (max-width: 1099px) { .wr-page { column-gap: 32px; padding-inline: 32px; } }
+@media (max-width: 899px) {
+  .wr { grid-template-columns: minmax(0, 1fr); }
+  .wr-page { display: contents; }
+  .wr-title { order: 1; padding: 36px 20px 24px; font-size: clamp(2.75rem, 12.5vw, 5rem); }
+  .wr-pic { order: 2; min-height: 0; aspect-ratio: 1; }
+  .wr-col { order: 3; padding: 28px 20px 12px; }
+  .wr-col ~ .wr-col { padding-bottom: 28px; }
+}
+=== html
+<section class="wr" aria-labelledby="wr-title">
+  <div class="wr-pic">{{img:f17-pan:0:1500}}<p class="wr-by">{{credit:f17-pan}}</p></div>
+  <div class="wr-page">
+    <h2 class="wr-title" id="wr-title">A recipe that does the sums.</h2>
+    <div class="wr-col">
+      <h3>Eggs in tomato</h3>
+      <div class="wr-set">
+        <div class="wr-step">
+          <button class="wr-btn" type="button" aria-label="One person fewer" data-more="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+          <output data-people>For 2</output>
+          <button class="wr-btn" type="button" aria-label="One person more" data-more="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+        </div>
+        <div class="wr-units" role="radiogroup" aria-label="Units">
+          <label class="wr-unit"><input type="radio" name="wr-unit" value="metric" checked><span>Grams</span></label>
+          <label class="wr-unit"><input type="radio" name="wr-unit" value="us"><span>Cups</span></label>
+        </div>
+      </div>
+      <ul class="wr-list wr-food" data-food>
+        <li><b>4</b><span>eggs</span></li>
+        <li><b>400 g</b><span>chopped tomatoes</span></li>
+        <li><b>1</b><span>onion, sliced</span></li>
+        <li><b>30 ml</b><span>olive oil</span></li>
+        <li><b>1 tsp</b><span>ground cumin</span></li>
+        <li><b>80 g</b><span>feta, crumbled</span></li>
+      </ul>
+    </div>
+    <div class="wr-col">
+      <h3>Four steps</h3>
+      <ol class="wr-list wr-do">
+        <li><label><input type="checkbox"><span>Soften the onion in the oil. Add the cumin.</span></label></li>
+        <li><label><input type="checkbox"><span>Add the tomatoes and let them bubble until thick.</span></label>
+          <div class="wr-time"><output data-clock>10:00</output><button class="wr-btn" type="button" data-timer>Start timer</button></div></li>
+        <li><label><input type="checkbox"><span>Make a dip for each egg and crack them in. Cover.</span></label></li>
+        <li><label><input type="checkbox"><span>When the whites are set, add the feta and eat from the pan.</span></label></li>
+      </ol>
+      <p class="wr-quiet" role="status" data-told></p>
+    </div>
+  </div>
+</section>
+=== js
+// Amounts for two people. unit: g, ml, tsp or nothing for things you count. cup: grams in one US cup.
+const FOOD = [{ n: 4 }, { n: 400, unit: 'g', cup: 245 }, { n: 1 }, { n: 30, unit: 'ml' }, { n: 1, unit: 'tsp' }, { n: 80, unit: 'g', cup: 150 }];
+const PARTS = [[0, ''], [0.25, '¼'], [0.33, '⅓'], [0.5, '½'], [0.67, '⅔'], [0.75, '¾'], [1, '']];
+let people = 2;
+
+function fraction(n) {
+  const whole = Math.floor(n + 0.001), rest = n - whole;
+  const near = PARTS.reduce((a, b) => (Math.abs(b[0] - rest) < Math.abs(a[0] - rest) ? b : a));
+  const full = whole + (near[0] === 1 ? 1 : 0);
+  return full || near[1] ? `${full || ''}${near[1]}` : '¼';
+}
+function amount({ n, unit, cup }, us) {
+  const much = (n * people) / 2;
+  if (!unit) return fraction(much);
+  if (unit === 'tsp') return `${fraction(much)} tsp`;
+  if (!us) return `${Math.round(much)} ${unit}`;
+  if (unit === 'ml') return `${fraction(much / 15)} tbsp`;
+  const cups = much / cup;
+  return `${fraction(cups)} ${cups > 1.1 ? 'cups' : 'cup'}`;
+}
+function sums() {
+  const us = $('[name="wr-unit"]:checked').value === 'us';
+  $$('[data-food] b').forEach((b, i) => { b.textContent = amount(FOOD[i], us); });
+  $('[data-people]').textContent = `For ${people}`;
+}
+$$('[data-more]').forEach((b) => b.addEventListener('click', () => { people = Math.min(8, Math.max(1, people + Number(b.dataset.more))); sums(); }));
+$('.wr-units').addEventListener('change', sums);
+sums();
+
+// The timer counts to a moment, not in ticks, so it stays right in a background tab.
+const FULL = 600, timer = $('[data-timer]'), told = $('[data-told]');
+let left = FULL, until = 0, tick = 0;
+const draw = () => { $('[data-clock]').textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`; };
+function stop(label, words) { clearInterval(tick); tick = 0; timer.textContent = label; told.textContent = words; }
+timer.addEventListener('click', () => {
+  if (tick) { stop('Carry on', 'Timer paused.'); return; }
+  if (!left) left = FULL;
+  until = Date.now() + left * 1000;
+  timer.textContent = 'Pause';
+  told.textContent = 'Timer started.';
+  draw();
+  tick = setInterval(() => {
+    left = Math.max(0, Math.ceil((until - Date.now()) / 1000));
+    draw();
+    if (!left) stop('Again', 'Ten minutes are up. Time for the eggs.');
+  }, 250);
+});

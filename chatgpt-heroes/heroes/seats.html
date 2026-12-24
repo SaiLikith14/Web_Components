@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seat 14 · The Aurelia</title>
+<style>
+@font-face {
+  font-family: DM;
+  src: url('../assets/dm.woff2') format('woff2');
+  font-weight: 100 1000;
+  font-display: swap;
+}
+* {
+  box-sizing: border-box;
+}
+:root {
+  --gold: #e4bf7b;
+  --ivory: #fff0cc;
+  --wine: #310610;
+  color-scheme: dark;
+}
+body {
+  margin: 0;
+  background: #24040e;
+  color: var(--ivory);
+  font:
+    16px DM,
+    Arial,
+    sans-serif;
+}
+main {
+  min-height: max(590px, 100svh);
+  background: radial-gradient(ellipse at 27% 47%, #711b26 0%, #480c1a 41%, #24030f 85%);
+  display: grid;
+  grid-template-columns: 59% 35%;
+  grid-template-rows: auto 1fr;
+  column-gap: 6%;
+  padding: 4vh 6vw 5vh;
+  align-items: center;
+}
+header,
+.logo,
+.legend,
+.summary,
+.controls,
+.legend span,
+.heading,
+.cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+header {
+  grid-column: 1/-1;
+  gap: 24px;
+}
+header:before,
+header:after {
+  content: '';
+  flex: 1;
+  height: 4px;
+  border-block: 1px solid #d6ac6370;
+}
+.logo {
+  font:
+    clamp(18px, 1.95vw, 34px) Georgia,
+    serif;
+  letter-spacing: 0.1em;
+  gap: 15px;
+  color: var(--gold);
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+.logo svg {
+  width: 1.36em;
+}
+.house {
+  text-align: center;
+}
+h1 {
+  font:
+    clamp(46px, min(6.5vw, 10vh), 112px)/1 Georgia,
+    serif;
+  margin: 0.38em 0 0.18em;
+  letter-spacing: -0.056em;
+}
+p {
+  margin: 0;
+  line-height: 1.4;
+  color: #f5d5bc;
+  font-size: clamp(15px, 1.27vw, 20px);
+}
+#map {
+  display: block;
+  width: 100%;
+  max-height: 52vh;
+  margin: 0.8em auto 0.5em;
+  overflow: visible;
+}
+#map .seat {
+  cursor: pointer;
+  outline: none;
+  color: #d24743;
+}
+#map .seat:hover,
+#map .seat:focus-visible {
+  color: #ffeabd;
+}
+#map .seat.chosen {
+  color: #f9cf73;
+}
+#map .seat:focus-visible .box {
+  stroke: #fff;
+  stroke-width: 2;
+}
+.legend {
+  gap: 25px;
+  font-size: 13px;
+  color: #ffdcc2;
+}
+.legend span {
+  gap: 7px;
+}
+.legend span:before {
+  content: '';
+  width: 13px;
+  height: 11px;
+  border-radius: 4px 4px 1px 1px;
+  background: #d24743;
+}
+.legend span + span:before {
+  background: #f9cf73;
+}
+.ticket {
+  align-self: center;
+  position: relative;
+  padding: clamp(18px, 2vw, 35px);
+  border: 1px solid #d6ac63b0;
+  outline: 1px solid #d6ac6360;
+  outline-offset: 5px;
+  background: #21010b52;
+  border-radius: 95px 95px 4px 4px;
+  margin-top: 22px;
+}
+.heading {
+  gap: 11px;
+  font:
+    clamp(18px, 1.8vw, 30px) Georgia,
+    serif;
+  color: var(--gold);
+  margin: 4px 0 18px;
+}
+.heading:before,
+.heading:after {
+  content: '✦';
+  font:
+    16px Georgia,
+    serif;
+}
+.view {
+  display: block;
+  width: 100%;
+  border: 1px solid #ad8148;
+  background: #1b0810;
+}
+.ticket p {
+  font-size: 14px;
+  min-height: 2.8em;
+  margin: 14px 0 12px;
+  text-align: center;
+  text-wrap: balance;
+}
+.controls {
+  gap: 14px;
+}
+label {
+  flex: 1;
+  font-size: 13px;
+  color: var(--gold);
+}
+select,
+button {
+  background: none;
+  color: inherit;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+}
+select {
+  display: block;
+  width: 100%;
+  border-bottom: 1px solid #d6ac6399;
+  padding: 6px 0 8px;
+  color: #fff0cd;
+  font:
+    24px Georgia,
+    serif;
+}
+option {
+  background: var(--wine);
+}
+button:focus-visible,
+select:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+.summary {
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 0 19px;
+}
+.summary strong {
+  font:
+    24px Georgia,
+    serif;
+  color: var(--gold);
+}
+.cta {
+  width: 100%;
+  background: linear-gradient(110deg, #e5bd76, #ffdead, #d9b56e);
+  color: var(--wine);
+  padding: 14px 5px;
+  border-radius: 2px;
+  font-weight: 760;
+  gap: 10px;
+}
+.cta:hover {
+  background: #ffe4bc;
+}
+dialog {
+  border: 1px solid var(--gold);
+  background: var(--wine);
+  padding: 25px;
+  max-width: min(350px, 88vw);
+  color: var(--ivory);
+}
+dialog::backdrop {
+  background: #170008b8;
+}
+dialog h2 {
+  font:
+    30px Georgia,
+    serif;
+  margin: 0 0 16px;
+}
+dialog p {
+  font-size: 15px;
+  margin: 12px 0 24px;
+}
+@media (max-width: 960px) {
+  main {
+    padding-inline: 4vw;
+    grid-template-columns: 55% 40%;
+    column-gap: 5%;
+  }
+  .ticket p {
+    font-size: 13px;
+  }
+  .summary {
+    font-size: 14px;
+  }
+}
+@media (max-width: 735px), (max-aspect-ratio: 9/10) {
+  main {
+    grid-template-columns: 100%;
+    grid-template-rows: auto 1fr auto;
+    min-height: 100svh;
+    padding: 21px 5vw 26px;
+  }
+  header {
+    gap: 10px;
+  }
+  .logo {
+    font-size: 16px;
+    gap: 8px;
+  }
+  h1 {
+    font-size: clamp(39px, 10vw, 62px);
+    margin-top: 19px;
+  }
+  p {
+    font-size: 13px;
+  }
+  #map {
+    margin: 8px auto;
+    max-height: 39vh;
+  }
+  .legend {
+    font-size: 12px;
+  }
+  .ticket {
+    margin: 25px auto 0;
+    max-width: 470px;
+    width: 96%;
+    border-radius: 4px;
+    padding: 15px;
+    display: grid;
+    grid-template-columns: 48% 48%;
+    column-gap: 4%;
+    align-items: center;
+  }
+  .heading {
+    grid-column: 1/-1;
+    margin: 0 0 13px;
+    font-size: 19px;
+  }
+  .view {
+    grid-row: 2;
+    grid-column: 1;
+  }
+  .ticket p {
+    grid-area: 2/2/3/3;
+    font-size: 12px;
+    text-align: left;
+    margin: 0;
+  }
+  .controls {
+    grid-area: 3/1/4/2;
+    gap: 10px;
+    margin: 14px 0;
+  }
+  label {
+    font-size: 12px;
+  }
+  select {
+    font-size: 18px;
+    padding: 4px 0;
+  }
+  .summary {
+    grid-area: 3/2/4/3;
+    display: block;
+    font-size: 12px;
+    padding: 0;
+  }
+  .summary strong {
+    display: block;
+    font-size: 21px;
+    margin-top: 3px;
+  }
+  .ticket .cta {
+    grid-column: 1/-1;
+    font-size: 15px;
+    padding: 12px;
+  }
+}
+</style>
+</head>
+<body>
+<main>
+ <header>
+  <div class="logo">
+   <svg viewBox="0 0 42 40" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true">
+     <path d="M21 38L1 14L7 10L21 38L10 7L17 4L21 38V1M21 38L41 14L35 10L21 38L32 7L25 4L21 38M9 35H33M13 39H29"/>
+   </svg>The Aurelia
+  </div>
+ </header>
+ <div class="house">
+  <h1>Take your seat.</h1>
+  <p>Choose a seat to see the view from your row.</p>
+  <svg id="map" viewBox="0 0 610 346" role="group" aria-label="Stalls seating. Arrow keys move the selection.">
+    <defs>
+      <linearGradient id="sheen" x2="0" y2="1"><stop stop-color="#ffedbe" stop-opacity=".36"/><stop offset=".55" stop-opacity="0"/><stop offset="1" stop-color="#450000" stop-opacity=".42"/></linearGradient>
+      <g id="velvet">
+        <path d="M-12-8Q-12-14 0-14T12-8V9H-12Z" fill="currentColor" stroke="#2f050c" stroke-width="2"/>
+        <rect x="-11" y="-13" width="22" height="20" rx="6" fill="url(#sheen)"/>
+        <rect x="-10" y="2" width="20" height="9" rx="3" fill="currentColor" stroke="#570813" stroke-width="1.5"/>
+        <path d="M-13-3V9M13-3V9" stroke="#cc8753" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M-9 5H9" stroke="#fff5b3" stroke-opacity=".32"/>
+      </g>
+    </defs>
+    <g fill="none" stroke="#d7b073">
+     <path d="M117 18Q305 83 493 18L487 43Q305 114 123 43Z" fill="#531c1d"/>
+     <path d="M120 50Q305 122 490 50"/>
+    </g>
+    <text x="305" y="70" text-anchor="middle" font-family="Georgia, serif" letter-spacing="7" fill="#ffdf9a" font-size="15">STAGE</text>
+    <g id="seats"></g>
+  </svg>
+  <div class="legend"><span>Available</span><span>Your seat</span></div>
+ </div>
+ <section class="ticket">
+  <div class="heading">View from <output id="seatName"></output></div>
+  <svg class="view" viewBox="0 0 360 190" role="img" aria-label="Illustrated stage view for the selected seat">
+   <defs>
+    <linearGradient id="velour"><stop stop-color="#530612"/><stop offset=".2" stop-color="#ed3c38"/><stop offset=".55" stop-color="#950c1c"/><stop offset=".84" stop-color="#520215"/><stop offset="1" stop-color="#a71b1c"/></linearGradient>
+    <linearGradient id="lights" x2="0" y2="1"><stop stop-color="#0f0929"/><stop offset=".75" stop-color="#59375d"/><stop offset="1" stop-color="#f47952"/></linearGradient>
+    <pattern id="pleats" width="12" height="120" patternUnits="userSpaceOnUse"><rect width="12" height="120" fill="url(#velour)"/></pattern>
+    <pattern id="bulbs" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.8" fill="#fff2ae"/></pattern>
+    <pattern id="chairs" width="30" height="28" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="28" height="28" rx="9" fill="url(#velour)" stroke="#260210" stroke-width="3"/></pattern>
+    <g id="wing">
+      <path d="M-153 -68H-48Q-117 -35 -132 16L-106 66H-153Z" fill="url(#pleats)"/>
+      <path d="M-155 27L-128 14L-127 20L-155 35Z" fill="#f6c57a"/>
+      <path d="M-182 -63H-159V72H-182Z" fill="#8c4825" stroke="#ffdf89" stroke-width="3"/>
+      <path d="M-175 -50V58M-167 -50V58" stroke="#f0b665" stroke-width="3"/>
+    </g>
+   </defs>
+   <rect width="360" height="190" fill="#23030d"/>
+   <g id="scene">
+     <rect x="-154" y="-68" width="308" height="132" fill="url(#lights)"/>
+     <circle cx="22" cy="4" r="38" fill="#ffc277"/>
+     <path d="M-141 66V0L-86 -27L-56 -4L-29 16L-12 13L21 31L74 -16L117 7L143 -26V66Z" fill="#34203b"/>
+     <path d="M-141 -3L-80 37L-31 24L12 52L94 1L149 -5V62H-141Z" fill="#180c2b"/>
+     <path d="M-85 -60L-60 61H14L-74 -60ZM84 -60L59 61H10L76 -60Z" fill="#fddd882e"/>
+     <path d="M-165 56H165L196 75H-195Z" fill="#b56536"/>
+     <path d="M-165 57H165" stroke="#e4ad64" stroke-width="3"/>
+     <use href="#wing"/><use href="#wing" transform="scale(-1,1)"/>
+     <path d="M-159 -71Q-111 -6 -58 -59Q-1 -9 58 -59Q109 -6 159 -71V-90H-159Z" fill="url(#pleats)" stroke="#f7ce80" stroke-width="3"/>
+     <rect x="-190" y="-83" width="380" height="14" fill="#b77a37" stroke="#ffdea4" stroke-width="2"/>
+     <rect x="-190" y="-82" width="380" height="11" fill="url(#bulbs)"/>
+   </g>
+   <path d="M0 0V190H21Q8 85 54 0ZM360 0V190H339Q352 85 306 0Z" fill="url(#pleats)"/>
+   <rect id="rows" width="360" height="56" fill="url(#chairs)"/>
+  </svg>
+  <p id="note" aria-live="polite"></p>
+  <div class="controls">
+   <label>Row<select id="row"></select></label>
+   <label>Seat<select id="number"></select></label>
+  </div>
+  <div class="summary"><span>One ticket</span><strong id="price"></strong></div>
+  <button class="cta" id="preview">Preview ticket</button>
+ </section>
+ <dialog aria-labelledby="detail">
+  <h2 id="detail">The Aurelia</h2>
+  <strong id="details"></strong>
+  <p>This preview shows a sample price and an illustrated view. No seat has been reserved.</p>
+  <button id="close" class="cta">Back to seating</button>
+ </dialog>
+</main>
+<script>
+const $ = (s) => document.querySelector(s),
+  rows = 'ABCDEFG',
+  holder = $('#seats'),
+  row = $('#row'),
+  seat = $('#number')
+const list = [],
+  ns = 'http://www.w3.org/2000/svg'
+let active
+for (let i = 0; i < 14; i++) seat.add(new Option(i + 1, i))
+for (let r = 0; r < rows.length; r++) {
+  row.add(new Option(rows[r], r))
+  for (let n = 0; n < 14; n++) {
+    const span = 30 + r * 0.93,
+      offset = n - 6.5
+    const x = 305 + span * offset + (n < 4 ? -17 : n > 9 ? 17 : 0),
+      bend = offset / 6.5
+    const y = 118 + 35 * r - 43 * bend * bend,
+      el = document.createElementNS(ns, 'g')
+    el.setAttribute('transform', 'translate(' + x + ' ' + y + ')rotate(' + -bend * 19 + ')')
+    el.setAttribute('role', 'button')
+    el.setAttribute('aria-label', 'Row ' + rows[r] + ' seat ' + (n + 1))
+    el.setAttribute('class', 'seat')
+    el.innerHTML =
+      '<rect class="box" x="-15" y="-16" width="30" height="32" rx="4" fill="transparent"/><use href="#velvet"/>'
+    el.onclick = () => select(r, n)
+    el.onkeydown = (e) => {
+      const keys = {
+        ArrowUp: [-1, 0],
+        ArrowDown: [1, 0],
+        ArrowLeft: [0, -1],
+        ArrowRight: [0, 1],
+        Enter: [0, 0],
+        ' ': [0, 0],
+      }
+      if (!(e.key in keys)) return
+      e.preventDefault()
+      const [a, b] = keys[e.key]
+      select(Math.max(0, Math.min(6, r + a)), Math.max(0, Math.min(13, n + b)))
+      list[active].focus()
+    }
+    holder.append(el)
+    list.push(el)
+  }
+}
+function select(r, n) {
+  active = r * 14 + n
+  row.value = r
+  seat.value = n
+  list.forEach((el, i) => {
+    el.setAttribute('tabindex', i === active ? 0 : -1)
+    el.classList.toggle('chosen', i === active)
+    el.setAttribute('aria-pressed', i === active)
+  })
+  const side = (n - 6.5) / 6.5,
+    zone = n < 4 ? 'left' : n > 9 ? 'right' : 'center',
+    scale = 1.1 - 0.071 * r
+  $('#scene').setAttribute(
+    'transform',
+    'translate(' +
+      (180 - side * 43) +
+      ' ' +
+      (90 - r * 2) +
+      ') scale(' +
+      scale * (1 - Math.abs(side) * 0.17) +
+      ' ' +
+      scale +
+      ') skewY(' +
+      -side * 5 +
+      ')',
+  )
+  $('#rows').setAttribute('y', 170 - r * 4)
+  const price = [98, 105, 105, 91, 84, 72, 62][r] - (zone === 'center' ? 0 : 14)
+  $('#price').textContent = '$' + price
+  $('#note').textContent =
+    (r < 2 ? 'Close to the stage' : r < 5 ? 'Midway back' : 'A wider view') +
+    (zone === 'center' ? ', looking straight ahead.' : ', angled from the ' + zone + ' aisle.')
+  $('#seatName').value = rows[r] + (n + 1)
+  $('#details').textContent = 'Row ' + rows[r] + ' • Seat ' + (n + 1) + ' • $' + price
+}
+row.onchange = seat.onchange = () => select(+row.value, +seat.value)
+$('#preview').onclick = () => $('dialog').showModal()
+$('#close').onclick = () => $('dialog').close()
+select(3, 13)
+</script>
+</body>
+</html>

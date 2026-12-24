@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timeline testimonials for Rootstock</title>
+<meta name="description" content="A testimonial section for a farm management app: one sample customer's story told as a timeline of quotes, with a line that draws as you scroll.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · testimonials · custom · component scope · signature: one farmer's two years told in four quotes down a forest-green line that grows with the reader's scroll, beside a pinned wheat panel introducing her */
+/* Hallmark · pre-emit critique: P5 H4 E5 S4 R4 V4 · weakest: V, a vertical timeline is quiet; large Lora period labels, the wheat panel and the self-drawing line carry the page */
+:root {
+  --tm-paper: oklch(98.6% 0.008 95);
+  --tm-wheat: oklch(89% 0.065 88);
+  --tm-wheat-line: oklch(80% 0.08 84);
+  --tm-forest: oklch(38% 0.075 150);
+  --tm-forest-deep: oklch(29% 0.06 152);
+  --tm-ink: oklch(24% 0.035 150);
+  --tm-muted: oklch(41% 0.035 150);
+  --tm-track: oklch(88% 0.035 95);
+  --tm-on-forest: oklch(93% 0.06 90);
+  --tm-font-serif: "Lora", Georgia, serif;
+  --tm-font-sans: "Mulish", "Segoe UI", system-ui, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  background: var(--tm-paper);
+  color: var(--tm-ink);
+  font-family: var(--tm-font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.tm {
+  padding: 80px 24px 128px;
+  background: var(--tm-paper);
+  color: var(--tm-ink);
+  font-family: var(--tm-font-sans);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+.tm *, .tm *::before, .tm *::after { box-sizing: border-box; }
+.tm :where(h2, h3, p, ol, figure, blockquote) { margin: 0; }
+.tm :where(h2, h3) { text-wrap: balance; }
+.tm :where(ol) { padding: 0; list-style: none; }
+.tm :focus-visible { outline: 3px solid var(--tm-forest); outline-offset: 3px; }
+
+.tm-wrap {
+  max-width: 1180px;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: 48px 96px;
+  align-items: start;
+}
+
+/* Intro panel */
+.tm-intro {
+  position: sticky;
+  top: 32px;
+  display: grid;
+  gap: 20px;
+  padding: 40px;
+  border-radius: 24px;
+  background: var(--tm-wheat);
+  color: var(--tm-ink);
+  container-type: inline-size;
+  overflow: hidden;
+}
+.tm-mono {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--tm-forest);
+  color: var(--tm-on-forest);
+  font-family: var(--tm-font-serif);
+  font-size: 1.375rem;
+  font-weight: 500;
+}
+.tm-title {
+  font-family: var(--tm-font-serif);
+  font-size: min(clamp(1.875rem, 1.4rem + 1.5vw, 2.75rem), 13cqi);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+.tm-about { font-size: 1.0625rem; }
+.tm-sample { padding-top: 16px; border-top: 1px solid var(--tm-wheat-line); color: var(--tm-muted); font-size: 0.875rem; }
+.tm-sprig { position: absolute; right: 24px; top: 20px; width: 64px; height: 80px; color: var(--tm-wheat-line); pointer-events: none; }
+
+/* Timeline */
+.tm-line { position: relative; padding: 8px 0 0 88px; }
+.tm-steps { display: grid; }
+.tm-track {
+  position: absolute;
+  left: 30px;
+  top: 32px;
+  bottom: 8px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--tm-track);
+  view-timeline-name: --tm-line;
+}
+.tm-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--tm-forest);
+  transform-origin: top center;
+}
+.tm[data-js] .tm-fill { transform: scaleY(var(--tm-progress, 0)); }
+@supports (animation-timeline: view()) {
+  .tm-fill {
+    animation: tm-draw linear both;
+    animation-timeline: --tm-line;
+    animation-range: cover 50svh cover calc(100% - 50svh);
+  }
+}
+
+.tm-step {
+  position: relative;
+  display: grid;
+  gap: 16px;
+  padding-bottom: 96px;
+  container-type: inline-size;
+  transition: opacity 640ms ease, transform 640ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.tm-step:last-child { padding-bottom: 0; }
+.tm[data-js] .tm-step:not(.is-in) { opacity: 0; transform: translateY(24px); }
+.tm-tick {
+  position: absolute;
+  left: -56px;
+  top: calc(0.52em - 1.5px);
+  width: 28px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--tm-forest);
+  font-size: min(clamp(2rem, 1.4rem + 2vw, 3.25rem), 22cqi);
+  transform-origin: left center;
+  transition: transform 520ms cubic-bezier(0.2, 0.7, 0.2, 1) 160ms;
+}
+.tm[data-js] .tm-step:not(.is-in) .tm-tick { transform: scaleX(0.3); }
+.tm-when {
+  font-family: var(--tm-font-serif);
+  font-size: min(clamp(2rem, 1.4rem + 2vw, 3.25rem), 22cqi);
+  font-weight: 500;
+  line-height: 1;
+  color: var(--tm-forest);
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+.tm-context { max-width: 52ch; color: var(--tm-muted); font-size: 0.9375rem; }
+.tm-context strong { color: var(--tm-ink); font-weight: 700; }
+.tm-quote { display: grid; gap: 12px; max-width: 34em; }
+.tm-quote blockquote p {
+  font-family: var(--tm-font-serif);
+  font-size: clamp(1.25rem, 1.05rem + 0.7vw, 1.625rem);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.tm-quote figcaption { color: var(--tm-muted); font-size: 0.9375rem; font-weight: 600; }
+
+@keyframes tm-draw { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+
+@media (max-width: 959px) {
+  .tm-wrap { grid-template-columns: minmax(0, 1fr); }
+  .tm-intro { position: static; max-width: 640px; }
+}
+@media (max-width: 599px) {
+  .tm { padding: 48px 16px 80px; }
+  .tm-intro { padding: 28px 24px; border-radius: 20px; }
+  .tm-sprig { width: 48px; height: 60px; }
+  .tm-line { padding-left: 48px; }
+  .tm-track { left: 10px; }
+  .tm-tick { left: -36px; width: 24px; }
+  .tm-step { padding-bottom: 72px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tm-fill, .tm[data-js] .tm-fill { animation: none; transform: none; }
+  .tm-step, .tm-tick { transition: none; }
+  .tm[data-js] .tm-step:not(.is-in) { opacity: 1; transform: none; }
+  .tm[data-js] .tm-step:not(.is-in) .tm-tick { transform: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="tm" aria-labelledby="tm-title">
+    <div class="tm-wrap">
+      <div class="tm-intro">
+        <svg class="tm-sprig" viewBox="0 0 96 120" aria-hidden="true" focusable="false"><path d="M60 118C58 84 56 52 62 6M60 92c-14-2-22-12-22-24 12 2 20 10 22 24zm0 0c12-4 18-14 16-26-10 4-16 14-16 26zM59 66c-13-2-21-12-21-24 12 2 20 10 21 24zm0 0c12-4 18-14 16-26-10 4-16 14-16 26zM59 40c-12-2-19-11-19-22 11 2 18 10 19 22zm1 0c11-4 16-13 15-24-9 4-15 13-15 24z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        <span class="tm-mono" aria-hidden="true">RA</span>
+        <h2 class="tm-title" id="tm-title">Two years at Hesketh Lane, in Rhian’s words</h2>
+        <p class="tm-about">Rhian Aldous runs a mixed dairy and barley farm with her son and daughter. She started on Rootstock one wet spring, mostly to stop losing paper notes.</p>
+        <p class="tm-sample">Sample story about a fictional customer.</p>
+      </div>
+
+      <div class="tm-line">
+        <span class="tm-track" aria-hidden="true"><span class="tm-fill" data-tm-fill></span></span>
+        <ol class="tm-steps">
+        <li class="tm-step" data-tm-step>
+          <span class="tm-tick" aria-hidden="true"></span>
+          <h3 class="tm-when">Week 1</h3>
+          <p class="tm-context"><strong>Sample context:</strong> a wet March, evening feeds logged in a dark barn.</p>
+          <figure class="tm-quote">
+            <blockquote><p>Honestly, I nearly gave up on day three. Then my son showed me barn mode, and I logged the whole evening feed with my gloves still on.</p></blockquote>
+            <figcaption>Rhian Aldous, farm manager, Hesketh Lane Farm</figcaption>
+          </figure>
+        </li>
+        <li class="tm-step" data-tm-step>
+          <span class="tm-tick" aria-hidden="true"></span>
+          <h3 class="tm-when">Month 3</h3>
+          <p class="tm-context"><strong>Sample context:</strong> the first lambing season with records on the app.</p>
+          <figure class="tm-quote">
+            <blockquote><p>First lambing where I wasn’t writing tag numbers on my arm. The vet asked for records and I sent her the link from the yard.</p></blockquote>
+            <figcaption>Rhian Aldous, farm manager, Hesketh Lane Farm</figcaption>
+          </figure>
+        </li>
+        <li class="tm-step" data-tm-step>
+          <span class="tm-tick" aria-hidden="true"></span>
+          <h3 class="tm-when">Year 1</h3>
+          <p class="tm-context"><strong>Sample context:</strong> the October planning talk at the kitchen table.</p>
+          <figure class="tm-quote">
+            <blockquote><p>We sat down in October with a whole year of field notes in one place. Moved the barley off the wet corner. Should have done it a decade ago.</p></blockquote>
+            <figcaption>Rhian Aldous, farm manager, Hesketh Lane Farm</figcaption>
+          </figure>
+        </li>
+        <li class="tm-step" data-tm-step>
+          <span class="tm-tick" aria-hidden="true"></span>
+          <h3 class="tm-when">Year 2</h3>
+          <p class="tm-context"><strong>Sample context:</strong> her daughter takes over the spring field work.</p>
+          <figure class="tm-quote">
+            <blockquote><p>My daughter runs the spring jobs from it now, and I mostly check in. It’s how the farm remembers things, instead of it all living in my head.</p></blockquote>
+            <figcaption>Rhian Aldous, farm manager, Hesketh Lane Farm</figcaption>
+          </figure>
+        </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const root = document.querySelector('.tm');
+  if (!root) return;
+  const steps = Array.from(root.querySelectorAll('[data-tm-step]'));
+  const fill = root.querySelector('[data-tm-fill]');
+  const track = fill ? fill.parentElement : null;
+  if (!steps.length || !fill) return;
+
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  root.setAttribute('data-js', '');
+
+  // Milestones fade in once.
+  const showAll = () => steps.forEach((s) => s.classList.add('is-in'));
+  if (still.matches || !('IntersectionObserver' in window)) {
+    showAll();
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-in');
+        io.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -15% 0px', threshold: 0.15 });
+    steps.forEach((s) => io.observe(s));
+  }
+
+  // The line: CSS scroll-driven animation where supported, this fallback elsewhere.
+  const cssDriven = window.CSS && CSS.supports && CSS.supports('animation-timeline: view()');
+  if (cssDriven || still.matches) return;
+
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const rect = track.getBoundingClientRect();
+    const mid = window.innerHeight / 2;
+    const p = rect.height > 0 ? Math.min(1, Math.max(0, (mid - rect.top) / rect.height)) : 1;
+    fill.style.setProperty('--tm-progress', p.toFixed(4));
+  };
+  const request = () => {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(update);
+  };
+  window.addEventListener('scroll', request, { passive: true });
+  window.addEventListener('resize', request);
+  update();
+})();
+</script>
+</body>
+</html>
