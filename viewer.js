@@ -2,42 +2,49 @@
 // library.js (names and summaries) loads first; library/<category>.js (code and prompts) loads when it is needed.
 // Addresses: "#" front page, "#navbars" one category, "#navbars/01-masthead" one section.
 (() => {
-  const DEVICES = {
-    desktop: { w: 1440, h: 900, label: 'Desktop' },
-    tablet: { w: 768, h: 1024, label: 'Tablet' },
-    mobile: { w: 390, h: 844, label: 'Mobile' },
-  };
+  // Desktop pages are drawn at least this wide, then scaled to fit
+  const DEVICES = { desktop: { w: 1440, h: 900, label: 'Desktop' }, tablet: { w: 768, h: 1024, label: 'Tablet' }, mobile: { w: 390, h: 844, label: 'Mobile' } };
+  // Short names for the menu
+  const SHORT = { 'hero-sections': 'Heroes', 'illustrated-heroes': 'Illustrated', 'cards': 'Carousels', 'feature-sections': 'Features', 'pricing-sections': 'Pricing', 'cta-sections': 'Calls to action' };
 
   const $ = (s) => document.querySelector(s);
   const els = {
-    home: $('#home'), intro: $('#intro'), chips: $('#chips'), find: $('#find'), wall: $('#wall'),
-    detail: $('#detail'), back: $('#back'), pickerWrap: $('#picker-wrap'), theme: $('#theme'),
-    list: $('#rail-list'), filter: $('#filter'), picker: $('#picker'),
-    title: $('#title'), summary: $('#summary'), facts: $('#facts'),
-    frame: $('#frame'), wrap: $('#frame-wrap'), stage: $('#stage'), size: $('#size'),
-    code: $('#code'), prompt: $('#prompt'), openTab: $('#open-tab'),
-    copyCode: $('#copy-code'), copyPrompt: $('#copy-prompt'),
-    fullscreen: $('#fullscreen'), reload: $('#reload'), toast: $('#toast'),
-    devices: $('.devices'), tabs: [...document.querySelectorAll('[role="tab"]')],
+    home: $('#home'), board: $('#board'), menu: $('#menu'), find: $('#find'), wall: $('#wall'), detail: $('#detail'), more: $('#more'),
+    nowTitle: $('#now-title'), nowSummary: $('#now-summary'), nowOpen: $('#now-open'), nowCopy: $('#now-copy'), nowNext: $('#now-next'), nowScreen: $('#now-screen'),
+    title: $('#title'), summary: $('#summary'), facts: $('#facts'), theme: $('#theme'), themeWrap: $('#theme-wrap'),
+    stage: $('#stage'), wrap: $('#frame-wrap'), frame: $('#frame'), size: $('#size'), devices: $('.devices'),
+    code: $('#code'), prompt: $('#prompt'), openTab: $('#open-tab'), copyCode: $('#copy-code'), copyPrompt: $('#copy-prompt'),
+    prev: $('#prev'), next: $('#next'), fullscreen: $('#fullscreen'), reload: $('#reload'), toast: $('#toast'),
+    tabs: [...document.querySelectorAll('[role="tab"]')],
   };
   const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+  const icon = (name) => { const t = document.createElement('template'); t.innerHTML = `<svg aria-hidden="true"><use href="#i-${name}"/></svg>`; return t.content.firstChild; };
+
+  els.poster = els.wrap.insertBefore(el('img', { className: 'poster', alt: '' }), els.frame);
 
   const library = window.LIBRARY, themes = window.SectionThemes;
   if (!library || !library.categories) {
+    els.board.hidden = true;
     els.wall.append(el('p', { className: 'empty', textContent: 'No sections yet. Run "node build.mjs" in this folder, then reload.' }));
     return;
   }
 
   const items = library.categories.flatMap((c) => c.items.map((i) => ({ ...i, cat: c.id, category: c.title })));
   const byId = new Map(items.map((i) => [i.id, i]));
-  let current = null, tab = 'preview', homeScroll = 0, view = '';
-  let device = readPref('device');
-  if (!DEVICES[device]) device = innerWidth < 700 ? 'mobile' : 'desktop';
-  let theme = readPref('theme');
-  if (!themes.THEMES[theme]) theme = '';
+  const inCat = (id) => items.filter((i) => i.cat === id);
+  const picks = (library.featured || []).map((id) => byId.get(id)).filter(Boolean);
+  const calm = matchMedia('(prefers-reduced-motion: reduce)'), mouse = matchMedia('(hover: hover) and (min-width: 768px)');
+  const narrow = () => innerWidth < 768;
+  let current = null, view = '', homeKey = null, homeScroll = 0;
 
   function readPref(k) { try { return localStorage.getItem('sections:' + k); } catch { return null; } }
   function writePref(k, v) { try { localStorage.setItem('sections:' + k, v); } catch { /* storage off */ } }
+  // A phone starts with the phone size, whatever was chosen on a wide window
+  const deviceKey = () => (narrow() ? 'device-phone' : 'device');
+  const firstDevice = () => { const d = readPref(deviceKey()); return DEVICES[d] ? d : narrow() ? 'mobile' : 'desktop'; };
+  let device = firstDevice();
+  let theme = readPref('theme');
+  if (!themes.THEMES[theme]) theme = '';
 
   // Code and prompts, one file per category
   const waiting = {};
@@ -51,189 +58,226 @@
     return waiting[item.cat].then(() => got()[item.id]);
   }
 
+  /* Live screens: a section in a small window, drawn at desktop size and scaled down */
+
+  function live(box, item, touchable) {
+    const f = el('iframe', { className: 'screen-live', title: `${item.title}, live`, tabIndex: -1, src: item.path });
+    if (!touchable) { f.style.pointerEvents = 'none'; f.setAttribute('aria-hidden', 'true'); }
+    f.addEventListener('load', () => { setTimeout(() => { f.dataset.ready = ''; }, 250); }, { once: true });
+    const size = () => { const s = box.clientWidth / 1440; if (s) { f.style.width = '1440px'; f.style.height = `${box.clientHeight / s}px`; f.style.transform = `scale(${s})`; } };
+    const ro = new ResizeObserver(size); ro.observe(box); size(); box.append(f);
+    return () => { ro.disconnect(); f.remove(); };
+  }
+
+  // Rest the mouse on a picture and it starts to play. One at a time.
+  let stopTile = null, tileTimer = 0;
+  function quietTile() { clearTimeout(tileTimer); if (stopTile) { stopTile(); stopTile = null; } }
+  function playTile(pic, item) { quietTile(); if (!mouse.matches || calm.matches) return; tileTimer = setTimeout(() => { stopTile = live(pic, item, false); }, 650); }
+
   /* Front page */
 
-  // big: the two double-size tiles have a taller picture of their own. soon: on the first screen, so do not wait.
-  function tile(item, showCategory, big, soon) {
-    const img = el('img', { alt: '', width: 1080, height: big ? 768 : 675, loading: soon ? 'eager' : 'lazy', decoding: 'async' });
-    if (big) img.addEventListener('error', () => { img.src = `thumbs/${item.id}.webp`; }, { once: true });
-    img.src = `thumbs/${item.id}${big ? '-big' : ''}.webp`;
-    const name = el('span', { className: 'tile-name', textContent: item.title });
-    const link = el('a', { className: 'tile-link', href: '#' + item.id }, el('span', { className: 'tile-pic' }, img), name);
+  let pick = 0, stopNow = null;
+  function showNow(play) {
+    const item = picks[pick % picks.length];
+    els.nowTitle.textContent = item.title;
+    els.nowSummary.textContent = item.summary;
+    els.nowOpen.href = '#' + item.id;
+    if (stopNow) { stopNow(); stopNow = null; }
+    const img = el('img', { className: 'screen-pic', src: item.thumb, alt: '', width: 1080, height: 675 });
+    const pic = narrow() || !mouse.matches ? el('a', { href: '#' + item.id }, img) : img;
+    if (pic !== img) pic.setAttribute('aria-label', `Open ${item.title}`);
+    els.nowScreen.replaceChildren(pic);
+    // On a touch screen it stays a picture, so that a finger can scroll past it
+    if (play && mouse.matches && !calm.matches) stopNow = live(els.nowScreen, item, true);
+  }
+  function restNow() { if (stopNow) { stopNow(); stopNow = null; } }
+  els.nowNext.addEventListener('click', () => { pick++; showNow(true); });
+  els.nowCopy.addEventListener('click', () => { const item = picks[pick % picks.length]; source(item).then((s) => copy(s.prompt, 'prompt'), failed); });
+
+  function tile(item, showCategory) {
+    const pic = el('span', { className: 'tile-pic' }, el('img', { src: item.thumb, alt: '', width: 1080, height: 675, loading: 'lazy', decoding: 'async' }));
+    const link = el('a', { className: 'tile-link', href: '#' + item.id }, pic, el('span', { className: 'tile-name', textContent: item.title }));
     if (showCategory) link.append(el('span', { className: 'tile-kind', textContent: item.category }));
-    const copyBtn = el('button', { type: 'button', className: 'tile-copy', textContent: 'Copy prompt' });
+    link.addEventListener('pointerenter', () => playTile(pic, item));
+    link.addEventListener('pointerleave', quietTile);
+    link.addEventListener('click', () => { opened = pic; });
+    const copyBtn = el('button', { type: 'button', className: 'tile-copy', title: 'Copy prompt' }, icon('copy'));
     copyBtn.setAttribute('aria-label', `Copy the prompt for ${item.title}`);
     copyBtn.addEventListener('click', () => source(item).then((s) => copy(s.prompt, 'prompt'), failed));
-    return el('li', { className: 'tile' }, link, copyBtn);
+    return el('li', { className: showCategory ? 'tile has-kind' : 'tile' }, link, copyBtn);
   }
-  const grid = (list, cls, showCategory) => el('ul', { className: cls }, ...list.map((item, i) => tile(item, showCategory, cls.includes('wall-best') && (i === 0 || i === 7), i < 3)));
+
+  // A row that scrolls sideways: by finger, trackpad, keyboard, or the arrows that show under a mouse
+  function row(title, list, { all, showCategory } = {}) {
+    const track = el('ul', { className: 'track' }, ...list.map((i) => tile(i, showCategory)));
+    const back = el('button', { type: 'button', className: 'arrow back', tabIndex: -1 }, icon('left')), on = el('button', { type: 'button', className: 'arrow on', tabIndex: -1 }, icon('right'));
+    for (const b of [back, on]) b.setAttribute('aria-hidden', 'true');
+    const ends = () => { back.disabled = track.scrollLeft < 8; on.disabled = track.scrollLeft > track.scrollWidth - track.clientWidth - 8; };
+    const move = (d) => {
+      const wide = track.children[0].offsetWidth + 12, by = Math.max(1, Math.floor((track.clientWidth - 40) / wide)) * wide;
+      quietTile(); track.scrollBy({ left: d * by, behavior: calm.matches ? 'auto' : 'smooth' });
+    };
+    back.addEventListener('click', () => move(-1)); on.addEventListener('click', () => move(1));
+    track.addEventListener('scroll', ends, { passive: true }); new ResizeObserver(ends).observe(track);
+    const head = el('div', { className: 'row-head' }, el('h2', { textContent: title }));
+    if (all) { const a = el('a', { href: '#' + all, textContent: `See all ${inCat(all).length}` }); a.setAttribute('aria-label', `See all ${inCat(all).length}: ${title}`); head.append(a); }
+    return el('section', { className: 'row' }, head, el('div', { className: 'row-view' }, back, track, on));
+  }
+  // Newest first; the illustrated ones already come in their own order
+  const ordered = (cat) => (cat === 'illustrated-heroes' ? inCat(cat) : inCat(cat).reverse());
 
   function renderHome(catId = '') {
-    const q = els.find.value.trim().toLowerCase();
-    els.intro.hidden = Boolean(catId || q);
-    for (const a of els.chips.children) {
-      if (a.dataset.cat === catId && !q) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
-    }
-    // On a phone the chips scroll sideways: bring the chosen one into view
-    const on = els.chips.querySelector('[aria-current]');
-    if (on) els.chips.scrollLeft += on.getBoundingClientRect().left - els.chips.getBoundingClientRect().left - 16;
+    const q = els.find.value.trim(), key = catId + '|' + q;
+    for (const a of els.menu.children) { if (a.dataset.cat === catId && !q) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }
+    const lit = els.menu.querySelector('[aria-current]');
+    if (lit) els.menu.scrollLeft += lit.getBoundingClientRect().left - els.menu.getBoundingClientRect().left - 40;
+    els.board.hidden = Boolean(catId || q) || !picks.length;
+    if (els.board.hidden) restNow(); else showNow(true);
+    if (key === homeKey) return; // the rows stay where they were scrolled to
+    homeKey = key;
     const cat = library.categories.find((c) => c.id === catId);
     if (q) {
-      const hits = items.filter((i) => q.split(/\s+/).every((w) => [i.title, i.style, i.summary, i.brand, i.category].join(' ').toLowerCase().includes(w)));
+      const hits = items.filter((i) => q.toLowerCase().split(/\s+/).every((w) => [i.title, i.style, i.summary, i.brand, i.category].join(' ').toLowerCase().includes(w)));
       els.wall.replaceChildren(
-        el('h2', { className: 'wall-title', textContent: hits.length ? `${hits.length} ${hits.length === 1 ? 'section' : 'sections'} for “${els.find.value.trim()}”` : `Nothing matches “${els.find.value.trim()}”` }),
-        grid(hits, 'wall', true));
+        el('h1', { className: 'page-title', textContent: hits.length ? `${hits.length} ${hits.length === 1 ? 'section' : 'sections'} for “${q}”` : `Nothing matches “${q}”` }),
+        hits.length ? el('ul', { className: 'grid' }, ...hits.map((i) => tile(i, true))) : el('p', { className: 'empty', textContent: 'Try a thing, such as coffee, map or slider.' }));
     } else if (cat) {
-      els.wall.replaceChildren(el('h1', { className: 'wall-title is-page', textContent: cat.title }), grid(cat.items.map((i) => byId.get(i.id)), 'wall', false));
+      els.wall.replaceChildren(el('h1', { className: 'page-title', textContent: cat.title }), ...(cat.note ? [el('p', { className: 'page-note', textContent: cat.note })] : []), el('ul', { className: 'grid' }, ...ordered(cat.id).map((i) => tile(i, false))));
     } else {
-      const best = (library.featured || []).map((id) => byId.get(id)).filter(Boolean);
-      els.wall.replaceChildren(
-        ...(best.length ? [el('h2', { className: 'visually-hidden', textContent: 'Best of the library' }), grid(best, 'wall wall-best', true)] : []),
-        ...library.categories.map((c) => el('section', { className: 'group' },
-          el('div', { className: 'group-head' }, el('h2', { className: 'wall-title', textContent: c.title }), el('a', { className: 'group-all', href: '#' + c.id, textContent: `See all ${c.items.length}` })),
-          grid(c.items.filter((i) => !best.some((b) => b.id === i.id)).slice(0, 6).map((i) => byId.get(i.id)), 'wall', false))));
+      els.wall.replaceChildren(...(picks.length ? [row('Start with these', [...picks.slice(1), picks[0]], { showCategory: true })] : []), ...library.categories.map((c) => row(c.title, ordered(c.id), { all: c.id })));
     }
   }
 
-  els.chips.append(...[{ id: '', title: 'All', items }, ...library.categories].map((c) => {
-    const a = el('a', { className: 'chip', href: '#' + c.id }, c.title, el('span', { textContent: c.items.length }));
+  els.menu.append(...library.categories.map((c) => {
+    const a = el('a', { href: '#' + c.id, textContent: SHORT[c.id] || c.title });
     a.dataset.cat = c.id;
-    a.addEventListener('click', () => { els.find.value = ''; });
     return a;
   }));
-
-  /* The list beside a section */
-
-  function renderRail(query = '') {
-    const q = query.trim().toLowerCase();
-    els.list.textContent = '';
-    for (const cat of library.categories) {
-      const matches = cat.items.filter((i) => !q || [i.title, i.style, i.summary, String(i.number)].join(' ').toLowerCase().includes(q));
-      if (!matches.length) continue;
-      els.list.append(el('p', { className: 'group-title', textContent: `${cat.title} (${cat.items.length})` }), el('ol', {}, ...matches.map((item) => {
-        const b = el('button', { type: 'button', className: 'rail-item' },
-          el('span', { className: 'num', textContent: String(item.number).padStart(2, '0') }),
-          el('span', { className: 'name', textContent: item.title }),
-          el('span', { className: 'style', textContent: item.style || '' }));
-        b.dataset.id = item.id;
-        b.setAttribute('aria-current', String(Boolean(current && current.id === item.id)));
-        b.addEventListener('click', () => swapTo(item.id));
-        return el('li', {}, b);
-      })));
-    }
-    if (!els.list.children.length) els.list.append(el('p', { className: 'empty', textContent: 'Nothing matches that filter.' }));
-  }
-
-  els.picker.append(...library.categories.map((cat) => {
-    const g = el('optgroup', { label: cat.title });
-    g.append(...cat.items.map((i) => el('option', { value: i.id, textContent: `${String(i.number).padStart(2, '0')} ${i.title}` })));
-    return g;
-  }));
-  els.picker.addEventListener('change', () => swapTo(els.picker.value));
+  els.menu.addEventListener('click', () => { els.find.value = ''; });
+  $('.wordmark').addEventListener('click', () => { els.find.value = ''; if (!location.hash.slice(1)) { route(); scrollTo(0, 0); } });
 
   /* Moving around */
 
-  // From one section to the next: Back should still lead to the front page.
+  let opened = null;
   function swapTo(id) { history.replaceState(null, '', '#' + id); route(); }
-
   function route() {
     const hash = decodeURIComponent(location.hash.slice(1));
     if (hash === 'main') { $('#main').focus(); return; }
-    const item = byId.get(hash);
-    const was = view;
+    quietTile();
+    // The picture that was pressed grows into the player
+    const from = opened; opened = null;
+    if (from && byId.has(hash) && document.startViewTransition && !calm.matches) {
+      from.style.viewTransitionName = 'screen';
+      const t = document.startViewTransition(() => { from.style.viewTransitionName = ''; go(hash); els.stage.style.viewTransitionName = 'screen'; });
+      t.finished.finally(() => { els.stage.style.viewTransitionName = ''; });
+    } else go(hash);
+  }
+  function go(hash) {
+    const item = byId.get(hash), was = view;
     view = item ? 'detail' : 'home';
     if (was === 'home' && item) homeScroll = scrollY;
     els.home.hidden = Boolean(item);
-    els.detail.hidden = els.back.hidden = els.pickerWrap.hidden = !item;
-    if (item) { select(item); scrollTo(0, 0); if (was === 'home') els.title.focus({ preventScroll: true }); return; }
+    els.detail.hidden = !item;
+    if (item) {
+      restNow(); select(item); scrollTo(0, 0);
+      els.title.focus({ preventScroll: true });
+      return;
+    }
     document.title = 'Sections library';
-    const cat = library.categories.some((c) => c.id === hash) ? hash : '';
-    if (current && was === 'detail') { els.frame.removeAttribute('srcdoc'); els.frame.src = 'about:blank'; }
-    renderHome(cat);
-    scrollTo(0, was === 'detail' && cat === els.home.dataset.cat ? homeScroll : 0);
-    els.home.dataset.cat = cat;
-    els.back.href = '#' + cat;
+    if (current) blank();
     current = null;
+    const cat = library.categories.some((c) => c.id === hash) ? hash : '', same = cat === els.home.dataset.cat;
+    els.home.dataset.cat = cat;
+    renderHome(cat);
+    scrollTo(0, was === 'detail' && same ? homeScroll : 0);
   }
+  function blank() { delete els.frame.dataset.ready; els.frame.removeAttribute('srcdoc'); els.frame.src = 'about:blank'; }
 
   function select(item) {
     current = item;
     document.title = `${item.title} | Sections library`;
     els.title.textContent = item.title;
     els.summary.textContent = item.summary || '';
-    els.facts.textContent = [item.category, item.style, item.difficulty && `${item.difficulty} build`,
-      item.dependencies && item.dependencies.length ? `uses ${item.dependencies.join(', ')}` : 'no dependencies'].filter(Boolean).join(', ');
-    els.picker.value = item.id;
-    for (const b of els.list.querySelectorAll('.rail-item')) b.setAttribute('aria-current', String(b.dataset.id === item.id));
-    const active = els.list.querySelector(`[data-id="${CSS.escape(item.id)}"]`);
-    if (active) active.scrollIntoView({ block: 'nearest' });
+    const uses = (item.dependencies || []).map((d) => d.replace(/^Google Fonts: /, '')), fonts = (item.dependencies || []).some((d) => d.startsWith('Google Fonts'));
+    els.facts.textContent = [`${item.category}. ${item.style || ''}`.trim().replace(/\.?$/, '.'), uses.length ? `Uses ${uses.join(', ')}${fonts ? ' from Google Fonts' : ''}.`.replace(/, Unsplash photos from Google Fonts/, ' from Google Fonts, and Unsplash photos') : '', item.note || ''].filter(Boolean).join(' ');
+    els.themeWrap.hidden = item.themes === false;
+    for (const a of els.menu.children) { if (a.dataset.cat === item.cat) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }
     els.code.textContent = els.prompt.textContent = 'Loading';
+    els.code.parentElement.scrollTop = els.prompt.parentElement.scrollTop = 0;
+    // The row under the player starts with the ones that follow this one
+    const list = ordered(item.cat), at = list.indexOf(item);
+    els.more.replaceChildren(row(`More: ${item.category}`, [...list.slice(at + 1), ...list.slice(0, at)], { all: item.cat }));
     show();
     fit();
   }
 
   // Puts the current section, in the current theme, into the preview and both text tabs
   let tabUrl = '';
+  const dressed = (item) => (item.themes === false ? '' : theme);
   function themed(item, s) {
-    if (!theme) return s;
-    const { code } = themes.apply(s.code, theme);
-    return { code, prompt: themes.prompt(s.prompt, s.code, theme) };
+    const t = dressed(item);
+    return t ? { code: themes.apply(s.code, t).code, prompt: themes.prompt(s.prompt, s.code, t) } : s;
   }
   async function show() {
     const item = current;
-    if (!theme) { els.frame.removeAttribute('srcdoc'); els.frame.src = item.path; els.openTab.href = item.path; }
+    delete els.frame.dataset.ready;
+    els.frame.title = `${item.title}, live preview`;
+    els.poster.src = item.thumb;
+    els.poster.hidden = Boolean(dressed(item)) || device !== 'desktop';
+    if (!dressed(item)) { els.frame.removeAttribute('srcdoc'); els.frame.src = item.path; els.openTab.href = item.path; }
     let s;
     try { s = themed(item, await source(item)); } catch { failed(); return; }
     if (current !== item) return;
     els.code.textContent = s.code;
     els.prompt.textContent = s.prompt;
-    if (theme) {
+    if (dressed(item)) {
       els.frame.srcdoc = s.code;
       URL.revokeObjectURL(tabUrl);
       tabUrl = URL.createObjectURL(new Blob([s.code], { type: 'text/html' }));
       els.openTab.href = tabUrl;
     }
   }
+  els.frame.addEventListener('load', () => { if (current) els.frame.dataset.ready = ''; });
   function failed() { toast('That did not load. Check the library folder is next to this page, then try again.'); }
 
   function step(delta) {
     if (!current) return;
-    const i = items.findIndex((x) => x.id === current.id);
-    swapTo(items[(i + delta + items.length) % items.length].id);
+    const list = ordered(current.cat);
+    swapTo(list[(list.indexOf(current) + delta + list.length) % list.length].id);
   }
 
   els.theme.append(...Object.entries(themes.THEMES).map(([k, t]) => el('option', { value: k, textContent: t.name })));
   els.theme.value = theme;
   els.theme.addEventListener('change', () => { theme = els.theme.value; writePref('theme', theme); if (current) show(); });
 
-  // Device sizing: render at true device pixels, scale down to fit the stage
+  // Desktop fills the window from edge to edge. Tablet and phone stand in the middle, except on a phone, where the phone size fills it too.
   function fit() {
     if (els.detail.hidden) return;
-    const d = DEVICES[device];
-    const full = document.fullscreenElement === els.stage;
-    const pad = full ? 0 : innerWidth < 900 ? 24 : 40;
-    const availW = Math.max(200, els.stage.clientWidth - pad);
-    const top = els.stage.getBoundingClientRect().top + scrollY;
-    const availH = full ? innerHeight : Math.max(innerWidth < 900 ? 640 : 420, innerHeight - top - 64);
-    const scale = Math.min(1, availW / d.w, availH / d.h);
-    els.wrap.style.width = `${Math.round(d.w * scale)}px`;
-    els.wrap.style.height = `${Math.round(d.h * scale)}px`;
-    els.frame.style.width = `${d.w}px`;
-    els.frame.style.height = `${d.h}px`;
+    const full = document.fullscreenElement === els.stage, W = els.stage.clientWidth, bar = $('.bar').offsetHeight;
+    const room = full ? innerHeight : narrow() ? Math.max(380, Math.min(innerHeight * 0.68, innerHeight - bar - 60)) : Math.max(420, innerHeight - bar - 60 - (device === 'desktop' ? 88 : 16));
+    let { w, h, label } = DEVICES[device], scale, inset = false;
+    if (device === 'mobile' && narrow()) { w = W; h = room; scale = 1; }
+    else if (device === 'desktop') { w = Math.max(w, W); scale = W / w; h = narrow() && !full ? Math.min(h, room / scale) : room / scale; }
+    else { const pad = full ? 0 : 24; scale = Math.min(1, (W - pad) / w, (room - pad) / h); inset = true; }
+    els.wrap.toggleAttribute('data-inset', inset);
+    els.stage.style.height = full ? '' : `${Math.round(inset ? h * scale + 24 : h * scale)}px`;
+    els.wrap.style.width = `${Math.round(w * scale)}px`;
+    els.wrap.style.height = `${Math.round(h * scale)}px`;
+    els.frame.style.width = `${w}px`;
+    els.frame.style.height = `${h}px`;
     els.frame.style.transform = `scale(${scale})`;
-    els.frame.style.transformOrigin = 'top left';
-    els.size.textContent = `${d.label}, ${d.w} by ${d.h}${scale < 1 ? `, shown at ${Math.round(scale * 100)}%` : ''}`;
+    els.size.textContent = `${label}, ${Math.round(w)} wide${scale < 0.995 ? `, shown at ${Math.round(scale * 100)}%` : ''}`;
   }
 
   function setDevice(name, save) {
     device = name;
-    if (save) writePref('device', name);
-    for (const b of els.devices.querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.device === name));
+    if (save) writePref(deviceKey(), name);
+    for (const b of els.devices.children) b.setAttribute('aria-pressed', String(b.dataset.device === name));
+    els.poster.hidden = true;
     fit();
   }
 
   function setTab(name, focus = false) {
-    tab = name;
     for (const t of els.tabs) {
       const on = t.dataset.tab === name;
       t.setAttribute('aria-selected', String(on));
@@ -241,8 +285,6 @@
       document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
       if (on && focus) t.focus();
     }
-    els.devices.inert = name !== 'preview';
-    if (name === 'preview') fit();
   }
 
   async function copy(text, what) {
@@ -256,9 +298,9 @@
       t.select();
       const ok = document.execCommand('copy');
       t.remove();
-      if (!ok) { toast(`Could not copy. Open the ${what} tab and copy it there.`); return; }
+      if (!ok) { toast(`Could not copy. Open the section and copy the ${what} there.`); return; }
     }
-    toast(`${what[0].toUpperCase() + what.slice(1)} copied${theme && current ? `, in the ${themes.THEMES[theme].name} theme` : ''}`);
+    toast(`${what[0].toUpperCase() + what.slice(1)} copied${current && dressed(current) ? `, in the ${themes.THEMES[theme].name} colours` : ''}`);
   }
 
   let toastTimer;
@@ -272,42 +314,43 @@
   /* Wiring */
 
   let findTimer;
-  els.find.addEventListener('input', () => { clearTimeout(findTimer); findTimer = setTimeout(() => renderHome(els.home.dataset.cat || ''), 120); });
-  els.filter.addEventListener('input', () => renderRail(els.filter.value));
+  els.find.addEventListener('input', () => {
+    clearTimeout(findTimer);
+    findTimer = setTimeout(() => { if (current) { history.pushState(null, '', '#'); go(''); } else renderHome(els.home.dataset.cat || ''); scrollTo(0, 0); }, 140);
+  });
   els.devices.addEventListener('click', (e) => { const b = e.target.closest('button[data-device]'); if (b) setDevice(b.dataset.device, true); });
   for (const t of els.tabs) {
     t.addEventListener('click', () => setTab(t.dataset.tab));
-    t.addEventListener('keydown', (e) => {
-      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-      const i = els.tabs.indexOf(t);
-      setTab(els.tabs[(i + (e.key === 'ArrowRight' ? 1 : -1) + els.tabs.length) % els.tabs.length].dataset.tab, true);
-    });
+    t.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') setTab(els.tabs[(els.tabs.indexOf(t) + 1) % els.tabs.length].dataset.tab, true); });
   }
   const copyCurrent = (what) => { const item = current; if (item) source(item).then((s) => copy(themed(item, s)[what], what), failed); };
   els.copyCode.addEventListener('click', () => copyCurrent('code'));
   els.copyPrompt.addEventListener('click', () => copyCurrent('prompt'));
   els.reload.addEventListener('click', () => current && show());
+  els.prev.addEventListener('click', () => step(-1));
+  els.next.addEventListener('click', () => step(1));
   els.fullscreen.addEventListener('click', toggleFullscreen);
   document.addEventListener('fullscreenchange', fit);
-  addEventListener('resize', fit);
+  let wasNarrow = narrow();
+  addEventListener('resize', () => { if (narrow() !== wasNarrow) { wasNarrow = narrow(); setDevice(firstDevice()); } else fit(); });
   addEventListener('hashchange', route);
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
   function toggleFullscreen() {
-    if (tab !== 'preview') setTab('preview');
     if (document.fullscreenElement) document.exitFullscreen();
     else if (els.stage.requestFullscreen) els.stage.requestFullscreen().catch(() => window.open(els.openTab.href, '_blank'));
     else window.open(els.openTab.href, '_blank');
   }
 
   document.addEventListener('keydown', (e) => {
-    if (!current || e.target.closest('input, select, textarea') || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.metaKey || e.ctrlKey || e.altKey || e.target.closest('input, select, textarea')) return;
+    if (e.key === '/') { e.preventDefault(); els.find.focus(); return; }
+    if (!current) return;
     if (e.key === ']') step(1);
     else if (e.key === '[') step(-1);
     else if (e.key === 'f' || e.key === 'F') toggleFullscreen();
   });
 
-  renderRail();
   setDevice(device);
   route();
 })();

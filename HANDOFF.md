@@ -22,7 +22,7 @@ The goal is 12 categories with 20 components each for now. Later the goal is 50 
 | Feature sections | 20 of 20 done, each a small working version of the feature |
 | About, FAQ, Portfolio, Contact, Login/Signup | Not started |
 
-That makes 186 components so far. `node build.mjs` reports "186 components in 8 categories".
+With the 25 illustrated heroes from `chatgpt-heroes/` that makes 211. `node build.mjs` reports "211 components in 9 categories". It reads the illustrated ones straight from that folder, which stays as it is; copied code points to their art on the live site, and they have no theme menu.
 
 ## Folder layout
 
@@ -34,9 +34,9 @@ The project folder is `Componets_from _Claude` (with a space, and spelled "Compo
   - `meta.json`: number, slug, title, brand, style, difficulty, summary, interaction, dependencies, genre.
 - `COMPONENT_SPEC.md`: the binding spec. It has the general rules, the rules for each category, and the 20 concepts for each finished category. **Add the next category's rules and 20 concepts here before building.**
 - `build.mjs` scans `components/` and writes `library.js` (names) and `library/<category>.js` (code and prompts). Its `CATEGORY_TITLES` sets the category order. It exits with code 1 if a folder is missing a file or a preview picture.
-- `featured.json`: the 12 sections at the top of the front page, in order. The first and the eighth are shown double size.
+- `featured.json`: the 12 sections at the top of the front page, in order. The first one plays on the big screen, and "Show another" goes through the rest.
 - `source/`: where features 01 to 20, CTAs 01 to 20, heroes 05 to 38 and cards 06 to 28 are written. Edit `source/src/<f|h|c|t><number>.txt`, never the generated component, then run `node source/mk.cjs source/src/h08.txt` and `node tools/values.mjs hero-sections/08-price-estimator`. The navbar pages are in `source/navpages.cjs`. Everything else is edited directly.
-- `index.html`, `viewer.css` and `viewer.js` make up the viewer. Addresses: `#` is the front page (a wall of previews, search and category filters), `#testimonials` is one category, and `#testimonials/16-postcard-rack` is one section. Keys: `[` and `]` step through components, and `F` toggles fullscreen.
+- `index.html`, `viewer.css` and `viewer.js` make up the viewer. Addresses: `#` is the front page (one live section on a big screen, then a row that scrolls sideways for each category, newest first; the order of the rows is `CATEGORY_TITLES` in `build.mjs`), `#testimonials` is one category, and `#testimonials/16-postcard-rack` is one section. A section opens as a player: the live section from edge to edge, the controls under it, then its name, the copy buttons, a row of more like it, and the prompt and code. Resting the mouse on a picture plays it. Keys: `[` and `]` step through the category, `F` toggles fullscreen, `/` goes to the search. `node local/viewer-shots.mjs` takes pictures of all this.
 - `themes.js`: five shared themes (Ink, Forest, Clay, Harbour, Berry). The Theme menu puts one on every preview, and on the code and prompt that get copied. A theme keeps how bright each colour is, so contrast does not change.
 - After adding sections, run `node tools/readme.mjs --cover` after the build. It fills in the counts, category pictures and section list in the README and retakes `docs/cover.jpg` (layout in `docs/cover.html`). A new category needs a line in its `FACES` list. `docs/demo.webp` was recorded once, by hand. The live library is https://sailikith14.github.io/Web_Components/ and follows the main branch.
 - `tools/thumbs.mjs <category>` takes the preview pictures, `tools/values.mjs <category>` writes the Exact values section into prompts, and `tools/themes-check.mjs [--layout]` checks the themes.

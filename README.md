@@ -1,9 +1,9 @@
-<a href="https://sailikith14.github.io/Web_Components/"><img src="docs/cover.jpg" alt="160 website sections, ready for your AI agent"></a>
+<a href="https://sailikith14.github.io/Web_Components/"><img src="docs/cover.jpg" alt="Website sections, ready for your AI agent"></a>
 
 <h1 align="center">Web Components</h1>
 
 <p align="center">
-  <!-- total -->186<!-- /total --> website sections in <!-- cats -->8<!-- /cats --> categories. Each one is a single HTML file with a prompt that rebuilds it.<br>
+  <!-- total -->211<!-- /total --> website sections in <!-- cats -->9<!-- /cats --> categories. Each one is a single HTML file with a prompt that rebuilds it.<br>
   No framework, no install, no login.
 </p>
 
@@ -14,7 +14,7 @@
   &nbsp;&nbsp;|&nbsp;&nbsp;
   <a href="#all-sections">All sections</a>
   &nbsp;&nbsp;|&nbsp;&nbsp;
-  <a href="https://sailikith14.github.io/Web_Components/chatgpt-heroes/">Illustrated heroes</a>
+  <a href="https://sailikith14.github.io/Web_Components/#illustrated-heroes">Illustrated heroes</a>
 </p>
 
 <p align="center">
@@ -33,8 +33,8 @@
 <!-- wall -->
 <table>
 <tr>
-<td width="50%" valign="top"><a href="https://sailikith14.github.io/Web_Components/#navbars"><img src="thumbs/navbars/18-shrink-on-scroll.webp" alt="Navbars: Shrink on Scroll"></a><br><b><a href="https://sailikith14.github.io/Web_Components/#navbars">Navbars</a></b> (20)<br>Mega menus, docks, command palettes, a pixel menu</td>
 <td width="50%" valign="top"><a href="https://sailikith14.github.io/Web_Components/#hero-sections"><img src="thumbs/hero-sections/21-poke-the-jelly.webp" alt="Hero sections: Poke the Jelly"></a><br><b><a href="https://sailikith14.github.io/Web_Components/#hero-sections">Hero sections</a></b> (38)<br>A jelly to poke, a record to scratch, sand to rake, working tools</td>
+<td width="50%" valign="top"><a href="https://sailikith14.github.io/Web_Components/#illustrated-heroes"><img src="chatgpt-heroes/studio/thumbs/forest.webp" alt="Illustrated heroes: After Dark"></a><br><b><a href="https://sailikith14.github.io/Web_Components/#illustrated-heroes">Illustrated heroes</a></b> (25)<br>A dark forest, mini golf, a watch, a hotel lift, made with ChatGPT</td>
 </tr>
 <tr>
 <td width="50%" valign="top"><a href="https://sailikith14.github.io/Web_Components/#cards"><img src="thumbs/cards/26-never-spill.webp" alt="Cards and carousels: Never Spill"></a><br><b><a href="https://sailikith14.github.io/Web_Components/#cards">Cards and carousels</a></b> (28)<br>A page that curls, a wheel of drinks, photos that drip and roll</td>
@@ -45,7 +45,10 @@
 <td width="50%" valign="top"><a href="https://sailikith14.github.io/Web_Components/#testimonials"><img src="thumbs/testimonials/03-sticky-wall.webp" alt="Testimonials: Sticky Wall"></a><br><b><a href="https://sailikith14.github.io/Web_Components/#testimonials">Testimonials</a></b> (20)<br>Voice notes, sticky notes, postcards, a map</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="https://sailikith14.github.io/Web_Components/#cta-sections"><img src="thumbs/cta-sections/05-free-samples.webp" alt="CTA sections: Free Samples"></a><br><b><a href="https://sailikith14.github.io/Web_Components/#cta-sections">CTA sections</a></b> (20)<br>Sign here, scratch here, slide to start</td>
+<td width="50%" valign="top"><a href="https://sailikith14.github.io/Web_Components/#cta-sections"><img src="thumbs/cta-sections/05-free-samples.webp" alt="Calls to action: Free Samples"></a><br><b><a href="https://sailikith14.github.io/Web_Components/#cta-sections">Calls to action</a></b> (20)<br>Sign here, scratch here, slide to start</td>
+<td width="50%" valign="top"><a href="https://sailikith14.github.io/Web_Components/#navbars"><img src="thumbs/navbars/18-shrink-on-scroll.webp" alt="Navbars: Shrink on Scroll"></a><br><b><a href="https://sailikith14.github.io/Web_Components/#navbars">Navbars</a></b> (20)<br>Mega menus, docks, command palettes, a pixel menu</td>
+</tr>
+<tr>
 <td width="50%" valign="top"><a href="https://sailikith14.github.io/Web_Components/#footers"><img src="thumbs/footers/15-keyboard-keys.webp" alt="Footers: Keyboard Keys"></a><br><b><a href="https://sailikith14.github.io/Web_Components/#footers">Footers</a></b> (20)<br>A departures board, a playable piano, a fold-out map</td>
 </tr>
 </table>
@@ -116,34 +119,6 @@ Open a category for its full list. Names open the live section.
 
 <!-- list -->
 <details>
-<summary><b>Navbars</b> (20)</summary>
-
-| Section | What it is | Files |
-| --- | --- | --- |
-| [Masthead](https://sailikith14.github.io/Web_Components/#navbars/01-masthead) | A newspaper masthead with a dateline, a large centred name and a section row that condenses into a sticky strip. | [code](components/navbars/01-masthead/index.html), [prompt](components/navbars/01-masthead/prompt.md) |
-| [Command Palette](https://sailikith14.github.io/Web_Components/#navbars/02-command-palette) | A compact dark analytics nav whose wide search pill opens a command palette that jumps to pages or runs actions. | [code](components/navbars/02-command-palette/index.html), [prompt](components/navbars/02-command-palette/prompt.md) |
-| [Island](https://sailikith14.github.io/Web_Components/#navbars/03-island) | A floating black pill nav that grows into a rounded panel of product or support links, then shrinks back. | [code](components/navbars/03-island/index.html), [prompt](components/navbars/03-island/prompt.md) |
-| [Mega Menu](https://sailikith14.github.io/Web_Components/#navbars/04-mega-menu) | A two-tier furniture header whose departments open full-width panels with link columns and a drawn featured piece. | [code](components/navbars/04-mega-menu/index.html), [prompt](components/navbars/04-mega-menu/prompt.md) |
-| [Brutal Blocks](https://sailikith14.github.io/Web_Components/#navbars/05-brutal-blocks) | A row of thick-bordered slabs, one per link, with a black wordmark block and the current page in hot pink. | [code](components/navbars/05-brutal-blocks/index.html), [prompt](components/navbars/05-brutal-blocks/prompt.md) |
-| [Reading Progress](https://sailikith14.github.io/Web_Components/#navbars/06-reading-progress) | An article bar with a running section head and a vermilion progress line that fills as you read. | [code](components/navbars/06-reading-progress/index.html), [prompt](components/navbars/06-reading-progress/prompt.md) |
-| [Side Spine](https://sailikith14.github.io/Web_Components/#navbars/07-side-spine) | A black spine on the left edge with the wordmark running up it and a slide-out panel of large links. | [code](components/navbars/07-side-spine/index.html), [prompt](components/navbars/07-side-spine/prompt.md) |
-| [Bottom Dock](https://sailikith14.github.io/Web_Components/#navbars/08-bottom-dock) | A running app's five-tab bottom bar that turns into a floating dock on desktop, with a sliding coral marker. | [code](components/navbars/08-bottom-dock/index.html), [prompt](components/navbars/08-bottom-dock/prompt.md) |
-| [Label Tape](https://sailikith14.github.io/Web_Components/#navbars/09-label-tape) | A corkboard bar where each link is embossed label-maker tape with notched ends, stuck on at a slight angle. | [code](components/navbars/09-label-tape/index.html), [prompt](components/navbars/09-label-tape/prompt.md) |
-| [Curtain Menu](https://sailikith14.github.io/Web_Components/#navbars/10-curtain-menu) | A bare bar with one oversized Menu button that drops a full-screen cobalt curtain of five giant, ultra-wide links. | [code](components/navbars/10-curtain-menu/index.html), [prompt](components/navbars/10-curtain-menu/prompt.md) |
-| [Polyglot](https://sailikith14.github.io/Web_Components/#navbars/11-polyglot) | A tea merchant header with a tin-label wordmark and a language switcher that re-labels everything live. | [code](components/navbars/11-polyglot/index.html), [prompt](components/navbars/11-polyglot/prompt.md) |
-| [Docs Header](https://sailikith14.github.io/Web_Components/#navbars/12-docs-header) | A two-tier docs header with product and version menus, search, links, a real theme toggle and breadcrumbs. | [code](components/navbars/12-docs-header/index.html), [prompt](components/navbars/12-docs-header/prompt.md) |
-| [Folder Tabs](https://sailikith14.github.io/Web_Components/#navbars/13-folder-tabs) | Overlapping manila folder tabs on a kraft desk; the selected tab joins the ledger sheet below it. | [code](components/navbars/13-folder-tabs/index.html), [prompt](components/navbars/13-folder-tabs/prompt.md) |
-| [Radial Launcher](https://sailikith14.github.io/Web_Components/#navbars/14-radial-launcher) | A slim yellow bar with Tickets, plus a round corner launcher that fans five coloured link bubbles along an arc. | [code](components/navbars/14-radial-launcher/index.html), [prompt](components/navbars/14-radial-launcher/prompt.md) |
-| [Cart Drawer](https://sailikith14.github.io/Web_Components/#navbars/15-cart-drawer) | A two-tier bakery header under a scalloped awning edge, with search and a bag that opens a right-side drawer. | [code](components/navbars/15-cart-drawer/index.html), [prompt](components/navbars/15-cart-drawer/prompt.md) |
-| [Scribble Underline](https://sailikith14.github.io/Web_Components/#navbars/16-scribble-underline) | An airy illustrator's nav where each link draws its own blue pen scribble and the current page is circled. | [code](components/navbars/16-scribble-underline/index.html), [prompt](components/navbars/16-scribble-underline/prompt.md) |
-| [App Chrome](https://sailikith14.github.io/Web_Components/#navbars/17-app-chrome) | A CRM top bar with a workspace switcher, four links, search, notifications with an unread count and an account menu. | [code](components/navbars/17-app-chrome/index.html), [prompt](components/navbars/17-app-chrome/prompt.md) |
-| [Shrink on Scroll](https://sailikith14.github.io/Web_Components/#navbars/18-shrink-on-scroll) | A transparent hotel nav over a sea-and-sand hero that shrinks onto a solid ivory bar once you scroll. | [code](components/navbars/18-shrink-on-scroll/index.html), [prompt](components/navbars/18-shrink-on-scroll/prompt.md) |
-| [Pixel Menu](https://sailikith14.github.io/Web_Components/#navbars/19-pixel-menu) | An 8-bit menu bar with a pixel arrow cursor that hops to the item you point at or tab to. | [code](components/navbars/19-pixel-menu/index.html), [prompt](components/navbars/19-pixel-menu/prompt.md) |
-| [Ribbon Bookmarks](https://sailikith14.github.io/Web_Components/#navbars/20-ribbon-bookmarks) | Bookshop links hang from the top edge as jewel-toned fabric bookmark ribbons with notched tails. | [code](components/navbars/20-ribbon-bookmarks/index.html), [prompt](components/navbars/20-ribbon-bookmarks/prompt.md) |
-
-</details>
-
-<details>
 <summary><b>Hero sections</b> (38)</summary>
 
 | Section | What it is | Files |
@@ -186,6 +161,39 @@ Open a category for its full list. Names open the live section.
 | [Quarter Turn](https://sailikith14.github.io/Web_Components/#hero-sections/36-quarter-turn) | A wall of glazed tiles where every one can turn. One quarter turn changes the pattern. | [code](components/hero-sections/36-quarter-turn/index.html), [prompt](components/hero-sections/36-quarter-turn/prompt.md) |
 | [Poured Silver](https://sailikith14.github.io/Web_Components/#hero-sections/37-poured-silver) | The headline is poured in liquid silver. Drops cling to the letters, join them, and pull away with your pointer. | [code](components/hero-sections/37-poured-silver/index.html), [prompt](components/hero-sections/37-poured-silver/prompt.md) |
 | [Endless Table](https://sailikith14.github.io/Web_Components/#hero-sections/38-endless-table) | A dinner table that never ends, bent like a bowl. Pull it anywhere and more plates come. | [code](components/hero-sections/38-endless-table/index.html), [prompt](components/hero-sections/38-endless-table/prompt.md) |
+
+</details>
+
+<details>
+<summary><b>Illustrated heroes</b> (25)</summary>
+
+| Section | What it is | Files |
+| --- | --- | --- |
+| [Darkroom](https://sailikith14.github.io/Web_Components/#illustrated-heroes/darkroom) | Slide between the original and a film treatment. | [code](chatgpt-heroes/heroes/darkroom.html), [prompt](https://sailikith14.github.io/Web_Components/#illustrated-heroes/darkroom) |
+| [Overlap](https://sailikith14.github.io/Web_Components/#illustrated-heroes/overlap) | Scrub across the skylines to find a shared meeting time. | [code](chatgpt-heroes/heroes/overlap.html), [prompt](https://sailikith14.github.io/Web_Components/#illustrated-heroes/overlap) |
+| [Scent Lab](https://sailikith14.github.io/Web_Components/#illustrated-heroes/scent) | Mix three notes to find a fragrance and save your blend. | [code](chatgpt-heroes/heroes/scent.html), [prompt](https://sailikith14.github.io/Web_Components/#illustrated-heroes/scent) |
+| [Postmarked](https://sailikith14.github.io/Web_Components/#illustrated-heroes/postcard) | Pick a Lisbon stamp, flip the card and save a weekend plan. | [code](chatgpt-heroes/heroes/postcard.html), [prompt](https://sailikith14.github.io/Web_Components/#illustrated-heroes/postcard) |
+| [Midnight Frequency](https://sailikith14.github.io/Web_Components/#illustrated-heroes/radio) | Tune the dial and play a 20-second synthesized preview. | [code](chatgpt-heroes/heroes/radio.html), [prompt](https://sailikith14.github.io/Web_Components/#illustrated-heroes/radio) |
+| [Logo Loom](https://sailikith14.github.io/Web_Components/#illustrated-heroes/loom) | Draw a stroke and repeat it into a downloadable logo. | [code](chatgpt-heroes/heroes/loom.html), [prompt](https://sailikith14.github.io/Web_Components/#illustrated-heroes/loom) |
+| [Parcel Studio](https://sailikith14.github.io/Web_Components/#illustrated-heroes/parcel) | Change the product size, then fold the parcel template. | [code](chatgpt-heroes/heroes/parcel.html), [prompt](https://sailikith14.github.io/Web_Components/#illustrated-heroes/parcel) |
+| [The Mechanical Garden](https://sailikith14.github.io/Web_Components/#illustrated-heroes/garden) | Choose a plant, adjust rain and light, then advance a week. | [code](chatgpt-heroes/heroes/garden.html), [prompt](https://sailikith14.github.io/Web_Components/#illustrated-heroes/garden) |
+| [Seat 14](https://sailikith14.github.io/Web_Components/#illustrated-heroes/seats) | Choose a red seat to preview the stage from that row. | [code](chatgpt-heroes/heroes/seats.html), [prompt](https://sailikith14.github.io/Web_Components/#illustrated-heroes/seats) |
+| [Receipt Reader](https://sailikith14.github.io/Web_Components/#illustrated-heroes/receipt) | Compare the receipt and its extracted amounts, then fix the mismatch. | [code](chatgpt-heroes/heroes/receipt.html), [prompt](https://sailikith14.github.io/Web_Components/#illustrated-heroes/receipt) |
+| [Espresso Pull](https://sailikith14.github.io/Web_Components/#illustrated-heroes/espresso) | Time a practice shot or use a real espresso timer. | [code](chatgpt-heroes/heroes/espresso.html), [prompt](https://sailikith14.github.io/Web_Components/#illustrated-heroes/espresso) |
+| [Room to Fit](https://sailikith14.github.io/Web_Components/#illustrated-heroes/fit) | Move a sofa through the doorway or turn it to check the clearance. | [code](chatgpt-heroes/heroes/fit.html), [prompt](https://sailikith14.github.io/Web_Components/#illustrated-heroes/fit) |
+| [Red Pencil](https://sailikith14.github.io/Web_Components/#illustrated-heroes/redpen) | Swipe a suggestion right to accept or left to keep your wording. | [code](chatgpt-heroes/heroes/redpen.html), [prompt](https://sailikith14.github.io/Web_Components/#illustrated-heroes/redpen) |
+| [Command Line](https://sailikith14.github.io/Web_Components/#illustrated-heroes/terminal) | Run three guided commands to build and preview a sample app. | [code](chatgpt-heroes/heroes/terminal.html), [prompt](https://sailikith14.github.io/Web_Components/#illustrated-heroes/terminal) |
+| [Ridgeline](https://sailikith14.github.io/Web_Components/#illustrated-heroes/trail) | Slide the two flags along the ridge to plan a walk. | [code](chatgpt-heroes/heroes/trail.html), [prompt](https://sailikith14.github.io/Web_Components/#illustrated-heroes/trail) |
+| [Pull for Dusk](https://sailikith14.github.io/Web_Components/#illustrated-heroes/dusk) | Pull the cord to switch between day and night. | [code](chatgpt-heroes/heroes/dusk.html), [prompt](https://sailikith14.github.io/Web_Components/#illustrated-heroes/dusk) |
+| [After Dark](https://sailikith14.github.io/Web_Components/#illustrated-heroes/forest) | Move the light and select all three animals. | [code](chatgpt-heroes/heroes/forest.html), [prompt](https://sailikith14.github.io/Web_Components/#illustrated-heroes/forest) |
+| [Streetwear Shuffle](https://sailikith14.github.io/Web_Components/#illustrated-heroes/street) | Swipe any piece, lock a favorite and shuffle the rest. | [code](chatgpt-heroes/heroes/street.html), [prompt](https://sailikith14.github.io/Web_Components/#illustrated-heroes/street) |
+| [Watchmaker’s Crown](https://sailikith14.github.io/Web_Components/#illustrated-heroes/watch) | Drag the crown upward to reveal the watch movement. | [code](chatgpt-heroes/heroes/watch.html), [prompt](https://sailikith14.github.io/Web_Components/#illustrated-heroes/watch) |
+| [The City Is a Menu](https://sailikith14.github.io/Web_Components/#illustrated-heroes/city) | Choose storefronts to build your own Tokyo food walk. | [code](chatgpt-heroes/heroes/city.html), [prompt](https://sailikith14.github.io/Web_Components/#illustrated-heroes/city) |
+| [Type Under Tension](https://sailikith14.github.io/Web_Components/#illustrated-heroes/type) | Drag the red handles to shape the type. | [code](chatgpt-heroes/heroes/type.html), [prompt](https://sailikith14.github.io/Web_Components/#illustrated-heroes/type) |
+| [Patch Bay](https://sailikith14.github.io/Web_Components/#illustrated-heroes/patch) | Connect an input to an output using a patch cable. | [code](chatgpt-heroes/heroes/patch.html), [prompt](https://sailikith14.github.io/Web_Components/#illustrated-heroes/patch) |
+| [Registration Error](https://sailikith14.github.io/Web_Components/#illustrated-heroes/print) | Shift the ink plates and export your own poster. | [code](chatgpt-heroes/heroes/print.html), [prompt](https://sailikith14.github.io/Web_Components/#illustrated-heroes/print) |
+| [Pocket Putt](https://sailikith14.github.io/Web_Components/#illustrated-heroes/putt) | Pull back from the golf ball, aim and release. | [code](chatgpt-heroes/heroes/putt.html), [prompt](https://sailikith14.github.io/Web_Components/#illustrated-heroes/putt) |
+| [Hotel Cross Section](https://sailikith14.github.io/Web_Components/#illustrated-heroes/hotel) | Take the elevator to explore a different floor. | [code](chatgpt-heroes/heroes/hotel.html), [prompt](https://sailikith14.github.io/Web_Components/#illustrated-heroes/hotel) |
 
 </details>
 
@@ -310,7 +318,7 @@ Open a category for its full list. Names open the live section.
 </details>
 
 <details>
-<summary><b>CTA sections</b> (20)</summary>
+<summary><b>Calls to action</b> (20)</summary>
 
 | Section | What it is | Files |
 | --- | --- | --- |
@@ -334,6 +342,34 @@ Open a category for its full list. Names open the live section.
 | [Scratch Card](https://sailikith14.github.io/Web_Components/#cta-sections/18-scratch-card) | A pizza offer hidden under a foil you scratch off, honest that everyone gets the same one. | [code](components/cta-sections/18-scratch-card/index.html), [prompt](components/cta-sections/18-scratch-card/prompt.md) |
 | [Seat Map](https://sailikith14.github.io/Web_Components/#cta-sections/19-seat-map) | A small cinema you book from its real floor plan, with the best two seats already lit. | [code](components/cta-sections/19-seat-map/index.html), [prompt](components/cta-sections/19-seat-map/prompt.md) |
 | [Bottom Bar](https://sailikith14.github.io/Web_Components/#cta-sections/20-bottom-bar) | A bike insurance bar docked at the foot of the screen that opens upward into a one-line quote. | [code](components/cta-sections/20-bottom-bar/index.html), [prompt](components/cta-sections/20-bottom-bar/prompt.md) |
+
+</details>
+
+<details>
+<summary><b>Navbars</b> (20)</summary>
+
+| Section | What it is | Files |
+| --- | --- | --- |
+| [Masthead](https://sailikith14.github.io/Web_Components/#navbars/01-masthead) | A newspaper masthead with a dateline, a large centred name and a section row that condenses into a sticky strip. | [code](components/navbars/01-masthead/index.html), [prompt](components/navbars/01-masthead/prompt.md) |
+| [Command Palette](https://sailikith14.github.io/Web_Components/#navbars/02-command-palette) | A compact dark analytics nav whose wide search pill opens a command palette that jumps to pages or runs actions. | [code](components/navbars/02-command-palette/index.html), [prompt](components/navbars/02-command-palette/prompt.md) |
+| [Island](https://sailikith14.github.io/Web_Components/#navbars/03-island) | A floating black pill nav that grows into a rounded panel of product or support links, then shrinks back. | [code](components/navbars/03-island/index.html), [prompt](components/navbars/03-island/prompt.md) |
+| [Mega Menu](https://sailikith14.github.io/Web_Components/#navbars/04-mega-menu) | A two-tier furniture header whose departments open full-width panels with link columns and a drawn featured piece. | [code](components/navbars/04-mega-menu/index.html), [prompt](components/navbars/04-mega-menu/prompt.md) |
+| [Brutal Blocks](https://sailikith14.github.io/Web_Components/#navbars/05-brutal-blocks) | A row of thick-bordered slabs, one per link, with a black wordmark block and the current page in hot pink. | [code](components/navbars/05-brutal-blocks/index.html), [prompt](components/navbars/05-brutal-blocks/prompt.md) |
+| [Reading Progress](https://sailikith14.github.io/Web_Components/#navbars/06-reading-progress) | An article bar with a running section head and a vermilion progress line that fills as you read. | [code](components/navbars/06-reading-progress/index.html), [prompt](components/navbars/06-reading-progress/prompt.md) |
+| [Side Spine](https://sailikith14.github.io/Web_Components/#navbars/07-side-spine) | A black spine on the left edge with the wordmark running up it and a slide-out panel of large links. | [code](components/navbars/07-side-spine/index.html), [prompt](components/navbars/07-side-spine/prompt.md) |
+| [Bottom Dock](https://sailikith14.github.io/Web_Components/#navbars/08-bottom-dock) | A running app's five-tab bottom bar that turns into a floating dock on desktop, with a sliding coral marker. | [code](components/navbars/08-bottom-dock/index.html), [prompt](components/navbars/08-bottom-dock/prompt.md) |
+| [Label Tape](https://sailikith14.github.io/Web_Components/#navbars/09-label-tape) | A corkboard bar where each link is embossed label-maker tape with notched ends, stuck on at a slight angle. | [code](components/navbars/09-label-tape/index.html), [prompt](components/navbars/09-label-tape/prompt.md) |
+| [Curtain Menu](https://sailikith14.github.io/Web_Components/#navbars/10-curtain-menu) | A bare bar with one oversized Menu button that drops a full-screen cobalt curtain of five giant, ultra-wide links. | [code](components/navbars/10-curtain-menu/index.html), [prompt](components/navbars/10-curtain-menu/prompt.md) |
+| [Polyglot](https://sailikith14.github.io/Web_Components/#navbars/11-polyglot) | A tea merchant header with a tin-label wordmark and a language switcher that re-labels everything live. | [code](components/navbars/11-polyglot/index.html), [prompt](components/navbars/11-polyglot/prompt.md) |
+| [Docs Header](https://sailikith14.github.io/Web_Components/#navbars/12-docs-header) | A two-tier docs header with product and version menus, search, links, a real theme toggle and breadcrumbs. | [code](components/navbars/12-docs-header/index.html), [prompt](components/navbars/12-docs-header/prompt.md) |
+| [Folder Tabs](https://sailikith14.github.io/Web_Components/#navbars/13-folder-tabs) | Overlapping manila folder tabs on a kraft desk; the selected tab joins the ledger sheet below it. | [code](components/navbars/13-folder-tabs/index.html), [prompt](components/navbars/13-folder-tabs/prompt.md) |
+| [Radial Launcher](https://sailikith14.github.io/Web_Components/#navbars/14-radial-launcher) | A slim yellow bar with Tickets, plus a round corner launcher that fans five coloured link bubbles along an arc. | [code](components/navbars/14-radial-launcher/index.html), [prompt](components/navbars/14-radial-launcher/prompt.md) |
+| [Cart Drawer](https://sailikith14.github.io/Web_Components/#navbars/15-cart-drawer) | A two-tier bakery header under a scalloped awning edge, with search and a bag that opens a right-side drawer. | [code](components/navbars/15-cart-drawer/index.html), [prompt](components/navbars/15-cart-drawer/prompt.md) |
+| [Scribble Underline](https://sailikith14.github.io/Web_Components/#navbars/16-scribble-underline) | An airy illustrator's nav where each link draws its own blue pen scribble and the current page is circled. | [code](components/navbars/16-scribble-underline/index.html), [prompt](components/navbars/16-scribble-underline/prompt.md) |
+| [App Chrome](https://sailikith14.github.io/Web_Components/#navbars/17-app-chrome) | A CRM top bar with a workspace switcher, four links, search, notifications with an unread count and an account menu. | [code](components/navbars/17-app-chrome/index.html), [prompt](components/navbars/17-app-chrome/prompt.md) |
+| [Shrink on Scroll](https://sailikith14.github.io/Web_Components/#navbars/18-shrink-on-scroll) | A transparent hotel nav over a sea-and-sand hero that shrinks onto a solid ivory bar once you scroll. | [code](components/navbars/18-shrink-on-scroll/index.html), [prompt](components/navbars/18-shrink-on-scroll/prompt.md) |
+| [Pixel Menu](https://sailikith14.github.io/Web_Components/#navbars/19-pixel-menu) | An 8-bit menu bar with a pixel arrow cursor that hops to the item you point at or tab to. | [code](components/navbars/19-pixel-menu/index.html), [prompt](components/navbars/19-pixel-menu/prompt.md) |
+| [Ribbon Bookmarks](https://sailikith14.github.io/Web_Components/#navbars/20-ribbon-bookmarks) | Bookshop links hang from the top edge as jewel-toned fabric bookmark ribbons with notched tails. | [code](components/navbars/20-ribbon-bookmarks/index.html), [prompt](components/navbars/20-ribbon-bookmarks/prompt.md) |
 
 </details>
 
@@ -370,7 +406,7 @@ Open a category for its full list. Names open the live section.
 
 ```text
 components/       one folder per section: index.html, prompt.md, meta.json
-chatgpt-heroes/   the 25 illustrated heroes and their library
+chatgpt-heroes/   the 25 illustrated heroes, made with ChatGPT
 thumbs/           preview pictures
 tools/            checks, preview pictures and this README's list
 source/           short sources that some sections are generated from

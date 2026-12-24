@@ -4,7 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sections library</title>
-  <meta name="description" content="Website sections ready for your AI agent. Preview, copy the code or copy the prompt.">
+  <meta name="description" content="Website sections ready for your AI agent. Play with them, then copy the code or the prompt.">
+  <meta name="theme-color" content="#0c0d0f">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c0d0f'/%3E%3Cg fill='%23fff'%3E%3Crect x='6' y='7' width='20' height='8' rx='2'/%3E%3Crect x='6' y='18' width='9' height='7' rx='2'/%3E%3Crect x='17' y='18' width='9' height='7' rx='2'/%3E%3C/g%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400;500&display=swap">
@@ -13,96 +15,100 @@
 <body>
   <a class="skip" href="#main">Skip to the sections</a>
 
+  <svg width="0" height="0" aria-hidden="true" class="icons">
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4V4h11v1"/></symbol>
+    <symbol id="i-desktop" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+    <symbol id="i-tablet" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M11 18h2"/></symbol>
+    <symbol id="i-mobile" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></symbol>
+    <symbol id="i-reload" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 3v5h-5"/></symbol>
+    <symbol id="i-open" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+    <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+  </svg>
+
   <header class="bar">
     <a class="wordmark" href="#">Sections</a>
-    <a class="back" id="back" href="#" hidden>All sections</a>
-    <label class="picker" id="picker-wrap" hidden>
-      <span class="visually-hidden">Choose a section</span>
-      <select id="picker"></select>
+    <nav class="menu" id="menu" aria-label="Categories"></nav>
+    <label class="find">
+      <span class="visually-hidden">Search sections</span>
+      <input id="find" type="search" placeholder="Search" autocomplete="off">
     </label>
   </header>
 
   <main id="main" tabindex="-1">
     <!-- Front page -->
-    <div class="home" id="home">
-      <div class="intro" id="intro">
-        <h1>Website sections, ready for your AI agent</h1>
-        <p>Pick one you like. Copy the code, or the prompt that rebuilds it.</p>
-      </div>
-      <div class="filters">
-        <nav class="chips" id="chips" aria-label="Categories"></nav>
-        <label class="find">
-          <span class="visually-hidden">Search sections</span>
-          <input id="find" type="search" placeholder="Search" autocomplete="off">
-        </label>
-      </div>
+    <div id="home">
+      <section class="board" id="board" aria-labelledby="board-title">
+        <div class="board-text">
+          <h1 id="board-title">Website sections, ready for your AI agent</h1>
+          <p class="board-lead">Play with one. Then copy its code, or the prompt that rebuilds it.</p>
+          <div class="board-now">
+            <h2 id="now-title"></h2>
+            <p id="now-summary"></p>
+            <div class="board-actions">
+              <a class="btn primary" id="now-open" href="#">Open it</a>
+              <button class="btn" id="now-copy" type="button">Copy prompt</button>
+              <button class="btn quiet" id="now-next" type="button">Show another</button>
+            </div>
+          </div>
+        </div>
+        <div class="board-screen" id="now-screen"></div>
+      </section>
       <div id="wall"></div>
-      <noscript><p class="note">The library needs JavaScript. Each section also opens on its own from its folder.</p></noscript>
+      <noscript><p class="empty">The library needs JavaScript. Each section also opens on its own from its folder.</p></noscript>
     </div>
 
     <!-- One section -->
-    <div class="shell" id="detail" hidden>
-      <nav class="rail" aria-label="Sections">
-        <label class="search">
-          <span class="visually-hidden">Filter sections</span>
-          <input id="filter" type="search" placeholder="Filter by name or style" autocomplete="off">
-        </label>
-        <div id="rail-list"></div>
-      </nav>
-
-      <div class="main">
-        <div class="head">
-          <div class="titles">
-            <h1 id="title" tabindex="-1"></h1>
-            <p id="summary" class="summary"></p>
-            <p id="facts" class="facts"></p>
-          </div>
-          <div class="actions">
-            <button class="btn primary" id="copy-prompt" type="button">Copy prompt</button>
-            <button class="btn" id="copy-code" type="button">Copy code</button>
-          </div>
+    <article id="detail" hidden aria-labelledby="title">
+      <div class="stage" id="stage" tabindex="-1">
+        <div class="frame" id="frame-wrap">
+          <iframe id="frame" title="Section preview"></iframe>
         </div>
-
-        <div class="toolbar">
-          <div class="tabs" role="tablist" aria-label="View">
-            <button role="tab" id="tab-preview" aria-selected="true" aria-controls="panel-preview" data-tab="preview">Preview</button>
-            <button role="tab" id="tab-code" aria-selected="false" aria-controls="panel-code" data-tab="code" tabindex="-1">Code</button>
-            <button role="tab" id="tab-prompt" aria-selected="false" aria-controls="panel-prompt" data-tab="prompt" tabindex="-1">Prompt</button>
-          </div>
-          <div class="devices" role="group" aria-label="Device size">
-            <button type="button" data-device="desktop" aria-pressed="true">Desktop</button>
-            <button type="button" data-device="tablet" aria-pressed="false">Tablet</button>
-            <button type="button" data-device="mobile" aria-pressed="false">Mobile</button>
-          </div>
-          <label class="theme">
-            <span>Theme</span>
-            <select id="theme"><option value="">Original</option></select>
-          </label>
-          <div class="tools">
-            <button class="btn quiet" id="fullscreen" type="button">Fullscreen</button>
-            <a class="btn quiet" id="open-tab" href="#" target="_blank" rel="noopener">Open in new tab</a>
-            <button class="btn quiet" id="reload" type="button">Reload</button>
-          </div>
-        </div>
-
-        <section class="panel" id="panel-preview" role="tabpanel" aria-labelledby="tab-preview">
-          <div class="stage" id="stage" tabindex="-1">
-            <div class="frame" id="frame-wrap">
-              <iframe id="frame" title="Section preview"></iframe>
-            </div>
-            <p class="size" id="size"></p>
-          </div>
-        </section>
-        <section class="panel" id="panel-code" role="tabpanel" aria-labelledby="tab-code" hidden>
-          <pre class="source" tabindex="0" aria-label="Code"><code id="code"></code></pre>
-        </section>
-        <section class="panel" id="panel-prompt" role="tabpanel" aria-labelledby="tab-prompt" hidden>
-          <pre class="source prose" tabindex="0" aria-label="Prompt"><code id="prompt"></code></pre>
-        </section>
-
-        <p class="keys">Keyboard: <kbd>[</kbd> and <kbd>]</kbd> move between sections, <kbd>F</kbd> opens fullscreen.</p>
       </div>
-    </div>
+
+      <div class="controls">
+        <div class="set devices" role="group" aria-label="Screen size">
+          <button type="button" data-device="desktop" aria-pressed="true" title="Desktop"><svg><use href="#i-desktop"/></svg><span>Desktop</span></button>
+          <button type="button" data-device="tablet" aria-pressed="false" title="Tablet"><svg><use href="#i-tablet"/></svg><span>Tablet</span></button>
+          <button type="button" data-device="mobile" aria-pressed="false" title="Mobile"><svg><use href="#i-mobile"/></svg><span>Mobile</span></button>
+        </div>
+        <p class="size" id="size"></p>
+        <label class="theme" id="theme-wrap"><span>Colours</span><select id="theme"><option value="">Original</option></select></label>
+        <div class="set tools">
+          <button type="button" class="icon" id="reload" aria-label="Start again" title="Start again"><svg><use href="#i-reload"/></svg></button>
+          <a class="icon" id="open-tab" href="#" target="_blank" rel="noopener" aria-label="Open in a new tab" title="Open in a new tab"><svg><use href="#i-open"/></svg></a>
+          <button type="button" class="icon" id="fullscreen" aria-label="Fullscreen" title="Fullscreen (F)"><svg><use href="#i-full"/></svg></button>
+        </div>
+      </div>
+
+      <div class="about">
+        <div class="titles">
+          <h1 id="title" tabindex="-1"></h1>
+          <p class="summary" id="summary"></p>
+          <p class="facts" id="facts"></p>
+        </div>
+        <div class="actions">
+          <button class="btn primary big" id="copy-prompt" type="button">Copy prompt</button>
+          <button class="btn big" id="copy-code" type="button">Copy code</button>
+          <div class="steps">
+            <button class="btn quiet" id="prev" type="button" title="Previous ([)"><svg><use href="#i-left"/></svg>Previous</button>
+            <button class="btn quiet" id="next" type="button" title="Next (])">Next<svg><use href="#i-right"/></svg></button>
+          </div>
+        </div>
+      </div>
+
+      <div id="more"></div>
+
+      <div class="read">
+        <div class="tabs" role="tablist" aria-label="What to read">
+          <button role="tab" id="tab-prompt" aria-selected="true" aria-controls="panel-prompt" data-tab="prompt">Prompt</button>
+          <button role="tab" id="tab-code" aria-selected="false" aria-controls="panel-code" data-tab="code" tabindex="-1">Code</button>
+        </div>
+        <pre class="source prose" id="panel-prompt" role="tabpanel" aria-labelledby="tab-prompt" tabindex="0"><code id="prompt"></code></pre>
+        <pre class="source" id="panel-code" role="tabpanel" aria-labelledby="tab-code" tabindex="0" hidden><code id="code"></code></pre>
+      </div>
+    </article>
   </main>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>

@@ -8,6 +8,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const LIVE = 'https://sailikith14.github.io/Web_Components/';
 // The section whose picture stands for its category, and one line about the category.
 const FACES = {
+  'illustrated-heroes': ['forest', 'A dark forest, mini golf, a watch, a hotel lift, made with ChatGPT'],
   'navbars': ['18-shrink-on-scroll', 'Mega menus, docks, command palettes, a pixel menu'],
   'hero-sections': ['21-poke-the-jelly', 'A jelly to poke, a record to scratch, sand to rake, working tools'],
   'cards': ['26-never-spill', 'A page that curls, a wheel of drinks, photos that drip and roll'],
@@ -25,7 +26,7 @@ const total = categories.reduce((n, c) => n + c.items.length, 0);
 
 const cell = (c) => {
   const [slug, line] = FACES[c.id] ?? [c.items[0].id.split('/')[1], ''];
-  const pic = `thumbs/${c.id}/${slug}.webp`;
+  const pic = c.items.find((i) => i.id === c.id + '/' + slug).thumb;
   if (!existsSync(join(root, pic))) throw new Error(`no picture: ${pic}`);
   return `<td width="50%" valign="top"><a href="${LIVE}#${c.id}"><img src="${pic}" alt="${c.title}: ${c.items.find((i) => i.id === c.id + '/' + slug).title}"></a><br><b><a href="${LIVE}#${c.id}">${c.title}</a></b> (${c.items.length})<br>${line}</td>`;
 };
@@ -37,7 +38,7 @@ const list = categories.map((c) => `<details>
 
 | Section | What it is | Files |
 | --- | --- | --- |
-${c.items.map((i) => `| [${i.title}](${LIVE}#${i.id}) | ${i.summary.replaceAll('|', '\\|')} | [code](components/${i.id}/index.html), [prompt](components/${i.id}/prompt.md) |`).join('\n')}
+${c.items.map((i) => `| [${i.title}](${LIVE}#${i.id}) | ${i.summary.replaceAll('|', '\\|')} | [code](${i.path})${i.path.startsWith('components/') ? `, [prompt](components/${i.id}/prompt.md)` : `, [prompt](${LIVE}#${i.id})`} |`).join('\n')}
 
 </details>`).join('\n\n');
 
