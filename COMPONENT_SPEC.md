@@ -690,6 +690,40 @@ node tools/check.mjs components/hero-sections/<NN>-<slug> --hero
 19. **Live Chart** (`lc`), Sightline, an analytics tool: scrub the chart and the headline number follows.
 20. **Plain Letter** (`pl`), The Reading Van, a charity: a short letter in large serif, with the donation amounts inside the sentence.
 
+# Advanced heroes: rules and concepts 21 to 38
+
+These sit at the level of the sites that win awards. Each has one idea nobody else on the page would have, built with one hard technique, by hand and without a library.
+
+What the best ones share, from a look at Awwwards, Supahero and 21st.dev: one object or one word owns the screen; it reacts at once and has weight; the first screen has very few words; and the effect says what the company does. Many entries in component galleries are the same centred headline with a glow, so do not build that. Study the level and never copy a layout, code, picture or artwork.
+
+- **One idea, one technique.** Real 3D, a shader, a simulation, or a scroll-driven scene. The technique must carry the message.
+- **It must be fun to touch**, and there is a button that does the same for keyboards.
+- **It must rest.** The drawing loop stops when nothing moves, when it is off screen and when the tab is hidden. Movement that never ends has a button that stops it.
+- **It must fail well.** Without WebGL, scripting or motion, the headline, sentence and action still make a finished page.
+- **The headline is a real h1**, even when the canvas draws it.
+- **Text that must be read sits on a solid colour**, not on the effect.
+- Upright tablets take the phone layout.
+- Check with `node tools/check.mjs <folder> --hero`. Set `GPU=1` first, so WebGL is drawn by the graphics card.
+
+21. **Poke the Jelly** (`jl`), Setting Point, jelly by post. A see-through jelly in real 3D stands in front of one giant word, bends its letters and wobbles on springs.
+22. **Wipe the Window** (`rw`), Eleven Stools, a noodle bar. The headline is written in the steam on a window; wipe the glass to see in, and water runs down.
+23. **Stir the Ink** (`ik`), Float and Comb, a marbling studio. Giant letters are trays of ink with a real fluid simulation, and the print can be saved.
+24. **Wash Day** (`wd`), a linen house. The headline is printed on a sheet on a line: real cloth that takes wind and can be pulled.
+25. **Iron Filings** (`fe`), a science lecture. Thousands of filings turn to face a magnet the visitor moves, and settle into the headline.
+26. **Cut Glass** (`cg`), a glass maker. A photograph behind tall reeded panes that bend it; slide the panes apart to see it whole.
+27. **Paper Mountain** (`pm`), a walking map maker. Contour layers of cut paper with real shadows; a time of day control moves the sun.
+28. **Drop Notes** (`dn`), a toy workshop. Wooden balls fall on the letters of the headline and bounce, and each letter has its own note.
+29. **Contact Ring** (`cr`), a photographer. A ring of prints in depth that spins with inertia; stop it on one and it comes forward.
+30. **Long Exposure** (`le`), a night photography school. A shutter speed control turns moving lights into trails, and the headline is painted with them.
+31. **Pool Floor** (`pf`), Lido Forty, a swimming pool. The headline is painted on the floor of a pool and bends under real ripples.
+32. **Slightly Off** (`so`), Third Pull, a print shop. A photograph printed in three inks that can be pushed out of line, with a loupe to see the dots.
+33. **Side B** (`sb`), Slow Motion Records. A record that can be scratched by hand, with sound made in the browser.
+34. **One Push** (`op`), Smallstart. A line of dominoes that starts tiny and ends as tall as the screen.
+35. **Raked Sand** (`rs`), Long Exhale. A sand garden to rake, with grains, ridges and evening light.
+36. **Quarter Turn** (`qt`), Azenha Tileworks. A wall of tiles; each press turns some of them into a new pattern.
+37. **Poured Silver** (`ps`), Argent and Daughters. Letters made of liquid metal that run together near the pointer.
+38. **Endless Table** (`et`), Second Helpings. A table of food photos without an edge, dragged in every direction.
+
 
 ---
 
@@ -706,7 +740,7 @@ Folder: `components/cards/<NN>-<slug>/`. The general spec applies, except where 
 - Animate `transform`, `opacity` and `clip-path`. Reduced motion jumps to the end state. With scripting off, every card can still be seen and read.
 - Prices, dates and names of products are samples and say so. Facts about real places and animals must be true and general.
 
-# Cards and carousels: the 20 concepts
+# Cards and carousels: the 28 concepts
 
 1. **Expanding Strip** (`xs`), Harrow Wildlife. Tall animal portraits stand side by side; the one you choose opens wide.
 2. **Swipe Deck** (`sd`), Farther, mountain trips. Drag a card right to keep it, left to skip it. Kept trips collect in a shortlist.
@@ -728,6 +762,17 @@ Folder: `components/cards/<NN>-<slug>/`. The general spec applies, except where 
 18. **Polaroid Fan** (`pn`), Long Weekend: a hand of prints that spreads open and brings one forward.
 19. **Ticket Cards** (`tk`), Low Lights: event cards with a photo half and a tear-off stub.
 20. **Split Slider** (`sl`), Marl & Co: text and photo halves that slide in opposite directions.
+
+Numbers 21 to 28 follow the rules for advanced heroes as well: one idea, one hard technique, by hand. Each has its own colour, face and layout, and photos that were all looked at first.
+
+21. **Peel the Pad** (`pt`), Slow Roads, a travel magazine. A pad of Morocco photos; the top page curls exactly where it is pulled.
+22. **Turning Billboard** (`tb`), Chrome Sunday, classic cars. A roadside board of three-sided slats that turn in a wave.
+23. **Melting Flavours** (`mf`), Drip Drop, an ice cream van. The next photo runs down the screen in thick, shiny drips.
+24. **Rolling Swell** (`rw`), Cold Water Club, a surf school. An endless strip of photos that rolls like a wave when it is thrown.
+25. **Walk After Rain** (`wr`), Last Train Tokyo. Neon photos stand along a dark street and shine on the wet ground.
+26. **Never Spill** (`bw`), The Long Pour, a bar. A giant wheel of cocktails where every glass swings and stands level again.
+27. **Window Seat** (`ws`), Coastline Air. Coasts seen through plane windows, with a shifting view and shades to pull.
+28. **Tilt and They Dance** (`ln`), Studio Barefoot. Eight dancers in one ribbed card that changes as it tilts.
 
 ---
 

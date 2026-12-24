@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Melting Flavours cards for Drip Drop</title>
+<meta name="description" content="A full-screen ice cream carousel where the next flavour runs down the screen in thick, shiny drips.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Chango&amp;family=Varela+Round&amp;display=swap" rel="stylesheet">
+<style>
+/* Hallmark · cards · custom · component scope · signature: a photo that pours like syrup, with drips that have weight and shine */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R4 V5 · weakest: R, on phones the drips are fewer and wider or they would look like noise */
+/* Hallmark · waive 26b · Next flavour · every flavour can always be chosen and both arrows always work */
+:root {
+  --mf-bg: oklch(82% 0.115 5);
+  --mf-ink: oklch(28% 0.105 12);
+  --mf-milk: oklch(97% 0.015 60);
+  --mf-focus: var(--mf-ink);
+  --mf-fat: Chango, "Cooper Black", "Arial Black", sans-serif;
+  --mf-font: "Varela Round", "Arial Rounded MT Bold", Arial, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body { background: var(--mf-bg); color: var(--mf-ink); font-family: var(--mf-font); -webkit-font-smoothing: antialiased; }
+
+.mf { box-sizing: border-box; min-height: 100svh; background: var(--mf-bg); color: var(--mf-ink); font-family: var(--mf-font); font-size: 1.0625rem; line-height: 1.45; }
+.mf *, .mf *::before, .mf *::after { box-sizing: border-box; }
+.mf :where(h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote, fieldset, legend, pre) { margin: 0; padding: 0; border: 0; min-width: 0; }
+.mf :where(h1, h2, h3) { text-wrap: balance; }
+.mf :where(p, li) { text-wrap: pretty; }
+.mf [hidden] { display: none; }
+.mf :focus-visible { outline: 3px solid var(--mf-focus); outline-offset: 3px; }
+
+.mf { position: relative; display: flex; flex-direction: column; height: 100svh; min-height: 620px; overflow: clip; }
+.mf-show { position: relative; flex: 1; min-height: 0; touch-action: pan-y; cursor: grab; }
+.mf-show:active { cursor: grabbing; }
+.mf-show img { display: block; width: 100%; height: 100%; object-fit: cover; user-select: none; }
+.mf[data-js] .mf-show img { position: absolute; inset: 0; visibility: hidden; }
+.mf[data-js] .mf-show img[data-on] { visibility: visible; }
+.mf:not([data-js]) .mf-show { display: flex; gap: 12px; overflow-x: auto; }
+.mf:not([data-js]) .mf-show img { flex: none; width: 90%; }
+.mf-show canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mf-card { position: absolute; left: max(32px, calc((100vi - 1680px) / 2)); bottom: 104px; width: min(460px, 40vi); padding: 28px 32px 24px; border-radius: 32px; background: var(--mf-bg); }
+.mf-card h2 { font: 400 min(3.5vi, 2.875rem)/1.02 var(--mf-fat); letter-spacing: -0.03em; }
+.mf-now { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-top: 20px; }
+.mf-now b { display: block; font-size: 1.375rem; line-height: 1.2; }
+.mf-turn { display: flex; gap: 8px; }
+.mf-turn button { display: grid; place-items: center; width: 56px; height: 56px; padding: 0; border: 0; border-radius: 50%; background: var(--mf-ink); color: var(--mf-milk); cursor: pointer; }
+.mf-turn button:hover { background: var(--mf-milk); color: var(--mf-ink); }
+.mf-turn button:active { translate: 0 1px; }
+.mf-turn svg { width: 24px; }
+.mf-list { display: flex; justify-content: space-between; gap: 4px; width: 100%; max-width: 1744px; margin-inline: auto; padding: 8px 20px; }
+.mf-list button { min-height: 48px; padding: 0 12px; border: 0; border-radius: 24px; background: transparent; color: var(--mf-ink); font: 700 1.0625rem/1 var(--mf-font); white-space: nowrap; cursor: pointer; }
+.mf-list button:not([aria-current]):hover { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; }
+.mf-list button[aria-current] { background: var(--mf-ink); color: var(--mf-milk); }
+.mf-by { padding: 0 32px 12px; font-size: 0.875rem; text-align: center; }
+.mf-by a { color: inherit; white-space: nowrap; }
+.mf:not([data-js]) :is(.mf-turn, .mf-list) { display: none; }
+
+@media (max-width: 1099px) { .mf-list { flex-wrap: wrap; justify-content: center; } .mf-card { bottom: 152px; } }
+@media (max-width: 767px), (max-width: 1023px) and (orientation: portrait) {
+  .mf { height: auto; min-height: 100svh; }
+  .mf-show { flex: 1 0 46svh; }
+  .mf-card { position: static; width: 100%; padding: 20px 20px 12px; border-radius: 0; }
+  .mf-card h2 { font-size: min(9.4vi, 4rem); }
+  .mf-list { justify-content: flex-start; padding: 0 12px 8px; }
+  .mf-list button { min-height: 44px; font-size: 1rem; }
+  .mf-by { padding: 0 20px 16px; text-align: left; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="mf" aria-labelledby="mf-title">
+    <div class="mf-show">
+      <img src="https://images.unsplash.com/photo-1718810125230-e8e2271354f5?w=1700&amp;q=80&amp;auto=format&amp;fit=crop" alt="A hand holds a cone with sprinkles against yellow" style="object-position:50% 40%" data-name="Hundreds of sprinkles" data-short="Sprinkles" data-price="$5 a cone" crossorigin="anonymous" draggable="false">
+      <img src="https://images.unsplash.com/photo-1753997736649-168b07f917e1?w=1700&amp;q=80&amp;auto=format&amp;fit=crop" alt="A tray of very pink ice cream between white and yellow" data-name="Raspberry, very pink" data-short="Raspberry" data-price="$4 a scoop" crossorigin="anonymous" draggable="false">
+      <img src="https://images.unsplash.com/photo-1683135801080-d276e9028a6a?w=1700&amp;q=80&amp;auto=format&amp;fit=crop" alt="A yellow and pink ice lolly against a deep blue sky" style="object-position:30% 60%" data-name="Peach and berry lolly" data-short="Lolly" data-price="$3 each" crossorigin="anonymous" draggable="false" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1501443762994-82bd5dace89a?w=1700&amp;q=80&amp;auto=format&amp;fit=crop" alt="Cones with fruit ice cream, blueberries and flowers" style="object-position:60% 50%" data-name="Garden cones" data-short="Garden" data-price="$6 a cone" crossorigin="anonymous" draggable="false" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1717853411695-c9f844e1df46?w=1700&amp;q=80&amp;auto=format&amp;fit=crop" alt="Trays of mango, strawberry and blue ice cream" data-name="Whatever is in the van" data-short="Mixed" data-price="$4 a scoop" crossorigin="anonymous" draggable="false" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1629385738750-5617b763a80b?w=1700&amp;q=80&amp;auto=format&amp;fit=crop" alt="A dish with six scoops among coloured sprinkles" style="object-position:60% 50%" data-name="Six scoops, one spoon" data-short="Six scoops" data-price="$14 to share" crossorigin="anonymous" draggable="false" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1578687595177-401624c6af6f?w=1700&amp;q=80&amp;auto=format&amp;fit=crop" alt="A black cone with bright blue soft ice above a street sign" style="object-position:50% 60%" data-name="Blue on black" data-short="Blue" data-price="$5 a cone" crossorigin="anonymous" draggable="false" loading="lazy">
+      <canvas aria-hidden="true"></canvas>
+    </div>
+    <div class="mf-card">
+      <h2 id="mf-title">Eat it before it runs.</h2>
+      <div class="mf-now"><p role="status"><b data-name>Hundreds of sprinkles</b><span data-price>$5 a cone</span></p>
+        <div class="mf-turn"><button type="button" aria-label="Previous flavour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button><button type="button" aria-label="Next flavour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div></div>
+    </div>
+    <div class="mf-list" role="group" aria-label="Flavours"></div>
+    <p class="mf-by">Sample van and prices. Photos on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a> by <a href="https://unsplash.com/@zachccamp?utm_source=component_library&amp;utm_medium=referral">Zach Camp</a>, <a href="https://unsplash.com/@zedcan77?utm_source=component_library&amp;utm_medium=referral">Zed Can</a>, <a href="https://unsplash.com/@anitaaustvika?utm_source=component_library&amp;utm_medium=referral">Anita Austvika</a>, <a href="https://unsplash.com/@brookelark?utm_source=component_library&amp;utm_medium=referral">Brooke Lark</a>, <a href="https://unsplash.com/@takeshi2?utm_source=component_library&amp;utm_medium=referral">wu yi</a>, <a href="https://unsplash.com/@courtneymcook?utm_source=component_library&amp;utm_medium=referral">Courtney Cook</a> and <a href="https://unsplash.com/@fallonmichaeltx?utm_source=component_library&amp;utm_medium=referral">Fallon Michael</a>.</p>
+  </section>
+</main>
+<script>
+(() => {
+  const root = document.querySelector('.mf');
+  const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
+  root.dataset.js = '';
+
+  const show = $('.mf-show'), photos = $$('.mf-show img'), canvas = $('canvas'), list = $('.mf-list'), still = matchMedia('(prefers-reduced-motion: reduce)');
+  const N = photos.length, wrap = (i) => ((i % N) + N) % N; let on = 0, melt = null;
+  list.innerHTML = photos.map((p) => `<button type="button">${p.dataset.short}</button>`).join(''); const names = [...list.children];
+  function mark(i) { names.forEach((b, n) => (n === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'))); $('b[data-name]').textContent = photos[i].dataset.name; $('span[data-price]').textContent = photos[i].dataset.price; }
+  function put(i) { on = wrap(i); photos.forEach((p, n) => p.toggleAttribute('data-on', n === on)); photos[wrap(on + 1)].loading = 'eager'; mark(on); }
+  const go = (i) => { i = wrap(i); if (i === on && !melt?.busy()) return; if (melt) melt.to(i); else put(i); };
+  put(0); names.forEach((b, i) => b.addEventListener('click', () => go(i)));
+  $$('.mf-turn button').forEach((b, i) => b.addEventListener('click', () => go(on + (i ? 1 : -1))));
+
+  const DRIP = `#version 300 es
+  precision highp float;
+  in vec2 uv; out vec4 o; uniform sampler2D uOld, uNew; uniform vec4 uFitA, uFitB; uniform vec2 uSize; uniform float uT, uWide, uSeed;
+  float hash(float n) { return fract(sin(n * 127.1 + uSeed * 31.7) * 43758.5453); }
+  float join(float a, float b, float k) { float h = max(k - abs(a - b), 0.0) / k; return min(a, b) - h * h * k * 0.25; }
+  // Distance to the edge of the syrup: a sheet that comes down, and long drips that hang from it
+  float syrup(vec2 p) {
+    float sheet = mix(-0.32, 1.10, uT * uT * (1.6 - 0.6 * uT)) + 0.030 * sin(p.x * 4.1 + uSeed) + 0.016 * sin(p.x * 9.7 + uSeed * 2.0), d = p.y - sheet, i = floor(p.x / uWide);
+    for (float k = -1.0; k <= 1.0; k++) {
+      float id = i + k, r = uWide * (0.17 + 0.17 * hash(id + 7.0)), x = (id + 0.5 + (hash(id) - 0.5) * 0.55) * uWide, len = (0.10 + 0.62 * pow(hash(id + 3.0), 1.4)) * smoothstep(0.0, 0.42, uT);
+      float tip = sheet + len - r, thin = r * mix(1.0, 0.72, smoothstep(tip, sheet, p.y) * step(0.12, len)); vec2 q = vec2(p.x - x, max(p.y - tip, 0.0)); d = join(d, length(q) - (p.y > tip ? r : thin), uWide * 0.42);
+    }
+    return d;
+  }
+  void main() {
+    vec2 p = vec2(uv.x, 1.0 - uv.y); float ratio = uSize.x / uSize.y; vec2 s = vec2(p.x * ratio, p.y); vec3 old1 = texture(uOld, p * uFitA.xy + uFitA.zw).rgb;
+    if (uT <= 0.0) { o = vec4(old1, 1.0); return; }
+    float d = syrup(s), e = 0.002, px = 1.0 / uSize.y; vec2 g = vec2(syrup(s + vec2(e, 0)) - d, syrup(s + vec2(0, e)) - d) / e;
+    float thick = uWide * 0.20, in1 = clamp(-d / thick, 0.0, 1.0), bend = 1.0 - in1, calm = 1.0 - smoothstep(0.78, 1.0, uT);
+    // The photo hangs down while it runs and settles at the end
+    float hang = (1.0 - uT) * (0.55 + 0.25 * hash(floor(s.x / uWide))); vec2 q = p; q.y = p.y * (1.0 - 0.45 * (1.0 - uT)) ; q.y -= hang * 0.10 * sin(s.x * 7.0 + uSeed) * calm; q -= g * bend * bend * 0.05 * calm / vec2(ratio, 1.0);
+    vec3 c = texture(uNew, clamp(q, 0.0, 1.0) * uFitB.xy + uFitB.zw).rgb; vec3 n = normalize(vec3(g * bend * 1.5, 1.0)); vec3 sun = normalize(vec3(-0.45, -0.62, 0.64));
+    float shine = pow(max(dot(reflect(-sun, n), vec3(0.0, 0.0, 1.0)), 0.0), 26.0), low = max(dot(n, vec3(0.35, 0.80, 0.0)), 0.0); c = c * (1.0 - 0.38 * low * calm) + shine * 0.75 * calm * smoothstep(0.0, 0.25, bend);
+    float drop = smoothstep(uWide * 0.34, -uWide * 0.05, syrup(s - vec2(0.012, 0.030))); old1 *= 1.0 - 0.45 * drop * calm;
+    o = vec4(mix(c, old1, smoothstep(-px, px, d)), 1.0);
+  }`;
+  function pour() {
+    const gl = canvas.getContext('webgl2', { alpha: false, antialias: false });
+    if (!gl || still.matches) { canvas.hidden = true; return; }
+    const prog = gl.createProgram();
+    for (const [type, src] of [[gl.VERTEX_SHADER, '#version 300 es\nout vec2 uv;\nvoid main() { uv = vec2(gl_VertexID % 2, gl_VertexID / 2) * 2.0; gl_Position = vec4(uv * 2.0 - 1.0, 0.0, 1.0); }'], [gl.FRAGMENT_SHADER, DRIP]]) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); gl.attachShader(prog, s); }
+    gl.linkProgram(prog); gl.useProgram(prog);
+    const at = {}, u = (k) => (at[k] ??= gl.getUniformLocation(prog, k)), made = new Map(); gl.uniform1i(u('uNew'), 1);
+    let W = 1, H = 1, t = 0, to = -1, way = 0, drag = null, raf = 0, last = 0;
+    const loaded = (i) => { const im = photos[i]; im.loading = 'eager'; return im.complete && im.naturalWidth > 0; };
+    function use(unit, i, fit) {
+      const im = photos[i]; gl.activeTexture(gl.TEXTURE0 + unit);
+      if (!made.has(im)) { const x = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, x); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); made.set(im, x); }
+      gl.bindTexture(gl.TEXTURE_2D, made.get(im)); const s = Math.max(W / im.naturalWidth, H / im.naturalHeight), fx = W / (im.naturalWidth * s), fy = H / (im.naturalHeight * s), [px, py] = getComputedStyle(im).objectPosition.split(' ').map((v) => parseFloat(v) / 100); gl.uniform4f(u(fit), fx, fy, (1 - fx) * px, (1 - fy) * py);
+    }
+    function paint() { canvas.style.visibility = to < 0 ? 'hidden' : ''; if (to < 0) return; use(0, on, 'uFitA'); use(1, to, 'uFitB'); gl.uniform2f(u('uSize'), canvas.width, canvas.height); gl.uniform1f(u('uT'), t); gl.uniform1f(u('uWide'), W < 700 ? 0.19 : 0.17); gl.uniform1f(u('uSeed'), to + 1.3); gl.drawArrays(gl.TRIANGLES, 0, 3); }
+    function frame(now) {
+      raf = 0; const dt = Math.min(0.034, (now - last) / 1000); last = now;
+      if (drag) t += (drag.t - t) * (1 - Math.exp(-dt * 16)); else t += way * dt * (way > 0 ? 0.62 + t * 0.55 : 1.6);
+      if (!drag && t >= 1) { put(to); to = -1; t = 0; way = 0; } else if (!drag && t <= 0 && way < 0) { mark(on); to = -1; t = 0; way = 0; }
+      paint(); if (to >= 0 && (drag || way)) raf = requestAnimationFrame(frame);
+    }
+    const wake = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } };
+    melt = { busy: () => to >= 0, to: (i) => { if (to >= 0) { const n = to; put(n); to = -1; t = 0; if (i === n) { paint(); return; } } if (!loaded(on) || !loaded(i)) { put(i); return; } to = i; t = 0; way = 1; mark(i); wake(); } };
+    show.addEventListener('pointerdown', (e) => { if (e.button || to >= 0) return; drag = { x: e.clientX, t: 0, side: 0 }; show.setPointerCapture(e.pointerId); });
+    show.addEventListener('pointermove', (e) => { if (!drag) return; const d = e.clientX - drag.x; if (!drag.side) { if (Math.abs(d) < 8) return; drag.side = d < 0 ? 1 : -1; const i = wrap(on + drag.side); if (!loaded(on) || !loaded(i)) { drag = null; return; } to = i; } drag.t = Math.max(0, Math.min(0.96, (-d * drag.side) / (W * 0.8))); wake(); });
+    for (const n of ['pointerup', 'pointercancel']) show.addEventListener(n, () => { if (!drag) return; const d = drag; drag = null; if (to < 0) return; way = d.t > 0.22 ? 1 : -1; if (way > 0) mark(to); wake(); });
+    show.addEventListener('dragstart', (e) => e.preventDefault());
+    const size = () => { const k = Math.min(devicePixelRatio || 1, 1.5); W = show.clientWidth; H = show.clientHeight; canvas.width = W * k; canvas.height = H * k; gl.viewport(0, 0, canvas.width, canvas.height); paint(); };
+    new ResizeObserver(size).observe(show); size(); canvas.addEventListener('webglcontextlost', () => { melt = null; canvas.hidden = true; });
+  }
+  try { pour(); } catch (e) { melt = null; canvas.hidden = true; console.warn(e.message); }
+
+  // Photos that drop on a shaky connection get two more tries.
+  const again = (img) => {
+    const n = Number(img.dataset.tries || 0);
+    if (n > 1) return;
+    img.dataset.tries = n + 1;
+    setTimeout(() => { img.src = img.src; }, 600 * (n + 1));
+  };
+  root.addEventListener('error', (e) => { if (e.target.tagName === 'IMG') again(e.target); }, true);
+  root.querySelectorAll('img').forEach((img) => { if (img.complete && !img.naturalWidth && img.src) again(img); });
+})();
+</script>
+</body>
+</html>

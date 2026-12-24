@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pool Floor hero for Lido Forty</title>
+<meta name="description" content="The headline is a mosaic on the floor of a pool. Move across the water and ripples bend the letters.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&amp;family=Mukta:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+/* Hallmark · hero · custom · component scope · signature: water you can disturb, with the headline lying under it */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: H, strong waves bend the letters, so they calm down within a few seconds */
+:root {
+  --pf-water: oklch(80% 0.115 205);
+  --pf-tile: oklch(90% 0.065 200);
+  --pf-letter: oklch(33% 0.125 258);
+  --pf-sun: oklch(98% 0.035 110);
+  --pf-deck: oklch(94% 0.014 85);
+  --pf-ink: oklch(27% 0.075 255);
+  --pf-cap: oklch(66% 0.19 32);
+  --pf-edge: oklch(83% 0.022 85);
+  --pf-focus: var(--pf-ink);
+  --pf-slab: "Alfa Slab One", Rockwell, "Roboto Slab", Georgia, serif;
+  --pf-font: Mukta, "Segoe UI", Arial, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body { background: var(--pf-bg); color: var(--pf-ink); font-family: var(--pf-font); -webkit-font-smoothing: antialiased; }
+
+.pf { box-sizing: border-box; min-height: 100svh; background: var(--pf-bg); color: var(--pf-ink); font-family: var(--pf-font); font-size: 1.0625rem; line-height: 1.45; }
+.pf *, .pf *::before, .pf *::after { box-sizing: border-box; }
+.pf :where(h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote, fieldset, legend, pre) { margin: 0; padding: 0; border: 0; min-width: 0; }
+.pf :where(h1, h2, h3) { text-wrap: balance; }
+.pf :where(p, li) { text-wrap: pretty; }
+.pf [hidden] { display: none; }
+.pf :focus-visible { outline: 3px solid var(--pf-focus); outline-offset: 3px; }
+
+.pf { display: flex; flex-direction: column; height: 100svh; min-height: 640px; background: var(--pf-deck); color: var(--pf-ink); font-size: 1.125rem; overflow: clip; }
+.pf-pool { position: relative; container-type: size; flex: 1; min-height: 0; background: var(--pf-water); border-bottom: 12px solid var(--pf-edge); }
+.pf-word { position: absolute; inset: 0; display: grid; place-content: center; color: var(--pf-letter); font: 400 min(27cqw, 46cqh)/0.9 var(--pf-slab); letter-spacing: -0.02em; text-align: center; white-space: nowrap; }
+.pf-word i { font-style: normal; }
+.pf-word span { display: block; }
+.pf[data-live] .pf-word { opacity: 0; }
+.pf canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: crosshair; }
+.pf-brand { position: absolute; left: max(32px, calc((100vi - 1760px) / 2)); top: 0; z-index: 1; padding: 20px 20px 12px; background: var(--pf-deck); font: 400 1.25rem/1.2 var(--pf-slab); }
+.pf-deck { display: flex; align-items: center; gap: 24px; padding: 24px max(32px, calc((100vi - 1760px) / 2)) 4px; }
+.pf-say { max-width: 21em; margin-right: auto; font-size: 1.375rem; font-weight: 500; line-height: 1.25; }
+.pf button { min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: 700 1.0625rem/1 var(--pf-font); text-decoration: underline; text-underline-offset: 5px; cursor: pointer; }
+.pf button:hover { text-decoration-thickness: 3px; }
+.pf .pf-book { min-height: 60px; padding: 0 32px; border: 2px solid var(--pf-cap); border-radius: 30px; background: var(--pf-cap); font-size: 1.1875rem; text-decoration: none; }
+.pf .pf-book:hover { background: transparent; }
+.pf .pf-book:active { translate: 0 1px; }
+.pf:not([data-live]) .pf-play { display: none; }
+.pf-note { padding: 0 max(32px, calc((100vi - 1760px) / 2)) 16px; font-size: 1rem; }
+
+@media (max-width: 767px), (max-width: 1023px) and (orientation: portrait) {
+  .pf { height: auto; min-height: 100svh; }
+  .pf-pool { flex: 1 0 62svh; }
+  .pf-word { font-size: min(30cqw, 27cqh); }
+  .pf-word i { display: block; }
+  .pf-brand { left: 20px; padding: 12px 16px; }
+  .pf-deck { flex-wrap: wrap; gap: 12px 24px; padding: 20px 20px 0; }
+  .pf-say { font-size: 1.25rem; }
+  .pf .pf-book { width: 100%; order: 1; }
+  .pf .pf-play { order: 2; }
+  .pf-note { padding: 0 20px 16px; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="pf" aria-labelledby="pf-word">
+    <div class="pf-pool">
+      <h1 class="pf-word" id="pf-word" aria-label="Come on in."><span>Come</span><span><i>on</i> <i>in.</i></span></h1>
+      <canvas aria-hidden="true"></canvas>
+      <p class="pf-brand">Lido Forty</p>
+    </div>
+    <div class="pf-deck">
+      <p class="pf-say">Forty metres of outdoor pool, heated all winter and open from six.</p>
+      <button class="pf-play" type="button" data-splash>Make a splash</button>
+      <button class="pf-play" type="button" data-calm aria-pressed="false">Calm the water</button>
+      <button class="pf-book" type="button" data-primary>Book a swim, $8</button>
+    </div>
+    <p class="pf-note" role="status">Sample times and price.</p>
+  </section>
+</main>
+<script>
+(() => {
+  const root = document.querySelector('.pf');
+  const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
+  root.dataset.js = '';
+
+  const pool = $('.pf-pool'), canvas = $('canvas'), word = $('.pf-word'), calmButton = $('[data-calm]'), note = $('.pf-note');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  $('[data-primary]').addEventListener('click', () => { note.textContent = 'Lane three is yours. This is a demo, so nothing is sent.'; });
+
+  const HEAD = '#version 300 es\nprecision highp float;\nin vec2 uv; out vec4 o; uniform sampler2D uWave; uniform vec2 uCell;\n';
+  // The water: every point is pulled towards the average of its neighbours. Red is height, green is speed.
+  const WAVE = HEAD + `uniform vec4 uDrop[4]; uniform vec2 uGrid;
+    void main() {
+      vec2 c = texture(uWave, uv).rg;
+      float n = texture(uWave, uv + vec2(uCell.x, 0)).r + texture(uWave, uv - vec2(uCell.x, 0)).r + texture(uWave, uv + vec2(0, uCell.y)).r + texture(uWave, uv - vec2(0, uCell.y)).r;
+      float v = (c.g + (n * 0.25 - c.r) * 1.6) * 0.994, h = mix(c.r + v, n * 0.25, 0.05) * 0.9985;
+      for (int i = 0; i < 4; i++) { float d = length((uv - uDrop[i].xy) * uGrid) / uDrop[i].z; h -= uDrop[i].w * exp(-d * d * 2.0); }
+      o = vec4(h, v, 0.0, 1.0);
+    }`;
+  const LOOK = HEAD + `uniform sampler2D uText; uniform vec2 uSize; uniform float uTime, uTile, uLive; uniform vec3 uWater, uTileC, uLetter, uSun;
+    float hash(vec2 p) { vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+    // Slow swell that is always there, so the pool never looks like glass
+    float swell(vec2 p) { p *= 0.011; p += 0.55 * vec2(sin(p.y * 1.7 + uTime * 0.5), cos(p.x * 1.5 - uTime * 0.43)); return sin(p.x * 1.9 + uTime * 0.7) * 0.5 + sin(p.y * 2.3 - uTime * 0.6 + p.x) * 0.4 + sin((p.x + p.y) * 3.1 + uTime * 0.9) * 0.22; }
+    float height(vec2 u) { return texture(uWave, u).r * 30.0 + swell(vec2(u.x, 1.0 - u.y) * uSize) * 1.9; }
+    // Nets of sunlight: thin lines where folded waves cross
+    float net(vec2 p) { float s = 0.0, a = 1.0; for (int i = 0; i < 3; i++) { p += 0.75 * vec2(sin(p.y * 1.3 + uTime * 0.42 + float(i)), cos(p.x * 1.2 - uTime * 0.37 + float(i) * 2.0)); float r = 1.0 - abs(sin(p.x * 1.05 + sin(p.y * 0.9)) * cos(p.y * 1.05 + cos(p.x * 0.85))); s += a * pow(r, 7.0); a *= 0.6; p = p * 1.55 + 3.7; } return s; }
+    void main() {
+      vec2 px = 1.0 / uSize * 2.2, at = vec2(uv.x, 1.0 - uv.y) * uSize;
+      float hx = height(uv + vec2(px.x, 0)) - height(uv - vec2(px.x, 0)), hy = height(uv + vec2(0, px.y)) - height(uv - vec2(0, px.y));
+      vec2 tilt = vec2(hx, -hy) / 4.4;
+      vec2 floorAt = at - tilt * 58.0 * uTile / 18.0, id = floor(floorAt / uTile), in1 = fract(floorAt / uTile) - 0.5;
+      float ink = texture(uText, vec2(floorAt.x, uSize.y - floorAt.y) / uSize).a, r = hash(id), r2 = hash(id + 41.0);
+      vec3 tile = mix(uTileC, uWater, 0.18 + 0.62 * r), dark = uLetter * (0.82 + 0.42 * r2);
+      vec3 c = mix(tile, dark, smoothstep(0.4, 0.6, ink));
+      float edge = max(abs(in1.x), abs(in1.y)); vec3 grout = mix(uTileC * 1.03, uLetter * 1.35 + 0.06, ink * 0.8);
+      c = mix(c, grout, smoothstep(0.42, 0.47, edge)); c *= 0.96 + 0.08 * smoothstep(0.4, -0.4, in1.x + in1.y);
+      // Where the surface curves like a lens, light gathers on the floor
+      float mid = texture(uWave, uv).r, bow = (texture(uWave, uv + vec2(uCell.x, 0) * 1.5).r + texture(uWave, uv - vec2(uCell.x, 0) * 1.5).r + texture(uWave, uv + vec2(0, uCell.y) * 1.5).r + texture(uWave, uv - vec2(0, uCell.y) * 1.5).r - 4.0 * mid);
+      float light = net(floorAt * 0.0125) * 0.55 + clamp(-bow * 9.0, -0.45, 1.2);
+      c *= 0.80 + 0.36 * light; c += uSun * 0.10 * max(light - 0.25, 0.0);
+      c = mix(c, uWater, 0.20 + 0.10 * smoothstep(0.0, 1.0, uv.y));
+      vec3 n = normalize(vec3(-tilt * 0.9, 1.0)); float glint = pow(max(dot(n, normalize(vec3(-0.30, -0.42, 0.86))), 0.0), 260.0);
+      c += uSun * glint * 0.75 + 0.10 * clamp(tilt.y + tilt.x * 0.6, -0.8, 1.2);
+      float wall = smoothstep(26.0, 0.0, at.y); c *= 1.0 - 0.22 * wall; // shade under the far edge
+      o = vec4(c, 1.0);
+    }`;
+
+  function start() {
+    const gl = canvas.getContext('webgl2', { alpha: false, antialias: false });
+    if (!gl || !(gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float'))) return;
+    gl.getExtension('OES_texture_float_linear');
+    const make = (code) => {
+      const prog = gl.createProgram();
+      for (const [type, src] of [[gl.VERTEX_SHADER, '#version 300 es\nout vec2 uv;\nvoid main() { uv = vec2(gl_VertexID % 2, gl_VertexID / 2) * 2.0; gl_Position = vec4(uv * 2.0 - 1.0, 0.0, 1.0); }'], [gl.FRAGMENT_SHADER, code]]) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); gl.attachShader(prog, s); }
+      gl.linkProgram(prog); if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+      const seen = {}; return { prog, at: (k) => (seen[k] ??= gl.getUniformLocation(prog, k)) };
+    };
+    const wave = make(WAVE), look = make(LOOK), text = gl.createTexture(), pen = document.createElement('canvas').getContext('2d');
+    const setup = (t) => { gl.bindTexture(gl.TEXTURE_2D, t); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); };
+    const dot = new OffscreenCanvas(1, 1).getContext('2d', { willReadFrequently: true });
+    gl.useProgram(look.prog);
+    for (const [k, t] of [['uWater', '--pf-water'], ['uTileC', '--pf-tile'], ['uLetter', '--pf-letter'], ['uSun', '--pf-sun']]) { dot.fillStyle = getComputedStyle(root).getPropertyValue(t); dot.fillRect(0, 0, 1, 1); gl.uniform3fv(look.at(k), [...dot.getImageData(0, 0, 1, 1).data].slice(0, 3).map((v) => v / 255)); }
+    let W = 0, H = 0, k = 1, gw = 0, gh = 0, grids = [], turn = 0, time = 12, drops = [], calm = still.matches, quiet = 0, raf = 0, last = 0, seen = true, from = null, lag = 0;
+
+    function size() {
+      W = pool.clientWidth; H = pool.clientHeight; k = Math.min(devicePixelRatio || 1, 1.5); canvas.width = W * k; canvas.height = H * k; gw = Math.round(W / 3); gh = Math.round(H / 3);
+      grids.forEach((g) => { gl.deleteTexture(g.t); gl.deleteFramebuffer(g.f); });
+      grids = [0, 1].map(() => { const t = gl.createTexture(), f = gl.createFramebuffer(); setup(t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, gw, gh, 0, gl.RGBA, gl.HALF_FLOAT, null); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT); return { t, f }; });
+      const cs = getComputedStyle(word), box = pool.getBoundingClientRect(), r = document.createRange(), walk = document.createTreeWalker(word, NodeFilter.SHOW_TEXT);
+      pen.canvas.width = W * k; pen.canvas.height = H * k; pen.setTransform(k, 0, 0, k, 0, 0); pen.font = `400 ${cs.fontSize} ${cs.fontFamily}`; pen.letterSpacing = cs.letterSpacing;
+      while (walk.nextNode()) { const t = walk.currentNode.textContent.trim(); if (!t) continue; r.selectNodeContents(walk.currentNode); const b = r.getBoundingClientRect(), m = pen.measureText(t); pen.fillText(t, b.left - box.left, b.top - box.top + (b.height - m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2 + m.fontBoundingBoxAscent); }
+      setup(text); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, pen.canvas); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+      draw(); wake();
+    }
+    function step() {
+      const a = grids[turn], b = grids[1 - turn], list = new Float32Array(16).fill(0); for (let i = 0; i < 4; i++) { const d = drops.shift(); list.set(d ? [d[0] / W, 1 - d[1] / H, d[2] / 3, d[3]] : [0, 0, 1, 0], i * 4); }
+      gl.useProgram(wave.prog); gl.bindFramebuffer(gl.FRAMEBUFFER, b.f); gl.viewport(0, 0, gw, gh); gl.bindTexture(gl.TEXTURE_2D, a.t);
+      gl.uniform2f(wave.at('uCell'), 1 / gw, 1 / gh); gl.uniform2f(wave.at('uGrid'), gw, gh); gl.uniform4fv(wave.at('uDrop'), list); gl.drawArrays(gl.TRIANGLES, 0, 3); turn = 1 - turn;
+    }
+    function draw() {
+      gl.useProgram(look.prog); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, text); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, grids[turn].t);
+      gl.uniform1i(look.at('uText'), 1); gl.uniform2f(look.at('uCell'), 1 / gw, 1 / gh); gl.uniform2f(look.at('uSize'), W, H); gl.uniform1f(look.at('uTime'), time); gl.uniform1f(look.at('uTile'), W < 700 ? 13 : 18); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    }
+    function frame(now) {
+      raf = 0; const dt = Math.min(0.05, (now - last) / 1000); last = now; if (!calm) time += dt;
+      lag = Math.min(0.05, lag + dt); while (lag > 1 / 100) { step(); lag -= 1 / 100; }
+      quiet += dt; draw(); if (seen && (!calm || quiet < 6)) raf = requestAnimationFrame(frame);
+    }
+    function wake() { if (!raf && seen && W) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+    const drop = (x, y, r, f) => { if (drops.length < 40) drops.push([x, y, r, f]); quiet = 0; wake(); };
+    const spot = (e) => { const b = canvas.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+    canvas.addEventListener('pointermove', (e) => { const p = spot(e); if (from) { const d = Math.hypot(p[0] - from[0], p[1] - from[1]); if (d < 5) return; if (d < 260) { const n = Math.min(5, Math.ceil(d / 14)); for (let i = 1; i <= n; i++) drop(from[0] + ((p[0] - from[0]) * i) / n, from[1] + ((p[1] - from[1]) * i) / n, 26, Math.min(0.16, 0.04 + d * 0.0022)); } } from = p; });
+    canvas.addEventListener('pointerleave', () => { from = null; });
+    canvas.addEventListener('pointerdown', (e) => drop(...spot(e), 40, 1.1));
+    $('[data-splash]').addEventListener('click', () => { if (still.matches) { note.textContent = 'It would splash, but your device asks for less motion.'; return; } drop(W * (0.3 + Math.random() * 0.4), H * (0.35 + Math.random() * 0.3), 96, 2.2); });
+    const label = () => { calmButton.setAttribute('aria-pressed', calm); calmButton.textContent = calm ? 'Let it move' : 'Calm the water'; };
+    calmButton.addEventListener('click', () => { calm = !calm; quiet = 0; label(); wake(); });
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) wake(); }).observe(pool);
+    canvas.addEventListener('webglcontextlost', () => { delete root.dataset.live; });
+    document.fonts.load('400 100px "Alfa Slab One"', 'Come on in.').catch(() => {}).then(() => document.fonts.ready).then(() => {
+      if (still.matches) quiet = 9; root.dataset.live = ''; label(); size(); if (!still.matches) { drop(W * 0.3, H * 0.4, 34, 1); setTimeout(() => drop(W * 0.72, H * 0.6, 26, 0.8), 500); }
+      new ResizeObserver(() => { if (pool.clientWidth !== W || pool.clientHeight !== H) size(); }).observe(pool);
+    });
+  }
+  try { start(); } catch (e) { console.warn(e.message); }
+})();
+</script>
+</body>
+</html>

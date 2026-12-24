@@ -1,0 +1,181 @@
+=== meta
+{ dir: 'hero-sections/25-iron-filings', p: 'fe', title: 'Iron Filings', brand: 'Room Nine', style: 'Magnetism you can move', diff: 'advanced', genre: 'editorial',
+  summary: 'Thousands of iron filings spell the headline. Bring the magnet close and they turn along its field.',
+  interaction: 'Move the magnet with the pointer or arrow keys, and turn it. The filings follow real field lines, then settle back.',
+  fonts: ['Encode Sans Expanded:wght@900', 'Encode Sans:wght@500;700'],
+  sig: 'a headline made of eight thousand loose pieces of iron',
+  crit: 'P5 H5 E5 S5 R4 V5 · weakest: R, the effect needs large, heavy letters and few of them',
+  doc: {
+    what: 'Build a hero for Room Nine, a fictional series of evening science talks. The headline is made of loose iron filings on a yellow sheet, and the visitor holds a bar magnet. The filings behave like the real thing, so the page teaches a little physics before a word is read.',
+    comp: 'The headline fills the screen in two lines, set wide. A bar magnet lies at the right of the second line, waiting. The sentence, the button and two small controls run along the bottom in one row. On phones the headline breaks into three lines and the magnet lies under it.',
+    art: 'One flat, strong yellow, and black. The only other colours are the red and white of the magnet. Each filing is a tiny dark sliver with a pale edge and a small shadow. Encode Sans Expanded Black for the shape of the letters, Encode Sans for the rest.',
+    inter: 'The magnet follows the pointer. Filings near it swing to line up with the field and crowd around both ends, showing the curved lines between them. When it moves away, they spring back into the letters. "Turn the magnet" rotates it a quarter turn. "Scatter" throws them all in the air and they fall back into place.',
+    acc: 'The headline is a real h1 and the canvas is hidden from screen readers. The magnet is a button that moves with the arrow keys. Everything stops as soon as the filings are still. Reduced motion starts with the headline already formed. Without WebGL the headline is solid black.',
+    content: 'Headline: "Feel the pull." Sentence: "Eight evenings of physics you can hold, from magnets to black holes." Button: "Get a seat, $15". Say that the talks are samples.',
+    accept: ['The headline can be read when the magnet is away.', 'Curved field lines can be seen between the two ends of the magnet.', 'Turning the magnet turns the pattern with it.', 'The magnet can be moved with the keyboard.', 'Nothing runs once the filings are still.', 'The headline, sentence and button are visible at 1280 by 800.'] } }
+=== css
+:root {
+  --fe-paper: oklch(87% 0.175 95);
+  --fe-iron: oklch(20% 0.012 80);
+  --fe-shine: oklch(72% 0.02 90);
+  --fe-north: oklch(54% 0.215 27);
+  --fe-south: oklch(97% 0.008 90);
+  --fe-shade: oklch(20% 0.012 80 / 0.55);
+  --fe-rim: oklch(20% 0.012 80 / 0.16);
+  --fe-focus: var(--fe-iron);
+  --fe-wide: "Encode Sans Expanded", "Arial Black", Verdana, sans-serif;
+  --fe-font: "Encode Sans", "Segoe UI", Arial, sans-serif;
+}
+
+.fe { position: relative; container-type: inline-size; display: flex; flex-direction: column; height: 100svh; min-height: 620px; padding: 20px max(32px, calc((100vi - 1760px) / 2)) 28px; background: var(--fe-paper); color: var(--fe-iron); overflow: clip; }
+.fe-top { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center; font-weight: 700; }
+.fe-brand { font-size: 1.25rem; letter-spacing: -0.02em; }
+.fe-top a { padding-block: 10px; color: inherit; text-underline-offset: 5px; }
+.fe-top a:hover { text-decoration-thickness: 3px; }
+.fe-word { flex: 1; display: grid; align-content: center; font: 900 min(22.6cqi, 38svh)/0.96 var(--fe-wide); letter-spacing: -0.055em; white-space: nowrap; }
+.fe-word span { display: block; }
+.fe[data-live] .fe-word { opacity: 0; }
+.fe canvas { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; touch-action: pan-y; }
+.fe .fe-magnet { position: absolute; left: 0; top: 0; z-index: 3; display: flex; width: 168px; height: 48px; margin: -24px 0 0 -84px; padding: 0; border: 0; border-radius: 5px; background: linear-gradient(90deg, var(--fe-north) 50%, var(--fe-south) 50%); box-shadow: 0 8px 14px -4px var(--fe-shade), inset 0 0 0 2px var(--fe-rim); color: var(--fe-iron); font: 700 1.25rem/48px var(--fe-font); cursor: grab; touch-action: none; }
+.fe-magnet span { flex: 1; text-align: center; }
+.fe-magnet span:first-child { color: var(--fe-south); }
+.fe:not([data-live]) :is(.fe-magnet, .fe-tools) { display: none; }
+.fe-foot { position: relative; z-index: 2; display: flex; align-items: center; gap: 24px; pointer-events: none; }
+.fe-foot > * { pointer-events: auto; }
+.fe-say { max-width: 23em; margin-right: auto; font-size: 1.25rem; font-weight: 500; line-height: 1.3; letter-spacing: -0.01em; }
+.fe-tools { display: flex; gap: 20px; }
+.fe-tools button { min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: 700 1rem/1 var(--fe-font); text-decoration: underline; text-underline-offset: 5px; cursor: pointer; }
+.fe-tools button:hover { text-decoration-thickness: 3px; }
+.fe-book { min-height: 56px; padding: 0 28px; border: 2px solid var(--fe-iron); background: var(--fe-iron); color: var(--fe-paper); font: 700 1.125rem/1 var(--fe-font); cursor: pointer; }
+.fe-book:hover { background: transparent; color: var(--fe-iron); }
+.fe-book:active { translate: 0 1px; }
+.fe-note { position: relative; z-index: 2; min-height: 1.4em; margin-top: 8px; font-size: 0.9375rem; }
+
+@media (max-width: 767px), (max-width: 1023px) and (orientation: portrait) {
+  .fe { height: auto; min-height: 100svh; padding: 12px 20px 24px; }
+  .fe-word { flex: none; margin-block: 24px 152px; font-size: min(33cqi, 21svh); line-height: 0.94; }
+  .fe-word i { display: block; }
+  .fe .fe-magnet { width: 136px; height: 44px; margin: -22px 0 0 -68px; line-height: 44px; }
+  .fe-foot { flex-wrap: wrap; gap: 12px 20px; }
+  .fe-book { width: 100%; }
+  .fe-tools { order: 3; }
+}
+.fe-word i { font-style: normal; }
+=== html
+<section class="fe" aria-labelledby="fe-word">
+  <div class="fe-top"><p class="fe-brand">Room Nine</p><a href="#">All eight talks</a></div>
+  <h1 class="fe-word" id="fe-word" aria-label="Feel the pull."><span>Feel</span><span><i>the</i> <i>pull.</i></span></h1>
+  <canvas aria-hidden="true"></canvas>
+  <button class="fe-magnet" type="button" aria-label="Magnet. Move it with the arrow keys, turn it with Enter."><span>N</span><span>S</span></button>
+  <div class="fe-foot">
+    <p class="fe-say">Eight evenings of physics you can hold, from magnets to black holes.</p>
+    <div class="fe-tools"><button type="button" data-turn>Turn the magnet</button><button type="button" data-scatter>Scatter</button></div>
+    <button class="fe-book" type="button" data-primary>Get a seat, $15</button>
+  </div>
+  <p class="fe-note" role="status">Sample talks and price.</p>
+</section>
+=== js
+const canvas = $('canvas'), word = $('.fe-word'), magnet = $('.fe-magnet'), note = $('.fe-note');
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+$('[data-primary]').addEventListener('click', () => { note.textContent = 'Seat 9 is yours. This is a demo, so nothing is sent.'; });
+
+function start() {
+  const gl = canvas.getContext('webgl2', { alpha: true, antialias: true, premultipliedAlpha: true });
+  if (!gl) return;
+  const prog = gl.createProgram();
+  const add = (type, code) => { const s = gl.createShader(type); gl.shaderSource(s, '#version 300 es\nprecision highp float;\n' + code); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); gl.attachShader(prog, s); };
+  // One small rectangle, drawn once for every filing. Drawn twice: first the shadows, then the iron.
+  add(gl.VERTEX_SHADER, `layout(location = 0) in vec4 a; layout(location = 1) in vec2 b; uniform vec2 uSize; uniform float uShade; out vec2 v; out float vLit;
+    void main() { v = vec2(gl_VertexID % 2, gl_VertexID / 2) * 2.0 - 1.0; float c = cos(a.z), s = sin(a.z); vec2 q = v * vec2(b.x, b.y); q = vec2(c * q.x - s * q.y, s * q.x + c * q.y) + a.xy + uShade * vec2(1.6, 2.6);
+      vLit = abs(sin(a.z + 0.7)) * a.w; gl_Position = vec4(q / uSize * vec2(2.0, -2.0) + vec2(-1.0, 1.0), 0.0, 1.0); }`);
+  add(gl.FRAGMENT_SHADER, `in vec2 v; in float vLit; uniform float uShade; uniform vec3 uIron, uShine; out vec4 o;
+    void main() { float k = step(abs(v.x) + abs(v.y) * 0.25, 1.0); if (k == 0.0) discard;
+      if (uShade > 0.0) { o = vec4(uIron * 0.24, 0.24); return; }
+      o = vec4(mix(uIron, uShine, smoothstep(0.1, -0.7, v.y) * (0.15 + 0.75 * vLit * vLit)), 1.0); }`);
+  gl.linkProgram(prog); if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+  gl.useProgram(prog); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+  const u = (k) => gl.getUniformLocation(prog, k), dot = new OffscreenCanvas(1, 1).getContext('2d', { willReadFrequently: true });
+  for (const [k, token] of [['uIron', '--fe-iron'], ['uShine', '--fe-shine']]) { dot.fillStyle = getComputedStyle(root).getPropertyValue(token); dot.fillRect(0, 0, 1, 1); gl.uniform3fv(u(k), [...dot.getImageData(0, 0, 1, 1).data].slice(0, 3).map((x) => x / 255)); }
+  const live = gl.createBuffer(), fixed = gl.createBuffer(), pen = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+  let n = 0, R = 1, W = 0, H = 0, home, st, vel, shown, shape, raf = 0, last = 0, seen = true, calm = 0, age = 0;
+  const M = { x: 0, y: 0, a: -0.35, tx: 0, ty: 0, ta: -0.35, half: 62, rest: [0, 0] };
+
+  function size() {
+    W = root.clientWidth; H = root.clientHeight;
+    const k = Math.min(devicePixelRatio || 1, 2), box = root.getBoundingClientRect(), cs = getComputedStyle(word);
+    canvas.width = W * k; canvas.height = H * k; gl.viewport(0, 0, canvas.width, canvas.height); gl.uniform2f(u('uSize'), W, H);
+    pen.canvas.width = W; pen.canvas.height = H; pen.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; pen.letterSpacing = cs.letterSpacing;
+    const r = document.createRange(), walk = document.createTreeWalker(word, NodeFilter.SHOW_TEXT); let end = null;
+    while (walk.nextNode()) { const text = walk.currentNode.textContent.trim(); if (!text) continue; r.selectNodeContents(walk.currentNode); const b = r.getBoundingClientRect(), m = pen.measureText(text); pen.fillText(text, b.left - box.left, b.top - box.top + (b.height - m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2 + m.fontBoundingBoxAscent); end = b; }
+    const px = pen.getImageData(0, 0, W, H).data, slim = parseFloat(cs.fontSize) < 170, gap = slim ? 3.7 : 5.1, spots = [];
+    const flow = (x, y) => Math.sin(x * 0.011 + 1.3 * Math.sin(y * 0.009)) * 1.4 + Math.cos(y * 0.013 - x * 0.004) * 1.1;
+    for (let y = 0; y < H; y += gap) for (let x = 0; x < W; x += gap) { const jx = x + (Math.random() - 0.5) * gap * 1.5, jy = y + (Math.random() - 0.5) * gap * 1.5; if (px[((jy | 0) * W + (jx | 0)) * 4 + 3] > 128) spots.push([jx, jy, 1]); }
+    const loose = Math.round((W * H) / 1100); const keep = [...root.querySelectorAll('.fe-top > *, .fe-foot > *, .fe-note')].map((el) => { const b = el.getBoundingClientRect(); return [b.left - box.left - 14, b.top - box.top - 12, b.right - box.left + 14, b.bottom - box.top + 12]; });
+    for (let i = 0; i < loose; i++) { const x = Math.random() * W, y = Math.random() * H; if (!keep.some((b) => x > b[0] && x < b[2] && y > b[1] && y < b[3])) spots.push([x, y, 0]); }
+    n = spots.length; home = new Float32Array(n * 3); st = new Float32Array(n * 4); vel = new Float32Array(n * 3); shape = new Float32Array(n * 2);
+    spots.forEach(([x, y, ink], i) => { const a = flow(x, y) + (Math.random() - 0.5) * (ink ? 0.7 : 3); home.set([x, y, a], i * 3); st.set([x, y, a, 0.4 + Math.random() * 0.6], i * 4); const l = (slim ? 3.6 : 5.4) * (0.65 + Math.random() * 0.7) * (ink ? 1 : 0.8); shape.set([l, slim ? 0.85 : 1.15], i * 2); });
+    gl.bindBuffer(gl.ARRAY_BUFFER, fixed); gl.bufferData(gl.ARRAY_BUFFER, shape, gl.STATIC_DRAW); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 2, gl.FLOAT, false, 0, 0); gl.vertexAttribDivisor(1, 1);
+    gl.bindBuffer(gl.ARRAY_BUFFER, live); gl.bufferData(gl.ARRAY_BUFFER, st, gl.DYNAMIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 0, 0); gl.vertexAttribDivisor(0, 1);
+    M.half = magnet.offsetWidth * 0.37; R = slim ? 3 : 1; // on a phone the pull has to die off sooner
+    M.rest = getComputedStyle($('.fe-word i')).display === 'block' ? [W * 0.62, end.bottom - box.top + 78] : [Math.min(W - 150, W * 0.8), end.top - box.top - end.height * 0.42];
+    if (!shown) { [M.x, M.y] = [M.tx, M.ty] = M.rest; if (!still.matches) for (let i = 0; i < n; i++) { st[i * 4] += (Math.random() - 0.5) * 900; st[i * 4 + 1] += (Math.random() - 0.5) * 700; st[i * 4 + 2] = Math.random() * 6; } shown = true; }
+    else { [M.tx, M.ty] = M.rest; }
+    wake();
+  }
+  function step(dt) {
+    const k = Math.min(1, dt * 14); M.x += (M.tx - M.x) * k; M.y += (M.ty - M.y) * k; M.a += (M.ta - M.a) * Math.min(1, dt * 9);
+    const c = Math.cos(M.a) * M.half, s = Math.sin(M.a) * M.half, nx = M.x - c, ny = M.y - s, sx = M.x + c, sy = M.y + s;
+    let busy = Math.abs(M.tx - M.x) + Math.abs(M.ty - M.y) + Math.abs(M.ta - M.a) * 20;
+    const late = Math.max(0, age - 100) * 0.25, damp = Math.exp(-dt * (7.5 + late)), turn = Math.exp(-dt * (9 + late)); // everything comes to rest in the end
+    for (let i = 0; i < n; i++) {
+      const p = i * 4, v = i * 3, x = st[p], y = st[p + 1];
+      const ax = x - nx, ay = y - ny, bx = x - sx, by = y - sy, da = ax * ax + ay * ay + 90, db = bx * bx + by * by + 90, ra = Math.sqrt(da), rb = Math.sqrt(db);
+      const ia = 1 / (da * ra), ib = 1 / (db * rb), fx = ax * ia - bx * ib, fy = ay * ia - by * ib, power = Math.min(1, Math.hypot(fx, fy) * 42000 / R);
+      // Home spring, then the pull of whichever end is nearer, then a push so they pile up around it and not inside
+      let gx = (home[v] - x) * 34 * (1 - power * 0.93), gy = (home[v + 1] - y) * 34 * (1 - power * 0.93);
+      const near = da < db, d = near ? ra : rb, ux = (near ? ax : bx) / d, uy = (near ? ay : by) / d, pull = 5.2e6 / (d * d + 3600) * Math.min(1, 60 / d + 0.12) / R, push = d < 38 ? (38 - d) * 260 : 0;
+      gx += ux * (push - pull); gy += uy * (push - pull);
+      vel[v] = (vel[v] + gx * dt) * damp; vel[v + 1] = (vel[v + 1] + gy * dt) * damp;
+      st[p] += vel[v] * dt; st[p + 1] += vel[v + 1] * dt;
+      const want = power > 0.04 ? Math.atan2(fy, fx) : home[v + 2], blend = power > 0.04 ? 40 + power * 160 : 26;
+      let q = (want - st[p + 2]) % Math.PI; if (q > Math.PI / 2) q -= Math.PI; if (q < -Math.PI / 2) q += Math.PI;
+      vel[v + 2] = (vel[v + 2] + q * blend * dt) * turn; st[p + 2] += vel[v + 2] * dt;
+      const m = Math.abs(vel[v]) + Math.abs(vel[v + 1]); if (m > busy) busy = m;
+    }
+    return busy;
+  }
+  function draw() {
+    gl.bindBuffer(gl.ARRAY_BUFFER, live); gl.bufferSubData(gl.ARRAY_BUFFER, 0, st);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    for (const shade of [1, 0]) { gl.uniform1f(u('uShade'), shade); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, n); }
+    magnet.style.transform = `translate(${M.x}px, ${M.y}px) rotate(${M.a}rad)`;
+  }
+  function frame(now) {
+    raf = 0;
+    const dt = Math.max(0.004, Math.min(0.034, (now - last) / 1000)); last = now;
+    const busy = Math.max(step(dt / 2), step(dt / 2)); draw();
+    age++; calm = busy < 2.5 ? calm + 1 : 0;
+    if (seen && calm < 12 && age < 300) raf = requestAnimationFrame(frame);
+  }
+  function wake() { calm = age = 0; if (!raf && seen && n) { last = performance.now() - 16; raf = requestAnimationFrame(frame); } }
+
+  let drag = false;
+  const aim = (e) => { const b = root.getBoundingClientRect(); M.tx = e.clientX - b.left; M.ty = e.clientY - b.top; wake(); };
+  root.addEventListener('pointermove', (e) => { if (drag || (e.pointerType === 'mouse' && !e.target.closest('.fe-foot, .fe-top'))) aim(e); });
+  root.addEventListener('pointerleave', () => { [M.tx, M.ty] = M.rest; wake(); });
+  magnet.addEventListener('pointerdown', (e) => { drag = true; magnet.setPointerCapture(e.pointerId); });
+  magnet.addEventListener('pointerup', () => { drag = false; });
+  canvas.addEventListener('pointerdown', aim);
+  const turn = () => { M.ta += Math.PI / 2; wake(); };
+  magnet.addEventListener('keydown', (e) => {
+    const go = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+    if (go) { e.preventDefault(); M.tx = Math.max(0, Math.min(W, M.tx + go[0] * 40)); M.ty = Math.max(0, Math.min(H, M.ty + go[1] * 40)); wake(); }
+    if (e.key === 'Enter') { e.preventDefault(); turn(); }
+  });
+  $('[data-turn]').addEventListener('click', turn);
+  $('[data-scatter]').addEventListener('click', () => { if (still.matches) return; for (let i = 0; i < n; i++) { const a = Math.random() * 6.283, f = 400 + Math.random() * 2600; vel[i * 3] += Math.cos(a) * f; vel[i * 3 + 1] += Math.sin(a) * f; vel[i * 3 + 2] += (Math.random() - 0.5) * 40; } wake(); });
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) wake(); }).observe(root);
+  canvas.addEventListener('webglcontextlost', () => { delete root.dataset.live; });
+  document.fonts.load('900 100px "Encode Sans Expanded"', 'Feel the pull.').catch(() => {}).then(() => document.fonts.ready).then(() => { root.dataset.live = ''; size(); new ResizeObserver(() => { if (root.clientWidth !== W || root.clientHeight !== H) size(); }).observe(root); });
+}
+try { start(); } catch (e) { console.warn(e.message); }

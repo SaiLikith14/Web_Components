@@ -1,0 +1,176 @@
+=== meta
+{ dir: 'hero-sections/26-cut-glass', p: 'cg', title: 'Cut Glass', brand: 'Half Light', style: 'Patterned glass that bends light', diff: 'advanced', genre: 'editorial',
+  summary: 'Tulips behind five panes of patterned glass. Each pane bends the picture its own way and clears under your pointer.',
+  interaction: 'Move over a pane to clear it, or pick one glass for all five.',
+  fonts: ['Gupter:wght@500;700', 'Ysabeau:wght@500;700'],
+  sig: 'five kinds of real glass, each bending the same photo differently',
+  crit: 'P5 H5 E5 S5 R4 V5 · weakest: R, the panes are narrow on a phone, so there are three instead of five',
+  doc: {
+    what: 'Build a hero for Half Light, a fictional maker of patterned window glass. One bright photo of tulips stands behind five tall panes, and each pane is a different glass. The visitor sees the product at work before reading about it.',
+    comp: 'Two parts. On the left, a flat blue panel holds the name, a tall headline, the sentence and the button. On the right, from top to bottom of the screen, five equal panes with thin gaps show the photo. A row of glass names sits under the text. On phones the glass is on top with three panes, and the words lie under it.',
+    art: 'The photo brings the colour: pink, violet, yellow and leaf green on white. The panel is one deep, clean blue with white type. Gupter, a narrow serif, echoes the tall panes. Ysabeau for the rest.',
+    inter: 'Each glass bends the photo in its own way: fine ribs, wide ribs, hammered dimples, small squares, and frost. Moving over a pane clears it, starting at the pointer and spreading up and down. Leaving lets the pattern grow back. Choosing a name gives all five panes the same glass.',
+    acc: 'The photo has a real text description and stays in the page under the drawing. The glass names are radio buttons. The drawing stops when nothing changes. With reduced motion the panes clear at once. Without WebGL the plain photo is shown.',
+    content: 'Headline: "See a little less." Sentence: "Patterned glass for doors and windows that lets in light and keeps out looks." Button: "Order a sample". Glass: Mixed, Fine rib, Wide rib, Hammered, Squares, Frost. Say that it is a sample shop.',
+    accept: ['The five patterns are clearly different.', 'The colours of the tulips can be recognised through every glass.', 'A pane clears from the pointer outwards.', 'Nothing is drawn while nothing changes.', 'The headline, sentence and button are visible at 1280 by 800.'] } }
+=== css
+:root {
+  --cg-panel: oklch(35% 0.145 264);
+  --cg-white: oklch(98% 0.006 250);
+  --cg-soft: oklch(82% 0.05 262);
+  --cg-gap: oklch(25% 0.09 264);
+  --cg-focus: var(--cg-white);
+  --cg-serif: Gupter, "Times New Roman", Georgia, serif;
+  --cg-font: Ysabeau, "Gill Sans", Candara, sans-serif;
+}
+
+.cg { display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); height: 100svh; min-height: 660px; background: var(--cg-panel); color: var(--cg-white); font-size: 1.125rem; overflow: clip; }
+.cg-side { container-type: inline-size; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; min-width: 0; padding: 20px 40px 28px max(32px, calc((100vi - 1760px) / 2)); }
+.cg-brand { padding-block: 8px; font: 700 1.625rem/1.2 var(--cg-serif); }
+.cg-word { margin-bottom: 24px; font: 500 min(29cqi, 23svh)/0.84 var(--cg-serif); letter-spacing: -0.045em; }
+.cg-word span { display: block; white-space: nowrap; }
+.cg-say { max-width: 22em; margin-bottom: 24px; font-size: 1.375rem; font-weight: 500; line-height: 1.25; }
+.cg button { min-height: 56px; padding: 0 28px; border: 2px solid var(--cg-white); background: var(--cg-white); color: var(--cg-panel); font: 700 1.1875rem/1 var(--cg-font); cursor: pointer; }
+.cg button:hover { background: transparent; color: var(--cg-white); }
+.cg button:active { translate: 0 1px; }
+.cg fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.cg legend { padding: 0; color: var(--cg-soft); font-size: 1rem; }
+.cg-kinds { display: flex; flex-wrap: wrap; gap: 0 20px; }
+.cg-kinds label { position: relative; display: flex; align-items: center; min-height: 44px; font-weight: 700; cursor: pointer; }
+.cg-kinds input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.cg-kinds span { padding-block: 4px; border-bottom: 3px solid transparent; }
+.cg-kinds label:hover span { border-color: var(--cg-soft); }
+.cg-kinds input:checked + span { border-color: var(--cg-white); }
+.cg-kinds input:focus-visible + span { outline: 3px solid var(--cg-focus); outline-offset: 3px; }
+.cg:not([data-live]) fieldset { visibility: hidden; }
+.cg-note { color: var(--cg-soft); font-size: 1rem; }
+.cg-view { position: relative; min-width: 0; min-height: 0; background: var(--cg-gap); }
+.cg-view :is(img, canvas) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.cg-view img { object-fit: cover; }
+.cg-view canvas { opacity: 0; touch-action: pan-y; }
+.cg[data-live] canvas { opacity: 1; }
+.cg-by { position: absolute; right: 12px; bottom: 12px; padding: 4px 8px; background: var(--cg-panel); color: var(--cg-white); font-size: 0.875rem; }
+.cg-by a { color: inherit; }
+
+@media (max-width: 767px), (max-width: 1023px) and (orientation: portrait) {
+  .cg { grid-template-columns: minmax(0, 1fr); grid-template-rows: 46svh auto; height: auto; min-height: 100svh; }
+  .cg-view { grid-row: 1; }
+  .cg-side { padding: 12px 20px 20px; gap: 16px; }
+  .cg-word { font-size: min(21cqi, 13svh); margin-block: 0 12px; }
+  .cg-word br { display: none; }
+  .cg-say { margin-bottom: 16px; font-size: 1.25rem; }
+  .cg button { width: 100%; }
+  .cg-kinds { gap: 0 16px; }
+}
+=== html
+<section class="cg" aria-labelledby="cg-word">
+  <div class="cg-side">
+    <p class="cg-brand">Half Light</p>
+    <div>
+      <h1 class="cg-word" id="cg-word"><span>See a</span><span>little less.</span></h1>
+      <p class="cg-say">Patterned glass for doors and windows that lets in light and keeps out looks.</p>
+      <button type="button" data-primary>Order a sample</button>
+    </div>
+    <div>
+      <fieldset><legend>Choose the glass</legend>
+        <div class="cg-kinds">
+          <label><input type="radio" name="cg-kind" value="0" checked><span>Mixed</span></label>
+          <label><input type="radio" name="cg-kind" value="1"><span>Fine rib</span></label>
+          <label><input type="radio" name="cg-kind" value="2"><span>Wide rib</span></label>
+          <label><input type="radio" name="cg-kind" value="3"><span>Hammered</span></label>
+          <label><input type="radio" name="cg-kind" value="4"><span>Squares</span></label>
+          <label><input type="radio" name="cg-kind" value="5"><span>Frost</span></label>
+        </div>
+      </fieldset>
+      <p class="cg-note" role="status">Sample shop.</p>
+    </div>
+  </div>
+  <div class="cg-view">
+    {{img:h26-glass:0:1600:crossorigin="anonymous" fetchpriority="high"}}
+    <canvas aria-hidden="true"></canvas>
+    <p class="cg-by">{{credit:h26-glass}}</p>
+  </div>
+</section>
+=== js
+const view = $('.cg-view'), canvas = $('canvas'), img = $('.cg-view img'), note = $('.cg-note');
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+$('[data-primary]').addEventListener('click', () => { note.textContent = 'This is a demo, so no glass is on its way.'; });
+
+const GLASS = `#version 300 es
+precision highp float;
+in vec2 uv; out vec4 o; uniform sampler2D uPhoto; uniform vec2 uSize; uniform vec4 uFit; uniform float uPanes, uDot; uniform float uOpen[5], uAt[5], uKind[5]; uniform vec3 uGap;
+float hash(vec2 p) { vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+vec2 hash2(vec2 p) { return vec2(hash(p), hash(p + 17.3)); }
+vec3 photo(vec2 px, float soft) { vec2 t = px / uSize * uFit.xy + uFit.zw; return textureLod(uPhoto, clamp(t, 0.002, 0.998), soft).rgb; }
+// A row of half round bars: where the light is sent, and how steep the glass is
+float bar(float x, float w, out float slope) { float t = fract(x / w) * 2.0 - 1.0; slope = t; return t / sqrt(1.12 - t * t); }
+vec3 dimple(vec2 p) { // the nearest dent, and how far down its side we are
+  vec2 i = floor(p), f = fract(p), best = vec2(0.0); float d1 = 9.0, d2 = 9.0;
+  for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) { vec2 g = vec2(x, y), r = g + 0.5 + 0.38 * (hash2(i + g) * 2.0 - 1.0) - f; float d = dot(r, r); if (d < d1) { d2 = d1; d1 = d; best = r; } else if (d < d2) d2 = d; }
+  return vec3(best, sqrt(d2) - sqrt(d1));
+}
+void main() {
+  vec2 px = vec2(uv.x, 1.0 - uv.y) * uSize; float wide = uSize.x / uPanes; int n = int(min(floor(px.x / wide), uPanes - 1.0));
+  float inx = px.x - float(n) * wide, gap = 5.0 * uDot;
+  if (n > 0 && inx < gap) { o = vec4(uGap, 1.0); return; }
+  float open = 0.0, at = 0.0, kind = 1.0;
+  for (int i = 0; i < 5; i++) if (i == n) { open = uOpen[i]; at = uAt[i]; kind = uKind[i]; }
+  // The pane clears from the pointer outwards
+  float reach = open * (uSize.y * 1.25), full = 1.0 - smoothstep(reach - 160.0 * uDot, reach, abs(px.y - at) + 1.0); full *= step(0.001, open);
+  float on = 1.0 - full; vec2 bend = vec2(0.0); float soft = 0.0, blur = 0.0, shine = 0.0, dark = 0.0, s;
+  if (kind < 1.5) { bend.x = -bar(inx, 15.0 * uDot, s) * 24.0; soft = 1.4; blur = 3.0; shine = smoothstep(0.55, 0.72, -s) * smoothstep(0.95, 0.76, -s); dark = smoothstep(0.7, 1.0, abs(s)); }
+  else if (kind < 2.5) { bend.x = -bar(inx, 46.0 * uDot, s) * 62.0; soft = 1.0; blur = 1.5; shine = smoothstep(0.62, 0.70, -s) * smoothstep(0.84, 0.76, -s); dark = smoothstep(0.82, 1.0, abs(s)); }
+  else if (kind < 3.5) { vec3 d = dimple(px / (34.0 * uDot)); bend = d.xy * 74.0 * smoothstep(0.0, 0.3, d.z); soft = 1.8; blur = 3.0; shine = smoothstep(0.30, 0.42, dot(d.xy, vec2(0.6, 0.8))) * 0.8; dark = 0.5 - 0.5 * smoothstep(0.0, 0.3, d.z); }
+  else if (kind < 4.5) { float s2; bend = vec2(-bar(inx, 27.0 * uDot, s), -bar(px.y, 27.0 * uDot, s2)) * 30.0; soft = 1.6; blur = 2.0; shine = smoothstep(0.45, 0.6, -s) * smoothstep(0.85, 0.7, -s) * smoothstep(0.35, 0.6, -s2); dark = max(smoothstep(0.75, 1.0, abs(s)), smoothstep(0.75, 1.0, abs(s2))); }
+  else { bend = (hash2(px) - 0.5) * 10.0; soft = 3.2; blur = 30.0; shine = 0.22 * hash(floor(px / uDot)); }
+  bend *= uDot * on; soft *= on; blur *= uDot * on;
+  vec3 c = vec3(0.0); float turn = hash(px) * 6.283 * step(8.0, blur);
+  for (int i = 0; i < 14; i++) { float r = sqrt((float(i) + 0.5) / 14.0) * blur, a = float(i) * 2.39996 + turn; vec2 q = px + bend + vec2(cos(a), sin(a)) * r; c += vec3(photo(q + bend * 0.035, soft).r, photo(q, soft).g, photo(q - bend * 0.035, soft).b); }
+  c /= 14.0;
+  c = mix(c, c * vec3(0.93, 1.0, 0.98), 0.6); // a trace of green, as in real glass
+  c *= 1.0 - dark * 0.26 * on; c += shine * 0.20 * on;
+  float side = min(inx - gap * step(0.5, float(n)), wide - inx) / uDot; c += 0.35 * smoothstep(2.2, 0.0, side); // the cut edge
+  o = vec4(c, 1.0);
+}`;
+
+function start() {
+  const gl = canvas.getContext('webgl2', { alpha: false, antialias: false });
+  if (!gl) return;
+  const prog = gl.createProgram();
+  for (const [type, src] of [[gl.VERTEX_SHADER, '#version 300 es\nout vec2 uv;\nvoid main() { uv = vec2(gl_VertexID % 2, gl_VertexID / 2) * 2.0; gl_Position = vec4(uv * 2.0 - 1.0, 0.0, 1.0); }'], [gl.FRAGMENT_SHADER, GLASS]]) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); gl.attachShader(prog, s); }
+  gl.linkProgram(prog); if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+  gl.useProgram(prog);
+  const at = (k) => gl.getUniformLocation(prog, k), open = new Float32Array(5), goal = new Float32Array(5), from = new Float32Array(5), MIX = [1, 4, 2, 5, 3], kind = new Float32Array(MIX);
+  const dot = new OffscreenCanvas(1, 1).getContext('2d'); dot.fillStyle = getComputedStyle(root).getPropertyValue('--cg-gap'); dot.fillRect(0, 0, 1, 1);
+  gl.uniform3fv(at('uGap'), [...dot.getImageData(0, 0, 1, 1).data].slice(0, 3).map((v) => v / 255));
+  gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img); gl.generateMipmap(gl.TEXTURE_2D);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  let W = 0, H = 0, k = 1, panes = 5, raf = 0, last = 0;
+  function size() {
+    W = view.clientWidth; H = view.clientHeight; k = Math.min(devicePixelRatio || 1, 2); panes = W < 560 ? 3 : 5;
+    canvas.width = W * k; canvas.height = H * k; gl.viewport(0, 0, canvas.width, canvas.height);
+    // The same crop as object-fit: cover, a little closer
+    const s = Math.max(W / img.naturalWidth, H / img.naturalHeight) * 1.2, fx = W / (img.naturalWidth * s), fy = H / (img.naturalHeight * s), [px, py] = getComputedStyle(img).objectPosition.split(' ').map((v) => parseFloat(v) / 100);
+    gl.uniform2f(at('uSize'), canvas.width, canvas.height); gl.uniform4f(at('uFit'), fx, fy, (1 - fx) * px, (1 - fy) * py); gl.uniform1f(at('uPanes'), panes); gl.uniform1f(at('uDot'), k);
+    draw();
+  }
+  function draw() { gl.uniform1fv(at('uOpen'), open); gl.uniform1fv(at('uAt'), from.map((v) => v * k)); gl.uniform1fv(at('uKind'), kind); gl.drawArrays(gl.TRIANGLES, 0, 3); }
+  function frame(now) {
+    raf = 0; const dt = Math.min(0.05, (now - last) / 1000); last = now; let busy = false;
+    for (let i = 0; i < 5; i++) { const d = goal[i] - open[i]; if (!d) continue; open[i] = still.matches || Math.abs(d) < 0.004 ? goal[i] : open[i] + d * (1 - Math.exp(-dt * (goal[i] ? 5 : 3))); if (open[i] !== goal[i]) busy = true; }
+    draw(); if (busy) raf = requestAnimationFrame(frame);
+  }
+  const wake = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } };
+  function touch(e) {
+    const b = canvas.getBoundingClientRect(), n = Math.max(0, Math.min(panes - 1, Math.floor(((e.clientX - b.left) / b.width) * panes)));
+    if (goal[n]) return;
+    goal.fill(0); goal[n] = 1; from[n] = e.clientY - b.top; wake();
+  }
+  canvas.addEventListener('pointermove', touch); canvas.addEventListener('pointerdown', touch);
+  canvas.addEventListener('pointerleave', () => { goal.fill(0); wake(); });
+  $$('.cg-kinds input').forEach((r) => r.addEventListener('change', () => { const v = Number(r.value); kind.set(v ? [v, v, v, v, v] : MIX); goal.fill(0); wake(); }));
+  canvas.addEventListener('webglcontextlost', () => { delete root.dataset.live; });
+  size(); root.dataset.live = ''; new ResizeObserver(size).observe(view);
+}
+const begin = () => { try { start(); } catch (e) { console.warn(e.message); } };
+img.complete && img.naturalWidth ? begin() : img.addEventListener('load', begin, { once: true });

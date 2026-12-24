@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper Mountain hero for Contour Club</title>
+<meta name="description" content="A mountain of cut paper with the headline as its top layer. Move the sun and every shadow turns.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&amp;family=Alegreya+Sans:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+/* Hallmark · hero · custom · component scope · signature: the headline casts a real shadow over the mountain, and it swings through the day */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: H, on a phone the summit has less room, so the letters carry it */
+:root {
+  --pm-letter: oklch(97% 0.022 85);
+  --pm-ink: oklch(22% 0.03 200);
+  --pm-dawn-low: oklch(36% 0.055 262);
+  --pm-dawn-mid: oklch(58% 0.09 330);
+  --pm-dawn-top: oklch(78% 0.09 45);
+  --pm-noon-low: oklch(38% 0.07 205);
+  --pm-noon-mid: oklch(52% 0.105 150);
+  --pm-noon-top: oklch(75% 0.115 108);
+  --pm-dusk-low: oklch(30% 0.075 330);
+  --pm-dusk-mid: oklch(50% 0.16 28);
+  --pm-dusk-top: oklch(74% 0.15 65);
+  --pm-night-low: oklch(20% 0.045 265);
+  --pm-night-mid: oklch(33% 0.075 262);
+  --pm-night-top: oklch(52% 0.075 245);
+  --pm-lake: var(--pm-noon-low);
+  --pm-focus: var(--pm-letter);
+  --pm-cut: "Lilita One", "Arial Rounded MT Bold", "Arial Black", sans-serif;
+  --pm-font: "Alegreya Sans", "Gill Sans", Candara, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body { background: var(--pm-bg); color: var(--pm-ink); font-family: var(--pm-font); -webkit-font-smoothing: antialiased; }
+
+.pm { box-sizing: border-box; min-height: 100svh; background: var(--pm-bg); color: var(--pm-ink); font-family: var(--pm-font); font-size: 1.0625rem; line-height: 1.45; }
+.pm *, .pm *::before, .pm *::after { box-sizing: border-box; }
+.pm :where(h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote, fieldset, legend, pre) { margin: 0; padding: 0; border: 0; min-width: 0; }
+.pm :where(h1, h2, h3) { text-wrap: balance; }
+.pm :where(p, li) { text-wrap: pretty; }
+.pm [hidden] { display: none; }
+.pm :focus-visible { outline: 3px solid var(--pm-focus); outline-offset: 3px; }
+
+.pm { position: relative; container-type: inline-size; display: flex; flex-direction: column; height: 100svh; min-height: 640px; padding: 20px max(32px, calc((100vi - 1760px) / 2)) 28px; background: var(--pm-lake); color: var(--pm-letter); font-size: 1.125rem; overflow: clip; }
+.pm canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; }
+.pm-brand { position: relative; align-self: flex-start; padding: 10px 16px; background: var(--pm-letter); color: var(--pm-ink); font: 400 1.375rem/1.1 var(--pm-cut); }
+.pm-word { position: relative; flex: 1; display: grid; align-content: center; padding-bottom: 12px; font: 400 min(18.5cqi, 34svh)/0.88 var(--pm-cut); letter-spacing: -0.012em; white-space: nowrap; pointer-events: none; }
+.pm-word span { display: block; }
+.pm-word i { font-style: normal; }
+.pm[data-live] .pm-word { opacity: 0; }
+.pm-foot { position: relative; display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; min-height: 108px; }
+.pm-say { max-width: 17em; font-size: 1.5rem; font-weight: 700; line-height: 1.15; }
+.pm-find { min-height: 56px; margin-left: 32px; padding: 0 28px; border: 2px solid var(--pm-letter); background: var(--pm-letter); color: var(--pm-ink); font: 700 1.25rem/1 var(--pm-font); cursor: pointer; }
+.pm-find:hover { background: var(--pm-ink); color: var(--pm-letter); }
+.pm-find:active { translate: 0 1px; }
+.pm-act { display: flex; align-items: center; margin-right: auto; }
+.pm-clock { display: grid; width: 280px; font-weight: 700; }
+.pm-clock span { display: flex; justify-content: space-between; align-items: baseline; }
+.pm-clock output { font: 400 2.25rem/1 var(--pm-cut); font-variant-numeric: tabular-nums; }
+.pm-clock input { width: 100%; height: 44px; margin: 0; appearance: none; background: transparent; cursor: pointer; }
+.pm-clock input::-webkit-slider-runnable-track { height: 4px; background: var(--pm-letter); }
+.pm-clock input::-moz-range-track { height: 4px; background: var(--pm-letter); }
+.pm-clock input::-webkit-slider-thumb { appearance: none; width: 28px; height: 28px; margin-top: -12px; border: 0; border-radius: 50%; background: var(--pm-letter); }
+.pm-clock input::-moz-range-thumb { width: 28px; height: 28px; border: 0; border-radius: 50%; background: var(--pm-letter); }
+.pm:not([data-live]) .pm-clock { display: none; }
+.pm-note { margin-top: 4px; font-size: 1rem; }
+
+@media (max-width: 767px), (max-width: 1023px) and (orientation: portrait) {
+  .pm { height: auto; min-height: 100svh; padding: 16px 20px 24px; }
+  .pm-word { min-height: 50svh; padding-block: 24px 40px; font-size: min(31cqi, 21svh); }
+  .pm-word i { display: block; }
+  .pm-foot { display: grid; gap: 12px; }
+  .pm-act { display: grid; gap: 12px; margin: 0; }
+  .pm-find { margin: 0; }
+  .pm-clock { width: 100%; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="pm" aria-labelledby="pm-word">
+    <canvas aria-hidden="true"></canvas>
+    <p class="pm-brand">Contour Club</p>
+    <h1 class="pm-word" id="pm-word" aria-label="Get up there."><span><i>Get</i> <i>up</i></span><span>there.</span></h1>
+    <div class="pm-foot">
+      <div class="pm-act"><div><p class="pm-say">Folding maps for walkers who like to earn the view.</p><p class="pm-note" role="status">Sample shop.</p></div><button class="pm-find" type="button" data-primary>Find a map</button></div>
+      <label class="pm-clock"><span>Move the sun <output>07:30</output></span><input type="range" min="300" max="1260" step="10" value="450" aria-valuetext="07:30"></label>
+    </div>
+  </section>
+</main>
+<script>
+(() => {
+  const root = document.querySelector('.pm');
+  const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
+  root.dataset.js = '';
+
+  const canvas = $('canvas'), word = $('.pm-word'), clock = $('input'), foot = $('.pm-foot');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  $('[data-primary]').addEventListener('click', () => { $('.pm-note').textContent = 'This is a demo, so the maps are still folded.'; });
+
+  const HEAD = '#version 300 es\nprecision highp float;\nin vec2 uv; out vec4 o; uniform vec2 uSize;\n';
+  // First pass: which sheet of paper is on top at each point? 0 is the lake, SHEETS is the summit, and the letters are above that.
+  const LAND = HEAD + `uniform sampler2D uText; uniform vec3 uPeak; uniform float uLake, uUnit;
+    vec2 h2(vec2 p) { p = vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3))); return -1.0 + 2.0 * fract(sin(p) * 43758.5453); }
+    float n(vec2 p) { vec2 i = floor(p), f = fract(p), u = f * f * f * (f * (f * 6.0 - 15.0) + 10.0); return mix(mix(dot(h2(i), f), dot(h2(i + vec2(1, 0)), f - vec2(1, 0)), u.x), mix(dot(h2(i + vec2(0, 1)), f - vec2(0, 1)), dot(h2(i + vec2(1, 1)), f - vec2(1, 1)), u.x), u.y); }
+    void main() {
+      vec2 px = vec2(uv.x, 1.0 - uv.y) * uSize, p = px / uUnit;
+      p += 0.10 * vec2(n(p * 2.3 + 7.0), n(p * 2.3 + 31.0));
+      vec2 d = p - uPeak.xy / uUnit; float far = length(d * vec2(0.82, 1.0)), a = atan(d.y, d.x);
+      float h = 1.05 * exp(-far * 2.35) + 0.10 * cos(a * 5.0 + n(p * 1.3) * 3.0) * smoothstep(0.0, 0.5, far) * exp(-far * 1.1);
+      h += 0.34 * n(p * 1.7 + 3.0) + 0.15 * n(p * 3.9 + 12.0) + 0.27;
+      h += 0.34 * exp(-pow(length((p - uPeak.xy / uUnit + vec2(uPeak.z, 0.12)) * vec2(1.0, 1.25)), 2.0) * 3.4);
+      float shore = (uLake - px.y) / uUnit + 0.05 * n(p * 2.1 + 50.0) + 0.02 * n(p * 6.0);
+      h = min(h, shore * 2.6); h = shore < 0.0 ? 0.0 : max(h, 0.07);
+      float sheet = shore < 0.0 ? 0.0 : clamp(floor(h * 11.5) + 1.0, 1.0, 14.0);
+      float letter = texture(uText, vec2(uv.x, uv.y)).a;
+      o = vec4(sheet / 20.0, letter, 0.0, 1.0);
+    }`;
+  // Second pass: walk from each point towards the sun, and see if a higher sheet stands in the way
+  const LIGHT = HEAD + `uniform sampler2D uLand; uniform vec2 uSun; uniform float uTall, uSheet, uNight; uniform vec3 uLow, uMid, uTop, uLetter;
+    float hash(vec2 p) { vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+    float top(vec2 at) { vec2 t = texture(uLand, at).rg; return t.g > 0.5 ? 16.0 : floor(t.r * 20.0 + 0.5); }
+    vec3 paper(float s) { float t = s / 14.0; return t < 0.5 ? mix(uLow, uMid, smoothstep(0.0, 0.5, t)) : mix(uMid, uTop, smoothstep(0.5, 1.0, t)); }
+    void main() {
+      vec2 px = 1.0 / uSize; float me = top(uv), dark = 0.0;
+      vec3 c = me > 15.0 ? uLetter : paper(me);
+      float reach = 16.0 * uSheet / uTall;
+      for (int i = 1; i <= 56; i++) {
+        float f = float(i) / 56.0, d = f * f * reach + 0.8;
+        float over = (top(uv + uSun * d * px) - me) * uSheet - d * uTall;
+        dark = max(dark, smoothstep(0.0, 1.6 + d * 0.05, over));
+      }
+      float touch = 0.0; // the soft line of shade where one sheet lies on another
+      for (int i = 0; i < 8; i++) { float a = float(i) * 0.785; touch += step(me + 0.5, top(uv + vec2(cos(a), sin(a)) * 3.5 * px)); }
+      float edge = step(top(uv + uSun * 1.3 * px) + 0.5, me);
+      vec3 shade = me > 15.0 ? vec3(0.72, 0.74, 0.82) : mix(vec3(0.46, 0.50, 0.64), vec3(0.5, 0.52, 0.62), uNight);
+      c *= mix(vec3(1.0), shade, dark * (me > 15.0 ? 0.5 : 1.0));
+      c *= 1.0 - 0.10 * touch / 8.0;
+      c *= 1.0 + 0.16 * edge * (1.0 - dark);
+      c *= 0.982 + 0.036 * hash(floor(uv * uSize)) + 0.02 * (hash(floor(uv * uSize / 3.0)) - 0.5);
+      o = vec4(c, 1.0);
+    }`;
+
+  function start() {
+    const gl = canvas.getContext('webgl2', { alpha: false, antialias: false });
+    if (!gl) return;
+    const make = (code) => {
+      const prog = gl.createProgram();
+      for (const [type, src] of [[gl.VERTEX_SHADER, '#version 300 es\nout vec2 uv;\nvoid main() { uv = vec2(gl_VertexID % 2, gl_VertexID / 2) * 2.0; gl_Position = vec4(uv * 2.0 - 1.0, 0.0, 1.0); }'], [gl.FRAGMENT_SHADER, code]]) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); gl.attachShader(prog, s); }
+      gl.linkProgram(prog); if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+      return { prog, at: (k) => gl.getUniformLocation(prog, k) };
+    };
+    const land = make(LAND), light = make(LIGHT), text = gl.createTexture(), map = gl.createTexture(), fbo = gl.createFramebuffer(), pen = document.createElement('canvas').getContext('2d');
+    const smooth = (t, f) => { gl.bindTexture(gl.TEXTURE_2D, t); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, f], [gl.TEXTURE_MAG_FILTER, f], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); };
+    const dot = new OffscreenCanvas(1, 1).getContext('2d', { willReadFrequently: true }), style = getComputedStyle(root);
+    const read = (token) => { dot.fillStyle = style.getPropertyValue(token); dot.fillRect(0, 0, 1, 1); return [...dot.getImageData(0, 0, 1, 1).data].slice(0, 3).map((v) => v / 255); };
+    const hours = [[300, 'night'], [400, 'dawn'], [510, 'dawn'], [690, 'noon'], [900, 'noon'], [1080, 'dusk'], [1150, 'dusk'], [1245, 'night']].map(([m, k]) => ({ m, set: ['low', 'mid', 'top'].map((s) => read(`--pm-${k}-${s}`)) }));
+    let W = 0, H = 0, k = 1, time = 450, goal = 450, raf = 0, last = 0;
+
+    function size() {
+      W = root.clientWidth; H = root.clientHeight; k = Math.max(1.5, Math.min(devicePixelRatio || 1, 2));
+      const w = Math.round(W * k), h = Math.round(H * k), box = root.getBoundingClientRect(), cs = getComputedStyle(word);
+      canvas.width = pen.canvas.width = w; canvas.height = pen.canvas.height = h;
+      pen.setTransform(k, 0, 0, k, 0, 0); pen.font = `400 ${cs.fontSize} ${cs.fontFamily}`; pen.letterSpacing = cs.letterSpacing;
+      const r = document.createRange(), walk = document.createTreeWalker(word, NodeFilter.SHOW_TEXT);
+      while (walk.nextNode()) { const t = walk.currentNode.textContent.trim(); if (!t) continue; r.selectNodeContents(walk.currentNode); const b = r.getBoundingClientRect(), m = pen.measureText(t); pen.fillText(t, b.left - box.left, b.top - box.top + (b.height - m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2 + m.fontBoundingBoxAscent); }
+      smooth(text, gl.LINEAR); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, pen.canvas); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+      smooth(map, gl.NEAREST); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, fbo); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, map, 0);
+      gl.viewport(0, 0, w, h); gl.useProgram(land.prog); gl.bindTexture(gl.TEXTURE_2D, text);
+      const slim = getComputedStyle($('.pm-word i')).display === 'block', lake = foot.getBoundingClientRect().top - box.top - 14, unit = slim ? W * 1.15 : H * 0.72;
+      gl.uniform2f(land.at('uSize'), W, H); gl.uniform3f(land.at('uPeak'), slim ? W * 0.7 : W * 0.77, lake * (slim ? 0.42 : 0.44), slim ? 0.6 : 0.95); gl.uniform1f(land.at('uLake'), lake); gl.uniform1f(land.at('uUnit'), unit);
+      gl.drawArrays(gl.TRIANGLES, 0, 3); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      draw();
+    }
+    function draw() {
+      const day = Math.max(0, Math.min(1, (time - 300) / 960)), high = Math.sin(day * Math.PI);
+      let i = 0; while (i < hours.length - 2 && time > hours[i + 1].m) i++;
+      const a = hours[i], b = hours[i + 1], f = Math.max(0, Math.min(1, (time - a.m) / (b.m - a.m)));
+      const [low, mid, top] = a.set.map((c, n) => c.map((v, j) => Math.sqrt(v * v * (1 - f) + b.set[n][j] ** 2 * f)));
+      // East is on the left. The sun climbs, passes behind the page at noon, and sets on the right.
+      const turn = Math.PI * (1 - day), sx = Math.cos(turn), sy = 0.35 + 0.65 * high, len = Math.hypot(sx, sy);
+      gl.useProgram(light.prog); gl.viewport(0, 0, canvas.width, canvas.height); gl.bindTexture(gl.TEXTURE_2D, map);
+      gl.uniform2f(light.at('uSize'), W * k, H * k); gl.uniform2f(light.at('uSun'), sx / len, sy / len);
+      gl.uniform1f(light.at('uTall'), 0.24 + 0.95 * high); gl.uniform1f(light.at('uSheet'), 5.2 * k * Math.min(1.25, Math.max(0.8, W / 1280))); gl.uniform1f(light.at('uNight'), 1 - high);
+      gl.uniform3fv(light.at('uLow'), low); gl.uniform3fv(light.at('uMid'), mid); gl.uniform3fv(light.at('uTop'), top); gl.uniform3fv(light.at('uLetter'), read('--pm-letter'));
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    }
+    function frame(now) {
+      raf = 0; const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      time += (goal - time) * (still.matches ? 1 : 1 - Math.exp(-dt * 7)); if (Math.abs(goal - time) < 0.6) time = goal;
+      draw(); if (time !== goal) raf = requestAnimationFrame(frame);
+    }
+    function to(m) {
+      goal = Math.max(300, Math.min(1260, m)); clock.value = goal;
+      const n = Math.round(goal / 10) * 10, say = `${String(Math.floor(n / 60)).padStart(2, '0')}:${String(n % 60).padStart(2, '0')}`;
+      $('output').textContent = say; clock.setAttribute('aria-valuetext', say);
+      if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); }
+    }
+    clock.addEventListener('input', () => to(Number(clock.value)));
+    canvas.addEventListener('pointermove', (e) => { const b = canvas.getBoundingClientRect(); if (e.clientY < foot.getBoundingClientRect().top) to(300 + ((e.clientX - b.left) / b.width) * 960); });
+    canvas.addEventListener('webglcontextlost', () => { delete root.dataset.live; });
+    document.fonts.load('400 100px "Lilita One"', 'Get up there.').catch(() => {}).then(() => document.fonts.ready).then(() => {
+      if (!still.matches) time = 310;
+      root.dataset.live = ''; size(); to(450);
+      new ResizeObserver(() => { if (root.clientWidth !== W || root.clientHeight !== H) size(); }).observe(root);
+    });
+  }
+  try { start(); } catch (e) { console.warn(e.message); }
+})();
+</script>
+</body>
+</html>

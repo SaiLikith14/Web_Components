@@ -1,0 +1,113 @@
+=== meta
+{ dir: 'cards/26-never-spill', p: 'bw', title: 'Never Spill', brand: 'The Long Pour', style: 'A giant wheel of drinks', diff: 'advanced', genre: 'playful',
+  summary: 'Ten cocktails on a giant wheel. Spin it as hard as you like: every glass swings, then stands level again.',
+  interaction: 'Spin the wheel by dragging, press a drink at the side, or use the arrows.',
+  fonts: ['Limelight', 'Heebo:wght@500;700'],
+  sig: 'every glass stays level while its frame turns around it',
+  crit: 'P5 H5 E5 S5 R4 V5 · weakest: R, a phone shows one drink and the edges of two',
+  live: 'Next drink · both arrows always lead to another drink, the wheel has no end',
+  doc: {
+    what: 'Build a cocktail menu as a carousel for The Long Pour, a fictional bar. Ten photos of drinks are the pieces of one giant wheel that rises from the bottom edge. The wheel turns and the glasses stay level, as on a good tray.',
+    comp: 'The headline stands in the middle at the top. The wheel is much wider than the screen, so that five pieces are visible, the middle one upright. Its hub is a pale disc at the bottom with the name of the drink, what is in it, the price and two arrows. On phones one piece fills the width.',
+    art: 'Dark petrol blue, so that orange, green and pink drinks glow. The hub is the colour of lemon peel. Limelight, a face from old bar signs, for the headline and the names, Heebo for the rest.',
+    inter: 'Dragging turns the wheel with weight and it always stops at a drink. Inside each piece the photo turns the other way and hangs level. When the wheel starts or stops, the glasses swing a little. A press on a piece at the side brings it to the top.',
+    acc: 'The arrows are buttons and the name of the drink is announced. Only the drink at the top is read out. Reduced motion turns at once and without swinging. Without scripting the drinks are a row that scrolls.',
+    content: 'Headline: "Spin it. We never spill." Ten drinks, each with what is in it and a price. Say that the bar and the prices are samples and credit every photographer.',
+    accept: ['The pieces have curved edges and the same gap everywhere.', 'A glass is level when the wheel stands still.', 'The photo always fills its piece, at any angle.', 'The wheel has no first and no last drink.', 'Nothing moves when nobody touches it.'] } }
+=== css
+:root {
+  --bw-bg: oklch(31% 0.065 215);
+  --bw-ink: oklch(94% 0.07 100);
+  --bw-hub: oklch(90% 0.13 98);
+  --bw-dark: oklch(24% 0.055 215);
+  --bw-focus: var(--bw-ink);
+  --bw-sign: Limelight, "Broadway", "Playfair Display", serif;
+  --bw-font: Heebo, "Helvetica Neue", Arial, sans-serif;
+}
+
+.bw { --h: 50svh; position: relative; height: 100svh; min-height: 640px; font-weight: 500; overflow: clip; }
+.bw h2 { padding: 24px 32px 0; font: 400 min(5.4vi, 11svh)/1 var(--bw-sign); letter-spacing: -0.02em; text-align: center; }
+.bw-wheel { position: absolute; inset: 0; touch-action: pan-y; cursor: grab; }
+.bw-wheel:active { cursor: grabbing; }
+.bw-piece { position: absolute; left: 50%; top: 17svh; width: calc(var(--h) * 1.081); height: calc(var(--h) * 1.035); margin-left: calc(var(--h) * -0.5405); transform-origin: 50% calc(var(--h) * 2.6); clip-path: polygon(1.64% 5.13%, 13.62% 2.89%, 25.69% 1.29%, 37.83% 0.32%, 50.00% 0.00%, 62.17% 0.32%, 74.31% 1.29%, 86.38% 2.89%, 98.36% 5.13%, 79.26% 99.67%, 72.01% 98.34%, 64.70% 97.38%, 57.36% 96.81%, 50.00% 96.62%, 42.64% 96.81%, 35.30% 97.38%, 27.99% 98.34%, 20.74% 99.67%); overflow: hidden; will-change: transform; }
+.bw-piece img { display: block; width: 100%; height: 100%; object-fit: cover; user-select: none; }
+.bw-hub { position: absolute; left: 50%; top: calc(17svh + var(--h) * 1.03); width: calc(var(--h) * 3.14); height: calc(var(--h) * 3.14); translate: -50% 0; padding-top: 3.2svh; border-radius: 50%; background: var(--bw-hub); color: var(--bw-dark); text-align: center; pointer-events: none; }
+.bw-hub :is(button, a) { pointer-events: auto; }
+.bw-row { display: flex; justify-content: center; align-items: center; gap: 24px; }
+.bw-row p { width: min(30rem, 40vi); }
+.bw-row b { display: block; font: 400 2.75rem/1.05 var(--bw-sign); }
+.bw-row span { display: block; margin-top: 4px; font-size: 1.125rem; }
+.bw-row button { display: grid; flex: none; place-items: center; width: 60px; height: 60px; padding: 0; border: 0; border-radius: 50%; background: var(--bw-dark); color: var(--bw-hub); cursor: pointer; }
+.bw-row button:hover { background: transparent; box-shadow: inset 0 0 0 2px var(--bw-dark); color: var(--bw-dark); }
+.bw-row button:active { translate: 0 1px; }
+.bw-row button:focus-visible, .bw-by a:focus-visible { outline-color: var(--bw-dark); }
+.bw-row svg { width: 26px; }
+.bw-by { max-width: min(62rem, 80vi); margin: 1.6svh auto 0; font-size: 0.875rem; line-height: 1.4; }
+.bw-by a { color: inherit; white-space: nowrap; }
+.bw:not([data-js]) { height: auto; }
+.bw:not([data-js]) .bw-wheel { position: static; display: flex; gap: 12px; padding: 24px 32px; overflow-x: auto; }
+.bw:not([data-js]) .bw-piece { position: static; flex: none; margin: 0; clip-path: none; }
+.bw:not([data-js]) .bw-hub { position: static; width: auto; height: auto; padding: 24px; border-radius: 0; translate: none; }
+.bw:not([data-js]) .bw-row { display: none; }
+
+@media (max-width: 767px), (max-width: 1023px) and (orientation: portrait) {
+  .bw { --h: min(88vi, 48svh); }
+  .bw h2 { padding: 24px 20px 0; font-size: min(12vi, 6rem); }
+  .bw-piece { top: 21svh; }
+  .bw-hub { top: calc(21svh + var(--h) * 1.03); padding-top: 4svh; }
+  .bw-row { gap: 12px; }
+  .bw-row p { width: min(100vi - 184px, 30rem); }
+  .bw-row b { font-size: min(7.2vi, 3rem); }
+  .bw-row span { font-size: 1rem; line-height: 1.35; }
+  .bw-by { max-width: calc(100vi - 40px); margin-top: 16px; }
+}
+=== html
+<section class="bw" aria-labelledby="bw-title">
+  <h2 id="bw-title">Spin it. We never spill.</h2>
+  <div class="bw-wheel">
+    <div class="bw-piece">{{img:c26-drinks:0:900:data-name="Red Curtain" data-mix="Cherry, rye, bitters. $13" draggable="false"}}</div>
+    <div class="bw-piece">{{img:c26-drinks:1:900:data-name="Garden Gate" data-mix="Mint, melon, lime. $12" draggable="false"}}</div>
+    <div class="bw-piece">{{img:c26-drinks:2:900:data-name="Table for Three" data-mix="Three small ones to share. $30" loading="lazy" draggable="false"}}</div>
+    <div class="bw-piece">{{img:c26-drinks:3:900:data-name="Soft Landing" data-mix="Raspberry, vodka, egg white. $13" loading="lazy" draggable="false"}}</div>
+    <div class="bw-piece">{{img:c26-drinks:4:900:data-name="Lemon Trouble" data-mix="Lemon, honey, egg white. $12" loading="lazy" draggable="false"}}</div>
+    <div class="bw-piece">{{img:c26-drinks:5:900:data-name="Quiet Corner" data-mix="Peach, tequila, salt. $14" loading="lazy" draggable="false"}}</div>
+    <div class="bw-piece">{{img:c26-drinks:6:900:data-name="Late Sun" data-mix="Blood orange, gin, honey. $13" loading="lazy" draggable="false"}}</div>
+    <div class="bw-piece">{{img:c26-drinks:7:900:data-name="Green Room" data-mix="Cucumber, gin, basil. $12" loading="lazy" draggable="false"}}</div>
+    <div class="bw-piece">{{img:c26-drinks:8:900:data-name="Long Weekend" data-mix="Grapefruit, mezcal, chilli. $13" loading="lazy" draggable="false"}}</div>
+    <div class="bw-piece">{{img:c26-drinks:9:900:data-name="Closing Time" data-mix="Coffee, rum, orange peel. $13" loading="lazy" draggable="false"}}</div>
+  </div>
+  <div class="bw-hub">
+    <div class="bw-row"><button type="button" aria-label="Previous drink">{{arrow:left}}</button><p role="status"><b data-drink>Red Curtain</b><span data-mix>Cherry, rye, bitters. $13</span></p><button type="button" aria-label="Next drink">{{arrow:right}}</button></div>
+    <p class="bw-by">Sample bar and prices. {{credit:c26-drinks}}</p>
+  </div>
+</section>
+=== js
+const wheel = $('.bw-wheel'), pieces = $$('.bw-piece'), photos = $$('.bw-piece img'), still = matchMedia('(prefers-reduced-motion: reduce)');
+const N = pieces.length, STEP = 24, wrap = (i) => ((i % N) + N) % N, rad = Math.PI / 180;
+let at = 0, goal = 0, speed = 0, swing = 0, sway = 0, drag = null, moved = 0, shown = -1, raf = 0, last = 0;
+
+function draw() {
+  pieces.forEach((p, i) => {
+    const d = ((((i - at + N / 2) % N) + N) % N) - N / 2, turn = d * STEP, hidden = Math.abs(turn) > 84; p.style.visibility = hidden ? 'hidden' : ''; if (hidden) return;
+    // The photo turns back by the same angle, and grows just enough to fill the turned frame
+    const level = Math.max(-52, Math.min(52, -turn)) + swing, a = Math.abs(level) * rad, w = 1.081, h = 1.035, grow = Math.max(Math.cos(a) + (h / w) * Math.sin(a), Math.cos(a) + (w / h) * Math.sin(a)) + 0.02;
+    p.style.transform = `rotate(${turn.toFixed(3)}deg)`; photos[i].style.transform = `rotate(${level.toFixed(3)}deg) scale(${grow.toFixed(4)})`; if (Math.abs(d) < 4) photos[i].loading = 'eager';
+  });
+  const n = wrap(Math.round(at)); if (n !== shown) { shown = n; $('[data-drink]').textContent = photos[n].dataset.name; $('span[data-mix]').textContent = photos[n].dataset.mix; pieces.forEach((p, i) => p.setAttribute('aria-hidden', i !== n)); }
+}
+function frame(now) {
+  raf = 0; const dt = Math.min(0.034, (now - last) / 1000), was = speed; last = now;
+  if (drag) { const old = at; at += (goal - at) * (1 - Math.exp(-dt * 20)); speed = speed * 0.7 + ((at - old) / dt) * 0.3; } else { speed += ((goal - at) * 24 - speed * 7) * dt; at += speed * dt; }
+  // Each glass hangs like a pendulum and feels how the wheel starts and stops
+  sway += (-(speed - was) * 34 - swing * 70 * dt * 1.0 - sway * 3.4 * dt); swing = Math.max(-15, Math.min(15, swing + sway * dt));
+  const busy = !!drag || Math.abs(goal - at) > 0.0006 || Math.abs(speed) > 0.004 || Math.abs(swing) > 0.04 || Math.abs(sway) > 0.3; if (!busy) { at = goal; speed = swing = sway = 0; }
+  draw(); if (busy) raf = requestAnimationFrame(frame);
+}
+const wake = () => { if (still.matches) { at = goal; speed = swing = sway = 0; draw(); return; } if (!raf) { last = performance.now() - 16; raf = requestAnimationFrame(frame); } };
+$$('.bw-row button').forEach((b, i) => b.addEventListener('click', () => { goal = Math.round(goal) + (i ? 1 : -1); wake(); }));
+const reach = () => pieces[0].offsetHeight * 2.05 * STEP * rad;
+wheel.addEventListener('pointerdown', (e) => { if (e.button) return; drag = { x: e.clientX, t: e.timeStamp, v: 0 }; moved = 0; goal = at; wheel.setPointerCapture(e.pointerId); });
+wheel.addEventListener('pointermove', (e) => { if (!drag) return; const d = -(e.clientX - drag.x) / reach(), dt = Math.max(0.008, (e.timeStamp - drag.t) / 1000); goal += d; moved += Math.abs(e.clientX - drag.x); drag.v = drag.v * 0.6 + (d / dt) * 0.4; drag.x = e.clientX; drag.t = e.timeStamp; wake(); });
+for (const t of ['pointerup', 'pointercancel']) wheel.addEventListener(t, (e) => { if (!drag) return; const v = e.timeStamp - drag.t > 90 ? 0 : drag.v; drag = null; if (moved < 6 && t === 'pointerup') { const b = wheel.getBoundingClientRect(); goal = Math.round(at) + Math.round((e.clientX - b.left - b.width / 2) / reach()); } else { speed = Math.max(-12, Math.min(12, v)); goal = Math.round(goal + speed * 0.3); } wake(); });
+wheel.addEventListener('dragstart', (e) => e.preventDefault());
+draw(); if (!still.matches) { at = -2; wake(); }

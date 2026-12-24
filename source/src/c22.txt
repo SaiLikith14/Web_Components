@@ -1,0 +1,122 @@
+=== meta
+{ dir: 'cards/22-turning-billboard', p: 'tb', title: 'Turning Billboard', brand: 'Chrome Sunday', style: 'A board of turning slats', diff: 'advanced', genre: 'playful',
+  summary: 'An old roadside billboard made of turning slats. Every slat flips in a wave to show the next classic car.',
+  interaction: 'Drag across the board to turn the slats by hand, or press the arrows.',
+  fonts: ['Bungee', 'Rokkitt:wght@500;700'],
+  sig: 'one photo cut into turning slats, as on old roadside signs',
+  crit: 'P5 H5 E5 S5 R5 V5 · weakest: S, one board and one line of facts is all it needs, so nothing else was added',
+  live: 'Next car · both arrows always lead to another car, so nothing is ever switched off',
+  doc: {
+    what: 'Build a carousel for Chrome Sunday, a fictional place that rents out classic cars by the day. The photos are on a three-sided roadside billboard: tall slats that turn one after another and show the next car.',
+    comp: 'The billboard is as wide as the screen and three quarters as high, inside a dark frame with two rows of rivets. Below it is one row: the name of the car in very large letters, a short fact, the price for a day and two arrows. On phones the board is square and the facts are stacked below.',
+    art: 'Butter yellow like the wall in the first photo, near-black green type and frame. The photos are bright and full of chrome. Bungee, a face made for shop signs, for the names, and Rokkitt for the rest.',
+    inter: 'Each slat is a real prism with three sides. Dragging moves the wave across the board, so half of the board can show one car and half the next. Letting go finishes the turn. The arrows send one wave from the side they point to. The sides get darker as they turn away.',
+    acc: 'The arrows are buttons and the name of the car is announced. The slats are hidden from screen readers, and the current photo has a description. Reduced motion changes the photo at once. Without scripting the photos stand in a row that scrolls.',
+    content: 'Headline: "Sunday drivers welcome." Seven cars, each with a name, one short remark and a price for one day. Say that cars and prices are samples and credit every photographer.',
+    accept: ['The photo has no visible steps between the slats when it is at rest.', 'Half a drag leaves the board half turned.', 'It turns the same way for ever without a jump.', 'The sides of a slat are darker while they turn.', 'Name and price always belong to the photo.'] } }
+=== css
+:root {
+  --tb-bg: oklch(89% 0.13 98);
+  --tb-ink: oklch(24% 0.035 165);
+  --tb-frame: oklch(24% 0.035 165);
+  --tb-rivet: oklch(62% 0.03 165);
+  --tb-focus: var(--tb-ink);
+  --tb-sign: Bungee, "Arial Black", Impact, sans-serif;
+  --tb-font: Rokkitt, Rockwell, "Roboto Slab", serif;
+}
+
+.tb { display: flex; flex-direction: column; height: 100svh; min-height: 620px; font-size: 1.25rem; font-weight: 500; overflow: clip; }
+.tb-board { position: relative; flex: 1; min-height: 0; padding: 28px; background: radial-gradient(circle at 50% 13px, var(--tb-rivet) 3px, transparent 3.5px) 0 0 / 48px 100% repeat-x, radial-gradient(circle at 50% calc(100% - 13px), var(--tb-rivet) 3px, transparent 3.5px) 0 0 / 48px 100% repeat-x, var(--tb-frame); touch-action: pan-y; cursor: grab; }
+.tb-board:active { cursor: grabbing; }
+.tb-still { position: absolute; inset: 28px; }
+.tb-still img { display: block; width: 100%; height: 100%; object-fit: cover; user-select: none; }
+.tb[data-js] .tb-still img { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.tb:not([data-js]) .tb-still { display: flex; gap: 12px; overflow-x: auto; }
+.tb:not([data-js]) .tb-still img { flex: none; width: 90%; }
+.tb-slats { position: absolute; inset: 28px; overflow: clip; perspective: 1600px; pointer-events: none; }
+.tb-slat { position: absolute; top: 0; height: 100%; transform-style: preserve-3d; }
+.tb-slat i { position: absolute; inset: 0 -1px; backface-visibility: hidden; background-repeat: no-repeat; }
+.tb-slat i::after { content: ""; position: absolute; inset: 0; background: var(--tb-frame); opacity: var(--dark, 0); }
+.tb-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 12px 40px; width: 100%; max-width: 1680px; margin-inline: auto; padding: 20px 32px 12px; }
+.tb-row h3 { font: 400 min(5.2vi, 5.25rem)/0.95 var(--tb-sign); letter-spacing: -0.04em; }
+.tb-row p { line-height: 1.25; }
+.tb-price b { display: block; font-variant-numeric: tabular-nums; font-size: 2.25rem; font-weight: 700; line-height: 1; }
+.tb-turn { display: flex; gap: 8px; }
+.tb-turn button { display: grid; place-items: center; width: 72px; height: 72px; padding: 0; border: 0; background: var(--tb-ink); color: var(--tb-bg); cursor: pointer; }
+.tb-turn button:hover { background: transparent; box-shadow: inset 0 0 0 3px var(--tb-ink); color: var(--tb-ink); }
+.tb-turn button:active { translate: 0 1px; }
+.tb-turn svg { width: 32px; }
+.tb-base { display: flex; justify-content: space-between; gap: 4px 32px; width: 100%; max-width: 1680px; margin-inline: auto; padding: 0 32px 16px; font-size: 1rem; }
+.tb-base h2 { font-size: 1.25rem; font-weight: 700; line-height: 1.2; white-space: nowrap; }
+.tb-base a { color: inherit; white-space: nowrap; }
+.tb:not([data-js]) .tb-row { display: none; }
+
+@media (max-width: 767px), (max-width: 1023px) and (orientation: portrait) {
+  .tb { height: auto; min-height: 100svh; }
+  .tb-board { flex: 1 0 54svh; padding: 24px; }
+  .tb-slats, .tb-still { inset: 24px; }
+  .tb-row { grid-template-columns: minmax(0, 1fr) auto; padding: 16px 20px 12px; }
+  .tb-row h3 { font-size: min(10.4vi, 4.5rem); }
+  .tb-name { grid-column: 1 / -1; }
+  .tb-turn button { width: 60px; height: 60px; }
+  .tb-base { flex-direction: column; padding: 0 20px 20px; }
+}
+=== html
+<section class="tb" aria-labelledby="tb-title">
+  <div class="tb-board"><div class="tb-still">
+    {{img:c22-cars:0:1600:data-name="Mint Beetle" data-fact="Best with the windows down and no plan." data-price="$90" crossorigin="anonymous" draggable="false"}}
+    {{img:c22-cars:1:1600:data-name="Miss Teal" data-fact="Wide as a boat and nearly as loud." data-price="$220" crossorigin="anonymous" draggable="false"}}
+    {{img:c22-cars:2:1600:data-name="Pink Coupe" data-fact="Goes well with milkshakes." data-price="$240" crossorigin="anonymous" draggable="false" loading="lazy"}}
+    {{img:c22-cars:3:1600:data-name="Coral Queen" data-fact="Fits six friends and one large dog." data-price="$210" crossorigin="anonymous" draggable="false" loading="lazy"}}
+    {{img:c22-cars:4:1600:data-name="Red Pony" data-fact="Louder than it looks, and it looks loud." data-price="$260" crossorigin="anonymous" draggable="false" loading="lazy"}}
+    {{img:c22-cars:5:1600:data-name="Old Admiral" data-fact="Bring two hands for the steering wheel." data-price="$190" crossorigin="anonymous" draggable="false" loading="lazy"}}
+    {{img:c22-cars:6:1600:data-name="Fin and Tonic" data-fact="The tail fins need their own parking space." data-price="$280" crossorigin="anonymous" draggable="false" loading="lazy"}}
+  </div><div class="tb-slats" aria-hidden="true"></div></div>
+  <div class="tb-row">
+    <div class="tb-name" role="status"><h3 data-name>Mint Beetle</h3><p data-fact></p></div>
+    <p class="tb-price"><b data-price></b>for one day</p>
+    <div class="tb-turn"><button type="button" aria-label="Previous car">{{arrow:left}}</button><button type="button" aria-label="Next car">{{arrow:right}}</button></div>
+  </div>
+  <div class="tb-base"><h2 id="tb-title">Sunday drivers welcome.</h2><p>Sample cars and prices. {{credit:c22-cars}}</p></div>
+</section>
+=== js
+const board = $('.tb-board'), slats = $('.tb-slats'), photos = $$('.tb-still img'), still = matchMedia('(prefers-reduced-motion: reduce)');
+const N = photos.length, wrap = (i, n) => ((i % n) + n) % n, WAVE = 1.7; // how far the wave is stretched across the board
+let W = 0, H = 0, list = [], at = 0, goal = 0, speed = 0, shown = -1, drag = null, raf = 0, last = 0;
+
+function say() { const n = wrap(Math.round(at), N); if (n === shown) return; shown = n; const p = photos[n]; $('h3').textContent = p.dataset.name; $('p[data-fact]').textContent = p.dataset.fact; $('b[data-price]').textContent = p.dataset.price; photos.forEach((x, i) => x.setAttribute('aria-hidden', i !== n)); }
+// Put photo n on one side of a slat, cut to the piece that belongs there
+function face(el, n, i) {
+  const p = photos[n]; if (el.photo === n && el.wide === W) return; el.photo = n; el.wide = W; p.loading = 'eager';
+  const s = Math.max(W / p.naturalWidth, H / p.naturalHeight) || 1, w = p.naturalWidth * s, h = p.naturalHeight * s, [px, py] = getComputedStyle(p).objectPosition.split(' ').map((v) => parseFloat(v) / 100);
+  el.style.backgroundImage = `url("${p.currentSrc || p.src}")`; el.style.backgroundSize = `${w}px ${h}px`; el.style.backgroundPosition = `${(W - w) * px - (i * W) / list.length + 1}px ${(H - h) * py}px`;
+}
+function build() {
+  W = slats.clientWidth; H = slats.clientHeight; const n = W < 700 ? 11 : 24;
+  if (list.length !== n) { slats.innerHTML = '<div class="tb-slat"><i></i><i></i><i></i></div>'.repeat(n); list = [...slats.children].map((el) => ({ el, sides: [...el.children] })); }
+  const w = W / n, deep = w * 0.2887; list.forEach((s, i) => { s.el.style.width = `${w}px`; s.el.style.left = `${i * w}px`; s.deep = deep; s.sides.forEach((f, k) => { f.photo = -1; f.style.transform = `rotateY(${k * 120}deg) translateZ(${deep}px)`; }); });
+  draw();
+}
+function draw() {
+  const base = Math.floor(at + 1e-6), part = at - base, n = list.length;
+  list.forEach((s, i) => {
+    let t = Math.min(1, Math.max(0, part * (1 + WAVE) - (1 - i / (n - 1)) * WAVE)); t = t * t * (3 - 2 * t); const turn = base + t;
+    for (const j of [base - 1, base, base + 1]) { const k = wrap(j, 3); if (j !== base - 1 || part === 0) face(s.sides[k], wrap(j, N), i); s.sides[k].style.setProperty('--dark', Math.min(0.78, Math.abs(turn - j) * 0.95).toFixed(3)); }
+    s.el.style.transform = `translateZ(${-s.deep}px) rotateY(${(-turn * 120).toFixed(2)}deg)`;
+  });
+  say();
+}
+function frame(now) {
+  raf = 0; const dt = Math.min(0.034, (now - last) / 1000); last = now;
+  if (!drag) { const d = goal - at; speed += (d * 26 - speed * 9.5) * dt; at += speed * dt; if (Math.abs(d) < 0.001 && Math.abs(speed) < 0.01) { at = goal; speed = 0; } }
+  draw(); if (drag || at !== goal) raf = requestAnimationFrame(frame);
+}
+const wake = () => { if (still.matches && !drag) { at = goal; speed = 0; draw(); return; } if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } };
+const [back, next] = $$('.tb-turn button');
+next.addEventListener('click', () => { goal = Math.round(goal) + 1; wake(); }); back.addEventListener('click', () => { goal = Math.round(goal) - 1; wake(); });
+board.addEventListener('pointerdown', (e) => { if (e.button) return; drag = { x: e.clientX, from: at, t: e.timeStamp, v: 0 }; board.setPointerCapture(e.pointerId); });
+board.addEventListener('pointermove', (e) => { if (!drag) return; const was = at; at = drag.from - (e.clientX - drag.x) / (W * 0.8); drag.v = drag.v * 0.6 + ((at - was) / Math.max(0.008, (e.timeStamp - drag.t) / 1000)) * 0.4; drag.t = e.timeStamp; wake(); });
+for (const t of ['pointerup', 'pointercancel']) board.addEventListener(t, () => { if (!drag) return; speed = Math.max(-3, Math.min(3, drag.v)); goal = Math.round(at + speed * 0.25); drag = null; wake(); });
+board.addEventListener('dragstart', (e) => e.preventDefault());
+photos.forEach((p) => p.addEventListener('load', () => { list.forEach((s) => s.sides.forEach((f) => { f.photo = -1; })); draw(); }));
+new ResizeObserver(build).observe(slats); build();

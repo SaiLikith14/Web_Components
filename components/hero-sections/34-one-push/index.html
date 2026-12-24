@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Push hero for Smallstart</title>
+<meta name="description" content="Thousands of dominoes stand in rows. Push one and the wave lays them down until they spell the headline.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One+SC&amp;family=Grandstander:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+/* Hallmark · hero · custom · component scope · signature: the headline only appears because something was pushed */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R4 V5 · weakest: H, the headline is made of small pieces, so it needs wide letters and strong contrast */
+:root {
+  --op-floor: oklch(76% 0.095 300);
+  --op-shade: oklch(63% 0.115 300);
+  --op-body: oklch(96% 0.02 95);
+  --op-back: oklch(44% 0.2 297);
+  --op-letter: oklch(92% 0.17 104);
+  --op-ink: oklch(24% 0.09 297);
+  --op-focus: var(--op-ink);
+  --op-wide: "Bowlby One SC", "Arial Black", Impact, sans-serif;
+  --op-font: Grandstander, "Trebuchet MS", "Comic Sans MS", sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body { background: var(--op-bg); color: var(--op-ink); font-family: var(--op-font); -webkit-font-smoothing: antialiased; }
+
+.op { box-sizing: border-box; min-height: 100svh; background: var(--op-bg); color: var(--op-ink); font-family: var(--op-font); font-size: 1.0625rem; line-height: 1.45; }
+.op *, .op *::before, .op *::after { box-sizing: border-box; }
+.op :where(h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote, fieldset, legend, pre) { margin: 0; padding: 0; border: 0; min-width: 0; }
+.op :where(h1, h2, h3) { text-wrap: balance; }
+.op :where(p, li) { text-wrap: pretty; }
+.op [hidden] { display: none; }
+.op :focus-visible { outline: 3px solid var(--op-focus); outline-offset: 3px; }
+
+.op { position: relative; display: flex; flex-direction: column; height: 100svh; min-height: 620px; background: var(--op-floor); color: var(--op-ink); font-size: 1.125rem; overflow: clip; }
+.op-field { position: relative; container-type: size; flex: 1; min-height: 0; }
+.op-word { position: absolute; inset: 0; display: grid; place-content: center; background: var(--op-back); color: var(--op-letter); font: 400 min(26cqw, 44cqh)/0.95 var(--op-wide); text-align: center; }
+.op[data-live] .op-word { opacity: 0; }
+.op canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: pointer; }
+.op-brand { position: absolute; left: max(32px, calc((100vi - 1760px) / 2)); top: 20px; z-index: 1; padding: 12px 16px 8px; background: var(--op-ink); color: var(--op-letter); font: 700 1.375rem/1 var(--op-font); }
+.op-bar { position: relative; z-index: 1; display: flex; align-items: center; gap: 24px; padding: 20px max(32px, calc((100vi - 1760px) / 2)); background: var(--op-letter); }
+.op-say { max-width: 20em; margin-right: auto; font-size: 1.375rem; font-weight: 700; line-height: 1.2; }
+.op-note { font-size: 1rem; }
+.op button { min-width: 44px; min-height: 44px; padding: 4px 0 0; border: 0; background: none; color: inherit; font: 700 1.0625rem/1 var(--op-font); text-decoration: underline; text-underline-offset: 5px; cursor: pointer; }
+.op button:hover { text-decoration-thickness: 3px; }
+.op .op-go { min-height: 60px; padding: 4px 32px 0; border: 3px solid var(--op-ink); border-radius: 8px; background: var(--op-ink); color: var(--op-letter); font-size: 1.1875rem; text-decoration: none; }
+.op .op-go:hover { background: transparent; color: var(--op-ink); }
+.op .op-go:active { translate: 0 2px; }
+.op:not([data-live]) .op-play { display: none; }
+
+@media (max-width: 767px), (max-width: 1023px) and (orientation: portrait) {
+  .op { height: auto; min-height: 100svh; }
+  .op-field { flex: 1 0 58svh; }
+  .op-word { font-size: min(27cqw, 26cqh); }
+  .op-brand { left: 20px; top: 12px; }
+  .op-bar { flex-wrap: wrap; gap: 8px 24px; padding: 20px; }
+  .op-say { font-size: 1.25rem; margin: 0; }
+  .op .op-go { width: 100%; order: 1; }
+  .op .op-play { order: 2; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="op" aria-labelledby="op-word">
+    <div class="op-field">
+      <h1 class="op-word" id="op-word"><span>One</span> <span>push.</span></h1>
+      <canvas aria-hidden="true"></canvas>
+      <p class="op-brand">Smallstart</p>
+    </div>
+    <div class="op-bar">
+      <div style="margin-right:auto"><p class="op-say">Pick one tiny habit. We handle what happens next.</p><p class="op-note" role="status">Sample app.</p></div>
+      <button class="op-play" type="button" data-stand>Stand them up</button>
+      <button class="op-play" type="button" data-push>Push</button>
+      <button class="op-go" type="button" data-primary>Start with one</button>
+    </div>
+  </section>
+</main>
+<script>
+(() => {
+  const root = document.querySelector('.op');
+  const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
+  root.dataset.js = '';
+
+  const field = $('.op-field'), canvas = $('canvas'), word = $('.op-word'), note = $('.op-note');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  $('[data-primary]').addEventListener('click', () => { note.textContent = 'Good start. This is a demo, so that was the whole habit.'; });
+
+  // Size of one domino, and the space between two in a row and between two rows
+  const TALL = 1.9, THICK = 0.24, PITCH = 0.92, WIDE = 0.96, LANE = 1.1, LEAN = Math.PI / 2 - Math.asin(THICK / PITCH) * 0.98, FALL = 0.34;
+
+  function start() {
+    const gl = canvas.getContext('webgl2', { alpha: true, antialias: true, premultipliedAlpha: true });
+    if (!gl) return;
+    const prog = gl.createProgram();
+    const add = (type, code) => { const s = gl.createShader(type); gl.shaderSource(s, '#version 300 es\nprecision highp float;\n' + code); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); gl.attachShader(prog, s); };
+    // Every domino turns around its bottom edge. The push time of each one is all it needs to know.
+    add(gl.VERTEX_SHADER, `layout(location = 0) in vec3 p; layout(location = 1) in vec3 n; layout(location = 2) in vec4 at; layout(location = 3) in vec2 push; uniform mat4 uCam; uniform float uTime, uUp, uShadow; out vec3 vN; out vec3 vP; flat out float vInk; flat out float vTint; out float vFace;
+      void main() {
+        float side = push.y, t = clamp((uTime - push.x) / ${FALL}, 0.0, 1.0), rise = clamp((uUp - push.x * 0.25) / 0.3, 0.0, 1.0);
+        float a = ${LEAN} * t * t * (1.0 + 0.12 * sin(t * 3.14159) * t) * (1.0 - rise * rise * (3.0 - 2.0 * rise)) * (at.w > 0.5 ? ${Math.PI / 2 / LEAN} : 1.0);
+        float foot = side * ${THICK / 2}, c = cos(a), s = sin(a) * side; vec3 q = p; q.x -= foot;
+        q = vec3(c * q.x + s * q.z, q.y, -s * q.x + c * q.z); q.x += foot;
+        vN = vec3(c * n.x + s * n.z, n.y, -s * n.x + c * n.z); q += vec3(at.xy, 0.0);
+        if (uShadow > 0.5) { q.xy += vec2(0.62, 0.34) * q.z; q.z = 0.0; }
+        vP = q; vInk = at.z; vTint = fract(sin(dot(at.xy, vec2(12.9, 78.2))) * 43758.5); vFace = abs(n.x); gl_Position = uCam * vec4(q, 1.0);
+      }`);
+    add(gl.FRAGMENT_SHADER, `in vec3 vN; in vec3 vP; flat in float vInk; flat in float vTint; in float vFace; uniform float uShadow; uniform vec3 uBody, uBack, uLetter, uShade; out vec4 o;
+      void main() {
+        if (uShadow > 0.5) { o = vec4(uShade, 1.0); return; }
+        vec3 paint = mix(uBack, uLetter, vInk), c = mix(uBody, paint, vFace); if (vFace < 0.5 && vInk > 0.5) c = mix(uBody, uLetter, 0.75);
+        float l = max(dot(normalize(vN), normalize(vec3(-0.45, 0.30, 0.84))), 0.0);
+        c *= mix(0.80, 0.50, vFace) + 0.56 * l; c *= 0.95 + 0.1 * vTint; c *= mix(0.55, 1.0, smoothstep(0.0, 0.75, vP.z));
+        o = vec4(c, 1.0);
+      }`);
+    gl.linkProgram(prog); if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+    gl.useProgram(prog); gl.enable(gl.DEPTH_TEST);
+    const u = (k) => gl.getUniformLocation(prog, k), dot = new OffscreenCanvas(1, 1).getContext('2d', { willReadFrequently: true });
+    for (const [k, t] of [['uBody', '--op-body'], ['uBack', '--op-back'], ['uLetter', '--op-letter'], ['uShade', '--op-shade']]) { dot.fillStyle = getComputedStyle(root).getPropertyValue(t); dot.fillRect(0, 0, 1, 1); gl.uniform3fv(u(k), [...dot.getImageData(0, 0, 1, 1).data].slice(0, 3).map((v) => v / 255)); }
+    const box = [];
+    for (const [n, a, b] of [[[1, 0, 0], 1, 2], [[-1, 0, 0], 1, 2], [[0, 1, 0], 0, 2], [[0, -1, 0], 0, 2], [[0, 0, 1], 0, 1]]) {
+      const half = [THICK / 2, WIDE / 2, TALL / 2], corner = (s, t) => { const p = n.map((v, i) => v * half[i]); p[a] = s * half[a]; p[b] = t * half[b]; p[2] += TALL / 2; return [...p, ...n]; };
+      for (const [s, t] of [[-1, -1], [1, -1], [-1, 1], [-1, 1], [1, -1], [1, 1]]) box.push(...corner(s, t));
+    }
+    const attr = (loc, size, stride, off, each) => { gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, size, gl.FLOAT, false, stride, off); gl.vertexAttribDivisor(loc, each); };
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(box), gl.STATIC_DRAW); attr(0, 3, 24, 0, 0); attr(1, 3, 24, 12, 0);
+    const spots = gl.createBuffer(), pushes = gl.createBuffer(), pen = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+    let W = 0, H = 0, cols = 0, rows = 0, count = 0, view = null, list, time = 99, end = 0, up = 0, next = null, raf = 0, last = 0, seen = true, standing = false;
+
+    const mul = (a, b) => { const r = []; for (let c = 0; c < 4; c++) for (let i = 0; i < 4; i++) r.push(a[i] * b[c * 4] + a[i + 4] * b[c * 4 + 1] + a[i + 8] * b[c * 4 + 2] + a[i + 12] * b[c * 4 + 3]); return r; };
+    function size() {
+      W = field.clientWidth; H = field.clientHeight; const k = Math.min(devicePixelRatio || 1, 2); canvas.width = W * k; canvas.height = H * k; gl.viewport(0, 0, canvas.width, canvas.height);
+      const slim = W < 760, across = slim ? 54 : 92, lines = ['One', 'push.'];
+      // The camera looks down at the field from the front
+      const tip = 0.7, fov = 0.42, dist = (across * PITCH * 0.5) / (Math.tan(fov / 2) * Math.max(W / H, 0.1)) , f = 1 / Math.tan(fov / 2), s = Math.sin(tip), c = Math.cos(tip), far = dist * 3;
+      const lens = [f / (W / H), 0, 0, 0, 0, f, 0, 0, 0, 0, -(far + 1) / (far - 1), -1, 0, 0, (-2 * far) / (far - 1), 0];
+      const look = [1, 0, 0, 0, 0, c, s, 0, 0, -s, c, 0, 0, 0, -dist, 1]; for (let i = 4; i < 12; i++) look[i] = [0, c, -s, 0, 0, s, c, 0][i - 4];
+      view = { m: mul(lens, look), tip, dist, f }; gl.uniformMatrix4fv(u('uCam'), false, new Float32Array(view.m));
+      const tallness = (dist * 2 * Math.tan(fov / 2)) / Math.cos(tip); cols = Math.ceil(across * 1.36); rows = Math.ceil((tallness * 1.36) / LANE);
+      // Read the headline as one dot per domino
+      const q = 8; pen.canvas.width = cols * q; pen.canvas.height = rows * q; const fit = across * (slim ? 0.86 : 0.88) * q; let px = 200; pen.font = `400 ${px}px ${getComputedStyle(word).fontFamily}`; const seenRows = tallness / LANE; px *= Math.min(fit / Math.max(...lines.map((t) => pen.measureText(t).width)), (seenRows * 0.74 * q) / (lines.length * 200 * 0.86));
+      const stretch = 1; pen.font = `400 ${px}px ${getComputedStyle(word).fontFamily}`; pen.textAlign = 'center'; pen.textBaseline = 'alphabetic';
+      const cap = pen.measureText('O'), high = cap.actualBoundingBoxAscent + cap.actualBoundingBoxDescent, gap = high * 1.16 * stretch, squash = PITCH / LANE;
+      lines.forEach((t, i) => { pen.save(); pen.translate((cols * q) / 2, (rows * q) / 2 + ((i - (lines.length - 1) / 2) * gap + (high * stretch) / 2) * squash); pen.scale(1, stretch * squash); pen.fillText(t, 0, 0); pen.restore(); });
+      const d = pen.getImageData(0, 0, cols * q, rows * q).data; count = cols * rows; const at = new Float32Array(count * 4); list = [];
+      for (let r = 0, i = 0; r < rows; r++) for (let c2 = 0; c2 < cols; c2++, i++) { let ink = 0; for (let y = 1; y < q; y += 2) for (let x = 1; x < q; x += 2) ink += d[((r * q + y) * cols * q + c2 * q + x) * 4 + 3]; const x = (c2 - (cols - 1) / 2) * PITCH, y = ((rows - 1) / 2 - r) * LANE; at.set([x, y, ink > 16 * 118 ? 1 : 0, 0], i * 4); list.push([x, y]); }
+      gl.bindBuffer(gl.ARRAY_BUFFER, spots); gl.bufferData(gl.ARRAY_BUFFER, at, gl.STATIC_DRAW); attr(2, 4, 16, 0, 1);
+      aim(-cols, 0); if (time > 90) time = still.matches || standing === null ? 99 : time; draw();
+    }
+    // Work out when the wave reaches each domino, and which way it falls
+    function aim(x, y) {
+      end = 0; const out = new Float32Array(count * 2), speed = still.matches ? 9999 : Math.max(34, cols * 0.46), left = -(cols / 2) * PITCH;
+      list.forEach(([a, b], i) => { const d = a - Math.max(x, left), t = Math.hypot(d, (b - y) * 0.55) / speed + 0.02 * Math.abs(Math.sin(i * 7.7)); out[i * 2] = t; out[i * 2 + 1] = d >= 0 ? 1 : -1; if (t > end) end = t; });
+      end += FALL + 0.05; gl.bindBuffer(gl.ARRAY_BUFFER, pushes); gl.bufferData(gl.ARRAY_BUFFER, out, gl.DYNAMIC_DRAW); attr(3, 2, 8, 0, 1);
+    }
+    function draw() {
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.uniform1f(u('uTime'), time); gl.uniform1f(u('uUp'), up);
+      for (const s of [1, 0]) { gl.uniform1f(u('uShadow'), s); gl.drawArraysInstanced(gl.TRIANGLES, 0, box.length / 6, count); }
+    }
+    function frame(now) {
+      raf = 0; const dt = Math.min(0.034, (now - last) / 1000); last = now; let busy = true;
+      if (up > 0) { up += dt * (still.matches ? 99 : 1); if (up > 0.35 + end * 0.25) { up = 0; time = -0.12; if (next) { aim(...next); next = null; } else { standing = true; busy = false; time = -1; } } }
+      else if (standing) busy = false; else { time += dt; if (time >= end) { time = 99; busy = false; } }
+      draw(); if (busy && seen) raf = requestAnimationFrame(frame);
+    }
+    const wake = () => { if (!raf && seen) { last = performance.now(); raf = requestAnimationFrame(frame); } };
+    function push(x, y) { if (still.matches) { aim(x, y); time = 99; up = 0; standing = false; draw(); return; } if (standing) { standing = false; aim(x, y); time = 0; } else { next = [x, y]; if (!up) { up = 0.001; if (time < end) time = 99; } } wake(); }
+    // From a point on the screen to a point on the floor
+    function spot(e) { const b = canvas.getBoundingClientRect(), sx = ((e.clientX - b.left) / b.width) * 2 - 1, sy = 1 - ((e.clientY - b.top) / b.height) * 2, { tip, dist, f } = view, s = Math.sin(tip), c = Math.cos(tip), y = (sy * dist) / (f * c + sy * s) * 1; return [(sx * (W / H) * (dist + y * s)) / f, y]; }
+    canvas.addEventListener('click', (e) => push(...spot(e)));
+    $('[data-push]').addEventListener('click', () => push((Math.random() - 0.5) * cols * 0.6, (Math.random() - 0.5) * rows * 0.5));
+    $('[data-stand]').addEventListener('click', () => { if (standing || up) return; next = null; if (still.matches) { time = -1; standing = true; draw(); return; } time = 99; up = 0.001; wake(); });
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen && (up || (time < end && !standing))) wake(); }).observe(field);
+    canvas.addEventListener('webglcontextlost', () => { delete root.dataset.live; });
+    document.fonts.load('400 100px "Bowlby One SC"', 'One push.').catch(() => {}).then(() => document.fonts.ready).then(() => {
+      root.dataset.live = ''; if (!still.matches) time = -0.5; size(); if (!still.matches) wake();
+      new ResizeObserver(() => { if (field.clientWidth !== W || field.clientHeight !== H) size(); }).observe(field);
+    });
+  }
+  try { start(); } catch (e) { console.warn(e.message); }
+})();
+</script>
+</body>
+</html>

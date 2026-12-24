@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wash Day hero for Saltgrass Linen</title>
+<meta name="description" content="The headline is printed on a bed sheet on a washing line. It takes the wind, and you can pull it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&amp;family=Ysabeau+Office:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+/* Hallmark · hero · custom · component scope · signature: a headline you can grab by the corner */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R4 V5 · weakest: R, the headline has to survive folds, so it must stay short and heavy */
+:root {
+  --wd-field: oklch(37% 0.085 157);
+  --wd-sheet: oklch(91% 0.045 8);
+  --wd-rope: oklch(82% 0.05 85);
+  --wd-peg: oklch(74% 0.105 68);
+  --wd-peg-dark: oklch(55% 0.09 60);
+  --wd-focus: var(--wd-sheet);
+  --wd-print: "Rozha One", "Bodoni 72", Didot, Georgia, serif;
+  --wd-font: "Ysabeau Office", "Gill Sans", Candara, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body { background: var(--wd-bg); color: var(--wd-ink); font-family: var(--wd-font); -webkit-font-smoothing: antialiased; }
+
+.wd { box-sizing: border-box; min-height: 100svh; background: var(--wd-bg); color: var(--wd-ink); font-family: var(--wd-font); font-size: 1.0625rem; line-height: 1.45; }
+.wd *, .wd *::before, .wd *::after { box-sizing: border-box; }
+.wd :where(h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote, fieldset, legend, pre) { margin: 0; padding: 0; border: 0; min-width: 0; }
+.wd :where(h1, h2, h3) { text-wrap: balance; }
+.wd :where(p, li) { text-wrap: pretty; }
+.wd [hidden] { display: none; }
+.wd :focus-visible { outline: 3px solid var(--wd-focus); outline-offset: 3px; }
+
+.wd { position: relative; display: flex; flex-direction: column; height: 100svh; min-height: 640px; padding: 20px max(32px, calc((100vi - 1760px) / 2)) 32px; background: var(--wd-field); color: var(--wd-sheet); font-size: 1.125rem; overflow: clip; }
+.wd-top { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center; font-weight: 700; }
+.wd-brand { font-size: 1.375rem; }
+.wd-top a { padding-block: 10px; color: inherit; text-underline-offset: 5px; }
+.wd-top a:hover { text-decoration-thickness: 3px; }
+.wd-line { position: relative; flex: 1; min-height: 0; container-type: size; margin: 28px 0 52px; }
+.wd-line svg { position: absolute; inset: -14px -40vw auto; width: calc(100% + 80vw); height: 40px; z-index: 0; overflow: visible; }
+.wd-line path { fill: none; stroke: var(--wd-rope); stroke-width: 3; vector-effect: non-scaling-stroke; }
+.wd-pegs { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.wd-pegs i { position: absolute; top: -20px; width: 12px; height: 46px; margin-left: -6px; border-radius: 3px 3px 5px 5px; background: linear-gradient(90deg, var(--wd-peg) 0 45%, var(--wd-peg-dark) 45% 55%, var(--wd-peg) 55%); }
+.wd-word { position: absolute; inset: 0; display: grid; place-content: center; background: var(--wd-sheet); color: var(--wd-field); font: 400 min(17.2cqw, 42cqh)/0.92 var(--wd-print); letter-spacing: -0.015em; text-align: center; }
+.wd-word span { display: block; white-space: nowrap; }
+.wd-word i { font-style: normal; }
+.wd[data-live] .wd-word { opacity: 0; }
+.wd canvas { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; touch-action: pan-y; }
+.wd-foot { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; }
+.wd-say { max-width: 20em; font-size: 1.5rem; font-weight: 500; line-height: 1.2; }
+.wd-act { display: flex; align-items: center; gap: 28px; }
+.wd-act > div { display: grid; }
+.wd button { min-height: 56px; padding: 0 28px; border: 2px solid var(--wd-sheet); border-radius: 4px; background: var(--wd-sheet); color: var(--wd-field); font: 700 1.1875rem/1 var(--wd-font); cursor: pointer; }
+.wd button:hover { background: transparent; color: var(--wd-sheet); }
+.wd button:active { translate: 0 1px; }
+.wd .wd-shake { background: transparent; color: inherit; }
+.wd .wd-shake:hover { background: var(--wd-sheet); color: var(--wd-field); }
+.wd-wind { display: grid; width: 220px; font-weight: 700; }
+.wd-wind span { display: flex; justify-content: space-between; }
+.wd-wind input { width: 100%; height: 44px; margin: 0; appearance: none; background: transparent; cursor: pointer; }
+.wd-wind input::-webkit-slider-runnable-track { height: 3px; background: var(--wd-sheet); }
+.wd-wind input::-moz-range-track { height: 3px; background: var(--wd-sheet); }
+.wd-wind input::-webkit-slider-thumb { appearance: none; width: 28px; height: 28px; margin-top: -13px; border: 0; border-radius: 50%; background: var(--wd-sheet); }
+.wd-wind input::-moz-range-thumb { width: 28px; height: 28px; border: 0; border-radius: 50%; background: var(--wd-sheet); }
+.wd-note { margin-top: 8px; font-size: 1rem; }
+.wd:not([data-live]) :is(.wd-wind, .wd-shake) { display: none; }
+
+@media (max-width: 767px), (max-width: 1023px) and (orientation: portrait) {
+  .wd { height: auto; min-height: 100svh; padding: 12px 20px 24px; }
+  .wd-line { flex: none; height: 55svh; margin: 28px 0 32px; }
+  .wd-word { font-size: min(27cqw, 30cqh); line-height: 0.95; }
+  .wd-word i { display: block; }
+  .wd-foot { display: grid; gap: 16px; }
+  .wd-say { font-size: 1.375rem; }
+  .wd-act { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: end; }
+  .wd-act button { padding: 0 12px; }
+  .wd-wind { grid-column: 1 / -1; width: 100%; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="wd" aria-labelledby="wd-word">
+    <div class="wd-top"><p class="wd-brand">Saltgrass Linen</p><a href="#">How we wash</a></div>
+    <div class="wd-line">
+      <svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 Q50 28 100 0"/></svg>
+      <h1 class="wd-word" id="wd-word" aria-label="Dried by the wind."><span><i>Dried</i> <i>by the</i></span><span>wind.</span></h1>
+      <canvas aria-hidden="true"></canvas>
+      <div class="wd-pegs" aria-hidden="true"></div>
+    </div>
+    <div class="wd-foot">
+      <div><p class="wd-say">Bed linen washed soft in sea air, never in a machine.</p><p class="wd-note" role="status">Sample shop.</p></div>
+      <div class="wd-act">
+        <label class="wd-wind"><span>Wind <b data-wind>Light</b></span><input type="range" min="0" max="3" step="1" value="1" aria-valuetext="Light"></label>
+        <button class="wd-shake" type="button">Shake it out</button>
+        <button type="button" data-primary>Shop the sheets</button>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+(() => {
+  const root = document.querySelector('.wd');
+  const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
+  root.dataset.js = '';
+
+  const line = $('.wd-line'), canvas = $('canvas'), word = $('.wd-word'), slider = $('input'), pegs = $('.wd-pegs'), note = $('.wd-note');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const WIND = ['Still', 'Light', 'Fresh', 'Strong'];
+  $('[data-primary]').addEventListener('click', () => { note.textContent = 'This is a demo, so the shop door is painted on.'; });
+
+  const NX = 64, NY = 34, N = (NX + 1) * (NY + 1), DEEP = 1500;
+  const pos = new Float32Array(N * 3), was = new Float32Array(N * 3), out = new Float32Array(N * 8), pinned = new Int8Array(N);
+
+  function start() {
+    const gl = canvas.getContext('webgl2', { alpha: true, antialias: true, premultipliedAlpha: true });
+    if (!gl) return;
+    const prog = gl.createProgram();
+    const add = (type, code) => { const s = gl.createShader(type); gl.shaderSource(s, '#version 300 es\nprecision highp float;\n' + code); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); gl.attachShader(prog, s); };
+    add(gl.VERTEX_SHADER, `layout(location = 0) in vec3 p; layout(location = 1) in vec3 n; layout(location = 2) in vec2 t;
+      uniform vec2 uBox, uPad; out vec3 vN; out vec2 vT; out float vZ;
+      void main() { float s = ${DEEP}.0 / (${DEEP}.0 - p.z); vec2 c = uBox * 0.5 + (p.xy - uBox * 0.5) * s; vN = n; vT = t; vZ = p.z; vec2 q = (c + uPad) / (uBox + uPad * 2.0); gl_Position = vec4(q.x * 2.0 - 1.0, 1.0 - q.y * 2.0, -p.z / 900.0, 1.0); }`);
+    add(gl.FRAGMENT_SHADER, `in vec3 vN; in vec2 vT; in float vZ; uniform sampler2D uPrint; uniform vec2 uBox; out vec4 o;
+      void main() {
+        vec3 n = normalize(vN); float front = gl_FrontFacing ? 1.0 : -1.0; if (n.z < 0.0) n = -n;
+        vec3 c = texture(uPrint, vT).rgb;
+        vec3 sun = normalize(vec3(-0.62, -0.42, 0.66));
+        float d = dot(n, sun), lit = 0.44 + 0.62 * smoothstep(-0.3, 1.0, d);
+        vec2 w = vT * uBox; // the weave: threads over and under
+        float thread = 0.5 + 0.25 * sin(w.x * 2.1) * sin(w.y * 2.1);
+        c *= lit * (0.965 + 0.05 * thread);
+        c += 0.05 * pow(max(1.0 - n.z, 0.0), 1.5) * vec3(1.0, 0.95, 0.9); // light coming through where the cloth turns away
+        c *= 1.0 - 0.10 * smoothstep(0.0, -160.0, vZ);
+        o = vec4(c, 1.0);
+      }`);
+    gl.linkProgram(prog); if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+    gl.useProgram(prog); gl.enable(gl.DEPTH_TEST);
+    const uBox = gl.getUniformLocation(prog, 'uBox'), uPad = gl.getUniformLocation(prog, 'uPad'), buf = gl.createBuffer(), idx = [];
+    for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) { const a = j * (NX + 1) + i, b = a + NX + 1; idx.push(a, b, a + 1, a + 1, b, b + 1); }
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(idx), gl.STATIC_DRAW);
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, out.byteLength, gl.DYNAMIC_DRAW);
+    [[0, 3, 0], [1, 3, 12], [2, 2, 24]].forEach(([k, n, off]) => { gl.enableVertexAttribArray(k); gl.vertexAttribPointer(k, n, gl.FLOAT, false, 32, off); });
+    const print = document.createElement('canvas').getContext('2d');
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+
+    const PAD = 90; // the canvas is larger than the sheet, so a corner can fly out of it
+    let W = 0, H = 0, rx = 1, ry = 1, wind = still.matches ? 0 : 1, gust = 0, t = 0, raf = 0, last = 0, seen = true, quiet = 0, idle = 0, hold = null, from = null;
+    slider.value = wind;
+    const sag = (u) => 4 * u * (1 - u) * Math.min(26, W * 0.02);
+
+    function size() {
+      W = line.clientWidth; H = line.clientHeight;
+      const k = Math.min(devicePixelRatio || 1, 2);
+      canvas.style.inset = `${-PAD}px`; canvas.style.width = `${W + PAD * 2}px`; canvas.style.height = `${H + PAD * 2}px`;
+      canvas.width = (W + PAD * 2) * k; canvas.height = (H + PAD * 2) * k; gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.uniform2f(uBox, W, H); gl.uniform2f(uPad, PAD, PAD);
+      rx = (W * 1.02) / NX; ry = (H * 0.93) / NY;
+      const PEGS = W < 700 ? 4 : 6;
+      for (let j = 0, i = 0; j <= NY; j++) for (let k2 = 0; k2 <= NX; k2++, i++) {
+        const u = k2 / NX; pos[i * 3] = u * W; pos[i * 3 + 1] = sag(u) + j * ry; pos[i * 3 + 2] = Math.sin(u * 19) * 9 * (j / NY); was.set(pos.subarray(i * 3, i * 3 + 3), i * 3);
+        pinned[i] = 0;
+      }
+      for (let p = 0; p < PEGS; p++) { const c = Math.round((p / (PEGS - 1)) * (NX - 2)) + 1; pinned[c] = 1; pinned[c - (p ? 1 : -1)] = 1; }
+      pegs.innerHTML = Array.from({ length: PEGS }, (_, p) => { const u = (Math.round((p / (PEGS - 1)) * (NX - 2)) + 1) / NX; return `<i style="left:${u * 100}%;translate:0 ${sag(u)}px"></i>`; }).join('');
+      // Print the headline on the sheet
+      const cs = getComputedStyle(word), box = line.getBoundingClientRect();
+      print.canvas.width = Math.min(4096, W * k); print.canvas.height = (print.canvas.width / W) * H;
+      const s = print.canvas.width / W; print.setTransform(s, 0, 0, s, 0, 0);
+      print.fillStyle = cs.backgroundColor; print.fillRect(0, 0, W, H);
+      print.strokeStyle = cs.color; print.globalAlpha = 0.28; print.setLineDash([5, 4]); print.lineWidth = 1; print.strokeRect(10, 10, W - 20, H - 20); print.globalAlpha = 1;
+      print.fillStyle = cs.color; print.font = `400 ${cs.fontSize} ${cs.fontFamily}`; print.letterSpacing = cs.letterSpacing;
+      const walk = document.createTreeWalker(word, NodeFilter.SHOW_TEXT), r = document.createRange();
+      while (walk.nextNode()) { const node = walk.currentNode, text = node.textContent.trim(); if (!text) continue; r.selectNodeContents(node); const b = r.getBoundingClientRect(), m = print.measureText(text); print.fillText(text, b.left - box.left, b.top - box.top + (b.height - m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2 + m.fontBoundingBoxAscent); }
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, print.canvas); gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      for (let n = 0; n < 90; n++) step();
+      draw(); wake();
+    }
+    // Pull two points back to the length of thread between them
+    function tie(a, b, len, give) {
+      const x = pos[b] - pos[a], y = pos[b + 1] - pos[a + 1], z = pos[b + 2] - pos[a + 2], d = Math.sqrt(x * x + y * y + z * z) || 1;
+      if (give && d < len) return;
+      const pa = pinned[a / 3] ? 0 : 1, pb = pinned[b / 3] ? 0 : 1, sum = pa + pb; if (!sum) return;
+      const k = (d - len) / d / sum, ka = k * pa, kb = k * pb;
+      pos[a] += x * ka; pos[a + 1] += y * ka; pos[a + 2] += z * ka; pos[b] -= x * kb; pos[b + 1] -= y * kb; pos[b + 2] -= z * kb;
+    }
+    function step() {
+      const dt = 1 / 60, g = 1500 * dt * dt, blow = [0, 0.62, 1.35, 2.6][wind] + gust, row = (NX + 1) * 3;
+      t += dt; gust *= 0.965; if (gust < 0.01) gust = 0; const rest = 1 - Math.min(0.25, idle * 0.0012);
+      let moved = 0;
+      for (let i = 0; i < N; i++) {
+        if (pinned[i]) continue;
+        const a = i * 3, x = pos[a], y = pos[a + 1], h = y / H;
+        // Waves of air travel across the sheet from left to right
+        const air = Math.sin(x * 0.0085 - t * 3.1 + Math.sin(y * 0.006 + t * 0.7)) * 0.62 + Math.sin(x * 0.019 - t * 4.7 + y * 0.008) * 0.3 + Math.sin(t * 0.9) * 0.35;
+        const fz = blow * air * 560 * (0.25 + h) * dt * dt, fx = blow * 90 * h * dt * dt;
+        const vx = (pos[a] - was[a]) * 0.985 * rest, vy = (pos[a + 1] - was[a + 1]) * 0.985 * rest, vz = (pos[a + 2] - was[a + 2]) * 0.978 * rest;
+        was[a] = pos[a]; was[a + 1] = pos[a + 1]; was[a + 2] = pos[a + 2];
+        pos[a] += vx + fx; pos[a + 1] += vy + g; pos[a + 2] += vz + fz - pos[a + 2] * 0.0011;
+        moved = Math.max(moved, Math.abs(vx), Math.abs(vy), Math.abs(vz));
+      }
+      for (let n = 0; n < 9; n++) {
+        if (hold) { const a = hold.i * 3; pos[a] = hold.x; pos[a + 1] = hold.y; pos[a + 2] = hold.z; }
+        for (let j = 0; j <= NY; j++) for (let i = 0; i <= NX; i++) { const a = (j * (NX + 1) + i) * 3; if (i < NX) tie(a, a + 3, rx); if (j < NY) tie(a, a + row, ry); if (n % 3 === 0 && i < NX && j < NY) tie(a, a + row + 3, Math.hypot(rx, ry) * 1.04, true); }
+      }
+      return moved;
+    }
+    function draw() {
+      const row = NX + 1;
+      for (let i = 0; i < N; i++) {
+        const c = i % row, r = (i / row) | 0, l = (c ? i - 1 : i) * 3, q = (c < NX ? i + 1 : i) * 3, u = (r ? i - row : i) * 3, d = (r < NY ? i + row : i) * 3, a = i * 3, o = i * 8;
+        const ax = pos[q] - pos[l], ay = pos[q + 1] - pos[l + 1], az = pos[q + 2] - pos[l + 2], bx = pos[d] - pos[u], by = pos[d + 1] - pos[u + 1], bz = pos[d + 2] - pos[u + 2];
+        out[o] = pos[a]; out[o + 1] = pos[a + 1]; out[o + 2] = pos[a + 2];
+        out[o + 3] = ay * bz - az * by; out[o + 4] = az * bx - ax * bz; out[o + 5] = ax * by - ay * bx;
+        out[o + 6] = c / NX; out[o + 7] = r / NY;
+      }
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      gl.bufferSubData(gl.ARRAY_BUFFER, 0, out); gl.drawElements(gl.TRIANGLES, idx.length, gl.UNSIGNED_SHORT, 0);
+    }
+    function frame(now) {
+      raf = 0;
+      let n = Math.max(1, Math.min(3, Math.round((now - last) / 16.7))), moved = 0; last = now;
+      while (n--) moved = step();
+      draw();
+      idle = wind || gust || hold ? 0 : idle + 1; quiet = moved < 0.06 && idle ? quiet + 1 : 0;
+      if (seen && quiet < 20 && idle < 240) raf = requestAnimationFrame(frame);
+    }
+    function wake() { quiet = idle = 0; if (!raf && seen && W) { last = performance.now() - 16; raf = requestAnimationFrame(frame); } }
+
+    const spot = (e) => { const b = line.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+    canvas.addEventListener('pointerdown', (e) => {
+      const [x, y] = spot(e); let best = 60 * 60, at = -1;
+      for (let i = 0; i < N; i++) { const d = (pos[i * 3] - x) ** 2 + (pos[i * 3 + 1] - y) ** 2; if (d < best && !pinned[i]) { best = d; at = i; } }
+      if (at < 0) return;
+      hold = { i: at, x: pos[at * 3], y: pos[at * 3 + 1], z: pos[at * 3 + 2] }; canvas.style.cursor = 'grabbing';
+      if (e.pointerType === 'mouse') canvas.setPointerCapture(e.pointerId); wake();
+    });
+    canvas.addEventListener('pointermove', (e) => {
+      const [x, y] = spot(e);
+      if (hold) { hold.x = x; hold.y = y; hold.z = Math.min(200, hold.z + 6); wake(); }
+      else {
+        canvas.style.cursor = x > 0 && x < W && y > 0 && y < H ? 'grab' : '';
+        if (from && e.timeStamp - from.t < 90) {
+          const dx = Math.max(-40, Math.min(40, x - from.x)), dy = Math.max(-40, Math.min(40, y - from.y)), push = Math.hypot(dx, dy);
+          for (let i = 0; i < N; i++) { if (pinned[i]) continue; const a = i * 3, d = ((pos[a] - x) ** 2 + (pos[a + 1] - y) ** 2) / 9000; if (d < 4) { const f = Math.exp(-d); was[a] -= dx * f * 0.10; was[a + 1] -= dy * f * 0.05; was[a + 2] += push * f * 0.22; } }
+          wake();
+        }
+      }
+      from = { x, y, t: e.timeStamp };
+    });
+    for (const k of ['pointerup', 'pointercancel', 'lostpointercapture']) canvas.addEventListener(k, () => { if (hold) { hold = null; canvas.style.cursor = ''; wake(); } });
+    const label = () => { $('[data-wind]').textContent = WIND[wind]; slider.setAttribute('aria-valuetext', WIND[wind]); };
+    slider.addEventListener('input', () => { wind = Number(slider.value); label(); wake(); });
+    $('.wd-shake').addEventListener('click', () => { if (still.matches) { note.textContent = 'It would ripple, but your device asks for less motion.'; return; } gust = 5; note.textContent = 'Shaken. Not a crease left.'; wake(); });
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) wake(); }).observe(line);
+    canvas.addEventListener('webglcontextlost', () => { delete root.dataset.live; });
+    document.fonts.load('400 100px "Rozha One"', 'Dried by the wind.').catch(() => {}).then(() => document.fonts.ready).then(() => { root.dataset.live = ''; label(); size(); new ResizeObserver(() => { if (line.clientWidth !== W || line.clientHeight !== H) size(); }).observe(line); });
+  }
+  try { start(); } catch (e) { console.warn(e.message); }
+})();
+</script>
+</body>
+</html>

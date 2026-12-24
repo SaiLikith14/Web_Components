@@ -1,0 +1,139 @@
+=== meta
+{ dir: 'cards/25-walk-after-rain', p: 'wr', title: 'Walk After Rain', brand: 'Last Train Tokyo', style: 'Photos along a wet street', diff: 'advanced', genre: 'atmospheric',
+  summary: 'Walk down a dark street of glowing Tokyo photos. The wet ground mirrors every one of them as you pass.',
+  interaction: 'Drag the street up or down, or move the slider, to walk past the photos.',
+  fonts: ['RocknRoll One', 'M PLUS 2:wght@500;700'],
+  sig: 'photos that stand in the street and shine on the wet ground',
+  crit: 'P5 H5 E5 S5 R4 V5 · weakest: R, a narrow phone shows one side of the street at a time',
+  live: 'Walk down the street · the street has no end, so the slider is never switched off',
+  doc: {
+    what: 'Build a photo carousel for Last Train Tokyo, a fictional guide to night walks. Ten photos of neon streets stand left and right along a dark wet street, and the reader walks past them.',
+    comp: 'The street fills the upper three quarters. The nearest photo is large on one side, the next ones get smaller towards the middle on both sides. Below it, on plain night blue, stand the headline on the left and the name of the street with a wide slider on the right. On phones these are stacked.',
+    art: 'Everything is night blue so that the pink, yellow and green of the photos glow. The type is the pale yellow of a lit window. RocknRoll One, a lively Japanese shop face, for the headline, and M PLUS 2 for the rest.',
+    inter: 'Dragging moves the walker with a little momentum. The slider does the same and can be used with the arrow keys. A photo that is passed slides out beside the walker and the street starts again after the last one. Reflections are broken by small ripples and dry patches.',
+    acc: 'The slider is a real range input that reads out the name of the street. Reduced motion jumps from photo to photo. Without WebGL or scripting the photos are a row that scrolls.',
+    content: 'Headline: "The city is best after the rain." Ten short names. Credit every photographer. Say that it is a sample guide.',
+    accept: ['The nearest photo is sharp and never cut off in the middle.', 'Reflections move with the photos and break up in the ripples.', 'Far photos fade into the night.', 'The street has no end.', 'Nothing is drawn while nobody walks.'] } }
+=== css
+:root {
+  --wr-bg: oklch(17% 0.045 262);
+  --wr-ink: oklch(93% 0.09 98);
+  --wr-line: oklch(48% 0.07 262);
+  --wr-focus: var(--wr-ink);
+  --wr-shop: "RocknRoll One", "Arial Rounded MT Bold", "Trebuchet MS", sans-serif;
+  --wr-font: "M PLUS 2", "Segoe UI", Arial, sans-serif;
+}
+
+.wr { display: flex; flex-direction: column; height: 100svh; min-height: 620px; font-weight: 500; overflow: clip; }
+.wr-street { position: relative; flex: 1; min-height: 0; touch-action: pan-x; cursor: grab; }
+.wr-street:active { cursor: grabbing; }
+.wr-street canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.wr-track { display: flex; gap: 16px; height: 100%; padding: 24px 32px; overflow-x: auto; }
+.wr-track img { flex: none; height: 100%; width: auto; aspect-ratio: 7 / 10; object-fit: cover; user-select: none; }
+.wr[data-live] .wr-track { overflow: hidden; opacity: 0; pointer-events: none; }
+.wr-base { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: end; gap: 16px 64px; width: 100%; max-width: 1680px; margin-inline: auto; padding: 8px 32px 20px; }
+.wr-base h2 { font: 400 min(4.6vi, 4.5rem)/1.06 var(--wr-shop); letter-spacing: -0.03em; }
+.wr-now { margin-bottom: 4px; display: flex; justify-content: space-between; gap: 16px; }
+.wr-now b { font-size: 1.5rem; line-height: 1.2; }
+.wr-base input { width: 100%; height: 44px; margin: 0; background: transparent; appearance: none; cursor: pointer; }
+.wr-base input:focus-visible { outline-offset: -2px; border-radius: 22px; }
+.wr-base input::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: var(--wr-line); }
+.wr-base input::-moz-range-track { height: 4px; border-radius: 2px; background: var(--wr-line); }
+.wr-base input::-webkit-slider-thumb { width: 32px; height: 32px; margin-top: -14px; border: 0; border-radius: 50%; background: var(--wr-ink); appearance: none; }
+.wr-base input::-moz-range-thumb { width: 32px; height: 32px; border: 0; border-radius: 50%; background: var(--wr-ink); }
+.wr-by { grid-column: 1 / -1; font-size: 0.875rem; }
+.wr-by a { color: inherit; white-space: nowrap; }
+.wr:not([data-live]) .wr-walk { display: none; }
+
+@media (max-width: 767px), (max-width: 1023px) and (orientation: portrait) {
+  .wr { height: auto; min-height: 100svh; }
+  .wr-street { flex: 1 0 56svh; }
+  .wr-base { grid-template-columns: minmax(0, 1fr); padding: 8px 20px 20px; }
+  .wr-base h2 { font-size: min(8.6vi, 4rem); }
+  .wr-now b { font-size: 1.25rem; }
+}
+=== html
+<section class="wr" aria-labelledby="wr-title">
+  <div class="wr-street">
+    <div class="wr-track">
+      {{img:c25-tokyo:0:900:data-name="Everybody is hungry" crossorigin="anonymous" draggable="false"}}
+      {{img:c25-tokyo:1:900:data-name="The pink street" crossorigin="anonymous" draggable="false"}}
+      {{img:c25-tokyo:2:900:data-name="The green shortcut" crossorigin="anonymous" loading="lazy" draggable="false"}}
+      {{img:c25-tokyo:3:900:data-name="Signs, floor by floor" crossorigin="anonymous" loading="lazy" draggable="false"}}
+      {{img:c25-tokyo:4:900:data-name="Taxis, still running" crossorigin="anonymous" loading="lazy" draggable="false"}}
+      {{img:c25-tokyo:5:900:data-name="Around the back" crossorigin="anonymous" loading="lazy" draggable="false"}}
+      {{img:c25-tokyo:6:900:data-name="One more corner" crossorigin="anonymous" loading="lazy" draggable="false"}}
+      {{img:c25-tokyo:7:900:data-name="Two steps off the map" crossorigin="anonymous" loading="lazy" draggable="false"}}
+      {{img:c25-tokyo:8:900:data-name="It has just stopped" crossorigin="anonymous" loading="lazy" draggable="false"}}
+      {{img:c25-tokyo:9:900:data-name="Everyone at once" crossorigin="anonymous" loading="lazy" draggable="false"}}
+    </div>
+    <canvas aria-hidden="true"></canvas>
+  </div>
+  <div class="wr-base">
+    <h2 id="wr-title">The city is best after the rain.</h2>
+    <div class="wr-walk"><p class="wr-now"><b data-name>Everybody is hungry</b><span data-count>1 of 10</span></p><input type="range" min="0" max="9" step="1" value="0" aria-label="Walk down the street"></div>
+    <p class="wr-by">Sample guide. {{credit:c25-tokyo}}</p>
+  </div>
+</section>
+=== js
+const street = $('.wr-street'), photos = $$('.wr-track img'), canvas = $('canvas'), slider = $('input'), still = matchMedia('(prefers-reduced-motion: reduce)');
+const N = photos.length, wrap = (i) => ((i % N) + N) % N;
+// Everything stands on a floor at y = -1. A mirrored photo is the same card with y turned round that floor.
+const CARD = `#version 300 es
+layout(location = 0) in vec2 at; uniform vec4 uCard; uniform vec3 uLens; uniform float uFlip, uTurn; out vec2 uv; out float vFar;
+void main() { uv = at; float side = (at.x - 0.5) * uCard.z; vec3 p = vec3(uCard.x + side * cos(uTurn), -0.94 + (1.0 - at.y) * uCard.w, uCard.y + side * sin(uTurn)); if (uFlip > 0.5) p.y = -2.0 - p.y; vFar = p.z; gl_Position = vec4(p.x * uLens.x / uLens.y, p.y * uLens.x + uLens.z * p.z, 0.0, p.z); }`;
+const LIGHT = `#version 300 es
+precision highp float;
+in vec2 uv; in float vFar; out vec4 o; uniform sampler2D uPhoto; uniform vec4 uFit; uniform vec3 uNight, uLens; uniform vec2 uSize; uniform float uFlip, uWalk, uNear;
+float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float noise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y); }
+void main() {
+  float mist = exp(-max(vFar - 2.2, 0.0) * 0.16); vec2 q = uv; float a = uNear, soft = 0.0;
+  if (uFlip > 0.5) {
+    vec2 s = gl_FragCoord.xy / uSize * 2.0 - 1.0; float hem = smoothstep(-1.0, -0.66, s.y); s.y -= uLens.z; float far = -uLens.x / min(s.y, -0.02); vec2 g = vec2(s.x * uLens.y / uLens.x * far, far + uWalk); // the wet spot we look at
+    float wave = noise(g * vec2(9.0, 26.0)) - 0.5, slow = noise(g * vec2(2.6, 7.0) + 4.0) - 0.5; q += vec2(wave * 0.05 + slow * 0.05, wave * 0.07 + slow * 0.10);
+    float dry = smoothstep(0.30, 0.62, noise(g * 1.7 + 9.0) * 0.7 + noise(g * 5.0) * 0.3); a *= mix(0.30, 0.86, dry) * smoothstep(-0.05, 0.10, 1.0 - q.y) * (0.35 + 0.65 * smoothstep(0.0, 1.0, q.y)); a *= hem; soft = 2.2;
+  }
+  vec3 c = texture(uPhoto, clamp(q, 0.0, 1.0) * uFit.xy + uFit.zw, soft).rgb; o = vec4(mix(uNight, c, mist), a);
+}`;
+
+function start() {
+  const gl = canvas.getContext('webgl2', { alpha: false, antialias: true });
+  if (!gl) return;
+  const prog = gl.createProgram();
+  for (const [type, src] of [[gl.VERTEX_SHADER, CARD], [gl.FRAGMENT_SHADER, LIGHT]]) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); gl.attachShader(prog, s); }
+  gl.linkProgram(prog); gl.useProgram(prog); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 0, 1, 1, 0, 1, 1]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  const spot = {}, u = (k) => (spot[k] ??= gl.getUniformLocation(prog, k)), made = new Map(), dot = new OffscreenCanvas(1, 1).getContext('2d', { willReadFrequently: true });
+  dot.fillStyle = getComputedStyle(root).getPropertyValue('--wr-bg'); dot.fillRect(0, 0, 1, 1); const night = [...dot.getImageData(0, 0, 1, 1).data].slice(0, 3).map((v) => v / 255); gl.uniform3fv(u('uNight'), night); gl.clearColor(...night, 1);
+  function film(im) {
+    if (!im.complete || !im.naturalWidth) { im.loading = 'eager'; return null; }
+    if (!made.has(im)) { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); made.set(im, t); }
+    return made.get(im);
+  }
+  const GAP = 0.85, FIRST = 2.15, WIDE = 1.5, TALL = 1.9; let W = 0, H = 0, at = 0, goal = 0, speed = 0, drag = null, shown = -1, raf = 0, last = 0;
+  function draw() {
+    const ratio = W / H, side = Math.max(0.25, Math.min(1.35, ratio * 0.7 - 0.25)), lens = 1.86, base = Math.floor(at) - 1;
+    gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform3f(u('uLens'), lens, ratio, 0.16); gl.uniform2f(u('uSize'), canvas.width, canvas.height); gl.uniform1f(u('uWalk'), at * GAP);
+    for (const flip of [1, 0]) for (let i = base + 9; i >= base; i--) {
+      const far = FIRST + (i - at) * GAP; if (far < 0.45) continue; const im = photos[wrap(i)], t = film(im); if (!t) continue;
+      gl.bindTexture(gl.TEXTURE_2D, t); const s = Math.max(WIDE / im.naturalWidth, TALL / im.naturalHeight), fx = WIDE / (im.naturalWidth * s), fy = TALL / (im.naturalHeight * s), [px, py] = getComputedStyle(im).objectPosition.split(' ').map((v) => parseFloat(v) / 100), dir = wrap(i) % 2 ? 1 : -1;
+      const pass = Math.max(0, i - at < 0 ? at - i : 0); gl.uniform4f(u('uFit'), fx, fy, (1 - fx) * px, (1 - fy) * py); gl.uniform4f(u('uCard'), dir * (side + pass * Math.max(0.72, 1.5 - ratio * 0.4)), far, WIDE, TALL); gl.uniform1f(u('uTurn'), dir * -0.30); gl.uniform1f(u('uFlip'), flip); gl.uniform1f(u('uNear'), Math.min(1, Math.max(0, (far - 0.6) / 0.4))); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    }
+    const n = wrap(Math.round(at)); if (n !== shown) { shown = n; $('b[data-name]').textContent = photos[n].dataset.name; $('[data-count]').textContent = `${n + 1} of ${N}`; slider.setAttribute('aria-valuetext', photos[n].dataset.name); if (document.activeElement !== slider || drag) slider.value = n; }
+  }
+  function frame(now) {
+    raf = 0; const dt = Math.min(0.034, (now - last) / 1000); last = now;
+    if (drag) at += (goal - at) * (1 - Math.exp(-dt * 14)); else { speed += ((goal - at) * 11 - speed * 6) * dt; at += speed * dt; }
+    const busy = !!drag || Math.abs(goal - at) > 0.0005 || Math.abs(speed) > 0.003; if (!busy) { at = goal; speed = 0; } draw(); if (busy) raf = requestAnimationFrame(frame);
+  }
+  const wake = () => { if (still.matches) { at = goal = Math.round(goal); speed = 0; draw(); return; } if (!raf) { last = performance.now() - 16; raf = requestAnimationFrame(frame); } };
+  slider.addEventListener('input', () => { const d = Number(slider.value) - wrap(Math.round(goal)); goal = Math.round(goal) + d; wake(); });
+  street.addEventListener('pointerdown', (e) => { if (e.button) return; drag = { x: e.clientX, y: e.clientY, t: e.timeStamp, v: 0 }; goal = at; street.setPointerCapture(e.pointerId); });
+  street.addEventListener('pointermove', (e) => { if (!drag) return; const d = ((e.clientY - drag.y) - (e.clientX - drag.x)) / (Math.min(W, H) * 0.42), dt = Math.max(0.008, (e.timeStamp - drag.t) / 1000); goal += d; drag.v = drag.v * 0.6 + (d / dt) * 0.4; drag.x = e.clientX; drag.y = e.clientY; drag.t = e.timeStamp; if (!still.matches) wake(); });
+  for (const t of ['pointerup', 'pointercancel']) street.addEventListener(t, (e) => { if (!drag) return; speed = e.timeStamp - drag.t > 90 ? 0 : Math.max(-6, Math.min(6, drag.v)); goal = Math.round(goal + speed * 0.35); drag = null; wake(); });
+  function size() { const k = Math.min(devicePixelRatio || 1, 2); W = street.clientWidth; H = street.clientHeight; canvas.width = W * k; canvas.height = H * k; gl.viewport(0, 0, canvas.width, canvas.height); draw(); }
+  photos.forEach((p) => p.addEventListener('load', draw)); canvas.addEventListener('webglcontextlost', () => { delete root.dataset.live; });
+  root.dataset.live = ''; size(); new ResizeObserver(size).observe(street); if (!still.matches) { at = -1.6; wake(); }
+}
+try { start(); } catch (e) { delete root.dataset.live; console.warn(e.message); }

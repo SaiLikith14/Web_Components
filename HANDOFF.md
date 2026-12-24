@@ -16,13 +16,13 @@ The goal is 12 categories with 20 components each for now. Later the goal is 50 
 | Navbars | 20 done, each on a real sample page with photos |
 | Pricing sections | 20 done, browser-checked |
 | Testimonials | 20 done, shorter quotes, photos instead of drawings in 05, 13, 14, 15 and 16 |
-| Hero sections | 20 of 20 done. 03, 08, 11, 12 and 17 were redone as calm, photo-led designs |
-| Cards and carousels | 20 of 20 done, all with real photos |
+| Hero sections | 38 done. 21 to 38 are advanced heroes (3D, shaders, cloth, water, sand, sound), each with its own technique, listed in `COMPONENT_SPEC.md`. 03, 08, 11, 12 and 17 were redone as calm, photo-led designs |
+| Cards and carousels | 28 done, all with real photos. 21 to 28 are advanced carousels (page curl, turning slats, drips, waves) |
 | CTA sections | 20 of 20 done, each with a working piece and its own look |
 | Feature sections | 20 of 20 done, each a small working version of the feature |
 | About, FAQ, Portfolio, Contact, Login/Signup | Not started |
 
-That makes 160 components so far. `node build.mjs` reports "160 components in 8 categories".
+That makes 186 components so far. `node build.mjs` reports "186 components in 8 categories".
 
 ## Folder layout
 
@@ -35,14 +35,14 @@ The project folder is `Componets_from _Claude` (with a space, and spelled "Compo
 - `COMPONENT_SPEC.md`: the binding spec. It has the general rules, the rules for each category, and the 20 concepts for each finished category. **Add the next category's rules and 20 concepts here before building.**
 - `build.mjs` scans `components/` and writes `library.js` (names) and `library/<category>.js` (code and prompts). Its `CATEGORY_TITLES` sets the category order. It exits with code 1 if a folder is missing a file or a preview picture.
 - `featured.json`: the 12 sections at the top of the front page, in order. The first and the eighth are shown double size.
-- `source/`: where features 01 to 20, CTAs 01 to 20, heroes 05 to 20 and cards 06 to 20 are written. Edit `source/src/<f|h|c|t><number>.txt`, never the generated component, then run `node source/mk.cjs source/src/h08.txt` and `node tools/values.mjs hero-sections/08-price-estimator`. The navbar pages are in `source/navpages.cjs`. Everything else is edited directly.
+- `source/`: where features 01 to 20, CTAs 01 to 20, heroes 05 to 38 and cards 06 to 28 are written. Edit `source/src/<f|h|c|t><number>.txt`, never the generated component, then run `node source/mk.cjs source/src/h08.txt` and `node tools/values.mjs hero-sections/08-price-estimator`. The navbar pages are in `source/navpages.cjs`. Everything else is edited directly.
 - `index.html`, `viewer.css` and `viewer.js` make up the viewer. Addresses: `#` is the front page (a wall of previews, search and category filters), `#testimonials` is one category, and `#testimonials/16-postcard-rack` is one section. Keys: `[` and `]` step through components, and `F` toggles fullscreen.
 - `themes.js`: five shared themes (Ink, Forest, Clay, Harbour, Berry). The Theme menu puts one on every preview, and on the code and prompt that get copied. A theme keeps how bright each colour is, so contrast does not change.
 - After adding sections, run `node tools/readme.mjs --cover` after the build. It fills in the counts, category pictures and section list in the README and retakes `docs/cover.jpg` (layout in `docs/cover.html`). A new category needs a line in its `FACES` list. `docs/demo.webp` was recorded once, by hand. The live library is https://sailikith14.github.io/Web_Components/ and follows the main branch.
 - `tools/thumbs.mjs <category>` takes the preview pictures, `tools/values.mjs <category>` writes the Exact values section into prompts, and `tools/themes-check.mjs [--layout]` checks the themes.
 - `serve.mjs` is a zero-dependency static server on http://127.0.0.1:5173.
 - `npm run dev` builds the library, then serves it.
-- `tools/shot.mjs` takes screenshots and runs test steps. `tools/check.mjs <folder...> [--hero | --cta | --feature]` checks components at 7 widths. With one of those flags it also reports buttons that something else covers. Pass 3 or 4 folders at a time. Run one browser tool at a time when the computer is low on memory: three at once can stop Chrome from starting. Both use the installed browser.
+- `tools/shot.mjs` takes screenshots and runs test steps. `tools/check.mjs <folder...> [--hero | --cta | --feature]` checks components at 7 widths. With one of those flags it also reports buttons that something else covers. Pass 3 or 4 folders at a time. Run one browser tool at a time when the computer is low on memory: three at once can stop Chrome from starting. Both use the installed browser. For heroes that draw with WebGL, set `GPU=1` first so the graphics card does the work.
 - `parked/illustrated-heroes/` holds an earlier hero attempt that copied the look of my ChatGPT heroes. Do not continue it.
 
 ## Design rules (the Hallmark skill)
@@ -103,8 +103,9 @@ To edit files with a script, use node. PowerShell's `Get-Content` breaks UTF-8 c
 
 ## Next step
 
-1. The next category: FAQ, About, Portfolio, Contact, or Login and signup.
-2. Before a paid or commercial launch, ask Unsplash whether this use of the photos is fine.
-3. Scan the QR code in CTA 04 with a real phone. Its code was checked with a decoder written for the test, not with a camera.
+1. Lift the plainest early heroes (01, 04, 07, 14 and 20).
+2. The next category: FAQ, About, Portfolio, Contact, or Login and signup.
+3. Before a paid or commercial launch, ask Unsplash whether this use of the photos is fine.
+4. Scan the QR code in CTA 04 with a real phone. Its code was checked with a decoder written for the test, not with a camera.
 
-`tools/check.mjs` has now run on every category. Expected reports: 18 footers have no `[data-js]` flag (all links still show with scripting off), the moving text in footer 12 counts as clipped, navbar 02 shrinks its search button to an icon on phones, feature 02 has a bar that stays at the bottom of phones and covers words until you scroll, and the photos inside the sentence in feature 19 are lower than 44px (their press area is taller than they look).
+`tools/check.mjs` has now run on every category. Expected reports: 18 footers have no `[data-js]` flag (all links still show with scripting off), the moving text in footer 12 counts as clipped, navbar 02 shrinks its search button to an icon on phones, feature 02 has a bar that stays at the bottom of phones and covers words until you scroll, and the photos inside the sentence in feature 19 are lower than 44px (their press area is taller than they look). Hero 29 lists photos that are narrow or behind others while its ring turns; the arrow buttons do the same job.

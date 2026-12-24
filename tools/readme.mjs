@@ -9,8 +9,8 @@ const LIVE = 'https://sailikith14.github.io/Web_Components/';
 // The section whose picture stands for its category, and one line about the category.
 const FACES = {
   'navbars': ['18-shrink-on-scroll', 'Mega menus, docks, command palettes, a pixel menu'],
-  'hero-sections': ['08-price-estimator', 'Working tools, loud type, shop shelves, a plain letter'],
-  'cards': ['13-drag-gallery', 'Decks, rings, coverflow, masonry, a table of photos'],
+  'hero-sections': ['21-poke-the-jelly', 'A jelly to poke, a record to scratch, sand to rake, working tools'],
+  'cards': ['26-never-spill', 'A page that curls, a wheel of drinks, photos that drip and roll'],
   'feature-sections': ['04-photo-hotspots', 'Magnifiers, mixers and sliders you can try'],
   'pricing-sections': ['05-swing-tags', 'Sliders, receipts, seat steppers, a token machine'],
   'testimonials': ['03-sticky-wall', 'Voice notes, sticky notes, postcards, a map'],

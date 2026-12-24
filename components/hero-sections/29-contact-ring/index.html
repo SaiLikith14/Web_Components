@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact Ring hero for Second Look</title>
+<meta name="description" content="Twelve photos circle the headline like a planet ring, passing behind it and in front. Spin them, then pick one.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&amp;family=Special+Gothic:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+/* Hallmark · hero · custom · component scope · signature: photos that really pass behind the headline and come round in front of it */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R4 V5 · weakest: H, the front photos must stay clear of the letters, so the ring is tilted */
+:root {
+  --cr-room: oklch(42% 0.165 26);
+  --cr-paper: oklch(96% 0.018 60);
+  --cr-focus: var(--cr-paper);
+  --cr-wide: "Special Gothic Expanded One", "Arial Black", Verdana, sans-serif;
+  --cr-font: "Special Gothic", "Helvetica Neue", Arial, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body { background: var(--cr-bg); color: var(--cr-ink); font-family: var(--cr-font); -webkit-font-smoothing: antialiased; }
+
+.cr { box-sizing: border-box; min-height: 100svh; background: var(--cr-bg); color: var(--cr-ink); font-family: var(--cr-font); font-size: 1.0625rem; line-height: 1.45; }
+.cr *, .cr *::before, .cr *::after { box-sizing: border-box; }
+.cr :where(h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote, fieldset, legend, pre) { margin: 0; padding: 0; border: 0; min-width: 0; }
+.cr :where(h1, h2, h3) { text-wrap: balance; }
+.cr :where(p, li) { text-wrap: pretty; }
+.cr [hidden] { display: none; }
+.cr :focus-visible { outline: 3px solid var(--cr-focus); outline-offset: 3px; }
+
+.cr { position: relative; container-type: inline-size; display: flex; flex-direction: column; height: 100svh; min-height: 660px; padding: 20px max(32px, calc((100vi - 1760px) / 2)) 24px; background: var(--cr-room); color: var(--cr-paper); font-size: 1.0625rem; overflow: clip; }
+.cr-top { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center; font-weight: 700; }
+.cr-brand { font: 400 1.25rem/1.4 var(--cr-wide); letter-spacing: -0.03em; }
+.cr-top a { padding-block: 8px; color: inherit; text-underline-offset: 5px; }
+.cr-top a:hover { text-decoration-thickness: 3px; }
+.cr-stage { --r: min(43cqi, 74svh); --w: min(12.8cqi, 22svh); --tilt: 16deg; --lift: 27svh; --near: 26svh; flex: 1; position: relative; display: grid; place-items: center; perspective: 1900px; perspective-origin: 50% 20%; touch-action: pan-y; cursor: grab; }
+.cr-stage:active { cursor: grabbing; }
+.cr-space { display: grid; place-items: center; transform-style: preserve-3d; translate: 0 -8.5svh; }
+.cr-space > * { grid-area: 1 / 1; }
+.cr-word { font: 400 min(13.6cqi, 27svh)/0.92 var(--cr-wide); letter-spacing: -0.055em; text-align: center; white-space: nowrap; pointer-events: none; }
+.cr-ring { position: relative; width: 0; height: 0; transform-style: preserve-3d; transform: rotateX(calc(var(--tilt) * -1)) rotateY(var(--turn, 0deg)); }
+.cr-photo { position: absolute; left: calc(var(--w) / -2); top: calc(var(--w) * -0.66); width: var(--w); height: calc(var(--w) * 1.32); padding: 0; border: 0; background: none; cursor: pointer; overflow: hidden; transform: rotateY(calc(var(--i) * 30deg)) translateZ(calc(var(--r) + var(--up, 0) * var(--near))) translateY(calc(var(--up, 0) * var(--lift) * -1)) rotateX(calc(var(--up, 0) * var(--tilt))) scale(calc(1 + var(--up, 0) * 0.5)); }
+.cr-photo img { display: block; width: 100%; height: 100%; object-fit: cover; scale: 1.08; filter: brightness(var(--lit, 1)); user-select: none; }
+.cr-photo:focus-visible { outline: 4px solid var(--cr-paper); outline-offset: 4px; }
+.cr-foot { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; pointer-events: none; }
+.cr-foot > * { pointer-events: auto; }
+.cr-say { max-width: 17em; margin-bottom: 16px; font-size: 1.25rem; font-weight: 500; line-height: 1.25; }
+.cr-go { min-height: 56px; padding: 0 28px; border: 2px solid var(--cr-paper); background: var(--cr-paper); color: var(--cr-room); font: 700 1.0625rem/1 var(--cr-font); cursor: pointer; }
+.cr-go:hover { background: transparent; color: var(--cr-paper); }
+.cr-go:active, .cr-turn button:active { translate: 0 1px; }
+.cr-now { display: grid; justify-items: end; gap: 12px; text-align: right; }
+.cr-now b { display: block; font-size: 1.25rem; }
+.cr-turn { display: flex; gap: 8px; }
+.cr-turn button { display: grid; place-items: center; width: 56px; height: 56px; padding: 0; border: 2px solid var(--cr-paper); background: transparent; color: var(--cr-paper); cursor: pointer; }
+.cr-turn button:hover { background: var(--cr-paper); color: var(--cr-room); }
+.cr-turn svg { width: 24px; fill: none; stroke: currentColor; stroke-width: 2.5; }
+.cr:not([data-js]) .cr-turn { display: none; }
+.cr-by { position: relative; z-index: 2; margin-top: 12px; font-size: 0.8125rem; line-height: 1.4; }
+.cr-by a { color: inherit; white-space: nowrap; }
+
+@media (max-width: 767px), (max-width: 1023px) and (orientation: portrait) {
+  .cr { height: auto; min-height: 100svh; padding: 12px 20px 16px; }
+  .cr-stage { --r: min(62cqi, 34svh); --w: min(26cqi, 14svh); --tilt: 31deg; --lift: 13svh; --near: 8svh; flex: none; height: 62svh; perspective: max(1100px, 290cqi); }
+  .cr-space { translate: 0 -5svh; }
+  .cr-word { font-size: min(18cqi, 13svh); }
+  .cr-word span { display: block; }
+  .cr-foot { align-items: stretch; flex-direction: column; gap: 16px; }
+  .cr-now { grid-row: 1; order: -1; display: flex; justify-content: space-between; align-items: center; text-align: left; }
+  .cr-go { width: 100%; }
+  .cr-say { font-size: 1.125rem; margin-bottom: 12px; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="cr" aria-labelledby="cr-word">
+    <div class="cr-top"><p class="cr-brand">Second Look</p><a href="#">For photographers</a></div>
+    <div class="cr-stage">
+      <div class="cr-space">
+        <h1 class="cr-word" id="cr-word"><span>Look</span> <span>twice.</span></h1>
+        <div class="cr-ring" role="group" aria-label="Twelve photos">
+          <button class="cr-photo" type="button" style="--i:0" data-name="Pink on pink"><img src="https://images.unsplash.com/photo-1769708638741-172a56153eef?w=600&amp;q=80&amp;auto=format&amp;fit=crop" alt="A person in a pink coat walks past a pink wall" style="object-position:50% 60%" draggable="false"></button>
+          <button class="cr-photo" type="button" style="--i:1" data-name="Towel number nine" tabindex="-1"><img src="https://images.unsplash.com/photo-1752496134022-0305613d36a8?w=600&amp;q=80&amp;auto=format&amp;fit=crop" alt="Striped umbrellas and bright towels on a crowded beach" style="object-position:50% 60%" draggable="false"></button>
+          <button class="cr-photo" type="button" style="--i:2" data-name="Fruit, going downhill" tabindex="-1"><img src="https://images.unsplash.com/photo-1778532747969-0bbb4c9b5151?w=600&amp;q=80&amp;auto=format&amp;fit=crop" alt="A street seller in a cone hat pushes a cart of red fruit" style="object-position:50% 60%" draggable="false"></button>
+          <button class="cr-photo" type="button" style="--i:3" data-name="Four apples" tabindex="-1"><img src="https://images.unsplash.com/photo-1743440336176-4246e305202f?w=600&amp;q=80&amp;auto=format&amp;fit=crop" alt="Red apples on a branch against a blue sky" style="object-position:50% 60%" draggable="false"></button>
+          <button class="cr-photo" type="button" style="--i:4" data-name="Slow afternoon" tabindex="-1"><img src="https://images.unsplash.com/photo-1737961755901-117348563af4?w=600&amp;q=80&amp;auto=format&amp;fit=crop" alt="A street seller on a blue stool beside red shirts" draggable="false"></button>
+          <button class="cr-photo" type="button" style="--i:5" data-name="Low tide" tabindex="-1"><img src="https://images.unsplash.com/photo-1772550837349-e469f0e4caa3?w=600&amp;q=80&amp;auto=format&amp;fit=crop" alt="Clear water between pale rocks on a sunny coast" style="object-position:50% 70%" draggable="false"></button>
+          <button class="cr-photo" type="button" style="--i:6" data-name="Still pink" tabindex="-1"><img src="https://images.unsplash.com/photo-1770919234227-6b5ff0720bdf?w=600&amp;q=80&amp;auto=format&amp;fit=crop" alt="A person in a pink coat sits against a pink wall" draggable="false"></button>
+          <button class="cr-photo" type="button" style="--i:7" data-name="Six in the evening" tabindex="-1"><img src="https://images.unsplash.com/photo-1719734543688-dea664772ff8?w=600&amp;q=80&amp;auto=format&amp;fit=crop" alt="Late sun on a yellow house at the end of a street" draggable="false"></button>
+          <button class="cr-photo" type="button" style="--i:8" data-name="It still runs" tabindex="-1"><img src="https://images.unsplash.com/photo-1763203011067-1ec55eb3582e?w=600&amp;q=80&amp;auto=format&amp;fit=crop" alt="A faded red off-road car in front of a stone barn" style="object-position:50% 65%" draggable="false"></button>
+          <button class="cr-photo" type="button" style="--i:9" data-name="Pick a door" tabindex="-1"><img src="https://images.unsplash.com/photo-1618062345885-1c3b070f0a28?w=600&amp;q=80&amp;auto=format&amp;fit=crop" alt="A narrow lane between pink, blue and red houses" style="object-position:50% 45%" draggable="false"></button>
+          <button class="cr-photo" type="button" style="--i:10" data-name="Three dots" tabindex="-1"><img src="https://images.unsplash.com/photo-1770387750590-46fb7dd4177f?w=600&amp;q=80&amp;auto=format&amp;fit=crop" alt="Three paddle boarders far out on a glittering sea" style="object-position:50% 40%" draggable="false"></button>
+          <button class="cr-photo" type="button" style="--i:11" data-name="Match point" tabindex="-1"><img src="https://images.unsplash.com/photo-1783201033980-0d65e9149ba2?w=600&amp;q=80&amp;auto=format&amp;fit=crop" alt="A crowd watches a tennis match in the sun" style="object-position:50% 65%" draggable="false"></button>
+        </div>
+      </div>
+    </div>
+    <div class="cr-foot">
+      <div><p class="cr-say">A picture agency for ordinary days that turn out not to be.</p><button class="cr-go" type="button" data-primary>See the whole roll</button></div>
+      <div class="cr-now"><p role="status"><b data-name>Pink on pink</b><span data-count>1 of 12</span></p>
+        <div class="cr-turn"><button type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><button type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div></div>
+    </div>
+    <p class="cr-by">Sample agency. Photos on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a> by <a href="https://unsplash.com/@sashamatveeva?utm_source=component_library&amp;utm_medium=referral">Sasha Matveeva</a>, <a href="https://unsplash.com/@lawrnsky?utm_source=component_library&amp;utm_medium=referral">Lawrence Chismorie</a>, <a href="https://unsplash.com/@celinecao?utm_source=component_library&amp;utm_medium=referral">Céline Cao</a>, <a href="https://unsplash.com/@hiddenbubbles?utm_source=component_library&amp;utm_medium=referral">Cat Guffin</a>, <a href="https://unsplash.com/@p_kuzovkova?utm_source=component_library&amp;utm_medium=referral">Polina Kuzovkova</a>, <a href="https://unsplash.com/@rex_filmer?utm_source=component_library&amp;utm_medium=referral">Zhen Yao</a>, <a href="https://unsplash.com/@anniespratt?utm_source=component_library&amp;utm_medium=referral">Annie Spratt</a>, <a href="https://unsplash.com/@damiano_baschiera?utm_source=component_library&amp;utm_medium=referral">Damiano Baschiera</a> and <a href="https://unsplash.com/@bgoodpic?utm_source=component_library&amp;utm_medium=referral">Barney Goodman</a>.</p>
+  </section>
+</main>
+<script>
+(() => {
+  const root = document.querySelector('.cr');
+  const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
+  root.dataset.js = '';
+
+  const stage = $('.cr-stage'), ring = $('.cr-ring'), photos = $$('.cr-photo'), name = $('.cr-now [data-name]'), count = $('[data-count]');
+  const still = matchMedia('(prefers-reduced-motion: reduce)'), N = photos.length, STEP = 360 / N, up = photos.map(() => 0);
+  let turn = still.matches ? 0 : -150, speed = 0, goal = 0, open = -1, front = 0, drag = null, moved = false, raf = 0, last = 0;
+  $('[data-primary]').addEventListener('click', (e) => { e.currentTarget.textContent = 'Roll is a sample'; });
+
+  function draw() {
+    ring.style.setProperty('--turn', `${turn.toFixed(2)}deg`);
+    photos.forEach((p, i) => { const near = Math.cos(((turn + i * STEP) * Math.PI) / 180); p.style.setProperty('--lit', (0.56 + 0.44 * Math.max(0, (near + 0.75) / 1.75)).toFixed(3)); p.style.setProperty('--up', up[i].toFixed(3)); });
+    const n = ((Math.round(-turn / STEP) % N) + N) % N;
+    if (n !== front || !draw.ran) { front = n; photos.forEach((p, i) => { p.tabIndex = i === n ? 0 : -1; }); }
+  }
+  function say() { name.textContent = photos[front].dataset.name; count.textContent = `${front + 1} of ${N}`; }
+  function frame(now) {
+    raf = 0; const dt = Math.min(0.04, (now - last) / 1000); last = now; let busy = !!drag;
+    if (!drag) {
+      if (goal === null) { turn += speed * dt; speed *= Math.exp(-dt * 1.5); busy = true; if (Math.abs(speed) < 34) goal = Math.round((turn + speed * 0.4) / STEP) * STEP; }
+      else { const d = goal - turn; speed += (d * 34 - speed * 10.5) * dt; turn += speed * dt; if (Math.abs(d) < 0.02 && Math.abs(speed) < 0.2) { turn = goal; speed = 0; } else busy = true; }
+    }
+    for (let i = 0; i < N; i++) { const d = (i === open ? 1 : 0) - up[i]; if (Math.abs(d) < 0.002) up[i] += d; else { up[i] += d * (1 - Math.exp(-dt * 7)); busy = true; } }
+    const was = front; draw(); if (front !== was) say();
+    if (busy) raf = requestAnimationFrame(frame);
+  }
+  function wake() {
+    if (still.matches) { if (goal !== null) turn = goal; speed = 0; photos.forEach((_, i) => { up[i] = i === open ? 1 : 0; }); draw(); say(); return; }
+    if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); }
+  }
+  // Turn the shorter way round until photo n is in front
+  function go(n, lift) { const to = -n * STEP; goal = to + Math.round((turn - to) / 360) * 360; open = lift ? n : -1; wake(); }
+  const step = (d) => { const at = Math.round(-(goal ?? turn) / STEP); go((((at + d) % N) + N) % N, false); };
+  $$('.cr-turn button').forEach((b, i) => b.addEventListener('click', () => step(i ? 1 : -1)));
+  photos.forEach((p, i) => p.addEventListener('click', () => { if (!moved) go(i, open !== i); }));
+  ring.addEventListener('keydown', (e) => {
+    const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); step(d); const at = ((Math.round(-goal / STEP) % N) + N) % N; photos[at].tabIndex = 0; photos[at].focus({ preventScroll: true }); }
+    if (e.key === 'Escape' && open >= 0) { open = -1; wake(); }
+  });
+  stage.addEventListener('pointerdown', (e) => { if (e.button) return; drag = { x: e.clientX, x0: e.clientX, t: e.timeStamp }; moved = false; speed = 0; });
+  addEventListener('pointermove', (e) => {
+    if (!drag) return; const dx = e.clientX - drag.x, dt = Math.max(8, e.timeStamp - drag.t) / 1000;
+    if (!moved && Math.abs(e.clientX - drag.x0) < 6) return;
+    moved = true; open = -1; const by = (dx / stage.clientWidth) * 150; turn += by; speed = speed * 0.6 + (by / dt) * 0.4; drag.x = e.clientX; drag.t = e.timeStamp;
+    if (still.matches) draw(); else wake();
+  });
+  for (const t of ['pointerup', 'pointercancel']) addEventListener(t, (e) => { if (!drag) return; const held = e.timeStamp - drag.t > 90; drag = null; if (!moved) return; if (held) speed = 0; speed = Math.max(-520, Math.min(520, speed)); goal = still.matches ? Math.round(turn / STEP) * STEP : null; wake(); });
+  stage.addEventListener('dragstart', (e) => e.preventDefault());
+  draw(); draw.ran = true; wake();
+
+  // Photos that drop on a shaky connection get two more tries.
+  const again = (img) => {
+    const n = Number(img.dataset.tries || 0);
+    if (n > 1) return;
+    img.dataset.tries = n + 1;
+    setTimeout(() => { img.src = img.src; }, 600 * (n + 1));
+  };
+  root.addEventListener('error', (e) => { if (e.target.tagName === 'IMG') again(e.target); }, true);
+  root.querySelectorAll('img').forEach((img) => { if (img.complete && !img.naturalWidth && img.src) again(img); });
+})();
+</script>
+</body>
+</html>

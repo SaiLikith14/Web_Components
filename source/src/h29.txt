@@ -1,0 +1,140 @@
+=== meta
+{ dir: 'hero-sections/29-contact-ring', p: 'cr', title: 'Contact Ring', brand: 'Second Look', style: 'Photos in orbit around a word', diff: 'advanced', genre: 'editorial',
+  summary: 'Twelve photos circle the headline like a planet ring, passing behind it and in front. Spin them, then pick one.',
+  interaction: 'Drag to spin the ring, flick it for speed, and click a photo to bring it forward.',
+  fonts: ['Special Gothic Expanded One', 'Special Gothic:wght@500;700'],
+  sig: 'photos that really pass behind the headline and come round in front of it',
+  crit: 'P5 H5 E5 S5 R4 V5 · weakest: H, the front photos must stay clear of the letters, so the ring is tilted',
+  doc: {
+    what: 'Build a hero for Second Look, a fictional picture agency. The headline sits in the middle of the screen, and twelve photos orbit around it on a tilted ring. The depth is real: photos at the back are hidden by the letters, and photos at the front pass before them.',
+    comp: 'The headline is centred, a little above the middle. The ring around it is wider than the headline, higher at the back and lower at the front. The sentence and button sit bottom left, and the name of the front photo with two arrows bottom right. On phones the ring is narrower and the headline breaks in two.',
+    art: 'Darkroom red, one flat colour from edge to edge, and very pale type. All other colour comes from the photos, so they must be bright and different: pink, sea blue, orange, green. Special Gothic Expanded One for the headline, Special Gothic for the rest.',
+    inter: 'Dragging turns the ring, and a flick keeps it turning until it slows down and stops at a photo. A click on any photo brings it round and lifts it up to the viewer. A second click, Escape or an arrow puts it back. The name and number of the front photo change as the ring turns.',
+    acc: 'Every photo is a button with a real description. Left and right arrow keys turn the ring by one photo. The page only draws while the ring moves. With reduced motion the ring jumps to the next photo without turning. Without scripting the ring stands still.',
+    content: 'Headline: "Look twice." Sentence: "A picture agency for ordinary days that turn out not to be." Button: "See the whole roll". Twelve photos with short names. Credit every photographer. Say that it is a sample agency.',
+    accept: ['Photos at the back are covered by the letters.', 'Photos at the front cover nothing that must be read.', 'A flick slows down naturally and stops with one photo in front.', 'The chosen photo comes forward in full colour.', 'Nothing runs once the ring stands still.', 'The headline, sentence and button are visible at 1280 by 800.'] } }
+=== css
+:root {
+  --cr-room: oklch(42% 0.165 26);
+  --cr-paper: oklch(96% 0.018 60);
+  --cr-focus: var(--cr-paper);
+  --cr-wide: "Special Gothic Expanded One", "Arial Black", Verdana, sans-serif;
+  --cr-font: "Special Gothic", "Helvetica Neue", Arial, sans-serif;
+}
+
+.cr { position: relative; container-type: inline-size; display: flex; flex-direction: column; height: 100svh; min-height: 660px; padding: 20px max(32px, calc((100vi - 1760px) / 2)) 24px; background: var(--cr-room); color: var(--cr-paper); font-size: 1.0625rem; overflow: clip; }
+.cr-top { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center; font-weight: 700; }
+.cr-brand { font: 400 1.25rem/1.4 var(--cr-wide); letter-spacing: -0.03em; }
+.cr-top a { padding-block: 8px; color: inherit; text-underline-offset: 5px; }
+.cr-top a:hover { text-decoration-thickness: 3px; }
+.cr-stage { --r: min(43cqi, 74svh); --w: min(12.8cqi, 22svh); --tilt: 16deg; --lift: 27svh; --near: 26svh; flex: 1; position: relative; display: grid; place-items: center; perspective: 1900px; perspective-origin: 50% 20%; touch-action: pan-y; cursor: grab; }
+.cr-stage:active { cursor: grabbing; }
+.cr-space { display: grid; place-items: center; transform-style: preserve-3d; translate: 0 -8.5svh; }
+.cr-space > * { grid-area: 1 / 1; }
+.cr-word { font: 400 min(13.6cqi, 27svh)/0.92 var(--cr-wide); letter-spacing: -0.055em; text-align: center; white-space: nowrap; pointer-events: none; }
+.cr-ring { position: relative; width: 0; height: 0; transform-style: preserve-3d; transform: rotateX(calc(var(--tilt) * -1)) rotateY(var(--turn, 0deg)); }
+.cr-photo { position: absolute; left: calc(var(--w) / -2); top: calc(var(--w) * -0.66); width: var(--w); height: calc(var(--w) * 1.32); padding: 0; border: 0; background: none; cursor: pointer; overflow: hidden; transform: rotateY(calc(var(--i) * 30deg)) translateZ(calc(var(--r) + var(--up, 0) * var(--near))) translateY(calc(var(--up, 0) * var(--lift) * -1)) rotateX(calc(var(--up, 0) * var(--tilt))) scale(calc(1 + var(--up, 0) * 0.5)); }
+.cr-photo img { display: block; width: 100%; height: 100%; object-fit: cover; scale: 1.08; filter: brightness(var(--lit, 1)); user-select: none; }
+.cr-photo:focus-visible { outline: 4px solid var(--cr-paper); outline-offset: 4px; }
+.cr-foot { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; pointer-events: none; }
+.cr-foot > * { pointer-events: auto; }
+.cr-say { max-width: 17em; margin-bottom: 16px; font-size: 1.25rem; font-weight: 500; line-height: 1.25; }
+.cr-go { min-height: 56px; padding: 0 28px; border: 2px solid var(--cr-paper); background: var(--cr-paper); color: var(--cr-room); font: 700 1.0625rem/1 var(--cr-font); cursor: pointer; }
+.cr-go:hover { background: transparent; color: var(--cr-paper); }
+.cr-go:active, .cr-turn button:active { translate: 0 1px; }
+.cr-now { display: grid; justify-items: end; gap: 12px; text-align: right; }
+.cr-now b { display: block; font-size: 1.25rem; }
+.cr-turn { display: flex; gap: 8px; }
+.cr-turn button { display: grid; place-items: center; width: 56px; height: 56px; padding: 0; border: 2px solid var(--cr-paper); background: transparent; color: var(--cr-paper); cursor: pointer; }
+.cr-turn button:hover { background: var(--cr-paper); color: var(--cr-room); }
+.cr-turn svg { width: 24px; fill: none; stroke: currentColor; stroke-width: 2.5; }
+.cr:not([data-js]) .cr-turn { display: none; }
+.cr-by { position: relative; z-index: 2; margin-top: 12px; font-size: 0.8125rem; line-height: 1.4; }
+.cr-by a { color: inherit; white-space: nowrap; }
+
+@media (max-width: 767px), (max-width: 1023px) and (orientation: portrait) {
+  .cr { height: auto; min-height: 100svh; padding: 12px 20px 16px; }
+  .cr-stage { --r: min(62cqi, 34svh); --w: min(26cqi, 14svh); --tilt: 31deg; --lift: 13svh; --near: 8svh; flex: none; height: 62svh; perspective: max(1100px, 290cqi); }
+  .cr-space { translate: 0 -5svh; }
+  .cr-word { font-size: min(18cqi, 13svh); }
+  .cr-word span { display: block; }
+  .cr-foot { align-items: stretch; flex-direction: column; gap: 16px; }
+  .cr-now { grid-row: 1; order: -1; display: flex; justify-content: space-between; align-items: center; text-align: left; }
+  .cr-go { width: 100%; }
+  .cr-say { font-size: 1.125rem; margin-bottom: 12px; }
+}
+=== html
+<section class="cr" aria-labelledby="cr-word">
+  <div class="cr-top"><p class="cr-brand">Second Look</p><a href="#">For photographers</a></div>
+  <div class="cr-stage">
+    <div class="cr-space">
+      <h1 class="cr-word" id="cr-word"><span>Look</span> <span>twice.</span></h1>
+      <div class="cr-ring" role="group" aria-label="Twelve photos">
+        <button class="cr-photo" type="button" style="--i:0" data-name="Pink on pink">{{img:h29-ring:0:600:draggable="false"}}</button>
+        <button class="cr-photo" type="button" style="--i:1" data-name="Towel number nine" tabindex="-1">{{img:h29-ring:1:600:draggable="false"}}</button>
+        <button class="cr-photo" type="button" style="--i:2" data-name="Fruit, going downhill" tabindex="-1">{{img:h29-ring:2:600:draggable="false"}}</button>
+        <button class="cr-photo" type="button" style="--i:3" data-name="Four apples" tabindex="-1">{{img:h29-ring:3:600:draggable="false"}}</button>
+        <button class="cr-photo" type="button" style="--i:4" data-name="Slow afternoon" tabindex="-1">{{img:h29-ring:4:600:draggable="false"}}</button>
+        <button class="cr-photo" type="button" style="--i:5" data-name="Low tide" tabindex="-1">{{img:h29-ring:5:600:draggable="false"}}</button>
+        <button class="cr-photo" type="button" style="--i:6" data-name="Still pink" tabindex="-1">{{img:h29-ring:6:600:draggable="false"}}</button>
+        <button class="cr-photo" type="button" style="--i:7" data-name="Six in the evening" tabindex="-1">{{img:h29-ring:7:600:draggable="false"}}</button>
+        <button class="cr-photo" type="button" style="--i:8" data-name="It still runs" tabindex="-1">{{img:h29-ring:8:600:draggable="false"}}</button>
+        <button class="cr-photo" type="button" style="--i:9" data-name="Pick a door" tabindex="-1">{{img:h29-ring:9:600:draggable="false"}}</button>
+        <button class="cr-photo" type="button" style="--i:10" data-name="Three dots" tabindex="-1">{{img:h29-ring:10:600:draggable="false"}}</button>
+        <button class="cr-photo" type="button" style="--i:11" data-name="Match point" tabindex="-1">{{img:h29-ring:11:600:draggable="false"}}</button>
+      </div>
+    </div>
+  </div>
+  <div class="cr-foot">
+    <div><p class="cr-say">A picture agency for ordinary days that turn out not to be.</p><button class="cr-go" type="button" data-primary>See the whole roll</button></div>
+    <div class="cr-now"><p role="status"><b data-name>Pink on pink</b><span data-count>1 of 12</span></p>
+      <div class="cr-turn"><button type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><button type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div></div>
+  </div>
+  <p class="cr-by">Sample agency. {{credit:h29-ring}}</p>
+</section>
+=== js
+const stage = $('.cr-stage'), ring = $('.cr-ring'), photos = $$('.cr-photo'), name = $('.cr-now [data-name]'), count = $('[data-count]');
+const still = matchMedia('(prefers-reduced-motion: reduce)'), N = photos.length, STEP = 360 / N, up = photos.map(() => 0);
+let turn = still.matches ? 0 : -150, speed = 0, goal = 0, open = -1, front = 0, drag = null, moved = false, raf = 0, last = 0;
+$('[data-primary]').addEventListener('click', (e) => { e.currentTarget.textContent = 'Roll is a sample'; });
+
+function draw() {
+  ring.style.setProperty('--turn', `${turn.toFixed(2)}deg`);
+  photos.forEach((p, i) => { const near = Math.cos(((turn + i * STEP) * Math.PI) / 180); p.style.setProperty('--lit', (0.56 + 0.44 * Math.max(0, (near + 0.75) / 1.75)).toFixed(3)); p.style.setProperty('--up', up[i].toFixed(3)); });
+  const n = ((Math.round(-turn / STEP) % N) + N) % N;
+  if (n !== front || !draw.ran) { front = n; photos.forEach((p, i) => { p.tabIndex = i === n ? 0 : -1; }); }
+}
+function say() { name.textContent = photos[front].dataset.name; count.textContent = `${front + 1} of ${N}`; }
+function frame(now) {
+  raf = 0; const dt = Math.min(0.04, (now - last) / 1000); last = now; let busy = !!drag;
+  if (!drag) {
+    if (goal === null) { turn += speed * dt; speed *= Math.exp(-dt * 1.5); busy = true; if (Math.abs(speed) < 34) goal = Math.round((turn + speed * 0.4) / STEP) * STEP; }
+    else { const d = goal - turn; speed += (d * 34 - speed * 10.5) * dt; turn += speed * dt; if (Math.abs(d) < 0.02 && Math.abs(speed) < 0.2) { turn = goal; speed = 0; } else busy = true; }
+  }
+  for (let i = 0; i < N; i++) { const d = (i === open ? 1 : 0) - up[i]; if (Math.abs(d) < 0.002) up[i] += d; else { up[i] += d * (1 - Math.exp(-dt * 7)); busy = true; } }
+  const was = front; draw(); if (front !== was) say();
+  if (busy) raf = requestAnimationFrame(frame);
+}
+function wake() {
+  if (still.matches) { if (goal !== null) turn = goal; speed = 0; photos.forEach((_, i) => { up[i] = i === open ? 1 : 0; }); draw(); say(); return; }
+  if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); }
+}
+// Turn the shorter way round until photo n is in front
+function go(n, lift) { const to = -n * STEP; goal = to + Math.round((turn - to) / 360) * 360; open = lift ? n : -1; wake(); }
+const step = (d) => { const at = Math.round(-(goal ?? turn) / STEP); go((((at + d) % N) + N) % N, false); };
+$$('.cr-turn button').forEach((b, i) => b.addEventListener('click', () => step(i ? 1 : -1)));
+photos.forEach((p, i) => p.addEventListener('click', () => { if (!moved) go(i, open !== i); }));
+ring.addEventListener('keydown', (e) => {
+  const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); step(d); const at = ((Math.round(-goal / STEP) % N) + N) % N; photos[at].tabIndex = 0; photos[at].focus({ preventScroll: true }); }
+  if (e.key === 'Escape' && open >= 0) { open = -1; wake(); }
+});
+stage.addEventListener('pointerdown', (e) => { if (e.button) return; drag = { x: e.clientX, x0: e.clientX, t: e.timeStamp }; moved = false; speed = 0; });
+addEventListener('pointermove', (e) => {
+  if (!drag) return; const dx = e.clientX - drag.x, dt = Math.max(8, e.timeStamp - drag.t) / 1000;
+  if (!moved && Math.abs(e.clientX - drag.x0) < 6) return;
+  moved = true; open = -1; const by = (dx / stage.clientWidth) * 150; turn += by; speed = speed * 0.6 + (by / dt) * 0.4; drag.x = e.clientX; drag.t = e.timeStamp;
+  if (still.matches) draw(); else wake();
+});
+for (const t of ['pointerup', 'pointercancel']) addEventListener(t, (e) => { if (!drag) return; const held = e.timeStamp - drag.t > 90; drag = null; if (!moved) return; if (held) speed = 0; speed = Math.max(-520, Math.min(520, speed)); goal = still.matches ? Math.round(turn / STEP) * STEP : null; wake(); });
+stage.addEventListener('dragstart', (e) => e.preventDefault());
+draw(); draw.ran = true; wake();

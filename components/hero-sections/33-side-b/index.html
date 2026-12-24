@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Side B hero for Slow Motion Records</title>
+<meta name="description" content="A huge record turns beside the headline. Grab it and scratch: with the sound on, the music follows your hand.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sansita:wght@800;900&amp;family=Kanit:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+/* Hallmark · hero · custom · component scope · signature: a record that plays forwards, backwards and at the speed of your hand */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: P, a turntable is a known picture, so its light and its sound have to be exact */
+:root {
+  --sb-page: oklch(83% 0.105 62);
+  --sb-ink: oklch(25% 0.045 40);
+  --sb-vinyl: oklch(18% 0.008 40);
+  --sb-label: oklch(59% 0.2 31);
+  --sb-cream: oklch(95% 0.035 80);
+  --sb-focus: var(--sb-ink);
+  --sb-fat: Sansita, "Cooper Black", "Arial Black", Georgia, serif;
+  --sb-font: Kanit, "Segoe UI", Arial, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body { background: var(--sb-bg); color: var(--sb-ink); font-family: var(--sb-font); -webkit-font-smoothing: antialiased; }
+
+.sb { box-sizing: border-box; min-height: 100svh; background: var(--sb-bg); color: var(--sb-ink); font-family: var(--sb-font); font-size: 1.0625rem; line-height: 1.45; }
+.sb *, .sb *::before, .sb *::after { box-sizing: border-box; }
+.sb :where(h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote, fieldset, legend, pre) { margin: 0; padding: 0; border: 0; min-width: 0; }
+.sb :where(h1, h2, h3) { text-wrap: balance; }
+.sb :where(p, li) { text-wrap: pretty; }
+.sb [hidden] { display: none; }
+.sb :focus-visible { outline: 3px solid var(--sb-focus); outline-offset: 3px; }
+
+.sb { position: relative; container-type: inline-size; display: flex; flex-direction: column; height: 100svh; min-height: 680px; padding: 20px max(32px, calc((100vi - 1760px) / 2)) 24px; background: var(--sb-page); color: var(--sb-ink); font-size: 1.0625rem; overflow: clip; }
+.sb-disc { --d: max(118svh, 62cqi); position: absolute; right: max(-16cqi, -34svh); top: 50%; width: var(--d); height: var(--d); translate: 0 -46%; border-radius: 50%; background: radial-gradient(circle, var(--sb-page) 1%, var(--sb-label) 1.1% 17%, var(--sb-vinyl) 17.2%); touch-action: pan-y; cursor: grab; }
+.sb-disc:active { cursor: grabbing; }
+.sb-disc canvas { display: block; width: 100%; height: 100%; border-radius: 50%; }
+.sb > :not(.sb-disc) { position: relative; pointer-events: none; }
+.sb :is(a, button) { pointer-events: auto; }
+.sb-brand { font: 800 1.5rem/1.4 var(--sb-fat); }
+.sb-word { margin-block: auto 20px; font: 900 min(13.2cqi, 22svh)/0.84 var(--sb-fat); letter-spacing: -0.035em; }
+.sb-word span { display: block; }
+.sb-say { max-width: 18em; margin-bottom: 20px; font-size: 1.25rem; line-height: 1.35; }
+.sb button { min-height: 48px; padding: 0 20px; border: 2px solid var(--sb-ink); border-radius: 24px; background: transparent; color: var(--sb-ink); font: 600 1.0625rem/1 var(--sb-font); cursor: pointer; }
+.sb button:hover, .sb button[aria-pressed="true"] { background: var(--sb-ink); color: var(--sb-cream); }
+.sb button:active { translate: 0 1px; }
+.sb .sb-go { min-height: 60px; padding: 0 32px; border-radius: 30px; border-color: var(--sb-label); background: var(--sb-ink); border-color: var(--sb-ink); color: var(--sb-cream); font-size: 1.1875rem; }
+.sb .sb-go:hover { background: transparent; color: var(--sb-ink); }
+.sb-player { display: flex; gap: 8px; margin-top: auto; }
+.sb:not([data-js]) .sb-player { display: none; }
+.sb-note { margin-top: 12px; font-size: 1rem; }
+
+@media (max-width: 767px), (max-width: 1023px) and (orientation: portrait) {
+  .sb { height: auto; min-height: max(100svh, 780px); padding: 12px 20px 20px; }
+  .sb-disc { --d: max(128cqi, 70svh); right: auto; left: 50%; top: auto; bottom: 0; translate: -50% calc(100% - 36svh); }
+  .sb-word { margin-block: 20px 16px; font-size: min(24cqi, 13svh); }
+  .sb-say { font-size: 1.125rem; margin-bottom: 16px; }
+  .sb .sb-go { width: 100%; }
+  .sb-player { flex-wrap: wrap; margin-top: 12px; }
+  .sb button { padding: 0 12px; }
+  .sb-note { margin-top: 8px; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="sb" aria-labelledby="sb-word">
+    <div class="sb-disc"><canvas aria-hidden="true"></canvas></div>
+    <p class="sb-brand">Slow Motion Records</p>
+    <h1 class="sb-word" id="sb-word" aria-label="Play side B first."><span>Play</span><span>side B</span><span>first.</span></h1>
+    <div><p class="sb-say">Second hand records, cleaned, tested and played at least once by us.</p>
+    <button class="sb-go" type="button" data-primary>Dig the crates</button></div>
+    <div class="sb-player" role="group" aria-label="Record player">
+      <button type="button" data-power>Stop</button>
+      <button type="button" data-rpm="33.3" aria-pressed="true">33</button>
+      <button type="button" data-rpm="45" aria-pressed="false">45</button>
+      <button type="button" data-sound aria-pressed="false">Sound</button>
+    </div>
+    <p class="sb-note" role="status">Sample shop.</p>
+  </section>
+</main>
+<script>
+(() => {
+  const root = document.querySelector('.sb');
+  const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
+  root.dataset.js = '';
+
+  const disc = $('.sb-disc'), canvas = $('canvas'), power = $('[data-power]'), sound = $('[data-sound]'), speeds = $$('[data-rpm]'), note = $('.sb-note');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  $('[data-primary]').addEventListener('click', () => { note.textContent = 'This is a demo, so the crates are empty.'; });
+
+  const DISC = `#version 300 es
+  precision highp float;
+  in vec2 uv; out vec4 o; uniform sampler2D uLabel; uniform float uTurn, uDot; uniform vec3 uVinyl, uPage;
+  float hash(float n) { return fract(sin(n * 91.7) * 43758.5453); }
+  float wave(float x) { float i = floor(x), f = fract(x); return mix(hash(i), hash(i + 1.0), f * f * (3.0 - 2.0 * f)); }
+  void main() {
+    vec2 p = uv * 2.0 - 1.0; float r = length(p), edge = 1.0 - smoothstep(1.0 - 1.6 * uDot, 1.0, r); if (edge <= 0.0) { o = vec4(0.0); return; }
+    float c = cos(uTurn), s = sin(uTurn); vec2 q = mat2(c, -s, s, c) * p;
+    if (r < 0.345) {
+      vec3 l = texture(uLabel, q / 0.69 + 0.5).rgb; l *= 0.93 + 0.10 * p.y + 0.05 * p.x; l *= 1.0 - 0.25 * smoothstep(0.004, 0.0, abs(r - 0.10)) ; float hole = smoothstep(0.016 + uDot, 0.016, r); l = mix(l, uPage, hole); l = mix(l, uVinyl * 0.9, smoothstep(0.345 - 1.5 * uDot, 0.345, r)); o = vec4(l, 1.0); return;
+    }
+    float turnAt = atan(q.y, q.x), look = atan(p.y, p.x);
+    // Songs are separated by smooth bands; loud parts of the music make rougher grooves
+    float song = 0.0; for (int i = 0; i < 5; i++) song = max(song, smoothstep(0.0055, 0.003, abs(r - (0.955 - float(i) * 0.118 - 0.02 * hash(float(i) + 3.0)))));
+    song = max(song, max(smoothstep(0.962, 0.968, r), smoothstep(0.385, 0.379, r)));
+    float loud = wave(r * 70.0) * 0.6 + wave(r * 210.0) * 0.4, wobble = 0.0035 * sin(turnAt + 1.0);
+    float groove = 0.5 + 0.5 * sin((r + wobble) * 1500.0 + turnAt), fine = wave((r + wobble) * 900.0);
+    float rough = mix(0.35 + 0.65 * loud, 0.0, song);
+    // Light on circles is seen as two long beams that point at the lamp
+    float beam = 0.0, a1 = cos(look - 0.92), a2 = cos(look - 2.55); float w1 = mix(90.0, 13.0, rough), w2 = mix(140.0, 26.0, rough);
+    beam += pow(abs(a1), w1) * 0.62 + pow(abs(a2), w2) * 0.34; beam *= 0.55 + 0.45 * fine * (0.6 + 0.4 * groove);
+    float spark = pow(wave(r * 520.0 + 3.0 * sin(turnAt * 3.0)), 6.0) * pow(abs(a1), 30.0) * 0.35;
+    vec3 col = uVinyl * (0.75 + 0.35 * groove * (1.0 - song)); col += vec3(1.0, 0.93, 0.84) * (beam * (1.0 - 0.35 * song) + spark);
+    float glide = pow(abs(cos(look - 0.92)), 6.0); col += vec3(0.10, 0.06, 0.05) * glide;
+    col *= 1.0 - 0.3 * smoothstep(0.965, 1.0, r); col += 0.22 * smoothstep(0.988, 0.994, r) * smoothstep(1.0, 0.995, r) * (0.5 + 0.5 * p.y - 0.4 * p.x);
+    o = vec4(col * edge, edge);
+  }`;
+
+  let angle = 0.4, speed = 0, rpm = 33.3, on = !still.matches, held = null, raf = 0, last = 0, seen = true, paint = () => {};
+  const motor = () => (on ? (rpm / 60) * Math.PI * 2 : 0);
+
+  // The music: eight beats, worked out sample by sample, so there is no file to load
+  const deck = { ctx: null, bufs: null, src: null, gain: null, dir: 1, at: 0, since: 0 };
+  function tune(ctx) {
+    const rate = ctx.sampleRate, beat = 60 / 92, n = Math.round(rate * beat * 8), d = new Float32Array(n), TAU = Math.PI * 2; let low = 0, hiss = 0;
+    const bass = [45, 0, 45, 48, 0, 50, 48, 43, 41, 0, 41, 45, 0, 43, 40, 43], keys = [[57, 60, 64, 67], [57, 60, 64, 67], [53, 57, 60, 64], [55, 59, 62, 65]], hz = (m) => 440 * 2 ** ((m - 69) / 12);
+    for (let i = 0; i < n; i++) {
+      const t = i / rate, b = t / beat, step = Math.floor(b * 2), inBeat = (b % 1) * beat, inStep = ((b * 2) % 1) * beat * 0.5, two = b % 2, r = Math.random() * 2 - 1; let v = 0;
+      const kick = [0, 1.5, 4, 5.5, 6.25].reduce((m, k) => (b >= k ? (b - k) * beat : m), 9); v += Math.sin(TAU * (46 * kick + 9 * (1 - Math.exp(-kick * 28)))) * Math.exp(-kick * 7) * 0.8;
+      if (two >= 1) { const s = (two - 1) * beat; v += (r * 0.5 + Math.sin(TAU * 185 * s) * 0.5) * Math.exp(-s * 17) * 0.42; }
+      hiss = r - hiss * 0.2; v += (r - hiss) * Math.exp(-inStep * (step % 2 ? 60 : 110)) * 0.35;
+      const m = bass[step % 16]; if (m) { const w = TAU * hz(m - 12) * inStep; v += (Math.sin(w) + 0.3 * Math.sin(w * 2)) * Math.exp(-inStep * 3.2) * Math.min(1, inStep * 200) * 0.42; }
+      const c = keys[Math.floor(b / 2) % 4], s = ((b + 0.5) % 2) * beat; let k = 0; for (const x of c) k += Math.sin(TAU * hz(x) * t + 1.4 * Math.sin(TAU * hz(x) * 2 * t) * Math.exp(-s * 5)); v += k * 0.055 * Math.exp(-s * 1.9) * Math.min(1, s * 80);
+      low += (v - low) * 0.55; d[i] = Math.tanh(low * 1.15) * 0.7 + (Math.random() > 0.9997 ? r * 0.22 : 0) + r * 0.004;
+    }
+    return [d, Float32Array.from(d).reverse()].map((x) => { const buf = ctx.createBuffer(1, n, rate); buf.copyToChannel(x, 0); return buf; });
+  }
+  function needle() { // keep the music at the speed of the record
+    if (!deck.ctx) return; const now = deck.ctx.currentTime, rate = speed / ((33.3 / 60) * Math.PI * 2), dir = rate < 0 ? -1 : 1, len = deck.bufs[0].duration;
+    deck.at = (deck.at + (deck.rate || 0) * (now - deck.since)) % len; if (deck.at < 0) deck.at += len; deck.since = now; deck.rate = rate;
+    if (!deck.src || dir !== deck.dir) { deck.src?.stop(); deck.src = deck.ctx.createBufferSource(); deck.src.buffer = deck.bufs[dir > 0 ? 0 : 1]; deck.src.loop = true; deck.src.connect(deck.gain); deck.src.start(0, dir > 0 ? deck.at : len - deck.at); deck.dir = dir; }
+    deck.src.playbackRate.setTargetAtTime(Math.min(6, Math.abs(rate)), now, 0.012); deck.gain.gain.setTargetAtTime(Math.abs(rate) < 0.03 ? 0 : 0.6, now, 0.015);
+  }
+  function frame(now) {
+    raf = 0; const dt = Math.min(0.05, (now - last) / 1000) || 0.016; last = now;
+    if (held) { speed += (held.sum / dt - speed) * 0.5; angle += held.sum; held.sum = 0; } else { speed += (motor() - speed) * (1 - Math.exp(-dt * (on ? 5.5 : 1.6))); if (!on && Math.abs(speed) < 0.02) speed = 0; angle += speed * dt; }
+    angle %= Math.PI * 200; paint(); needle();
+    if (seen && (held || on || speed)) raf = requestAnimationFrame(frame); else if (deck.ctx) deck.gain.gain.setTargetAtTime(0, deck.ctx.currentTime, 0.02);
+  }
+  const wake = () => { if (!raf && seen) { last = performance.now() - 16; raf = requestAnimationFrame(frame); } };
+  const around = (e) => { const b = disc.getBoundingClientRect(); return Math.atan2(e.clientY - b.top - b.height / 2, e.clientX - b.left - b.width / 2); };
+  disc.addEventListener('pointerdown', (e) => { held = { a: around(e), sum: 0 }; disc.setPointerCapture(e.pointerId); wake(); });
+  disc.addEventListener('pointermove', (e) => { if (!held) return; const a = around(e); let d = a - held.a; if (d > Math.PI) d -= Math.PI * 2; if (d < -Math.PI) d += Math.PI * 2; held.a = a; held.sum += d; wake(); });
+  for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) disc.addEventListener(t, () => { held = null; wake(); });
+  const label = () => { power.textContent = on ? 'Stop' : 'Start'; };
+  power.addEventListener('click', () => { on = !on; label(); wake(); });
+  speeds.forEach((b) => b.addEventListener('click', () => { rpm = Number(b.dataset.rpm); speeds.forEach((x) => x.setAttribute('aria-pressed', x === b)); on = true; label(); wake(); }));
+  sound.addEventListener('click', () => {
+    const play = sound.getAttribute('aria-pressed') !== 'true'; sound.setAttribute('aria-pressed', play);
+    if (play) { const ctx = new AudioContext(); Object.assign(deck, { ctx, bufs: tune(ctx), gain: ctx.createGain(), src: null, at: 0, since: ctx.currentTime, rate: 0 }); deck.gain.connect(ctx.destination); on = true; label(); wake(); note.textContent = 'Sound is on. Now drag the record.'; }
+    else { deck.src?.stop(); deck.ctx.close(); deck.ctx = null; note.textContent = 'Sound is off.'; }
+  });
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) wake(); }).observe(root);
+
+  function start() {
+    const gl = canvas.getContext('webgl2', { alpha: true, antialias: false, premultipliedAlpha: true });
+    if (!gl) return;
+    const prog = gl.createProgram();
+    for (const [type, src] of [[gl.VERTEX_SHADER, '#version 300 es\nout vec2 uv;\nvoid main() { uv = vec2(gl_VertexID % 2, gl_VertexID / 2) * 2.0; gl_Position = vec4(uv * 2.0 - 1.0, 0.0, 1.0); }'], [gl.FRAGMENT_SHADER, DISC]]) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); gl.attachShader(prog, s); }
+    gl.linkProgram(prog); if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+    gl.useProgram(prog);
+    const u = (k) => gl.getUniformLocation(prog, k), cs = getComputedStyle(root), dot = new OffscreenCanvas(1, 1).getContext('2d', { willReadFrequently: true });
+    for (const [k, t] of [['uVinyl', '--sb-vinyl'], ['uPage', '--sb-page']]) { dot.fillStyle = cs.getPropertyValue(t); dot.fillRect(0, 0, 1, 1); gl.uniform3fv(u(k), [...dot.getImageData(0, 0, 1, 1).data].slice(0, 3).map((v) => v / 255)); }
+    const S = 1024, pen = new OffscreenCanvas(S, S).getContext('2d'), ink = cs.getPropertyValue('--sb-cream'), fat = cs.getPropertyValue('--sb-fat'), font = cs.getPropertyValue('--sb-font');
+    pen.fillStyle = cs.getPropertyValue('--sb-label'); pen.fillRect(0, 0, S, S); pen.fillStyle = pen.strokeStyle = ink; pen.lineWidth = 5; pen.beginPath(); pen.arc(S / 2, S / 2, S * 0.462, 0, 7); pen.stroke();
+    pen.textAlign = 'center'; pen.font = `900 190px ${fat}`; pen.fillText('Side B', S / 2, S * 0.36); pen.font = `800 62px ${fat}`; pen.fillText('Slow Motion', S / 2, S * 0.7); pen.font = `400 38px ${font}`; pen.fillText('Play me first. 33 or 45, up to you.', S / 2, S * 0.775);
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, pen.canvas); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    paint = () => { gl.uniform1f(u('uTurn'), -angle); gl.drawArrays(gl.TRIANGLES, 0, 3); };
+    const size = () => { const w = Math.round(disc.clientWidth * Math.min(devicePixelRatio || 1, 2)); canvas.width = canvas.height = Math.min(2400, w); gl.viewport(0, 0, canvas.width, canvas.height); gl.uniform1f(u('uDot'), 2 / canvas.width); paint(); };
+    new ResizeObserver(size).observe(disc); size(); root.dataset.live = '';
+    canvas.addEventListener('webglcontextlost', () => { canvas.style.display = 'none'; });
+  }
+  label();
+  document.fonts.load('900 100px Sansita', 'Side B').catch(() => {}).then(() => document.fonts.ready).then(() => { try { start(); } catch (e) { console.warn(e.message); } if (on) wake(); });
+})();
+</script>
+</body>
+</html>

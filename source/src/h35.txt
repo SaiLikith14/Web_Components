@@ -1,0 +1,183 @@
+=== meta
+{ dir: 'hero-sections/35-raked-sand', p: 'rs', title: 'Raked Sand', brand: 'Long Exhale', style: 'A sand garden you can rake', diff: 'advanced', genre: 'soft',
+  summary: 'The headline is pressed into raked sand in low sun. Drag the rake to draw lines, then smooth it again.',
+  interaction: 'Drag across the sand to rake it, and press the button to make it smooth again.',
+  fonts: ['Rubik Mono One', 'Alegreya Sans:wght@500;700'],
+  sig: 'sand that keeps every line you draw in it',
+  crit: 'P5 H5 E5 S5 R4 V5 · weakest: H, raking over the letters rubs them out, so one button brings them back',
+  doc: {
+    what: 'Build a hero for Long Exhale, a fictional weekend retreat. The whole screen is a dry sand garden seen from above in low evening sun. The headline is pressed into the sand, three smooth stones lie beside it, and raked lines flow around them. The visitor holds the rake.',
+    comp: 'The sand fills the screen. The headline lies left of the middle in two lines. The stones sit on the right, one large and two small, with rings raked around them. A solid strip of dark wood runs along the bottom and carries the sentence, the reset and the button. On phones the stones sit under the headline.',
+    art: 'Everything is one warm sand colour, shaped only by light and shadow from the left. The stones are dark grey and slightly rough. The strip is dark brown with pale text. The type is plain and wide so it can be read in shadow.',
+    inter: 'Dragging pulls a wooden rake with seven teeth through the sand. It leaves real grooves with ridges, crosses older lines and wipes them out, and flows over the letters too. "Smooth the sand" brings the first pattern back in one slow wave from left to right.',
+    acc: 'The headline is a real h1 and the canvas is hidden from screen readers. Nothing moves by itself. The reset is a button. With reduced motion the sand is smooth again at once. Without WebGL the headline is dark brown on plain sand.',
+    content: 'Headline: "Slow it right down." Sentence: "Two quiet days, no signal, and somebody else does the cooking." Button: "Pick a weekend". Say that it is a sample retreat.',
+    accept: ['The light comes from the left everywhere, on the lines, letters and stones.', 'New grooves cut through old ones.', 'The stones cannot be raked away.', 'Nothing is drawn while nobody rakes.', 'The headline, sentence and button are visible at 1280 by 800.'] } }
+=== css
+:root {
+  --rs-sand: oklch(82% 0.062 72);
+  --rs-shade: oklch(48% 0.075 48);
+  --rs-stone: oklch(42% 0.018 60);
+  --rs-wood: oklch(27% 0.04 50);
+  --rs-pale: oklch(95% 0.025 80);
+  --rs-focus: var(--rs-pale);
+  --rs-wide: "Rubik Mono One", "Arial Black", Verdana, sans-serif;
+  --rs-font: "Alegreya Sans", "Gill Sans", Candara, sans-serif;
+}
+
+.rs { position: relative; display: flex; flex-direction: column; height: 100svh; min-height: 640px; background: var(--rs-wood); color: var(--rs-pale); font-size: 1.1875rem; overflow: clip; }
+.rs-bed { position: relative; container-type: size; flex: 1; min-height: 0; background: var(--rs-sand); }
+.rs canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: crosshair; }
+.rs-word { position: absolute; left: max(32px, calc((100vi - 1760px) / 2)); top: 50%; translate: 0 -46%; color: var(--rs-shade); font: 400 min(11.2cqw, 23cqh)/1.02 var(--rs-wide); letter-spacing: -0.075em; white-space: nowrap; pointer-events: none; }
+.rs-word span { display: block; }
+.rs-word i { font-style: normal; }
+.rs[data-live] .rs-word { opacity: 0; }
+.rs-brand { position: absolute; left: max(32px, calc((100vi - 1760px) / 2)); top: 0; padding: 20px 20px 12px; background: var(--rs-wood); font-size: 1.375rem; font-weight: 700; line-height: 1.2; }
+.rs-strip { display: flex; align-items: center; gap: 28px; padding: 20px max(32px, calc((100vi - 1760px) / 2)); }
+.rs-say { max-width: 24em; font-size: 1.375rem; font-weight: 500; line-height: 1.25; }
+.rs-note { font-size: 1rem; }
+.rs button { min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: 700 1.125rem/1 var(--rs-font); text-decoration: underline; text-underline-offset: 5px; cursor: pointer; }
+.rs button:hover { text-decoration-thickness: 3px; }
+.rs .rs-go { min-height: 60px; padding: 0 32px; border: 2px solid var(--rs-sand); border-radius: 6px; background: var(--rs-sand); color: var(--rs-wood); font-size: 1.25rem; text-decoration: none; }
+.rs .rs-go:hover { background: transparent; color: var(--rs-pale); }
+.rs .rs-go:active { translate: 0 1px; }
+.rs-lead { margin-right: auto; }
+.rs:not([data-live]) [data-smooth] { display: none; }
+
+@media (max-width: 767px), (max-width: 1023px) and (orientation: portrait) {
+  .rs { height: auto; min-height: 100svh; }
+  .rs-bed { flex: 1 0 62svh; }
+  .rs-word { left: 20px; top: 12%; translate: none; font-size: min(17.6cqw, 13cqh); }
+  .rs-word i { display: block; }
+  .rs-brand { left: 20px; padding: 12px 16px; }
+  .rs-strip { flex-wrap: wrap; gap: 12px 24px; padding: 20px; }
+  .rs-say { font-size: 1.25rem; }
+  .rs .rs-go { width: 100%; }
+  .rs [data-smooth] { order: 3; }
+}
+=== html
+<section class="rs" aria-labelledby="rs-word">
+  <div class="rs-bed">
+    <h1 class="rs-word" id="rs-word" aria-label="Slow it right down."><span><i>Slow</i> <i>it</i></span><span><i>right</i></span><span>down.</span></h1>
+    <canvas aria-hidden="true"></canvas>
+    <p class="rs-brand">Long Exhale</p>
+  </div>
+  <div class="rs-strip">
+    <div class="rs-lead"><p class="rs-say">Two quiet days, no signal, and somebody else does the cooking.</p><p class="rs-note" role="status">Sample retreat.</p></div>
+    <button type="button" data-smooth>Smooth the sand</button>
+    <button class="rs-go" type="button" data-primary>Pick a weekend</button>
+  </div>
+</section>
+=== js
+const bed = $('.rs-bed'), canvas = $('canvas'), word = $('.rs-word'), note = $('.rs-note');
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+$('[data-primary]').addEventListener('click', () => { note.textContent = 'Phone off, please. This is a demo, so nothing is sent.'; });
+
+const HEAD = `#version 300 es
+precision highp float;
+in vec2 uv; out vec4 o; uniform vec2 uSize; uniform vec4 uStone[3]; uniform float uUnit;
+float hash(vec2 p) { vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+float soft(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y); }
+// Distance to stone n, which is a slightly bent oval
+float stone(vec2 p, int n) { vec4 s = uStone[n]; vec2 q = p - s.xy; float a = 0.4 + float(n) * 1.1; q = mat2(cos(a), -sin(a), sin(a), cos(a)) * q; q.y *= 1.32; float r = length(q), t = atan(q.y, q.x); return r - s.z * (1.0 + 0.055 * sin(t * 2.0 + float(n) * 2.0) + 0.035 * sin(t * 3.0 + 1.0)); }
+float comb(float x) { float t = fract(x) * 2.0 - 1.0; return 0.42 - 0.95 * exp(-t * t * 7.0) + 0.30 * exp(-pow(abs(t) - 0.62, 2.0) * 26.0); }
+`;
+// The first pattern: long lines, rings around the stones, and the letters pressed flat
+const FIRST = HEAD + `uniform sampler2D uText;
+void main() {
+  vec2 p = vec2(uv.x, 1.0 - uv.y) * uSize; float near = 1e9, ring = 0.0;
+  for (int i = 0; i < 3; i++) { float d = stone(p, i); if (d < near) { near = d; ring = d; } }
+  float wide = uUnit * 0.92, sway = sin(p.x / uUnit * 0.055 + 1.0) * 1.3 + sin(p.x / uUnit * 0.021 + p.y / uUnit * 0.02) * 2.2 + 0.10 * soft(p / uUnit * 0.6);
+  float h = comb(p.y / wide + sway), rings = uUnit * 4.6; float inside = smoothstep(rings, rings - uUnit * 0.12, ring); h = mix(h, comb(ring / wide + 0.1 * soft(p / uUnit * 0.5)), inside);
+  h += 0.55 * exp(-pow((ring - rings) / (uUnit * 0.20), 2.0));
+  float t = texture(uText, vec2(uv.x, uv.y)).a, wideT = 0.0; for (int i = 0; i < 12; i++) { float a = float(i) * 0.5236; wideT += texture(uText, uv + vec2(cos(a), sin(a)) * uUnit * 0.34 / uSize).a; } wideT /= 12.0;
+  h = mix(h, 0.95, smoothstep(0.0, 0.55, wideT) * (1.0 - t) * 0.75); h = mix(h, -2.6 + 0.22 * soft(p / uUnit * 1.4), smoothstep(0.25, 0.75, t));
+  o = vec4(h, t, 0.0, 1.0);
+}`;
+// One pull of the rake: seven teeth, from the last point to this one
+const RAKE = HEAD + `uniform sampler2D uSand, uFresh; uniform vec4 uPull; uniform float uSweep;
+void main() {
+  vec2 now = texture(uSand, uv).rg, p = vec2(uv.x, 1.0 - uv.y) * uSize;
+  if (uSweep > -1.0) { float k = smoothstep(uSweep + 0.03, uSweep - 0.03, uv.x + 0.02 * sin(uv.y * 9.0)); o = vec4(mix(now, texture(uFresh, uv).rg, k), 0.0, 1.0); return; }
+  vec2 a = uPull.xy, ab = uPull.zw - a; float len = max(length(ab), 0.001); vec2 dir = ab / len, q = p - a; float along = dot(q, dir), side = dot(q, vec2(-dir.y, dir.x)), half1 = uUnit * 3.5 * 0.92;
+  float t = clamp(along, 0.0, len), gap = abs(along - t); float on = smoothstep(half1 + uUnit * 0.10, half1 - uUnit * 0.05, abs(side)) * step(gap, uUnit * 0.22);
+  float h = comb(side / (uUnit * 0.92) + 0.5) + 0.05 * (soft(p / uUnit * 3.0) - 0.5); h += 0.7 * exp(-pow((abs(side) - half1) / (uUnit * 0.14), 2.0));
+  o = vec4(mix(now.r, h, on), now.g * (1.0 - on), 0.0, 1.0);
+}`;
+const LOOK = HEAD + `uniform sampler2D uSand; uniform vec3 uColour, uShade, uRock; uniform vec4 uHand; uniform float uDot;
+float land(vec2 p) { return texture(uSand, vec2(p.x, uSize.y - p.y) / uSize).r; }
+float rock(vec2 p, out int n) { float best = 0.0; n = -1; for (int i = 0; i < 3; i++) { float d = stone(p, i); if (d < 0.0) { float t = clamp(-d / uStone[i].z, 0.0, 1.0); float h = sqrt(1.0 - pow(1.0 - t, 2.4)) * uStone[i].z * 0.62; if (h > best) { best = h; n = i; } } } return best; }
+void main() {
+  vec2 p = vec2(uv.x, 1.0 - uv.y) * uSize; vec3 sun = normalize(vec3(-0.80, -0.38, 0.46)); int n, m; float e = uUnit * 0.055, up = rock(p, n), tall = uUnit * 0.20;
+  if (n >= 0) {
+    float bump = 0.0; vec2 g = vec2(rock(p + vec2(2.0 * uDot, 0), m) - rock(p - vec2(2.0 * uDot, 0), m), rock(p + vec2(0, 2.0 * uDot), m) - rock(p - vec2(0, 2.0 * uDot), m)) / (4.0 * uDot);
+    vec2 k = p / uUnit; g += 0.20 * vec2(soft(k * 3.1) - soft(k * 3.1 + vec2(0.4, 0)), soft(k * 3.1) - soft(k * 3.1 + vec2(0, 0.4))) + 0.22 * (vec2(soft(k * 9.0), soft(k * 9.0 + 7.0)) - 0.5);
+    vec3 q = normalize(vec3(-g, 1.0)); float l = max(dot(q, sun), 0.0); vec3 c = uRock * (0.32 + 1.25 * l) * (0.82 + 0.36 * soft(k * 1.6)) * (0.93 + 0.14 * hash(floor(p / uDot)));
+    c += uColour * 0.13 * max(-q.x * -0.4 + 0.3 - q.z * 0.3, 0.0); o = vec4(c, 1.0); return;
+  }
+  vec2 g = vec2(land(p + vec2(e, 0)) - land(p - vec2(e, 0)), land(p + vec2(0, e)) - land(p - vec2(0, e))) * tall / (2.0 * e);
+  vec2 grain = vec2(hash(floor(p / uDot)), hash(floor(p / uDot) + 91.0)) - 0.5; g += grain * 0.34;
+  vec3 q = normalize(vec3(-g, 1.0)); float l = max(dot(q, sun), 0.0), me = land(p) * tall, dark = 0.0, big = 0.0;
+  for (int i = 1; i <= 14; i++) { float d = float(i) * uUnit * 0.085; vec2 at = p + sun.xy / length(sun.xy) * d; dark = max(dark, smoothstep(0.0, uUnit * 0.10, land(at) * tall - me - d * 0.52)); }
+  for (int i = 1; i <= 24; i++) { float d = float(i) * uStone[0].z * 0.075; int w; float h = rock(p + sun.xy / length(sun.xy) * d, w); big = max(big, smoothstep(0.0, uUnit * 0.5, h - d * 0.52)); }
+  float shut = max(dark * 0.85, big); vec3 lit = uColour * (0.46 + 1.12 * l), c = mix(lit, uShade * (0.86 + 0.25 * q.z), shut * 0.80);
+  c *= 0.93 + 0.14 * hash(floor(p / uDot) + 5.0); c *= 0.95 + 0.09 * soft(p / uUnit * 0.13); c = mix(c, uShade * 0.92, 0.56 * texture(uSand, uv).g);
+  if (uHand.w > 0.0) { // the head of the rake, seen from above
+    vec2 f = uHand.xy, d = vec2(cos(uHand.z), sin(uHand.z)), r = p - f; float a = dot(r, d), s = dot(r, vec2(-d.y, d.x)); float bar = max(abs(a + uUnit * 0.2) - uUnit * 0.24, abs(s) - uUnit * 3.5), pole = max(abs(s) - uUnit * 0.15, max(-(a - uUnit * 0.2), a - uUnit * 60.0));
+    vec2 r2 = r + vec2(-0.55, -0.26) * uUnit; float a2 = dot(r2, d), s2 = dot(r2, vec2(-d.y, d.x)); float sh = min(max(abs(a2 + uUnit * 0.2) - uUnit * 0.24, abs(s2) - uUnit * 3.5), max(abs(s2) - uUnit * 0.15, -(a2 - uUnit * 0.2)));
+    c = mix(c, uShade * 0.8, 0.6 * smoothstep(uUnit * 0.14, -uUnit * 0.05, sh) * uHand.w); float w = min(bar, pole); vec3 wood = mix(uShade, uRock, 0.55) * 0.95 * (0.8 + 0.4 * soft(vec2(a * 0.02, s * 0.35)) + 0.25 * smoothstep(0.0, -uUnit * 0.12, w)); c = mix(c, wood, smoothstep(uDot, -uDot, w) * uHand.w);
+  }
+  o = vec4(c, 1.0);
+}`;
+
+function start() {
+  const gl = canvas.getContext('webgl2', { alpha: false, antialias: false });
+  if (!gl || !(gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float'))) return;
+  const make = (code) => {
+    const prog = gl.createProgram();
+    for (const [type, src] of [[gl.VERTEX_SHADER, '#version 300 es\nout vec2 uv;\nvoid main() { uv = vec2(gl_VertexID % 2, gl_VertexID / 2) * 2.0; gl_Position = vec4(uv * 2.0 - 1.0, 0.0, 1.0); }'], [gl.FRAGMENT_SHADER, code]]) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); gl.attachShader(prog, s); }
+    gl.linkProgram(prog); if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+    const seen = {}; return { prog, at: (k) => (seen[k] ??= gl.getUniformLocation(prog, k)) };
+  };
+  const first = make(FIRST), rake = make(RAKE), look = make(LOOK), text = gl.createTexture(), pen = document.createElement('canvas').getContext('2d'), dot = new OffscreenCanvas(1, 1).getContext('2d', { willReadFrequently: true });
+  const setup = (t) => { gl.bindTexture(gl.TEXTURE_2D, t); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); };
+  gl.useProgram(look.prog); for (const [k, t] of [['uColour', '--rs-sand'], ['uShade', '--rs-shade'], ['uRock', '--rs-stone']]) { dot.fillStyle = getComputedStyle(root).getPropertyValue(t); dot.fillRect(0, 0, 1, 1); gl.uniform3fv(look.at(k), [...dot.getImageData(0, 0, 1, 1).data].slice(0, 3).map((v) => v / 255)); }
+  let W = 0, H = 0, k = 1, unit = 14, stones = [], maps = [], turn = 0, sweep = 9, raf = 0, last = 0, hand = null, pulls = [], show = 0, lean = 0.6;
+  const common = (p) => { gl.useProgram(p.prog); gl.uniform2f(p.at('uSize'), W * k, H * k); gl.uniform1f(p.at('uUnit'), unit * k); gl.uniform4fv(p.at('uStone'), stones.flatMap(([x, y, r]) => [x * k, y * k, r * k, 0])); };
+  const into = (m) => { gl.bindFramebuffer(gl.FRAMEBUFFER, m.f); gl.viewport(0, 0, canvas.width, canvas.height); };
+  function size() {
+    W = bed.clientWidth; H = bed.clientHeight; k = Math.min(devicePixelRatio || 1, 1.5); canvas.width = Math.round(W * k); canvas.height = Math.round(H * k); const slim = W < 760; unit = slim ? 9 : Math.max(12, Math.min(18, W / 95));
+    stones = slim ? [[W * 0.70, H * 0.76, unit * 5.6], [W * 0.22, H * 0.86, unit * 2.9], [W * 0.34, H * 0.70, unit * 1.7]] : [[W * 0.80, H * 0.44, unit * 6.6], [W * 0.64, H * 0.76, unit * 3.2], [W * 0.93, H * 0.80, unit * 2.2]];
+    const cs = getComputedStyle(word), box = bed.getBoundingClientRect(), r = document.createRange(), walk = document.createTreeWalker(word, NodeFilter.SHOW_TEXT);
+    pen.canvas.width = canvas.width; pen.canvas.height = canvas.height; pen.setTransform(k, 0, 0, k, 0, 0); pen.font = `400 ${cs.fontSize} ${cs.fontFamily}`; pen.letterSpacing = cs.letterSpacing;
+    while (walk.nextNode()) { const t = walk.currentNode.textContent.trim(); if (!t) continue; r.selectNodeContents(walk.currentNode); const b = r.getBoundingClientRect(), m = pen.measureText(t); pen.fillText(t, b.left - box.left, b.top - box.top + (b.height - m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2 + m.fontBoundingBoxAscent); }
+    setup(text); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, pen.canvas); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+    maps.forEach((m) => { gl.deleteTexture(m.t); gl.deleteFramebuffer(m.f); });
+    maps = [0, 1, 2].map(() => { const t = gl.createTexture(), f = gl.createFramebuffer(); setup(t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, canvas.width, canvas.height, 0, gl.RGBA, gl.HALF_FLOAT, null); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0); return { t, f }; });
+    for (const m of [maps[2], maps[turn]]) { common(first); into(m); gl.bindTexture(gl.TEXTURE_2D, text); gl.drawArrays(gl.TRIANGLES, 0, 3); }
+    draw();
+  }
+  function pass(pull, at) {
+    common(rake); into(maps[1 - turn]); gl.uniform1i(rake.at('uFresh'), 1); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, maps[2].t); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, maps[turn].t);
+    gl.uniform4fv(rake.at('uPull'), pull.map((v) => v * k)); gl.uniform1f(rake.at('uSweep'), at); gl.drawArrays(gl.TRIANGLES, 0, 3); turn = 1 - turn;
+  }
+  function draw() { common(look); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, canvas.width, canvas.height); gl.bindTexture(gl.TEXTURE_2D, maps[turn].t); gl.uniform1f(look.at('uDot'), k); gl.uniform4f(look.at('uHand'), (hand?.x ?? 0) * k, (hand?.y ?? 0) * k, lean, show); gl.drawArrays(gl.TRIANGLES, 0, 3); }
+  function frame(now) {
+    raf = 0; const dt = Math.min(0.04, (now - last) / 1000); last = now; for (const p of pulls.splice(0, 12)) pass(p, -2);
+    if (sweep < 1.1) { sweep += dt * 0.85; pass([0, 0, 0, 0], sweep); }
+    draw(); if (pulls.length || sweep < 1.1) raf = requestAnimationFrame(frame);
+  }
+  const wake = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } };
+  const spot = (e) => { const b = canvas.getBoundingClientRect(); return { x: e.clientX - b.left, y: e.clientY - b.top }; };
+  function rakeTo(p) {
+    if (hand) { const d = Math.hypot(p.x - hand.x, p.y - hand.y); if (d < 4) return; let a = Math.atan2(p.y - hand.y, p.x - hand.x), turnBy = a - lean; while (turnBy > Math.PI) turnBy -= Math.PI * 2; while (turnBy < -Math.PI) turnBy += Math.PI * 2; lean += turnBy * Math.min(1, d / 22); pulls.push([hand.x, hand.y, p.x, p.y]); }
+    hand = p; show = 1; wake();
+  }
+  canvas.addEventListener('pointerdown', (e) => { hand = spot(e); show = 1; if (e.pointerType === 'mouse') canvas.setPointerCapture(e.pointerId); wake(); });
+  canvas.addEventListener('pointermove', (e) => { if (hand) for (const x of e.getCoalescedEvents?.() ?? [e]) rakeTo(spot(x)); });
+  for (const t of ['pointerup', 'pointercancel']) canvas.addEventListener(t, () => { hand = null; show = 0; wake(); });
+  $('[data-smooth]').addEventListener('click', () => { if (still.matches) { pass([0, 0, 0, 0], 2); draw(); } else { sweep = -0.05; wake(); } note.textContent = 'Smooth again. Take your time.'; });
+  canvas.addEventListener('webglcontextlost', () => { delete root.dataset.live; });
+  document.fonts.load('400 100px "Rubik Mono One"', 'Slow it right down.').catch(() => {}).then(() => document.fonts.ready).then(() => { root.dataset.live = ''; size(); new ResizeObserver(() => { if (bed.clientWidth !== W || bed.clientHeight !== H) size(); }).observe(bed); });
+}
+try { start(); } catch (e) { console.warn(e.message); }

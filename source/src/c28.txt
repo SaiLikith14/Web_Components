@@ -1,0 +1,127 @@
+=== meta
+{ dir: 'cards/28-tilt-card', p: 'ln', title: 'Tilt and They Dance', brand: 'Studio Barefoot', style: 'A ribbed picture that changes', diff: 'advanced', genre: 'editorial',
+  summary: 'Eight dancers inside one ribbed card, like the old wobble pictures. Tilt it and one pose turns into the next.',
+  interaction: 'Move the pointer over the card to wobble it, drag to tilt it further, or use the arrows.',
+  fonts: ['Abril Fatface', 'Assistant:wght@500;700'],
+  sig: 'a print with real ribs, where each rib shows another photo at another angle',
+  crit: 'P5 H5 E5 S5 R5 V5 · weakest: S, one card and few words, so the print has to carry everything',
+  live: 'Next dancer · both arrows always lead to another dancer, so nothing is ever switched off',
+  doc: {
+    what: 'Build a carousel for Studio Barefoot, a fictional dance school. All eight photos are in one ribbed plastic card, like the wobble pictures that came with sweets. Tilting the card changes the picture.',
+    comp: 'One large upright card stands in the middle, almost as high as the screen. The headline is at the top left in very large letters. The name of the dance, the count and the arrows are at the lower right, across from it. On phones the headline is on top, then the card, then the text.',
+    art: 'One flat tomato red wall with nearly black type. The photos are full of movement and strong single colours. Abril Fatface, a poster face with thick and thin strokes, for the headline, Assistant for the rest.',
+    inter: 'Fine vertical ribs cover the photo. Each rib bends the light, so while the card tilts, the next photo appears in stripes from one side and both can be seen for a moment. The card turns in space as it is dragged. Moving the pointer over it makes it wobble enough to show the next pose at the edge.',
+    acc: 'The arrows are buttons and the name of the dance is announced. Only the photo on show is read out. Reduced motion changes the photo at once. Without WebGL the photos change without ribs. Without scripting they are a row that scrolls.',
+    content: 'Headline: "Tilt it and they dance." Eight photos with a dance and a day. Say that it is a sample school and credit every photographer.',
+    accept: ['The ribs are fine, even and have a small shine.', 'The change starts at one side and runs across the card.', 'At rest only one photo is visible.', 'The card turns in the direction of the drag.', 'Nothing is drawn while the card is still.'] } }
+=== css
+:root {
+  --ln-bg: oklch(66% 0.205 32);
+  --ln-ink: oklch(18% 0.04 25);
+  --ln-shade: oklch(30% 0.12 28 / 0.55);
+  --ln-focus: var(--ln-ink);
+  --ln-poster: "Abril Fatface", Didot, "Bodoni MT", serif;
+  --ln-font: Assistant, "Segoe UI", Arial, sans-serif;
+}
+
+.ln { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 40px; height: 100svh; min-height: 620px; padding: 4svh max(32px, calc((100vi - 1680px) / 2)); font-size: 1.125rem; font-weight: 500; overflow: clip; }
+.ln h2 { container-type: inline-size; }
+.ln h2 span { display: block; font: 400 min(27cqi, 19svh)/0.92 var(--ln-poster); letter-spacing: -0.025em; }
+.ln-stage { height: 92svh; min-height: 570px; aspect-ratio: 3 / 4; max-width: 50vi; perspective: 1400px; }
+.ln-card { position: relative; height: 100%; border-radius: 14px; box-shadow: 0 36px 50px -22px var(--ln-shade); touch-action: pan-y; cursor: grab; }
+.ln-card:active { cursor: grabbing; }
+.ln-card :is(img, canvas) { display: block; width: 100%; height: 100%; border-radius: inherit; object-fit: cover; user-select: none; }
+.ln[data-js] .ln-card img { position: absolute; inset: 0; visibility: hidden; }
+.ln[data-js] .ln-card img[data-on] { visibility: visible; }
+.ln-card canvas { position: absolute; inset: 0; }
+.ln:not([data-js]) .ln-card { display: flex; gap: 12px; overflow-x: auto; }
+.ln:not([data-js]) .ln-card img { flex: none; }
+.ln-side { align-self: end; }
+.ln-side b { display: block; font: 400 2.5rem/1.05 var(--ln-poster); }
+.ln-turn { display: flex; gap: 8px; margin-block: 20px 24px; }
+.ln-turn button { display: grid; place-items: center; width: 64px; height: 64px; padding: 0; border: 0; border-radius: 50%; background: var(--ln-ink); color: var(--ln-bg); cursor: pointer; }
+.ln-turn button:hover { background: transparent; box-shadow: inset 0 0 0 2px var(--ln-ink); color: var(--ln-ink); }
+.ln-turn button:active { translate: 0 1px; }
+.ln-turn svg { width: 28px; }
+.ln-by { font-size: 0.9375rem; line-height: 1.4; }
+.ln-by a { color: inherit; white-space: nowrap; }
+.ln:not([data-js]) .ln-turn { display: none; }
+
+@media (max-width: 767px), (max-width: 1023px) and (orientation: portrait) {
+  .ln { grid-template-columns: minmax(0, 1fr); gap: 16px; height: auto; min-height: 100svh; padding: 20px; }
+  .ln h2 span { display: inline; font-size: min(12.6cqi, 6rem); }
+  .ln-stage { justify-self: center; height: auto; min-height: 0; width: min(100%, 43svh); max-width: none; }
+  .ln-side { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px 16px; }
+  .ln-side b { font-size: 1.75rem; }
+  .ln-turn { margin: 0; }
+  .ln-turn button { width: 56px; height: 56px; }
+  .ln-by { grid-column: 1 / -1; }
+}
+=== html
+<section class="ln" aria-labelledby="ln-title">
+  <h2 id="ln-title"><span>Tilt it </span><span>and they </span><span>dance.</span></h2>
+  <div class="ln-stage"><div class="ln-card">
+    {{img:c28-dance:0:1100:data-name="Big skirt, Monday" crossorigin="anonymous" draggable="false"}}
+    {{img:c28-dance:1:1100:data-name="Tulle, Tuesday" crossorigin="anonymous" draggable="false"}}
+    {{img:c28-dance:2:1100:data-name="Blue robe, Wednesday" crossorigin="anonymous" loading="lazy" draggable="false"}}
+    {{img:c28-dance:3:1100:data-name="Long sleeves, Thursday" crossorigin="anonymous" loading="lazy" draggable="false"}}
+    {{img:c28-dance:4:1100:data-name="Leaps, Friday" crossorigin="anonymous" loading="lazy" draggable="false"}}
+    {{img:c28-dance:5:1100:data-name="Solo, Saturday" crossorigin="anonymous" loading="lazy" draggable="false"}}
+    {{img:c28-dance:6:1100:data-name="Outside, Sunday" crossorigin="anonymous" loading="lazy" draggable="false"}}
+    {{img:c28-dance:7:1100:data-name="Balance, every day" crossorigin="anonymous" loading="lazy" draggable="false"}}
+    <canvas aria-hidden="true"></canvas>
+  </div></div>
+  <div class="ln-side"><p role="status"><b data-dance>Big skirt, Monday</b><span data-count>1 of 8</span></p><div class="ln-turn"><button type="button" aria-label="Previous dancer">{{arrow:left}}</button><button type="button" aria-label="Next dancer">{{arrow:right}}</button></div><p class="ln-by">Sample school. {{credit:c28-dance}}</p></div>
+</section>
+=== js
+const card = $('.ln-card'), photos = $$('.ln-card img'), canvas = $('canvas'), still = matchMedia('(prefers-reduced-motion: reduce)');
+const N = photos.length, wrap = (i) => ((i % N) + N) % N; let shown = -1, step = null;
+function show(n) { n = wrap(n); if (n === shown) return; shown = n; photos.forEach((p, i) => p.toggleAttribute('data-on', i === n)); photos[wrap(n + 1)].loading = photos[wrap(n - 1)].loading = 'eager'; $('[data-dance]').textContent = photos[n].dataset.name; $('[data-count]').textContent = `${n + 1} of ${N}`; }
+show(0); $$('.ln-turn button').forEach((b, i) => b.addEventListener('click', () => { const d = i ? 1 : -1; if (step) step(d); else show(shown + d); }));
+
+const RIBS = `#version 300 es
+precision highp float;
+in vec2 uv; out vec4 o; uniform sampler2D uOne, uTwo; uniform vec4 uFitA, uFitB; uniform float uAt, uRibs, uTilt;
+vec3 pick(float side, vec2 q, float slip) { q.x = clamp(0.5 + (q.x - 0.5) * 0.93 + slip * 0.05, 0.0, 1.0); return side < 0.5 ? texture(uOne, q * uFitA.xy + uFitA.zw).rgb : texture(uTwo, q * uFitB.xy + uFitB.zw).rgb; }
+void main() {
+  vec2 p = vec2(uv.x, 1.0 - uv.y); float n = p.x * uRibs, rib = floor(n), f = fract(n) * 2.0 - 1.0, mid = (rib + 0.5) / uRibs;
+  // What a rib shows depends on the tilt, on its place on the card and on where the rib is hit
+  float see = uAt + (mid - 0.5) * 0.46 + f * 0.085, turn = smoothstep(0.43, 0.57, see); vec2 q = vec2(mix(p.x, mid, 0.55), p.y);
+  vec3 a = pick(0.0, q, see), b = pick(1.0, q, see - 1.0), c = mix(a, b, turn); float ghost = turn * (1.0 - turn) * 4.0; c += ghost * 0.10;
+  float curve = sqrt(max(0.0, 1.0 - f * f * 0.92)), busy = min(1.0, abs(uTilt) * 2.6); c *= mix(1.0, 0.80 + 0.26 * curve, 0.55 + 0.45 * busy);
+  float glint = pow(max(0.0, 1.0 - abs(f - clamp(uTilt * 1.5 + (mid - 0.5) * 0.9, -0.95, 0.95))), 7.0), sweep = exp(-pow((mid - 0.30 + p.y * 0.18 - uTilt * 1.6) * 3.4, 2.0)); c += glint * (0.05 + 0.34 * sweep * (0.35 + busy * 0.65));
+  o = vec4(c, 1.0);
+}`;
+function start() {
+  const gl = canvas.getContext('webgl2', { alpha: false, antialias: false });
+  if (!gl) { canvas.hidden = true; return; }
+  const prog = gl.createProgram();
+  for (const [type, src] of [[gl.VERTEX_SHADER, '#version 300 es\nout vec2 uv;\nvoid main() { uv = vec2(gl_VertexID % 2, gl_VertexID / 2) * 2.0; gl_Position = vec4(uv * 2.0 - 1.0, 0.0, 1.0); }'], [gl.FRAGMENT_SHADER, RIBS]]) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); gl.attachShader(prog, s); }
+  gl.linkProgram(prog); gl.useProgram(prog); const spot = {}, u = (k) => (spot[k] ??= gl.getUniformLocation(prog, k)), made = new Map(); gl.uniform1i(u('uTwo'), 1);
+  let W = 1, H = 1, at = 0, goal = 0, speed = 0, lean = 0, hover = 0, tilt = 0, drag = null, raf = 0, last = 0;
+  const loaded = (i) => { const im = photos[wrap(i)]; im.loading = 'eager'; return im.complete && im.naturalWidth > 0; };
+  function use(unit, i, fit) {
+    const im = photos[wrap(i)]; gl.activeTexture(gl.TEXTURE0 + unit);
+    if (!made.has(im)) { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); made.set(im, t); }
+    gl.bindTexture(gl.TEXTURE_2D, made.get(im)); const s = Math.max(W / im.naturalWidth, H / im.naturalHeight), fx = W / (im.naturalWidth * s), fy = H / (im.naturalHeight * s), [px, py] = getComputedStyle(im).objectPosition.split(' ').map((v) => parseFloat(v) / 100); gl.uniform4f(u(fit), fx, fy, (1 - fx) * px, (1 - fy) * py);
+  }
+  function draw() {
+    const p = at + lean * 0.34, one = Math.floor(p + 1e-5), ok = loaded(one) && loaded(one + 1); canvas.style.visibility = ok ? '' : 'hidden'; show(Math.round(at)); if (!ok) return;
+    use(0, one, 'uFitA'); use(1, one + 1, 'uFitB'); gl.uniform1f(u('uAt'), p - one); gl.uniform1f(u('uTilt'), tilt); gl.uniform1f(u('uRibs'), Math.round(W / 7)); gl.drawArrays(gl.TRIANGLES, 0, 3); card.style.transform = tilt ? `rotateY(${(tilt * -42).toFixed(2)}deg)` : '';
+  }
+  function frame(now) {
+    raf = 0; const dt = Math.min(0.034, (now - last) / 1000), was = at; last = now;
+    if (drag) at += (goal - at) * (1 - Math.exp(-dt * 18)); else { speed += ((goal - at) * 17 - speed * 6.4) * dt; at += speed * dt; }
+    lean += ((drag ? 0 : hover) - lean) * (1 - Math.exp(-dt * 7)); const want = Math.max(-0.6, Math.min(0.6, ((at - was) / dt) * 0.16 + lean * 0.30 + (drag ? (goal - drag.from) * 0.35 : 0))); tilt += (want - tilt) * (1 - Math.exp(-dt * 9));
+    const busy = !!drag || Math.abs(goal - at) > 0.0006 || Math.abs(speed) > 0.004 || Math.abs(lean - hover) > 0.002 || Math.abs(want - tilt) > 0.001; if (!busy) { at = goal; speed = 0; lean = hover; tilt = lean * 0.30; } draw(); if (busy) raf = requestAnimationFrame(frame);
+  }
+  const wake = () => { if (still.matches) { at = goal = Math.round(goal); speed = lean = tilt = 0; draw(); return; } if (!raf) { last = performance.now() - 16; raf = requestAnimationFrame(frame); } };
+  step = (d) => { goal = Math.round(goal) + d; wake(); };
+  card.addEventListener('pointerdown', (e) => { if (e.button) return; drag = { x: e.clientX, t: e.timeStamp, v: 0, from: at }; goal = at; card.setPointerCapture(e.pointerId); });
+  card.addEventListener('pointermove', (e) => { if (still.matches && !drag) return; const b = card.parentElement.getBoundingClientRect(); if (!drag) { if (e.pointerType === 'mouse') { hover = Math.max(-1, Math.min(1, ((e.clientX - b.left) / b.width) * 2 - 1)); wake(); } return; } const d = -(e.clientX - drag.x) / (b.width * 0.55), dt = Math.max(0.008, (e.timeStamp - drag.t) / 1000); goal += d; drag.v = drag.v * 0.6 + (d / dt) * 0.4; drag.x = e.clientX; drag.t = e.timeStamp; if (!still.matches) wake(); });
+  for (const t of ['pointerup', 'pointercancel']) card.addEventListener(t, (e) => { if (!drag) return; speed = e.timeStamp - drag.t > 90 ? 0 : Math.max(-5, Math.min(5, drag.v)); goal = Math.round(goal + speed * 0.28); drag = null; wake(); });
+  card.addEventListener('pointerleave', () => { hover = 0; wake(); }); card.addEventListener('dragstart', (e) => e.preventDefault());
+  function size() { const k = Math.min(devicePixelRatio || 1, 2); W = card.clientWidth; H = card.clientHeight; canvas.width = W * k; canvas.height = H * k; gl.viewport(0, 0, canvas.width, canvas.height); draw(); }
+  photos.forEach((p) => p.addEventListener('load', draw)); new ResizeObserver(size).observe(card); size(); canvas.addEventListener('webglcontextlost', () => { step = null; canvas.hidden = true; });
+}
+try { start(); } catch (e) { step = null; canvas.hidden = true; console.warn(e.message); }

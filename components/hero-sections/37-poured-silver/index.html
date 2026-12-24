@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poured Silver hero for Argent and Daughters</title>
+<meta name="description" content="The headline is poured in liquid silver. Drops cling to the letters, join them, and pull away with your pointer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oleo+Script:wght@700&amp;family=Questrial&amp;display=swap" rel="stylesheet">
+<style>
+/* Hallmark · hero · custom · component scope · signature: letters of liquid metal that join whatever touches them */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R4 V5 · weakest: R, thin letters would vanish in the reflections, so the script must be heavy */
+:root {
+  --ps-heat: oklch(68% 0.205 43);
+  --ps-deep: oklch(47% 0.155 38);
+  --ps-ink: oklch(21% 0.045 40);
+  --ps-white: oklch(98% 0.01 70);
+  --ps-focus: var(--ps-ink);
+  --ps-script: "Oleo Script", "Brush Script MT", "Segoe Script", cursive;
+  --ps-font: Questrial, "Century Gothic", Futura, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body { background: var(--ps-bg); color: var(--ps-ink); font-family: var(--ps-font); -webkit-font-smoothing: antialiased; }
+
+.ps { box-sizing: border-box; min-height: 100svh; background: var(--ps-bg); color: var(--ps-ink); font-family: var(--ps-font); font-size: 1.0625rem; line-height: 1.45; }
+.ps *, .ps *::before, .ps *::after { box-sizing: border-box; }
+.ps :where(h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote, fieldset, legend, pre) { margin: 0; padding: 0; border: 0; min-width: 0; }
+.ps :where(h1, h2, h3) { text-wrap: balance; }
+.ps :where(p, li) { text-wrap: pretty; }
+.ps [hidden] { display: none; }
+.ps :focus-visible { outline: 3px solid var(--ps-focus); outline-offset: 3px; }
+
+.ps { position: relative; container-type: inline-size; display: flex; flex-direction: column; height: 100svh; min-height: 640px; padding: 20px max(32px, calc((100vi - 1760px) / 2)) 28px; background: var(--ps-heat); color: var(--ps-ink); font: 400 1.125rem/1.35 var(--ps-font); overflow: clip; }
+.ps canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; }
+.ps > :not(canvas) { position: relative; }
+.ps-top { display: flex; justify-content: space-between; align-items: center; pointer-events: none; }
+.ps-top p { font: 700 1.625rem/1.3 var(--ps-script); }
+.ps-top a { padding-block: 8px; color: inherit; text-underline-offset: 5px; pointer-events: auto; }
+.ps-top a:hover { text-decoration-thickness: 3px; }
+.ps-word { flex: 1; display: grid; align-content: center; padding-bottom: 16px; color: var(--ps-white); font: 700 min(23cqi, 38svh)/0.84 var(--ps-script); text-align: center; white-space: nowrap; pointer-events: none; }
+.ps-word span { display: block; }
+.ps-word i { font-style: normal; }
+.ps[data-live] .ps-word { opacity: 0; }
+.ps-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; pointer-events: none; }
+.ps-foot button { pointer-events: auto; }
+.ps-say { max-width: 19em; font-size: 1.25rem; }
+.ps-foot button { min-height: 56px; padding: 0 28px; border: 2px solid var(--ps-ink); border-radius: 28px; background: transparent; color: var(--ps-ink); font: 400 1.1875rem/1 var(--ps-font); cursor: pointer; }
+.ps-foot button:hover { background: var(--ps-ink); color: var(--ps-white); }
+.ps-foot button:active { translate: 0 1px; }
+.ps-foot button[data-primary] { background: var(--ps-ink); color: var(--ps-white); }
+.ps-foot button[data-primary]:hover { background: transparent; color: var(--ps-ink); }
+.ps:not([data-live]) [data-melt] { display: none; }
+.ps-acts { display: flex; gap: 12px; }
+.ps-note { margin-top: 4px; font-size: 1rem; }
+
+@media (max-width: 767px), (max-width: 1023px) and (orientation: portrait) {
+  .ps { height: auto; min-height: 100svh; padding: 12px 20px 20px; }
+  .ps-top p { font-size: 1.375rem; }
+  .ps-word { padding-block: 24px; font-size: min(33cqi, 21svh); line-height: 0.88; }
+  .ps-word i { display: block; }
+  .ps-foot { display: grid; gap: 16px; }
+  .ps-acts { display: grid; }
+  .ps-acts [data-primary] { order: -1; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="ps" aria-labelledby="ps-word">
+    <canvas aria-hidden="true"></canvas>
+    <div class="ps-top"><p>Argent and Daughters</p><a href="#">Visit the foundry</a></div>
+    <h1 class="ps-word" id="ps-word" aria-label="Poured by hand."><span>Poured</span><span><i>by</i> <i>hand.</i></span></h1>
+    <div class="ps-foot">
+      <div><p class="ps-say">Rings and cups cast in our own small foundry since we could lift the ladle.</p><p class="ps-note" role="status">Sample shop.</p></div>
+      <div class="ps-acts"><button type="button" data-melt>Melt it</button><button type="button" data-primary>See the silver</button></div>
+    </div>
+  </section>
+</main>
+<script>
+(() => {
+  const root = document.querySelector('.ps');
+  const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
+  root.dataset.js = '';
+
+  const canvas = $('canvas'), word = $('.ps-word'), note = $('.ps-note');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  $('[data-primary]').addEventListener('click', () => { note.textContent = 'Still too hot to touch. This is a demo shop.'; });
+
+  const DROPS = 9;
+  const METAL = `#version 300 es
+  precision highp float;
+  in vec2 uv; out vec4 o; uniform sampler2D uShape; uniform vec2 uSize, uMouse; uniform vec3 uDrop[${DROPS}], uHeat, uDeep; uniform float uRound, uTime, uMelt, uStir, uDot;
+  float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+  float soft(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * f * (f * (f * 6.0 - 15.0) + 10.0); return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y); }
+  float join(float a, float b, float k) { float h = max(k - abs(a - b), 0.0) / k; return min(a, b) - h * h * h * k / 6.0; }
+  // Distance to the edge of the metal: letters, then drops, all melted together
+  float metal(vec2 p) {
+    float run = uMelt * (soft(vec2(p.x / uRound * 0.55, 3.0)) * 1.7 + 0.35 * soft(vec2(p.x / uRound * 1.7, 9.0))) * uRound * 2.4;
+    vec2 q = p - vec2(0.0, run * smoothstep(-0.2, 1.0, soft(p / uRound * 0.22 + 5.0))); q += uMelt * uRound * 0.35 * (vec2(soft(p / uRound * 0.5), soft(p / uRound * 0.5 + 20.0)) - 0.5);
+    float d = texture(uShape, q / uSize).r - uMelt * uRound * 0.16;
+    for (int i = 0; i < ${DROPS}; i++) d = join(d, length(p - uDrop[i].xy) - uDrop[i].z, uRound * 1.15);
+    return d;
+  }
+  float hill(vec2 p) {
+    float t = clamp(-metal(p) / uRound, 0.0, 1.0), h = sqrt(1.0 - (1.0 - t) * (1.0 - t)) * uRound; vec2 m = p - uMouse; float far = length(m) / uRound;
+    h += uStir * uRound * 0.075 * sin(far * 5.0 - uTime * 9.0) * exp(-far * 0.55) * smoothstep(0.0, 0.35, t);
+    return h + uRound * 0.05 * (soft(p / uRound * 0.8 + uTime * 0.12) - 0.5) * smoothstep(0.0, 0.5, t);
+  }
+  // The room that the silver reflects
+  vec3 room(vec3 r) {
+    float y = r.y, x = r.x; vec3 c = mix(vec3(0.62, 0.64, 0.68), vec3(0.93, 0.94, 0.96), smoothstep(0.0, 0.75, y));
+    c = mix(c, vec3(0.11, 0.10, 0.12), smoothstep(0.24, 0.04, abs(y + 0.03 + 0.10 * x)) * 0.92);
+    vec3 ground = mix(uDeep * 0.75, uHeat * 1.06, smoothstep(-0.12, -0.75, y)); c = mix(c, ground, smoothstep(-0.02, -0.20, y + 0.06 * sin(x * 3.0)));
+    c += vec3(1.1) * smoothstep(0.10, 0.03, abs(y - 0.55 - 0.16 * x)) * smoothstep(0.75, 0.3, abs(x + 0.15)); // a long lamp
+    c += vec3(0.9) * smoothstep(0.17, 0.08, length(vec2(x - 0.55, y - 0.28))); c = mix(c, vec3(0.30, 0.31, 0.35), smoothstep(0.72, 0.95, y) * 0.6);
+    return c;
+  }
+  void main() {
+    vec2 p = vec2(uv.x, 1.0 - uv.y) * uSize; float d = metal(p);
+    vec3 page = uHeat; float under = metal(p - vec2(-0.10, 0.34) * uRound); page = mix(page, uDeep, 0.62 * smoothstep(uRound * 0.55, -uRound * 0.5, under));
+    if (d > 1.5 * uDot) { o = vec4(page, 1.0); return; }
+    float e = max(1.2 * uDot, uRound * 0.035); vec2 g = vec2(hill(p + vec2(e, 0)) - hill(p - vec2(e, 0)), hill(p + vec2(0, e)) - hill(p - vec2(0, e))) / (2.0 * e);
+    vec3 n = normalize(vec3(-g.x, g.y, 0.92)), r = reflect(vec3(0.0, 0.0, -1.0), n); r.xy += (p / uSize - 0.5) * vec2(0.35, -0.16); r.y += 0.20;
+    vec3 c = room(r); float rim = 1.0 - n.z; c = mix(c, c * vec3(1.0, 0.90, 0.82), rim * 0.5); c *= 0.97 + 0.08 * n.y;
+    o = vec4(mix(c, page, smoothstep(-0.6 * uDot, 0.9 * uDot, d)), 1.0);
+  }`;
+
+  // Exact distance from every cell to the edge of the letters: first along each column, then along each row
+  function line(f, at, step, n, d, v, z) {
+    for (let q = 0; q < n; q++) d[q] = f[at + q * step];
+    let k = 0; v[0] = 0; z[0] = -1e20; z[1] = 1e20;
+    for (let q = 1; q < n; q++) { let s; do { const r = v[k]; s = (d[q] - d[r] + q * q - r * r) / (q - r) / 2; } while (s <= z[k] && --k > -1); k++; v[k] = q; z[k] = s; z[k + 1] = 1e20; }
+    for (let q = 0, i = 0; q < n; q++) { while (z[i + 1] < q) i++; const r = v[i]; f[at + q * step] = d[r] + (q - r) * (q - r); }
+  }
+  function spread(ink, w, h) {
+    const m = Math.max(w, h), d = new Float64Array(m), v = new Uint16Array(m), z = new Float64Array(m + 1), run = (f) => { for (let x = 0; x < w; x++) line(f, x, w, h, d, v, z); for (let y = 0; y < h; y++) line(f, y * w, 1, w, d, v, z); return f; };
+    const out = new Float64Array(w * h), inn = new Float64Array(w * h);
+    ink.forEach((a, i) => { const e = 0.5 - a; out[i] = a <= 0 ? 1e20 : Math.max(0, e) ** 2; inn[i] = a >= 1 ? 1e20 : Math.max(0, -e) ** 2; });
+    run(out); run(inn); let f = Float32Array.from(out, (o, i) => Math.sqrt(o) - Math.sqrt(inn[i]));
+    for (let n = 0; n < 9; n++) { const g = f.slice(); for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) { const i = y * w + x; g[i] = (f[i] * 4 + (f[i - 1] + f[i + 1] + f[i - w] + f[i + w]) * 2 + f[i - w - 1] + f[i - w + 1] + f[i + w - 1] + f[i + w + 1]) / 16; } f = g; } // rounds off the ridge in the middle of a stroke
+    return f;
+  }
+  function start() {
+    const gl = canvas.getContext('webgl2', { alpha: false, antialias: false });
+    if (!gl) return;
+    const prog = gl.createProgram();
+    for (const [type, src] of [[gl.VERTEX_SHADER, '#version 300 es\nout vec2 uv;\nvoid main() { uv = vec2(gl_VertexID % 2, gl_VertexID / 2) * 2.0; gl_Position = vec4(uv * 2.0 - 1.0, 0.0, 1.0); }'], [gl.FRAGMENT_SHADER, METAL]]) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); gl.attachShader(prog, s); }
+    gl.linkProgram(prog); if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+    gl.useProgram(prog); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+    for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+    const at = {}, u = (k) => (at[k] ??= gl.getUniformLocation(prog, k)), dot = new OffscreenCanvas(1, 1).getContext('2d', { willReadFrequently: true });
+    for (const [k, t] of [['uHeat', '--ps-heat'], ['uDeep', '--ps-deep']]) { dot.fillStyle = getComputedStyle(root).getPropertyValue(t); dot.fillRect(0, 0, 1, 1); gl.uniform3fv(u(k), [...dot.getImageData(0, 0, 1, 1).data].slice(0, 3).map((v) => v / 255)); }
+    let W = 0, H = 0, k = 1, round = 20, drops = [], mouse = null, time = 0, melt = 0, meltAt = -9, stir = 0, raf = 0, last = 0, seen = true;
+    function size() {
+      W = root.clientWidth; H = root.clientHeight; k = Math.min(devicePixelRatio || 1, 1.5); canvas.width = W * k; canvas.height = H * k; gl.viewport(0, 0, canvas.width, canvas.height);
+      const cs = getComputedStyle(word), px = parseFloat(cs.fontSize), box = root.getBoundingClientRect(), q = Math.min(0.75, 1100 / W), w = Math.round(W * q), h = Math.round(H * q), pen = new OffscreenCanvas(w, h).getContext('2d', { willReadFrequently: true });
+      pen.setTransform(w / W, 0, 0, h / H, 0, 0); pen.font = `700 ${cs.fontSize} ${cs.fontFamily}`; const r = document.createRange(), walk = document.createTreeWalker(word, NodeFilter.SHOW_TEXT); let low = 0, high = H;
+      while (walk.nextNode()) { const t = walk.currentNode.textContent.trim(); if (!t) continue; r.selectNodeContents(walk.currentNode); const b = r.getBoundingClientRect(), m = pen.measureText(t), y = b.top - box.top + (b.height - m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2 + m.fontBoundingBoxAscent; pen.fillText(t, b.left - box.left, y); low = Math.max(low, y); high = Math.min(high, y - px * 0.7); }
+      const d = pen.getImageData(0, 0, w, h).data, ink = new Float32Array(w * h); for (let i = 0; i < ink.length; i++) ink[i] = d[i * 4 + 3] / 255;
+      const f = spread(ink, w, h), tex = new Float32Array(w * h * 4); for (let i = 0; i < f.length; i++) tex[i * 4] = (f[i] / q) * k;
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, w, h, 0, gl.RGBA, gl.FLOAT, tex); round = px * 0.082;
+      const spots = [[0.13, 0.25, 0.8], [0.09, 0.62, 0.5], [0.2, 0.8, 0.32], [0.86, 0.2, 0.62], [0.93, 0.47, 0.95], [0.8, 0.86, 0.42], [0.94, 0.74, 0.3], [0.5, 0.05, 0.36], [0.06, 0.4, 0.26]];
+      drops = spots.map(([x, y, s], i) => { const hx = W * x, hy = high + (low - high) * y; return { hx, hy, x: drops[i]?.x ?? hx, y: drops[i]?.y ?? hy, vx: 0, vy: 0, r: px * 0.09 * (0.45 + s) }; });
+      draw(); wake();
+    }
+    function draw() {
+      gl.uniform2f(u('uSize'), W * k, H * k); gl.uniform1f(u('uRound'), round * k); gl.uniform1f(u('uTime'), time); gl.uniform1f(u('uMelt'), melt); gl.uniform1f(u('uStir'), stir); gl.uniform1f(u('uDot'), 1); gl.uniform2f(u('uMouse'), (mouse?.[0] ?? -999) * k, (mouse?.[1] ?? -999) * k);
+      gl.uniform3fv(u('uDrop'), drops.flatMap((d) => [d.x * k, d.y * k, d.r * k])); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    }
+    function frame(now) {
+      raf = 0; const dt = Math.min(0.034, (now - last) / 1000); last = now; time += dt; let busy = 0;
+      const since = time - meltAt, was = melt; melt = since < 0.9 ? 1 - (1 - since / 0.9) ** 2 : Math.max(0, Math.exp(-(since - 0.9) * 2.1) * Math.cos((since - 0.9) * 2.2)); if (melt < 0.004) melt = 0; busy = Math.max(busy, melt, Math.abs(was - melt));
+      drops.forEach((d, i) => {
+        let tx = d.hx, ty = d.hy, pull = 16; if (mouse) { const a = i * 2.4 + time * 0.35, far = round * (1.5 + (i % 4) * 1.7); tx = mouse[0] + Math.cos(a) * far; ty = mouse[1] + Math.sin(a) * far * 0.8; pull = 60 / (1 + i * 0.75); }
+        const f = Math.exp(-dt * 5.5); d.vx = (d.vx + (tx - d.x) * pull * dt) * f; d.vy = (d.vy + (ty - d.y) * pull * dt) * f; d.x += d.vx * dt; d.y += d.vy * dt; busy = Math.max(busy, (Math.abs(d.vx) + Math.abs(d.vy)) / 60);
+      });
+      stir += ((mouse ? 1 : 0) - stir) * (1 - Math.exp(-dt * 3)); busy = Math.max(busy, stir > 0.02 ? stir : 0);
+      draw(); if (seen && busy > 0.02) raf = requestAnimationFrame(frame);
+    }
+    const wake = () => { if (!raf && seen && W && !still.matches) { last = performance.now(); raf = requestAnimationFrame(frame); } };
+    let rest = 0;
+    root.addEventListener('pointermove', (e) => { if (still.matches || e.target.closest('button, a')) return; const b = canvas.getBoundingClientRect(); mouse = [e.clientX - b.left, e.clientY - b.top]; clearTimeout(rest); rest = setTimeout(() => { mouse = null; wake(); }, 2600); wake(); });
+    root.addEventListener('pointerleave', () => { mouse = null; wake(); });
+    $('[data-melt]').addEventListener('click', () => { if (still.matches) { note.textContent = 'It would melt, but your device asks for less motion.'; return; } meltAt = time; wake(); });
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) wake(); }).observe(root);
+    canvas.addEventListener('webglcontextlost', () => { delete root.dataset.live; });
+    document.fonts.load('700 100px "Oleo Script"', 'Poured by hand.').catch(() => {}).then(() => document.fonts.ready).then(() => { root.dataset.live = ''; size(); new ResizeObserver(() => { if (root.clientWidth !== W || root.clientHeight !== H) size(); }).observe(root); });
+  }
+  try { start(); } catch (e) { console.warn(e.message); }
+})();
+</script>
+</body>
+</html>

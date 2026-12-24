@@ -3,7 +3,7 @@
 <h1 align="center">Web Components</h1>
 
 <p align="center">
-  <!-- total -->160<!-- /total --> website sections in <!-- cats -->8<!-- /cats --> categories. Each one is a single HTML file with a prompt that rebuilds it.<br>
+  <!-- total -->186<!-- /total --> website sections in <!-- cats -->8<!-- /cats --> categories. Each one is a single HTML file with a prompt that rebuilds it.<br>
   No framework, no install, no login.
 </p>
 
@@ -34,10 +34,10 @@
 <table>
 <tr>
 <td width="50%" valign="top"><a href="https://sailikith14.github.io/Web_Components/#navbars"><img src="thumbs/navbars/18-shrink-on-scroll.webp" alt="Navbars: Shrink on Scroll"></a><br><b><a href="https://sailikith14.github.io/Web_Components/#navbars">Navbars</a></b> (20)<br>Mega menus, docks, command palettes, a pixel menu</td>
-<td width="50%" valign="top"><a href="https://sailikith14.github.io/Web_Components/#hero-sections"><img src="thumbs/hero-sections/08-price-estimator.webp" alt="Hero sections: Price Estimator"></a><br><b><a href="https://sailikith14.github.io/Web_Components/#hero-sections">Hero sections</a></b> (20)<br>Working tools, loud type, shop shelves, a plain letter</td>
+<td width="50%" valign="top"><a href="https://sailikith14.github.io/Web_Components/#hero-sections"><img src="thumbs/hero-sections/21-poke-the-jelly.webp" alt="Hero sections: Poke the Jelly"></a><br><b><a href="https://sailikith14.github.io/Web_Components/#hero-sections">Hero sections</a></b> (38)<br>A jelly to poke, a record to scratch, sand to rake, working tools</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="https://sailikith14.github.io/Web_Components/#cards"><img src="thumbs/cards/13-drag-gallery.webp" alt="Cards and carousels: Drag Gallery"></a><br><b><a href="https://sailikith14.github.io/Web_Components/#cards">Cards and carousels</a></b> (20)<br>Decks, rings, coverflow, masonry, a table of photos</td>
+<td width="50%" valign="top"><a href="https://sailikith14.github.io/Web_Components/#cards"><img src="thumbs/cards/26-never-spill.webp" alt="Cards and carousels: Never Spill"></a><br><b><a href="https://sailikith14.github.io/Web_Components/#cards">Cards and carousels</a></b> (28)<br>A page that curls, a wheel of drinks, photos that drip and roll</td>
 <td width="50%" valign="top"><a href="https://sailikith14.github.io/Web_Components/#feature-sections"><img src="thumbs/feature-sections/04-photo-hotspots.webp" alt="Feature sections: Photo Hotspots"></a><br><b><a href="https://sailikith14.github.io/Web_Components/#feature-sections">Feature sections</a></b> (20)<br>Magnifiers, mixers and sliders you can try</td>
 </tr>
 <tr>
@@ -144,7 +144,7 @@ Open a category for its full list. Names open the live section.
 </details>
 
 <details>
-<summary><b>Hero sections</b> (20)</summary>
+<summary><b>Hero sections</b> (38)</summary>
 
 | Section | What it is | Files |
 | --- | --- | --- |
@@ -168,11 +168,29 @@ Open a category for its full list. Names open the live section.
 | [Command Bar](https://sailikith14.github.io/Web_Components/#hero-sections/18-command-bar) | A black and white developer hero that is one command line: type, filter, run and read the output. | [code](components/hero-sections/18-command-bar/index.html), [prompt](components/hero-sections/18-command-bar/prompt.md) |
 | [Live Chart](https://sailikith14.github.io/Web_Components/#hero-sections/19-live-chart) | An analytics hero where moving along a full-width chart changes the giant number and tells you why. | [code](components/hero-sections/19-live-chart/index.html), [prompt](components/hero-sections/19-live-chart/prompt.md) |
 | [Plain Letter](https://sailikith14.github.io/Web_Components/#hero-sections/20-plain-letter) | A charity hero written as a short letter, with the gift chosen inside one of its sentences. | [code](components/hero-sections/20-plain-letter/index.html), [prompt](components/hero-sections/20-plain-letter/prompt.md) |
+| [Poke the Jelly](https://sailikith14.github.io/Web_Components/#hero-sections/21-poke-the-jelly) | A glossy fruit jelly in real 3D, set in front of one giant word. Poke it and it wobbles. | [code](components/hero-sections/21-poke-the-jelly/index.html), [prompt](components/hero-sections/21-poke-the-jelly/prompt.md) |
+| [Wipe the Window](https://sailikith14.github.io/Web_Components/#hero-sections/22-wipe-the-window) | A noodle bar behind steamed-up glass. The headline is written in the fog, and you can wipe it. | [code](components/hero-sections/22-wipe-the-window/index.html), [prompt](components/hero-sections/22-wipe-the-window/prompt.md) |
+| [Stir the Ink](https://sailikith14.github.io/Web_Components/#hero-sections/23-stir-the-ink) | Giant letters filled with wet marbling ink. Move through them and the ink swirls like real fluid. | [code](components/hero-sections/23-stir-the-ink/index.html), [prompt](components/hero-sections/23-stir-the-ink/prompt.md) |
+| [Wash Day](https://sailikith14.github.io/Web_Components/#hero-sections/24-wash-day) | The headline is printed on a bed sheet on a washing line. It takes the wind, and you can pull it. | [code](components/hero-sections/24-wash-day/index.html), [prompt](components/hero-sections/24-wash-day/prompt.md) |
+| [Iron Filings](https://sailikith14.github.io/Web_Components/#hero-sections/25-iron-filings) | Thousands of iron filings spell the headline. Bring the magnet close and they turn along its field. | [code](components/hero-sections/25-iron-filings/index.html), [prompt](components/hero-sections/25-iron-filings/prompt.md) |
+| [Cut Glass](https://sailikith14.github.io/Web_Components/#hero-sections/26-cut-glass) | Tulips behind five panes of patterned glass. Each pane bends the picture its own way and clears under your pointer. | [code](components/hero-sections/26-cut-glass/index.html), [prompt](components/hero-sections/26-cut-glass/prompt.md) |
+| [Paper Mountain](https://sailikith14.github.io/Web_Components/#hero-sections/27-paper-mountain) | A mountain of cut paper with the headline as its top layer. Move the sun and every shadow turns. | [code](components/hero-sections/27-paper-mountain/index.html), [prompt](components/hero-sections/27-paper-mountain/prompt.md) |
+| [Drop Notes](https://sailikith14.github.io/Web_Components/#hero-sections/28-drop-notes) | Wooden balls rain on the headline and bounce off the true shape of every letter. Each one plays a note. | [code](components/hero-sections/28-drop-notes/index.html), [prompt](components/hero-sections/28-drop-notes/prompt.md) |
+| [Contact Ring](https://sailikith14.github.io/Web_Components/#hero-sections/29-contact-ring) | Twelve photos circle the headline like a planet ring, passing behind it and in front. Spin them, then pick one. | [code](components/hero-sections/29-contact-ring/index.html), [prompt](components/hero-sections/29-contact-ring/prompt.md) |
+| [Long Exposure](https://sailikith14.github.io/Web_Components/#hero-sections/30-long-exposure) | Small lights run around the letters at night. The longer the shutter stays open, the longer their trails. | [code](components/hero-sections/30-long-exposure/index.html), [prompt](components/hero-sections/30-long-exposure/prompt.md) |
+| [Pool Floor](https://sailikith14.github.io/Web_Components/#hero-sections/31-pool-floor) | The headline is a mosaic on the floor of a pool. Move across the water and ripples bend the letters. | [code](components/hero-sections/31-pool-floor/index.html), [prompt](components/hero-sections/31-pool-floor/prompt.md) |
+| [Slightly Off](https://sailikith14.github.io/Web_Components/#hero-sections/32-slightly-off) | A poster printed live in three inks. Hold the loupe over the dots, or push the plates out of line. | [code](components/hero-sections/32-slightly-off/index.html), [prompt](components/hero-sections/32-slightly-off/prompt.md) |
+| [Side B](https://sailikith14.github.io/Web_Components/#hero-sections/33-side-b) | A huge record turns beside the headline. Grab it and scratch: with the sound on, the music follows your hand. | [code](components/hero-sections/33-side-b/index.html), [prompt](components/hero-sections/33-side-b/prompt.md) |
+| [One Push](https://sailikith14.github.io/Web_Components/#hero-sections/34-one-push) | Thousands of dominoes stand in rows. Push one and the wave lays them down until they spell the headline. | [code](components/hero-sections/34-one-push/index.html), [prompt](components/hero-sections/34-one-push/prompt.md) |
+| [Raked Sand](https://sailikith14.github.io/Web_Components/#hero-sections/35-raked-sand) | The headline is pressed into raked sand in low sun. Drag the rake to draw lines, then smooth it again. | [code](components/hero-sections/35-raked-sand/index.html), [prompt](components/hero-sections/35-raked-sand/prompt.md) |
+| [Quarter Turn](https://sailikith14.github.io/Web_Components/#hero-sections/36-quarter-turn) | A wall of glazed tiles where every one can turn. One quarter turn changes the pattern. | [code](components/hero-sections/36-quarter-turn/index.html), [prompt](components/hero-sections/36-quarter-turn/prompt.md) |
+| [Poured Silver](https://sailikith14.github.io/Web_Components/#hero-sections/37-poured-silver) | The headline is poured in liquid silver. Drops cling to the letters, join them, and pull away with your pointer. | [code](components/hero-sections/37-poured-silver/index.html), [prompt](components/hero-sections/37-poured-silver/prompt.md) |
+| [Endless Table](https://sailikith14.github.io/Web_Components/#hero-sections/38-endless-table) | A dinner table that never ends, bent like a bowl. Pull it anywhere and more plates come. | [code](components/hero-sections/38-endless-table/index.html), [prompt](components/hero-sections/38-endless-table/prompt.md) |
 
 </details>
 
 <details>
-<summary><b>Cards and carousels</b> (20)</summary>
+<summary><b>Cards and carousels</b> (28)</summary>
 
 | Section | What it is | Files |
 | --- | --- | --- |
@@ -196,6 +214,14 @@ Open a category for its full list. Names open the live section.
 | [Polaroid Fan](https://sailikith14.github.io/Web_Components/#cards/18-polaroid-fan) | Seven instant photos held like a hand of cards, each with a handwritten line on its white edge. | [code](components/cards/18-polaroid-fan/index.html), [prompt](components/cards/18-polaroid-fan/prompt.md) |
 | [Ticket Cards](https://sailikith14.github.io/Web_Components/#cards/19-ticket-cards) | Five tall event tickets with a photo, a perforated edge and a stub that tears off when you buy. | [code](components/cards/19-ticket-cards/index.html), [prompt](components/cards/19-ticket-cards/prompt.md) |
 | [Split Slider](https://sailikith14.github.io/Web_Components/#cards/20-split-slider) | A full-screen fashion slider whose photo and text halves travel in opposite directions and share one colour. | [code](components/cards/20-split-slider/index.html), [prompt](components/cards/20-split-slider/prompt.md) |
+| [Peel the Pad](https://sailikith14.github.io/Web_Components/#cards/21-peel-the-pad) | Ten photos of Morocco on one thick pad. Take a corner and peel the page off, with real paper curl. | [code](components/cards/21-peel-the-pad/index.html), [prompt](components/cards/21-peel-the-pad/prompt.md) |
+| [Turning Billboard](https://sailikith14.github.io/Web_Components/#cards/22-turning-billboard) | An old roadside billboard made of turning slats. Every slat flips in a wave to show the next classic car. | [code](components/cards/22-turning-billboard/index.html), [prompt](components/cards/22-turning-billboard/prompt.md) |
+| [Melting Flavours](https://sailikith14.github.io/Web_Components/#cards/23-melting-flavours) | A full-screen ice cream carousel where the next flavour runs down the screen in thick, shiny drips. | [code](components/cards/23-melting-flavours/index.html), [prompt](components/cards/23-melting-flavours/prompt.md) |
+| [Rolling Swell](https://sailikith14.github.io/Web_Components/#cards/24-rolling-swell) | Surf photos on one long strip that rolls like a wave. The harder you throw it, the higher the swell. | [code](components/cards/24-rolling-swell/index.html), [prompt](components/cards/24-rolling-swell/prompt.md) |
+| [Walk After Rain](https://sailikith14.github.io/Web_Components/#cards/25-walk-after-rain) | Walk down a dark street of glowing Tokyo photos. The wet ground mirrors every one of them as you pass. | [code](components/cards/25-walk-after-rain/index.html), [prompt](components/cards/25-walk-after-rain/prompt.md) |
+| [Never Spill](https://sailikith14.github.io/Web_Components/#cards/26-never-spill) | Ten cocktails on a giant wheel. Spin it as hard as you like: every glass swings, then stands level again. | [code](components/cards/26-never-spill/index.html), [prompt](components/cards/26-never-spill/prompt.md) |
+| [Window Seat](https://sailikith14.github.io/Web_Components/#cards/27-window-seat) | Eight coasts through a row of plane windows. The land shifts behind the glass and every shade can be pulled. | [code](components/cards/27-window-seat/index.html), [prompt](components/cards/27-window-seat/prompt.md) |
+| [Tilt and They Dance](https://sailikith14.github.io/Web_Components/#cards/28-tilt-card) | Eight dancers inside one ribbed card, like the old wobble pictures. Tilt it and one pose turns into the next. | [code](components/cards/28-tilt-card/index.html), [prompt](components/cards/28-tilt-card/prompt.md) |
 
 </details>
 

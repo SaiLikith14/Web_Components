@@ -12,6 +12,7 @@ export function launch() {
   if (!executablePath) throw new Error('No Chrome or Edge found. Set CHROME_BIN.');
   return chromium.launch({
     executablePath,
-    args: ['--no-first-run', '--disable-background-networking', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
+    // GPU=1 draws WebGL with the graphics card, which is much faster. The default works on any machine.
+    args: ['--no-first-run', '--disable-background-networking', ...(process.env.GPU ? ['--enable-gpu', '--ignore-gpu-blocklist', '--use-angle=d3d11'] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'])],
   });
 }

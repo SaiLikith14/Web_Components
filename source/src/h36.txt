@@ -1,0 +1,142 @@
+=== meta
+{ dir: 'hero-sections/36-quarter-turn', p: 'qt', title: 'Quarter Turn', brand: 'Azenha Tileworks', style: 'A wall of turning tiles', diff: 'advanced', genre: 'editorial',
+  summary: 'A wall of glazed tiles where every one can turn. One quarter turn changes the pattern.',
+  interaction: 'Brush over tiles to turn them, press one to send a wave, or choose another pattern.',
+  fonts: ['Rakkas', 'Tajawal:wght@500;700'],
+  sig: 'a pattern with billions of answers',
+  crit: 'P5 H5 E5 S5 R5 V5 · weakest: H, a busy wall fights with type, so the headline stands on plain tiles',
+  doc: {
+    what: 'Build a hero for Azenha Tileworks, a fictional tile factory. The whole screen is a wall of square glazed tiles. Every tile carries the same drawing, and each can be turned by a quarter, so the wall makes endless patterns. A field of plain tiles in the middle left carries the words.',
+    comp: 'A strict grid of square tiles from edge to edge. A block of plain cream tiles, exactly on the grid, holds the headline, the sentence and the button. Pattern choices stand in the last row of that block. On phones the block takes the lower part of the screen and the wall the upper.',
+    art: 'Glaze colours of an old kitchen: bottle green, terracotta, ochre and cream, with pale grout. Each tile has a soft bevel and a small shine, and the glaze differs a little from tile to tile. Rakkas for the headline, Tajawal for the rest.',
+    inter: 'A tile turns by a quarter when the pointer passes over it, lifting off the wall for a moment. A press sends a round wave through the wall, turning each tile as it passes. Three patterns can be chosen, and the wall changes tile by tile. "Shuffle" gives each tile a random turn.',
+    acc: 'The headline is a real h1 on a solid block. The patterns are radio buttons and "Shuffle" is a button. The wall is drawn only while something turns. With reduced motion tiles change at once. Without scripting the plain block stands on green.',
+    content: 'Headline: "Turn one, change all of it." Sentence: "Tiles pressed, glazed and fired by hand, twenty to a box." Button: "Order a box, $60". Patterns: Vine, Fan, Kite. Say that price and shop are samples.',
+    accept: ['Choosing a pattern lays the tiles in order, so the drawings join up.', 'The text block lies exactly on the grid.', 'The wave starts at the pressed tile and is round.', 'Nothing is drawn while nothing turns.', 'The headline, sentence and button are visible at 1280 by 800.'] } }
+=== css
+:root {
+  --qt-green: oklch(38% 0.075 160);
+  --qt-clay: oklch(61% 0.145 42);
+  --qt-ochre: oklch(78% 0.135 80);
+  --qt-cream: oklch(94% 0.03 90);
+  --qt-grout: oklch(80% 0.025 90);
+  --qt-shade: oklch(20% 0.03 150);
+  --qt-focus: var(--qt-green);
+  --qt-old: Rakkas, "Cooper Black", Georgia, serif;
+  --qt-font: Tajawal, "Segoe UI", Arial, sans-serif;
+}
+
+.qt { position: relative; height: 100svh; min-height: 640px; background: var(--qt-green); color: var(--qt-green); font-size: 1.125rem; overflow: clip; }
+.qt canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: pointer; }
+.qt-block { container-type: inline-size; position: absolute; left: var(--x, 32px); top: var(--y, 80px); display: flex; flex-direction: column; width: var(--bw, 620px); height: var(--bh, auto); padding: 24px 32px; background-color: var(--qt-cream); background-image: linear-gradient(var(--qt-grout) 0 0), linear-gradient(90deg, var(--qt-grout) 0 0); background-size: 100% 0, 0 100%; pointer-events: none; }
+.qt-block :is(a, button, label, input) { pointer-events: auto; }
+.qt-brand { font: 400 1.625rem/1.2 var(--qt-old); }
+.qt-word { margin-block: auto 16px; color: var(--qt-clay); font: 400 min(18.6cqi, 15.4svh)/0.94 var(--qt-old); letter-spacing: -0.01em; }
+.qt-word span { display: block; white-space: nowrap; }
+.qt-say { max-width: 22em; margin-bottom: 16px; font-size: 1.375rem; font-weight: 500; line-height: 1.25; }
+.qt-acts { display: flex; align-items: center; gap: 24px; margin-bottom: auto; }
+.qt button { min-height: 44px; padding: 4px 0 0; border: 0; background: none; color: inherit; font: 700 1.125rem/1 var(--qt-font); text-decoration: underline; text-underline-offset: 5px; cursor: pointer; }
+.qt button:hover { text-decoration-thickness: 3px; }
+.qt .qt-go { min-height: 56px; padding: 4px 28px 0; border: 2px solid var(--qt-green); background: var(--qt-green); color: var(--qt-cream); font-size: 1.1875rem; text-decoration: none; }
+.qt .qt-go:hover { background: transparent; color: var(--qt-green); }
+.qt .qt-go:active { translate: 0 1px; }
+.qt fieldset { display: flex; align-items: center; gap: 20px; margin: 0; padding: 0; border: 0; font-weight: 700; }
+.qt legend { float: left; padding: 4px 0 0; font-weight: 500; }
+.qt label { position: relative; display: flex; align-items: center; min-height: 44px; padding-top: 4px; cursor: pointer; }
+.qt label input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.qt label span { border-bottom: 3px solid transparent; }
+.qt label:hover span { border-color: var(--qt-ochre); }
+.qt label input:checked + span { border-color: var(--qt-clay); }
+.qt label input:focus-visible + span { outline: 3px solid var(--qt-focus); outline-offset: 3px; }
+.qt:not([data-js]) :is(fieldset, [data-shuffle]) { display: none; }
+.qt-note { font-size: 1rem; }
+
+@media (max-width: 767px), (max-width: 1023px) and (orientation: portrait) {
+  .qt { height: auto; min-height: 100svh; padding-top: var(--mt, 38svh); }
+  .qt-block { position: relative; left: 0; top: 0; width: 100%; height: auto; min-height: 0; padding: 20px; }
+  .qt-word { margin-block: 12px 12px; font-size: min(22cqi, 13svh); }
+  .qt-say { font-size: 1.25rem; }
+  .qt-acts { flex-wrap: wrap; gap: 8px 24px; margin-bottom: 4px; }
+  .qt .qt-go { width: 100%; }
+}
+=== html
+<section class="qt" aria-labelledby="qt-word">
+  <canvas aria-hidden="true"></canvas>
+  <div class="qt-block">
+    <p class="qt-brand">Azenha Tileworks</p>
+    <h1 class="qt-word" id="qt-word" aria-label="Turn one, change all of it."><span>Turn one,</span><span>change</span><span>all of it.</span></h1>
+    <p class="qt-say">Tiles pressed, glazed and fired by hand, twenty to a box.</p>
+    <div class="qt-acts"><button class="qt-go" type="button" data-primary>Order a box, $60</button><button type="button" data-shuffle>Shuffle the wall</button></div>
+    <fieldset><legend>Pattern</legend>
+      <label><input type="radio" name="qt-kind" value="0" checked><span>Vine</span></label>
+      <label><input type="radio" name="qt-kind" value="1"><span>Fan</span></label>
+      <label><input type="radio" name="qt-kind" value="2"><span>Kite</span></label>
+    </fieldset>
+    <p class="qt-note" role="status">Sample shop and price.</p>
+  </div>
+</section>
+=== js
+const canvas = $('canvas'), block = $('.qt-block'), ctx = canvas.getContext('2d'), note = $('.qt-note'), still = matchMedia('(prefers-reduced-motion: reduce)');
+const tone = Object.fromEntries(['green', 'clay', 'ochre', 'cream', 'grout', 'shade'].map((t) => [t, getComputedStyle(root).getPropertyValue(`--qt-${t}`).trim()]));
+$('[data-primary]').addEventListener('click', () => { note.textContent = 'Boxed up. This is a demo, so nothing is sent.'; });
+
+// Three drawings, and the turns that make four tiles join into one figure
+const DRAW = [
+  (c, s) => { // Vine: two bands around opposite corners
+    c.fillStyle = tone.green; c.fillRect(0, 0, s, s);
+    for (const [x, y] of [[0, 0], [s, s]]) for (const [r, t] of [[0.72, 'cream'], [0.64, 'clay'], [0.36, 'cream'], [0.28, 'ochre'], [0.13, 'green']]) { c.fillStyle = tone[t]; c.beginPath(); c.arc(x, y, s * r, 0, 7); c.fill(); }
+    for (const [x, y] of [[s, 0], [0, s]]) { c.fillStyle = tone.cream; c.beginPath(); c.arc(x, y, s * 0.28, 0, 7); c.fill(); c.fillStyle = tone.green; c.beginPath(); c.arc(x, y, s * 0.2, 0, 7); c.fill(); }
+  },
+  (c, s) => { // Fan: a leaf that opens from one corner
+    c.fillStyle = tone.ochre; c.fillRect(0, 0, s, s); c.fillStyle = tone.cream; c.beginPath(); c.arc(0, s, s, 0, 7); c.fill();
+    c.save(); c.beginPath(); c.arc(0, s, s * 0.93, 0, 7); c.clip(); for (let i = 0; i < 6; i++) { c.fillStyle = i % 2 ? tone.clay : tone.green; c.beginPath(); c.moveTo(0, s); c.arc(0, s, s * 1.2, -Math.PI / 2 + (i * Math.PI) / 12, -Math.PI / 2 + ((i + 1) * Math.PI) / 12); c.fill(); } c.restore();
+    c.fillStyle = tone.cream; c.beginPath(); c.arc(0, s, s * 0.34, 0, 7); c.fill(); c.fillStyle = tone.ochre; c.beginPath(); c.arc(0, s, s * 0.26, 0, 7); c.fill();
+  },
+  (c, s) => { // Kite: sharp corners inside a round ring
+    c.fillStyle = tone.cream; c.fillRect(0, 0, s, s); c.fillStyle = tone.green; c.beginPath(); c.moveTo(0, 0); c.lineTo(s, 0); c.lineTo(0, s); c.fill();
+    c.fillStyle = tone.clay; c.beginPath(); c.moveTo(s, s); c.lineTo(s * 0.42, s); c.quadraticCurveTo(s * 0.6, s * 0.6, s, s * 0.42); c.fill();
+    c.fillStyle = tone.ochre; c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(s * 0.52, s * 0.08, s * 0.5, s * 0.5); c.quadraticCurveTo(s * 0.08, s * 0.52, 0, 0); c.fill(); c.fillStyle = tone.cream; c.beginPath(); c.arc(s * 0.3, s * 0.3, s * 0.075, 0, 7); c.fill();
+  },
+];
+const ORDER = [[0, 1, 1, 0], [3, 0, 2, 1], [2, 3, 1, 0]], neat = (t, kind) => ORDER[kind][(t.x % 2) + (t.y % 2) * 2];
+let W = 0, H = 0, k = 1, S = 80, cols = 0, rows = 0, ox = 0, oy = 0, tiles = [], art = [], raf = 0, last = 0, under = -1, area = [0, 0, 0, 0], big = null;
+
+function size() {
+  W = root.clientWidth; const slim = matchMedia('(max-width: 767px), (max-width: 1023px) and (orientation: portrait)').matches; k = Math.min(devicePixelRatio || 1, 2);
+  cols = slim ? Math.round(W / 66) : Math.max(12, Math.round(W / 92)); S = W / cols; const b = root.style;
+  if (slim) { const up = Math.ceil((innerHeight * 0.36) / S); b.setProperty('--mt', `${up * S}px`); H = root.clientHeight; oy = 0; area = [0, up, cols, 999]; }
+  else { H = root.clientHeight; const all = Math.ceil(H / S), wide = Math.min(cols - 4, Math.max(6, Math.round(Math.min(700, W * 0.52) / S))), high = Math.max(5, Math.min(Math.floor((H - 60) / S), Math.round(620 / S))), top = Math.max(0, Math.floor((all - high) / 2)); oy = Math.round((H - all * S) / 2); b.setProperty('--x', `${S}px`); b.setProperty('--y', `${oy + top * S}px`); b.setProperty('--bw', `${wide * S}px`); b.setProperty('--bh', `${high * S}px`); area = [1, top, 1 + wide, top + high]; }
+  rows = Math.ceil((H - oy) / S); canvas.width = W * k; canvas.height = H * k; const d = Math.ceil(S * k);
+  art = DRAW.map((f) => { const c = new OffscreenCanvas(d, d).getContext('2d'); f(c, d); return c.canvas; });
+  const g = new OffscreenCanvas(d, d).getContext('2d'); let l = g.createLinearGradient(0, 0, d, d); l.addColorStop(0, 'white'); l.addColorStop(0.35, 'transparent'); g.globalAlpha = 0.26; g.fillStyle = l; g.fillRect(0, 0, d, d); // shine
+  g.globalAlpha = 0.5; g.lineWidth = d * 0.05; g.strokeStyle = 'white'; g.beginPath(); g.moveTo(0, d); g.lineTo(0, 0); g.lineTo(d, 0); g.stroke(); g.globalAlpha = 0.35; g.strokeStyle = tone.shade; g.beginPath(); g.moveTo(d, 0); g.lineTo(d, d); g.lineTo(0, d); g.stroke(); big = g.canvas;
+  const old = tiles; tiles = Array.from({ length: cols * rows }, (_, i) => { const x = i % cols, y = (i / cols) | 0; const q = neat({ x, y }, 0); return old[i] ? { ...old[i], x, y } : { x, y, to: q, at: q, kind: 0, next: 0, wait: 0, v: 0, tint: Math.random() }; });
+  draw();
+}
+const hidden = (t) => t.x >= area[0] && t.x < area[2] && t.y >= area[1] && t.y < area[3];
+function one(t) {
+  const lift = Math.min(1, Math.abs(t.to - t.at) * 1.6), cx = (t.x + 0.5) * S, cy = oy + (t.y + 0.5) * S, z = 1 + lift * 0.13, g = S * 0.022;
+  ctx.setTransform(k, 0, 0, k, cx * k, cy * k);
+  if (lift > 0.02) { ctx.globalAlpha = 0.35 * lift; ctx.fillStyle = tone.shade; ctx.save(); ctx.translate(S * 0.07 * lift, S * 0.10 * lift); ctx.rotate((t.at * Math.PI) / 2); ctx.fillRect(-S / 2, -S / 2, S, S); ctx.restore(); ctx.globalAlpha = 1; }
+  ctx.rotate((t.at * Math.PI) / 2); ctx.scale(z, z); const w = S - g * 2; ctx.drawImage(art[t.kind], -w / 2, -w / 2, w, w);
+  ctx.globalAlpha = 0.10 * t.tint; ctx.fillStyle = tone.shade; ctx.fillRect(-w / 2, -w / 2, w, w); ctx.globalAlpha = 1; ctx.rotate((-t.at * Math.PI) / 2); if (lift < 0.02) ctx.drawImage(big, -w / 2, -w / 2, w, w);
+}
+function draw() { ctx.setTransform(k, 0, 0, k, 0, 0); ctx.fillStyle = tone.grout; ctx.fillRect(0, 0, W, H); const up = []; for (const t of tiles) { if (hidden(t)) continue; if (Math.abs(t.to - t.at) > 0.01) up.push(t); else one(t); } up.forEach(one); }
+function frame(now) {
+  raf = 0; const dt = Math.min(0.034, (now - last) / 1000); last = now; let busy = false;
+  for (const t of tiles) {
+    if (t.wait > 0) { t.wait -= dt; busy = true; if (t.wait <= 0) { t.to += t.turns ?? 1; t.kind = t.next; } continue; }
+    const d = t.to - t.at; if (!d && !t.v) continue; t.v += (d * 150 - t.v * 19) * dt; t.at += t.v * dt; if (Math.abs(d) < 0.002 && Math.abs(t.v) < 0.02) { t.at = t.to; t.v = 0; } else busy = true;
+  }
+  draw(); if (busy) raf = requestAnimationFrame(frame);
+}
+function wake() { if (still.matches) { for (const t of tiles) { if (t.wait > 0) { t.to += t.turns ?? 1; t.kind = t.next; t.wait = 0; } t.at = t.to; t.v = 0; } draw(); return; } if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+function wave(x, y, how) { for (const t of tiles) { t.wait = 0.001 + Math.hypot(t.x - x, t.y - y) * 0.055; t.turns = how ? how(t) : 1; } wake(); }
+const find = (e) => { const b = canvas.getBoundingClientRect(), x = Math.floor((e.clientX - b.left) / S), y = Math.floor((e.clientY - b.top - oy) / S); return x >= 0 && x < cols && y >= 0 && y < rows ? y * cols + x : -1; };
+canvas.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; const i = find(e); if (i === under) return; under = i; if (tiles[i]) { tiles[i].to++; wake(); } });
+canvas.addEventListener('pointerleave', () => { under = -1; });
+canvas.addEventListener('click', (e) => { const t = tiles[find(e)]; if (t) wave(t.x, t.y); });
+$('[data-shuffle]').addEventListener('click', () => wave(area[2], area[1], () => 1 + Math.floor(Math.random() * 3)));
+$$('.qt fieldset input').forEach((r) => r.addEventListener('change', () => { const kind = Number(r.value); for (const t of tiles) t.next = kind; wave(cols - 1, 0, (t) => ((neat(t, kind) - t.to) % 4 + 4) % 4 || 4); }));
+size(); new ResizeObserver(() => { if (root.clientWidth !== W || root.clientHeight !== H) size(); }).observe(root);
+if (!still.matches) setTimeout(() => wave(cols - 3, 2), 700);

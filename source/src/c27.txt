@@ -1,0 +1,114 @@
+=== meta
+{ dir: 'cards/27-window-seat', p: 'ws', title: 'Window Seat', brand: 'Coastline Air', style: 'Coasts through plane windows', diff: 'intermediate', genre: 'playful',
+  summary: 'Eight coasts through a row of plane windows. The land shifts behind the glass and every shade can be pulled.',
+  interaction: 'Scroll along the cabin, move the pointer to look around, and pull a shade down by its handle.',
+  fonts: ['Michroma', 'Hind:wght@500;600'],
+  sig: 'a view that shifts behind the window as you move your head',
+  crit: 'P5 H5 E5 S5 R5 V5 · weakest: P, a row of windows is simple, so the depth and the shades have to feel real',
+  doc: {
+    what: 'Build a carousel for Coastline Air, a fictional airline that only flies along coasts. Eight photos taken from the air are seen through the windows of a cabin wall.',
+    comp: 'One long wall with a row of tall rounded windows, cut off at the right edge so that it clearly goes on. The headline runs along the wall above them in one wide line. Under each window stand the place and its row number like on a seat plan. Two buttons are at the lower right. On phones one window and part of the next are visible.',
+    art: 'The pale green plastic of old cabins, with dark green type. The windows have a thick soft rim with real depth, and the photos behind them are deep turquoise and sand. Michroma, a wide face from the jet age, for the headline, Hind for the rest.',
+    inter: 'The photo is larger than its window. It moves against the scroll and against the pointer, as land does behind a real window. Every shade has a handle that can be dragged or pressed. It drops with a small bounce.',
+    acc: 'The row is a normal scrolling list with snap points and works with keyboard, touch and wheel. Handles are buttons that say if the shade is down. Reduced motion removes the shift and the bounce. Without scripting the row still scrolls and the shades are open.',
+    content: 'Headline: "Always ask for the window." Eight views with short names. Credit every photographer. Say that it is a sample airline.',
+    accept: ['The photo always fills the window, however far it shifts.', 'The view moves the opposite way to the scroll.', 'A shade can be left half way down.', 'The next window is always partly visible.', 'Buttons switch off at both ends.'] } }
+=== css
+:root {
+  --ws-bg: oklch(84% 0.055 150);
+  --ws-ink: oklch(27% 0.055 160);
+  --ws-rim: oklch(91% 0.035 150);
+  --ws-deep: oklch(70% 0.06 152);
+  --ws-shade: oklch(94% 0.025 145);
+  --ws-fold: oklch(86% 0.035 148);
+  --ws-dark: oklch(20% 0.05 160 / 0.55);
+  --ws-focus: var(--ws-ink);
+  --ws-jet: Michroma, "Eurostile Extended", Verdana, sans-serif;
+  --ws-font: Hind, "Segoe UI", Arial, sans-serif;
+}
+
+.ws { --win: min(33svh, 300px); --side: max(32px, calc((100vi - 1680px) / 2)); display: flex; flex-direction: column; justify-content: space-between; min-height: max(100svh, 620px); padding-block: 32px 20px; font-size: 1.125rem; font-weight: 500; overflow: clip; }
+.ws h2 { padding-inline: var(--side); font: 400 min(6vi, 6.5rem)/1.1 var(--ws-jet); letter-spacing: -0.06em; }
+.ws-track { display: flex; gap: calc(var(--win) * 0.24); margin: 0; padding: 24px var(--side); overflow-x: auto; list-style: none; scroll-snap-type: x mandatory; scroll-padding-inline: var(--side); scrollbar-width: none; cursor: grab; }
+.ws-track[data-held] { scroll-snap-type: none; cursor: grabbing; }
+.ws-track li { flex: none; width: calc(var(--win) + 48px); scroll-snap-align: start; }
+.ws-rim { padding: 24px; border-radius: calc(var(--win) * 0.5); background: var(--ws-rim); box-shadow: inset 0 3px 4px var(--ws-shade), inset 0 -6px 14px var(--ws-deep), 0 2px 0 var(--ws-deep); }
+.ws-glass { position: relative; height: calc(var(--win) * 1.46); border-radius: calc(var(--win) * 0.42); overflow: hidden; box-shadow: 0 0 0 5px var(--ws-deep); }
+.ws-glass img { position: absolute; left: -24%; top: -14%; width: 148%; height: 128%; object-fit: cover; user-select: none; }
+.ws-glass::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 14px 26px var(--ws-dark), inset 0 0 8px var(--ws-dark); pointer-events: none; }
+.ws-shade { position: absolute; inset: 0; border-bottom: 3px solid var(--ws-deep); background: repeating-linear-gradient(var(--ws-shade) 0 21px, var(--ws-fold) 21px 24px); translate: 0 calc(-100% + 52px); }
+.ws-pull { position: absolute; left: 50%; bottom: 0; display: grid; place-items: center; width: 96px; height: 48px; padding: 0; border: 0; background: transparent; translate: -50% 0; touch-action: none; cursor: grab; }
+.ws-pull i { width: 64px; height: 12px; border-radius: 6px; background: var(--ws-ink); }
+.ws-pull:hover i { background: var(--ws-deep); }
+.ws-pull:active { cursor: grabbing; }
+.ws-pull:focus-visible { outline-offset: -4px; border-radius: 12px; }
+.ws-seat { display: flex; justify-content: space-between; gap: 12px; margin-top: 16px; padding-inline: 12px; line-height: 1.25; }
+.ws-seat b { font-weight: 600; }
+.ws-base { display: flex; justify-content: space-between; align-items: end; gap: 16px 48px; padding-inline: var(--side); }
+.ws-by { max-width: 62rem; font-size: 0.9375rem; line-height: 1.45; }
+.ws-by a { color: inherit; white-space: nowrap; }
+.ws-turn { display: flex; flex: none; gap: 8px; }
+.ws-turn button { display: grid; place-items: center; width: 64px; height: 56px; padding: 0; border: 0; border-radius: 28px; background: var(--ws-ink); color: var(--ws-shade); cursor: pointer; }
+.ws-turn button:hover:not(:disabled) { background: var(--ws-shade); color: var(--ws-ink); }
+.ws-turn button:active:not(:disabled) { translate: 0 1px; }
+.ws-turn button:disabled { background: transparent; box-shadow: inset 0 0 0 2px var(--ws-ink); color: var(--ws-ink); cursor: default; }
+.ws-turn svg { width: 26px; }
+.ws:not([data-js]) :is(.ws-shade, .ws-turn) { display: none; }
+
+@media (max-width: 767px), (max-width: 1023px) and (orientation: portrait) {
+  .ws { --win: min(58vi, 33svh); --side: 20px; padding-block: 24px 20px; }
+  .ws h2 { font-size: min(8.4vi, 4rem); }
+  .ws-track { padding-block: 20px; }
+  .ws-base { flex-direction: column-reverse; align-items: stretch; }
+  .ws-turn { justify-content: space-between; }
+}
+=== html
+<section class="ws" aria-labelledby="ws-title">
+  <h2 id="ws-title">Always ask for the window.</h2>
+  <ul class="ws-track" tabindex="0" aria-label="Eight views from the plane">
+    <li><div class="ws-rim"><div class="ws-glass">{{img:c27-coast:0:800: draggable="false"}}<div class="ws-shade"><button class="ws-pull" type="button" data-shade aria-label="Shade, Shallow water"><i></i></button></div></div></div><p class="ws-seat"><b>Shallow water</b><span>Row 4</span></p></li>
+    <li><div class="ws-rim"><div class="ws-glass">{{img:c27-coast:1:800: draggable="false"}}<div class="ws-shade"><button class="ws-pull" type="button" data-shade aria-label="Shade, The green corner"><i></i></button></div></div></div><p class="ws-seat"><b>The green corner</b><span>Row 7</span></p></li>
+    <li><div class="ws-rim"><div class="ws-glass">{{img:c27-coast:2:800: loading="lazy" draggable="false"}}<div class="ws-shade"><button class="ws-pull" type="button" data-shade aria-label="Shade, Desert, then sea"><i></i></button></div></div></div><p class="ws-seat"><b>Desert, then sea</b><span>Row 10</span></p></li>
+    <li><div class="ws-rim"><div class="ws-glass">{{img:c27-coast:3:800: loading="lazy" draggable="false"}}<div class="ws-shade"><button class="ws-pull" type="button" data-shade aria-label="Shade, The long bridge"><i></i></button></div></div></div><p class="ws-seat"><b>The long bridge</b><span>Row 13</span></p></li>
+    <li><div class="ws-rim"><div class="ws-glass">{{img:c27-coast:4:800: loading="lazy" draggable="false"}}<div class="ws-shade"><button class="ws-pull" type="button" data-shade aria-label="Shade, Slow road, last light"><i></i></button></div></div></div><p class="ws-seat"><b>Slow road, last light</b><span>Row 16</span></p></li>
+    <li><div class="ws-rim"><div class="ws-glass">{{img:c27-coast:5:800: loading="lazy" draggable="false"}}<div class="ws-shade"><button class="ws-pull" type="button" data-shade aria-label="Shade, Where trees stop"><i></i></button></div></div></div><p class="ws-seat"><b>Where trees stop</b><span>Row 19</span></p></li>
+    <li><div class="ws-rim"><div class="ws-glass">{{img:c27-coast:6:800: loading="lazy" draggable="false"}}<div class="ws-shade"><button class="ws-pull" type="button" data-shade aria-label="Shade, Rocks and surf"><i></i></button></div></div></div><p class="ws-seat"><b>Rocks and surf</b><span>Row 22</span></p></li>
+    <li><div class="ws-rim"><div class="ws-glass">{{img:c27-coast:7:800: loading="lazy" draggable="false"}}<div class="ws-shade"><button class="ws-pull" type="button" data-shade aria-label="Shade, Dry hills"><i></i></button></div></div></div><p class="ws-seat"><b>Dry hills</b><span>Row 25</span></p></li>
+  </ul>
+  <div class="ws-base"><p class="ws-by">Sample airline. {{credit:c27-coast}}</p><div class="ws-turn"><button type="button" data-back aria-label="Back along the cabin">{{arrow:left}}</button><button type="button" data-next aria-label="Further along the cabin">{{arrow:right}}</button></div></div>
+</section>
+=== js
+const track = $('.ws-track'), seats = $$('.ws-track li'), views = $$('.ws-glass img'), still = matchMedia('(prefers-reduced-motion: reduce)');
+const back = $('[data-back]'), next = $('[data-next]'); let head = [0, 0], lean = [0, 0], raf = 0, last = 0;
+
+// The view moves against the scroll and against the head. All of it stays inside the spare edge of the photo.
+function look() {
+  const mid = track.clientWidth / 2;
+  views.forEach((v, i) => { const s = seats[i], off = (s.offsetLeft - track.offsetLeft + s.offsetWidth / 2 - track.scrollLeft - mid) / mid; if (Math.abs(off) > 1.6) return; const x = still.matches ? 0 : Math.max(-1, Math.min(1, off * -0.62 - lean[0] * 0.38)), y = still.matches ? 0 : -lean[1]; v.style.transform = `translate(${(x * 15.5).toFixed(2)}%, ${(y * 10).toFixed(2)}%)`; });
+  back.disabled = track.scrollLeft < 8; next.disabled = track.scrollLeft > track.scrollWidth - track.clientWidth - 8;
+}
+const shades = $$('.ws-shade').map((el, i) => {
+  const pull = el.querySelector('button'), s = { el, pull, y: 0, goal: 0, v: 0, held: null }; let far = 0;
+  const say = () => { pull.setAttribute('aria-pressed', s.goal > 0.5); };
+  pull.addEventListener('pointerdown', (e) => { e.stopPropagation(); if (e.button) return; s.held = { y: e.clientY, from: s.y }; far = 0; pull.setPointerCapture(e.pointerId); });
+  pull.addEventListener('pointermove', (e) => { if (!s.held) return; far = Math.max(far, Math.abs(e.clientY - s.held.y)); s.goal = Math.max(0, Math.min(1, s.held.from + (e.clientY - s.held.y) / (el.offsetHeight - 52))); wake(); });
+  for (const t of ['pointerup', 'pointercancel']) pull.addEventListener(t, () => { if (!s.held) return; s.held = null; if (s.goal > 0.88) s.goal = 1; else if (s.goal < 0.12) s.goal = 0; say(); wake(); });
+  pull.addEventListener('click', () => { if (far > 5) { far = 0; return; } s.goal = s.goal > 0.5 ? 0 : 1; say(); wake(); }); say(); return s;
+});
+function frame(now) {
+  raf = 0; const dt = Math.min(0.034, (now - last) / 1000); last = now; let busy = false;
+  lean = lean.map((v, i) => { const n = v + (head[i] - v) * (1 - Math.exp(-dt * 5)); if (Math.abs(head[i] - n) > 0.002) busy = true; return n; });
+  for (const s of shades) { if (still.matches) { s.y = s.goal; s.v = 0; } else if (s.held) { s.y += (s.goal - s.y) * (1 - Math.exp(-dt * 26)); s.v = 0; } else { s.v += ((s.goal - s.y) * 130 - s.v * 11) * dt; s.y += s.v * dt; if (s.y > 1) { s.y = 1; s.v *= -0.35; } if (s.y < 0) { s.y = 0; s.v *= -0.35; } } if (Math.abs(s.goal - s.y) > 0.001 || Math.abs(s.v) > 0.01) busy = true; else { s.y = s.goal; s.v = 0; } s.el.style.transform = `translateY(calc(${s.y.toFixed(4)} * (100% - 52px)))`; }
+  look(); if (busy) raf = requestAnimationFrame(frame);
+}
+const wake = () => { if (!raf) { last = performance.now() - 16; raf = requestAnimationFrame(frame); } };
+track.addEventListener('scroll', wake, { passive: true });
+root.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse' || still.matches) return; const b = root.getBoundingClientRect(); head = [((e.clientX - b.left) / b.width) * 2 - 1, ((e.clientY - b.top) / b.height) * 2 - 1]; wake(); });
+root.addEventListener('pointerleave', () => { head = [0, 0]; wake(); });
+const go = (d) => track.scrollBy({ left: d * (seats[1].offsetLeft - seats[0].offsetLeft), behavior: still.matches ? 'auto' : 'smooth' });
+back.addEventListener('click', () => go(-1)); next.addEventListener('click', () => go(1));
+// Mouse users can drag the row too. Touch uses the normal scroll.
+let held = null; track.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' || e.button) return; held = { x: e.clientX, from: track.scrollLeft }; track.setPointerCapture(e.pointerId); });
+track.addEventListener('pointermove', (e) => { if (!held) return; if (Math.abs(e.clientX - held.x) > 4) track.dataset.held = ''; track.scrollLeft = held.from - (e.clientX - held.x); });
+for (const t of ['pointerup', 'pointercancel']) track.addEventListener(t, () => { if (!held) return; held = null; const gap = seats[1].offsetLeft - seats[0].offsetLeft; track.scrollTo({ left: Math.round(track.scrollLeft / gap) * gap, behavior: still.matches ? 'auto' : 'smooth' }); setTimeout(() => { delete track.dataset.held; }, 420); });
+track.addEventListener('dragstart', (e) => e.preventDefault()); new ResizeObserver(look).observe(track); look();
