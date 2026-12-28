@@ -11,7 +11,7 @@
 <style>
 /* Hallmark · call to action · custom · component scope · signature: your friend's name lands in the headline while you type it */
 /* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V4 · weakest: S, a referral is a familiar offer; the name inside the headline makes it personal */
-/* Hallmark · waive 26b · You both get $10 off the first box · an empty name falls back to "a friend", so the invitation for the first box can always be copied */
+/* Hallmark · waive 26b · You both get $10 off the first box · the field starts empty and an empty name reads "a friend", so the invitation for the first box can always be copied */
 /* Hallmark · waive 38iii · $10 for Sam · the name is the one word the visitor writes, so its colour marks the blank they filled in */
 :root {
   --rf-bg: oklch(87% 0.082 58);
@@ -36,6 +36,7 @@ body { background: var(--rf-bg); color: var(--rf-ink); font-family: var(--rf-fon
 
 .rf { display: grid; grid-template-rows: 1fr auto; padding: 36px max(40px, calc((100% - 1480px) / 2)) 28px; }
 .rf-title { align-self: center; padding-bottom: 24px; font-size: min(17vw, var(--rf-fit, 11vw), 15rem); font-weight: 800; line-height: 0.92; letter-spacing: -0.06em; }
+.rf-title:not(:has([data-name])) { font-size: 12rem; letter-spacing: -0.05em; }
 .rf-title > span { display: block; width: max-content; white-space: nowrap; }
 .rf-name { color: var(--rf-red); text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.08em; text-decoration-skip-ink: none; }
 
@@ -76,11 +77,12 @@ body { background: var(--rf-bg); color: var(--rf-ink); font-family: var(--rf-fon
     <div class="rf-low">
       <div class="rf-form">
         <label for="rf-field">Your friend’s first name</label>
-        <input class="rf-field" id="rf-field" type="text" maxlength="12" autocomplete="off" autocapitalize="words" spellcheck="false" value="Sam" data-field>
-        <fieldset class="rf-tones" aria-label="Tone of the invitation" data-tones>
-          <label><input type="radio" name="rf-tone" value="0" checked>Friendly</label>
-          <label><input type="radio" name="rf-tone" value="1">Short</label>
-          <label><input type="radio" name="rf-tone" value="2">Nagging</label>
+        <input class="rf-field" id="rf-field" type="text" maxlength="12" autocomplete="off" autocapitalize="words" spellcheck="false" data-field>
+        <!-- The three messages. {name} is the friend, {link} is the address in data-link. -->
+        <fieldset class="rf-tones" aria-label="Tone of the invitation" data-tones data-link="larder.example/pear-42">
+          <label><input type="radio" name="rf-tone" data-note="Hi {name}, I get a box of groceries from Larder and it has saved my Sundays. Here is $10 off your first one: {link}" checked>Friendly</label>
+          <label><input type="radio" name="rf-tone" data-note="{name}: $10 off good groceries. {link}">Short</label>
+          <label><input type="radio" name="rf-tone" data-note="{name}, you said you would cook more. That was in March. Here is $10 to begin with: {link}">Nagging</label>
         </fieldset>
         <p class="rf-terms">You both get $10 off the first box. Yours arrives when theirs does. Sample offer and code.</p>
       </div>
@@ -101,16 +103,44 @@ body { background: var(--rf-bg); color: var(--rf-ink); font-family: var(--rf-fon
   const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
   root.dataset.js = '';
 
-  const LINK = 'larder.example/pear-42';
-  const NOTES = [
-    (n) => `${n ? `Hi ${n}` : 'Hi'}, I get a box of groceries from Larder and it has saved my Sundays. Here is $10 off your first one: ${LINK}`,
-    (n) => `${n ? `${n}: ` : ''}$10 off good groceries. ${LINK}`,
-    (n) => `${n ? `${n}, you` : 'You'} said you would cook more. That was in March. Here is $10 to begin with: ${LINK}`,
-  ];
+  // Any headline works. Type plain text in the heading: it is split into even lines and only shrinks when it has to.
+  // To choose the lines yourself, wrap each one in a <span>. room() returns the space the words may use, in pixels.
+  const typed = new WeakMap();
+  function fitHeadline(h, { lines = 3, room }) {
+    if (!typed.has(h)) typed.set(h, { words: h.textContent.trim().split(/\s+/), own: [...h.querySelectorAll(':scope > span')].map((s) => s.textContent.trim().replace(/\s+/g, ' ')).filter(Boolean) });
+    h.style.fontSize = '';
+    const { words, own } = typed.get(h), css = getComputedStyle(h), cap = parseFloat(css.fontSize), high = (parseFloat(css.lineHeight) || cap * 1.1) / cap, { width, height } = room();
+    const pen = fitHeadline.pen ??= document.createElement('canvas').getContext('2d');
+    pen.font = `${css.fontStyle} ${css.fontWeight} ${cap}px ${css.fontFamily}`; pen.letterSpacing = css.letterSpacing === 'normal' ? '0px' : css.letterSpacing;
+    const long = (t) => pen.measureText(css.textTransform === 'uppercase' ? t.toUpperCase() : t).width, size = (set) => Math.min(cap, (cap * width) / Math.max(...set.map(long)), height / (set.length * high));
+    // The most even way to break the words into n lines
+    const split = (from, n) => {
+      if (n === 1) return [words.slice(from).join(' ')];
+      let best = null, least = Infinity;
+      for (let i = from + 1; i <= words.length - n + 1; i++) { const set = [words.slice(from, i).join(' '), ...split(i, n - 1)], w = Math.max(...set.map(long)); if (w < least) { least = w; best = set; } }
+      return best;
+    };
+    const ways = Array.from({ length: Math.min(lines, words.length) }, (_, i) => split(0, i + 1)), top = Math.max(...ways.map(size));
+    const set = own.length > 1 && size(own) >= top * 0.8 ? own : ways.find((w) => size(w) >= top * 0.94), px = Math.floor(size(set) * 10) / 10;
+    h.removeAttribute('aria-label');
+    h.replaceChildren(...set.flatMap((t, i) => { const s = document.createElement('span'); s.style.display = 'block'; s.style.whiteSpace = 'nowrap'; s.textContent = t; return i ? [' ', s] : [s]; }));
+    h.style.fontSize = `${px}px`;
+    return { lines: set, px };
+  }
+  // Without a name, the word and the comma after it go, and the sentence starts with a capital.
+  const note = (name) => {
+    const t = $('[data-tones] :checked').dataset.note.replace('{link}', $('[data-tones]').dataset.link);
+    if (name) return t.replaceAll('{name}', name);
+    const bare = t.replace(/ ?\{name\}/g, '').replace(/^[,:;]\s*/, '');
+    return bare[0].toUpperCase() + bare.slice(1);
+  };
   const title = $('.rf-title'), field = $('[data-field]'), text = $('[data-text]'), say = $('[data-say]');
+
+  const nobody = $('[data-name]')?.textContent;
 
   // The headline is measured at 100px and then scaled, so every name fits on one line.
   function fit() {
+    if (!$('[data-name]')) { fitHeadline(title, { lines: 3, room: () => ({ width: title.clientWidth, height: Math.max(220, Math.min(innerHeight, 860) - $('.rf-low').offsetHeight - 100) }) }); return; }
     title.style.fontSize = '100px';
     const wide = Math.max(...[...title.children].map((x) => x.getBoundingClientRect().width));
     title.style.fontSize = '';
@@ -118,9 +148,9 @@ body { background: var(--rf-bg); color: var(--rf-ink); font-family: var(--rf-fon
   }
   function write() {
     const raw = field.value.trim(), name = raw && raw[0].toUpperCase() + raw.slice(1);
-    $('[data-name]').textContent = name || 'a friend';
+    if ($('[data-name]')) $('[data-name]').textContent = name || nobody;
+    text.textContent = note(name);
     fit();
-    text.textContent = NOTES[$('[data-tones] :checked').value](name);
     $('[data-copy]').textContent = name ? `Copy ${name}${/s$/i.test(name) ? '’' : '’s'} invitation` : 'Copy the invitation';
     say.textContent = '';
   }

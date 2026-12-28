@@ -5,9 +5,9 @@ Build the header of Margin Notes, an independent bookshop, where the navigation 
 ## Composition
 
 - Container 1240px max; padding 16px, 24px from 768px, 40px from 1024px. A 6px ink band along the top covers the ribbons' top ends, so they seem to come out from under it.
-- 768px and up: one row, at least 112px tall. Wordmark left (name, then "An independent bookshop"); ribbons right, 8px apart (12px from 1024px), each `clamp(84px, 7.4vw, 104px)` wide.
-- Each ribbon is a 200px link with its content at the bottom (label, a two-line note area, 28px for the tail), pulled up with `translateY(-96px)`. Its `li` is 112px tall with `clip-path: inset(0 -24px -200px -24px)`, which clips only above the header, so ribbons hang freely over the page.
-- Under 768px: the wordmark and one ink "Menu" ribbon, 76px wide. It drops a full-width list under the header; each row has a small notched swatch in its colour, the label at 18px and the note.
+- 768px and up: one row, at least 116px tall. Wordmark left (name, then "An independent bookshop"); ribbons right. Each is as wide as its name needs, within limits, and a long name takes two lines, so one ribbon more still fits.
+- Each ribbon is a 200px link with its content at the bottom (label, a two-line note area, 28px for the tail), pulled up with `translateY(-88px)`. Its `li` is 116px tall with `clip-path: inset(0 -24px -200px -24px)`, which clips only above the header, so ribbons hang freely over the page.
+- Under 768px: the wordmark and one ink "Menu" ribbon, 76px wide, that hangs over the page without making the header taller. It drops a full-width list under the header; each row has a small notched swatch in its colour, the label at 18px and the note.
 
 ## Art direction
 
@@ -17,9 +17,9 @@ Build the header of Margin Notes, an independent bookshop, where the navigation 
 
 ## Interaction
 
-- Rest: `translateY(-96px)`, notes at opacity 0 with their space kept.
+- Rest: `translateY(-88px)`, notes at opacity 0 with their space kept.
 - Hover and focus: the ribbon drops 28px (420ms, `cubic-bezier(0.16, 1, 0.3, 1)`) and the note fades in after 80ms.
-- Current (`aria-current="page"`): rests at `-52px` with its note shown and drops 8px more on hover, so it always hangs longest.
+- Current (`aria-current="page"`): rests at `-44px` with its note shown and drops 8px more on hover, so it always hangs longest.
 - Active: the shadow tightens, as if pressed to the page.
 - Phones: Menu is a button with `aria-expanded` and `aria-controls`. Opening drops it 28px and unrolls the list with `clip-path: inset()` over 320ms. Esc closes and returns focus; outside taps, link choices and tabbing out close it.
 
@@ -33,7 +33,7 @@ Build the header of Margin Notes, an independent bookshop, where the navigation 
 
 ## Content
 
-Brand, tagline, labels and notes are placeholders. Keep notes to about three words so they fit two lines.
+Brand, tagline, labels and notes are placeholders. To make it yours, type over the names and notes, give each `<li>` one of the five colour classes, and move `aria-current="page"`. Keep notes to about three words so they fit two lines.
 
 ## Dependencies
 
@@ -51,7 +51,7 @@ Google Fonts: Fraunces (variable opsz, wght, SOFT) and Rethink Sans (400, 500, 6
 - [ ] Five ribbons in five colours hang from under the top band at 768px and wider.
 - [ ] Hover or Tab drops a ribbon and shows its note.
 - [ ] The current ribbon hangs longest with its note showing.
-- [ ] Under 768px the Menu ribbon opens the list; Esc closes it and focus returns.
+- [ ] Under 768px the header ends just below the shop name, and the Menu ribbon opens the list; Esc closes it and focus returns.
 - [ ] Every label and note passes 4.5:1.
 - [ ] With reduced motion ribbons switch instantly.
 - [ ] With scripting off every link is reachable at every width.

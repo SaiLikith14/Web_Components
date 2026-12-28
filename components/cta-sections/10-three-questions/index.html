@@ -34,15 +34,14 @@ body { background: var(--tq-bg); color: var(--tq-ink); font-family: var(--tq-fon
 .tq :focus-visible { outline: 3px solid var(--tq-focus); outline-offset: 3px; }
 
 .tq { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); font-size: 1.125rem; }
-.tq-ask { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; padding: 44px 48px 24px max(44px, calc((100vi - 1560px) / 2)); }
+.tq-ask { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding: 44px 48px 28px max(44px, calc((100vi - 1560px) / 2)); }
 .tq-title, .tq-verdict { font-size: clamp(3rem, 0.5rem + 5.9vw, 7rem); font-weight: 700; line-height: 0.96; letter-spacing: -0.04em; overflow-wrap: break-word; }
-.tq-title { max-width: 9ch; }
-.tq-row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 24px; padding: 12px 0; border-top: 2px solid var(--tq-line); }
-.tq-row legend { float: left; padding: 8px 0; font-size: clamp(1.25rem, 1rem + 0.7vw, 1.625rem); font-weight: 500; line-height: 1.2; text-wrap: balance; }
-.tq-pick { display: flex; gap: 4px; }
-.tq-pick label { position: relative; display: grid; place-items: center; min-width: 68px; min-height: 52px; font-size: 1.375rem; font-weight: 500; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; cursor: pointer; }
+.tq-row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 24px; padding: 20px 0; border-top: 2px solid var(--tq-line); }
+.tq-row legend { float: left; padding: 8px 0; font-size: clamp(1.25rem, 1rem + 0.9vw, 1.875rem); font-weight: 500; line-height: 1.2; text-wrap: balance; }
+.tq-pick { display: flex; gap: 8px; }
+.tq-pick label { position: relative; display: grid; place-items: center; min-width: 96px; min-height: 72px; border: 2px solid var(--tq-ink); font-size: 1.625rem; font-weight: 700; cursor: pointer; }
 .tq-pick label:hover { background: var(--tq-over); }
-.tq-pick label:has(:checked) { background: var(--tq-ink); color: var(--tq-bg); text-decoration: none; }
+.tq-pick label:has(:checked) { background: var(--tq-ink); color: var(--tq-bg); }
 .tq-pick label:has(:focus-visible) { outline: 3px solid var(--tq-focus); outline-offset: 3px; }
 .tq-pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 
@@ -61,9 +60,10 @@ body { background: var(--tq-bg); color: var(--tq-ink); font-family: var(--tq-fon
   .tq-why { margin-top: 16px; font-size: 1.25rem; }
 }
 @media (max-width: 479px) {
-  .tq-row { gap: 8px; }
+  .tq-row { gap: 12px; padding: 16px 0; }
   .tq-row legend { font-size: 1.1875rem; }
-  .tq-pick label { min-width: 52px; font-size: 1.25rem; }
+  .tq-pick { gap: 4px; }
+  .tq-pick label { min-width: 60px; min-height: 60px; font-size: 1.375rem; }
   .tq-go { min-height: 64px; font-size: 1.25rem; }
 }
 </style>
@@ -98,6 +98,10 @@ body { background: var(--tq-bg); color: var(--tq-ink); font-family: var(--tq-fon
         <p class="tq-done" role="status" data-done>A fictional firm, for this demo.</p>
       </div>
     </div>
+    <!-- The verdicts. data-yes: from how many "yes" answers it counts. In each: verdict, reason, button. -->
+    <template data-yes="0"><p>No. Keep your money.</p><p>A small, simple business can do its own books. Our checklist shows what to save and when to send it.</p><p>Get the free checklist</p></template>
+    <template data-yes="1"><p>Maybe. Let us talk once.</p><p>Because {why}, one call could save you a mistake. After that you may be fine alone.</p><p>Book one free call</p></template>
+    <template data-yes="2"><p>Yes. You do.</p><p>Because {why}. That is exactly the work we take off people.</p><p>Start with Tallyho</p></template>
   </section>
 </main>
 <script>
@@ -106,33 +110,50 @@ body { background: var(--tq-bg); color: var(--tq-ink); font-family: var(--tq-fon
   const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
   root.dataset.js = '';
 
-  const go = $('[data-primary]'), done = $('[data-done]'), rows = $$('.tq-row');
+  // Any headline works. Type plain text in the heading: it is split into even lines and only shrinks when it has to.
+  // To choose the lines yourself, wrap each one in a <span>. room() returns the space the words may use, in pixels.
+  const typed = new WeakMap();
+  function fitHeadline(h, { lines = 3, room }) {
+    if (!typed.has(h)) typed.set(h, { words: h.textContent.trim().split(/\s+/), own: [...h.querySelectorAll(':scope > span')].map((s) => s.textContent.trim().replace(/\s+/g, ' ')).filter(Boolean) });
+    h.style.fontSize = '';
+    const { words, own } = typed.get(h), css = getComputedStyle(h), cap = parseFloat(css.fontSize), high = (parseFloat(css.lineHeight) || cap * 1.1) / cap, { width, height } = room();
+    const pen = fitHeadline.pen ??= document.createElement('canvas').getContext('2d');
+    pen.font = `${css.fontStyle} ${css.fontWeight} ${cap}px ${css.fontFamily}`; pen.letterSpacing = css.letterSpacing === 'normal' ? '0px' : css.letterSpacing;
+    const long = (t) => pen.measureText(css.textTransform === 'uppercase' ? t.toUpperCase() : t).width, size = (set) => Math.min(cap, (cap * width) / Math.max(...set.map(long)), height / (set.length * high));
+    // The most even way to break the words into n lines
+    const split = (from, n) => {
+      if (n === 1) return [words.slice(from).join(' ')];
+      let best = null, least = Infinity;
+      for (let i = from + 1; i <= words.length - n + 1; i++) { const set = [words.slice(from, i).join(' '), ...split(i, n - 1)], w = Math.max(...set.map(long)); if (w < least) { least = w; best = set; } }
+      return best;
+    };
+    const ways = Array.from({ length: Math.min(lines, words.length) }, (_, i) => split(0, i + 1)), top = Math.max(...ways.map(size));
+    const set = own.length > 1 && size(own) >= top * 0.8 ? own : ways.find((w) => size(w) >= top * 0.94), px = Math.floor(size(set) * 10) / 10;
+    h.removeAttribute('aria-label');
+    h.replaceChildren(...set.flatMap((t, i) => { const s = document.createElement('span'); s.style.display = 'block'; s.style.whiteSpace = 'nowrap'; s.textContent = t; return i ? [' ', s] : [s]; }));
+    h.style.fontSize = `${px}px`;
+    return { lines: set, px };
+  }
+  // Your headline takes three lines at most, so the questions stay on the first screen.
+  const title = $('.tq-title');
+  const fit = () => { const css = getComputedStyle(title.parentElement); fitHeadline(title, { lines: 3, room: () => ({ width: title.parentElement.clientWidth - parseFloat(css.paddingLeft) - parseFloat(css.paddingRight), height: 1e4 }) }); };
+  fit();
+  if (document.fonts) document.fonts.ready.then(fit);
+  addEventListener('resize', fit);
+
+  const go = $('[data-primary]'), done = $('[data-done]'), rows = $$('.tq-row'), sample = done.textContent;
+  const parts = [$('[data-verdict]'), $('[data-reason]'), go], first = parts.map((p) => p.textContent);
+  const COUNT = ['', 'One', 'Two', 'Three', 'Four', 'Five'];
   const list = (a) => (a.length > 1 ? `${a.slice(0, -1).join(', ')} and ${a.at(-1)}` : a[0]);
 
   function judge() {
     const picked = rows.map((r) => r.querySelector(':checked')?.value), left = picked.filter((x) => !x).length;
     const why = rows.filter((_, i) => picked[i] === 'yes').map((r) => r.dataset.why);
-    let verdict, reason, button = 'Talk to Tallyho';
-    if (left) {
-      verdict = ['', 'One to go.', 'Two to go.', 'We can tell you.'][left];
-      reason = 'Answer three questions and we will tell you honestly, even if the answer is no.';
-    } else if (!why.length) {
-      verdict = 'No. Keep your money.';
-      reason = 'A small, simple business can do its own books. Our checklist shows what to save and when to send it.';
-      button = 'Get the free checklist';
-    } else if (why.length === 1) {
-      verdict = 'Maybe. Let us talk once.';
-      reason = `Because ${why[0]}, one call could save you a mistake. After that you may be fine alone.`;
-      button = 'Book one free call';
-    } else {
-      verdict = 'Yes. You do.';
-      reason = `Because ${list(why)}. That is exactly the work we take off people.`;
-      button = 'Start with Tallyho';
-    }
-    $('[data-verdict]').textContent = verdict;
-    $('[data-reason]').textContent = reason;
-    go.textContent = button;
-    done.textContent = 'A fictional firm, for this demo.';
+    let text = [...first];
+    if (left && left < rows.length) text[0] = `${COUNT[left] || left} to go.`;
+    if (!left) text = [...$$('template').findLast((t) => Number(t.dataset.yes) <= why.length).content.children].map((p) => p.textContent.replace('{why}', () => list(why)));
+    parts.forEach((p, i) => { p.textContent = text[i]; });
+    done.textContent = sample;
   }
   $('[data-questions]').addEventListener('change', judge);
   go.addEventListener('click', () => { done.textContent = 'Thank you. This is a demo, so nothing was sent.'; });

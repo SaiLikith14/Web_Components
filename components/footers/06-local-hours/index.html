@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="A restaurant footer with weekly hours and a scrubber that previews any hour of the day in Lisbon time.">
+<meta name="description" content="A restaurant footer that reads its own hours table to say if the kitchen is open now, with a slider that previews any hour of the day.">
 <title>Local Hours footer for Ostra</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -54,6 +54,7 @@ body {
   font-size: 16px;
   line-height: 1.5;
 }
+.lh [hidden] { display: none; }
 .lh.is-night {
   --lh-ink: var(--lh-foam);
   --lh-muted: var(--lh-foam-muted);
@@ -144,7 +145,7 @@ body {
   margin: 0;
   font-family: var(--lh-font-display);
   font-weight: 400;
-  font-size: clamp(72px, 14vw, 168px);
+  font-size: clamp(72px, 12vw, 144px);
   line-height: 0.85;
   letter-spacing: -0.02em;
   overflow-wrap: break-word;
@@ -152,7 +153,7 @@ body {
 }
 .lh-where { margin: 12px 0 0; color: var(--lh-muted); }
 
-.lh-status { margin: 32px 0 0; max-width: 32ch; }
+.lh-status { margin: 24px 0 0; max-width: 32ch; }
 .lh-state {
   display: block;
   font-family: var(--lh-font-display);
@@ -163,8 +164,8 @@ body {
 }
 .lh-detail { display: block; margin-top: 4px; color: var(--lh-muted); }
 
-.lh-scrub { margin-top: 24px; max-width: 520px; }
-.lh-scrub-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.lh-scrub { margin-top: 20px; max-width: 520px; }
+.lh-scrub-head { display: flex; align-items: center; gap: 12px; min-height: 44px; }
 .lh-scrub label { font-size: 15px; }
 .lh-scrub output { font-variant-numeric: tabular-nums; font-size: 15px; color: var(--lh-muted); }
 .lh-range {
@@ -191,7 +192,7 @@ body {
   background: currentColor;
 }
 .lh-range::-moz-range-thumb { width: 24px; height: 24px; border: 0; border-radius: 50%; background: currentColor; }
-.lh-range:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 4px; }
+.lh-range:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; border-radius: 4px; }
 .lh-ticks {
   display: flex;
   justify-content: space-between;
@@ -203,25 +204,24 @@ body {
   font-variant-numeric: tabular-nums;
 }
 .lh-now {
-  display: inline-flex;
-  align-items: center;
   min-height: 44px;
-  margin-top: 12px;
-  padding: 0 20px;
-  border: 1px solid currentColor;
-  border-radius: 999px;
-  background: transparent;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: none;
   color: inherit;
   font: inherit;
+  font-size: 15px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
   white-space: nowrap;
   cursor: pointer;
-  transition: transform 120ms ease;
 }
-.lh-now:hover { background: var(--lh-ink); color: var(--lh-ground); }
-.lh-now:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-.lh-now[aria-pressed="true"] { background: var(--lh-ink); color: var(--lh-ground); }
-.lh-now:active { transform: translateY(1px); }
-.lh-now:disabled { background: transparent; color: var(--lh-muted); border-style: dashed; cursor: not-allowed; }
+.lh-now:hover { text-decoration-thickness: 2px; }
+.lh-now:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 2px; }
+.lh-now:active { color: var(--lh-muted); }
+.lh-now:disabled { color: var(--lh-muted); cursor: not-allowed; }
 .lh-range:active { cursor: grabbing; }
 
 /* Hours */
@@ -254,18 +254,19 @@ body {
 .lh-reserve {
   display: inline-flex;
   align-items: center;
-  justify-self: start;
-  min-height: 44px;
-  padding: 0 24px;
+  min-height: 48px;
+  margin-top: 20px;
+  padding: 0 28px;
   border-radius: 999px;
   background: var(--lh-ink);
   color: var(--lh-ground);
+  font-weight: 500;
   text-decoration: none;
   white-space: nowrap;
-  transition: transform 200ms ease;
+  transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
 }
-.lh-reserve:hover { transform: translateY(-2px); }
-.lh-reserve:active { transform: translateY(0); }
+@media (hover: hover) and (pointer: fine) { .lh-reserve:hover { transform: translateY(-2px); } }
+.lh-reserve:active { transform: scale(0.97); }
 .lh-reserve:focus-visible { outline: 2px solid var(--lh-ink); outline-offset: 3px; }
 .lh-nav ul { display: flex; flex-wrap: wrap; gap: 0 24px; margin: 0; padding: 0; list-style: none; }
 .lh-nav a, .lh-base address a {
@@ -286,7 +287,7 @@ body {
 @media (min-width: 720px) {
   .lh { --lh-r: 128px; --lh-disc: 28px; }
   .lh-grid { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 48px; }
-  .lh-base { grid-template-columns: auto auto minmax(0, 1fr); align-items: center; gap: 24px 40px; }
+  .lh-base { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 16px 40px; }
   .lh-legal { grid-column: 1 / -1; }
 }
 @media (min-width: 1100px) {
@@ -294,14 +295,14 @@ body {
   .lh-grid { gap: 96px; }
   .lh-table td span { display: inline; }
   .lh-table td span + span::before { content: ", "; }
-  .lh-base { grid-template-columns: auto auto minmax(0, 1fr) auto; }
+  .lh-base { grid-template-columns: auto minmax(0, 1fr) auto; }
   .lh-nav ul { justify-content: flex-end; }
   .lh-legal { grid-column: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .lh-layer, .lh-arm, .lh-now, .lh-reserve { transition: none; }
-  .lh-reserve:hover { transform: none; }
+  .lh-layer, .lh-arm, .lh-reserve { transition: none; }
+  .lh-reserve:hover, .lh-reserve:active { transform: none; }
 }
 </style>
 </head>
@@ -312,7 +313,8 @@ body {
 </main>
 <!-- sample page: end -->
 
-<footer class="lh">
+<!-- data-zone is the time zone of the place, for example Europe/Paris or America/New_York -->
+<footer class="lh" data-zone="Europe/Lisbon">
   <div class="lh-sky" aria-hidden="true">
     <div class="lh-layer lh-layer--dawn" data-stop="dawn"></div>
     <div class="lh-layer lh-layer--day is-on" data-stop="day"></div>
@@ -324,7 +326,7 @@ body {
 
   <div class="lh-wrap">
     <div class="lh-horizon" aria-hidden="true">
-      <p class="lh-clock" data-lh-clock>Lisbon time</p>
+      <p class="lh-clock">Lisbon <span data-lh-clock></span></p>
       <div class="lh-track"></div>
       <div class="lh-arm" data-lh-arm>
         <span class="lh-sun"></span>
@@ -341,25 +343,27 @@ body {
         <p class="lh-where">Seafood and white wine by the river in Lisbon.</p>
 
         <p class="lh-status" aria-live="polite" data-lh-status>
-          <span class="lh-state">Lisbon hours</span>
-          <span class="lh-detail">The full week is listed here, in Lisbon time.</span>
+          <span class="lh-state">Opening hours</span>
+          <span class="lh-detail">The full week is listed here.</span>
         </p>
+        <a class="lh-reserve" href="#reserve">Reserve a table</a>
 
         <div class="lh-scrub" data-lh-scrub hidden>
           <div class="lh-scrub-head">
-            <label for="lh-hour">Preview an hour today</label>
+            <label for="lh-hour">Try another hour today</label>
             <output for="lh-hour" data-lh-out>12:00</output>
+            <button class="lh-now" type="button" data-lh-now hidden>Back to now</button>
           </div>
           <input class="lh-range" id="lh-hour" type="range" min="0" max="23.5" step="0.5" value="12">
           <ul class="lh-ticks" aria-hidden="true">
             <li>00</li><li>06</li><li>12</li><li>18</li><li>24</li>
           </ul>
-          <button class="lh-now" type="button" data-lh-now aria-pressed="true">Now</button>
         </div>
       </div>
 
       <div class="lh-hours">
         <h2>Sample hours, Lisbon time</h2>
+        <!-- The only place the hours are written. The script reads the times from here: 18:30, 6 pm, noon and midnight all work. -->
         <table class="lh-table">
           <tbody>
             <tr data-day="0"><th scope="row">Monday</th><td class="is-closed">Closed</td></tr>
@@ -376,7 +380,6 @@ body {
 
     <div class="lh-base">
       <address>Travessa do Mexilhão 9, 1200-418 Lisboa<br><a href="tel:+351210000000">+351 210 000 000</a></address>
-      <a class="lh-reserve" href="#reserve">Reserve a table</a>
       <nav class="lh-nav" aria-label="Footer">
         <ul>
           <li><a href="#menu">Menu</a></li>
@@ -394,18 +397,10 @@ body {
 (function () {
   var root = document.querySelector('.lh');
   if (!root) return;
+  root.setAttribute('data-js', '');
 
-  // Sample hours in minutes from midnight, Monday first. 1440 means midnight.
-  var HOURS = [
-    [],
-    [[1110, 1380]],
-    [[1110, 1380]],
-    [[750, 900], [1110, 1380]],
-    [[750, 900], [1110, 1440]],
-    [[750, 1440]],
-    [[750, 1020]]
-  ];
-  var DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+  // The words the script adds. Translate them here.
+  var SAY = { open: 'Open', closed: 'Closed', now: 'now', at: 'at', until: 'Until', opens: 'Opens', today: 'today', tomorrow: 'tomorrow', midnight: 'midnight' };
   var SHORT = { Mon: 0, Tue: 1, Wed: 2, Thu: 3, Fri: 4, Sat: 5, Sun: 6 };
 
   var statusEl = root.querySelector('[data-lh-status]');
@@ -419,11 +414,56 @@ body {
   var arm = root.querySelector('[data-lh-arm]');
   var layers = root.querySelectorAll('.lh-layer');
   var rows = root.querySelectorAll('.lh-table tr[data-day]');
+  var mark = root.querySelector('.lh-mark');
+
+  // A long name shrinks until its longest word fits the column.
+  function fitName() {
+    mark.style.fontSize = '';
+    mark.style.width = 'min-content';
+    mark.style.overflowWrap = 'normal';
+    var need = mark.getBoundingClientRect().width;
+    mark.style.width = mark.style.overflowWrap = '';
+    var room = mark.getBoundingClientRect().width;
+    if (need > room) mark.style.fontSize = parseFloat(getComputedStyle(mark).fontSize) * room / need * 0.99 + 'px';
+  }
+  fitName();
+  if (document.fonts) document.fonts.ready.then(fitName);
+  window.addEventListener('resize', fitName);
+
+  // Read the week from the table, in minutes from midnight. Returns null when a time cannot be understood.
+  function readTimes(text) {
+    var found = [], out = [], m, re = /noon|midday|midnight|(\d{1,2})(?:[:.h](\d{2}))?\s*(a\.?m\b|p\.?m\b)?/gi;
+    while ((m = re.exec(text))) {
+      if (!m[1]) { found.push({ min: /^mid(n)/i.test(m[0]) ? 1440 : 720, half: 'x' }); continue; }
+      var h = Number(m[1]), half = m[3] ? m[3].charAt(0).toLowerCase() : '';
+      if (h > 24 || Number(m[2] || 0) > 59) return null;
+      if (half) h = h % 12 + (half === 'p' ? 12 : 0);
+      found.push({ min: h * 60 + Number(m[2] || 0), half: half, raw: Number(m[1]) });
+    }
+    if (found.length % 2) return null;
+    for (var i = 0; i < found.length; i += 2) {
+      var a = found[i], b = found[i + 1];
+      // "6 to 11 pm" means 6 pm, "9 to 5 pm" means 9 am
+      if (a.half === '' && b.half === 'p' && a.raw % 12 < b.raw % 12) a.min = (a.raw % 12 + 12) * 60 + a.min % 60;
+      var from = a.min % 1440, to = b.min;
+      out.push([from, to <= from ? to + 1440 : to]);
+    }
+    return out;
+  }
+  var HOURS = [], DAYS = [], known = rows.length === 7, twelve = false;
+  rows.forEach(function (row) {
+    var day = Number(row.getAttribute('data-day')), text = Array.prototype.map.call(row.querySelectorAll('td'), function (td) { return td.innerHTML.replace(/<[^>]+>/g, ' '); }).join(' ');
+    HOURS[day] = readTimes(text);
+    DAYS[day] = row.querySelector('th').textContent.trim();
+    if (!HOURS[day]) known = false;
+    if (/\d\s*[ap]\.?m/i.test(text)) twelve = true;
+  });
+  if (!known) { console.warn('Local Hours: a time in the hours table could not be read, so the open or closed line is off.'); return; }
 
   var parts;
   try {
     parts = new Intl.DateTimeFormat('en-GB', {
-      timeZone: 'Europe/Lisbon', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+      timeZone: root.getAttribute('data-zone'), weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
     });
   } catch (e) {
     return;
@@ -432,22 +472,29 @@ body {
   var previewing = false;
   var angle = null;
 
-  function lisbonNow() {
+  function placeNow() {
     var o = {};
     parts.formatToParts(new Date()).forEach(function (p) { o[p.type] = p.value; });
     return { day: SHORT[o.weekday] || 0, min: (parseInt(o.hour, 10) % 24) * 60 + parseInt(o.minute, 10) };
   }
 
+  // Times are written the way the table writes them.
   function hhmm(min) {
-    if (min >= 1440) return 'midnight';
-    var h = Math.floor(min / 60), m = Math.round(min % 60);
-    return (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m;
+    if (min === 1440) return SAY.midnight;
+    min = min % 1440;
+    var h = Math.floor(min / 60), m = Math.round(min % 60), mm = (m < 10 ? '0' : '') + m;
+    if (twelve) return (h % 12 || 12) + (m ? ':' + mm : '') + (h < 12 ? ' am' : ' pm');
+    return (h < 10 ? '0' : '') + h + ':' + mm;
   }
 
   function statusAt(day, min) {
-    var today = HOURS[day];
+    var today = HOURS[day], last = HOURS[(day + 6) % 7];
     for (var i = 0; i < today.length; i++) {
       if (min >= today[i][0] && min < today[i][1]) return { open: true, until: today[i][1] };
+    }
+    // Still open from the evening before
+    for (var k = 0; k < last.length; k++) {
+      if (min + 1440 < last[k][1]) return { open: true, until: last[k][1] - 1440 };
     }
     for (var d = 0; d < 8; d++) {
       var list = HOURS[(day + d) % 7];
@@ -459,9 +506,9 @@ body {
   }
 
   function whenText(s) {
-    if (s.ahead === 0) return 'opens at ' + hhmm(s.at) + ' today';
-    if (s.ahead === 1) return 'opens tomorrow at ' + hhmm(s.at);
-    return 'opens ' + DAYS[s.day] + ' at ' + hhmm(s.at);
+    if (s.open) return SAY.until + ' ' + hhmm(s.until);
+    if (s.ahead < 0) return '';
+    return SAY.opens + ' ' + (s.ahead === 0 ? SAY.today : s.ahead === 1 ? SAY.tomorrow : DAYS[s.day]) + ' ' + SAY.at + ' ' + hhmm(s.at);
   }
 
   function stopFor(hour) {
@@ -491,8 +538,8 @@ body {
   }
 
   function render() {
-    var now = lisbonNow();
-    clock.textContent = 'Lisbon ' + hhmm(now.min);
+    var now = placeNow();
+    clock.textContent = hhmm(now.min);
     rows.forEach(function (row) {
       var isToday = Number(row.getAttribute('data-day')) === now.day;
       row.classList.toggle('is-today', isToday);
@@ -500,29 +547,21 @@ body {
       else row.removeAttribute('aria-current');
     });
 
-    var min, s;
-    if (previewing) {
-      min = Math.round(parseFloat(range.value) * 60);
-      s = statusAt(now.day, min);
-      stateEl.textContent = (s.open ? 'Open' : 'Closed') + ' at ' + hhmm(min);
-      detailEl.textContent = s.open ? 'Until ' + hhmm(s.until) + ' today' : capital(whenText(s));
-    } else {
-      min = now.min;
-      s = statusAt(now.day, min);
-      stateEl.textContent = s.open ? 'Open now' : 'Closed now';
-      detailEl.textContent = s.open ? 'Until ' + hhmm(s.until) + ', Lisbon time' : capital(whenText(s)) + ', Lisbon time';
-      range.value = String(Math.round(min / 30) / 2 > 23.5 ? 23.5 : Math.round(min / 30) / 2);
-    }
+    if (!previewing) range.value = String(Math.min(23.5, Math.round(now.min / 30) / 2));
+    var min = previewing ? Math.round(parseFloat(range.value) * 60) : now.min, s = statusAt(now.day, min);
+    say(stateEl, (s.open ? SAY.open : SAY.closed) + ' ' + (previewing ? SAY.at + ' ' + hhmm(min) : SAY.now));
+    say(detailEl, whenText(s));
     out.textContent = hhmm(Math.round(parseFloat(range.value) * 60));
-    range.setAttribute('aria-valuetext', out.textContent + ', ' + (statusAt(now.day, Math.round(parseFloat(range.value) * 60)).open ? 'open' : 'closed'));
-    nowBtn.setAttribute('aria-pressed', previewing ? 'false' : 'true');
+    range.setAttribute('aria-valuetext', out.textContent + ', ' + (s.open ? SAY.open : SAY.closed).toLowerCase());
+    nowBtn.hidden = !previewing;
     paintSky(min / 60);
   }
 
-  function capital(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
+  // Only touch the live text when it changes, so a screen reader is not told the same thing twice.
+  function say(el, text) { if (el.textContent !== text) el.textContent = text; }
 
   range.addEventListener('input', function () { previewing = true; render(); });
-  nowBtn.addEventListener('click', function () { previewing = false; render(); });
+  nowBtn.addEventListener('click', function () { previewing = false; render(); range.focus(); });
 
   scrub.hidden = false;
   render();

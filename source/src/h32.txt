@@ -7,12 +7,12 @@
   crit: 'P5 H5 E5 S5 R4 V5 · weakest: S, three controls and a loupe is the most this page can carry',
   doc: {
     what: 'Build a hero for Third Pull, a fictional print studio that works with three bright inks. The whole hero is one poster, printed by the page itself: a photo is split into yellow, pink and blue plates, each turned into dots at its own angle and laid on top of the others.',
-    comp: 'The parrot fills the right side from top to bottom. The headline is very large, starts on bare paper at the left, and runs over the photo. The sentence and button sit under it on bare paper. The ink controls are a row at the bottom left. On phones the photo is on top and the headline crosses its lower edge.',
+    comp: 'The parrot fills the right side from top to bottom. The headline is very large and stands on bare paper at the left, right up to the edge of the photo but never on it, in two to four lines. The sentence and button sit under it on bare paper. The ink controls are a row at the bottom left. On phones the photo is on top and the headline crosses its lower edge.',
     art: 'Bare off-white paper and three inks: sun yellow, fluorescent pink and medium blue. Every other colour comes from ink over ink. The headline is solid pink with the blue plate slightly out of place. Boldonse for the headline, Afacad for the rest.',
     inter: 'The loupe follows the pointer and enlarges the dots five times. Three switches lift one ink off the paper. A slider moves the plates out of line, from perfect to badly wrong.',
     acc: 'The photo has a real description and the headline is a real h1. The inks are switches with names, and the slider says its value. The loupe is extra and nothing depends on it. The page draws only when something changes. Without WebGL the plain photo and a pink headline are shown.',
-    content: 'Headline: "Slightly off." Sentence: "Posters pulled by hand in three bright inks, never quite the same twice." Button: "Print my poster". Inks: Yellow, Pink, Blue. Say that it is a sample studio.',
-    accept: ['Single dots of each ink can be seen in the loupe.', 'The three dot screens have different angles.', 'Overlapping inks make green, orange and violet.', 'The headline is easy to read over the photo.', 'The headline, sentence and button are visible at 1280 by 800.'] } }
+    content: 'To use your own words, type plain text over the heading in the HTML: the script splits it into even lines and shrinks it only when it has to, and hand-made lines can be kept by wrapping each one in a span. The photo is an ordinary img: any picture with strong colours works; keep crossorigin="anonymous" when it comes from another domain, and set its crop with object-position. Sample headline: "Slightly off." Sentence: "Posters pulled by hand in three bright inks, never quite the same twice." Button: "Print my poster". Inks: Yellow, Pink, Blue. Say that it is a sample studio.',
+    accept: ['Single dots of each ink can be seen in the loupe.', 'The three dot screens have different angles.', 'Overlapping inks make green, orange and violet.', 'The headline stays on the paper beside the photo at any length.', 'The headline, sentence and button are visible at 1280 by 800.'] } }
 === css
 :root {
   --so-paper: oklch(96% 0.012 90);
@@ -34,8 +34,7 @@
 .so-top p { font-size: 1.5rem; }
 .so-top a { padding: 8px 16px; background: var(--so-paper); color: inherit; text-underline-offset: 5px; pointer-events: auto; }
 .so-top a:hover { text-decoration-thickness: 3px; }
-.so-word { position: relative; margin-top: auto; color: var(--so-pink); font: 400 min(13.4cqi, 21svh)/1.42 var(--so-wide); letter-spacing: -0.04em; white-space: nowrap; pointer-events: none; }
-.so-word span { display: block; }
+.so-word { position: relative; margin-top: auto; color: var(--so-pink); font: 400 min(13.4cqi, 21svh)/1.42 var(--so-wide); letter-spacing: -0.04em; pointer-events: none; }
 .so[data-live] .so-word { opacity: 0; }
 .so-say { position: relative; max-width: 19em; margin-block: 16px 20px; font-size: 1.5rem; font-weight: 500; line-height: 1.2; pointer-events: none; }
 .so-go { position: relative; align-self: flex-start; min-height: 56px; padding: 0 28px; border: 2px solid var(--so-ink); background: var(--so-ink); color: var(--so-paper); font: 700 1.25rem/1 var(--so-font); cursor: pointer; }
@@ -70,7 +69,7 @@
   <div class="so-photo">{{img:h32-print:0:1600:crossorigin="anonymous" fetchpriority="high"}}</div>
   <canvas aria-hidden="true"></canvas>
   <div class="so-top"><p>Third Pull</p><a href="#">Visit the press</a></div>
-  <h1 class="so-word" id="so-word" aria-label="Slightly off."><span>Slightly</span><span>off.</span></h1>
+  <h1 class="so-word" id="so-word">Slightly off.</h1>
   <p class="so-say">Posters pulled by hand in three bright inks, never quite the same twice.</p>
   <button class="so-go" type="button" data-primary>Print my poster</button>
   <div class="so-press" role="group" aria-label="Printing press">
@@ -85,6 +84,16 @@
 const canvas = $('canvas'), img = $('.so-photo img'), frame = $('.so-photo'), word = $('.so-word'), off = $('[data-off]');
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 $('[data-primary]').addEventListener('click', () => { $('.so-note span').textContent = 'Ink is drying. This is a demo, so nothing is sent.'; });
+
+{{kit:headline}}
+
+const ready = document.fonts.load('400 100px Boldonse', word.textContent).catch(() => {}).then(() => document.fonts.ready);
+const narrow = matchMedia('(max-width: 767px), (max-width: 1023px) and (orientation: portrait)');
+// The headline stays on the bare paper beside the photo, in the height that the other parts leave free
+const fit = () => fitHeadline(word, { lines: 4, room: () => {
+  const top = $('.so-top'), left = top.offsetLeft; if (narrow.matches) return { width: top.clientWidth, height: innerHeight * 0.4 };
+  const others = [...root.children].filter((c) => ![word, canvas, frame].includes(c)).reduce((h, c) => h + c.offsetHeight, 0); return { width: frame.offsetLeft - left - 20, height: root.clientHeight - others - 110 };
+} });
 
 const PRESS = `#version 300 es
 precision highp float;
@@ -136,6 +145,7 @@ function start() {
   gl.bindTexture(gl.TEXTURE_2D, photo); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img); gl.generateMipmap(gl.TEXTURE_2D); setup(gl.LINEAR_MIPMAP_LINEAR);
   let W = 0, H = 0, k = 1, raf = 0, last = 0, lens = 0, lensTo = 0, mouse = [0, 0], shift = Number(off.value), on = [1, 1, 1], onTo = [1, 1, 1];
   function size() {
+    fit();
     W = root.clientWidth; H = root.clientHeight; k = Math.min(devicePixelRatio || 1, 2); canvas.width = W * k; canvas.height = H * k; gl.viewport(0, 0, canvas.width, canvas.height);
     const box = root.getBoundingClientRect(), f = frame.getBoundingClientRect(), cs = getComputedStyle(word), r = document.createRange(), walk = document.createTreeWalker(word, NodeFilter.SHOW_TEXT);
     pen.canvas.width = W * k; pen.canvas.height = H * k; pen.setTransform(k, 0, 0, k, 0, 0); pen.font = `400 ${cs.fontSize} ${cs.fontFamily}`; pen.letterSpacing = cs.letterSpacing;
@@ -157,7 +167,9 @@ function start() {
   $$('[data-ink]').forEach((c) => c.addEventListener('change', () => { onTo[c.dataset.ink] = c.checked ? 1 : 0; wake(); }));
   off.addEventListener('input', () => { off.setAttribute('aria-valuetext', `${off.value} of 30`); wake(); });
   canvas.addEventListener('webglcontextlost', () => { delete root.dataset.live; });
-  document.fonts.load('400 100px Boldonse', 'Slightly off.').catch(() => {}).then(() => document.fonts.ready).then(() => { root.dataset.live = ''; size(); new ResizeObserver(() => { if (root.clientWidth !== W || root.clientHeight !== H) size(); }).observe(root); });
+  ready.then(() => { root.dataset.live = ''; size(); new ResizeObserver(() => { if (root.clientWidth !== W || root.clientHeight !== H) size(); }).observe(root); });
+  return true;
 }
+ready.then(() => { fit(); new ResizeObserver(() => { if (root.dataset.live === undefined) fit(); }).observe(root); }); // also when there is no WebGL
 const begin = () => { try { start(); } catch (e) { console.warn(e.message); } };
 img.complete && img.naturalWidth ? begin() : img.addEventListener('load', begin, { once: true });

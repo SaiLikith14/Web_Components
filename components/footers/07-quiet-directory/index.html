@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quiet Directory footer for Lumen</title>
-<meta name="description" content="A fine-print directory footer with a breadcrumb, five link columns that fold into disclosures on phones, and a region selector.">
+<meta name="description" content="A quiet shop footer: name, address and phone on one line, five link columns that fold on phones, and a region selector.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* Hallmark · footer · custom · component scope · nav: none · footer: directory · signature: a fine-print directory whose legal line, policy links and currency note follow the chosen region */
-/* Hallmark · pre-emit critique: P4 H4 E5 S4 R5 V4 · weakest: S, a directory footer can belong to any shop; the region switch rewrites the legal entity, tax wording and local policy links so it reads as Lumen's own */
+/* Hallmark · footer · custom · component scope · nav: none · footer: directory · signature: a quiet directory under one line of contact details, whose legal name and policy links follow the chosen region */
+/* Hallmark · pre-emit critique: P4 H4 E5 S4 R5 V4 · weakest: S, a directory footer can belong to any shop; the region switch rewrites the legal entity and local policy links so it reads as Lumen's own */
 /* Hallmark · waive 42 · nav: none and footer: directory named in the stamp · five dense link columns are the fine-print directory this Lumen footer exists to demonstrate */
 :root {
   --qd-page: oklch(99.2% 0.001 260);
@@ -45,7 +45,7 @@ body {
   background: var(--qd-paper);
   color: var(--qd-text);
   font-family: var(--qd-font);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   line-height: 1.45;
 }
 .qd *, .qd *::before, .qd *::after { box-sizing: border-box; }
@@ -64,24 +64,28 @@ body {
 
 .qd-wrap { max-width: 1080px; margin-inline: auto; padding: 24px 16px 24px; }
 
-/* Footnote, updated by the region selector */
-.qd-note { padding-bottom: 16px; border-bottom: 1px solid var(--qd-rule); max-width: 75ch; }
-
-/* Breadcrumb */
-.qd-crumbs ol { display: flex; flex-wrap: wrap; align-items: center; padding-block: 4px; border-bottom: 1px solid var(--qd-rule); }
-.qd-crumbs li { display: flex; align-items: center; }
-.qd-crumbs li + li::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  margin-inline: 8px 12px;
-  border-top: 1px solid currentColor;
-  border-right: 1px solid currentColor;
-  transform: rotate(45deg);
+/* Name, address and phone, always in view */
+.qd-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; padding-bottom: 16px; border-bottom: 1px solid var(--qd-rule); }
+.qd-brand { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 1.25rem; font-weight: 600; letter-spacing: -0.01em; color: var(--qd-strong); overflow-wrap: anywhere; }
+.qd-brand svg { flex: none; width: 24px; height: 24px; }
+.qd-top address { font-style: normal; }
+.qd-top address span { display: inline-block; }
+.qd-top address a { display: inline-flex; align-items: center; min-height: 44px; margin-inline-end: 20px; color: var(--qd-strong); text-decoration: underline; text-underline-offset: 0.2em; }
+.qd a.qd-visit {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 8px;
+  background: var(--qd-strong);
+  color: var(--qd-paper);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
 }
-.qd-crumbs a, .qd-crumbs [aria-current] { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; }
-.qd-crumbs [aria-current] { color: var(--qd-strong); }
-.qd-crumbs svg { width: 16px; height: 16px; margin-inline-end: 4px; }
+.qd a.qd-visit:hover { background: var(--qd-text); color: var(--qd-paper); text-decoration: none; }
+.qd a.qd-visit:active { transform: scale(0.97); }
 
 /* Directory */
 .qd-dir { display: grid; grid-template-columns: minmax(0, 1fr); padding-block: 8px 16px; }
@@ -117,10 +121,12 @@ body {
 .qd-more { padding-block: 16px; }
 .qd-more a { color: var(--qd-strong); text-decoration: underline; text-underline-offset: 0.2em; }
 .qd-legal { display: grid; gap: 8px; padding-top: 16px; border-top: 1px solid var(--qd-rule); }
-.qd-policies { display: flex; flex-wrap: wrap; align-items: center; }
+/* Each item carries its rule on the left; the first rule of every line falls outside the clip */
+.qd-policies { display: flex; flex-wrap: wrap; align-items: center; margin-inline-start: -9px; clip-path: inset(-8px -8px -8px 2px); }
 .qd-policies li { display: flex; align-items: center; }
-.qd-policies li + li { border-inline-start: 1px solid var(--qd-rule); margin-inline-start: 8px; padding-inline-start: 8px; }
-.qd-policies a { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; }
+.qd-policies li { border-inline-start: 1px solid var(--qd-rule); padding-inline: 8px; }
+.qd-policies a { display: inline-flex; align-items: center; min-height: 44px; }
+.qd a:active { color: var(--qd-strong); }
 .qd-region { display: flex; align-items: center; gap: 8px; }
 .qd-region label { color: var(--qd-strong); }
 .qd-select { position: relative; display: inline-flex; }
@@ -169,15 +175,16 @@ body {
   .qd-col { border-bottom: 0; }
   .qd-col summary { min-height: 0; padding-bottom: 8px; cursor: default; }
   .qd-col summary::after { display: none; }
-  .qd-col h2 { font-size: 0.8125rem; font-weight: 600; }
+  .qd-col h2 { font-size: 0.875rem; font-weight: 600; }
+  .qd-visit { margin-inline-start: auto; }
   .qd-col ul { padding: 0; }
-  .qd-col li a { font-size: 0.8125rem; min-height: 44px; }
+  .qd-col li a { font-size: 0.875rem; min-height: 44px; }
   .qd.is-ready .qd-col[open] ul { animation: none; }
   .qd-legal { grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 24px; }
   .qd-legal nav { grid-column: 1 / -1; grid-row: 2; }
 }
 @media (min-width: 768px) and (pointer: fine) {
-  .qd-col li a, .qd-policies a, .qd-crumbs a, .qd-crumbs [aria-current] { min-height: 32px; }
+  .qd-col li a, .qd-policies a { min-height: 32px; }
 }
 @media (min-width: 1024px) {
   .qd-dir { grid-template-columns: repeat(5, minmax(0, 1fr)); }
@@ -188,6 +195,8 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .qd-col summary::after { transition: none; }
   .qd.is-ready .qd-col[open] ul { animation: none; }
+  .qd a.qd-visit { transition: none; }
+  .qd a.qd-visit:active { transform: none; }
 }
 </style>
 </head>
@@ -200,15 +209,11 @@ body {
 
 <footer class="qd">
   <div class="qd-wrap">
-    <p class="qd-note" id="qd-note">Sample price. Arc 2 desk lamp from <span data-qd-price>$189.00</span>, <span data-qd-tax>shown in US dollars before sales tax</span>.</p>
-
-    <nav class="qd-crumbs" aria-label="Breadcrumb">
-      <ol>
-        <li><a href="#home"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 14h8M8 14V7M8 7 4.5 3.5M4.5 3.5 2 6M4.5 3.5l3-2 3 2" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Lumen</span></a></li>
-        <li><a href="#desk-lamps">Desk lamps</a></li>
-        <li><span aria-current="page">Arc 2</span></li>
-      </ol>
-    </nav>
+    <div class="qd-top">
+      <p class="qd-brand"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 14h8M8 14V7M8 7 4.5 3.5M4.5 3.5 2 6M4.5 3.5l3-2 3 2" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Lumen</p>
+      <address><a href="tel:+13125550118">+1 312 555 0118</a><a href="mailto:help@lumen.example">help@lumen.example</a> <span>840 Canal Street, Chicago, IL 60607</span></address>
+      <a class="qd-visit" href="#showrooms">Visit a showroom</a>
+    </div>
 
     <nav class="qd-dir" aria-label="Directory">
       <details class="qd-col" open>
@@ -262,10 +267,10 @@ body {
       </details>
     </nav>
 
-    <p class="qd-more">More ways to shop: <a href="#showrooms">visit a showroom</a> or <a href="#stockists">find a stockist</a> near you.</p>
+    <p class="qd-more">More ways to shop: <a href="#trade">order for your trade</a> or <a href="#stockists">find a stockist</a> near you.</p>
 
     <div class="qd-legal">
-      <p data-qd-entity>Copyright &copy; 2026 Lumen Lighting Inc.</p>
+      <p>Copyright &copy; 2026 <span data-qd-entity>Lumen Lighting Inc.</span></p>
       <nav aria-label="Legal">
         <ul class="qd-policies">
           <li><a href="#privacy">Privacy policy</a></li>
@@ -278,11 +283,12 @@ body {
       <div class="qd-region">
         <label for="qd-region">Region</label>
         <span class="qd-select">
+          <!-- data-entity is the legal name for that region; data-link and data-link-text add one local policy link -->
           <select id="qd-region" name="region">
-            <option value="us" selected>United States</option>
-            <option value="gb">United Kingdom</option>
-            <option value="de">Germany</option>
-            <option value="jp">Japan</option>
+            <option value="us" data-entity="Lumen Lighting Inc." selected>United States</option>
+            <option value="gb" data-entity="Lumen Lighting Ltd.">United Kingdom</option>
+            <option value="de" data-entity="Lumen Lighting GmbH" data-link="#impressum" data-link-text="Impressum">Germany</option>
+            <option value="jp" data-entity="Lumen Lighting K.K." data-link="#commerce-act" data-link-text="Specified commercial transactions">Japan</option>
           </select>
         </span>
       </div>
@@ -295,18 +301,19 @@ body {
 (() => {
   const root = document.querySelector('.qd');
   if (!root) return;
+  root.setAttribute('data-js', '');
 
-  // Disclosures: open as columns from 768px, folded on phones.
+  // Disclosures: open as columns from 768px; on phones the first stays open and the rest fold.
   const wide = window.matchMedia('(min-width: 768px)');
   const cols = [...root.querySelectorAll('.qd-col')];
   const layout = () => {
-    cols.forEach((col) => {
+    cols.forEach((col, i) => {
       const summary = col.querySelector('summary');
       if (wide.matches) {
         col.open = true;
         summary.setAttribute('tabindex', '-1');
       } else {
-        col.open = false;
+        col.open = i === 0;
         summary.removeAttribute('tabindex');
       }
     });
@@ -320,40 +327,27 @@ body {
   if (wide.addEventListener) wide.addEventListener('change', layout);
   requestAnimationFrame(() => root.classList.add('is-ready'));
 
-  // Region: legal entity, tax wording, local policy link and sample price.
-  const REGIONS = {
-    us: { name: 'United States', locale: 'en-US', currency: 'USD', price: 189, entity: 'Lumen Lighting Inc.', tax: 'shown in US dollars before sales tax' },
-    gb: { name: 'United Kingdom', locale: 'en-GB', currency: 'GBP', price: 159, entity: 'Lumen Lighting Ltd.', tax: 'shown in pounds sterling including VAT' },
-    de: { name: 'Germany', locale: 'de-DE', currency: 'EUR', price: 179, entity: 'Lumen Lighting GmbH', tax: 'shown in euros including VAT', extra: ['#impressum', 'Impressum'] },
-    jp: { name: 'Japan', locale: 'ja-JP', currency: 'JPY', price: 28000, entity: 'Lumen Lighting K.K.', tax: 'shown in yen including consumption tax', extra: ['#commerce-act', 'Specified commercial transactions'] },
-  };
+  // Region: the legal name and the local policy link, both read from the chosen option.
   const select = root.querySelector('#qd-region');
-  const price = root.querySelector('[data-qd-price]');
-  const tax = root.querySelector('[data-qd-tax]');
   const entity = root.querySelector('[data-qd-entity]');
   const policies = root.querySelector('.qd-policies');
   const status = root.querySelector('[data-qd-status]');
-
-  const apply = (key, announce) => {
-    const r = REGIONS[key] || REGIONS.us;
-    price.textContent = new Intl.NumberFormat(r.locale, { style: 'currency', currency: r.currency }).format(r.price);
-    tax.textContent = r.tax;
-    entity.textContent = 'Copyright \u00a9 2026 ' + r.entity;
+  const apply = () => {
+    const option = select.selectedOptions[0];
+    if (option.dataset.entity) entity.textContent = option.dataset.entity;
     const old = policies.querySelector('[data-qd-extra]');
     if (old) old.remove();
-    if (r.extra) {
-      const li = document.createElement('li');
-      li.setAttribute('data-qd-extra', '');
-      const a = document.createElement('a');
-      a.href = r.extra[0];
-      a.textContent = r.extra[1];
-      li.append(a);
-      policies.append(li);
-    }
-    if (announce) status.textContent = 'Region set to ' + r.name + '. Sample prices ' + r.tax + '.';
+    if (!option.dataset.link) return;
+    const li = document.createElement('li');
+    li.setAttribute('data-qd-extra', '');
+    const a = document.createElement('a');
+    a.href = option.dataset.link;
+    a.textContent = option.dataset.linkText;
+    li.append(a);
+    policies.append(li);
   };
-  select.addEventListener('change', () => apply(select.value, true));
-  apply(select.value, false);
+  select.addEventListener('change', () => { apply(); status.textContent = select.selectedOptions[0].textContent + ', ' + entity.textContent; });
+  apply();
 })();
 </script>
 </body>

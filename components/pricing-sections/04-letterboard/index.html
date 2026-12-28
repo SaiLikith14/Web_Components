@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* Hallmark · pricing · custom · component scope · signature: a brass-framed felt letterboard where each pass is a row of plastic letters that lift off the felt when you pick it */
-/* Hallmark · pre-emit critique: P4 H4 E5 S5 R4 V5 · weakest: R, a board of four rows could read as a plain list; the pointer peg, the lifted letters and the side panel with computed per-day figures make the choice feel physical */
+/* Hallmark · pre-emit critique: P4 H4 E5 S5 R4 V5 · weakest: R, a board of four rows could read as a plain list; the pointer peg, the lifted letters and the side panel with what each pass includes make the choice feel physical */
 :root {
   --lb-wall: oklch(95.5% 0.012 85);
   --lb-wall-deep: oklch(91% 0.016 82);
@@ -51,8 +51,7 @@ body {
   color: var(--lb-ink);
 }
 .lb *, .lb *::before, .lb *::after { box-sizing: border-box; }
-.lb :where(h2, h3, p, dl, dd, ul) { margin: 0; }
-.lb ul { padding: 0; list-style: none; }
+.lb :where(h2, h3, p, dl, dd) { margin: 0; }
 .lb h2, .lb h3 { text-wrap: balance; }
 .lb :where(a) { color: inherit; }
 .lb :focus-visible { outline: 3px solid var(--lb-brass-deep); outline-offset: 3px; }
@@ -129,9 +128,10 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 .lb-row:hover .lb-letters, .lb-row:hover .lb-price { opacity: 1; }
-.lb-letters, .lb-price { opacity: 0.86; white-space: nowrap; transition: opacity 160ms ease; }
+.lb-letters, .lb-price { opacity: 0.86; transition: opacity 160ms ease; }
 .lb-price { flex: none; }
 .lb-letters { min-width: 0; }
+.lb-word { white-space: nowrap; }
 .lb-ch {
   display: inline-block;
   text-shadow: 0 1px 0 var(--lb-letter-shade), 0 2px 1px var(--lb-groove);
@@ -171,14 +171,15 @@ body {
 .lb-row:has(.lb-radio:disabled) { cursor: default; }
 
 /* Detail panel on the wall, beside the board */
-.lb-detail { display: grid; gap: 20px; padding-top: 12px; border-top: 4px solid var(--lb-brass); }
+.lb-side { display: grid; gap: 32px; min-width: 0; }
+.lb[data-js] .lb-detail { grid-area: 1 / 1; visibility: hidden; }
+.lb[data-js] .lb-detail.is-on { visibility: visible; }
+.lb-detail { display: grid; gap: 20px; align-content: start; padding-top: 12px; border-top: 4px solid var(--lb-brass); }
 .lb-detail.is-swap { animation: lb-fade 260ms ease both; }
 @keyframes lb-fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-.lb-pass { text-wrap: balance; font-family: var(--lb-font-board); font-weight: 600; font-size: 1.75rem; line-height: 1.1; }
-.lb-cost { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
-.lb-amount { font-family: var(--lb-font-board); font-weight: 600; font-size: 3.5rem; line-height: 1; }
-.lb-unit { color: var(--lb-muted); }
-.lb-calc { font-weight: 500; }
+.lb-pass { text-wrap: balance; font-family: var(--lb-font-board); font-weight: 600; font-size: 2.5rem; line-height: 1; overflow-wrap: break-word; }
+.lb-calc { font-size: 1.125rem; }
+.lb-calc strong { font-weight: 600; }
 .lb-facts { display: grid; border-top: 1px solid var(--lb-rule); }
 .lb-fact { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--lb-rule); }
 .lb-fact dt { color: var(--lb-muted); }
@@ -228,7 +229,7 @@ body {
   .lb-board { padding: 16px 12px 16px; }
   .lb-row { padding-left: 28px; gap: 12px; min-height: 48px; }
   .lb-mark { padding-left: 28px; }
-  .lb-amount { font-size: 3rem; }
+  .lb-pass { font-size: 2.125rem; }
   .lb-fact { grid-template-columns: 80px minmax(0, 1fr); }
 }
 
@@ -250,49 +251,78 @@ body {
       </div>
 
       <div class="lb-body">
+        <!-- One row on the board for each block beside it, in the same order. Prices are typed on the board only.
+             data-by: how many days or people to share the price between; the figure after it is worked out. -->
         <div class="lb-frame">
           <fieldset class="lb-board">
             <legend class="lb-sr">Choose a pass</legend>
             <p class="lb-mark" aria-hidden="true">Common Room passes</p>
             <div class="lb-rows">
               <label class="lb-row">
-                <input class="lb-radio" type="radio" name="lb-pass" value="day" disabled>
-                <span class="lb-sr" data-lb-name="day">Day pass, $25 a day</span>
-                <span class="lb-letters" aria-hidden="true">Day pass</span>
-                <span class="lb-price" aria-hidden="true" data-lb-board="day">$25</span>
+                <input class="lb-radio" type="radio" name="lb-pass" disabled>
+                <span class="lb-letters">Day pass</span>
+                <span class="lb-price">$25</span>
               </label>
               <label class="lb-row">
-                <input class="lb-radio" type="radio" name="lb-pass" value="ten" checked disabled>
-                <span class="lb-sr" data-lb-name="ten">Ten-day pack, $200 for ten days</span>
-                <span class="lb-letters" aria-hidden="true">Ten-day pack</span>
-                <span class="lb-price" aria-hidden="true" data-lb-board="ten">$200</span>
+                <input class="lb-radio" type="radio" name="lb-pass" checked disabled>
+                <span class="lb-letters">Ten-day pack</span>
+                <span class="lb-price">$200</span>
               </label>
               <label class="lb-row">
-                <input class="lb-radio" type="radio" name="lb-pass" value="desk" disabled>
-                <span class="lb-sr" data-lb-name="desk">Fixed desk, $340 a month</span>
-                <span class="lb-letters" aria-hidden="true">Fixed desk</span>
-                <span class="lb-price" aria-hidden="true" data-lb-board="desk">$340/mo</span>
+                <input class="lb-radio" type="radio" name="lb-pass" disabled>
+                <span class="lb-letters">Fixed desk</span>
+                <span class="lb-price">$340 a month</span>
               </label>
               <label class="lb-row">
-                <input class="lb-radio" type="radio" name="lb-pass" value="room" disabled>
-                <span class="lb-sr" data-lb-name="room">Private room, $890 a month</span>
-                <span class="lb-letters" aria-hidden="true">Private room</span>
-                <span class="lb-price" aria-hidden="true" data-lb-board="room">$890/mo</span>
+                <input class="lb-radio" type="radio" name="lb-pass" disabled>
+                <span class="lb-letters">Private room</span>
+                <span class="lb-price">$890 a month</span>
               </label>
             </div>
           </fieldset>
         </div>
 
-        <div class="lb-detail" id="lb-detail">
-          <h3 class="lb-pass" data-lb="name">Ten-day pack</h3>
-          <p class="lb-cost"><span class="lb-amount" data-lb="price">$200</span> <span class="lb-unit" data-lb="unit">for any 10 days in 3 months</span></p>
-          <p class="lb-calc" data-lb="calc">$20 a day, $50 less than ten day passes.</p>
-          <dl class="lb-facts">
-            <div class="lb-fact"><dt>Hours</dt><dd data-lb="hours">8am to 7pm, weekdays</dd></div>
-            <div class="lb-fact"><dt>Guests</dt><dd data-lb="guests">One guest a day</dd></div>
-            <div class="lb-fact"><dt>Lockers</dt><dd data-lb="lockers">A day locker each visit</dd></div>
-          </dl>
-          <a class="lb-btn" href="#buy-ten" data-lb="action">Buy a ten-day pack</a>
+        <div class="lb-side">
+          <div class="lb-detail">
+            <h3 class="lb-pass">Day pass</h3>
+            <p class="lb-calc">Pay on the day you come in.</p>
+            <dl class="lb-facts">
+              <div class="lb-fact"><dt>Hours</dt><dd>8am to 7pm, weekdays</dd></div>
+              <div class="lb-fact"><dt>Guests</dt><dd>No guests</dd></div>
+              <div class="lb-fact"><dt>Lockers</dt><dd>A day locker</dd></div>
+            </dl>
+            <a class="lb-btn" href="#buy-day">Buy a day pass</a>
+          </div>
+          <div class="lb-detail is-on">
+            <h3 class="lb-pass">Ten-day pack</h3>
+            <p class="lb-calc">Any ten days in three months. <span data-by="10"><strong>$20</strong> a day.</span></p>
+            <dl class="lb-facts">
+              <div class="lb-fact"><dt>Hours</dt><dd>8am to 7pm, weekdays</dd></div>
+              <div class="lb-fact"><dt>Guests</dt><dd>One guest a day</dd></div>
+              <div class="lb-fact"><dt>Lockers</dt><dd>A day locker each visit</dd></div>
+            </dl>
+            <a class="lb-btn" href="#buy-ten">Buy a ten-day pack</a>
+          </div>
+          <div class="lb-detail">
+            <h3 class="lb-pass">Fixed desk</h3>
+            <p class="lb-calc">The same desk, always free for you. <span data-by="21"><strong>$16.19</strong> a day if you come in 21 days a month.</span></p>
+            <dl class="lb-facts">
+              <div class="lb-fact"><dt>Hours</dt><dd>Any time, 24 hours</dd></div>
+              <div class="lb-fact"><dt>Guests</dt><dd>Two guests a day</dd></div>
+              <div class="lb-fact"><dt>Lockers</dt><dd>Your own locker</dd></div>
+            </dl>
+            <a class="lb-btn" href="#buy-desk">Reserve a fixed desk</a>
+          </div>
+          <div class="lb-detail">
+            <h3 class="lb-pass">Private room</h3>
+            <p class="lb-calc">A room with a door, for a team of 4. <span data-by="4"><strong>$222.50</strong> a person.</span></p>
+            <dl class="lb-facts">
+              <div class="lb-fact"><dt>Hours</dt><dd>Any time, 24 hours</dd></div>
+              <div class="lb-fact"><dt>Guests</dt><dd>Four guests a day</dd></div>
+              <div class="lb-fact"><dt>Lockers</dt><dd>The room locks</dd></div>
+            </dl>
+            <a class="lb-btn" href="#buy-room">Reserve a private room</a>
+          </div>
         </div>
       </div>
 
@@ -311,65 +341,44 @@ body {
   if (!root) return;
   root.setAttribute('data-js', '');
 
-  // Pricing data and arithmetic. Every derived figure is computed from these sample numbers.
-  const WORKING_DAYS = 21;
-  const PASSES = {
-    day: { name: 'Day pass', board: 'Day pass', price: 25, unit: 'a day', days: 1, hours: '8am to 7pm, weekdays', guests: 'No guests', lockers: 'A day locker', action: 'Buy a day pass', href: '#buy-day' },
-    ten: { name: 'Ten-day pack', board: 'Ten-day pack', price: 200, unit: 'for any 10 days in 3 months', days: 10, hours: '8am to 7pm, weekdays', guests: 'One guest a day', lockers: 'A day locker each visit', action: 'Buy a ten-day pack', href: '#buy-ten' },
-    desk: { name: 'Fixed desk', board: 'Fixed desk', price: 340, unit: 'a month', monthly: true, hours: 'Any time, 24 hours', guests: 'Two guests a day', lockers: 'Your own locker', action: 'Reserve a fixed desk', href: '#buy-desk' },
-    room: { name: 'Private room', board: 'Private room', price: 890, unit: 'a month, seats 4', monthly: true, seats: 4, hours: 'Any time, 24 hours', guests: 'Four guests a day', lockers: 'The room locks', action: 'Reserve a private room', href: '#buy-room' },
-  };
-
-  const money = (n) => new Intl.NumberFormat('en-US', {
-    style: 'currency', currency: 'USD',
-    minimumFractionDigits: Number.isInteger(n) ? 0 : 2,
-    maximumFractionDigits: 2,
-  }).format(n);
-  const round2 = (n) => Math.round(n * 100) / 100;
-
-  const calc = (key) => {
-    const p = PASSES[key];
-    const day = PASSES.day.price;
-    if (p.seats) return money(round2(p.price / p.seats)) + ' a person for a team of ' + p.seats + '.';
-    if (p.monthly) {
-      const perDay = round2(p.price / WORKING_DAYS);
-      return money(perDay) + ' a day if you come in ' + WORKING_DAYS + ' days a month.';
-    }
-    if (p.days > 1) {
-      const perDay = round2(p.price / p.days);
-      const saving = round2(day * p.days - p.price);
-      return money(perDay) + ' a day, ' + money(saving) + ' less than ten day passes.';
-    }
-    return 'Pay on the day you come in.';
-  };
-  // End of pricing arithmetic
-
-  // Board prices and accessible names from the sample data
-  Object.keys(PASSES).forEach((key) => {
-    const p = PASSES[key];
-    const board = root.querySelector('[data-lb-board="' + key + '"]');
-    const name = root.querySelector('[data-lb-name="' + key + '"]');
-    if (board) board.textContent = money(p.price) + (p.monthly ? '/mo' : '');
-    if (name) name.textContent = p.name + ', ' + money(p.price) + ' ' + (p.days === 10 ? 'for ten days' : p.monthly ? 'a month' : 'a day');
+  // Names and prices are read from the board, so there is nothing to change down here.
+  const amount = (el) => Number(el.textContent.replace(/[^\d.]/g, ''));
+  const [, before] = root.querySelector('.lb-price').textContent.trim().match(/^([^\d]*)/);
+  const money = (n) => before + n.toLocaleString('en-US', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 });
+  const details = [...root.querySelectorAll('.lb-detail')];
+  const passes = [...root.querySelectorAll('.lb-row')].map((row, i) => {
+    const letters = row.querySelector('.lb-letters');
+    const price = row.querySelector('.lb-price');
+    const radio = row.querySelector('.lb-radio');
+    const detail = details[i];
+    const share = detail.querySelector('[data-by]');
+    if (share) share.querySelector('strong').textContent = money(Math.round((amount(price) / Number(share.dataset.by)) * 100) / 100);
+    const label = letters.textContent.trim() + ', ' + price.textContent.trim();
+    radio.setAttribute('aria-label', label);
+    return { radio, detail, label, pieces: [letters, price] };
   });
 
-  // Split board text into single plastic letters so they can lift one by one
-  root.querySelectorAll('.lb-letters, .lb-price').forEach((el) => {
-    const text = el.textContent;
-    el.textContent = '';
-    [...text].forEach((ch, i) => {
-      const s = document.createElement('span');
-      s.className = 'lb-ch';
-      s.style.setProperty('--lb-i', String(i));
-      s.textContent = ch === ' ' ? '\u00a0' : ch;
-      el.append(s);
-    });
-  });
+  // Split the board text into single plastic letters, so they can lift one by one. Words stay whole.
+  passes.forEach((p) => p.pieces.forEach((el) => {
+    let i = 0;
+    const words = el.textContent.trim().split(/\s+/);
+    el.setAttribute('aria-hidden', 'true');
+    el.replaceChildren(...words.flatMap((w, n) => {
+      const word = document.createElement('span');
+      word.className = 'lb-word';
+      [...w].forEach((ch) => {
+        const s = document.createElement('span');
+        s.className = 'lb-ch';
+        s.style.setProperty('--lb-i', String(i));
+        s.textContent = ch;
+        word.append(s);
+        i += 1;
+      });
+      return n ? [' ', word] : [word];
+    }));
+  }));
 
-  const detail = root.querySelector('#lb-detail');
-  const field = (k) => detail.querySelector('[data-lb="' + k + '"]');
   const live = root.querySelector('[data-lb-live]');
-  const radios = [...root.querySelectorAll('.lb-radio')];
 
   let timer = 0;
   const announce = (text) => {
@@ -377,32 +386,20 @@ body {
     timer = window.setTimeout(() => { live.textContent = text; }, 300);
   };
 
-  const render = (key, animate) => {
-    const p = PASSES[key];
-    field('name').textContent = p.name;
-    field('price').textContent = money(p.price);
-    field('unit').textContent = p.unit;
-    field('calc').textContent = calc(key);
-    field('hours').textContent = p.hours;
-    field('guests').textContent = p.guests;
-    field('lockers').textContent = p.lockers;
-    const action = field('action');
-    action.textContent = p.action;
-    action.setAttribute('href', p.href);
-    if (animate) {
-      detail.classList.remove('is-swap');
-      void detail.offsetWidth;
-      detail.classList.add('is-swap');
-      announce(p.name + ' selected. ' + money(p.price) + ' ' + p.unit + '. ' + calc(key));
-    }
+  const show = (p, animate) => {
+    details.forEach((d) => d.classList.toggle('is-on', d === p.detail));
+    if (!animate) return;
+    p.detail.classList.remove('is-swap');
+    void p.detail.offsetWidth;
+    p.detail.classList.add('is-swap');
+    announce(p.label + '. ' + p.detail.querySelector('.lb-calc').textContent.trim());
   };
 
-  radios.forEach((r) => {
-    r.disabled = false;
-    r.addEventListener('change', () => { if (r.checked) render(r.value, true); });
+  passes.forEach((p) => {
+    p.radio.disabled = false;
+    p.radio.addEventListener('change', () => { if (p.radio.checked) show(p, true); });
   });
-  const start = radios.find((r) => r.checked);
-  render(start ? start.value : 'ten', false);
+  show(passes.find((p) => p.radio.checked) || passes[0], false);
 })();
 </script>
 </body>

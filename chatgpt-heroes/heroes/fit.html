@@ -11,25 +11,59 @@
   font-weight: 100 1000;
   font-display: swap;
 }
+:root {
+  /* Typefaces */
+  --font-text: DM, Arial, sans-serif;
+  --font-mono: 'Courier New', monospace;
+  /* Page colours. A number is the lightness, a number after "a" is how solid it is. */
+  --page: #1145c9;
+  --ink: #effbff;
+  --violet-46: #1245ca;
+  --violet-77-a10: #77b9ff1a;
+  --violet-77-a17: #77b9ff2b;
+  --focus: #fff;
+  --pink-99-a52: #f1fcff85;
+  --violet-91: #cee4ff;
+  --violet-86: #b8d0ff;
+  --violet-42: #143bb4;
+  --cream-93: #ffec65;
+  --violet-34: #142e79;
+  --cream-96: #fff499;
+  --green-92: #baf6ac;
+  --blue-91-a21: #a5effc35;
+  --red-77: #ff906c;
+  --violet-96: #e2f4ff;
+  --violet-38: #16378c;
+  --violet-93: #d8ebff;
+  /* Colours of the drawing */
+  --violet-92: #c8e7ff;
+  --violet-95: #e0f0ff;
+  --blue-86-a50: #9fd6ff80;
+  --violet-29-a14: #01187523;
+  --blue-86: #9dd7ff;
+  --violet-44: #1341b9;
+  --pink-98: #f1f9ff;
+  --cream-93-2: #ffeb61;
+  --orange-79: #ff9b75;
+  --brown-49: #735c1a;
+}
 * {
   box-sizing: border-box;
 }
 body {
   margin: 0;
-  background: #1145c9;
-  color: #effbff;
+  background: var(--page);
+  color: var(--ink);
   font:
-    16px DM,
-    Arial,
-    sans-serif;
+    16px var(--font-text);
 }
 main {
   position: relative;
   min-height: max(605px, 100svh);
-  background-color: #1245ca;
+  background-color: var(--violet-46);
   background-image:
-    linear-gradient(90deg, #77b9ff1a 1px, transparent 1px), linear-gradient(#77b9ff1a 1px, transparent 1px),
-    linear-gradient(90deg, #77b9ff2b 1px, transparent 1px), linear-gradient(#77b9ff2b 1px, transparent 1px);
+    linear-gradient(90deg, var(--violet-77-a10) 1px, transparent 1px), linear-gradient(var(--violet-77-a10) 1px, transparent 1px),
+    linear-gradient(90deg, var(--violet-77-a17) 1px, transparent 1px), linear-gradient(var(--violet-77-a17) 1px, transparent 1px);
   background-size:
     18px 18px,
     18px 18px,
@@ -52,11 +86,12 @@ select {
   padding: 0;
   cursor: pointer;
 }
+a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 [tabindex]:focus-visible {
-  outline: 3px solid #fff;
+  outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
 header,
@@ -98,8 +133,32 @@ header {
   height: 19px;
 }
 .tools span {
-  border-right: 1px solid #f1fcff85;
+  border-right: 1px solid var(--pink-99-a52);
   padding-right: 24px;
+}
+.tools button {
+  min-height: 44px;
+}
+#shop {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 4px;
+  background: var(--cream-93);
+  color: var(--violet-34);
+  font-size: clamp(14px, 1.25vw, 18px);
+  font-weight: 660;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.16s ease-out;
+}
+#shop:hover {
+  background: var(--cream-96);
+}
+#shop:active,
+.actions button:active {
+  transform: scale(0.97);
 }
 .heading {
   align-self: end;
@@ -111,6 +170,7 @@ h1 {
   letter-spacing: -0.063em;
   margin: 0 0 0.25em;
   font-weight: 640;
+  text-wrap: balance;
 }
 p {
   font-size: clamp(15px, 1.37vw, 20px);
@@ -129,7 +189,7 @@ p {
 label {
   display: block;
   font-size: 13px;
-  color: #cee4ff;
+  color: var(--violet-91);
   min-width: 0;
 }
 label:first-child {
@@ -141,16 +201,16 @@ label:not(:first-child) {
 input,
 select {
   margin-top: 6px;
-  color: #fff;
+  color: var(--focus);
   width: 100%;
   min-width: 0;
   font-size: clamp(17px, 1.5vw, 23px);
   font-weight: 600;
   padding: 7px 0;
-  border-bottom: 1px solid #b8d0ff;
+  border-bottom: 1px solid var(--violet-86);
 }
 option {
-  background: #143bb4;
+  background: var(--violet-42);
 }
 input {
   cursor: text;
@@ -161,22 +221,17 @@ input {
   flex-wrap: wrap;
 }
 .actions button {
-  border: 1px solid #b8d0ff;
+  border: 1px solid var(--violet-86);
   border-radius: 4px;
   font-weight: 660;
   font-size: clamp(14px, 1.25vw, 18px);
   padding: 13px 18px;
+  min-height: 44px;
+  white-space: nowrap;
+  transition: transform 0.16s ease-out;
 }
 .actions button:hover {
-  background: #e3f2ff23;
-}
-.actions #find {
-  background: #ffec65;
-  color: #142e79;
-  border-color: #ffec65;
-}
-.actions #find:hover {
-  background: #fff499;
+  background: var(--violet-42);
 }
 .report {
   font-size: 14px;
@@ -188,13 +243,13 @@ input {
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: #baf6ac;
-  box-shadow: 0 0 0 4px #a5effc35;
+  background: var(--green-92);
+  box-shadow: 0 0 0 4px var(--blue-91-a21);
   flex: none;
   margin-left: 3px;
 }
 main[data-fit='false'] .report:before {
-  background: #ff906c;
+  background: var(--red-77);
 }
 .plan {
   grid-area: 2/2/4/3;
@@ -209,10 +264,9 @@ main[data-fit='false'] .report:before {
   overflow: visible;
 }
 .plan text {
-  fill: #e2f4ff;
+  fill: var(--violet-96);
   font:
-    16px 'Courier New',
-    monospace;
+    16px var(--font-mono);
   stroke: none;
   letter-spacing: 0.04em;
 }
@@ -229,10 +283,9 @@ main[data-fit='false'] .report:before {
 }
 #item text {
   font:
-    bold 14px 'Courier New',
-    monospace;
+    bold 14px var(--font-mono);
   letter-spacing: 0;
-  fill: #16378c;
+  fill: var(--violet-38);
 }
 .hint {
   display: flex;
@@ -240,7 +293,7 @@ main[data-fit='false'] .report:before {
   justify-content: center;
   gap: 9px;
   font-size: 14px;
-  color: #d8ebff;
+  color: var(--violet-93);
 }
 .hint svg {
   width: 18px;
@@ -255,9 +308,6 @@ main[data-fit='false'] .report:before {
   }
   .fields {
     gap: 9px;
-  }
-  .fields label {
-    font-size: 12px;
   }
   .actions button {
     font-size: 13px;
@@ -274,8 +324,15 @@ main[data-fit='false'] .report:before {
     grid-row: 1;
   }
   .tools {
-    font-size: 13px;
-    gap: 10px;
+    font-size: 14px;
+    gap: 16px;
+  }
+  .dims {
+    display: none;
+  }
+  .plan .labels text {
+    font-size: 27px;
+    letter-spacing: 0;
   }
   .tools span {
     display: none;
@@ -329,6 +386,25 @@ main[data-fit='false'] .report:before {
     padding: 4px 0;
   }
 }
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.tools button {
+  white-space: nowrap;
+}
+@media (max-width: 360px) {
+  #reset svg {
+    display: none;
+  }
+  #shop {
+    padding: 0 12px;
+  }
+}
 </style>
 </head>
 <body>
@@ -338,7 +414,9 @@ main[data-fit='false'] .report:before {
       <svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M2 32V2h30v20H12v10H2ZM2 12h30M12 2v20"/></svg>
       Floorform
     </div>
-    <div class="tools"><span>Sample apartment · 33.3 m²</span><button id="reset"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" aria-hidden="true"><path d="M4 3v7h7M4 10a8.5 8.5 0 1 1 1 7"/></svg>Reset plan</button></div>
+    <div class="tools"><span>Sample apartment, 33.3 m²</span><button id="reset"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" aria-hidden="true"><path d="M4 3v7h7M4 10a8.5 8.5 0 1 1 1 7"/></svg>Reset plan</button>
+    <!-- Main link: its words and its address come from the furniture list below -->
+    <a id="shop" data-primary href="#sofas">Shop sofas</a></div>
   </header>
   <div class="heading">
     <h1>Will it <br>fit?</h1>
@@ -346,7 +424,8 @@ main[data-fit='false'] .report:before {
   </div>
   <section class="controls" aria-label="Furniture dimensions">
     <div class="fields">
-      <label>Furniture<select id="kind"><option>Sofa</option><option>Desk</option><option>Bed</option></select></label>
+      <label>Furniture<select id="kind"><!-- Your furniture: the size (width and depth in cm), the words of the main link and its address -->
+        <option data-size="210 88" data-shop="Shop sofas" data-href="#sofas">Sofa</option><option data-size="145 65" data-shop="Shop desks" data-href="#desks">Desk</option><option data-size="185 200" data-shop="Shop beds" data-href="#beds">Bed</option></select></label>
       <label>Width (cm)<input type="number" id="wide" min="40" max="420" value="210"></label>
       <label>Depth (cm)<input type="number" id="deep" min="40" max="300" value="88"></label>
     </div>
@@ -357,16 +436,17 @@ main[data-fit='false'] .report:before {
     <output class="report" aria-live="polite"></output>
   </section>
   <div class="plan">
-    <svg viewBox="-62 -52 755 641" id="floor" aria-label="Apartment plan in centimeters. Use the arrow keys to move furniture." role="group" fill="none" stroke="#c8e7ff" stroke-width="1.5">
+    <svg viewBox="-62 -52 755 641" id="floor" aria-label="Apartment plan in centimeters. Use the arrow keys to move furniture." role="group" fill="none" stroke="var(--violet-92)" stroke-width="1.5">
       <defs>
-        <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><path d="M0 0v6" stroke="#e0f0ff" stroke-width="3"/></pattern>
-        <pattern id="tile" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M0 22V0H22" stroke="#9fd6ff80"/></pattern>
+        <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><path d="M0 0v6" stroke="var(--violet-95)" stroke-width="3"/></pattern>
+        <pattern id="tile" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M0 22V0H22" stroke="var(--blue-86-a50)"/></pattern>
         <g id="plant"><circle r="23"/><circle r="15"/><path d="M0 0Q-50 -10 -30 -25Q-12 -27 0 0Q-15 -39 3 -42Q22 -37 0 0Q24 -49 34 -27Q40 -8 0 0Q38 -13 38 4Q37 24 0 0Q44 29 22 35Q5 36 0 0Q10 44 -9 41Q-25 38 0 0Q-27 43 -38 23Q-43 6 0 0Z"/></g>
         <g id="chair"><rect x="-20" y="-21" width="40" height="42" rx="9"/><rect x="-20" y="-22" width="40" height="7" rx="3"/></g>
         <path id="tick" d="M-7 7L7 -7"/>
       </defs>
-      <path d="M0 0H640V520H0Z" fill="#01187523" stroke="none"/>
-      <g stroke="#9dd7ff" stroke-width="1">
+      <path d="M0 0H640V520H0Z" fill="var(--violet-29-a14)" stroke="none"/>
+      <g class="dims">
+      <g stroke="var(--blue-86)" stroke-width="1">
         <path d="M-18 -27H656M0 -40V-8M640 -40V-8M-33 -14V535M-48 0H-10M-48 520H-10M-18 550H656M0 532V566M640 532V566M384 520V566M668 -13V531M652 0H680M647 302H680M647 408H680M653 520H680"/>
         <use href="#tick" x="0" y="-27"/><use href="#tick" x="640" y="-27"/><use href="#tick" x="-33"/><use href="#tick" x="-33" y="520"/>
         <use href="#tick" y="550"/><use href="#tick" x="384" y="550"/><use href="#tick" x="640" y="550"/><use href="#tick" x="668"/><use href="#tick" x="668" y="302"/><use href="#tick" x="668" y="408"/><use href="#tick" x="668" y="520"/>
@@ -376,6 +456,7 @@ main[data-fit='false'] .report:before {
         <text x="192" y="569">384</text><text x="512" y="569">256</text>
         <text transform="translate(685,151)rotate(-90)">302</text><text transform="translate(685,355)rotate(-90)">106</text>
       </g>
+      </g>
       <rect x="392" width="248" height="219" fill="url(#tile)" opacity=".6"/>
       <path stroke-width="1" d="M398 218V133A85 85 0 0 1 483 218M640 294H537A103 103 0 0 1 640 191" stroke-dasharray="5 4"/>
       <path d="M398 218V133H403V218M640 294H537V289H640"/>
@@ -383,16 +464,16 @@ main[data-fit='false'] .report:before {
       <rect x="151" y="6" width="39" height="34" rx="6"/><circle cx="172" cy="17" r="3"/>
       <g><circle cx="218" cy="12" r="8"/><circle cx="262" cy="13" r="10"/><circle cx="220" cy="33" r="10"/><circle cx="264" cy="35" r="8"/></g>
       <use href="#chair" transform="translate(126 119)"/><use href="#chair" transform="translate(180 172)rotate(90)"/><use href="#chair" transform="translate(126 225)rotate(180)"/><use href="#chair" transform="translate(72 172)rotate(-90)"/>
-      <circle cx="126" cy="172" r="43" fill="#1341b9"/><circle cx="126" cy="172" r="38"/><path d="M116 165l21 6-5 15-21-6Z"/>
+      <circle cx="126" cy="172" r="43" fill="var(--violet-44)"/><circle cx="126" cy="172" r="38"/><path d="M116 165l21 6-5 15-21-6Z"/>
       <rect x="400" y="6" width="225" height="88" rx="2"/><rect x="410" y="14" width="207" height="72" rx="27"/><circle cx="587" cy="50" r="5"/>
       <path d="M640 124H608Q578 150 608 177H640ZM627 124V177M528 219V168H593V219"/><ellipse cx="561" cy="194" rx="19" ry="13"/>
       <path d="M454 520V468H640M514 468V520M577 468V520M454 468L514 520M514 468L577 520M577 468L640 520" stroke-width="1.1"/>
       <use href="#plant" x="56" y="468"/><use href="#plant" x="333" y="48"/>
-      <g fill="url(#hatch)" stroke="#f1f9ff" stroke-width="2">
+      <g fill="url(#hatch)" stroke="var(--pink-98)" stroke-width="2">
         <path d="M-12 -12H652V193H640V0H0V520H640V294H652V532H-12Z"/>
         <path d="M377 0H391V212H400V226H391V302H377ZM377 408H391V520H377ZM483 212H640V226H483Z"/>
       </g>
-      <path d="M-6 254V430M64 526H323M293 -6H364" stroke="#1245ca" stroke-width="10"/>
+      <path d="M-6 254V430M64 526H323M293 -6H364" stroke="var(--violet-46)" stroke-width="10"/>
       <path d="M-6 254V430M64 526H323M293 -6H364M191 519V532M-11 342H0" stroke-width="2"/>
       <g class="labels" text-anchor="middle">
         <text x="277" y="149">KITCHEN</text><text x="504" y="126">BATH</text><text x="511" y="390">HALL</text><text x="210" y="464">LIVING</text>
@@ -409,11 +490,6 @@ const item = $('#item'),
   kind = $('#kind'),
   wide = $('#wide'),
   deep = $('#deep')
-const sizing = [
-  [210, 88],
-  [145, 65],
-  [185, 200],
-]
 // Floor dimensions are centimeters. Occupied rectangles include fixed fixtures.
 const blockers = [
   [377, 0, 391, 302],
@@ -427,6 +503,14 @@ const blockers = [
   [14, 425, 98, 511],
   [537, 289, 640, 294],
 ]
+// Phones get the plan without the measures, so everything in it is larger
+const small = matchMedia('(max-width: 740px), (max-aspect-ratio: 9/10)')
+const frame = () => plan.setAttribute('viewBox', small.matches ? '-14 -14 668 548' : '-62 -52 755 641')
+small.onchange = () => {
+  frame()
+  render()
+}
+frame()
 let x = 213,
   y = 351,
   turn = false,
@@ -457,6 +541,7 @@ function render() {
     fits = gap >= 0
   const [u, v] = turn ? [d, w] : [w, d],
     type = kind.selectedIndex
+  const zoom = small.matches ? 1.75 : 1
   $('main').dataset.fit = fits
   $('.report').value = fits
     ? 'Fits here with ' + Math.floor(gap) + ' cm of clearance.'
@@ -490,12 +575,14 @@ function render() {
     ' ' +
     -v / 2 +
     ')" fill="' +
-    (fits ? '#ffeb61' : '#ff9b75') +
-    '" stroke="#735c1a" stroke-width="1.45">' +
+    (fits ? 'var(--cream-93-2)' : 'var(--orange-79)') +
+    '" stroke="var(--brown-49)" stroke-width="1.45">' +
     art +
     '</g><g transform="translate(0 ' +
-    (y > d / 2 + 32 ? -d / 2 - 19 : d / 2 + 19) +
-    ')"><rect x="-58" y="-13" width="116" height="26" rx="3" stroke="none" fill="#fff"/><text y="5" text-anchor="middle">' +
+    (y > d / 2 + 32 * zoom ? -d / 2 - 19 * zoom : d / 2 + 19 * zoom) +
+    ')scale(' +
+    zoom +
+    ')"><rect x="-58" y="-13" width="116" height="26" rx="3" stroke="none" fill="var(--focus)"/><text y="5" text-anchor="middle">' +
     w +
     ' × ' +
     d +
@@ -512,7 +599,10 @@ function rotate() {
   move(x, y)
 }
 function preset() {
-  ;[wide.value, deep.value] = sizing[kind.selectedIndex]
+  const { size, shop, href } = kind.selectedOptions[0].dataset
+  ;[wide.value, deep.value] = size.split(' ')
+  $('#shop').textContent = shop
+  $('#shop').href = href
   turn = false
   move(213, 351)
 }
@@ -580,6 +670,25 @@ $('#reset').onclick = () => {
   preset()
 }
 preset()
+// Type any words over the headline: they wrap, and get smaller only when they need more room.
+// lines is how many lines of the full size it may take up
+function fitHeadline(h, lines, width = () => h.parentElement.clientWidth) {
+  const words = document.createRange()
+  const fit = () => {
+    h.style.fontSize = ''
+    const style = getComputedStyle(h),
+      tall = parseFloat(style.lineHeight) * lines + 2
+    for (let size = parseFloat(style.fontSize); size > 26; h.style.fontSize = (size *= 0.96) + 'px') {
+      words.selectNodeContents(h)
+      if (words.getBoundingClientRect().width <= width() + 2 && h.offsetHeight <= tall) break
+    }
+  }
+  document.fonts.ready.then(fit)
+  addEventListener('resize', fit)
+  fit()
+  return fit
+}
+fitHeadline($('h1'), 2.1)
 </script>
 </body>
 </html>

@@ -128,7 +128,9 @@ body {
   gap: 8px 16px;
 }
 .dh-brandset { display: flex; align-items: center; gap: 4px; }
-.dh-logo { display: inline-grid; place-items: center; width: 44px; height: 44px; color: var(--dh-accent); }
+.dh-logo { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-width: 44px; height: 44px; color: var(--dh-accent); }
+.dh-name { color: var(--dh-text); font-size: 1.125rem; font-weight: 700; white-space: nowrap; }
+.dh-brandset:has(.dh-product) .dh-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .dh-logo svg { width: 28px; height: 28px; }
 
 /* Disclosure dropdowns built on details */
@@ -179,6 +181,7 @@ body {
 }
 .dh-pop a:hover { background: var(--dh-surface); }
 .dh-pop a span { display: grid; }
+.dh-pop a b { font-weight: inherit; }
 .dh-pop a small { color: var(--dh-muted); font-size: 0.875rem; }
 .dh-pop a svg { width: 16px; height: 16px; color: var(--dh-accent); visibility: hidden; }
 .dh-pop a[aria-current="true"] { background: var(--dh-accent-soft); color: var(--dh-accent); font-weight: 700; }
@@ -229,7 +232,7 @@ body {
   white-space: nowrap;
 }
 .dh-links a:hover { color: var(--dh-text); background: var(--dh-surface); }
-.dh-links a[aria-current="page"] { color: var(--dh-accent); font-weight: 700; }
+.dh-links a[aria-current="page"] { background: var(--dh-accent-soft); color: var(--dh-accent); font-weight: 700; }
 
 .dh-theme,
 .dh-menu {
@@ -294,10 +297,18 @@ body {
   .dh-bar { padding: 8px 24px; flex-wrap: nowrap; }
   .dh-sub { padding: 0 24px; }
   .dh-tools { display: contents; }
-  .dh-search { flex: 0 1 360px; margin-left: 8px; }
+  .dh-search { flex: 0 1 360px; min-width: 148px; }
   .dh-nav { margin-left: auto; }
   .dh-theme span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .dh-theme { padding: 0; justify-content: center; }
+}
+
+@media (min-width: 960px) and (max-width: 1159px) {
+  .dh-bar { column-gap: 12px; }
+  .dh-links { gap: 0; }
+  .dh-links a { padding: 0 8px; }
+  .dh-version summary span, .dh-search kbd { display: none; }
+  .dh-search input { padding-right: 12px; }
 }
 
 /* Narrow: a sheet holds the tools */
@@ -338,7 +349,8 @@ body {
   .dh[data-js] .dh-tools .dh-pop { position: static; width: auto; margin-top: 8px; animation: none; }
   .dh[data-js] .dh-version summary { width: 100%; justify-content: space-between; }
   .dh[data-js] .dh-links { display: grid; gap: 0; }
-  .dh[data-js] .dh-links a { min-height: 52px; padding: 0 4px; font-size: 1.25rem; border-bottom: 1px solid var(--dh-rule); border-radius: 0; }
+  .dh[data-js] .dh-links { grid-template-columns: minmax(0, 1fr); }
+  .dh[data-js] .dh-links a { min-height: 52px; padding: 0 12px; font-size: 1.25rem; border-bottom: 1px solid var(--dh-rule); border-radius: 0; }
   .dh[data-js] .dh-theme { justify-self: start; }
   .dh-sub { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
   .dh-crumbs ol { flex-wrap: nowrap; white-space: nowrap; }
@@ -391,19 +403,22 @@ body {
   <a class="dh-skip" href="#main">Skip to content</a>
   <div class="dh-bar">
     <div class="dh-brandset">
-      <a class="dh-logo" href="#home" aria-label="Lattice home">
+      <a class="dh-logo" href="#home">
         <svg viewBox="0 0 28 28" aria-hidden="true" focusable="false"><rect x="3" y="3" width="22" height="22" rx="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 14h22M14 3v22M8.5 3v22M19.5 3v22" stroke="currentColor" stroke-width="1.4" opacity="0.55"/><path d="M8.5 8.5h11v11h-11z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        <span class="dh-name">Lattice</span>
       </a>
+      <!-- optional: product menu. Only one product? Delete this <details>; the name beside the sign takes its place. -->
       <details class="dh-dd dh-product">
         <summary><span data-dh-product>Lattice</span><span class="dh-sr">, switch product</span><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="m3.5 5.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
         <div class="dh-pop">
           <ul>
-            <li><a href="#lattice" data-name="Lattice" aria-current="true"><span>Lattice<small>Components and tokens</small></span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-            <li><a href="#lattice-icons" data-name="Lattice Icons"><span>Lattice Icons<small>A 24px outline set</small></span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-            <li><a href="#lattice-charts" data-name="Lattice Charts"><span>Lattice Charts<small>Accessible chart primitives</small></span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+            <li><a href="#lattice" aria-current="true"><span><b>Lattice</b><small>Components and tokens</small></span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+            <li><a href="#lattice-icons"><span><b>Lattice Icons</b><small>A 24px outline set</small></span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+            <li><a href="#lattice-charts"><span><b>Lattice Charts</b><small>Accessible chart primitives</small></span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
           </ul>
         </div>
       </details>
+      <!-- end of the product menu -->
     </div>
 
     <button class="dh-menu" type="button" aria-expanded="false" aria-controls="dh-tools">
@@ -413,17 +428,19 @@ body {
     </button>
 
     <div class="dh-tools" id="dh-tools">
+      <!-- optional: version menu. One version? Delete this <details> and the matching step in the trail below. The first version in the list is the latest. -->
       <details class="dh-dd dh-version">
         <summary><span>Version</span><strong data-dh-version>v3.2</strong><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="m3.5 5.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
         <div class="dh-pop">
           <p class="dh-pop-note">Sample versions</p>
           <ul>
-            <li><a href="#v3-2" data-version="v3.2" aria-current="true"><span>v3.2<small>Latest</small></span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-            <li><a href="#v3-1" data-version="v3.1"><span>v3.1<small>Previous minor</small></span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-            <li><a href="#v2-9" data-version="v2.9"><span>v2.9<small>Long-term support</small></span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+            <li><a href="#v3-2" aria-current="true"><span><b>v3.2</b><small>Latest</small></span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+            <li><a href="#v3-1"><span><b>v3.1</b><small>Previous minor</small></span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+            <li><a href="#v2-9"><span><b>v2.9</b><small>Long-term support</small></span><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
           </ul>
         </div>
       </details>
+      <!-- end of the version menu -->
 
       <form class="dh-search" role="search" action="#search">
         <label class="dh-sr" for="dh-q">Search the docs</label>
@@ -448,6 +465,7 @@ body {
     </div>
   </div>
 
+  <!-- optional: the trail. A small help site can delete this row; everything above keeps working. -->
   <div class="dh-sub">
     <nav class="dh-crumbs" aria-label="Breadcrumb">
       <ol>
@@ -502,7 +520,9 @@ body {
   const input = root.querySelector('#dh-q');
   const productDd = root.querySelector('.dh-product');
   const versionDd = root.querySelector('.dh-version');
-  const dds = [productDd, versionDd];
+  const dds = [productDd, versionDd].filter(Boolean); // Both menus are optional
+  const nameOf = (a) => a.querySelector('b').textContent;
+  const put = (el, text, href) => { if (!el) return; el.textContent = text; if (href) el.setAttribute('href', href); };
   const productLabel = root.querySelector('[data-dh-product]');
   const versionLabel = root.querySelector('[data-dh-version]');
   const crumbProduct = root.querySelector('[data-dh-crumb-product]');
@@ -510,7 +530,6 @@ body {
   const oldNote = root.querySelector('.dh-old');
   const msg = root.querySelector('.dh-msg');
   const narrow = window.matchMedia('(max-width: 959px)');
-  const LATEST = 'v3.2';
 
   // Theme: explicit choice on <html>, otherwise the system setting.
   const KEY = 'lattice-docs-theme';
@@ -577,44 +596,43 @@ body {
     a.setAttribute('aria-current', 'true');
   };
 
-  productDd.addEventListener('click', (e) => {
+  if (productDd) productDd.addEventListener('click', (e) => {
     const a = e.target.closest('.dh-pop a');
     if (!a) return;
     e.preventDefault();
     markCurrent(productDd, a);
-    productLabel.textContent = a.dataset.name;
-    crumbProduct.textContent = a.dataset.name;
-    crumbProduct.setAttribute('href', a.getAttribute('href'));
+    put(productLabel, nameOf(a));
+    put(crumbProduct, nameOf(a), a.getAttribute('href'));
     closeDd(productDd, true);
   });
 
-  const setVersion = (v) => {
-    const a = items(versionDd).find((x) => x.dataset.version === v);
-    if (!a) return;
+  const setVersion = (a) => {
+    const v = nameOf(a);
+    const latest = items(versionDd)[0];
     markCurrent(versionDd, a);
-    versionLabel.textContent = v;
-    crumbVersion.textContent = v;
-    crumbVersion.setAttribute('href', a.getAttribute('href'));
+    put(versionLabel, v);
+    put(crumbVersion, v, a.getAttribute('href'));
+    if (!oldNote) return;
     oldNote.textContent = '';
-    if (v !== LATEST) {
+    if (a !== latest) {
       const text = document.createElement('span');
       text.textContent = 'You are viewing an older version, ' + v + '.';
       const back = document.createElement('a');
-      back.href = '#v3-2';
-      back.textContent = 'Go to ' + LATEST;
+      back.href = latest.getAttribute('href');
+      back.textContent = 'Go to ' + nameOf(latest);
       back.addEventListener('click', (ev) => {
         ev.preventDefault();
-        setVersion(LATEST);
-        crumbVersion.focus();
+        setVersion(latest);
+        versionDd.querySelector('summary').focus();
       });
       oldNote.append(text, back);
     }
   };
-  versionDd.addEventListener('click', (e) => {
+  if (versionDd) versionDd.addEventListener('click', (e) => {
     const a = e.target.closest('.dh-pop a');
     if (!a) return;
     e.preventDefault();
-    setVersion(a.dataset.version);
+    setVersion(a);
     closeDd(versionDd, true);
   });
 
@@ -622,7 +640,7 @@ body {
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const q = input.value.trim();
-    msg.textContent = q ? 'Demo: nothing was searched for \u201c' + q + '\u201d.' : 'Type something to search.';
+    if (msg) msg.textContent = q ? 'Demo: nothing was searched for \u201c' + q + '\u201d.' : 'Type something to search.';
   });
 
   // Narrow sheet: traps focus and locks the page while open
@@ -632,12 +650,14 @@ body {
     root.style.setProperty('--dh-sheet-top', Math.round(bar.getBoundingClientRect().bottom) + 'px');
     root.setAttribute('data-open', '');
     menuBtn.setAttribute('aria-expanded', 'true');
+    menuBtn.lastElementChild.textContent = 'Close';
     html.setAttribute('data-dh-lock', '');
   };
   const closeSheet = (focus) => {
     if (!isOpen()) return;
     root.removeAttribute('data-open');
     menuBtn.setAttribute('aria-expanded', 'false');
+    menuBtn.lastElementChild.textContent = 'Menu';
     html.removeAttribute('data-dh-lock');
     if (focus) menuBtn.focus();
   };

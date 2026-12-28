@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Command Palette navbar for Tally</title>
-<meta name="description" content="A compact dark analytics navbar whose wide search pill opens a fuzzy command palette with Ctrl K, Cmd K or the slash key.">
+<meta name="description" content="A compact dark navbar with a wide search pill that opens a fuzzy command palette, a Sign in link and one solid button.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* Hallmark · navbar · custom · component scope · nav: compact dark bar where a wide command pill outranks four quiet links · footer: none · signature: a Ctrl K pill that opens a fuzzy palette and lights each matched letter in mint as you type */
+/* Hallmark · navbar · custom · component scope · nav: compact dark bar with four quiet links, a wide command pill, Sign in and one mint button · footer: none · signature: a Ctrl K pill that opens a fuzzy palette and lights each matched letter in mint as you type */
 /* Hallmark · pre-emit critique: P4 H5 E5 S4 R4 V4 · weakest: S, a dark SaaS bar is familiar furniture; the tally-mark logo, the oversized pill and the lit matched letters give Tally its own face */
 :root {
   --cp-page: oklch(17% 0.006 250);
@@ -111,26 +111,29 @@ body {
   white-space: nowrap;
 }
 .cp-links a:hover { color: var(--cp-text); background: var(--cp-surface); }
-.cp-links a[aria-current="page"] { color: var(--cp-text); }
+.cp-links a[aria-current="page"] { color: var(--cp-text); font-weight: 600; }
 .cp-links a[aria-current="page"]::after {
   content: "";
   position: absolute;
   left: 12px;
   right: 12px;
-  bottom: 4px;
-  height: 2px;
+  bottom: 3px;
+  height: 3px;
   border-radius: 2px;
   background: var(--cp-mint);
 }
 
-/* The pill */
+/* The pill. It gives way first: with many links it drops its keys, then its words, and stays a round search button. */
 .cp-pill {
-  flex: 0 1 420px;
+  flex: 0 1 380px;
   margin-left: auto;
   display: flex;
   align-items: center;
   gap: 12px;
-  min-width: 0;
+  min-width: 44px;
+  overflow: clip;
+  overflow-clip-margin: 6px;
+  container-type: inline-size;
   min-height: 44px;
   padding: 0 8px 0 16px;
   border: 1px solid var(--cp-rule);
@@ -144,6 +147,29 @@ body {
 .cp-pill svg { width: 18px; height: 18px; }
 .cp-pill-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cp-hint { display: inline-flex; gap: 4px; }
+@container (max-width: 190px) { .cp-hint { display: none; } }
+@container (max-width: 100px) {
+  .cp-pill-text { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+  .cp-pill svg { margin-left: -4px; }
+}
+
+/* The way in */
+.cp-signin, .cp-start {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.cp-signin:hover { background: var(--cp-surface); }
+.cp-start { padding: 0 20px; background: var(--cp-mint); font-weight: 600; }
+.cp .cp-start { color: var(--cp-mint-ink); }
+.cp-start:hover { background: var(--cp-text); }
+.cp-start:active { transform: translateY(1px); }
+.cp-insheet { display: none; }
 
 .cp kbd {
   display: inline-grid;
@@ -296,11 +322,11 @@ body {
 /* Mobile: the pill becomes an icon and the links move into a sheet */
 @media (max-width: 767px) {
   .cp-brand { margin-right: 0; }
-  .cp-pill { flex: none; width: 44px; padding: 0; justify-content: center; }
-  .cp-pill-text, .cp-hint {
-    position: absolute; width: 1px; height: 1px; overflow: hidden;
-    clip-path: inset(50%); white-space: nowrap;
-  }
+  .cp-pill { flex: none; width: 44px; padding: 0 0 0 12px; }
+  .cp-pill svg { margin: 0; }
+  .cp-start { padding: 0 12px; }
+  .cp[data-js] .cp-signin:not(.cp-links a) { display: none; }
+  .cp[data-js] .cp-insheet { display: block; border-top: 1px solid var(--cp-rule); }
   .cp-nav { order: 5; flex-basis: 100%; min-width: 0; }
   .cp-links { overflow-x: auto; scrollbar-width: none; margin-inline: -4px; padding-inline: 4px; }
   .cp[data-js] .cp-nav { order: 0; flex-basis: auto; }
@@ -333,10 +359,15 @@ body {
   .cp-foot .cp-keys { display: none; }
 }
 
+@media (max-width: 379px) {
+  .cp-bar { gap: 4px; padding-inline: 12px; }
+  .cp-brand span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .cp-dialog[open] { animation: none; }
   .cp-toast, .cp[data-js] .cp-links, .cp[data-js][data-open] .cp-links { transition: none; transform: none; }
-  .cp-pill:active { transform: none; }
+  .cp-pill:active, .cp-start:active { transform: none; }
 }
 
 /* sample page: start. It stands in for your own page; delete up to "sample page: end". */
@@ -399,6 +430,9 @@ body {
       <span class="cp-hint" aria-hidden="true"><kbd data-cp-mod>Ctrl</kbd><kbd>K</kbd></span>
     </a>
 
+    <a class="cp-signin" href="#sign-in">Sign in</a>
+    <a class="cp-start" href="#start">Start free</a>
+
     <button class="cp-menu" type="button" aria-expanded="false" aria-controls="cp-links">
       <svg class="cp-lines" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
       <svg class="cp-x" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
@@ -413,6 +447,25 @@ body {
       <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
       <input class="cp-input" type="text" role="combobox" aria-label="Search pages and actions" aria-expanded="true" aria-controls="cp-list" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Search pages and actions">
       <button class="cp-esc" type="button">Esc</button>
+    </div>
+    <!-- What the search can find. data-keys holds other words people may type. A line without a link is an action. -->
+    <div hidden data-cp-items>
+      <ul data-group="Pages">
+        <li data-keys="home start"><a href="#overview">Overview</a></li>
+        <li data-keys="boards charts"><a href="#dashboards">Dashboards</a></li>
+        <li data-keys="weekly summary"><a href="#reports">Reports</a></li>
+        <li data-keys="conversion steps"><a href="#funnels">Funnels</a></li>
+        <li data-keys="cohorts churn"><a href="#retention">Retention</a></li>
+        <li data-keys="connect sources"><a href="#integrations">Integrations</a></li>
+        <li data-keys="plans billing"><a href="#pricing">Pricing</a></li>
+        <li data-keys="help guide api"><a href="#docs">Docs</a></li>
+      </ul>
+      <ul data-group="Actions">
+        <li data-keys="new add">Create dashboard</li>
+        <li data-keys="people user add member">Invite a teammate</li>
+        <li data-keys="download spreadsheet">Export view as CSV</li>
+        <li data-keys="url clipboard">Copy share link</li>
+      </ul>
     </div>
     <div class="cp-list" id="cp-list" role="listbox" aria-label="Results"></div>
     <div class="cp-empty"></div>
@@ -480,24 +533,17 @@ body {
   const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent || '');
   if (isMac) root.querySelectorAll('[data-cp-mod]').forEach((k) => { k.textContent = 'Cmd'; });
 
-  const ITEMS = [
-    { group: 'Pages', label: 'Overview', hint: '/overview', href: '#overview', keys: 'home start' },
-    { group: 'Pages', label: 'Dashboards', hint: '/dashboards', href: '#dashboards', keys: 'boards charts' },
-    { group: 'Pages', label: 'Reports', hint: '/reports', href: '#reports', keys: 'weekly summary' },
-    { group: 'Pages', label: 'Funnels', hint: '/funnels', href: '#funnels', keys: 'conversion steps' },
-    { group: 'Pages', label: 'Retention', hint: '/retention', href: '#retention', keys: 'cohorts churn' },
-    { group: 'Pages', label: 'Integrations', hint: '/integrations', href: '#integrations', keys: 'connect sources' },
-    { group: 'Pages', label: 'Pricing', hint: '/pricing', href: '#pricing', keys: 'plans billing' },
-    { group: 'Pages', label: 'Docs', hint: '/docs', href: '#docs', keys: 'help guide api' },
-    { group: 'Actions', label: 'Create dashboard', hint: 'Action', keys: 'new add' },
-    { group: 'Actions', label: 'Invite a teammate', hint: 'Action', keys: 'people user add member' },
-    { group: 'Actions', label: 'Export view as CSV', hint: 'Action', keys: 'download spreadsheet' },
-    { group: 'Actions', label: 'Copy share link', hint: 'Action', keys: 'url clipboard' },
-  ];
-  const GROUPS = ['Pages', 'Actions'];
+  // The list is written in the HTML, in [data-cp-items].
+  const groups = Array.from(root.querySelectorAll('[data-cp-items] [data-group]'));
+  const GROUPS = groups.map((g) => g.dataset.group);
+  const ITEMS = groups.flatMap((g) => Array.from(g.children, (li) => {
+    const link = li.querySelector('a');
+    const href = link && link.getAttribute('href');
+    return { group: g.dataset.group, label: li.textContent.trim(), href, hint: href ? href.replace('#', '/') : 'Action', keys: li.dataset.keys || '' };
+  }));
   const ICONS = {
-    Pages: '<svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M4 2.5h6.5L14 6v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M10.5 2.5V6H14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>',
-    Actions: '<svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M10 2 4 10h5l-1 6 6-8H9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>',
+    page: '<svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M4 2.5h6.5L14 6v9.5H4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M10.5 2.5V6H14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>',
+    action: '<svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="M10 2 4 10h5l-1 6 6-8H9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>',
   };
 
   // Fuzzy match: a straight substring wins; otherwise letters in order, with
@@ -601,7 +647,7 @@ body {
         el.dataset.i = String(flat.length);
         el.setAttribute('role', 'option');
         el.setAttribute('aria-selected', 'false');
-        el.insertAdjacentHTML('afterbegin', ICONS[g]);
+        el.insertAdjacentHTML('afterbegin', ICONS[r.item.href ? 'page' : 'action']);
         el.append(labelNode(r.item.label, r.idx));
         const hint = document.createElement('span');
         hint.className = 'cp-opt-hint';
@@ -673,6 +719,7 @@ body {
         if (window.getComputedStyle(navLink).visibility === 'visible' && navLink.getClientRects().length) opener = navLink;
       }
       closePalette();
+      window.location.href = item.href;
       say('Demo: jumped to ' + item.label);
     } else {
       closePalette();
@@ -701,6 +748,12 @@ body {
   });
 
   pill.addEventListener('click', (e) => { e.preventDefault(); openPalette(pill); });
+
+  // On phones, Sign in moves into the menu sheet.
+  const inSheet = document.createElement('li');
+  inSheet.className = 'cp-insheet';
+  inSheet.append(root.querySelector('.cp-signin').cloneNode(true));
+  links.append(inSheet);
 
   // Mobile menu sheet
   function closeMenu(focus) {

@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Request Slider pricing for Quanta</title>
-<meta name="description" content="Usage pricing for a geocoding API: a log-scale slider sets monthly requests, a huge live total updates, and a table shows what each price band costs.">
+<title>Usage Slider pricing for Quanta</title>
+<meta name="description" content="Pay as you go pricing: drag the slider to how much you use and one huge number shows the monthly bill.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&display=swap" rel="stylesheet">
 <style>
-/* Hallmark · pricing · custom · component scope · signature: a log-scale request slider whose track is cut into four price bands with the rate printed on each, so the price per 1,000 visibly falls as you drag */
-/* Hallmark · pre-emit critique: P4 H5 E5 S4 R4 V4 · weakest: S, usage sliders are common on API sites; the banded track, the oversized total and a breakdown table that fills band by band give Quanta its own face */
+/* Hallmark · pricing · custom · component scope · signature: a usage slider whose track is cut into four price bands with the rate printed on each, so the price of one visibly falls as you drag */
+/* Hallmark · pre-emit critique: P4 H5 E5 S4 R4 V4 · weakest: S, usage sliders are common; the banded track and one oversized total give Quanta its own face */
 :root {
   --rs-paper: oklch(99.3% 0.002 265);
   --rs-wash: oklch(96.8% 0.008 265);
@@ -40,7 +40,7 @@ main { flex: 1; display: flex; flex-direction: column; justify-content: center; 
 
 /* Section */
 .rs {
-  padding: 64px 16px 48px;
+  padding: 48px 16px;
   background: var(--rs-paper);
   color: var(--rs-ink);
   font-family: var(--rs-font);
@@ -57,7 +57,7 @@ main { flex: 1; display: flex; flex-direction: column; justify-content: center; 
   max-width: 1200px;
   margin-inline: auto;
   display: grid;
-  gap: 40px;
+  gap: 32px;
 }
 
 .rs-head {
@@ -75,7 +75,7 @@ main { flex: 1; display: flex; flex-direction: column; justify-content: center; 
   overflow-wrap: break-word;
   text-wrap: balance;
 }
-.rs-lede { max-width: 46ch; color: var(--rs-muted); font-size: 1.0625rem; text-wrap: pretty; }
+.rs-lede { max-width: 46ch; color: var(--rs-muted); font-size: 1.125rem; text-wrap: pretty; }
 
 /* Meter: readout, banded track, ticks and presets */
 .rs-meter {
@@ -98,7 +98,6 @@ main { flex: 1; display: flex; flex-direction: column; justify-content: center; 
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.15;
-  font-variant-numeric: tabular-nums;
 }
 
 .rs-presets { grid-area: presets; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
@@ -128,7 +127,6 @@ main { flex: 1; display: flex; flex-direction: column; justify-content: center; 
   top: 28px;
   height: 48px;
   display: grid;
-  grid-template-columns: 12fr 12fr 12fr 7fr;
   gap: 4px;
   pointer-events: none;
 }
@@ -140,7 +138,7 @@ main { flex: 1; display: flex; flex-direction: column; justify-content: center; 
   right: 0;
   text-align: center;
   color: var(--rs-muted);
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -200,33 +198,31 @@ main { flex: 1; display: flex; flex-direction: column; justify-content: center; 
 .rs-range:active::-moz-range-thumb { transform: scale(1.12); }
 .rs .rs-range:focus-visible { outline-offset: 2px; border-radius: 8px; }
 
-.rs-ticks { position: relative; height: 24px; margin: 4px 16px 0; color: var(--rs-muted); font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
+.rs-ticks { position: relative; height: 24px; margin: 4px 16px 0; color: var(--rs-muted); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
 .rs-ticks span { position: absolute; top: 0; left: calc(var(--at) * 100%); transform: translateX(-50%); white-space: nowrap; }
 
-/* Result: total and breakdown */
+/* Result: one total, what it means and the way in */
 .rs-result {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
-  align-items: start;
-  gap: 40px 64px;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 24px 64px;
 }
-.rs-sum { container-type: inline-size; display: grid; justify-items: start; gap: 8px; min-width: 0; }
-.rs-sum-label { color: var(--rs-muted); font-size: 0.9375rem; }
+.rs-sum { container-type: inline-size; min-width: 0; }
+.rs-sum-label { font-size: 1.125rem; font-weight: 600; }
 .rs-total {
-  font-size: min(7.5rem, 22cqi);
+  font-size: min(11rem, 26cqi);
   font-weight: 800;
-  line-height: 0.92;
-  letter-spacing: -0.045em;
-  font-variant-numeric: tabular-nums;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
   min-width: 0;
-  overflow-wrap: break-word;
 }
-.rs-per { font-size: 1.125rem; font-weight: 600; }
-.rs-avg { color: var(--rs-muted); }
+.rs-next { display: grid; justify-items: start; gap: 12px; padding-bottom: 12px; }
+.rs-avg { font-size: 1.125rem; }
+.rs-avg[hidden] { display: none; }
 .rs-volume {
-  margin-top: 8px;
   padding: 12px 16px;
-  border-left: 3px solid var(--rs-cobalt);
+  border-radius: 10px;
   background: var(--rs-wash);
 }
 .rs-volume[hidden] { display: none; }
@@ -234,12 +230,12 @@ main { flex: 1; display: flex; flex-direction: column; justify-content: center; 
 .rs-cta {
   display: inline-flex;
   align-items: center;
-  min-height: 48px;
-  margin-top: 16px;
+  min-height: 52px;
   padding: 0 24px;
   border-radius: 10px;
   background: var(--rs-cobalt);
   color: var(--rs-on-cobalt);
+  font-size: 1.0625rem;
   font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
@@ -248,6 +244,12 @@ main { flex: 1; display: flex; flex-direction: column; justify-content: center; 
 .rs-cta:active { transform: translateY(1px); }
 .rs-sample { color: var(--rs-muted); font-size: 0.875rem; }
 
+/* The breakdown stays folded until someone asks */
+.rs-how { border-top: 1px solid var(--rs-rule); }
+.rs-how summary { display: inline-flex; align-items: center; min-height: 48px; color: var(--rs-cobalt-deep); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; cursor: pointer; list-style: none; }
+.rs-how summary::-webkit-details-marker { display: none; }
+.rs-how summary:hover { text-decoration-thickness: 2px; }
+.rs-how .rs-table { max-width: 720px; margin: 8px 0 8px; }
 .rs-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .rs-table caption { padding-bottom: 12px; text-align: left; font-size: 1.125rem; font-weight: 700; }
 .rs-table th, .rs-table td { padding: 12px 0; text-align: left; vertical-align: top; }
@@ -274,11 +276,12 @@ main { flex: 1; display: flex; flex-direction: column; justify-content: center; 
   .rs-result { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 599px) {
-  .rs { padding: 48px 16px 40px; }
-  .rs-wrap { gap: 32px; }
+  .rs { padding: 40px 16px 32px; }
+  .rs-wrap { gap: 24px; }
   .rs-meter { grid-template-columns: minmax(0, 1fr); grid-template-areas: "read" "track" "presets"; padding: 20px 16px 16px; }
   .rs-presets-label { flex-basis: 100%; }
-  .rs-seg-rate { font-size: 0.75rem; }
+  .rs-seg-rate { font-size: 0.875rem; }
+  .rs-total { font-size: 28cqi; }
   .rs-table { font-size: 0.9375rem; }
 }
 @media (min-width: 1600px) {
@@ -296,90 +299,86 @@ main { flex: 1; display: flex; flex-direction: column; justify-content: center; 
   <section class="rs" aria-labelledby="rs-title">
     <div class="rs-wrap">
       <div class="rs-head">
-        <h2 class="rs-title" id="rs-title">Pay per lookup, and less as you grow</h2>
-        <p class="rs-lede">Quanta turns addresses into coordinates and back. The first 100,000 requests each month are free, and the rate per 1,000 drops at every band after that.</p>
+        <h2 class="rs-title" id="rs-title">Pay per text, and less as you grow</h2>
+        <p class="rs-lede">Quanta sends reminders and order updates for shops, clinics and schools. The first 500 texts each month are free.</p>
       </div>
 
       <div class="rs-meter">
         <div class="rs-read">
-          <label class="rs-label" for="rs-range">Requests a month</label>
-          <output class="rs-count" for="rs-range" data-rs-count>1,000,000</output>
+          <label class="rs-label" for="rs-range">Texts a month</label>
+          <output class="rs-count" for="rs-range" data-rs-count>5,000</output>
         </div>
         <div class="rs-presets" role="group" aria-labelledby="rs-presets-label">
           <span class="rs-presets-label" id="rs-presets-label">Jump to</span>
-          <button class="rs-chip" type="button" data-rs-preset="12" aria-pressed="false">100k</button>
-          <button class="rs-chip" type="button" data-rs-preset="24" aria-pressed="true">1M</button>
-          <button class="rs-chip" type="button" data-rs-preset="36" aria-pressed="false">10M</button>
+          <button class="rs-chip" type="button" data-rs-preset="1000" aria-pressed="false">1,000</button>
+          <button class="rs-chip" type="button" data-rs-preset="5000" aria-pressed="true">5,000</button>
+          <button class="rs-chip" type="button" data-rs-preset="20000" aria-pressed="false">20,000</button>
         </div>
         <div class="rs-track">
-          <div class="rs-bands" aria-hidden="true">
-            <span class="rs-seg" data-rs-seg="0 12"><span class="rs-seg-rate">Free</span><span class="rs-seg-bar"><span class="rs-seg-fill" style="--rs-f: 1"></span></span></span>
-            <span class="rs-seg" data-rs-seg="12 24"><span class="rs-seg-rate">$0.50</span><span class="rs-seg-bar"><span class="rs-seg-fill" style="--rs-f: 1"></span></span></span>
-            <span class="rs-seg" data-rs-seg="24 36"><span class="rs-seg-rate">$0.40</span><span class="rs-seg-bar"><span class="rs-seg-fill" style="--rs-f: 0"></span></span></span>
-            <span class="rs-seg" data-rs-seg="36 43"><span class="rs-seg-rate">$0.30</span><span class="rs-seg-bar"><span class="rs-seg-fill" style="--rs-f: 0"></span></span></span>
-          </div>
-          <input class="rs-range" id="rs-range" type="range" min="0" max="43" step="1" value="24" aria-valuetext="1 million requests">
-          <div class="rs-ticks" aria-hidden="true">
-            <span style="--at: 0">10k</span>
-            <span style="--at: 0.2791">100k</span>
-            <span style="--at: 0.5581">1M</span>
-            <span style="--at: 0.8372">10M</span>
-            <span style="--at: 1">50M</span>
-          </div>
+          <!-- The bands, their prices and the numbers under the track are drawn from the table further down. -->
+          <div class="rs-bands" aria-hidden="true"></div>
+          <input class="rs-range" id="rs-range" type="range" min="0" max="1" value="0" data-from="100" data-start="5000">
+          <div class="rs-ticks" aria-hidden="true"></div>
         </div>
       </div>
 
       <div class="rs-result">
         <div class="rs-sum">
-          <p class="rs-sum-label">Estimated monthly bill</p>
-          <p class="rs-total" data-rs-total>$450</p>
-          <p class="rs-per">per month</p>
-          <p class="rs-avg" data-rs-avg>That averages $0.45 per 1,000 requests.</p>
-          <p class="rs-volume" data-rs-volume hidden>Sending more than 20 million a month? <a href="#volume">Talk to us about volume</a></p>
-          <a class="rs-cta" href="#signup">Create a free API key</a>
+          <p class="rs-sum-label">Your bill for a month</p>
+          <p class="rs-total" data-rs-total>$180</p>
+        </div>
+        <div class="rs-next">
+          <p class="rs-avg" data-rs-paid>That is <span data-rs-avg>$0.036</span> for each text.</p>
+          <p class="rs-avg" data-rs-free hidden>All of it is free. Nothing to pay.</p>
+          <p class="rs-volume" data-rs-volume="50000" hidden>Sending a lot more? <a href="#volume">Ask for a better price</a></p>
+          <a class="rs-cta" href="#signup">Start with 500 free texts</a>
           <p class="rs-sample">Sample prices in US dollars, billed monthly.</p>
         </div>
+      </div>
 
+      <details class="rs-how">
+        <summary>How this is worked out</summary>
+        <!-- Your prices live here. data-upto: where the band ends. The rate is for one. Any currency sign works. -->
         <table class="rs-table">
-          <caption data-rs-caption>How 1,000,000 requests are billed</caption>
+          <caption>How <span data-rs-n>5,000</span> texts are billed</caption>
           <thead>
             <tr>
-              <th scope="col">Band and rate per 1,000</th>
-              <th scope="col">Requests</th>
+              <th scope="col">Band and price for one</th>
+              <th scope="col">Texts</th>
               <th scope="col">Cost</th>
             </tr>
           </thead>
           <tbody>
-            <tr class="rs-row" data-rs-row>
-              <th scope="row"><span class="rs-band-name">First 100k</span><span class="rs-band-rate">Free</span><span class="rs-row-bar" aria-hidden="true"><i style="--rs-share: 1"></i></span></th>
-              <td data-rs-used>100,000</td>
-              <td data-rs-cost>$0</td>
-            </tr>
-            <tr class="rs-row is-current" data-rs-row>
-              <th scope="row"><span class="rs-band-name">100k to 1M</span><span class="rs-band-rate">$0.50</span><span class="rs-row-bar" aria-hidden="true"><i style="--rs-share: 1"></i></span></th>
-              <td data-rs-used>900,000</td>
-              <td data-rs-cost>$450</td>
-            </tr>
-            <tr class="rs-row is-idle" data-rs-row>
-              <th scope="row"><span class="rs-band-name">1M to 10M</span><span class="rs-band-rate">$0.40</span><span class="rs-row-bar" aria-hidden="true"><i style="--rs-share: 0"></i></span></th>
-              <td data-rs-used>0</td>
-              <td data-rs-cost>$0</td>
-            </tr>
-            <tr class="rs-row is-idle" data-rs-row>
-              <th scope="row"><span class="rs-band-name">10M to 50M</span><span class="rs-band-rate">$0.30</span><span class="rs-row-bar" aria-hidden="true"><i style="--rs-share: 0"></i></span></th>
-              <td data-rs-used>0</td>
-              <td data-rs-cost>$0</td>
-            </tr>
+              <tr class="rs-row" data-rs-row data-upto="500">
+                <th scope="row"><span class="rs-band-name">First 500</span><span class="rs-band-rate" data-rs-rate>Free</span><span class="rs-row-bar" aria-hidden="true"><i style="--rs-share: 1"></i></span></th>
+                <td data-rs-used>500</td>
+                <td data-rs-cost>$0</td>
+              </tr>
+              <tr class="rs-row is-current" data-rs-row data-upto="5000">
+                <th scope="row"><span class="rs-band-name">500 to 5,000</span><span class="rs-band-rate" data-rs-rate>$0.04</span><span class="rs-row-bar" aria-hidden="true"><i style="--rs-share: 1"></i></span></th>
+                <td data-rs-used>4,500</td>
+                <td data-rs-cost>$180</td>
+              </tr>
+              <tr class="rs-row is-idle" data-rs-row data-upto="20000">
+                <th scope="row"><span class="rs-band-name">5,000 to 20,000</span><span class="rs-band-rate" data-rs-rate>$0.03</span><span class="rs-row-bar" aria-hidden="true"><i style="--rs-share: 0"></i></span></th>
+                <td data-rs-used>0</td>
+                <td data-rs-cost>$0</td>
+              </tr>
+              <tr class="rs-row is-idle" data-rs-row data-upto="100000">
+                <th scope="row"><span class="rs-band-name">20,000 to 100,000</span><span class="rs-band-rate" data-rs-rate>$0.02</span><span class="rs-row-bar" aria-hidden="true"><i style="--rs-share: 0"></i></span></th>
+                <td data-rs-used>0</td>
+                <td data-rs-cost>$0</td>
+              </tr>
           </tbody>
           <tfoot>
             <tr>
               <th scope="row">Total</th>
-              <td data-rs-n>1,000,000</td>
-              <td data-rs-sum>$450</td>
+              <td data-rs-n>5,000</td>
+              <td data-rs-sum>$180</td>
             </tr>
           </tfoot>
         </table>
-      </div>
+      </details>
       <p class="rs-sr" aria-live="polite" data-rs-live></p>
     </div>
   </section>
@@ -390,56 +389,53 @@ main { flex: 1; display: flex; flex-direction: column; justify-content: center; 
   const root = document.querySelector('.rs');
   if (!root) return;
 
-  // <calc> Pure pricing logic, kept free of the DOM so it can be tested on its own.
-  const STEPS = [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 7, 8, 9];
-  const VALUES = [];
-  [1e4, 1e5, 1e6].forEach((d) => STEPS.forEach((s) => VALUES.push(Math.round(d * s))));
-  [1, 1.2, 1.5, 2, 2.5, 3, 4, 5].forEach((s) => VALUES.push(Math.round(1e7 * s)));
-  // Rates are whole cents per 1,000 requests.
-  const BANDS = [
-    { from: 0, to: 1e5, cents: 0 },
-    { from: 1e5, to: 1e6, cents: 50 },
-    { from: 1e6, to: 1e7, cents: 40 },
-    { from: 1e7, to: 5e7, cents: 30 },
-  ];
-  const VOLUME_FROM = 2e7;
+  // Bands, prices and the currency sign are read from the table, so there is nothing to change down here.
+  const rows = [...root.querySelectorAll('[data-rs-row]')];
+  const priced = rows.map((r) => r.querySelector('[data-rs-rate]').textContent.trim());
+  const [, before, after] = (priced.find((t) => /\d/.test(t)) || '$0').match(/^([^\d]*)[\d.,]+(.*)$/);
+  const bands = rows.map((r, i) => ({ from: i ? Number(rows[i - 1].dataset.upto) : 0, to: Number(r.dataset.upto), label: priced[i], rate: Number(priced[i].replace(/[^\d.]/g, '')) || 0 }));
   const bill = (n) => {
-    const rows = BANDS.map((b) => {
+    const lines = bands.map((b) => {
       const used = Math.max(0, Math.min(n, b.to) - b.from);
-      return { used, cents: Math.round((used / 1000) * b.cents), share: used / (b.to - b.from) };
+      return { used, cents: Math.round(used * b.rate * 100), share: used / (b.to - b.from) };
     });
-    const cents = rows.reduce((sum, r) => sum + r.cents, 0);
-    return { rows, cents, avgCents: n ? cents / (n / 1000) : 0 };
+    return { lines, cents: lines.reduce((sum, l) => sum + l.cents, 0) };
   };
-  // </calc>
 
   root.setAttribute('data-js', '');
 
   const range = root.querySelector('.rs-range');
-  const countEl = root.querySelector('[data-rs-count]');
-  const totalEl = root.querySelector('[data-rs-total]');
-  const avgEl = root.querySelector('[data-rs-avg]');
-  const volEl = root.querySelector('[data-rs-volume]');
-  const capEl = root.querySelector('[data-rs-caption]');
-  const nEl = root.querySelector('[data-rs-n]');
-  const sumEl = root.querySelector('[data-rs-sum]');
-  const live = root.querySelector('[data-rs-live]');
-  const rows = Array.from(root.querySelectorAll('[data-rs-row]'));
-  const segs = Array.from(root.querySelectorAll('[data-rs-seg]')).map((el) => {
-    const [a, b] = el.getAttribute('data-rs-seg').split(' ').map(Number);
-    return { a, b, fill: el.querySelector('.rs-seg-fill') };
-  });
-  const chips = Array.from(root.querySelectorAll('[data-rs-preset]'));
+  const find = (k) => root.querySelector('[data-rs-' + k + ']');
+  const countEl = find('count'), totalEl = find('total'), avgEl = find('avg'), paidEl = find('paid'), freeEl = find('free'), volEl = find('volume'), sumEl = find('sum'), live = find('live');
+  const nEls = root.querySelectorAll('[data-rs-n]');
+  const chips = [...root.querySelectorAll('[data-rs-preset]')];
+
+  // The slider steps through friendly numbers, from data-from to the end of the last band, and stops on every band edge.
+  const low = Number(range.dataset.from), high = bands[bands.length - 1].to;
+  const steps = new Set([low, high, ...bands.map((b) => b.to), ...chips.map((c) => Number(c.dataset.rsPreset))]);
+  for (let d = 10 ** Math.floor(Math.log10(low)); d <= high; d *= 10) [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 7, 8, 9].forEach((s) => steps.add(Math.round(d * s)));
+  const VALUES = [...steps].filter((v) => v >= low && v <= high).sort((a, b) => a - b);
+  const last = VALUES.length - 1;
+  const at = (n) => VALUES.reduce((best, v, i) => (Math.abs(v - n) < Math.abs(VALUES[best] - n) ? i : best), 0);
+  range.max = String(last);
+  range.value = String(at(Number(range.dataset.start)));
 
   const num = new Intl.NumberFormat('en-US');
-  const words = new Intl.NumberFormat('en-US', { notation: 'compact', compactDisplay: 'long', maximumFractionDigits: 1 });
-  const money = (cents) => new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-    minimumFractionDigits: cents % 100 === 0 ? 0 : 2,
-    maximumFractionDigits: 2,
-  }).format(cents / 100);
-  const rate = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 3 });
+  const short = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 });
+  const money = (cents) => before + (cents / 100).toLocaleString('en-US', { minimumFractionDigits: cents % 100 ? 2 : 0, maximumFractionDigits: 2 }) + after;
+
+  // Draw the bands and the numbers under them.
+  const el = (cls, text) => { const s = document.createElement('span'); if (cls) s.className = cls; if (text) s.textContent = text; return s; };
+  const track = root.querySelector('.rs-bands'), ticks = root.querySelector('.rs-ticks');
+  const segs = bands.map((b) => ({ a: at(Math.max(low, b.from)), b: at(b.to), label: b.label })).filter((s) => s.b > s.a).map((s) => {
+    const seg = el('rs-seg'), bar = el('rs-seg-bar'), fill = el('rs-seg-fill');
+    bar.append(fill);
+    seg.append(el('rs-seg-rate', s.label), bar);
+    track.append(seg);
+    return { ...s, fill };
+  });
+  track.style.gridTemplateColumns = segs.map((s) => 'minmax(0, ' + (s.b - s.a) + 'fr)').join(' ');
+  [0, ...segs.map((s) => s.b)].forEach((i) => { const t = el('', short.format(VALUES[i])); t.style.setProperty('--at', i / last); ticks.append(t); });
 
   let liveTimer = 0;
   const announce = (text) => {
@@ -450,42 +446,35 @@ main { flex: 1; display: flex; flex-direction: column; justify-content: center; 
   const render = (speak) => {
     const idx = Number(range.value);
     const n = VALUES[idx];
-    const result = bill(n);
-    const said = words.format(n) + ' requests';
+    const { lines, cents } = bill(n);
 
     countEl.textContent = num.format(n);
-    range.setAttribute('aria-valuetext', said);
-    totalEl.textContent = money(result.cents);
-    avgEl.textContent = result.cents === 0
-      ? 'Every request sits inside the free 100,000.'
-      : 'That averages ' + rate.format(result.avgCents / 100) + ' per 1,000 requests.';
-    volEl.hidden = n <= VOLUME_FROM;
-    capEl.textContent = 'How ' + num.format(n) + ' requests are billed';
-    nEl.textContent = num.format(n);
-    sumEl.textContent = money(result.cents);
+    range.setAttribute('aria-valuetext', num.format(n));
+    totalEl.textContent = money(cents);
+    sumEl.textContent = money(cents);
+    nEls.forEach((e) => { e.textContent = num.format(n); });
+    avgEl.textContent = before + (cents / 100 / n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 3 }) + after;
+    paidEl.hidden = !cents;
+    freeEl.hidden = !!cents;
+    if (volEl) volEl.hidden = n <= Number(volEl.dataset.rsVolume);
 
-    let current = 0;
-    result.rows.forEach((r, i) => { if (r.used > 0) current = i; });
+    const current = lines.reduce((c, l, i) => (l.used > 0 ? i : c), 0);
     rows.forEach((row, i) => {
-      const r = result.rows[i];
-      row.querySelector('[data-rs-used]').textContent = num.format(r.used);
-      row.querySelector('[data-rs-cost]').textContent = money(r.cents);
-      row.querySelector('.rs-row-bar i').style.setProperty('--rs-share', String(r.share));
-      row.classList.toggle('is-idle', r.used === 0);
-      row.classList.toggle('is-current', i === current && r.used > 0);
+      row.querySelector('[data-rs-used]').textContent = num.format(lines[i].used);
+      row.querySelector('[data-rs-cost]').textContent = money(lines[i].cents);
+      row.querySelector('.rs-row-bar i').style.setProperty('--rs-share', String(lines[i].share));
+      row.classList.toggle('is-idle', !lines[i].used);
+      row.classList.toggle('is-current', i === current);
     });
-    segs.forEach((s) => {
-      const f = Math.min(1, Math.max(0, (idx - s.a) / (s.b - s.a)));
-      s.fill.style.setProperty('--rs-f', String(f));
-    });
-    chips.forEach((c) => c.setAttribute('aria-pressed', String(Number(c.getAttribute('data-rs-preset')) === idx)));
+    segs.forEach((s) => s.fill.style.setProperty('--rs-f', String(Math.min(1, Math.max(0, (idx - s.a) / (s.b - s.a))))));
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(Number(c.dataset.rsPreset) === n)));
 
-    if (speak) announce(said + ' a month: ' + money(result.cents) + ' a month.');
+    if (speak) announce(num.format(n) + ': ' + money(cents) + ' a month.');
   };
 
   range.addEventListener('input', () => render(true));
   chips.forEach((c) => c.addEventListener('click', () => {
-    range.value = c.getAttribute('data-rs-preset');
+    range.value = String(at(Number(c.dataset.rsPreset)));
     render(true);
   }));
   render(false);

@@ -4,31 +4,11 @@ Build a stack of wide photo cards for Slowline, a fictional guide to scenic trai
 
 ## Composition
 
-A headline and one sentence at the top, then five full-width cards inside a container of 1360px. Each card has a title strip of 60px with the name on the left and the duration on the right. A landscape photo fills the rest, with one sentence and a link at its bottom left. Card number one pins at the top edge and each later card pins 60px lower. The card height is the screen height minus the strips, so the last card always fits.
+A headline and one sentence at the top, then four full-width cards inside a container of 1360px. Each card has a title strip of 60px with the name on the left and the duration on the right. A landscape photo fills the rest, with one sentence and a link at its bottom left. Card number one pins at the top edge and each later card pins 60px lower. The card height is the screen height minus the strips, so the last card always fits.
 
 ## Art direction
 
 A signal red field with white text, and white title strips with near-black text, like station signs. Set everything in Archivo: wide and bold for names, normal width for text. Photos are sharp and full of colour. Corners are square. Use no shadow: a thin red line between strips is enough.
-
-## Exact values
-
-Match these values. They were measured from the finished component.
-
-**Colours**
-
-- `#b31319` bg (page background, fills, shadow)
-- `#fffaf9` ink (text, fills)
-- `#180f0e` dark (text)
-- `#60514f` soft (text)
-- `#7c2621` wait (fills)
-- `#090504 at 82%` shade (fills)
-- `#000000 at 0%` clear (fills)
-- `#fffaf9` focus (focus ring)
-
-**Type and sizes**
-
-- Largest words ("Five trains worth going slow for") at 1440px wide: Archivo, 85.1px, weight 700, width 110%, line height 0.96, letter spacing -0.045em. At 390px wide: 40px.
-- Body text: Archivo, 19px, weight 400, line height 1.4, letter spacing 0, in `#fffaf9`.
 
 ## Interaction
 
@@ -40,7 +20,7 @@ Cards are a list with a real heading in each strip. The current one carries `ari
 
 ## Content
 
-Headline: "Five trains worth going slow for." Five invented journeys, each with a name, a duration, one sentence about the view and a link with its own name. Say that the journeys are samples and credit the photographers.
+Headline: "Four trains worth going slow for." It is plain text and wraps by itself. Four invented journeys, each with a name, a duration, one sentence about the view and a link with its own name. Three or four cards are best, because each one costs a screen of scrolling; `--ss-count` holds the number. Any wide photo works, so the cards can also hold courses, projects or services. Say that the journeys are samples and credit the photographers.
 
 ## Dependencies
 

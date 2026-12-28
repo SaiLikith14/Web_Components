@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Radial Launcher navbar for Kite, a children’s science museum</title>
-<meta name="description" content="A slim top bar with Tickets, plus a big round launcher in the corner that fans five link bubbles out along a quarter arc with a springy, staggered sweep.">
+<meta name="description" content="A sunny bar with round coloured icons beside its links and a Tickets button. On phones a round launcher fans the same links out along a quarter arc.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* Hallmark · navbar · custom · component scope · genre: playful · nav: slim top bar with wordmark and Tickets, links live in a round corner launcher · footer: none · signature: the launcher fans five coloured bubbles out along a quarter arc, each swinging into place on a spring, one after another */
-/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V5 · weakest: E, a fixed fan can run off small or short screens; the arc radius and bubble size step down by width and by height, and without the script the same links sit in the top bar as plain pills */
+/* Hallmark · navbar · custom · component scope · genre: playful · nav: sunny top bar with the links between wordmark and Tickets, each with a coloured disc; on phones they live in a round corner launcher · footer: none · signature: the launcher fans five coloured bubbles out along a quarter arc, each swinging into place on a spring, one after another */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V5 · weakest: E, a fixed fan can run off small or short screens; the script works out the arc and the bubble size from the screen and the number of links, and without it the same links sit in the bar */
 :root {
   --rl-paper: oklch(98% 0.014 95);
   --rl-sun: oklch(88% 0.165 92);
@@ -93,7 +93,6 @@ body {
 .rl-kite-bow { fill: var(--rl-navy); }
 .rl-brand:hover .rl-kite, .rl-brand:focus-visible .rl-kite { transform: rotate(6deg) translateY(-2px); }
 
-.rl-tagline { display: none; margin: 0; font-size: 1.0625rem; font-weight: 600; }
 
 .rl-tickets {
   display: inline-flex;
@@ -116,30 +115,28 @@ body {
 .rl-brand:focus-visible,
 .rl-tickets:focus-visible { outline: 3px solid var(--rl-navy); outline-offset: 4px; }
 
-/* Links: plain pills in the bar until the script runs */
-.rl-nav { flex-basis: 100%; min-width: 0; }
-.rl-list { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 8px; }
+/* Links in the bar: a coloured disc with an icon, then the name. The current page is solid navy. */
+.rl-nav { flex-basis: 100%; order: 1; min-width: 0; }
+.rl-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
 .rl-bubble {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 44px;
-  padding: 0 16px 0 12px;
-  border: 3px solid var(--rl-navy);
+  min-height: 48px;
+  padding: 0 16px 0 4px;
   border-radius: 999px;
-  background: var(--rl-paper);
   font-size: 1.0625rem;
   font-weight: 700;
   line-height: 1;
   white-space: nowrap;
 }
-.rl-bubble svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.rl-list li:nth-child(3n+1) .rl-bubble { background: var(--rl-teal); }
-.rl-list li:nth-child(3n+2) .rl-bubble { background: var(--rl-paper); }
-.rl-list li:nth-child(3n) .rl-bubble { background: var(--rl-tomato); }
-.rl-bubble[aria-current="page"] { box-shadow: inset 0 0 0 3px var(--rl-paper), inset 0 0 0 6px var(--rl-navy); }
-.rl-bubble:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
-.rl-bubble:focus-visible { outline: 3px solid var(--rl-navy); outline-offset: 4px; }
+.rl-bubble svg { width: 40px; height: 40px; padding: 8px; border: 2px solid var(--rl-navy); border-radius: 50%; background: var(--rl-disc); color: var(--rl-navy); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.rl-list li { --rl-disc: var(--rl-paper); }
+.rl-list li:nth-child(3n+1) { --rl-disc: var(--rl-teal); }
+.rl-list li:nth-child(3n) { --rl-disc: var(--rl-tomato); }
+.rl-bubble:hover { background: var(--rl-paper); }
+.rl-bubble[aria-current="page"] { background: var(--rl-navy); color: var(--rl-paper); }
+.rl-bubble:focus-visible { outline: 3px solid var(--rl-navy); outline-offset: 2px; }
 
 /* The launcher (only once the script runs) */
 .rl-launch {
@@ -183,7 +180,8 @@ body {
 .rl-launch[aria-expanded="true"] { background: var(--rl-tomato); color: var(--rl-navy); box-shadow: 0 6px 0 var(--rl-navy); }
 .rl-launch[aria-expanded="true"] .rl-launch-icon { transform: rotate(135deg); }
 
-/* Scripted: the nav becomes a fixed launcher in the corner */
+/* Phones and small tablets, scripted: the nav becomes a fixed launcher in the corner */
+@media (max-width: 899.98px) {
 .rl[data-js] .rl-nav {
   --rl-size: 76px;
   --rl-r: 204px;
@@ -220,15 +218,10 @@ body {
   opacity: 0;
   visibility: hidden;
   transition:
-    transform 240ms cubic-bezier(0.4, 0, 0.2, 1) calc((4 - var(--rl-i)) * 30ms),
-    opacity 180ms cubic-bezier(0.4, 0, 0.2, 1) calc((4 - var(--rl-i)) * 30ms),
-    visibility 0s linear calc(240ms + (4 - var(--rl-i)) * 30ms);
+    transform 240ms cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 180ms cubic-bezier(0.4, 0, 0.2, 1),
+    visibility 0s linear 240ms;
 }
-.rl[data-js] .rl-list li:nth-child(1) { --rl-i: 0; --rl-a: 0deg; }
-.rl[data-js] .rl-list li:nth-child(2) { --rl-i: 1; --rl-a: 22.5deg; }
-.rl[data-js] .rl-list li:nth-child(3) { --rl-i: 2; --rl-a: 45deg; }
-.rl[data-js] .rl-list li:nth-child(4) { --rl-i: 3; --rl-a: 67.5deg; }
-.rl[data-js] .rl-list li:nth-child(5) { --rl-i: 4; --rl-a: 90deg; }
 .rl[data-js] .rl-nav.is-open .rl-list li {
   transform: rotate(var(--rl-a)) translateX(calc(var(--rl-r) * -1)) rotate(calc(var(--rl-a) * -1)) scale(1);
   opacity: 1;
@@ -246,41 +239,42 @@ body {
   justify-content: center;
   gap: 2px;
   padding: 0;
-  border-width: 3px;
+  border: 3px solid var(--rl-navy);
   border-radius: 50%;
+  background: var(--rl-disc);
   box-shadow: 0 4px 0 var(--rl-navy);
   font-size: 0.875rem;
+  text-align: center;
+  white-space: normal;
   transition: transform 160ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-.rl[data-js] .rl-list li:nth-child(3n+2) .rl-bubble { background: var(--rl-sun); }
-.rl[data-js] .rl-bubble[aria-current="page"] { box-shadow: 0 4px 0 var(--rl-navy), inset 0 0 0 4px var(--rl-paper), inset 0 0 0 8px var(--rl-navy); }
-.rl[data-js] .rl-bubble:hover { text-decoration: none; transform: scale(1.08); }
+.rl[data-js] .rl-bubble svg { width: 24px; height: 24px; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; }
+.rl[data-js] .rl-bubble[aria-current="page"] { background: var(--rl-navy); color: var(--rl-paper); box-shadow: 0 0 0 3px var(--rl-paper), 0 6px 0 3px var(--rl-navy); }
+.rl[data-js] .rl-bubble:hover { transform: scale(1.08); }
 .rl[data-js] .rl-bubble:focus-visible { transform: scale(1.08); }
 .rl[data-js] .rl-bubble:active { transform: scale(0.96); }
+}
 
-@media (max-height: 540px) {
-  .rl[data-js] .rl-nav { --rl-size: 64px; --rl-r: 168px; --rl-b: 66px; }
-  .rl[data-js] .rl-bubble { font-size: 0.8125rem; }
+@media (max-width: 899.98px) and (max-height: 540px) {
+  .rl[data-js] .rl-nav { --rl-size: 64px; }
   .rl[data-js] .rl-bubble svg { width: 18px; height: 18px; }
 }
 @media (min-width: 640px) {
   .rl-bar { padding: 8px 24px; }
 }
-@media (min-width: 768px) and (min-height: 541px) {
-  .rl[data-js] .rl-nav { --rl-size: 88px; --rl-r: 264px; --rl-b: 96px; right: 24px; bottom: 24px; }
-  .rl[data-js] .rl-bubble { font-size: 1rem; gap: 4px; }
-  .rl[data-js] .rl-bubble svg { width: 26px; height: 26px; }
-  .rl-launch { font-size: 1rem; }
-  .rl-launch-icon { width: 30px; height: 30px; }
+/* Laptops: the links stand in the bar, between the name and the button */
+@media (min-width: 900px) {
+  .rl-bar { flex-wrap: nowrap; }
+  .rl-nav { flex: 1; order: 0; }
+  .rl-bubble { padding: 0 12px; }
+  .rl-bubble svg { display: none; }
 }
-@media (min-width: 960px) {
+@media (min-width: 1100px) {
   .rl-bar { padding: 8px 32px; }
-  .rl-tagline { display: block; }
-  .rl[data-js] .rl-bar { display: grid; grid-template-columns: 1fr auto 1fr; }
-  .rl[data-js] .rl-tickets { justify-self: end; }
-}
-@media (min-width: 1280px) and (min-height: 700px) {
-  .rl[data-js] .rl-nav { --rl-r: 284px; --rl-b: 104px; right: 32px; bottom: 32px; }
+  .rl-bubble { padding: 0 16px 0 4px; }
+  .rl-bubble svg { display: block; }
+  .rl[data-tight] .rl-bubble { padding: 0 12px; }
+  .rl[data-tight] .rl-bubble svg { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -333,8 +327,6 @@ body {
       </svg>
       <span>Kite</span>
     </a>
-    <p class="rl-tagline">Hands-on science for curious kids</p>
-    <a class="rl-tickets" href="#tickets">Tickets</a>
     <nav class="rl-nav" aria-label="Main">
       <button class="rl-launch" type="button" aria-expanded="false" aria-controls="rl-list">
         <span class="rl-launch-icon" aria-hidden="true"></span>
@@ -348,6 +340,7 @@ body {
         <li><a class="rl-bubble" href="#shop"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 8h14l-1.2 12.5H6.2Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span>Shop</span></a></li>
       </ul>
     </nav>
+    <a class="rl-tickets" href="#tickets">Tickets</a>
   </div>
 </header>
 
@@ -377,6 +370,37 @@ body {
   let isOpen = false;
 
   root.setAttribute('data-js', '');
+
+  // Spread any number of links evenly along the arc: the largest bubbles that do not touch and stay on the screen.
+  const wide = matchMedia('(min-width: 900px)');
+  const arrange = () => {
+    links.forEach((link) => { link.lastElementChild.style.fontSize = ''; });
+    root.removeAttribute('data-tight');
+    if (wide.matches) {
+      // Longer names or more links: drop the coloured discs before the row has to wrap.
+      root.toggleAttribute('data-tight', links[0].offsetTop !== links[links.length - 1].offsetTop);
+      return;
+    }
+    const step = Math.PI / 2 / Math.max(1, links.length - 1), room = Math.min(innerWidth, innerHeight) - 24 - launch.offsetWidth / 2;
+    let size = innerWidth > 767 && innerHeight > 540 ? 96 : 80, far = 0;
+    for (; size > 48; size -= 2) {
+      far = Math.max(size * 2.5, (size + 12) / (2 * Math.sin(step / 2)));
+      if (far + size / 2 <= room) break;
+    }
+    nav.style.setProperty('--rl-b', `${size}px`);
+    nav.style.setProperty('--rl-r', `${far}px`);
+    links.forEach((link, i) => {
+      link.parentNode.style.setProperty('--rl-i', i);
+      link.parentNode.style.setProperty('--rl-a', `${(i * step * 180) / Math.PI}deg`);
+      // A long name gets smaller letters, so it stays inside its bubble.
+      const name = link.lastElementChild, over = name.scrollWidth / (size - 10);
+      if (over > 1) name.style.fontSize = `${Math.max(11, 14 / over)}px`;
+    });
+  };
+  arrange();
+  addEventListener('resize', arrange);
+  document.fonts.ready.then(arrange);
+  wide.addEventListener('change', () => close(false));
 
   const open = () => {
     isOpen = true;

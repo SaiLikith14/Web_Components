@@ -1,29 +1,14 @@
 # Rolling Swell
 
-Build a photo carousel for Cold Water Club, a fictional surf school. Ten tall surf photos are printed on one endless strip. When it is thrown, a swell runs through it and all the photos ride up and down on it.
+Build a photo carousel for Cold Water Club, a fictional surf school. Ten tall surf photos are printed on one endless strip. When it is thrown, a swell runs through it and all the photos ride up and down on it. Every photo is a lesson with a price and a link.
 
 ## Composition
 
-The headline is one very wide line at the top. The strip runs from edge to edge below it and is two thirds of the screen high. The photo in the middle is the largest, and its name stands below it between two buttons. On phones one photo fills most of the width.
+The headline is one very wide line at the top. The strip runs from edge to edge below it and is two thirds of the screen high. The photo in the middle is the largest. Below it, between two buttons, stand its name, the length and price of the lesson and one solid booking link. On phones one photo fills most of the width.
 
 ## Art direction
 
 Pale sea-mist background and very dark blue type, so that the turquoise water and the orange evenings are the only strong colours. Krona One, a very wide face, for the headline, Exo 2 for the rest.
-
-## Exact values
-
-Match these values. They were measured from the finished component.
-
-**Colours**
-
-- `#d0e6ec` bg (page background, fills, hover)
-- `#00243e` ink (text, lines, hover)
-- `#00243e` focus (focus ring)
-
-**Type and sizes**
-
-- Largest words ("Catch one with us.") at 1440px wide: Krona One, 96.5px, weight 400, line height 1, letter spacing -0.065em. At 390px wide: 48.4px.
-- Body text: Exo 2, 14px, weight 500, line height 1.45, letter spacing 0, in `#00243e`.
 
 ## Interaction
 
@@ -31,11 +16,11 @@ The strip is a real surface with many points. At rest it is flat and only slight
 
 ## Accessibility and fallbacks
 
-The strip can be focused and moved with the arrow keys. The buttons do the same. The name of the photo in the middle is announced. Reduced motion moves at once and without waves. Without WebGL or scripting the photos are a row that scrolls and snaps.
+The strip can be focused and moved with the arrow keys. The buttons do the same. The name of the photo in the middle is announced. Reduced motion moves at once and without waves. Without WebGL or scripting the lessons are a row that scrolls and snaps, each with its link.
 
 ## Content
 
-Headline: "Catch one with us." Ten photos with short names. Credit every photographer. Say that it is a sample school.
+Headline: "Catch one with us." It is plain text: type your own, and it shrinks a little or takes a second line when it is longer. Every lesson is one list item with a photo, a name, a line of facts and a link; change those and the script reads the rest from there. Any upright photo works: sailing, yoga, a beach hotel. Credit every photographer. Say that lessons and prices are samples.
 
 ## Dependencies
 
@@ -50,5 +35,6 @@ Use the project's own component structure, fonts, spacing and colour tokens wher
 - At rest the photos are flat, sharp and evenly spaced.
 - A hard throw makes higher waves than a soft one.
 - The strip has no first and no last photo.
+- The booking link always belongs to the photo in the middle.
 - It always stops with one photo in the middle.
 - Nothing is drawn while the strip is still.

@@ -3,16 +3,16 @@
   summary: 'Eight giant city names on a wheel you spin, with a tall photo that changes with the middle name.',
   interaction: 'Spin the wheel by scrolling or dragging, press a name, or use the up and down arrow keys.',
   fonts: ['Urbanist:wght@400;500;600;800'],
-  sig: 'the names roll over a drum, so the list feels like a thing you turn and not a menu',
+  sig: 'the city names are as big as the photo is tall, so turning the wheel feels like changing the destination board',
   crit: 'P5 H5 E5 S5 R4 V5 · weakest: R, a wheel holds the scroll while the pointer is on it; it lets go at both ends and leaves room beside it',
   live: 'Plan a trip · every city on the wheel can be opened, so no name is ever switched off',
   doc: {
     what: 'Build a city picker for Red Eye, a fictional travel guide for people who land at night. Eight city names roll on a wheel, and the one in the middle decides which photo is shown.',
-    comp: 'Two halves. On the left the headline is small and the wheel is huge: city names up to 112px high, five of them visible, the middle one at full strength. On the right a tall photo fills the full height of the section, with one fact and a link on its lower edge. On phones the photo is on top, 48% of the height of the screen, and the wheel is below it.',
-    art: 'A deep blue-violet field with cream text, like the sky in the photos. Set everything in Urbanist, 800 for the cities with tight spacing. Names away from the middle get weaker and tilt back like the sides of a drum. The photo has no border and touches three edges.',
-    inter: 'The wheel is a native scroll area with snapping. While it scrolls, every name turns and fades with its distance from the middle. When a new name reaches the middle, its photo wipes in from below when spinning down and from above when spinning up. Pressing a name turns the wheel to it.',
-    acc: 'The names are buttons, and the one in the middle has `aria-current`. The up and down arrows, Home and End work. The fact is announced after a change. Reduced motion keeps the list flat and swaps photos at once. With scripting off, all eight photos stand in a row with their facts.',
-    content: 'Headline: "Where do you land tonight?" Eight real cities, each with one true and simple fact about the landmark in its photo. Credit the photographer of the photo on show.',
+    comp: 'Two halves. On the left the headline stands above a huge wheel: city names up to 112px high, five of them visible, the middle one at full strength. On the right a tall photo fills the full height of the section, with one fact and a link on its lower edge. On phones the photo is on top, 48% of the height of the screen, and the wheel is below it.',
+    art: 'A deep blue-violet field with cream text, like the sky in the photos. Set everything in Urbanist, 800 for the cities with tight spacing. Names away from the middle keep their shape and only get weaker. The photo has no border and touches three edges.',
+    inter: 'The wheel is a native scroll area with snapping. While it scrolls, every name fades with its distance from the middle. When a new name reaches the middle, its photo wipes in from below when spinning down and from above when spinning up. Pressing a name turns the wheel to it.',
+    acc: 'The names are buttons, and the one in the middle has `aria-current`. The up and down arrows, Home and End work. The fact is announced after a change. Reduced motion swaps photos at once. With scripting off, all eight photos stand in a row with their facts.',
+    content: 'Headline: "Where do you land tonight?" It is plain text and wraps by itself. Eight real cities, each with one true and simple fact about the landmark in its photo and a link to its own page. Names and photos stand in the same order in the HTML. Any upright photo works, so the wheel can also turn through hotels, teams or services. Credit the photographer of the photo on show.',
     accept: ['The photo always belongs to the name in the middle.', 'Spinning fast never leaves two photos on top of each other.', 'The first and last names can reach the middle.', 'The page scrolls on when the wheel is at its end.', 'Text over every photo reaches 4.5 to 1.'] } }
 === css
 :root {
@@ -26,15 +26,15 @@
   --vw-font: "Urbanist", "Segoe UI", system-ui, sans-serif;
 }
 
-.vw { --vw-row: clamp(64px, 14svh, 116px); display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); font-weight: 500; }
+.vw { --vw-row: clamp(64px, 13.4svh, 116px); display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); font-weight: 500; }
 .vw-left { display: flex; flex-direction: column; justify-content: center; min-width: 0; padding-left: max(32px, calc((100vw - 1400px) / 2)); }
-.vw-title { padding-block: 24px 0; font-size: clamp(1.25rem, 1rem + 0.8vw, 1.625rem); font-weight: 600; letter-spacing: -0.02em; }
-.vw-wheel { position: relative; height: calc(var(--vw-row) * 5); overflow-y: auto; scroll-snap-type: y mandatory; scrollbar-width: none; perspective: 900px; list-style: none; }
+.vw-title { padding: 32px 32px 16px 0; font-size: clamp(1.75rem, 1rem + 1.5vw, 2.5rem); font-weight: 600; line-height: 1.05; letter-spacing: -0.03em; overflow-wrap: break-word; }
+.vw-wheel { position: relative; height: calc(var(--vw-row) * 5); overflow-y: auto; scroll-snap-type: y mandatory; scrollbar-width: none; list-style: none; }
 .vw-wheel::-webkit-scrollbar { display: none; }
 .vw-wheel::before, .vw-wheel::after { content: ""; display: block; height: calc(var(--vw-row) * 2); }
 .vw-wheel li { height: var(--vw-row); scroll-snap-align: center; }
 .vw-name { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; color: inherit; font: 800 min(calc(var(--vw-row) * 0.96), 7.4vw)/1 var(--vw-font); letter-spacing: -0.055em; text-align: left; white-space: nowrap; cursor: pointer; }
-.vw-name span { display: block; transform-origin: 0 50%; }
+.vw-name span { display: block; }
 .vw-name:hover { text-decoration: underline; text-decoration-thickness: 0.05em; text-underline-offset: 0.08em; }
 .vw-name:active { color: var(--vw-soft); }
 .vw-name:focus-visible { outline-offset: -4px; }
@@ -64,7 +64,7 @@
   .vw[data-js] { --vw-row: clamp(56px, 8.6svh, 76px); grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(340px, 1fr) auto; }
   .vw-photos { min-height: 0; order: -1; }
   .vw-left { padding: 0 16px 16px; }
-  .vw-title { padding-block: 16px 0; }
+  .vw-title { padding: 20px 0 12px; }
   .vw-name { font-size: min(calc(var(--vw-row) * 0.96), 13.4vw); }
   .vw-photo figcaption { inset: auto 16px 16px; }
 }
@@ -87,14 +87,14 @@
     </ul>
   </div>
   <div class="vw-photos" aria-live="polite">
-    <figure class="vw-photo">{{img:17-cities:0:1200}}<figcaption><p>The Eiffel Tower was built for the World’s Fair of 1889.</p><div class="vw-row"><a class="vw-go" href="#">Plan a trip to Paris</a><small>{{by:17-cities:0}} on {{unsplash}}</small></div></figcaption></figure>
-    <figure class="vw-photo">{{img:17-cities:1:1200}}<figcaption><p>The Empire State Building opened in 1931.</p><div class="vw-row"><a class="vw-go" href="#">Plan a trip to New York</a><small>{{by:17-cities:1}} on {{unsplash}}</small></div></figcaption></figure>
-    <figure class="vw-photo">{{img:17-cities:2:1200}}<figcaption><p>Big Ben is the bell. The tower is called Elizabeth Tower.</p><div class="vw-row"><a class="vw-go" href="#">Plan a trip to London</a><small>{{by:17-cities:2}} on {{unsplash}}</small></div></figcaption></figure>
-    <figure class="vw-photo" data-on>{{img:17-cities:3:1200}}<figcaption><p>Tokyo Tower is a few metres taller than the Eiffel Tower.</p><div class="vw-row"><a class="vw-go" href="#">Plan a trip to Tokyo</a><small>{{by:17-cities:3}} on {{unsplash}}</small></div></figcaption></figure>
-    <figure class="vw-photo">{{img:17-cities:4:1200}}<figcaption><p>The Golden Gate Bridge opened in 1937.</p><div class="vw-row"><a class="vw-go" href="#">Plan a trip to San Francisco</a><small>{{by:17-cities:4}} on {{unsplash}}</small></div></figcaption></figure>
-    <figure class="vw-photo">{{img:17-cities:5:1200}}<figcaption><p>Venice stands on more than 100 small islands.</p><div class="vw-row"><a class="vw-go" href="#">Plan a trip to Venice</a><small>{{by:17-cities:5}} on {{unsplash}}</small></div></figcaption></figure>
-    <figure class="vw-photo">{{img:17-cities:6:1200}}<figcaption><p>The Colosseum opened around the year 80.</p><div class="vw-row"><a class="vw-go" href="#">Plan a trip to Rome</a><small>{{by:17-cities:6}} on {{unsplash}}</small></div></figcaption></figure>
-    <figure class="vw-photo">{{img:17-cities:7:1200}}<figcaption><p>The Sydney Opera House opened in 1973.</p><div class="vw-row"><a class="vw-go" href="#">Plan a trip to Sydney</a><small>{{by:17-cities:7}} on {{unsplash}}</small></div></figcaption></figure>
+    <figure class="vw-photo">{{img:17-cities:0:1200}}<figcaption><p>The Eiffel Tower was built for the World’s Fair of 1889.</p><div class="vw-row"><a class="vw-go" href="#paris">Plan a trip to Paris</a><small>{{by:17-cities:0}} on {{unsplash}}</small></div></figcaption></figure>
+    <figure class="vw-photo">{{img:17-cities:1:1200}}<figcaption><p>The Empire State Building opened in 1931.</p><div class="vw-row"><a class="vw-go" href="#new-york">Plan a trip to New York</a><small>{{by:17-cities:1}} on {{unsplash}}</small></div></figcaption></figure>
+    <figure class="vw-photo">{{img:17-cities:2:1200}}<figcaption><p>Big Ben is the bell. The tower is called Elizabeth Tower.</p><div class="vw-row"><a class="vw-go" href="#london">Plan a trip to London</a><small>{{by:17-cities:2}} on {{unsplash}}</small></div></figcaption></figure>
+    <figure class="vw-photo" data-on>{{img:17-cities:3:1200}}<figcaption><p>Tokyo Tower is a few metres taller than the Eiffel Tower.</p><div class="vw-row"><a class="vw-go" href="#tokyo">Plan a trip to Tokyo</a><small>{{by:17-cities:3}} on {{unsplash}}</small></div></figcaption></figure>
+    <figure class="vw-photo">{{img:17-cities:4:1200}}<figcaption><p>The Golden Gate Bridge opened in 1937.</p><div class="vw-row"><a class="vw-go" href="#san-francisco">Plan a trip to San Francisco</a><small>{{by:17-cities:4}} on {{unsplash}}</small></div></figcaption></figure>
+    <figure class="vw-photo">{{img:17-cities:5:1200}}<figcaption><p>Venice stands on more than 100 small islands.</p><div class="vw-row"><a class="vw-go" href="#venice">Plan a trip to Venice</a><small>{{by:17-cities:5}} on {{unsplash}}</small></div></figcaption></figure>
+    <figure class="vw-photo">{{img:17-cities:6:1200}}<figcaption><p>The Colosseum opened around the year 80.</p><div class="vw-row"><a class="vw-go" href="#rome">Plan a trip to Rome</a><small>{{by:17-cities:6}} on {{unsplash}}</small></div></figcaption></figure>
+    <figure class="vw-photo">{{img:17-cities:7:1200}}<figcaption><p>The Sydney Opera House opened in 1973.</p><div class="vw-row"><a class="vw-go" href="#sydney">Plan a trip to Sydney</a><small>{{by:17-cities:7}} on {{unsplash}}</small></div></figcaption></figure>
   </div>
 </section>
 === js
@@ -118,8 +118,7 @@ function turn() {
   const at = wheel.scrollTop / rows[0].offsetHeight;
   words.forEach((b, i) => {
     const d = i - at, far = Math.min(1, Math.abs(d) / 2.4);
-    b.style.opacity = 1 - far * 0.5;
-    b.style.transform = still.matches ? '' : `rotateX(${Math.max(-80, Math.min(80, d * -26))}deg) scale(${1 - far * 0.16})`;
+    b.style.opacity = 1 - far * 0.55;
   });
   show(Math.max(0, Math.min(LAST, Math.round(at))));
 }

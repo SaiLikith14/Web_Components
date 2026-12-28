@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bend Some Light hero for Left On</title>
-<meta name="description" content="Draw on a dark brick wall and your line becomes a neon tube that really lights the bricks around it.">
+<meta name="description" content="Your headline as a neon sign that really lights the bricks around it. Draw on the wall to bend more.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tilt+Neon&amp;family=Red+Hat+Display:wght@500;700&amp;display=swap" rel="stylesheet">
@@ -45,11 +45,10 @@ body { background: var(--neo-bg); color: var(--neo-ink); font-family: var(--neo-
 .neo-tubes { touch-action: none; cursor: crosshair; }
 .neo:not([data-live]) canvas { display: none; }
 .neo-brand { position: absolute; left: 40px; top: 24px; z-index: 1; min-height: 44px; padding: 0; border: 0; background: none; color: var(--neo-ink); font: 700 1.125rem/1.2 var(--neo-font); cursor: pointer; }
-.neo h1 { position: absolute; left: 0; right: 0; top: 31%; translate: 0 -50%; text-align: center; color: var(--neo-coral); font: 400 min(13.4cqi, 30svh)/0.95 var(--neo-sign); letter-spacing: -0.02em; pointer-events: none; }
-.neo h1 span { white-space: nowrap; }
+.neo h1 { position: absolute; left: 4cqi; right: 4cqi; top: 31%; translate: 0 -50%; text-align: center; color: var(--neo-coral); font: 400 min(13.4cqi, 30svh)/1 var(--neo-sign); letter-spacing: -0.02em; pointer-events: none; }
 .neo[data-live] h1 { opacity: 0; }
 .neo-row { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; display: flex; align-items: center; gap: 28px; padding: 16px 40px; background: var(--neo-bg); }
-.neo-row p { flex: 1; max-width: 23em; font-size: 1.0625rem; font-weight: 500; line-height: 1.35; }
+.neo-row p { flex: 1; max-width: 25em; font-size: 1.0625rem; font-weight: 500; line-height: 1.35; }
 .neo-go { flex: none; min-height: 52px; padding: 0 28px; border: 0; border-radius: 26px; background: var(--neo-ink); color: var(--neo-bg); font: 700 1rem/1.2 var(--neo-font); cursor: pointer; }
 .neo-gas { display: none; margin-left: auto; }
 .neo[data-live] .neo-gas { display: flex; }
@@ -67,7 +66,6 @@ body { background: var(--neo-bg); color: var(--neo-ink); font-family: var(--neo-
 @media (max-width: 767px), (max-width: 1023px) and (orientation: portrait) {
   .neo-brand { left: 20px; top: 14px; }
   .neo h1 { top: 25%; font-size: min(19cqi, 16svh); }
-  .neo h1 span { display: block; }
   .neo-row { flex-wrap: wrap; gap: 12px 16px; padding: 16px 20px; }
   .neo-row p { flex: 1 1 100%; }
   .neo-go { flex: 1 1 100%; }
@@ -80,12 +78,12 @@ body { background: var(--neo-bg); color: var(--neo-ink); font-family: var(--neo-
 <body>
 <main>
   <section class="neo" aria-labelledby="neo-title">
-    <h1 id="neo-title"><span>Bend some</span> <span>light.</span></h1>
+    <h1 id="neo-title">Bend some light.</h1>
     <canvas class="neo-wall" aria-hidden="true"></canvas>
     <canvas class="neo-tubes" aria-hidden="true"></canvas>
     <button class="neo-brand" type="button" aria-pressed="true" aria-label="Left On, switch the sign">Left On</button>
     <div class="neo-row">
-      <p>Real glass, real gas, bent by hand over a flame. A sample price.</p>
+      <p>Real glass and real gas, bent by hand over a flame. Draw on the wall to try it. Sample price.</p>
       <button class="neo-go" type="button" data-primary>Have it made, from $180</button>
       <fieldset class="neo-gas" aria-label="Colour of the tube"><label><input type="radio" name="neo-gas" value="1" aria-label="Ice blue" checked><span style="--c: var(--neo-ice)"></span></label><label><input type="radio" name="neo-gas" value="2" aria-label="Lime"><span style="--c: var(--neo-lime)"></span></label><label><input type="radio" name="neo-gas" value="3" aria-label="Amber"><span style="--c: var(--neo-amber)"></span></label><label><input type="radio" name="neo-gas" value="0" aria-label="Coral"><span style="--c: var(--neo-coral)"></span></label></fieldset>
       <div class="neo-tools"><button type="button" data-draw>Draw one for me</button><button type="button" data-wipe>Wipe the wall</button></div>
@@ -99,7 +97,37 @@ body { background: var(--neo-bg); color: var(--neo-ink); font-family: var(--neo-
   root.dataset.js = '';
 
   const wall = $('.neo-wall'), canvas = $('.neo-tubes'), title = $('h1'), sign = $('.neo-brand'), still = matchMedia('(prefers-reduced-motion: reduce)');
-  const GAS = [[1, 0.17, 0.10], [0.10, 0.62, 1], [0.42, 1, 0.08], [1, 0.46, 0.05]], GLASS = ['255 108 92', '96 206 255', '186 255 74', '255 178 60'];
+  // Every tube takes its colour, and the light it throws, from the tokens. The first one is the sign
+  const dye = document.createElement('canvas').getContext('2d', { willReadFrequently: true }), glass = (el, name) => { dye.fillStyle = getComputedStyle(el).getPropertyValue(name); dye.fillRect(0, 0, 1, 1); return [...dye.getImageData(0, 0, 1, 1).data].slice(0, 3); };
+  const COLOURS = [glass(root, '--neo-coral')]; for (const r of $$('.neo-gas input')) if (r.value !== '0') COLOURS[r.value] = glass(r.nextElementSibling, '--c');
+  const GLASS = COLOURS.map((c) => c.join(' ')), GAS = COLOURS.map((c) => c.map((v) => (v / 255) ** 2.4));
+
+  // Any headline works. Type plain text in the heading: it is split into even lines and only shrinks when it has to.
+  // To choose the lines yourself, wrap each one in a <span>. room() returns the space the words may use, in pixels.
+  const typed = new WeakMap();
+  function fitHeadline(h, { lines = 3, room }) {
+    if (!typed.has(h)) typed.set(h, { words: h.textContent.trim().split(/\s+/), own: [...h.querySelectorAll(':scope > span')].map((s) => s.textContent.trim().replace(/\s+/g, ' ')).filter(Boolean) });
+    h.style.fontSize = '';
+    const { words, own } = typed.get(h), css = getComputedStyle(h), cap = parseFloat(css.fontSize), high = (parseFloat(css.lineHeight) || cap * 1.1) / cap, { width, height } = room();
+    const pen = fitHeadline.pen ??= document.createElement('canvas').getContext('2d');
+    pen.font = `${css.fontStyle} ${css.fontWeight} ${cap}px ${css.fontFamily}`; pen.letterSpacing = css.letterSpacing === 'normal' ? '0px' : css.letterSpacing;
+    const long = (t) => pen.measureText(css.textTransform === 'uppercase' ? t.toUpperCase() : t).width, size = (set) => Math.min(cap, (cap * width) / Math.max(...set.map(long)), height / (set.length * high));
+    // The most even way to break the words into n lines
+    const split = (from, n) => {
+      if (n === 1) return [words.slice(from).join(' ')];
+      let best = null, least = Infinity;
+      for (let i = from + 1; i <= words.length - n + 1; i++) { const set = [words.slice(from, i).join(' '), ...split(i, n - 1)], w = Math.max(...set.map(long)); if (w < least) { least = w; best = set; } }
+      return best;
+    };
+    const ways = Array.from({ length: Math.min(lines, words.length) }, (_, i) => split(0, i + 1)), top = Math.max(...ways.map(size));
+    const set = own.length > 1 && size(own) >= top * 0.8 ? own : ways.find((w) => size(w) >= top * 0.94), px = Math.floor(size(set) * 10) / 10;
+    h.removeAttribute('aria-label');
+    h.replaceChildren(...set.flatMap((t, i) => { const s = document.createElement('span'); s.style.display = 'block'; s.style.whiteSpace = 'nowrap'; s.textContent = t; return i ? [' ', s] : [s]; }));
+    h.style.fontSize = `${px}px`;
+    return { lines: set, px };
+  }
+  // The sign hangs between the brand and the free part of the wall
+  const fitTitle = () => { const slim = root.clientWidth < 768 || root.clientWidth < Math.min(1024, root.clientHeight); fitHeadline(title, { lines: slim ? 4 : 3, room: () => ({ width: root.clientWidth * 0.92, height: (title.offsetTop - 66) * 2 }) }); };
 
   // Draws only while something moves and can be seen. A slow device gets fewer pixels, not fewer frames.
   function motor(canvas, { size, step, draw, sharp = 1.6 }) {
@@ -147,18 +175,18 @@ body { background: var(--neo-bg); color: var(--neo-ink); font-family: var(--neo-
     }
     // The white hot middle of the letters: their shape, cut by copies of itself moved a little to every side
     const core = document.createElement('canvas'); function melt() { const a = document.createElement('canvas'), g = a.getContext('2d'), c = core.getContext('2d'); a.width = core.width = canvas.width; a.height = core.height = canvas.height; g.scale(sharp, sharp); letters(g, () => { g.fillStyle = 'rgb(255 240 230)'; }); const r = parseFloat(getComputedStyle(title).fontSize) * 0.021 * sharp; c.drawImage(a, 0, 0); c.globalCompositeOperation = 'destination-in'; for (let i = 0; i < 16; i++) c.drawImage(a, Math.cos(i * 0.3927) * r, Math.sin(i * 0.3927) * r); }
-    function letters(g, style) { const box = root.getBoundingClientRect(), st = getComputedStyle(title); g.font = `400 ${st.fontSize} ${st.fontFamily}`; g.letterSpacing = st.letterSpacing; style(); for (const s of title.querySelectorAll('span')) { const r = s.getBoundingClientRect(), t = s.textContent, m = g.measureText(t); g.fillText(t, r.left - box.left + (r.width - m.width) / 2, r.top - box.top + r.height / 2 + (m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2); } }
+    function letters(g, style) { const box = root.getBoundingClientRect(), st = getComputedStyle(title); g.font = `400 ${st.fontSize} ${st.fontFamily}`; g.letterSpacing = st.letterSpacing; style(); for (const s of title.children) { const r = s.getBoundingClientRect(), t = s.textContent, m = g.measureText(t); g.fillText(t, r.left - box.left + (r.width - m.width) / 2, r.top - box.top + r.height / 2 + (m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2); } }
     const trace = (g, pts) => { g.beginPath(); g.moveTo(...pts[0]); if (pts.length === 1) g.lineTo(pts[0][0] + 0.1, pts[0][1]); for (let i = 1; i < pts.length - 1; i++) g.quadraticCurveTo(...pts[i], (pts[i][0] + pts[i + 1][0]) / 2, (pts[i][1] + pts[i + 1][1]) / 2); if (pts.length > 1) g.lineTo(...pts.at(-1)); };
     function tubes() {
       const g = c2; g.setTransform(sharp, 0, 0, sharp, 0, 0); g.clearRect(0, 0, W, H); const w = Math.max(5, Math.min(W, H) * 0.0105);
-      const lit = on > 0.5; letters(g, () => { g.shadowColor = 'rgb(0 0 0 / 0.9)'; g.shadowBlur = 5 * sharp; g.shadowOffsetY = 7 * sharp; g.fillStyle = lit ? 'rgb(255 96 78)' : 'rgb(150 112 104)'; }); g.shadowColor = 'transparent'; g.shadowOffsetY = 0;
-      if (lit) { letters(g, () => { g.shadowColor = `rgb(${GLASS[0]} / 0.95)`; g.shadowBlur = w * 3.4 * sharp; g.fillStyle = 'rgb(255 132 112)'; }); g.shadowColor = 'transparent'; g.drawImage(core, 0, 0, W, H); }
+      const lit = on > 0.5; letters(g, () => { g.shadowColor = 'rgb(0 0 0 / 0.9)'; g.shadowBlur = 5 * sharp; g.shadowOffsetY = 7 * sharp; g.fillStyle = lit ? `rgb(${GLASS[0]})` : 'rgb(146 120 114)'; }); g.shadowColor = 'transparent'; g.shadowOffsetY = 0;
+      if (lit) { letters(g, () => { g.shadowColor = `rgb(${GLASS[0]} / 0.95)`; g.shadowBlur = w * 3.4 * sharp; g.fillStyle = `rgb(${GLASS[0]})`; }); g.shadowColor = 'transparent'; g.drawImage(core, 0, 0, W, H); }
       g.lineCap = g.lineJoin = 'round'; for (const s of strokes) { if (!s.p.length) continue; trace(g, s.p); g.strokeStyle = 'rgb(0 0 0 / 0.55)'; g.lineWidth = w * 1.25; g.save(); g.translate(0, w * 1.1); g.stroke(); g.restore(); g.shadowColor = `rgb(${GLASS[s.gas]} / 0.95)`; g.shadowBlur = w * 3 * sharp; g.strokeStyle = `rgb(${GLASS[s.gas]})`; g.lineWidth = w; g.stroke(); g.shadowColor = 'transparent'; g.strokeStyle = 'rgb(255 253 247)'; g.lineWidth = w * 0.42; g.stroke(); }
     }
     const m = motor(canvas, {
       sharp: 1.75,
-      size(w, h, k) { const sx = W ? w / W : 1, sy = H ? h / H : 1; for (const s of strokes) for (const p of s.p) { p[0] *= sx; p[1] *= sy; } W = w; H = h; sharp = k; canvas.width = Math.round(W * k); canvas.height = Math.round(H * k); const q = Math.min(k, 1.5); wall.width = Math.round(W * q); wall.height = Math.round(H * q); LH = Math.round((LW * H) / W); LH = Math.min(LH, 860); hang(); melt(); handLight = buffer(); relight(); },
-      step(dt) { clock += dt; if (still.matches) { on = want; blink = 0; } if (blink > 0) { blink = Math.max(0, blink - dt); const t = 1.15 - blink; on = want ? (t > 0.80 || (t > 0.12 && t < 0.18) || (t > 0.42 && t < 0.56) ? 1 : 0.04) : 0; } else on = want; const go = jobs.length; if (go) { const j = jobs[0], n = still.matches ? j.path.length : Math.min(j.path.length, Math.ceil(((clock - j.t0) / j.time) * j.path.length)); while (j.done < n) { add(j.s, j.path[j.done]); j.done++; } if (j.done >= j.path.length) { jobs.shift(); if (jobs[0]) jobs[0].t0 = clock; } } return blink > 0 || jobs.length > 0; },
+      size(w, h, k) { fitTitle(); const sx = W ? w / W : 1, sy = H ? h / H : 1; for (const s of strokes) for (const p of s.p) { p[0] *= sx; p[1] *= sy; } W = w; H = h; sharp = k; canvas.width = Math.round(W * k); canvas.height = Math.round(H * k); const q = Math.min(k, 1.5); wall.width = Math.round(W * q); wall.height = Math.round(H * q); LH = Math.round((LW * H) / W); LH = Math.min(LH, 860); hang(); melt(); handLight = buffer(); relight(); },
+      step(dt) { clock += dt; if (still.matches) { on = want; blink = 0; } if (blink > 0) { blink = Math.max(0, blink - dt); const t = 1.15 - blink; on = want ? ((t > 0.16 && t < 0.24) || (t > 0.46 && t < 0.52) ? 0.04 : 1) : 0; } else on = want; const go = jobs.length; if (go) { const j = jobs[0], n = still.matches ? j.path.length : Math.min(j.path.length, Math.ceil(((clock - j.t0) / j.time) * j.path.length)); while (j.done < n) { add(j.s, j.path[j.done]); j.done++; } if (j.done >= j.path.length) { jobs.shift(); if (jobs[0]) jobs[0].t0 = clock; } } return blink > 0 || jobs.length > 0; },
       draw() { gl.useProgram(brick.p); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, wall.width, wall.height); [[signLight, 'uSign'], [handLight, 'uHand']].forEach(([b, n], i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, b.t); gl.uniform1i(brick.u(n), i); }); gl.uniform1f(brick.u('uOn'), on); gl.uniform1f(brick.u('uAsp'), W / H); gl.drawArrays(gl.TRIANGLES, 0, 3); tubes(); },
     });
     function relight() { const l = []; for (const s of strokes) for (let i = 1; i < s.p.length; i++) l.push([s.p[i - 1], s.p[i], s.gas, POWER]); shine(handLight, l); }
@@ -172,9 +200,10 @@ body { background: var(--neo-bg); color: var(--neo-ink); font-family: var(--neo-
     const SHAPES = [(t) => [W / 2 + Math.sin(t * 6.283) ** 3 * U() * 0.8, mid() - (13 * Math.cos(t * 6.283) - 5 * Math.cos(t * 12.566) - 2 * Math.cos(t * 18.85) - Math.cos(t * 25.13)) * U() * 0.047], line([[0.25, -0.8], [-0.42, 0.12], [0.02, 0.12], [-0.25, 0.8], [0.45, -0.18], [0.02, -0.18], [0.25, -0.8]]), (t) => [W / 2 + (t - 0.5) * U() * 3.4, mid() + Math.sin(t * 22) * U() * 0.42], line([...Array(11)].map((_, i) => { const a = -Math.PI / 2 + (i * Math.PI) / 5, r = i % 2 ? 0.36 : 0.85; return [Math.cos(a) * r, Math.sin(a) * r]; }))]; let shape = 0;
     $('[data-draw]').addEventListener('click', () => { const f = SHAPES[shape++ % SHAPES.length], dx = (((shape * 0.37) % 1) - 0.5) * Math.max(0, W - U() * 2.4); draw((t) => { const [x, y] = f(t); return [x + (f === SHAPES[2] ? 0 : dx), y]; }, 110, 0.9); });
     $('[data-wipe]').addEventListener('click', () => { strokes = []; jobs = []; wipeLight(); m.wake(); }); sign.addEventListener('click', () => { want = want ? 0 : 1; blink = want ? 1.15 : 0; sign.setAttribute('aria-pressed', String(Boolean(want))); m.wake(); });
-    blink = still.matches ? 0 : 1.15; const wide = () => (W < 768 ? 0.38 : 0.33) * W; setTimeout(() => draw((t) => [W / 2 - wide() + t * 2 * wide(), mid() + Math.sin(t * 9.5) * H * 0.055 * Math.sin(t * 3.14) - Math.max(0, t - 0.86) * 0], 120, 1.1, 1), still.matches ? 0 : 900);
+    blink = still.matches ? 0 : 1.15; // One long tube under the words, like the stroke under a signature
+    const under = () => { const b = title.getBoundingClientRect(), wide = Math.max(...[...title.children].map((s) => { const r = document.createRange(); r.selectNodeContents(s); return r.getBoundingClientRect().width; })) * 0.4, y = Math.min(H * 0.64, b.bottom - root.getBoundingClientRect().top + H * 0.06), dip = Math.min(H * 0.022, wide * 0.05); draw((t) => [W / 2 - wide + t * 2 * wide, y + dip * Math.sin(t * 3.14)], 130, 1, 1); }; setTimeout(under, still.matches ? 0 : 900);
   }
-  document.fonts.load('400 100px "Tilt Neon"', 'Bend some light.').then(start).catch((e) => { delete root.dataset.live; console.info('Shown as a still picture:', e.message); });
+  document.fonts.load('400 100px "Tilt Neon"', title.textContent).then(start).catch((e) => { delete root.dataset.live; console.info('Shown as a still picture:', e.message); });
 })();
 </script>
 </body>

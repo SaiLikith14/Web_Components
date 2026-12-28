@@ -4,35 +4,11 @@ Build a hero for Long Grass, a fictional seller of meadow seed. The visitor look
 
 ## Composition
 
-The horizon lies a little under the middle. The headline stands large in the sky, at the left, over two lines, and the grass grows in front of its lower edge. The sentence and the button stand in the sky at the right of the second line. A small solid label at the bottom left holds the weeks, the slider and what is in flower.
+The horizon lies a little under the middle. The headline stands large in the sky, at the left, over two lines. Under it, still in the sky, one row holds the sentence and the button; on phones they stand below each other. The grass ends where the words end. A small solid label at the bottom left holds the weeks, the slider and what is in flower.
 
 ## Art direction
 
 A real evening: aqua at the top of the sky, then butter, then peach at the horizon, with the sun behind the trees at the right. Blades are dark at the foot and glow yellow green where the light comes through. Poppy red, white and cornflower blue are the only strong colours. Kalnia for the headline, Ancizar Sans for the rest. Ink is a deep forest green.
-
-## Exact values
-
-Match these values. They were measured from the finished component.
-
-**Colours**
-
-- `#f0dda9` bg (page background, fills)
-- `#7dc4d5` high (fills)
-- `#e6e4ba` mid (fills)
-- `#ffc787` low (fills)
-- `#fff5bc` sun (fills)
-- `#526e2a` field (fills)
-- `#203e1a` foot (fills)
-- `#062f19` ink (text, fills, lines)
-- `#faf5e3` label (text, fills, hover)
-- `#d42515` poppy (hover, fills)
-- `#062f19` focus (focus ring)
-
-**Type and sizes**
-
-- Largest words ("Put the mower") at 1440px wide: Kalnia, 172.8px, weight 600, line height 0.94, letter spacing -0.03em. At 390px wide: 67.9px.
-- Body text: Ancizar Sans, 22px, weight 500, line height 1.3, letter spacing 0, in `#062f19`.
-- Main button "Get a bag of seed": 56px tall, corners 28px, side padding 28px, 17px at weight 700, `#faf5e3` on `#062f19`.
 
 ## Interaction
 
@@ -44,7 +20,7 @@ The slider announces the weeks, and what is in flower is written out and announc
 
 ## Content
 
-Headline: "Put the mower away." Sentence: "Meadow seed that turns a tired lawn into a whole summer." Button: "Get a bag of seed". Flowers in the order they come: daisies, poppies, cornflowers, seed heads. Say that the weeks are a sample.
+Headline: "Put the mower away." Sentence: "Meadow seed that turns a tired lawn into a whole summer." Button: "Get a bag of seed". Flowers in the order they come: daisies, poppies, cornflowers, seed heads. Say that the weeks are a sample. To use your own words, type them in the h1 as plain text: they are split into lines and fitted. The sentence and the button follow under the last line.
 
 ## Dependencies
 
@@ -57,7 +33,8 @@ Use the project's own component structure, fonts, spacing and colour tokens wher
 ## Acceptance checks
 
 - The headline can be read at every week of the slider.
-- Grass in front covers grass behind, and the lower edge of the headline.
+- Any headline typed in the h1 pushes the sentence and the button down and never covers them.
+- Grass in front covers grass behind.
 - At nought weeks it looks like a mown lawn with stripes.
 - The field stands still a few seconds after the last touch.
 - The headline, the sentence and the button are visible at 1280 by 800.

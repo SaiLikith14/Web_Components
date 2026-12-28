@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Darker+Grotesque:wght@500..900&display=swap" rel="stylesheet">
 <style>
 /* Hallmark · navbar · custom · component scope · nav: a row of oversized bordered cells, one per link, wordmark block first · footer: none · signature: every link is a slab that snaps up off a hard pink shadow, and on phones the same slabs stack into a full-screen wall of giant words */
-/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4 · weakest: E, one list serves both the row and the full-screen menu, so the overlay is gated on [data-js], traps focus, locks scroll and closes itself when the row comes back at 1100px */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4 · weakest: E, one list serves both the row and the full-screen menu, so the overlay is gated on [data-js], traps focus, locks scroll and closes itself when the row comes back at 900px */
 :root {
   --bb-paper: oklch(98.5% 0.005 350);
   --bb-ink: oklch(15% 0.006 350);
@@ -23,7 +23,7 @@
 
 html, body { margin: 0; overflow-x: clip; }
 html { scroll-padding-top: 104px; }
-@media (min-width: 1100px) { html { scroll-padding-top: 144px; } }
+@media (min-width: 900px) { html { scroll-padding-top: 144px; } }
 body {
   display: flex;
   flex-direction: column;
@@ -150,7 +150,8 @@ body {
 }
 .bb-list li { position: relative; min-width: 0; border-bottom: 4px solid var(--bb-ink); }
 .bb-list li:nth-child(odd) { border-right: 4px solid var(--bb-ink); }
-.bb-list li:last-child { grid-column: 1 / -1; border-right: 0; border-bottom: 0; }
+.bb-list li:last-child { border-right: 0; border-bottom: 0; }
+.bb-list li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .bb-list li:hover, .bb-list li:focus-within { z-index: 3; }
 
 .bb-link {
@@ -165,20 +166,17 @@ body {
   position: absolute;
   inset: 0;
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  align-items: flex-end;
   padding: 8px 12px 12px;
   background: var(--bb-paper);
   color: var(--bb-ink);
 }
-.bb-num { font-size: 1rem; font-weight: 700; line-height: 1; }
 .bb-label {
   min-width: 0;
   font-size: 2rem;
   font-weight: 900;
   line-height: 0.8;
   letter-spacing: -0.01em;
-  white-space: nowrap;
 }
 .bb-link[aria-current="page"] .bb-face { background: var(--bb-pink); }
 .bb-link:hover .bb-face,
@@ -207,20 +205,22 @@ body {
   .bb-list li, .bb-list li:nth-child(odd) { border-right: 4px solid var(--bb-ink); }
   .bb-list li:nth-child(3n), .bb-list li:last-child { border-right: 0; }
   .bb-list li:nth-child(n+4) { border-bottom: 0; }
-  .bb-list li:last-child { grid-column: auto / span 2; }
+  .bb-list li:last-child:nth-child(3n + 1) { grid-column: 1 / -1; }
+  .bb-list li:last-child:nth-child(3n + 2) { grid-column: auto / span 2; }
+  .bb-list li:last-child:nth-child(3n) { grid-column: auto; }
   .bb-link { min-height: 96px; }
   .bb-label { font-size: 2.5rem; }
 }
 
 /* Mobile and tablet, scripted: the list becomes a full-screen wall */
-@media (max-width: 1099px) {
+@media (max-width: 899px) {
   .bb[data-js] .bb-list {
     position: fixed;
     inset: 0;
     z-index: 1;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: repeat(5, minmax(88px, 1fr));
+    grid-auto-rows: minmax(88px, 1fr);
     padding-top: 76px;
     border-top: 0;
     background: var(--bb-ink);
@@ -234,51 +234,48 @@ body {
   .bb[data-js] .bb-list li,
   .bb[data-js] .bb-list li:nth-child(odd),
   .bb[data-js] .bb-list li:nth-child(n+4),
-  .bb[data-js] .bb-list li:last-child {
+  .bb[data-js] .bb-list li:last-child:nth-child(n) {
     grid-column: 1;
     border-right: 0;
     border-bottom: 4px solid var(--bb-ink);
-    transform: translateX(-32px);
-    transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
   }
+  .bb[data-js] .bb-list li { transform: translateX(-32px); transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1); }
   .bb[data-js] .bb-list.is-open li { transform: none; }
   .bb[data-js] .bb-list.is-open li:nth-child(2) { transition-delay: 40ms; }
   .bb[data-js] .bb-list.is-open li:nth-child(3) { transition-delay: 80ms; }
   .bb[data-js] .bb-list.is-open li:nth-child(4) { transition-delay: 120ms; }
   .bb[data-js] .bb-list.is-open li:nth-child(5) { transition-delay: 160ms; }
-  .bb[data-js] .bb-list .bb-face { flex-direction: row-reverse; align-items: flex-end; padding: 8px 16px 12px; }
+  .bb[data-js] .bb-list .bb-face { padding: 8px 16px 12px; }
   .bb[data-js] .bb-list .bb-label { font-size: clamp(3.5rem, 17vw, 8.5rem); line-height: 0.72; letter-spacing: -0.02em; }
-  .bb[data-js] .bb-list .bb-num { font-size: 1.25rem; }
+  /* A long name wraps, so it steps down a size to stay inside its slab. */
+  .bb[data-js] .bb-list .bb-label.is-long { font-size: clamp(2.75rem, 12vw, 6rem); }
 }
-@media (min-width: 600px) and (max-width: 1099px) {
+@media (min-width: 600px) and (max-width: 899px) {
   .bb[data-js] .bb-list { padding-top: 92px; }
   .bb[data-js] .bb-list .bb-face { padding: 12px 24px 16px; }
 }
 
 /* Desktop: one row of slabs */
-@media (min-width: 1100px) {
+@media (min-width: 900px) {
   .bb-row { grid-template-columns: minmax(max-content, 15%) minmax(0, 1fr); }
-  .bb-brand { min-width: 200px; min-height: 120px; font-size: 6rem; padding: 0 20px 12px; }
+  .bb-brand { min-height: 120px; font-size: 6rem; padding: 0 20px 12px; }
   .bb-tag, .bb[data-js] .bb-toggle { display: none; }
   .bb-nav { grid-column: 2; }
-  .bb-list {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr) minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr);
-    height: 100%;
-    border-top: 0;
-  }
+  .bb-list { display: flex; height: 100%; border-top: 0; }
   .bb-list li,
   .bb-list li:nth-child(odd),
   .bb-list li:nth-child(3n),
   .bb-list li:nth-child(n+4),
   .bb-list li:last-child {
-    grid-column: auto;
+    flex: 1 1 auto;
+    min-width: min-content;
     border-right: 0;
     border-bottom: 0;
     border-left: 4px solid var(--bb-ink);
   }
   .bb-link { min-height: 120px; }
-  .bb-face { padding: 12px 16px 16px; }
-  .bb-label { font-size: clamp(2rem, 0.5rem + 2.2vw, 3.5rem); }
+  .bb-face { position: relative; height: 100%; min-height: 120px; padding: 12px clamp(8px, 1.25vw, 16px) 16px; }
+  .bb-label { font-size: clamp(1.75rem, 0.35rem + 2.35vw, 3.5rem); }
 }
 @media (min-width: 1608px) {
   .bb-row { border-inline: 4px solid var(--bb-ink); }
@@ -288,14 +285,7 @@ body {
   .bb-toggle-bars span,
   .bb[data-js] .bb-list,
   .bb[data-js] .bb-list.is-open,
-  .bb[data-js] .bb-list li,
-  .bb[data-js] .bb-list li:nth-child(odd),
-  .bb[data-js] .bb-list li:nth-child(n+4),
-  .bb[data-js] .bb-list li:last-child { transition: none; }
-  .bb[data-js] .bb-list li,
-  .bb[data-js] .bb-list li:nth-child(odd),
-  .bb[data-js] .bb-list li:nth-child(n+4),
-  .bb[data-js] .bb-list li:last-child { transform: none; }
+  .bb[data-js] .bb-list li { transform: none; transition: none; }
   .bb-toggle:active { transform: none; }
 }
 
@@ -337,11 +327,11 @@ body {
     </button>
     <nav class="bb-nav" aria-label="Main">
       <ul class="bb-list" id="bb-list">
-        <li><a class="bb-link" href="#zines" aria-current="page"><span class="bb-face"><span class="bb-num">01</span><span class="bb-label">Zines</span></span></a></li>
-        <li><a class="bb-link" href="#shop"><span class="bb-face"><span class="bb-num">02</span><span class="bb-label">Shop</span></span></a></li>
-        <li><a class="bb-link" href="#open-calls"><span class="bb-face"><span class="bb-num">03</span><span class="bb-label">Open calls</span></span></a></li>
-        <li><a class="bb-link" href="#events"><span class="bb-face"><span class="bb-num">04</span><span class="bb-label">Events</span></span></a></li>
-        <li><a class="bb-link" href="#about"><span class="bb-face"><span class="bb-num">05</span><span class="bb-label">About</span></span></a></li>
+        <li><a class="bb-link" href="#zines" aria-current="page"><span class="bb-face"><span class="bb-label">Zines</span></span></a></li>
+        <li><a class="bb-link" href="#shop"><span class="bb-face"><span class="bb-label">Shop</span></span></a></li>
+        <li><a class="bb-link" href="#open-calls"><span class="bb-face"><span class="bb-label">Open calls</span></span></a></li>
+        <li><a class="bb-link" href="#events"><span class="bb-face"><span class="bb-label">Events</span></span></a></li>
+        <li><a class="bb-link" href="#about"><span class="bb-face"><span class="bb-label">About</span></span></a></li>
       </ul>
     </nav>
   </div>
@@ -367,10 +357,11 @@ body {
   const toggle = root.querySelector('.bb-toggle');
   const label = root.querySelector('.bb-toggle-text');
   const list = root.querySelector('.bb-list');
-  const desktop = window.matchMedia('(min-width: 1100px)');
+  const desktop = window.matchMedia('(min-width: 900px)');
   let isOpen = false;
 
   root.setAttribute('data-js', '');
+  list.querySelectorAll('.bb-label').forEach((name) => name.classList.toggle('is-long', name.textContent.trim().length > 10));
 
   const focusables = () => [root.querySelector('.bb-brand'), toggle, ...list.querySelectorAll('a')];
 

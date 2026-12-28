@@ -1,44 +1,26 @@
-# Install Line
+# Copy Line
 
-Build a call to action for Tarn, a fictional command-line backup tool. Developers do not want a button that leads to a page that shows a command. They want the command. So the command is the button: it fills the section and copies itself when pressed.
+Build a call to action whose button is the thing people need to copy. The sample is Tarn, a fictional shop for cold water swimmers, and the thing is a discount code. It fills the section and copies itself when pressed. The same section works for a gift code, a wifi password, an address, or a command for a developer tool.
 
 ## Composition
 
-The headline is at the top left with the choice of system at the top right. The command takes the middle, broken at its natural spaces into two or three giant lines, starting with a prompt sign. A bar along the bottom holds what the press will do on the left and what to run next on the right. On phones the systems sit under the headline and the command keeps the same breaks.
+The headline and one sentence are at the top left, with the choice of code at the top right. The code takes the middle, as large as it fits: one line when it is short, two or three lines broken at its spaces when it is long. A bar along the bottom says what the code gives you on the left and leads to the shop on the right. On phones the choices sit under the headline and the shop button is full width.
 
 ## Art direction
 
-Very dark pine and one sharp lime. Reddit Mono everywhere, at 700 for the command, 500 for the headline and 400 for the rest. The whole command area turns lime with dark text when hovered or copied. No fake terminal window, no three coloured dots, no typing animation, no glow.
-
-## Exact values
-
-Match these values. They were measured from the finished component.
-
-**Colours**
-
-- `#032116` bg (page background, fills, text)
-- `#c9f14c` ink (text, fills, hover)
-- `#a9c999` soft (text)
-- `#28523c` line (lines)
-- `#c9f14c` focus (focus ring)
-
-**Type and sizes**
-
-- Largest words ("winget install") at 1440px wide: Reddit Mono, 184.4px, weight 700, line height 1, letter spacing -0.075em. At 390px wide: 94.3px.
-- Body text: Reddit Mono, 17px, weight 400, line height 1.45, letter spacing -0.02em, in `#a9c999`.
-- Main button "winget installtarn": 657px tall, corners 0px, side padding 36px, 184.4px at weight 700, `#c9f14c` on `#032116`.
+Very dark pine and one sharp lime. Reddit Mono everywhere, at 700 for the code, 500 for the headline and 400 for the rest. The whole code area turns lime with dark text when hovered or copied. No coupon shape, no dashed border, no scissors, no glow.
 
 ## Interaction
 
-The page guesses the visitor's system and picks Mac, Windows or Linux. Pressing a system swaps the command. Pressing the command copies it, turns the area lime, and changes the bar to "Copied. Paste it in your terminal." for as long as the pointer stays, then goes back after a few seconds. The font size follows the longest word, so nothing ever breaks in the middle.
+Choosing an option swaps the code and the line that explains it. Pressing the code copies it, turns the area lime, says "Copied. Paste it at the checkout." and fills the shop button, because that is the next step. After a few seconds it goes back. The size of the code is measured, so it never breaks in the middle of a word and never leaves the screen.
 
 ## Accessibility and fallbacks
 
-The command is a real button named "Copy: brew install tarn". The systems are radio buttons, so arrow keys work. The result is announced. If the clipboard is blocked, the text is selected instead. Both colour pairs are above 7:1. The colour change is instant under reduced motion. With scripting off, the Mac command shows as text that can be selected.
+The code is a real button named "Copy FIRSTDIP". The choices are radio buttons, so arrow keys work. The result is announced. If the clipboard is blocked, the code is selected instead. Both colour pairs are above 7:1. The colour change is instant under reduced motion. With scripting off, the first code shows at a safe size.
 
 ## Content
 
-Headline: "Back up in one line." Line: "Free and open source. It keeps your backups in plain folders." Commands: `brew install tarn`, `winget install tarn`, `curl -fsSL tarn.example/install | sh`. Next step: `tarn keep ~/work`. The tool does not exist, so the commands are samples.
+Headline: "Copy your code. Pay less." Line: "Tarn makes warm kit for cold lakes. Paste the code at the checkout." Choices: "First order" gives FIRSTDIP, "Clubs" gives COLDCLUB, "Gifts" gives WARMGIFT. To use your own, change the `value` and `data-note` of each choice in the HTML; the script reads them. Delete the choices if you have one code, and type it in the button. For an install command, use values such as `brew install tarn` and name the choices Mac, Windows and Linux. The shop, the codes and the discounts are samples.
 
 ## Dependencies
 
@@ -50,8 +32,9 @@ Use the project's own component structure, fonts, spacing and colour tokens wher
 
 ## Acceptance checks
 
-- The copied text is exactly the command shown, on one line.
-- The guess is right on Windows, Mac and Linux.
-- No word of a command breaks at 320px.
+- The copied text is exactly the code shown, on one line.
+- A code of 4 to 40 characters fits at 320px and at 1920px.
+- The section works with the choices deleted.
 - The copied state clears itself.
-- The command is visible at 1280 by 800.
+- What the code gives is visible before any press.
+- The shop button is visible at 1280 by 800.

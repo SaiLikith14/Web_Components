@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Slide to Start call to action for Pip</title>
-<meta name="description" content="A scooter hire section where you start your ride by sliding a black knob across the page.">
+<meta name="description" content="Pick an amount or a time, then slide a black knob across the page to book it.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;600;800&amp;display=swap" rel="stylesheet">
 <style>
 /* Hallmark · call to action · custom · component scope · signature: the slide control everyone knows from their phone, made as wide as the page */
-/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V4 · weakest: V, one control on one colour; its size and the running meter keep it from feeling bare */
-/* Hallmark · waive 26b · It costs $1 to start and 20 cents a minute · before the scooter starts the knob is always ready, so nothing has to be greyed out */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V4 · weakest: V, one control on one colour; its size and the three choices keep it from feeling bare */
+/* Hallmark · waive 26b · Pick the scooter up at the station and leave it by any bike rack · one choice is always made, so the knob for the scooter is always ready */
 :root {
   --go-bg: oklch(82% 0.135 195);
   --go-track: oklch(70% 0.12 197);
@@ -33,30 +33,43 @@ body { background: var(--go-bg); color: var(--go-ink); font-family: var(--go-fon
 .go [hidden] { display: none; }
 .go :focus-visible { outline: 3px solid var(--go-focus); outline-offset: 3px; }
 
-.go { display: grid; grid-template-rows: 1fr auto auto; gap: 20px; padding: 40px max(32px, calc((100% - 1560px) / 2)) 20px; }
-.go-top { display: grid; align-content: start; gap: 28px; }
-.go-title { font-size: clamp(4rem, 16vw, 19rem); font-weight: 800; line-height: 0.86; letter-spacing: -0.035em; overflow-wrap: break-word; }
-.go-line { max-width: 36ch; font-size: clamp(1.1875rem, 1rem + 0.7vw, 1.75rem); line-height: 1.35; }
+.go { display: grid; grid-template-rows: 1fr auto auto auto; gap: 24px; padding: 40px max(32px, calc((100% - 1560px) / 2)) 16px; }
+.go-title { font-size: clamp(3.5rem, 16vw, 19rem); font-weight: 800; line-height: 0.9; letter-spacing: -0.035em; overflow-wrap: break-word; }
+.go-mid { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px 48px; }
+.go-line { flex: 1 1 320px; max-width: 34ch; font-size: clamp(1.1875rem, 1rem + 0.6vw, 1.625rem); line-height: 1.35; }
+
+.go-picks { display: flex; flex-wrap: wrap; gap: 8px; }
+.go-picks label { position: relative; display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 0 28px; border: 3px solid var(--go-ink); border-radius: 32px; font-size: 1.25rem; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.go-picks label:hover { background: var(--go-pale); }
+.go-picks label:has(:checked) { background: var(--go-ink); color: var(--go-pale); }
+.go-picks label:has(:focus-visible) { outline: 3px solid var(--go-focus); outline-offset: 3px; }
+.go-picks input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.go-picks:disabled label { cursor: default; }
+.go-picks:disabled label:not(:has(:checked)) { display: none; }
 
 .go-track { position: relative; height: var(--go-size); border-radius: calc(var(--go-size) / 2); background: var(--go-track); overflow: clip; }
 .go-fill { position: absolute; inset: 0; background: var(--go-ink); border-radius: inherit; transform: translateX(calc(var(--at, 0px) - 100% + var(--go-size))); }
-.go-text { position: absolute; inset: 0; display: grid; place-items: center; padding: 0 calc(var(--go-size) + 12px); font-size: clamp(1.25rem, 0.8rem + 2vw, 2.75rem); font-weight: 600; letter-spacing: -0.03em; text-align: center; }
+.go-text { position: absolute; inset: 0; display: grid; place-content: center; padding: 0 28px 0 calc(var(--go-size) + 12px); font-size: clamp(1.25rem, 0.8rem + 2vw, 2.75rem); font-weight: 600; line-height: 1.15; letter-spacing: -0.03em; text-align: center; }
 .go-knob { position: absolute; left: 0; top: 0; display: grid; place-items: center; width: var(--go-size); height: var(--go-size); padding: 0; border: 0; border-radius: 50%; background: var(--go-ink); color: var(--go-bg); cursor: grab; transform: translateX(var(--at, 0px)); touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
 .go-knob:hover { color: var(--go-pale); }
 .go-knob:active { cursor: grabbing; }
 .go-knob:focus-visible { outline-color: var(--go-pale); outline-offset: -10px; }
 .go-knob svg { width: 46%; height: 46%; }
-.go-track:not([data-drag]) :is(.go-fill, .go-knob) { transition: transform 380ms cubic-bezier(0.2, 0.9, 0.25, 1); }
-.go-track[data-on] .go-text { color: var(--go-pale); padding-inline: 32px var(--go-size); font-variant-numeric: tabular-nums; }
+.go-track:not([data-drag]) :is(.go-fill, .go-knob) { transition: transform 380ms cubic-bezier(0.23, 1, 0.32, 1); }
+.go-track[data-on] .go-text { color: var(--go-pale); padding-inline: 28px var(--go-size); }
+.go-track[data-on] .go-knob svg { transform: rotate(180deg); }
 
-.go-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 32px; }
+.go-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 32px; }
 .go-plain { min-height: 48px; padding: 0; border: 0; background: none; color: inherit; font: 600 1.125rem/1.2 var(--go-font); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; white-space: nowrap; cursor: pointer; }
 .go-plain:hover { text-decoration-thickness: 4px; }
 .go-plain:active { transform: translateY(1px); }
 
 @media (max-width: 799px) {
-  .go { --go-size: 88px; padding: 28px 16px 16px; }
-  .go-title { font-size: clamp(4rem, 23vw, 10rem); }
+  .go { --go-size: 88px; gap: 20px; padding: 28px 16px 12px; }
+  .go-title { font-size: clamp(3.5rem, 23vw, 10rem); }
+  .go-line { flex-basis: 100%; }
+  .go-picks { width: 100%; }
+  .go-picks label { flex: 1 1 0; flex-direction: column; justify-content: center; gap: 0; min-height: 68px; padding: 0 8px; border-radius: 20px; font-size: 1.0625rem; line-height: 1.25; }
 }
 @media (prefers-reduced-motion: reduce) {
   .go-track:not([data-drag]) :is(.go-fill, .go-knob) { transition: none; }
@@ -67,17 +80,25 @@ body { background: var(--go-bg); color: var(--go-ink); font-family: var(--go-fon
 <main>
   <section class="go" aria-labelledby="go-title">
     <div class="go-top">
-      <h2 class="go-title" id="go-title" data-title>Slide to ride.</h2>
-      <p class="go-line" role="status" data-line>It costs $1 to start and 20 cents a minute. Leave it by any bike rack.</p>
+      <h2 class="go-title" id="go-title" data-title>Slide to book.</h2>
+      <p class="go-title" data-title-done hidden>Booked. See you soon.</p>
+    </div>
+    <div class="go-mid">
+      <p class="go-line">Pick the scooter up at the station and leave it by any bike rack.</p>
+      <fieldset class="go-picks" aria-label="How long do you want it?" data-picks>
+        <label><input type="radio" name="go-pick"><span>One hour</span><span>$6</span></label>
+        <label><input type="radio" name="go-pick" checked><span>Half a day</span><span>$14</span></label>
+        <label><input type="radio" name="go-pick"><span>All day</span><span>$22</span></label>
+      </fieldset>
     </div>
     <div class="go-track" data-track>
       <span class="go-fill" aria-hidden="true"></span>
-      <p class="go-text" data-text>Slide to start Pip 214</p>
-      <button class="go-knob" type="button" aria-label="Start Pip 214" data-knob data-primary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+      <p class="go-text"><span data-text>Slide to book <span data-pick>half a day, $14</span></span><span data-text-done hidden>Yours for <span data-pick>half a day, $14</span></span></p>
+      <button class="go-knob" type="button" aria-label="Book" data-knob data-primary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
     </div>
     <div class="go-foot">
-      <button class="go-plain" type="button" data-plain>Start it without sliding</button>
-      <p>Sample scooter and prices</p>
+      <button class="go-plain" type="button" data-plain data-undo="Cancel the booking">Book without sliding</button>
+      <p role="status" data-say>Sample scooter and prices</p>
     </div>
   </section>
 </main>
@@ -87,43 +108,58 @@ body { background: var(--go-bg); color: var(--go-ink); font-family: var(--go-fon
   const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
   root.dataset.js = '';
 
-  const track = $('[data-track]'), knob = $('[data-knob]'), plain = $('[data-plain]');
-  const line = $('[data-line]'), offer = line.textContent;
+  // Any headline works. Type plain text in the heading: it is split into even lines and only shrinks when it has to.
+  // To choose the lines yourself, wrap each one in a <span>. room() returns the space the words may use, in pixels.
+  const typed = new WeakMap();
+  function fitHeadline(h, { lines = 3, room }) {
+    if (!typed.has(h)) typed.set(h, { words: h.textContent.trim().split(/\s+/), own: [...h.querySelectorAll(':scope > span')].map((s) => s.textContent.trim().replace(/\s+/g, ' ')).filter(Boolean) });
+    h.style.fontSize = '';
+    const { words, own } = typed.get(h), css = getComputedStyle(h), cap = parseFloat(css.fontSize), high = (parseFloat(css.lineHeight) || cap * 1.1) / cap, { width, height } = room();
+    const pen = fitHeadline.pen ??= document.createElement('canvas').getContext('2d');
+    pen.font = `${css.fontStyle} ${css.fontWeight} ${cap}px ${css.fontFamily}`; pen.letterSpacing = css.letterSpacing === 'normal' ? '0px' : css.letterSpacing;
+    const long = (t) => pen.measureText(css.textTransform === 'uppercase' ? t.toUpperCase() : t).width, size = (set) => Math.min(cap, (cap * width) / Math.max(...set.map(long)), height / (set.length * high));
+    // The most even way to break the words into n lines
+    const split = (from, n) => {
+      if (n === 1) return [words.slice(from).join(' ')];
+      let best = null, least = Infinity;
+      for (let i = from + 1; i <= words.length - n + 1; i++) { const set = [words.slice(from, i).join(' '), ...split(i, n - 1)], w = Math.max(...set.map(long)); if (w < least) { least = w; best = set; } }
+      return best;
+    };
+    const ways = Array.from({ length: Math.min(lines, words.length) }, (_, i) => split(0, i + 1)), top = Math.max(...ways.map(size));
+    const set = own.length > 1 && size(own) >= top * 0.8 ? own : ways.find((w) => size(w) >= top * 0.94), px = Math.floor(size(set) * 10) / 10;
+    h.removeAttribute('aria-label');
+    h.replaceChildren(...set.flatMap((t, i) => { const s = document.createElement('span'); s.style.display = 'block'; s.style.whiteSpace = 'nowrap'; s.textContent = t; return i ? [' ', s] : [s]; }));
+    h.style.fontSize = `${px}px`;
+    return { lines: set, px };
+  }
+  const track = $('[data-track]'), knob = $('[data-knob]'), plain = $('[data-plain]'), say = $('[data-say]'), picks = $('[data-picks]');
+  const book = plain.textContent, note = say.textContent;
   const room = () => track.clientWidth - knob.offsetWidth;
   const put = (x) => track.style.setProperty('--at', x + 'px');
-  let on = false, from = null, moved = false, began = 0, timer;
+  let on = false, from = null, moved = false;
 
-  const cost = () => 1 + 0.2 * Math.ceil((Date.now() - began) / 60000 || 1);
-  const tell = () => {
-    const s = Math.floor((Date.now() - began) / 1000);
-    $('[data-text]').textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}, $${cost().toFixed(2)} so far`;
-  };
-  function ride() {
-    on = true;
-    began = Date.now();
-    put(room());
-    track.dataset.on = '';
-    knob.setAttribute('aria-label', 'End the ride');
-    plain.textContent = 'End the ride';
-    $('[data-title]').textContent = 'Off you go.';
-    line.textContent = 'Pip 214 is yours. This is a demo, so nothing was charged.';
-    tell();
-    timer = setInterval(tell, 1000);
+  // The words on the slider come from the chosen option.
+  function write() {
+    const chosen = $('[data-picks] label:has(:checked)');
+    if (chosen) {
+      const text = [...chosen.querySelectorAll('span')].map((s) => s.textContent.trim()).join(', ');
+      $$('[data-pick]').forEach((p) => { p.textContent = text[0].toLowerCase() + text.slice(1); });
+    }
+    knob.setAttribute('aria-label', on ? plain.dataset.undo : $('[data-text]').textContent.trim());
   }
-  function end() {
-    on = false;
-    clearInterval(timer);
-    put(0);
-    delete track.dataset.on;
-    knob.setAttribute('aria-label', 'Start Pip 214');
-    plain.textContent = 'Start it without sliding';
-    $('[data-title]').textContent = 'Slide to ride.';
-    $('[data-text]').textContent = 'Slide to start Pip 214';
-    line.textContent = `That ride would have cost $${cost().toFixed(2)}. ${offer}`;
-    knob.focus({ focusVisible: false });
+  function set(now) {
+    on = now;
+    put(on ? room() : 0);
+    track.toggleAttribute('data-on', on);
+    picks.disabled = on;
+    $('[data-text]').hidden = $('[data-title]').hidden = on;
+    $('[data-text-done]').hidden = $('[data-title-done]').hidden = !on;
+    plain.textContent = on ? plain.dataset.undo : book;
+    // Send the booking, the order or the gift from here.
+    say.textContent = on ? 'Booked. This is a demo, so nothing was sent.' : `Cancelled. ${note}`;
+    write();
+    fit();
   }
-  const flip = () => (on ? end() : ride());
-
   knob.addEventListener('pointerdown', (e) => {
     if (e.button) return;
     from = { x: e.clientX, at: on ? room() : 0 };
@@ -141,15 +177,25 @@ body { background: var(--go-bg); color: var(--go-ink); font-family: var(--go-fon
     from = null;
     delete track.dataset.drag;
     if (!moved) return;
-    if (!on && at > 0.85 && e.type === 'pointerup') ride();
-    else if (on && at < 0.15 && e.type === 'pointerup') end();
+    if (!on && at > 0.85 && e.type === 'pointerup') set(true);
+    else if (on && at < 0.15 && e.type === 'pointerup') set(false);
     else put(on ? room() : 0);
   };
   knob.addEventListener('pointerup', drop);
   knob.addEventListener('pointercancel', drop);
-  knob.addEventListener('click', () => { if (!moved) flip(); moved = false; });
-  plain.addEventListener('click', flip);
-  addEventListener('resize', () => { if (on) put(room()); });
+  knob.addEventListener('click', () => { if (!moved) set(!on); moved = false; });
+  plain.addEventListener('click', () => set(!on));
+  picks.addEventListener('change', write);
+
+  // The headline fills the space the controls leave.
+  function fit() {
+    const used = ['.go-mid', '.go-track', '.go-foot'].reduce((n, s) => n + $(s).offsetHeight, 140), wide = $('.go-top').clientWidth;
+    $$('.go-title').forEach((t) => fitHeadline(t, { lines: 4, room: () => ({ width: wide, height: Math.max(innerWidth < 800 ? 260 : 160, Math.min(innerHeight, 860) - used) }) }));
+  }
+  let last = 0;
+  new ResizeObserver(() => { if (root.clientWidth !== last) { last = root.clientWidth; fit(); if (on) put(room()); } }).observe(root);
+  document.fonts.load('800 100px "Funnel Display"').then(fit);
+  write();
 })();
 </script>
 </body>

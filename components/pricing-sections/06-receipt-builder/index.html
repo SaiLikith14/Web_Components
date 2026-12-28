@@ -51,8 +51,8 @@ main { flex: 1; display: flex; flex-direction: column; justify-content: center; 
   line-height: 1.5;
 }
 .rb *, .rb *::before, .rb *::after { box-sizing: border-box; }
-.rb :where(h2, p, ul, dl, dd, fieldset) { margin: 0; }
-.rb :where(ul) { padding: 0; list-style: none; }
+.rb :where(h2, p, dl, dd, fieldset) { margin: 0; }
+.rb :where(ul) { margin: 0; padding: 0; list-style: none; }
 .rb :where(a) { color: inherit; }
 .rb h2 { text-wrap: balance; }
 .rb :focus-visible { outline: 3px solid var(--rb-ink); outline-offset: 3px; }
@@ -83,6 +83,7 @@ main { flex: 1; display: flex; flex-direction: column; justify-content: center; 
 .rb:not([data-js]) .rb-controls { display: none; }
 
 .rb-group { display: grid; gap: 8px; min-width: 0; padding: 0; border: 0; }
+.rb-group > legend { margin-bottom: 8px; }
 .rb-legend { padding: 0; font-size: 1.0625rem; font-weight: 700; }
 .rb-hint { color: var(--rb-muted); font-size: 0.9375rem; }
 
@@ -193,7 +194,7 @@ main { flex: 1; display: flex; flex-direction: column; justify-content: center; 
 .rb-sample { color: var(--rb-muted); font-size: 0.9375rem; }
 
 /* Phone-only running total, sticky at the bottom of the controls */
-.rb-mini { display: none; }
+.rb .rb-mini { display: none; }
 
 /* Receipt panel */
 .rb-panel {
@@ -240,7 +241,6 @@ main { flex: 1; display: flex; flex-direction: column; justify-content: center; 
 .rb-cut { height: 0; margin: 16px 0; border: 0; border-top: 2px dashed var(--rb-ink); }
 .rb-lines { display: grid; gap: 12px; }
 .rb-line { display: flex; align-items: baseline; gap: 8px; }
-.rb-lines li[hidden] { display: none; }
 .rb-line-name { min-width: 0; }
 .rb-line-name small { display: block; color: var(--rb-muted); font-size: 0.8125rem; }
 .rb-lead { flex: 1; min-width: 16px; border-bottom: 2px dotted var(--rb-rule); transform: translateY(-4px); }
@@ -286,7 +286,7 @@ main { flex: 1; display: flex; flex-direction: column; justify-content: center; 
 
 @media (max-width: 899px) {
   .rb-wrap { grid-template-columns: minmax(0, 1fr); }
-  .rb-mini {
+  .rb .rb-mini {
     position: sticky;
     bottom: 0;
     z-index: 3;
@@ -299,8 +299,8 @@ main { flex: 1; display: flex; flex-direction: column; justify-content: center; 
     border-top: 2px solid var(--rb-ink);
     background: var(--rb-wall);
   }
-  .rb-mini strong { font-size: 1.125rem; font-variant-numeric: tabular-nums; }
-  .rb-mini a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; white-space: nowrap; text-underline-offset: 3px; }
+  .rb-mini strong { display: block; font-size: 1.5rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .rb-mini .rb-cta { min-height: 48px; padding: 0 20px; }
 }
 @media (max-width: 479px) {
   .rb { padding: 40px 16px; }
@@ -326,12 +326,13 @@ main { flex: 1; display: flex; flex-direction: column; justify-content: center; 
         <p class="rb-lede">Choose how often your team eats together and who is coming. The receipt prints exactly what a week costs.</p>
 
         <div class="rb-controls">
+          <!-- Names, numbers and prices are read from the words below; the receipt is written from them. -->
           <fieldset class="rb-group">
             <legend class="rb-legend">Meals a week</legend>
             <div class="rb-tiles">
-              <label class="rb-opt"><input type="radio" name="rb-meals" value="3"><span class="rb-opt-face"><span class="rb-opt-n">3</span><span class="rb-opt-p" data-rb-mealp="3">$12.50 a meal</span></span></label>
-              <label class="rb-opt"><input type="radio" name="rb-meals" value="4" checked><span class="rb-opt-face"><span class="rb-opt-n">4</span><span class="rb-opt-p" data-rb-mealp="4">$12.00 a meal</span></span></label>
-              <label class="rb-opt"><input type="radio" name="rb-meals" value="5"><span class="rb-opt-face"><span class="rb-opt-n">5</span><span class="rb-opt-p" data-rb-mealp="5">$11.50 a meal</span></span></label>
+              <label class="rb-opt"><input type="radio" name="rb-meals"><span class="rb-opt-face"><span class="rb-opt-n">3</span><span class="rb-opt-p">$12.50 a meal</span></span></label>
+              <label class="rb-opt"><input type="radio" name="rb-meals" checked><span class="rb-opt-face"><span class="rb-opt-n">4</span><span class="rb-opt-p">$12.00 a meal</span></span></label>
+              <label class="rb-opt"><input type="radio" name="rb-meals"><span class="rb-opt-face"><span class="rb-opt-n">5</span><span class="rb-opt-p">$11.50 a meal</span></span></label>
             </div>
           </fieldset>
 
@@ -352,19 +353,19 @@ main { flex: 1; display: flex; flex-direction: column; justify-content: center; 
           <fieldset class="rb-group">
             <legend class="rb-legend">Add to every meal</legend>
             <div class="rb-switches">
-              <label class="rb-switch"><span class="rb-switch-name">A drink</span><span class="rb-switch-price">+$1.75 a meal</span><input type="checkbox" role="switch" name="rb-addon" value="drink" checked><span class="rb-track" aria-hidden="true"><span class="rb-knob"></span></span></label>
-              <label class="rb-switch"><span class="rb-switch-name">A dessert</span><span class="rb-switch-price">+$2.25 a meal</span><input type="checkbox" role="switch" name="rb-addon" value="dessert"><span class="rb-track" aria-hidden="true"><span class="rb-knob"></span></span></label>
-              <label class="rb-switch"><span class="rb-switch-name">Compostable kit</span><span class="rb-switch-price">+$0.50 a meal</span><input type="checkbox" role="switch" name="rb-addon" value="kit" checked><span class="rb-track" aria-hidden="true"><span class="rb-knob"></span></span></label>
+              <label class="rb-switch"><span class="rb-switch-name">Drink</span><span class="rb-switch-price">+$1.75 a meal</span><input type="checkbox" role="switch" name="rb-addon" checked><span class="rb-track" aria-hidden="true"><span class="rb-knob"></span></span></label>
+              <label class="rb-switch"><span class="rb-switch-name">Dessert</span><span class="rb-switch-price">+$2.25 a meal</span><input type="checkbox" role="switch" name="rb-addon"><span class="rb-track" aria-hidden="true"><span class="rb-knob"></span></span></label>
+              <label class="rb-switch"><span class="rb-switch-name">Compostable plates</span><span class="rb-switch-price">+$0.50 a meal</span><input type="checkbox" role="switch" name="rb-addon" checked><span class="rb-track" aria-hidden="true"><span class="rb-knob"></span></span></label>
             </div>
           </fieldset>
 
-          <p class="rb-mini"><span>Weekly total <strong data-rb-mini>$492.48</strong></span><a href="#rb-receipt">See receipt</a></p>
+          <p class="rb-mini"><span>Weekly total <strong data-rb-mini>$492.48</strong></span><a class="rb-cta" href="#start">Start this plan</a></p>
         </div>
 
         <p class="rb-sample">Sample prices in US dollars, with a sample 8% tax.</p>
       </div>
 
-      <div class="rb-panel" id="rb-receipt">
+      <div class="rb-panel">
         <div class="rb-printer" aria-hidden="true"></div>
         <div class="rb-feed">
           <div class="rb-paper" data-rb-paper>
@@ -372,21 +373,20 @@ main { flex: 1; display: flex; flex-direction: column; justify-content: center; 
             <p class="rb-meta">Office lunch plan, weekly</p>
             <p class="rb-meta" data-rb-date>Sample receipt</p>
             <hr class="rb-cut">
-            <ul class="rb-lines" aria-label="Line items">
-              <li class="rb-line" data-rb-line="meals"><span class="rb-line-name"><span data-rb-qty>32 &times; Lunch</span><small data-rb-each>4 a week for 8, $12.00 each</small></span><span class="rb-lead" aria-hidden="true"></span><span class="rb-amt" data-rb-amt>$384.00</span></li>
-              <li class="rb-line" data-rb-line="drink"><span class="rb-line-name"><span data-rb-qty>32 &times; Drink</span><small data-rb-each>$1.75 each</small></span><span class="rb-lead" aria-hidden="true"></span><span class="rb-amt" data-rb-amt>$56.00</span></li>
-              <li class="rb-line" data-rb-line="dessert" hidden><span class="rb-line-name"><span data-rb-qty>32 &times; Dessert</span><small data-rb-each>$2.25 each</small></span><span class="rb-lead" aria-hidden="true"></span><span class="rb-amt" data-rb-amt>$72.00</span></li>
-              <li class="rb-line" data-rb-line="kit"><span class="rb-line-name"><span data-rb-qty>32 &times; Compostable kit</span><small data-rb-each>$0.50 each</small></span><span class="rb-lead" aria-hidden="true"></span><span class="rb-amt" data-rb-amt>$16.00</span></li>
+            <ul class="rb-lines" aria-label="Line items" data-rb-lines>
+              <li class="rb-line"><span class="rb-line-name"><span>32 &times; <span data-rb-item>Lunch</span></span><small>4 a week for 8, $12.00 each</small></span><span class="rb-lead" aria-hidden="true"></span><span class="rb-amt">$384.00</span></li>
+              <li class="rb-line"><span class="rb-line-name"><span>32 &times; Drink</span><small>$1.75 each</small></span><span class="rb-lead" aria-hidden="true"></span><span class="rb-amt">$56.00</span></li>
+              <li class="rb-line"><span class="rb-line-name"><span>32 &times; Compostable plates</span><small>$0.50 each</small></span><span class="rb-lead" aria-hidden="true"></span><span class="rb-amt">$16.00</span></li>
             </ul>
             <hr class="rb-cut">
             <dl class="rb-sums" data-rb-sums>
               <div><dt>Subtotal</dt><dd data-rb-sub>$456.00</dd></div>
-              <div><dt>Sample tax 8%</dt><dd data-rb-tax>$36.48</dd></div>
+              <div><dt data-rb-rate>Sample tax 8%</dt><dd data-rb-tax>$36.48</dd></div>
               <div class="rb-total"><dt>Weekly total</dt><dd data-rb-total>$492.48</dd></div>
               <div class="rb-pp"><dt>Per person, rounded</dt><dd data-rb-pp>$61.56</dd></div>
             </dl>
             <div class="rb-code" aria-hidden="true"></div>
-            <p class="rb-thanks">Sample prices in US dollars</p>
+            <p class="rb-thanks">Thank you</p>
           </div>
         </div>
         <a class="rb-cta" href="#start">Start this plan</a>
@@ -401,62 +401,54 @@ main { flex: 1; display: flex; flex-direction: column; justify-content: center; 
   const root = document.querySelector('.rb');
   if (!root) return;
 
-  // <calc> Pure pricing logic in whole cents.
-  const MEAL_CENTS = { 3: 1250, 4: 1200, 5: 1150 };
-  const ADDONS = [
-    { id: 'drink', name: 'Drink', cents: 175 },
-    { id: 'dessert', name: 'Dessert', cents: 225 },
-    { id: 'kit', name: 'Compostable kit', cents: 50 },
-  ];
-  const TAX_BASIS_POINTS = 800; // sample 8%
-  const MIN_PEOPLE = 1;
-  const MAX_PEOPLE = 60;
-  const clampPeople = (n) => Math.min(MAX_PEOPLE, Math.max(MIN_PEOPLE, Math.round(n)));
-  const quote = (plan) => {
-    const count = plan.meals * plan.people;
-    const lines = [{ id: 'meals', qty: count, unit: MEAL_CENTS[plan.meals], cents: count * MEAL_CENTS[plan.meals] }];
-    ADDONS.forEach((a) => {
-      if (plan.addons[a.id]) lines.push({ id: a.id, qty: count, unit: a.cents, cents: count * a.cents });
-    });
-    const sub = lines.reduce((s, l) => s + l.cents, 0);
-    const tax = Math.round((sub * TAX_BASIS_POINTS) / 10000);
-    const total = sub + tax;
-    return { count, lines, sub, tax, total, perPerson: Math.round(total / plan.people) };
-  };
-  // </calc>
-
   root.setAttribute('data-js', '');
 
-  const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
-  const money = (cents) => usd.format(cents / 100);
-  const times = ' \u00d7 ';
+  // Everything is read from the page, so there is nothing to change down here. Money is counted in cents.
+  const out = (sel) => root.querySelector(sel);
+  const cents = (text) => Math.round(Number(text.replace(/[^\d.]/g, '')) * 100);
+  const [, before, after] = out('[data-rb-total]').textContent.trim().match(/^([^\d]*)[\d.,]+(.*)$/);
+  const money = (n) => before + (n / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + after;
+  const item = out('[data-rb-item]').textContent.trim();
+  const rate = parseFloat((out('[data-rb-rate]').textContent.match(/[\d.]+/) || ['0'])[0]) / 100;
 
   const people = root.querySelector('#rb-people');
   const steps = Array.from(root.querySelectorAll('[data-rb-step]'));
   const paper = root.querySelector('[data-rb-paper]');
   const sums = root.querySelector('[data-rb-sums]');
   const live = root.querySelector('[data-rb-live]');
-  const lineEls = {};
-  root.querySelectorAll('[data-rb-line]').forEach((li) => { lineEls[li.getAttribute('data-rb-line')] = li; });
-  const out = (sel) => root.querySelector(sel);
+  const linesEl = out('[data-rb-lines]');
+  const MIN_PEOPLE = Number(people.min);
+  const MAX_PEOPLE = Number(people.max);
+  const clampPeople = (n) => Math.min(MAX_PEOPLE, Math.max(MIN_PEOPLE, Math.round(n)));
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   // Sample receipt date, from today
   const dateEl = out('[data-rb-date]');
   dateEl.textContent = 'Sample receipt, ' + new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).format(new Date());
 
-  // Price labels come from the same data as the receipt
-  Object.keys(MEAL_CENTS).forEach((m) => {
-    const el = out('[data-rb-mealp="' + m + '"]');
-    if (el) el.textContent = money(MEAL_CENTS[m]) + ' a meal';
-  });
+  const el = (tag, cls, text) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text) n.textContent = text;
+    return n;
+  };
 
-  const readPlan = () => {
-    const meals = Number((root.querySelector('input[name="rb-meals"]:checked') || { value: 4 }).value);
+  const quote = () => {
+    const tile = root.querySelector('.rb-opt:has(input:checked)');
+    const meals = Number(tile.querySelector('.rb-opt-n').textContent);
     const raw = parseInt(people.value, 10);
-    const addons = {};
-    root.querySelectorAll('input[name="rb-addon"]').forEach((c) => { addons[c.value] = c.checked; });
-    return { meals, people: Number.isFinite(raw) ? clampPeople(raw) : MIN_PEOPLE, addons };
+    const heads = Number.isFinite(raw) ? clampPeople(raw) : MIN_PEOPLE;
+    const count = meals * heads;
+    const unit = cents(tile.querySelector('.rb-opt-p').textContent);
+    const lines = [{ name: item, each: meals + ' a week for ' + heads + ', ' + money(unit) + ' each', cents: count * unit }];
+    root.querySelectorAll('.rb-switch').forEach((s) => {
+      if (!s.querySelector('input').checked) return;
+      const each = cents(s.querySelector('.rb-switch-price').textContent);
+      lines.push({ name: s.querySelector('.rb-switch-name').textContent.trim(), each: money(each) + ' each', cents: count * each });
+    });
+    const sub = lines.reduce((s, l) => s + l.cents, 0);
+    const tax = Math.round(sub * rate);
+    return { heads, count, lines, sub, tax, total: sub + tax, perPerson: Math.round((sub + tax) / heads) };
   };
 
   let last = {};
@@ -468,37 +460,30 @@ main { flex: 1; display: flex; flex-direction: column; justify-content: center; 
   };
 
   const render = (speak) => {
-    const plan = readPlan();
-    const q = quote(plan);
-    const next = {};
+    const q = quote();
+    const next = { total: q.total };
     const changed = [];
-
-    Object.keys(lineEls).forEach((id) => {
-      const li = lineEls[id];
-      const line = q.lines.find((l) => l.id === id);
-      li.hidden = !line;
-      if (!line) { next[id] = ''; return; }
-      const name = id === 'meals' ? 'Lunch' : ADDONS.find((a) => a.id === id).name;
-      const each = id === 'meals'
-        ? plan.meals + ' a week for ' + plan.people + ', ' + money(line.unit) + ' each'
-        : money(line.unit) + ' each';
-      li.querySelector('[data-rb-qty]').textContent = line.qty + times + name;
-      li.querySelector('[data-rb-each]').textContent = each;
-      li.querySelector('[data-rb-amt]').textContent = money(line.cents);
-      next[id] = line.qty + name + each + line.cents;
-      if (last[id] !== undefined && last[id] !== next[id]) changed.push(li);
-    });
+    linesEl.replaceChildren(...q.lines.map((l) => {
+      const li = el('li', 'rb-line');
+      const name = el('span', 'rb-line-name');
+      name.append(el('span', '', q.count + ' \u00d7 ' + l.name), el('small', '', l.each));
+      const lead = el('span', 'rb-lead');
+      lead.setAttribute('aria-hidden', 'true');
+      li.append(name, lead, el('span', 'rb-amt', money(l.cents)));
+      next[l.name] = q.count + l.each;
+      if (last[l.name] !== next[l.name]) changed.push(li);
+      return li;
+    }));
 
     out('[data-rb-sub]').textContent = money(q.sub);
     out('[data-rb-tax]').textContent = money(q.tax);
     out('[data-rb-total]').textContent = money(q.total);
     out('[data-rb-pp]').textContent = money(q.perPerson);
     out('[data-rb-mini]').textContent = money(q.total);
-    next.total = q.total;
 
     steps.forEach((b) => {
       const dir = Number(b.getAttribute('data-rb-step'));
-      const atEdge = dir < 0 ? plan.people <= MIN_PEOPLE : plan.people >= MAX_PEOPLE;
+      const atEdge = dir < 0 ? q.heads <= MIN_PEOPLE : q.heads >= MAX_PEOPLE;
       b.setAttribute('aria-disabled', String(atEdge));
     });
 

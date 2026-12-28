@@ -14,6 +14,96 @@
   box-sizing: border-box;
 }
 :root {
+  /* Typefaces */
+  --font-text: DM, Arial, sans-serif;
+  --font-mono: 'Courier New', monospace;
+  --font-display: 'Times New Roman', serif;
+  /* Page colours. A number is the lightness, a number after "a" is how solid it is. */
+  --page: #0f101b;
+  --ink-18: #0b1123;
+  --ink-27: #1b263c;
+  --pink-39: #603744;
+  --orange-73: #f08953;
+  --ink-23: #171d2c;
+  --ink-15: #0c0b10;
+  --orange-81-a31: #ffad5f50;
+  --focus: #ffeaaf;
+  --coal-25-a27: #341a0e44;
+  --brown-50-a20: #944e2533;
+  --brown-24-a27: #35170544;
+  --brown-29: #422010;
+  --brown-52: #9c5431;
+  --brown-39: #68331d;
+  --brown-53: #9c5530;
+  --brown-41: #703817;
+  --brown-38: #643118;
+  --brown-27: #3c1b0e;
+  --orange-86-a60: #ffc29099;
+  --orange-88-a53: #ffca9a88;
+  --coal-20: #260f07;
+  --coal-23: #2c150f;
+  --ink-12-a69: #06050bb0;
+  --ink-12-a56: #06050b90;
+  --black-a13: #0002;
+  --grey-34: #373638;
+  --grey-21: #19191b;
+  --grey-26: #262427;
+  --grey-19: #141416;
+  --grey-14: #0b0807;
+  --gold-68: #a89576;
+  --brown-53-2: #7b6858;
+  --orange-74-a67: #e89555aa;
+  --sand-84: #d9c6ad;
+  --orange-73-2: #f9812f;
+  --grey-16: #100d0a;
+  --coal-15: #150600;
+  --coal-14: #100600;
+  --orange-69: #b29778;
+  --coal-7: #040000;
+  --white-a8: #ffffff14;
+  --white-a3: #ffffff08;
+  --orange-77-a42: #ff971a6b;
+  --coal-22: #28140f;
+  --brown-36: #5f2d0e;
+  --brown-24: #341608;
+  --orange-72-a27: #d1965c45;
+  --gold-87-a3: #ffc88308;
+  --white-a2: #ffffff06;
+  --orange-71: #fa7419;
+  --gold-84: #ffbe67;
+  --gold-85: #ffc070;
+  --orange-73-3: #f98631;
+  --cream-93: #ffe896;
+  --orange-73-4: #ff801e;
+  --cream-94: #ffe8a5;
+  --red-68: #ff5933;
+  --red-70-a15: #ff693326;
+  --orange-73-5: #ff7b35;
+  --ink-45: #555358;
+  --grey-25: #242124;
+  --sand-81-a67: #cfbda4aa;
+  --grey-18: #111;
+  --grey-17: #101013;
+  --grey-14-2: #09090d;
+  --gold-88: #ffcd88;
+  --orange-78: #ff9e4d;
+  --grey-12-2: #060506;
+  --coal-25: #301a11;
+  --gold-78: #e5ac6e;
+  --cream-93-3: #ffe3be;
+  /* Colours of the drawing */
+  --cream-91: #ffd9a2;
+  --orange-77: #fb9852;
+  --orange-82: #fbb26a;
+  --orange-75: #f4935d;
+  --cream-93-4: #ffe3ac;
+  --gold-85-2: #ffc17d;
+  --cream-94-2: #ffe9c1;
+  --ink-20: #101626;
+  --ink-27-2: #292337;
+  --ink-23-2: #211a2a;
+  --red-75: #ff855a;
+  --gold-89: #ffd287;
   color-scheme: dark;
   --amber: #ffb35b;
   --light: #fff1cd;
@@ -21,10 +111,8 @@
 body {
   margin: 0;
   font:
-    500 clamp(14px, 1.23vw, 20px)/1.4 DM,
-    Arial,
-    sans-serif;
-  background: #0f101b;
+    500 clamp(14px, 1.23vw, 20px)/1.4 var(--font-text);
+  background: var(--page);
   color: var(--light);
 }
 main {
@@ -37,7 +125,7 @@ main {
   align-items: center;
   justify-content: space-between;
   padding: 2.55vw 4vw 4vw;
-  background: linear-gradient(#0b1123 2%, #1b263c 34%, #603744 62%, #f08953 75%, #171d2c 75.2%, #0c0b10);
+  background: linear-gradient(var(--ink-18) 2%, var(--ink-27) 34%, var(--pink-39) 62%, var(--orange-73) 75%, var(--ink-23) 75.2%, var(--ink-15));
 }
 .sky {
   position: absolute;
@@ -48,7 +136,6 @@ main {
 }
 header,
 .masthead,
-.clock,
 .now,
 #play,
 .player,
@@ -71,20 +158,25 @@ header {
 .masthead svg {
   width: 1.5em;
 }
-.clock {
-  gap: 0.68em;
-  font:
-    600 0.86em 'Courier New',
-    monospace;
-  letter-spacing: 0.08em;
+.live {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1.4em;
+  border-radius: 0.5em;
+  background: linear-gradient(var(--gold-88), var(--orange-78));
+  color: var(--coal-25);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.16s ease-out;
 }
-.clock:before {
-  content: '';
-  width: 8px;
-  height: 8px;
-  background: #ff9054;
-  border-radius: 50%;
-  box-shadow: 0 0 12px #ff6e3b;
+.live:hover {
+  background: var(--gold-88);
+}
+.live:active {
+  transform: scale(0.97);
 }
 .intro {
   text-align: center;
@@ -92,11 +184,11 @@ header {
 }
 h1 {
   margin: 0;
+  text-wrap: balance;
   font:
-    italic normal 9.6vw/0.98 'Times New Roman',
-    serif;
+    italic normal 9.6vw/0.98 var(--font-display);
   letter-spacing: -0.067em;
-  text-shadow: 0 5px 30px #ffad5f50;
+  text-shadow: 0 5px 30px var(--orange-81-a31);
 }
 .intro p {
   margin: 0.85em auto 0;
@@ -114,9 +206,10 @@ button {
   border: 0;
   background: none;
 }
+a:focus-visible,
 button:focus-visible,
 input:focus-visible {
-  outline: 2px solid #ffeaaf;
+  outline: 2px solid var(--focus);
   outline-offset: 5px;
 }
 .deck {
@@ -128,59 +221,32 @@ input:focus-visible {
   background:
     repeating-linear-gradient(
       176deg,
-      #341a0e44 0 1px,
-      #944e2533 1px 3px,
-      #35170544 3px 5px,
+      var(--coal-25-a27) 0 1px,
+      var(--brown-50-a20) 1px 3px,
+      var(--brown-24-a27) 3px 5px,
       transparent 6px 11px
     ),
-    linear-gradient(90deg, #422010, #9c5431 7%, #68331d 18%, #9c5530 40%, #703817 65%, #643118 95%, #3c1b0e);
+    linear-gradient(90deg, var(--brown-29), var(--brown-52) 7%, var(--brown-39) 18%, var(--brown-53) 40%, var(--brown-41) 65%, var(--brown-38) 95%, var(--brown-27));
   box-shadow:
-    inset 0 3px 1px #ffc29099,
-    inset 1px 0 3px #ffca9a88,
-    inset -1px -4px 3px #260f07,
-    0 0.75em #2c150f,
-    0 1.8em 2em #06050bb0,
-    0 3em 4em #06050b90;
+    inset 0 3px 1px var(--orange-86-a60),
+    inset 1px 0 3px var(--orange-88-a53),
+    inset -1px -4px 3px var(--coal-20),
+    0 0.75em var(--coal-23),
+    0 1.8em 2em var(--ink-12-a69),
+    0 3em 4em var(--ink-12-a56);
 }
 .panel {
   background:
-    repeating-linear-gradient(0deg, transparent 0 1px, #0002 1px 2px),
-    linear-gradient(115deg, #373638, #19191b 33%, #262427 64%, #141416);
+    repeating-linear-gradient(0deg, transparent 0 1px, var(--black-a13) 1px 2px),
+    linear-gradient(115deg, var(--grey-34), var(--grey-21) 33%, var(--grey-26) 64%, var(--grey-19));
   border-radius: 1.15em;
   padding: 2.35em 3.65em 2.3em;
   box-shadow:
-    inset 0 0 0 0.18em #0b0807,
-    inset 0 0.35em 0.1em #a89576,
-    inset 0 -0.3em 0.1em #7b6858,
-    0 0.1em 0.12em #e89555aa;
+    inset 0 0 0 0.18em var(--grey-14),
+    inset 0 0.35em 0.1em var(--gold-68),
+    inset 0 -0.3em 0.1em var(--brown-53-2),
+    0 0.1em 0.12em var(--orange-74-a67);
   position: relative;
-}
-.screw {
-  position: absolute;
-  width: 0.79em;
-  height: 0.79em;
-  border-radius: 50%;
-  background: linear-gradient(43deg, #654f3b, #d4ac7f 35%, #20150f 41% 55%, #93806b 57%, #665446);
-  box-shadow: 0 1px 2px #060606;
-}
-.screw:nth-child(1) {
-  top: 1.2em;
-  left: 1.3em;
-}
-.screw:nth-child(2) {
-  right: 1.3em;
-  top: 1.2em;
-  transform: rotate(74deg);
-}
-.screw:nth-child(3) {
-  bottom: 1.2em;
-  left: 1.3em;
-  transform: rotate(30deg);
-}
-.screw:nth-child(4) {
-  bottom: 1.2em;
-  right: 1.3em;
-  transform: rotate(109deg);
 }
 .now {
   justify-content: space-between;
@@ -196,19 +262,18 @@ input:focus-visible {
 }
 #host {
   margin-top: 0.3em;
-  color: #d9c6ad;
-  font-size: 1.1em;
+  color: var(--sand-84);
+  font-size: max(12px, 1.1em);
 }
 #reading {
   font:
-    600 3.4em/1 'Courier New',
-    monospace;
+    600 3.4em/1 var(--font-mono);
   letter-spacing: -0.085em;
-  text-shadow: 0 0 0.3em #f9812f;
+  text-shadow: 0 0 0.3em var(--orange-73-2);
   color: var(--amber);
 }
 #reading small {
-  font-size: 0.32em;
+  font-size: max(12px, 0.32em);
   letter-spacing: 0.03em;
   padding-left: 0.6em;
 }
@@ -217,17 +282,17 @@ input:focus-visible {
   isolation: isolate;
   padding: 0 4%;
   height: 10.6em;
-  border: solid 0.35em #100d0a;
+  border: solid 0.35em var(--grey-16);
   border-radius: 0.6em;
   box-shadow:
-    inset 0 0 2.1em #150600,
-    inset 0 -0.45em 0.7em #100600,
-    0 1px 2px #b29778,
-    0 -2px 5px #040000;
+    inset 0 0 2.1em var(--coal-15),
+    inset 0 -0.45em 0.7em var(--coal-14),
+    0 1px 2px var(--orange-69),
+    0 -2px 5px var(--coal-7);
   background:
-    linear-gradient(110deg, #ffffff14, transparent 31%, #ffffff08 49%, transparent 50%),
-    radial-gradient(ellipse at 48% 140%, #ff971a6b, transparent 77%),
-    linear-gradient(#28140f, #5f2d0e 56%, #341608);
+    linear-gradient(110deg, var(--white-a8), transparent 31%, var(--white-a3) 49%, transparent 50%),
+    radial-gradient(ellipse at 48% 140%, var(--orange-77-a42), transparent 77%),
+    linear-gradient(var(--coal-22), var(--brown-36) 56%, var(--brown-24));
   overflow: hidden;
   color: var(--amber);
 }
@@ -236,14 +301,14 @@ input:focus-visible {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  border: 0.08em solid #d1965c45;
+  border: 0.08em solid var(--orange-72-a27);
   border-radius: 0.4em;
   background: linear-gradient(
     117deg,
     transparent,
-    #ffc88308 51%,
+    var(--gold-87-a3) 51%,
     transparent 51.1% 63%,
-    #ffffff06 63.1%,
+    var(--white-a2) 63.1%,
     transparent 80%
   );
 }
@@ -256,7 +321,7 @@ input:focus-visible {
   inset: 36% 0 22%;
   border-bottom: 0.13em solid var(--amber);
   opacity: 0.88;
-  filter: drop-shadow(0 0 0.22em #fa7419);
+  filter: drop-shadow(0 0 0.22em var(--orange-71));
 }
 .ticks i,
 .digits span,
@@ -267,7 +332,7 @@ input:focus-visible {
 }
 .ticks i {
   width: 1px;
-  background: #ffbe67;
+  background: var(--gold-84);
 }
 .ticks i.major {
   width: 2px;
@@ -278,11 +343,10 @@ input:focus-visible {
   width: 100%;
   top: 31%;
   font:
-    600 1.37em/1 'Courier New',
-    monospace;
+    600 1.37em/1 var(--font-mono);
   letter-spacing: -0.02em;
-  color: #ffc070;
-  text-shadow: 0 0 0.33em #f98631;
+  color: var(--gold-85);
+  text-shadow: 0 0 0.33em var(--orange-73-3);
 }
 .dots {
   top: 93%;
@@ -291,18 +355,18 @@ input:focus-visible {
   height: 0.34em;
   width: 0.34em;
   border-radius: 50%;
-  background: #ffe896;
-  box-shadow: 0 0 0.4em #ff801e;
+  background: var(--cream-93);
+  box-shadow: 0 0 0.4em var(--orange-73-4);
 }
 #needle {
   position: absolute;
   inset: 0 auto 0 0;
   width: 0.28em;
   transform: translateX(-50%);
-  background: #ffe8a5;
+  background: var(--cream-94);
   box-shadow:
-    0 0 0.5em 0.18em #ff5933,
-    0 0 1.2em 0.4em #ff693326;
+    0 0 0.5em 0.18em var(--red-68),
+    0 0 1.2em 0.4em var(--red-70-a15);
 }
 #needle:before {
   content: '';
@@ -310,7 +374,7 @@ input:focus-visible {
   top: 0;
   left: -0.62em;
   border: 0.76em solid transparent;
-  border-top-color: #ff7b35;
+  border-top-color: var(--orange-73-5);
 }
 #tune {
   position: absolute;
@@ -346,12 +410,12 @@ input:focus-visible {
   width: 3.55em;
   height: 3.55em;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 24%, #555358, #242124 68%);
+  background: radial-gradient(circle at 35% 24%, var(--ink-45), var(--grey-25) 68%);
   box-shadow:
-    inset 0 1px 2px #cfbda4aa,
-    inset -2px -3px 4px #111,
-    0 0 0 3px #101013,
-    0 3px 3px 3px #09090d;
+    inset 0 1px 2px var(--sand-81-a67),
+    inset -2px -3px 4px var(--grey-18),
+    0 0 0 3px var(--grey-17),
+    0 3px 3px 3px var(--grey-14-2);
 }
 .step:hover {
   filter: brightness(1.4);
@@ -371,12 +435,12 @@ input:focus-visible {
   gap: 0.7em;
   padding: 0.86em 1.42em;
   border-radius: 0.5em;
-  background: linear-gradient(#ffcd88, #ff9e4d);
+  background: linear-gradient(var(--ink-45), var(--grey-25));
   box-shadow:
-    inset 0 2px 1px #ffe6a1,
-    0 0.2em #ad5c29,
-    0 0.32em 0.5em #060506;
-  color: #301a11;
+    inset 0 1px 2px var(--sand-81-a67),
+    0 0.2em var(--grey-18),
+    0 0.32em 0.5em var(--grey-12-2);
+  color: var(--gold-88);
   font-weight: 800;
   letter-spacing: -0.02em;
   font-size: 1.28em;
@@ -392,21 +456,17 @@ input:focus-visible {
 #volume {
   margin: 0;
   width: 9.6em;
-  accent-color: #e5ac6e;
-}
-.grille {
-  display: block;
-  width: 7.8em;
-  height: 3em;
-  background: radial-gradient(ellipse at 50% 50%, #070707 0 32%, #706056 33% 38%, transparent 42%) 0
-    0/0.55em 0.55em;
+  accent-color: var(--gold-78);
 }
 footer {
   gap: 1.15em;
   justify-content: center;
   font-size: 0.92em;
   margin-top: 2.7vw;
-  color: #ffe3be;
+  padding: 0.4em 1.2em;
+  border-radius: 2em;
+  background: var(--ink-12-a56);
+  color: var(--cream-93-3);
   z-index: 1;
 }
 #progress {
@@ -415,7 +475,7 @@ footer {
   height: 0.4em;
 }
 footer span {
-  font-family: 'Courier New', monospace;
+  font-family: var(--font-mono);
 }
 @media (max-width: 850px) {
   .deck {
@@ -454,7 +514,7 @@ footer span {
   h1 {
     font-size: 16vw;
     line-height: 0.87;
-    max-width: 7em;
+    padding: 0 5vw;
   }
   .intro {
     margin: 1.35em auto 0.7em;
@@ -472,9 +532,6 @@ footer span {
   }
   .panel {
     padding: 2.6em 1.6em 2em;
-  }
-  .screw {
-    font-size: 0.76em;
   }
   .now {
     display: block;
@@ -509,8 +566,8 @@ footer span {
     grid-column: 1/-1;
     justify-content: center;
   }
-  .grille {
-    display: none;
+  #host {
+    font-size: 1.3em;
   }
   .step {
     width: 3.6em;
@@ -537,7 +594,10 @@ footer span {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
     transition: none !important;
   }
 }
@@ -547,22 +607,32 @@ footer span {
 <main>
 <svg class="sky" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
 <defs>
- <radialGradient id="halo"><stop stop-color="#ffd9a2" stop-opacity=".3"/><stop offset="1" stop-color="#fb9852" stop-opacity="0"/></radialGradient>
+ <radialGradient id="halo"><stop stop-color="var(--cream-91)" stop-opacity=".3"/><stop offset="1" stop-color="var(--orange-77)" stop-opacity="0"/></radialGradient>
  <filter id="noise"><feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="2"/></filter>
- <linearGradient id="reflection" x2="0" y2="1"><stop stop-color="#fbb26a" stop-opacity=".23"/><stop offset="1" stop-color="#f4935d" stop-opacity="0"/></linearGradient>
+ <linearGradient id="reflection" x2="0" y2="1"><stop stop-color="var(--orange-82)" stop-opacity=".23"/><stop offset="1" stop-color="var(--orange-75)" stop-opacity="0"/></linearGradient>
 </defs>
 <g id="stars"></g>
 <circle cx="1235" cy="165" r="152" fill="url(#halo)"/>
-<path d="M1262 127a48 48 0 1 0 19 66 42 42 0 0 1-19-66" fill="#ffe3ac"/>
+<path d="M1262 127a48 48 0 1 0 19 66 42 42 0 0 1-19-66" fill="var(--cream-93-4)"/>
 <g id="city"></g>
 <rect width="1440" height="900" filter="url(#noise)" opacity=".1" style="mix-blend-mode:screen"/>
 </svg>
-<header><div class="masthead"><svg viewBox="0 0 42 30" stroke="#ffc17d" stroke-linecap="round" stroke-width="3.5" aria-hidden="true"><path d="M3 13v4m6-9v14m6-17v20m6-23v26m6-22v18m6-14v10m6-7v4"/></svg>Nightwave</div><time class="clock" aria-label="Local time"></time></header>
+<header><div class="masthead"><svg viewBox="0 0 42 30" stroke="var(--gold-85-2)" stroke-linecap="round" stroke-width="3.5" aria-hidden="true"><path d="M3 13v4m6-9v14m6-17v20m6-23v26m6-22v18m6-14v10m6-7v4"/></svg>Nightwave</div>
+<!-- Main link: put the address of your live stream or show page in href -->
+<a class="live" data-primary href="#live">Listen live</a></header>
 <div class="intro"><h1>Midnight FM</h1><p>Slide the dial to find your late-night soundtrack.</p></div>
+<!-- Your stations: the place on the dial (88 to 108), the show and the host.
+     Name a sound file in data-audio, for example data-audio="night-shift.mp3". Empty plays a tune made in code. -->
+<ul class="stations" hidden>
+ <li data-mhz="89.4" data-audio=""><b>Harbour Lights</b> <span>Ambient with Mei Tan</span></li>
+ <li data-mhz="93.2" data-audio=""><b>Neon Overpass</b> <span>Synth pop with Dom Reyes</span></li>
+ <li data-mhz="97.6" data-audio="" data-first><b>The Night Shift</b> <span>Lo-fi soul with Sora Bell</span></li>
+ <li data-mhz="102.4" data-audio=""><b>After Hours</b> <span>Jazz keys with Jules West</span></li>
+ <li data-mhz="106.8" data-audio=""><b>Window Seat</b> <span>Dream pop with Ari Lane</span></li>
+</ul>
 <section class="deck" aria-label="FM receiver">
  <div class="panel">
- <i class="screw"></i><i class="screw"></i><i class="screw"></i><i class="screw"></i>
- <div class="now" aria-live="polite"><div><h2 id="show"></h2><div id="host"></div></div><div id="reading"></div></div>
+ <div class="now" aria-live="polite"><div><h2 id="show">The Night Shift</h2><div id="host">Lo-fi soul with Sora Bell</div></div><div id="reading">97.6<small>MHz</small></div></div>
  <div id="glass">
   <div class="track"><div class="digits"></div><div class="ticks"></div><div class="dots"></div><div id="needle"></div></div>
   <input type="range" min="88" max="108" step=".1" id="tune" aria-label="Station frequency in megahertz">
@@ -571,14 +641,13 @@ footer span {
   <div class="steps">
    <button class="step" id="prev" aria-label="Previous station"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 4h3v16H5Zm4 8 11-8v16Z"/></svg></button>
    <button class="step" id="next" aria-label="Next station"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 4h3v16h-3ZM15 12 4 4v16Z"/></svg></button>
-   <span class="grille"></span>
   </div>
   <button id="play" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3 21 12 6 21Z"/></svg><span>Play preview</span></button>
-  <label class="volume" aria-label="Volume"><span class="grille"></span><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" aria-hidden="true"><path d="M3 9h4l6-5v16l-6-5H3ZM16 8q4 4 0 8m3-11q7 7 0 14"/></svg><input type="range" id="volume" min="0" max="100" value="46"></label>
+  <label class="volume" aria-label="Volume"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" aria-hidden="true"><path d="M3 9h4l6-5v16l-6-5H3ZM16 8q4 4 0 8m3-11q7 7 0 14"/></svg><input type="range" id="volume" min="0" max="100" value="46"></label>
  </div>
  </div>
 </section>
-<footer><div id="status">Studio preview</div><progress id="progress" value="0" max="20" aria-label="Preview progress"></progress><span id="elapsed">0:00 / 0:20</span></footer>
+<footer><div id="status">Sample tune</div><progress id="progress" value="0" max="20" aria-label="Preview progress"></progress><span id="elapsed">0:00 / 0:20</span></footer>
 </main>
 <script>
 const $ = (s) => document.querySelector(s)
@@ -588,7 +657,7 @@ const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647
 $('#stars').innerHTML = each(
   240,
   () =>
-    '<circle fill="#ffe9c1" cx="' +
+    '<circle fill="var(--cream-94-2)" cx="' +
     rand() * 1440 +
     '" cy="' +
     rand() * 460 +
@@ -611,13 +680,13 @@ $('#city').innerHTML =
         ')"><rect width="43" height="' +
         (675 - y) +
         '" fill="' +
-        (k ? '#101626' : '#292337') +
+        (k ? 'var(--ink-20)' : 'var(--ink-27-2)') +
         '"/><rect x="9" y="-13" width="22" height="14" fill="' +
-        (k ? '#101626' : '#292337') +
+        (k ? 'var(--ink-20)' : 'var(--ink-27-2)') +
         '"/>' +
         (i % 3
           ? ''
-          : '<path d="M19-13V-60" stroke="#211a2a" stroke-width="2"/><circle cx="19" cy="-60" r="2" fill="#ff855a"/>') +
+          : '<path d="M19-13V-60" stroke="var(--ink-23-2)" stroke-width="2"/><circle cx="19" cy="-60" r="2" fill="var(--red-75)"/>') +
         each(Math.floor((672 - y) / 14), (r) =>
           each(4, (c) =>
             rand() > 0.35
@@ -626,7 +695,7 @@ $('#city').innerHTML =
                 (5 + 9 * c) +
                 '" y="' +
                 (6 + r * 14) +
-                '" width="4" height="6" fill="#ffd287" opacity="' +
+                '" width="4" height="6" fill="var(--gold-89)" opacity="' +
                 rand() +
                 '"/>',
           ),
@@ -655,25 +724,24 @@ $('#city').innerHTML =
       (677 + rand() * 190) +
       'h' +
       rand() * 36 +
-      '" stroke="#fbb26a" opacity="' +
+      '" stroke="var(--orange-82)" opacity="' +
       rand() * 0.33 +
       '"/>',
   )
-const tick = () =>
-  ($('.clock').textContent = new Date().toLocaleTimeString('en-GB', {
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit',
-  }))
-tick()
-setInterval(tick, 1000)
-const stations = [
-  [89.4, 'Harbour Lights', 'Mei Tan', 'Ambient', 45, [0, 7, 10, 14, 5, 7, 3, 10], 0.75, 'sine'],
-  [93.2, 'Neon Overpass', 'Dom Reyes', 'Synth pop', 40, [0, 12, 7, 10, 5, 12, 3, 7], 0.25, 'triangle'],
-  [97.6, 'The Night Shift', 'Sora Bell', 'Lo-fi soul', 43, [0, 7, 10, 14, 12, 7, 3, 7], 0.4, 'sine'],
-  [102.4, 'After Hours', 'Jules West', 'Jazz keys', 48, [0, 4, 7, 11, 14, 11, 7, 9], 0.32, 'triangle'],
-  [106.8, 'Window Seat', 'Ari Lane', 'Dream pop', 46, [0, 3, 10, 15, 14, 12, 7, 5], 0.5, 'sine'],
+// Root note, melody, seconds per note and wave of the tunes that stand in for missing sound files
+const tunes = [
+  [45, [0, 7, 10, 14, 5, 7, 3, 10], 0.75, 'sine'],
+  [40, [0, 12, 7, 10, 5, 12, 3, 7], 0.25, 'triangle'],
+  [43, [0, 7, 10, 14, 12, 7, 3, 7], 0.4, 'sine'],
+  [48, [0, 4, 7, 11, 14, 11, 7, 9], 0.32, 'triangle'],
+  [46, [0, 3, 10, 15, 14, 12, 7, 5], 0.5, 'sine'],
 ]
+const stations = [...document.querySelectorAll('.stations li')].map((li) => ({
+  freq: +li.dataset.mhz,
+  audio: li.dataset.audio,
+  show: li.querySelector('b').textContent,
+  host: li.querySelector('span').textContent,
+}))
 const pos = (f) => ((f - 88) / 20) * 100 + '%'
 $('.ticks').innerHTML = each(
   101,
@@ -687,10 +755,12 @@ $('.ticks').innerHTML = each(
     '%"></i>',
 )
 $('.digits').innerHTML = each(11, (i) => '<span style="left:' + i * 10 + '%">' + (88 + i * 2) + '</span>')
-$('.dots').innerHTML = stations.map((s) => '<i style="left:' + pos(s[0]) + '"></i>').join('')
+$('.dots').innerHTML = stations.map((s) => '<i style="left:' + pos(s.freq) + '"></i>').join('')
 const tune = $('#tune'),
   play = $('#play')
-let index = 2,
+const file = new Audio()
+file.preload = 'none'
+let index = Math.max(0, [...document.querySelectorAll('.stations li')].findIndex((li) => 'first' in li.dataset)),
   ctx,
   gain,
   interval,
@@ -700,12 +770,14 @@ let index = 2,
 function setUI(active) {
   playing = active
   play.setAttribute('aria-pressed', active)
-  play.querySelector('span').textContent = active ? 'Stop preview' : 'Play preview'
+  play.querySelector('span').textContent = active ? 'Stop' : 'Play preview'
   play.querySelector('path').setAttribute('d', active ? 'M5 5H19V19H5Z' : 'M6 3 21 12 6 21Z')
-  $('#status').textContent = active ? 'Now playing' : 'Studio preview'
+  const what = stations[index].audio ? 'show' : 'sample tune'
+  $('#status').textContent = active ? 'Playing the ' + what : what[0].toUpperCase() + what.slice(1)
 }
 function stop(finished = false) {
   clearInterval(interval)
+  file.pause()
   if (ctx)
     voices.forEach((node) => {
       try {
@@ -716,11 +788,16 @@ function stop(finished = false) {
   setUI(false)
   progress(finished ? 20 : 0)
 }
-function progress(t) {
-  $('#progress').value = t
-  $('#elapsed').textContent = '0:' + String(Math.floor(t)).padStart(2, '0') + ' / 0:20'
+const clock = (t) => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0')
+// A live stream has no end, so it only counts up
+function progress(t, length = 20) {
+  const ends = Number.isFinite(length)
+  $('#progress').max = ends ? length : 1
+  $('#progress').value = ends ? t : 0
+  $('#elapsed').textContent = clock(t) + (ends ? ' / ' + clock(length) : '')
 }
 function volume() {
+  file.volume = $('#volume').value / 100
   if (gain)
     gain.gain.setTargetAtTime(Math.pow($('#volume').value / 100, 1.65) * 0.42, ctx.currentTime, 0.015)
 }
@@ -740,6 +817,18 @@ function tone(midi, start, duration, level, wave) {
 }
 async function begin() {
   try {
+    if (stations[index].audio) {
+      stop()
+      file.src = stations[index].audio
+      volume()
+      await file.play()
+      setUI(true)
+      interval = setInterval(() => {
+        if (file.ended) stop()
+        else progress(file.currentTime, file.duration || Infinity)
+      }, 250)
+      return
+    }
     if (!ctx) {
       ctx = new AudioContext()
       gain = ctx.createGain()
@@ -748,7 +837,7 @@ async function begin() {
     }
     await ctx.resume()
     stop()
-    const [, , , , root, notes, step, wave] = stations[index]
+    const [root, notes, step, wave] = tunes[index % tunes.length]
     started = ctx.currentTime + 0.04
     for (let i = 0; i * step < 19.8; i++) {
       const t = started + i * step,
@@ -777,9 +866,9 @@ async function begin() {
 function select(next) {
   const changed = index !== next
   index = next
-  const [freq, show, host, genre] = stations[index]
+  const { freq, show, host } = stations[index]
   $('#show').textContent = show
-  $('#host').textContent = genre + ' with ' + host
+  $('#host').textContent = host
   $('#reading').innerHTML = freq.toFixed(1) + '<small>MHz</small>'
   tune.value = freq
   tune.setAttribute('aria-valuetext', freq + ' megahertz, ' + show)
@@ -787,7 +876,7 @@ function select(next) {
   if (changed) playing ? begin() : stop()
 }
 const find = (f) =>
-  stations.reduce((best, s, i) => (Math.abs(f - s[0]) < Math.abs(f - stations[best][0]) ? i : best), 0)
+  stations.reduce((best, s, i) => (Math.abs(f - s.freq) < Math.abs(f - stations[best].freq) ? i : best), 0)
 tune.oninput = () => {
   $('#needle').style.left = pos(+tune.value)
   $('#reading').innerHTML = (+tune.value).toFixed(1) + '<small>MHz</small>'
@@ -810,6 +899,25 @@ document.addEventListener('visibilitychange', () => {
 })
 window.addEventListener('pagehide', () => stop())
 select(index)
+// Type any words over the headline: they wrap, and get smaller only when they need more room.
+// lines is how many lines of the full size it may take up
+function fitHeadline(h, lines, width = () => h.parentElement.clientWidth) {
+  const words = document.createRange()
+  const fit = () => {
+    h.style.fontSize = ''
+    const style = getComputedStyle(h),
+      tall = parseFloat(style.lineHeight) * lines + 2
+    for (let size = parseFloat(style.fontSize); size > 26; h.style.fontSize = (size *= 0.96) + 'px') {
+      words.selectNodeContents(h)
+      if (words.getBoundingClientRect().width <= width() + 2 && h.offsetHeight <= tall) break
+    }
+  }
+  document.fonts.ready.then(fit)
+  addEventListener('resize', fit)
+  fit()
+  return fit
+}
+fitHeadline($('h1'), innerWidth > 620 ? 1 : 2, () => innerWidth * (innerWidth > 620 ? 0.64 : 0.88))
 </script>
 </body>
 </html>

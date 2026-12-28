@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Plain Letter hero for The Reading Van</title>
-<meta name="description" content="The letter is printed on the spines of three huge books, and every gift drops another book on top.">
+<meta name="description" content="Your headline is printed on the spines of three huge books, and every gift drops another book on top.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caprasimo&amp;family=Literata:opsz,wght@7..72,500;7..72,700&amp;display=swap" rel="stylesheet">
@@ -45,8 +45,11 @@ body { background: var(--rvn-bg); color: var(--rvn-ink); font-family: var(--rvn-
 .rvn-line b { margin-left: 8px; font-weight: 700; white-space: nowrap; }
 .rvn-stage { container-type: inline-size; position: relative; flex: 1; min-height: 0; perspective: 2200px; perspective-origin: 50% -30%; }
 .rvn-pile { --T: min(14.6svh, 10.6cqi); --t: min(4.4svh, 40px); --deep: min(34cqi, 380px); position: absolute; left: 50%; bottom: 0; width: 0; height: 0; transform-style: preserve-3d; transform-origin: 0 0; transform: translateZ(calc(var(--deep) / -2)) rotateZ(var(--tilt, 0deg)); }
-.rvn-title { transform-style: preserve-3d; }
-.rvn-title { position: absolute; left: 0; bottom: 0; font: inherit; }
+.rvn[data-js] .rvn-title { position: absolute; left: 0; bottom: 0; font: inherit; transform-style: preserve-3d; }
+.rvn:not([data-js]) .rvn-stage { flex: none; padding: 88px 40px 0; }
+.rvn:not([data-js]) .rvn-pile { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; position: static; width: auto; height: auto; transform: none; }
+.rvn:not([data-js]) .rvn-title { order: 1; width: 100%; padding: 12px 24px; background: var(--rvn-red); color: var(--rvn-cream); font: 400 clamp(2.5rem, 8cqi, 6rem)/1.1 var(--rvn-big); text-align: center; }
+.rvn:not([data-js]) .rvn-small { padding: 8px 16px; border: 0; background: var(--rvn-navy); color: var(--rvn-cream); font: 700 1.125rem/1.3 var(--rvn-font); }
 .rvn-book { --c: var(--rvn-red); --f: var(--rvn-gold); position: absolute; left: calc(var(--w) / -2); bottom: 0; display: block; width: var(--w); height: var(--h); margin: 0; padding: 0; border: 0; background: none; color: var(--f); transform-style: preserve-3d; transform: translate3d(var(--x), calc(var(--up) * -1), 0) rotateY(var(--a)); }
 .rvn-book > * { position: absolute; display: block; }
 .rvn-back { inset: 0; display: flex !important; align-items: center; justify-content: center; border-radius: 5px; background-color: var(--c); background-image: linear-gradient(oklch(from var(--rvn-light) l c h / 0.20), transparent 32%, transparent 60%, oklch(from var(--rvn-dark) l c h / 0.36)), repeating-linear-gradient(90deg, oklch(from var(--rvn-dark) l c h / 0.05) 0 1px, transparent 1px 3px); transform: translateZ(calc(var(--deep) / 2)); }
@@ -58,11 +61,11 @@ body { background: var(--rvn-bg); color: var(--rvn-ink); font-family: var(--rvn-
 .rvn-side.is-r { left: calc(100% - var(--deep) / 2); transform: rotateY(90deg); }
 .rvn-side.is-l { left: calc(var(--deep) / -2); transform: rotateY(-90deg); }
 .rvn-title .rvn-book { --h: var(--T); }
-.rvn-title .rvn-back { font: 400 calc(var(--T) * 0.83)/1 var(--rvn-big); letter-spacing: -0.03em; white-space: nowrap; }
-.rvn-title .rvn-book:nth-child(1) { --c: var(--rvn-red); --f: var(--rvn-cream); --w: min(75cqi, calc(var(--T) * 7.7)); --up: calc(var(--T) * 2); --x: 1.6cqi; --a: -4deg; }
-.rvn-title .rvn-book:nth-child(2) { --c: var(--rvn-ochre); --f: var(--rvn-navy); --w: min(80cqi, calc(var(--T) * 8.2)); --up: var(--T); --x: -1.8cqi; --a: 5deg; }
-.rvn-title .rvn-book:nth-child(3) { --c: var(--rvn-navy); --f: var(--rvn-cream); --w: min(84cqi, calc(var(--T) * 8.6)); --up: 0px; --x: 0.6cqi; --a: -2deg; }
-.rvn-small { --h: var(--t); --w: min(36cqi, calc(var(--T) * 3.5)); --deep: min(24cqi, 250px); --side: min(18.2cqi, calc(var(--T) * 1.82)); --x: calc(var(--side) * var(--s) + var(--jog)); --up: calc(var(--T) * 3 + var(--t) * var(--n)); --slide: 0; cursor: pointer; transform: translate3d(calc(var(--x) + var(--push, 0px)), calc(var(--up) * -1 - var(--fall, 0px)), calc(var(--slide) * 1px)) rotateY(var(--a)); }
+.rvn-title .rvn-back { font: 400 calc(var(--T) * 0.83 * var(--fit, 1))/1 var(--rvn-big); letter-spacing: -0.03em; white-space: nowrap; }
+.rvn-title .rvn-book[data-at="1"] { --c: var(--rvn-red); --f: var(--rvn-cream); --w: min(75cqi, calc(var(--T) * 7.7)); --up: calc(var(--T) * var(--from)); --x: 1.6cqi; --a: -4deg; }
+.rvn-title .rvn-book[data-at="2"] { --c: var(--rvn-ochre); --f: var(--rvn-navy); --w: min(80cqi, calc(var(--T) * 8.2)); --up: calc(var(--T) * var(--from)); --x: -1.8cqi; --a: 5deg; }
+.rvn-title .rvn-book[data-at="3"] { --c: var(--rvn-navy); --f: var(--rvn-cream); --w: min(84cqi, calc(var(--T) * 8.6)); --up: 0px; --x: 0.6cqi; --a: -2deg; }
+.rvn-small { --h: var(--t); --w: min(36cqi, calc(var(--T) * 3.5)); --deep: min(24cqi, 250px); --side: min(18.2cqi, calc(var(--T) * 1.82)); --x: calc(var(--side) * var(--s) + var(--jog)); --up: calc(var(--T) * var(--big, 3) + var(--t) * var(--n)); --slide: 0; cursor: pointer; transform: translate3d(calc(var(--x) + var(--push, 0px)), calc(var(--up) * -1 - var(--fall, 0px)), calc(var(--slide) * 1px)) rotateY(var(--a)); }
 .rvn-small .rvn-back { justify-content: space-between; gap: 12px; padding-inline: 7%; border-radius: 3px; font: 700 min(1.125rem, calc(var(--t) * 0.52))/1 var(--rvn-font); white-space: nowrap; }
 .rvn-small .rvn-back::before, .rvn-small .rvn-back::after { border-inline-width: 2px; }
 .rvn-small small { font-size: 0.8em; font-weight: 500; }
@@ -81,10 +84,10 @@ body { background: var(--rvn-bg); color: var(--rvn-ink); font-family: var(--rvn-
   .rvn-line { min-height: 5.6em; margin-top: 4px; font-size: 1.0625rem; }
   .rvn { min-height: 760px; }
   .rvn-pile { --T: 13.4cqi; --t: 46px; --deep: 44cqi; }
-  .rvn-title .rvn-back { font-size: calc(var(--T) * 0.8); }
-  .rvn-title .rvn-book:nth-child(1) { --w: 92cqi; }
-  .rvn-title .rvn-book:nth-child(2) { --w: 91cqi; --x: -1cqi; }
-  .rvn-title .rvn-book:nth-child(3) { --w: 94cqi; }
+  .rvn-title .rvn-back { font-size: calc(var(--T) * 0.8 * var(--fit, 1)); }
+  .rvn-title .rvn-book[data-at="1"] { --w: 92cqi; }
+  .rvn-title .rvn-book[data-at="2"] { --w: 91cqi; --x: -1cqi; }
+  .rvn-title .rvn-book[data-at="3"] { --w: 94cqi; }
   .rvn-small { --w: 45cqi; --deep: 30cqi; --side: 23cqi; }
   .rvn-small small { display: none; }
   .rvn-small .rvn-back { justify-content: center; padding-inline: 4%; font-size: min(0.875rem, 3.5cqi); letter-spacing: -0.02em; }
@@ -97,11 +100,23 @@ body { background: var(--rvn-bg); color: var(--rvn-ink); font-family: var(--rvn-
   <section class="rvn" aria-labelledby="rvn-title">
     <p class="rvn-brand">The Reading Van</p>
     <div class="rvn-stage"><div class="rvn-pile">
-      <h1 class="rvn-title" id="rvn-title" aria-label="Dear neighbour, the van needs more books."><span class="rvn-book"><span class="rvn-back">Dear neighbour,</span><span class="rvn-lid"></span><span class="rvn-side is-l"></span><span class="rvn-side is-r"></span></span><span class="rvn-book"><span class="rvn-back">the van needs</span><span class="rvn-lid"></span><span class="rvn-side is-l"></span><span class="rvn-side is-r"></span></span><span class="rvn-book"><span class="rvn-back">more books.</span><span class="rvn-lid"></span><span class="rvn-side is-l"></span><span class="rvn-side is-r"></span></span></h1>
+      <!-- Type any words. They are printed on three books by the script. -->
+      <h1 class="rvn-title" id="rvn-title">Dear neighbour, the van needs more books.</h1>
+      <!-- The small books: title, maker, and the line that shows when it is pressed. The first ones drop first. -->
+      <button class="rvn-small" type="button" data-line="Call me Ishmael." data-cloth="cream navy">Moby-Dick <small>Melville</small></button>
+      <button class="rvn-small" type="button" data-line="All children, except one, grow up." data-cloth="green gold">Peter Pan <small>Barrie</small></button>
+      <button class="rvn-small" type="button" data-line="Christmas won’t be Christmas without any presents." data-cloth="navy gold">Little Women <small>Alcott</small></button>
+      <button class="rvn-small" type="button" data-line="There was no possibility of taking a walk that day." data-cloth="red cream">Jane Eyre <small>Brontë</small></button>
+      <button class="rvn-small" type="button" data-line="Happy families are all alike; every unhappy family is unhappy in its own way." data-cloth="ochre navy">Anna Karenina <small>Tolstoy</small></button>
+      <button class="rvn-small" type="button" data-line="It was the best of times, it was the worst of times." data-cloth="cream green">A Tale of Two Cities <small>Dickens</small></button>
+      <button class="rvn-small" type="button" data-line="Dorothy lived in the midst of the great Kansas prairies." data-cloth="red cream">Wizard of Oz <small>Baum</small></button>
+      <button class="rvn-small" type="button" data-line="The Mole had been working very hard all the morning, spring-cleaning his little home." data-cloth="green cream">Wind in the Willows <small>Grahame</small></button>
+      <button class="rvn-small" type="button" data-line="Alice was beginning to get very tired of sitting by her sister on the bank." data-cloth="ochre navy">Alice in Wonderland <small>Carroll</small></button>
+      <button class="rvn-small" type="button" data-line="It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want of a wife." data-cloth="navy cream">Pride and Prejudice <small>Austen</small></button>
     </div></div>
     <div class="rvn-table">
       <p class="rvn-sum" data-sum>4 more books</p>
-      <input type="range" min="1" max="10" value="4" aria-label="Books to give" aria-valuetext="4 books, $20">
+      <input type="range" min="1" max="10" value="4" aria-label="Books to give" aria-valuetext="4 books, $20" data-each="5" data-unit="book books">
       <button class="rvn-go" type="button" data-primary>Give 4 books, $20</button>
       <p class="rvn-line" role="status">We stop in nine villages that have no library. Press a book to read its first line. (A sample charity.)</p>
     </div>
@@ -114,32 +129,39 @@ body { background: var(--rvn-bg); color: var(--rvn-ink); font-family: var(--rvn-
   root.dataset.js = '';
 
   const pile = $('.rvn-pile'), stage = $('.rvn-stage'), slider = $('input'), line = $('.rvn-line'), go = $('.rvn-go'), still = matchMedia('(prefers-reduced-motion: reduce)'), hello = line.textContent;
-  const BOOKS = [
-    ['Moby-Dick', 'Melville', 'Call me Ishmael.', 'cream', 'navy'],
-    ['Peter Pan', 'Barrie', 'All children, except one, grow up.', 'green', 'gold'],
-    ['Little Women', 'Alcott', 'Christmas won’t be Christmas without any presents.', 'navy', 'gold'],
-    ['Jane Eyre', 'Brontë', 'There was no possibility of taking a walk that day.', 'red', 'cream'],
-    ['Anna Karenina', 'Tolstoy', 'Happy families are all alike; every unhappy family is unhappy in its own way.', 'ochre', 'navy'],
-    ['A Tale of Two Cities', 'Dickens', 'It was the best of times, it was the worst of times.', 'cream', 'green'],
-    ['Wizard of Oz', 'Baum', 'Dorothy lived in the midst of the great Kansas prairies.', 'red', 'cream'],
-    ['Wind in the Willows', 'Grahame', 'The Mole had been working very hard all the morning, spring-cleaning his little home.', 'green', 'cream'],
-    ['Alice in Wonderland', 'Carroll', 'Alice was beginning to get very tired of sitting by her sister on the bank.', 'ochre', 'navy'],
-    ['Pride and Prejudice', 'Austen', 'It is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want of a wife.', 'navy', 'cream'],
-  ];
   const make = (tag, cls, text) => { const n = document.createElement(tag); n.className = cls; if (text) n.textContent = text; return n; };
-  const books = BOOKS.map(([title, by, first, c, f], i) => {
-    const b = make('button', 'rvn-book rvn-small'), back = make('span', 'rvn-back', title); b.type = 'button'; b.setAttribute('aria-label', `${title}, ${by}`); back.append(make('small', '', by)); b.append(back, make('span', 'rvn-lid'), make('span', 'rvn-side is-l'), make('span', 'rvn-side is-r'));
-    b.style.cssText = `--c:var(--rvn-${c});--f:var(--rvn-${f});--s:${i % 2 ? 1 : -1};--n:${i >> 1};--jog:${[2, -5, -8, 7, 9, -3, -4, 10, 5, -9][i]}px;--a:${[5, -6, -8, 4, 3, -9, 9, 6, -5, -3][i]}deg`;
-    b.addEventListener('click', () => pull(i, first, title, by)); pile.append(b); return { el: b, y: 0, vy: 0, on: i < 4, x: 0, vx: 0, z: 0, vz: 0, out: false, wait: 0, level: i >> 1, side: i % 2 };
+  const cover = (words) => [words, make('span', 'rvn-lid'), make('span', 'rvn-side is-l'), make('span', 'rvn-side is-r')];
+
+  // Print the headline on the big books: the most even three lines, or your own if you wrapped them in spans
+  const title = $('.rvn-title'), typed = title.textContent.trim().split(/\s+/), own = [...title.children].map((s) => s.textContent.trim()).filter(Boolean);
+  function letter() {
+    const pen = letter.pen ??= document.createElement('canvas').getContext('2d'); pen.font = '100px Caprasimo, "Cooper Black", Georgia, serif'; pen.letterSpacing = '-3px';
+    const long = (t) => pen.measureText(t).width / 100, split = (from, n) => {
+      if (n === 1) return [typed.slice(from).join(' ')]; let best = null, least = Infinity;
+      for (let i = from + 1; i <= typed.length - n + 1; i++) { const set = [typed.slice(from, i).join(' '), ...split(i, n - 1)], w = Math.max(...set.map(long)); if (w < least) { least = w; best = set; } } return best;
+    };
+    const lines = own.length > 1 ? own.slice(0, 3) : split(0, Math.min(3, typed.length)), n = lines.length;
+    title.setAttribute('aria-label', typed.join(' ')); pile.style.setProperty('--big', n); pile.style.setProperty('--fit', 1);
+    title.replaceChildren(...lines.flatMap((t, i) => { const b = make('span', 'rvn-book'); b.dataset.at = 3 - n + i + 1; b.style.setProperty('--from', n - 1 - i); b.append(...cover(make('span', 'rvn-back', t))); return i ? [' ', b] : [b]; }));
+    const px = parseFloat(getComputedStyle(title.querySelector('.rvn-back')).fontSize), room = Math.min(...[...title.children].map((b, i) => (b.offsetWidth * 0.88) / long(lines[i])));
+    pile.style.setProperty('--fit', Math.min(1, room / px).toFixed(3)); title.style.fontSize = `${Math.min(px, room)}px`;
+  }
+
+  const books = $$('.rvn-small').map((b, i) => {
+    const by = b.querySelector('small'), back = make('span', 'rvn-back'), [c, f] = b.dataset.cloth.split(' '), name = b.firstChild.textContent.trim();
+    b.setAttribute('aria-label', `${name}, ${by.textContent}`); b.classList.add('rvn-book'); back.append(name, by); b.replaceChildren(...cover(back));
+    b.style.cssText = `--c:var(--rvn-${c});--f:var(--rvn-${f});--s:${i % 2 ? 1 : -1};--n:${i >> 1};--jog:${[2, -5, -8, 7, 9, -3, -4, 10, 5, -9][i % 10]}px;--a:${[5, -6, -8, 4, 3, -9, 9, 6, -5, -3][i % 10]}deg`;
+    b.addEventListener('click', () => pull(i, b.dataset.line, name, by.textContent)); return { el: b, y: 0, vy: 0, on: i < Number(slider.value), x: 0, vx: 0, z: 0, vz: 0, out: false, wait: 0, level: i >> 1, side: i % 2 };
   });
-  let count = 4, tilt = 0, vt = 0, raf = 0, last = 0, open = -1, from = null;
-  const words = (n) => `${n} ${n === 1 ? 'book' : 'books'}`, TOP = () => stage.clientHeight + 120;
+  slider.max = books.length;
+  let count = Number(slider.value), tilt = 0, vt = 0, raf = 0, last = 0, open = -1, from = null;
+  const [one, many] = slider.dataset.unit.split(' '), each = Number(slider.dataset.each), words = (n) => `${n} ${n === 1 ? one : many}`, TOP = () => stage.clientHeight + 120;
   function put(b) { b.el.hidden = !b.on && b.y >= TOP(); b.el.style.setProperty('--fall', `${b.y.toFixed(1)}px`); b.el.style.setProperty('--push', `${b.x.toFixed(1)}px`); b.el.style.setProperty('--slide', b.z.toFixed(1)); }
   function pull(i, first, title, by) {
     if (open >= 0) books[open].out = false; if (open === i) { open = -1; line.textContent = hello; } else { open = i; books[i].out = true; line.replaceChildren(`“${first}”`, make('b', '', `${title}, ${by}`)); } wake();
   }
   function give(n) {
-    const old = count; count = n; const money = `$${n * 5}`; $('[data-sum]').textContent = `${n} more ${n === 1 ? 'book' : 'books'}`; go.textContent = `Give ${words(n)}, ${money}`; slider.setAttribute('aria-valuetext', `${words(n)}, ${money}`);
+    const old = count; count = n; const money = `$${n * each}`; $('[data-sum]').textContent = `${n} more ${n === 1 ? one : many}`; go.textContent = `Give ${words(n)}, ${money}`; slider.setAttribute('aria-valuetext', `${words(n)}, ${money}`);
     books.forEach((b, i) => { const on = i < n; if (on && !b.on) { b.on = true; b.wait = Math.max(0, i - old) * 0.09; b.y = Math.max(b.y, stage.clientHeight * 0.7); b.vy = 0; } else if (!on && b.on) { b.on = false; b.wait = Math.max(0, old - 1 - i) * 0.05; b.vy = 0; b.out = false; if (open === i) { open = -1; line.textContent = hello; } } }); wake();
   }
   function frame(now) {
@@ -157,6 +179,7 @@ body { background: var(--rvn-bg); color: var(--rvn-ink); font-family: var(--rvn-
   function wake() { if (still.matches) { for (const b of books) { b.wait = b.vy = b.vx = b.vz = b.x = 0; b.y = b.on ? 0 : TOP() + 1; b.z = b.out ? 150 : 0; put(b); } return; } if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }
   slider.addEventListener('input', () => give(Number(slider.value))); go.addEventListener('click', () => { line.textContent = `Thank you, neighbour. This is a demo, so your ${words(count)} stay here.`; });
   stage.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' && from && e.timeStamp - from.t < 90 && !still.matches) { const hit = e.target.closest?.('.rvn-book'); if (hit) { const d = Math.max(-30, Math.min(30, e.clientX - from.x)), b = books.find((o) => o.el === hit); if (b) b.vx += d * 5; else vt += d * 0.06; wake(); } } from = { x: e.clientX, t: e.timeStamp }; });
+  letter(); document.fonts.load('100px Caprasimo').then(letter); new ResizeObserver(letter).observe(stage);
   for (const b of books) { b.y = b.on ? 0 : TOP() + 1; put(b); }
   if (!still.matches) { books.forEach((b, i) => { if (b.on) { b.y = stage.clientHeight * 0.75; b.wait = 0.45 + i * 0.16; put(b); } }); document.fonts.ready.then(wake); }
 })();

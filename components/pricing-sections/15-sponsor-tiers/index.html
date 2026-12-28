@@ -20,7 +20,7 @@
   --sp-muted: oklch(79% 0.012 250);
   --sp-coral: oklch(73% 0.15 33);
   --sp-coral-ink: oklch(22% 0.035 30);
-  --sp-docs: oklch(86% 0.02 90);
+  --sp-pale: oklch(86% 0.02 90);
   --sp-page: oklch(20% 0.018 255);
   --sp-font: "Overpass", "Segoe UI", system-ui, sans-serif;
   --sp-mono: "Overpass Mono", ui-monospace, "Cascadia Mono", monospace;
@@ -38,7 +38,7 @@ body {
 }
 
 .sp {
-  padding: 64px 24px 96px;
+  padding: 48px 24px 64px;
   background: var(--sp-slate);
   color: var(--sp-text);
   font-family: var(--sp-font);
@@ -74,11 +74,9 @@ body {
 .sp-sample { margin-top: 8px; color: var(--sp-muted); font-size: 0.875rem; }
 
 .sp:not([data-js]) .sp-freq, .sp:not([data-js]) .sp-own { display: none; }
-.sp[data-js] .sp-static { display: none; }
-.sp-static { margin-top: 24px; font-weight: 600; }
 
 /* Frequency */
-.sp-freq { margin-top: 24px; }
+.sp-freq { margin-top: 20px; }
 .sp-freq legend { float: left; width: 100%; padding: 0; margin-bottom: 8px; font-size: 0.9375rem; font-weight: 600; }
 .sp-seg { clear: both; display: inline-flex; padding: 4px; border: 1px solid var(--sp-rail); border-radius: 999px; }
 .sp-seg label { position: relative; }
@@ -97,7 +95,7 @@ body {
 .sp-seg input:focus-visible + span { outline: 3px solid var(--sp-coral); outline-offset: 2px; }
 
 /* Ladder */
-.sp-ladder { position: relative; margin-top: 32px; padding: 8px 0 8px 72px; }
+.sp-ladder { position: relative; margin-top: 24px; padding: 8px 0 8px 72px; }
 .sp-ladder::before, .sp-ladder::after {
   content: "";
   position: absolute;
@@ -117,7 +115,7 @@ body {
   grid-template-columns: 7.5rem minmax(0, 1fr);
   gap: 4px 20px;
   align-items: baseline;
-  padding: 20px 20px 20px 16px;
+  padding: 12px 20px 12px 16px;
   border-radius: 12px;
   cursor: pointer;
 }
@@ -148,13 +146,13 @@ body {
 .sp:not([data-js]) .sp-rung input { display: none; }
 .sp:not([data-js]) .sp-rung { cursor: default; }
 .sp-rung:hover { background: var(--sp-panel); }
-.sp-rung.is-top { background: var(--sp-raise); box-shadow: inset 3px 0 0 var(--sp-coral); }
+.sp-rung.is-top { background: var(--sp-raise); }
 .sp-rung:has(input:focus-visible) { outline: 3px solid var(--sp-coral); outline-offset: 2px; }
 
 .sp-amt { grid-row: 1 / span 2; font-family: var(--sp-mono); font-size: 2rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
 .sp-amt small { display: block; margin-top: 4px; color: var(--sp-muted); font-size: 0.8125rem; font-weight: 500; }
 .sp-name { font-size: 1.125rem; font-weight: 800; }
-.sp-perk { color: var(--sp-muted); font-size: 0.9375rem; }
+.sp-perk { color: var(--sp-muted); font-size: 1rem; }
 .sp-rung.is-top .sp-name { color: var(--sp-coral); }
 
 /* Panel */
@@ -200,18 +198,14 @@ body {
 .sp-where-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; }
 .sp-where-head p { color: var(--sp-muted); font-size: 0.875rem; }
 .sp-bar { display: flex; gap: 4px; height: 16px; margin-top: 16px; }
-.sp-seg-time, .sp-seg-docs, .sp-seg-ci { border-radius: 4px; }
-.sp-seg-time { flex: 65; background: var(--sp-coral); }
-.sp-seg-docs { flex: 20; background: var(--sp-docs); }
-.sp-seg-ci { flex: 15; background: var(--sp-rail); }
+.sp-bar span { flex: 1; border-radius: 4px; background: var(--sp-rail); }
+.sp-bar span:nth-child(1), .sp-split div:nth-child(1) .sp-key { background: var(--sp-coral); }
+.sp-bar span:nth-child(2), .sp-split div:nth-child(2) .sp-key { background: var(--sp-pale); }
 .sp-split { margin-top: 16px; display: grid; gap: 8px; }
 .sp-split div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; }
-.sp-split dt { display: flex; align-items: center; gap: 12px; font-size: 0.9375rem; }
+.sp-split dt { display: flex; align-items: center; gap: 12px; font-size: 1rem; }
 .sp-split dd { font-family: var(--sp-mono); font-size: 1rem; font-weight: 700; font-variant-numeric: tabular-nums; }
-.sp-key { flex: none; width: 12px; height: 12px; border-radius: 2px; }
-.sp-key-time { background: var(--sp-coral); }
-.sp-key-docs { background: var(--sp-docs); }
-.sp-key-ci { background: var(--sp-rail); }
+.sp-key { flex: none; width: 12px; height: 12px; border-radius: 2px; background: var(--sp-rail); }
 
 .sp-sum { margin-top: 24px; font-size: 1rem; }
 .sp-cta {
@@ -272,10 +266,9 @@ body {
   <section class="sp" aria-labelledby="sp-title">
     <div class="sp-wrap">
       <div>
-        <h2 class="sp-title" id="sp-title">Keep Tessera drawing charts</h2>
-        <p class="sp-lede">Tessera is free and stays free. Sponsors pay for the hours, the test runs and the docs behind every release.</p>
-        <p class="sp-sample">Sample tiers in US dollars. Each rung includes the perks below it.</p>
-        <p class="sp-static">Showing the Supporter tier at $25 a month.</p>
+        <h2 class="sp-title" id="sp-title">Keep Tessera open to everyone</h2>
+        <p class="sp-lede">Tessera is a mosaic workshop with free classes, five evenings a week. Sponsors pay the teachers, buy the tiles and keep the lights on.</p>
+        <p class="sp-sample">Sample amounts in US dollars. Each step also includes everything below it.</p>
 
         <fieldset class="sp-freq">
           <legend>How often</legend>
@@ -285,31 +278,32 @@ body {
           </div>
         </fieldset>
 
+        <!-- Amounts, names and thanks are read from here, highest first. Any currency sign works. -->
         <fieldset class="sp-ladder">
-          <legend>Sponsorship tier</legend>
-          <label class="sp-rung" data-sp-tier="50000">
-            <input type="radio" name="sp-tier" value="50000">
-            <span class="sp-amt">$500<small data-sp-per>a month</small></span>
+          <legend>How much</legend>
+          <label class="sp-rung">
+            <input type="radio" name="sp-tier">
+            <span class="sp-amt"><span data-sp-tier>$500</span><small data-sp-per>a month</small></span>
             <span class="sp-name">Partner</span>
-            <span class="sp-perk">A monthly office-hours call</span>
+            <span class="sp-perk">A private evening for your team</span>
           </label>
-          <label class="sp-rung" data-sp-tier="10000">
-            <input type="radio" name="sp-tier" value="10000">
-            <span class="sp-amt">$100<small data-sp-per>a month</small></span>
+          <label class="sp-rung">
+            <input type="radio" name="sp-tier">
+            <span class="sp-amt"><span data-sp-tier>$100</span><small data-sp-per>a month</small></span>
             <span class="sp-name">Sustainer</span>
-            <span class="sp-perk">Priority triage on your issues</span>
+            <span class="sp-perk">Two seats at the summer dinner</span>
           </label>
-          <label class="sp-rung is-lit is-top" data-sp-tier="2500">
-            <input type="radio" name="sp-tier" value="2500" checked>
-            <span class="sp-amt">$25<small data-sp-per>a month</small></span>
+          <label class="sp-rung is-lit is-top">
+            <input type="radio" name="sp-tier" checked>
+            <span class="sp-amt"><span data-sp-tier>$25</span><small data-sp-per>a month</small></span>
             <span class="sp-name">Supporter</span>
-            <span class="sp-perk">Your name in the README</span>
+            <span class="sp-perk">Your name on our wall</span>
           </label>
-          <label class="sp-rung is-lit" data-sp-tier="500">
-            <input type="radio" name="sp-tier" value="500">
-            <span class="sp-amt">$5<small data-sp-per>a month</small></span>
-            <span class="sp-name">Backer</span>
-            <span class="sp-perk">A thank-you in the release notes</span>
+          <label class="sp-rung is-lit">
+            <input type="radio" name="sp-tier">
+            <span class="sp-amt"><span data-sp-tier>$5</span><small data-sp-per>a month</small></span>
+            <span class="sp-name">Friend</span>
+            <span class="sp-perk">A thank-you card from the class</span>
           </label>
         </fieldset>
       </div>
@@ -318,26 +312,25 @@ body {
         <div class="sp-own">
           <label for="sp-amount">Or give your own amount</label>
           <div class="sp-field">
-            <span aria-hidden="true">$</span>
+            <span aria-hidden="true" data-sp-sign>$</span>
             <input class="sp-input" id="sp-amount" type="text" inputmode="decimal" autocomplete="off" placeholder="40" aria-describedby="sp-hint sp-error">
           </div>
-          <p class="sp-hint" id="sp-hint">Minimum $1. Dollars and cents, like 12.50.</p>
+          <p class="sp-hint" id="sp-hint">From 1 up, like 40 or 12.50.</p>
           <p class="sp-error" id="sp-error"></p>
         </div>
 
         <div class="sp-where">
           <div class="sp-where-head"><h3>Where <span data-sp-amount>$25</span> goes</h3><p>Sample split</p></div>
-          <div class="sp-bar" aria-hidden="true">
-            <span class="sp-seg-time"></span><span class="sp-seg-docs"></span><span class="sp-seg-ci"></span>
-          </div>
+          <div class="sp-bar" aria-hidden="true"><span style="flex: 65"></span><span style="flex: 20"></span><span style="flex: 15"></span></div>
+          <!-- The bar and the amounts follow the percentages in these words. They should add up to 100. -->
           <dl class="sp-split">
-            <div><dt><span class="sp-key sp-key-time" aria-hidden="true"></span>Maintainer time, 65%</dt><dd data-sp-part="0">$16.25</dd></div>
-            <div><dt><span class="sp-key sp-key-docs" aria-hidden="true"></span>Docs and examples, 20%</dt><dd data-sp-part="1">$5.00</dd></div>
-            <div><dt><span class="sp-key sp-key-ci" aria-hidden="true"></span>Test runs (CI), 15%</dt><dd data-sp-part="2">$3.75</dd></div>
+            <div><dt><span class="sp-key" aria-hidden="true"></span>Teachers, 65%</dt><dd data-sp-part>$16.25</dd></div>
+            <div><dt><span class="sp-key" aria-hidden="true"></span>Tiles and tools, 20%</dt><dd data-sp-part>$5.00</dd></div>
+            <div><dt><span class="sp-key" aria-hidden="true"></span>Rent and light, 15%</dt><dd data-sp-part>$3.75</dd></div>
           </dl>
         </div>
 
-        <p class="sp-sum" data-sp-sum>$25 a month comes to $300 a year, with Supporter perks.</p>
+        <p class="sp-sum" data-sp-sum>That is $300 a year. Your thank-you: your name on our wall.</p>
         <a class="sp-cta" href="#sponsor" data-sp-cta>Sponsor $25 a month</a>
         <p class="sp-sr" role="status" aria-live="polite" data-sp-live></p>
       </div>
@@ -350,22 +343,21 @@ body {
   const root = document.querySelector('.sp');
   if (!root) return;
 
-  // calc:start
-  // Sample tiers, highest first, in cents.
-  const TIERS = [
-    { name: 'Partner', cents: 50000 },
-    { name: 'Sustainer', cents: 10000 },
-    { name: 'Supporter', cents: 2500 },
-    { name: 'Backer', cents: 500 },
-  ];
-  // Sample split, in percent. Shares add to 100.
-  const SPLIT = [65, 20, 15];
+  // Everything is read from the page, in cents, so there is nothing to change down here.
+  const rungs = [...root.querySelectorAll('.sp-rung')].map((el) => {
+    const amount = el.querySelector('[data-sp-tier]').textContent.trim();
+    return { el, amount, radio: el.querySelector('input'), cents: Math.round(Number(amount.replace(/[^\d.]/g, '')) * 100), perk: el.querySelector('.sp-perk').textContent.trim() };
+  });
+  const [, before, after] = rungs[0].amount.match(/^([^\d]*)[\d.,]+(.*)$/);
+  const labels = [...root.querySelectorAll('.sp-split dt')].map((dt) => dt.textContent.trim());
+  const SPLIT = labels.map((t) => Number((t.match(/([\d.]+)\s*%/) || [0, 0])[1]));
+  const WHOLE = SPLIT.reduce((a, b) => a + b, 0) || 1;
   const MIN_CENTS = 100;
   const MAX_CENTS = 10000000;
-  const tierFor = (cents) => TIERS.find((t) => cents >= t.cents) || null;
+  const tierFor = (cents) => rungs.find((t) => cents >= t.cents) || null;
   // Largest-remainder rounding so the parts always add up to the whole, to the cent.
   const splitCents = (cents) => {
-    const exact = SPLIT.map((s) => (cents * s) / 100);
+    const exact = SPLIT.map((s) => (cents * s) / WHOLE);
     const parts = exact.map(Math.floor);
     let left = cents - parts.reduce((a, b) => a + b, 0);
     const order = exact.map((v, i) => [v - Math.floor(v), i]).sort((a, b) => b[0] - a[0] || a[1] - b[1]);
@@ -373,28 +365,21 @@ body {
     return parts;
   };
   const parseAmount = (raw) => {
-    const s = String(raw).replace(/[$,\s]/g, '');
+    const s = String(raw).replace(/[^\d.a-z-]/gi, '');
     if (s === '') return { empty: true };
     if (!/^\d+(\.\d{1,2})?$/.test(s)) return { error: 'Use numbers only, like 12 or 12.50.' };
     const cents = Math.round(Number(s) * 100);
-    if (cents < MIN_CENTS) return { error: 'The minimum is $1.' };
-    if (cents > MAX_CENTS) return { error: 'For more than $100,000, please write to us.' };
+    if (cents < MIN_CENTS) return { error: 'The smallest gift is ' + fmt(MIN_CENTS) + '.' };
+    if (cents > MAX_CENTS) return { error: 'That is very kind. For so large a gift, please write to us.' };
     return { cents };
   };
-  // calc:end
 
   root.setAttribute('data-js', '');
 
-  const fmt = (cents, cents2) => new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-    minimumFractionDigits: cents2 || cents % 100 ? 2 : 0,
-    maximumFractionDigits: 2,
-  }).format(cents / 100);
-
-  const rungs = Array.from(root.querySelectorAll('[data-sp-tier]'));
-  const tierRadios = root.querySelectorAll('input[name="sp-tier"]');
+  const fmt = (cents, always) => before + (cents / 100).toLocaleString('en-US', { minimumFractionDigits: always || cents % 100 ? 2 : 0, maximumFractionDigits: 2 }) + after;
   const freqRadios = root.querySelectorAll('input[name="sp-freq"]');
+  root.querySelector('[data-sp-sign]').textContent = (before + after).trim();
+  root.querySelectorAll('.sp-bar span').forEach((s, i) => { s.style.flex = SPLIT[i]; });
   const input = root.querySelector('.sp-input');
   const error = root.querySelector('.sp-error');
   const amountLabel = root.querySelector('[data-sp-amount]');
@@ -404,7 +389,7 @@ body {
   const live = root.querySelector('[data-sp-live]');
   const pers = root.querySelectorAll('[data-sp-per]');
 
-  let cents = 2500;
+  let cents = (rungs.find((r) => r.radio.checked) || rungs[0]).cents;
   let monthly = true;
   let liveTimer = 0;
 
@@ -419,16 +404,15 @@ body {
   const render = () => {
     const tier = cents ? tierFor(cents) : null;
     rungs.forEach((r) => {
-      const value = Number(r.dataset.spTier);
-      r.classList.toggle('is-lit', !!cents && cents >= value);
-      r.classList.toggle('is-top', !!tier && tier.cents === value);
+      r.el.classList.toggle('is-lit', !!cents && cents >= r.cents);
+      r.el.classList.toggle('is-top', r === tier);
     });
     pers.forEach((p) => { p.textContent = monthly ? 'a month' : 'once'; });
 
     if (!cents) {
       flash(amountLabel, 'your gift');
-      parts.forEach((p) => flash(p, '$0.00'));
-      sum.textContent = 'Pick a rung or enter an amount of $1 or more.';
+      parts.forEach((p) => flash(p, fmt(0, true)));
+      sum.textContent = 'Pick a step or type your own amount.';
       cta.removeAttribute('href');
       cta.textContent = 'Choose an amount first';
       return;
@@ -438,10 +422,8 @@ body {
     flash(amountLabel, fmt(cents));
     parts.forEach((p, i) => flash(p, fmt(split[i], true)));
 
-    const perks = tier ? tier.name + ' perks' : 'no perks under $5, all of it funds the work';
-    sum.textContent = monthly
-      ? fmt(cents) + ' a month comes to ' + fmt(cents * 12) + ' a year, with ' + perks + '.'
-      : 'A one-time ' + fmt(cents) + ' gift, with ' + (tier ? tier.name + ' perks for a month' : perks) + '.';
+    const thanks = tier ? 'Your thank-you: ' + tier.perk.charAt(0).toLowerCase() + tier.perk.slice(1) + '.' : 'Every bit of it goes to the work.';
+    sum.textContent = (monthly ? 'That is ' + fmt(cents * 12) + ' a year. ' : 'One payment, nothing after that. ') + thanks;
     cta.setAttribute('href', '#sponsor');
     cta.textContent = monthly ? 'Sponsor ' + fmt(cents) + ' a month' : 'Give ' + fmt(cents) + ' once';
   };
@@ -450,17 +432,13 @@ body {
     window.clearTimeout(liveTimer);
     liveTimer = window.setTimeout(() => {
       if (!cents) { live.textContent = 'No amount chosen.'; return; }
-      const split = splitCents(cents);
-      const tier = tierFor(cents);
-      live.textContent = (monthly ? fmt(cents) + ' a month' : fmt(cents) + ' once') + ', '
-        + (tier ? tier.name + ' perks' : 'no perks') + '. Maintainer time ' + fmt(split[0], true)
-        + ', docs ' + fmt(split[1], true) + ', test runs ' + fmt(split[2], true) + '.';
+      live.textContent = cta.textContent + '. ' + sum.textContent;
     }, 300);
   };
 
-  tierRadios.forEach((r) => r.addEventListener('change', () => {
-    if (!r.checked) return;
-    cents = Number(r.value);
+  rungs.forEach((r) => r.radio.addEventListener('change', () => {
+    if (!r.radio.checked) return;
+    cents = r.cents;
     input.value = '';
     input.removeAttribute('aria-invalid');
     error.textContent = '';
@@ -480,17 +458,17 @@ body {
     if (res.empty) {
       input.removeAttribute('aria-invalid');
       error.textContent = '';
-      const checked = root.querySelector('input[name="sp-tier"]:checked');
-      cents = checked ? Number(checked.value) : 0;
+      const chosen = rungs.find((r) => r.radio.checked);
+      cents = chosen ? chosen.cents : 0;
     } else if (res.error) {
       input.setAttribute('aria-invalid', 'true');
       error.textContent = res.error;
-      tierRadios.forEach((r) => { r.checked = false; });
+      rungs.forEach((r) => { r.radio.checked = false; });
       cents = 0;
     } else {
       input.removeAttribute('aria-invalid');
       error.textContent = '';
-      tierRadios.forEach((r) => { r.checked = false; });
+      rungs.forEach((r) => { r.radio.checked = false; });
       cents = res.cents;
     }
     render();

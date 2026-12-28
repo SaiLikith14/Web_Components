@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Postscript footer: Sealed Envelope</title>
-<meta name="description" content="A newsletter footer for a weekly letter about small shops: subscribe and the letter slides into a tomato-red envelope, the flap folds shut and a postmark stamps today's date.">
+<meta name="description" content="A newsletter footer: subscribe and the letter slides into a tomato-red envelope, the flap folds shut and a postmark stamps today's date.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..800&display=swap" rel="stylesheet">
@@ -185,7 +185,7 @@ body {
   clip-path: polygon(0 100%, 50% 0, 100% 100%);
   transform-origin: 50% 100%;
   transform: rotateX(0deg);
-  transition: transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1) 320ms;
+  transition: transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1) 320ms, visibility 0s 320ms;
 }
 .se__letter {
   left: 7%;
@@ -229,7 +229,8 @@ body {
   clip-path: polygon(0 0, 100% 0, 50% 100%);
   transform-origin: 50% 0;
   transform: rotateX(89deg);
-  transition: transform 200ms cubic-bezier(0.6, 0, 0.9, 0.4) 120ms;
+  visibility: hidden; /* edge on: nothing of it may show before the letter is sealed */
+  transition: transform 200ms cubic-bezier(0.6, 0, 0.9, 0.4) 120ms, visibility 0s 320ms;
 }
 .se__addr {
   left: 7%;
@@ -301,11 +302,13 @@ body {
 }
 .se.is-sealed .se__flap-open {
   transform: rotateX(-89deg);
-  transition: transform 200ms cubic-bezier(0.6, 0, 0.9, 0.4) 560ms;
+  visibility: hidden;
+  transition: transform 200ms cubic-bezier(0.6, 0, 0.9, 0.4) 560ms, visibility 0s 760ms;
 }
 .se.is-sealed .se__flap-shut {
   transform: rotateX(0deg);
-  transition: transform 280ms cubic-bezier(0.2, 0.8, 0.2, 1) 760ms;
+  visibility: visible;
+  transition: transform 280ms cubic-bezier(0.2, 0.8, 0.2, 1) 760ms, visibility 0s 760ms;
 }
 .se[data-js].is-sealed .se__postmark {
   opacity: 1;
@@ -315,8 +318,8 @@ body {
 
 /* Bottom row */
 .se__base {
-  margin-top: 48px;
-  padding-top: 16px;
+  margin-top: 40px;
+  padding-top: 8px;
   border-top: 2px solid var(--se-ink);
   display: flex;
   flex-wrap: wrap;
@@ -345,9 +348,12 @@ body {
   font-size: 0.9375rem;
   font-weight: 600;
   text-decoration: none;
-  white-space: nowrap;
   border-radius: 4px;
 }
+.se__contact { font-style: normal; font-size: 0.9375rem; color: var(--se-ink-soft); }
+.se__contact span { display: inline-block; }
+.se__contact .se__link { margin-right: 20px; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.se__link:active { color: var(--se-ink-soft); }
 .se__link:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .se__copy {
   margin: 0;
@@ -362,7 +368,7 @@ body {
 }
 
 @media (min-width: 960px) {
-  .se { padding: 80px 48px 32px; }
+  .se { padding: 48px 48px 24px; }
   .se__main {
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
     gap: 64px;
@@ -463,6 +469,7 @@ body {
           </ul>
         </nav>
       </div>
+      <address class="se__contact"><a class="se__link" href="mailto:hello@postscript.example">hello@postscript.example</a> <span>27 Market Row, York YO1 8SW</span></address>
       <p class="se__copy">&copy; 2026 Postscript</p>
     </div>
   </div>

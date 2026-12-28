@@ -1,12 +1,12 @@
 # Two Modes pricing section
 
-Build a split-identity pricing section for Inkwell, a writing app. One big two-position switch, Personal or Business, flips the whole section. Personal is warm yellow and ink, with one plan, a giant price and a ruled sheet of what you get. Business is deep navy and paper white, with Team and Company plans and their admin features. The heading changes between "Write for yourself" and "Write as a team". One product, two personalities, with the switch as the hinge.
+Build a split-identity pricing section for Inkwell, a writing app. One big two-position switch, Personal or Business, flips the whole section. Personal is warm yellow and ink, with a giant monthly price, a clear yearly price beside it, each with its own button, and a ruled sheet of what you get. Business is deep navy and paper white, with Team and Company plans. The heading changes between "Write for yourself" and "Write as a team". One product, two personalities, with the switch as the hinge. Coworking, phone plans, insurance and cleaning can use the same two sides.
 
 ## Composition
 
-- Root: `<section class="tm" data-mode="personal" data-pick="personal" aria-labelledby="tm-title">` inside `<main>`, content capped at 1200px. Two absolutely positioned colour layers (`.tm-bg`) sit behind the content.
+- Root: `<section class="tm" data-mode="personal" data-pick="personal" aria-labelledby="tm-title">` inside `<main>`, content capped at 1200px. Two absolutely positioned colour layers (`.tm-bg`) sit behind the content, and the section fills the screen height.
 - Top row (flex, wraps): the h2 grows (`flex: 1 1 0`, at least 12ch) and the switch pill (up to 400px) sits right. Both headings break to two lines at desktop, so the row height holds when the text changes.
-- Personal, 900px and up: two columns. Left: plan name, pitch, a 96 to 176px price, the yearly line, the action. Right: a ruled paper sheet (40px rules, a margin line) rotated -2deg, listing four features; it straightens on hover.
+- Personal, 900px and up: two columns. Left: plan name, pitch, then two ways to pay side by side: a 96 to 160px monthly price with a solid "Start monthly" button, and a 60 to 84px yearly price with its saving and an outlined "Start yearly" button; under them "Both start with 14 free days." Right: a ruled paper sheet (40px rules, a margin line) rotated -2deg, listing four features; it straightens on hover.
 - Business, 900px and up: `minmax(0, 1fr) minmax(0, 1.2fr)`. Team is an outlined block with a 2px paper border; Company is a filled paper-white block with navy text. Each holds name, audience, price per writer, the computed minimum, one action and features.
 - Under 900px both panels stack; under 600px the pill fills the width.
 
@@ -21,7 +21,7 @@ Build a split-identity pricing section for Inkwell, a writing app. One big two-p
 
 - The switch is a native radio group in a fieldset, so arrow keys flip it. The thumb slides under the choice (320ms, slight overshoot). It clips a second copy of the labels in the background colour and counter-slides it, so the chosen label reads even mid-slide.
 - On change: heading and panel fade and slide out (180ms, 24px), the mode flips, the yellow and navy layers crossfade (opacity, 420ms), and the new content slides in from 32px the other way.
-- Figures come from `PLANS`: Personal $6 a month or $60 a year, saving $12 (6 x 12 - 60). Team $10 per writer, minimum 3, from $30 a month. Company $18 per writer, minimum 10, from $180 a month.
+- Prices are read from the page. The script works out the yearly saving (6 x 12 - 60 = $12) and the "From" prices (the price for a writer times the number in its own sentence: $10 x 3, $18 x 10).
 
 ## Accessibility and fallbacks
 
@@ -33,7 +33,9 @@ Build a split-identity pricing section for Inkwell, a writing app. One big two-p
 
 ## Content
 
-Headings, pitches, features, plan names and prices are placeholders. "Sample prices in US dollars." shows in both modes. Recommendations give reasons ("Recommended once you need single sign-on or more than 50 writers").
+Headings, pitches, features, plan names and prices are placeholders. "Sample prices in US dollars." shows in both modes. Company says when to pick it ("Pick this for more than 50 writers, or one login for everyone").
+
+To make it yours: type over both headings (the big one and "Write as a team", which replaces it), the switch labels, names, prices (any currency sign works) and lists. There is no photo.
 
 ## Dependencies
 
@@ -41,14 +43,13 @@ Google Fonts: Epilogue (400 to 900). No libraries.
 
 ## Integrating into an existing codebase
 
-- Keep `PLANS` and its helpers (between `// <calc>` and `// </calc>`) beside your billing config so the computed lines stay true.
 - React or Next.js: keep `mode` in state, render both panels with the inactive one `hidden`, and drive a small `idle`, `out`, `in` phase machine that only animates opacity and transform. Mirror the mode in the URL (`?for=business`) if campaigns link to it.
 - Vue: a `ref` and `<Transition mode="out-in">` with opacity and transform classes.
 - Plain HTML: paste as is. Map `--tm-*` onto your tokens and keep every selector under `.tm`.
 
 ## Acceptance checks
 
-- [ ] Personal shows $6 a month and "Or $60 for a whole year, which saves $12."
+- [ ] Personal shows "$6 a month" and "$60 a year, saves $12", each with its own button.
 - [ ] Business shows Team from $30 and Company from $180 a month.
 - [ ] Arrow keys flip the switch; the heading changes; one announcement follows.
 - [ ] Yellow crossfades to navy; text colour never animates.

@@ -46,12 +46,12 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .bar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 28px; height: var(--bar); padding-inline: var(--side); background: var(--paper); }
 .wordmark { flex: none; padding-block: 8px; color: var(--ink); font-size: 1.375rem; font-weight: 700; letter-spacing: -0.045em; text-decoration: none; }
 .menu { display: flex; flex: 1; gap: 4px; min-width: 0; margin-inline: -12px; overflow-x: auto; scrollbar-width: none; }
-.menu a { display: flex; flex: none; align-items: center; height: 44px; padding-inline: 12px; border-radius: 22px; color: var(--ink-2); text-decoration: none; }
+.menu a { display: flex; flex: none; align-items: center; height: 44px; padding-inline: 11px; border-radius: 22px; color: var(--ink-2); text-decoration: none; }
 .menu a:hover { color: var(--ink); }
 .menu a[aria-current] { color: var(--ink); font-weight: 600; }
 .menu a:focus-visible, .tile-link:focus-visible { outline-offset: -3px; }
 .find { flex: none; }
-.find input { width: 200px; height: 44px; padding-inline: 16px; border: 1px solid var(--line); border-radius: 22px; background: var(--paper-2); }
+.find input { width: 176px; height: 44px; padding-inline: 16px; border: 1px solid var(--line); border-radius: 22px; background: var(--paper-2); }
 .find input::placeholder { color: var(--ink-3); opacity: 1; }
 .find input:hover { border-color: var(--ink-3); }
 
@@ -86,6 +86,7 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .row-head h2 { font-size: 1.5rem; }
 .row-head a { padding-block: 12px; color: var(--ink-3); text-decoration: none; white-space: nowrap; }
 .row-head a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+.row-head p { color: var(--ink-3); }
 .row-view { position: relative; }
 .track { display: flex; gap: 12px; padding: 16px var(--side); overflow-x: auto; overscroll-behavior-x: contain; list-style: none; scroll-snap-type: x proximity; scroll-padding-inline: var(--side); scrollbar-width: none; }
 .track::-webkit-scrollbar { display: none; }
@@ -98,6 +99,15 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .arrow.back { left: 0; border-radius: 0 var(--radius) var(--radius) 0; }
 .arrow.on { right: 0; border-radius: var(--radius) 0 0 var(--radius); }
 
+/* What is your website for? */
+.chooser { padding: 40px var(--side) 0; }
+.chooser h2 { font-size: 1.5rem; }
+.trades { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; list-style: none; }
+.trades a { display: flex; align-items: center; min-height: 44px; padding-inline: 16px; border-radius: 22px; background: var(--paper-2); color: var(--ink); text-decoration: none; white-space: nowrap; }
+.trades a:hover { background: var(--paper-3); }
+.trades a:active { translate: 0 1px; }
+.trades a[aria-current] { background: var(--solid); color: var(--solid-ink); }
+
 /* One screen in a row */
 .tile { position: relative; min-width: 0; }
 .tile-link { display: block; border-radius: var(--radius); color: var(--ink); text-decoration: none; }
@@ -105,7 +115,7 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .tile-pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
 .tile-name, .tile-kind { position: relative; z-index: 1; }
 .tile-name { display: block; padding: 8px 48px 0 0; font-weight: 500; line-height: 1.4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.tile-kind { display: block; color: var(--ink-3); font-size: 0.875rem; }
+.tile-kind { display: block; padding-right: 48px; color: var(--ink-3); font-size: 0.875rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tile-copy { position: absolute; right: -4px; top: calc(100% - 38px); display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 22px; background: transparent; color: var(--ink-3); cursor: pointer; }
 .tile.has-kind .tile-copy { top: calc(100% - 52px); }
 .tile-copy svg { width: 18px; height: 18px; }
@@ -139,6 +149,7 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .about { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 64px; padding: 28px var(--side) 0; }
 .titles h1 { font-size: clamp(2rem, 1.4rem + 2.2vw, 3.5rem); letter-spacing: -0.05em; }
 .summary { max-width: 42em; margin-top: 12px; font-size: 1.1875rem; line-height: 1.45; }
+.good { max-width: 42em; margin-top: 12px; font-weight: 600; }
 .facts { max-width: 52em; margin-top: 8px; color: var(--ink-3); }
 .actions { display: grid; grid-template-columns: auto auto; align-content: start; gap: 8px; }
 .steps { grid-column: 1 / -1; display: flex; justify-content: space-between; }
@@ -193,7 +204,10 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
   .find input { width: 100%; padding-inline: 12px 8px; }
   .track .tile { width: min(74vw, 320px); }
   .row { margin-top: 28px; }
-  .row-head { justify-content: space-between; }
+  .row-head { flex-wrap: wrap; justify-content: space-between; gap: 0 16px; }
+  .row-head p { flex: 1 0 100%; }
+  .trades { flex-wrap: nowrap; margin-inline: calc(var(--side) * -1); padding: 4px var(--side); overflow-x: auto; scrollbar-width: none; }
+  .trades li { flex: none; }
   .row-head h2 { font-size: 1.3125rem; }
   .controls { flex-wrap: wrap; gap: 8px; }
   .theme { order: 3; flex: 1 0 100%; justify-content: space-between; padding-left: 12px; }

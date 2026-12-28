@@ -117,9 +117,12 @@ body {
 .ac-menu[aria-expanded="true"] .ac-lines { display: none; }
 
 /* Workspace switcher */
-.ac-ws > summary { gap: 12px; padding: 0 12px 0 4px; font-weight: 600; }
+.ac-ws { flex: 0 1 auto; min-width: 0; }
+.ac-ws > summary { gap: 12px; max-width: 100%; padding: 0 12px 0 4px; font-weight: 600; }
+.ac-wsname { overflow: hidden; text-overflow: ellipsis; }
 .ac-ws > summary .ac-chev { width: 16px; height: 16px; }
 .ac-tile {
+  flex: none;
   display: inline-grid;
   place-items: center;
   width: 32px;
@@ -138,7 +141,7 @@ body {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 0 12px;
+  padding: 0 clamp(8px, 1vw, 12px);
   border-radius: 8px;
   color: var(--ac-muted);
   font-weight: 500;
@@ -148,7 +151,7 @@ body {
 .ac-links a[aria-current="page"] { color: var(--ac-accent); background: var(--ac-accent-soft); font-weight: 600; }
 
 /* Search */
-.ac-search { position: relative; flex: 0 1 280px; margin-left: auto; display: flex; align-items: center; }
+.ac-search { position: relative; flex: 0 1 280px; min-width: 128px; margin-left: auto; display: flex; align-items: center; }
 .ac-search svg { position: absolute; left: 12px; width: 18px; height: 18px; color: var(--ac-muted); pointer-events: none; }
 .ac-search input {
   width: 100%;
@@ -241,6 +244,7 @@ body {
 .ac-panel li a:hover, .ac-panel li button:hover { background: var(--ac-surface); }
 .ac-panel .ac-tile { width: 28px; height: 28px; font-size: 0.8125rem; }
 .ac-wsopt span:last-child { display: grid; }
+.ac-wsopt b { font-weight: inherit; }
 .ac-wsopt small { color: var(--ac-muted); font-size: 0.8125rem; }
 .ac-wsopt .ac-check { margin-left: auto; width: 16px; height: 16px; color: var(--ac-accent); visibility: hidden; }
 .ac-wsopt[aria-current="true"] { background: var(--ac-accent-soft); }
@@ -301,10 +305,7 @@ body {
 
 /* Narrow: menu sheet and search icon */
 @media (max-width: 899px) {
-  .ac-ws > summary .ac-wsname {
-    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
-  }
-  .ac-ws > summary { padding-right: 8px; gap: 8px; }
+  .ac-ws > summary { padding-right: 4px; gap: 8px; }
   .ac-ws { margin-right: auto; }
   .ac-nav { order: 10; flex-basis: 100%; padding-left: 0; margin-left: 0; border-left: 0; }
   .ac-links { overflow-x: auto; scrollbar-width: none; }
@@ -341,6 +342,13 @@ body {
     transform: none;
     transition: opacity 160ms ease, transform 160ms ease, visibility 0s;
   }
+}
+
+/* Phones: the first word of the workspace name stays beside its letter */
+@media (max-width: 479px) {
+  .ac-bar { gap: 4px; padding-inline: 12px; }
+  .ac-ws > summary { gap: 8px; }
+  .ac-wsrest { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -387,16 +395,16 @@ body {
     <details class="ac-pop ac-ws">
       <summary>
         <span class="ac-tile" aria-hidden="true" data-ac-tile>N</span>
-        <span class="ac-wsname" data-ac-wsname>Northwind Sales</span>
+        <span class="ac-wsname" data-ac-wsname>Northwind<span class="ac-wsrest"> Sales</span></span>
         <span class="ac-sr">, switch workspace</span>
         <svg class="ac-chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m4.5 6.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </summary>
       <div class="ac-panel">
         <div class="ac-head"><h2>Workspaces</h2><span>Sample</span></div>
         <ul>
-          <li><a class="ac-wsopt" href="#ws-northwind" data-name="Northwind Sales" data-initial="N" aria-current="true"><span class="ac-tile" aria-hidden="true">N</span><span>Northwind Sales<small>Team workspace</small></span><svg class="ac-check" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-          <li><a class="ac-wsopt" href="#ws-harbor" data-name="Harbor Studio" data-initial="H"><span class="ac-tile" aria-hidden="true">H</span><span>Harbor Studio<small>Client workspace</small></span><svg class="ac-check" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-          <li><a class="ac-wsopt" href="#ws-personal" data-name="Personal" data-initial="P"><span class="ac-tile" aria-hidden="true">P</span><span>Personal<small>Only you</small></span><svg class="ac-check" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><a class="ac-wsopt" href="#ws-northwind" aria-current="true"><span class="ac-tile" aria-hidden="true">N</span><span><b>Northwind Sales</b><small>Team workspace</small></span><svg class="ac-check" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><a class="ac-wsopt" href="#ws-harbor"><span class="ac-tile" aria-hidden="true">H</span><span><b>Harbor Studio</b><small>Client workspace</small></span><svg class="ac-check" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><a class="ac-wsopt" href="#ws-personal"><span class="ac-tile" aria-hidden="true">P</span><span><b>Personal</b><small>Only you</small></span><svg class="ac-check" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 8.5 3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
           <li class="ac-sep"><a href="#new-workspace">Create a workspace</a></li>
         </ul>
       </div>
@@ -564,10 +572,15 @@ body {
     e.preventDefault();
     ws.querySelectorAll('.ac-wsopt').forEach((o) => o.removeAttribute('aria-current'));
     opt.setAttribute('aria-current', 'true');
-    tile.textContent = opt.dataset.initial;
-    wsName.textContent = opt.dataset.name;
+    const name = opt.querySelector('b').textContent;
+    const [first, ...others] = name.split(' ');
+    const rest = document.createElement('span');
+    rest.className = 'ac-wsrest';
+    rest.textContent = others.map((word) => ' ' + word).join('');
+    tile.textContent = opt.querySelector('.ac-tile').textContent;
+    wsName.replaceChildren(first, rest);
     closePop(ws, true);
-    say('Switched to ' + opt.dataset.name);
+    say('Switched to ' + name);
   });
 
   // Notifications

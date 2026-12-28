@@ -4,17 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Feature Wall features for Nib</title>
-<meta name="description" content="Every feature of a notes app in one giant run of words. Press any for its explanation.">
+<meta name="description" content="Everything a notes app does in one giant run of words, the main three largest. Press any for its explanation.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Funnel+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet">
 <style>
-/* Hallmark · features · custom · component scope · signature: the complete feature list set as one paragraph that fills the whole section */
-/* Hallmark · pre-emit critique: P5 H4 E5 S5 R5 V5 · weakest: H, twenty words at one size compete; choosing a need drops the others back */
+/* Hallmark · features · custom · component scope · signature: the complete list of what you offer, set as one paragraph that fills the whole section */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: E, words alone must carry it; the first three are half as large again, so the eye knows where to start */
 :root {
   --fw-bg: oklch(68% 0.2 33);
   --fw-ink: oklch(17% 0.03 30);
   --fw-dim: oklch(43% 0.13 31);
+  --fw-over: oklch(80% 0.13 38);
   --fw-focus: var(--fw-ink);
   --fw-font: "Funnel Sans", "Segoe UI", system-ui, sans-serif;
 }
@@ -34,8 +35,8 @@ body { background: var(--fw-bg); color: var(--fw-ink); font-family: var(--fw-fon
 
 .fw { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; font-weight: 500; }
 .fw > * { padding-inline: max(32px, calc((100vi - 1720px) / 2)); }
-.fw-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; padding-block: 24px 8px; }
-.fw-title { font-size: clamp(1.5rem, 1.1rem + 0.9vw, 2rem); font-weight: 700; letter-spacing: -0.03em; }
+.fw-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; padding-block: 28px 8px; }
+.fw-title { font-size: clamp(2rem, 1.2rem + 1.4vw, 3rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.035em; overflow-wrap: break-word; }
 .fw-needs { display: flex; gap: 4px; }
 .fw-need { position: relative; flex: none; }
 .fw-need input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
@@ -44,28 +45,39 @@ body { background: var(--fw-bg); color: var(--fw-ink); font-family: var(--fw-fon
 .fw-need input:checked + span { background: var(--fw-ink); color: var(--fw-bg); text-decoration: none; }
 .fw-need input:focus-visible + span { outline: 3px solid var(--fw-focus); outline-offset: 3px; }
 
-.fw-wall { display: flex; flex-wrap: wrap; align-content: center; column-gap: 0.12em; margin-inline: -0.1em; padding-block: 12px 24px; font-size: clamp(2.125rem, 0.5rem + 5vw, 6.5rem); font-weight: 700; line-height: 1; letter-spacing: -0.055em; list-style: none; }
-.fw-wall li { flex: 0 1 auto; }
-.fw-word { min-height: 1.08em; padding: 0 0.1em 0.08em; border: 0; background: transparent; color: inherit; font: inherit; letter-spacing: inherit; white-space: nowrap; cursor: pointer; }
+.fw-wall { display: flex; flex-wrap: wrap; align-content: center; align-items: baseline; gap: 0.04em 0.12em; margin-left: -0.1em; padding-block: 12px 24px; font-size: clamp(2.125rem, 0.5rem + 5.6vw, 7rem); font-weight: 700; line-height: 1; letter-spacing: -0.055em; list-style: none; }
+.fw-wall li { flex: 0 1 auto; max-width: 100%; }
+.fw-wall li:nth-child(-n + 3) { font-size: 1.55em; } /* the three that matter most */
+.fw-word { max-width: 100%; min-height: 1.08em; padding: 0 0.1em 0.08em; border: 0; background: transparent; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; overflow-wrap: anywhere; cursor: pointer; }
 .fw-word:hover { text-decoration: underline; text-decoration-thickness: 0.05em; text-underline-offset: 0.1em; }
 .fw-word[data-off] { color: var(--fw-dim); }
 .fw-word[aria-pressed="true"] { background: var(--fw-ink); color: var(--fw-bg); text-decoration: none; }
+.fw-wall p { max-width: 24em; padding: 4px 8px 16px; font-size: 1.125rem; font-weight: 500; line-height: 1.4; letter-spacing: 0; }
+.fw[data-js] .fw-wall p { display: none; }
 
-.fw-say { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); align-items: baseline; gap: 8px 32px; min-height: 128px; padding-block: 28px; background: var(--fw-ink); color: var(--fw-bg); }
-.fw-say h3 { font-size: clamp(1.5rem, 1.1rem + 0.9vw, 2rem); font-weight: 700; letter-spacing: -0.03em; }
-.fw-say p { max-width: 44em; font-size: clamp(1.125rem, 1rem + 0.45vw, 1.5rem); line-height: 1.35; }
-.fw:not([data-js]) .fw-needs { display: none; }
+.fw-band { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 16px 48px; min-height: 136px; padding-block: 24px; background: var(--fw-ink); color: var(--fw-bg); --fw-focus: var(--fw-bg); }
+.fw-say { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); align-items: baseline; gap: 8px 32px; }
+.fw-say h3 { font-size: clamp(1.5rem, 1.1rem + 0.9vw, 2rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.03em; }
+.fw-say p { max-width: 36em; font-size: clamp(1.125rem, 1rem + 0.45vw, 1.5rem); line-height: 1.35; }
+.fw-go { display: inline-flex; grid-column: 2; align-items: center; justify-content: center; min-height: 64px; padding: 0 40px; background: var(--fw-bg); color: var(--fw-ink); font-size: 1.375rem; font-weight: 700; letter-spacing: -0.02em; text-decoration: none; white-space: nowrap; }
+.fw-go:hover { background: var(--fw-over); }
+.fw-go:active { translate: 0 1px; }
+.fw:not([data-js]) :is(.fw-needs, .fw-say) { display: none; }
 
+@media (max-width: 899px) {
+  .fw-say { grid-template-columns: minmax(0, 1fr); }
+}
 @media (max-width: 699px) {
   .fw > * { padding-inline: 20px; }
-  .fw-top { padding-top: 28px; }
-  .fw-title { font-size: 2rem; }
   .fw-needs { width: calc(100% + 40px); margin-inline: -20px; padding-inline: 20px; overflow-x: auto; scrollbar-width: none; }
   .fw-need span { padding: 0 12px; }
-  .fw-wall { font-size: clamp(2rem, 10.4vw, 4rem); }
-  .fw-word { min-height: 44px; scroll-margin-block: 24px 172px; } /* keeps a focused word above the bar */
-  .fw-say { position: sticky; bottom: 0; grid-template-columns: minmax(0, 1fr); align-content: start; min-height: 148px; padding-block: 20px; }
+  .fw-wall { font-size: clamp(2rem, 11vw, 4rem); }
+  .fw-wall li:nth-child(-n + 3) { font-size: 1.32em; }
+  .fw-word { min-height: 44px; scroll-margin-block: 24px 220px; } /* keeps a focused word above the band */
+  .fw-band { grid-template-columns: minmax(0, 1fr); align-content: space-between; min-height: 212px; padding-block: 16px 20px; }
+  .fw-go { grid-column: 1; min-height: 56px; font-size: 1.1875rem; }
 }
+@media (max-width: 699px) and (min-height: 740px) { .fw-band { position: sticky; bottom: 0; } }
 </style>
 </head>
 <body>
@@ -81,31 +93,24 @@ body { background: var(--fw-bg); color: var(--fw-ink); font-family: var(--fw-fon
         <label class="fw-need"><input type="radio" name="fw-need" value="keeping"><span>Keeping</span></label>
       </div>
     </div>
-    <ul class="fw-wall" data-wall>
-      <li><button class="fw-word" type="button" data-need="writing" data-say="Start typing on any screen. There is no title to fill in and no folder to choose first." aria-pressed="true">Quick notes,</button></li>
-      <li><button class="fw-word" type="button" data-need="writing" data-say="Tick them off as you go. Finished ones drop to the bottom of the list." aria-pressed="false">checklists,</button></li>
-      <li><button class="fw-word" type="button" data-need="finding" data-say="Type two letters and it searches every note, including the words inside photos." aria-pressed="false">search,</button></li>
-      <li><button class="fw-word" type="button" data-need="writing" data-say="Speak, and it writes. Your own punctuation words work too." aria-pressed="false">dictation,</button></li>
-      <li><button class="fw-word" type="button" data-need="finding" data-say="Put a hash before any word and it becomes a tag. Nothing to set up." aria-pressed="false">tags,</button></li>
-      <li><button class="fw-word" type="button" data-need="sharing" data-say="Send one note to anyone. They read it in a browser, with no account." aria-pressed="false">share links,</button></li>
-      <li><button class="fw-word" type="button" data-need="keeping" data-say="Everything opens and saves without a signal, then catches up by itself." aria-pressed="false">offline,</button></li>
-      <li><button class="fw-word" type="button" data-need="writing" data-say="Paste a grid from a spreadsheet and it stays a grid you can edit." aria-pressed="false">tables,</button></li>
-      <li><button class="fw-word" type="button" data-need="finding" data-say="At the foot of each note you see every other note that mentions it." aria-pressed="false">backlinks,</button></li>
-      <li><button class="fw-word" type="button" data-need="keeping" data-say="Go back to how a note looked on any day, and copy out what you lost." aria-pressed="false">old versions,</button></li>
-      <li><button class="fw-word" type="button" data-need="writing" data-say="Draw with a finger or a pen in the middle of a sentence." aria-pressed="false">sketches,</button></li>
-      <li><button class="fw-word" type="button" data-need="sharing" data-say="Two people can write in one note at the same time and see each other's cursor." aria-pressed="false">shared notes,</button></li>
-      <li><button class="fw-word" type="button" data-need="finding" data-say="Photograph a page and the printed words become text you can search and copy." aria-pressed="false">scans,</button></li>
-      <li><button class="fw-word" type="button" data-need="keeping" data-say="Put a lock on a single note. It asks for your face, finger or code." aria-pressed="false">locks,</button></li>
-      <li><button class="fw-word" type="button" data-need="finding" data-say="Ask for a note back on a day or when you reach a place." aria-pressed="false">reminders,</button></li>
-      <li><button class="fw-word" type="button" data-need="sharing" data-say="Leave a remark beside a line without changing the line." aria-pressed="false">comments,</button></li>
-      <li><button class="fw-word" type="button" data-need="writing" data-say="Save a note as a pattern and start the next one from it." aria-pressed="false">templates,</button></li>
-      <li><button class="fw-word" type="button" data-need="sharing" data-say="Print a clean page, without menus, buttons or our name on it." aria-pressed="false">printing,</button></li>
-      <li><button class="fw-word" type="button" data-need="keeping" data-say="Take every note out as plain text files, in one press, whenever you want to leave." aria-pressed="false">full export</button></li>
-      <li><button class="fw-word" type="button" data-need="writing" data-say="It follows your device, or you can fix it on for the evening." aria-pressed="false">and dark mode.</button></li>
+    <!-- One item for each word: the word and its sentence. The first three are set larger. -->
+    <ul class="fw-wall">
+      <li><button class="fw-word" type="button" data-need="writing" aria-pressed="true">Quick notes,</button><p>Start typing on any screen. There is no title to fill in and no folder to choose first.</p></li>
+      <li><button class="fw-word" type="button" data-need="finding" aria-pressed="false">search,</button><p>Type two letters and it looks through every note, including the words inside photos.</p></li>
+      <li><button class="fw-word" type="button" data-need="sharing" aria-pressed="false">shared pages,</button><p>Two people can write on one page at the same time and see each other’s cursor.</p></li>
+      <li><button class="fw-word" type="button" data-need="writing" aria-pressed="false">checklists,</button><p>Tick them off as you go. Finished ones drop to the bottom of the list.</p></li>
+      <li><button class="fw-word" type="button" data-need="writing" aria-pressed="false">dictation,</button><p>Speak, and it writes. Your own punctuation words work too.</p></li>
+      <li><button class="fw-word" type="button" data-need="finding" aria-pressed="false">tags,</button><p>Put a hash before any word and it becomes a tag. Nothing to set up.</p></li>
+      <li><button class="fw-word" type="button" data-need="keeping" aria-pressed="false">offline,</button><p>Everything opens and saves without a signal, then catches up by itself.</p></li>
+      <li><button class="fw-word" type="button" data-need="keeping" aria-pressed="false">old versions,</button><p>Go back to how a note looked on any day, and copy out what you lost.</p></li>
+      <li><button class="fw-word" type="button" data-need="writing" aria-pressed="false">sketches,</button><p>Draw with a finger or a pen in the middle of a sentence.</p></li>
+      <li><button class="fw-word" type="button" data-need="finding" aria-pressed="false">scans,</button><p>Photograph a page and the printed words become text you can search and copy.</p></li>
+      <li><button class="fw-word" type="button" data-need="sharing" aria-pressed="false">comments</button><p>Leave a remark beside a line without changing the line.</p></li>
+      <li><button class="fw-word" type="button" data-need="keeping" aria-pressed="false">and full export.</button><p>Take every note out as plain text files, in one press, whenever you want to leave.</p></li>
     </ul>
-    <div class="fw-say" aria-live="polite" aria-atomic="true">
-      <h3 data-name>Quick notes</h3>
-      <p data-text>Start typing on any screen. There is no title to fill in and no folder to choose first.</p>
+    <div class="fw-band">
+      <div class="fw-say" aria-live="polite" aria-atomic="true"><h3 data-name></h3><p data-text></p></div>
+      <a class="fw-go" href="#" data-primary>Try Nib</a>
     </div>
   </section>
 </main>
@@ -115,15 +120,17 @@ body { background: var(--fw-bg); color: var(--fw-ink); font-family: var(--fw-fon
   const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
   root.dataset.js = '';
 
-  const words = $$('.fw-word'), clean = (s) => { const t = s.replace(/^and /, '').replace(/[,.]$/, ''); return t[0].toUpperCase() + t.slice(1); };
+  const words = $$('.fw-word');
+  // "and full export." in the sentence becomes "Full export" in the band.
+  const clean = (s) => { const t = s.trim().replace(/^and /, '').replace(/[,.]$/, ''); return t[0].toUpperCase() + t.slice(1); };
 
   function pick(w) {
     words.forEach((x) => x.setAttribute('aria-pressed', x === w));
     $('[data-name]').textContent = clean(w.textContent);
-    $('[data-text]').textContent = w.dataset.say;
+    $('[data-text]').textContent = w.nextElementSibling.textContent;
   }
   words.forEach((w, i) => {
-    w.addEventListener('click', () => pick(w));
+    w.addEventListener('click', () => { pick(w); $('.fw-band').scrollIntoView({ block: 'nearest' }); }); // on a short phone the band is below
     w.addEventListener('keydown', (e) => {
       const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
       if (!step) return;
@@ -131,11 +138,12 @@ body { background: var(--fw-bg); color: var(--fw-ink); font-family: var(--fw-fon
       words[(i + step + words.length) % words.length].focus();
     });
   });
-  $('.fw-needs').addEventListener('change', (e) => {
+  $('.fw-needs')?.addEventListener('change', (e) => {
     const need = e.target.value;
     words.forEach((w) => w.toggleAttribute('data-off', !!need && w.dataset.need !== need));
-    pick(words.find((w) => !need || w.dataset.need === need));
+    pick(words.find((w) => !need || w.dataset.need === need) ?? words[0]);
   });
+  pick(words[0]);
 })();
 </script>
 </body>

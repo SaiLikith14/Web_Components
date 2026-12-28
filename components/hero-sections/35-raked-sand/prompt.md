@@ -4,30 +4,11 @@ Build a hero for Long Exhale, a fictional weekend retreat. The whole screen is a
 
 ## Composition
 
-The sand fills the screen. The headline lies left of the middle in two lines. The stones sit on the right, one large and two small, with rings raked around them. A solid strip of dark wood runs along the bottom and carries the sentence, the reset and the button. On phones the stones sit under the headline.
+The sand fills the screen. The headline lies left of the middle in three or four lines and uses at most six tenths of the width. The stones sit on the right, one large and two small, with rings raked around them, and each one moves aside when a line of the headline comes near. A solid strip of dark wood runs along the bottom and carries the sentence, the reset and the button. On phones the stones sit under the headline.
 
 ## Art direction
 
 Everything is one warm sand colour, shaped only by light and shadow from the left. The stones are dark grey and slightly rough. The strip is dark brown with pale text. The type is plain and wide so it can be read in shadow.
-
-## Exact values
-
-Match these values. They were measured from the finished component.
-
-**Colours**
-
-- `#debe98` sand (fills, lines)
-- `#805037` shade (text)
-- `#554b43` stone
-- `#362014` wood (fills, text)
-- `#f7eddc` pale (text, hover)
-- `#f7eddc` focus (focus ring)
-
-**Type and sizes**
-
-- Largest words ("Long Exhale") at 1440px wide: Alegreya Sans, 22px, weight 700, line height 1.2, letter spacing 0. At 390px wide: 22px.
-- Body text: Alegreya Sans, 22px, weight 500, line height 1.25, letter spacing 0, in `#f7eddc`.
-- Main button "Pick a weekend": 60px tall, corners 6px, side padding 32px, 20px at weight 700, `#362014` on `#debe98`. Full width on phones.
 
 ## Interaction
 
@@ -35,11 +16,11 @@ Dragging pulls a wooden rake with seven teeth through the sand. It leaves real g
 
 ## Accessibility and fallbacks
 
-The headline is a real h1 and the canvas is hidden from screen readers. Nothing moves by itself. The reset is a button. With reduced motion the sand is smooth again at once. Without WebGL the headline is dark brown on plain sand.
+The headline is a real h1 and the canvas is hidden from screen readers. Nothing moves by itself. The reset is a button. With reduced motion the sand is smooth again at once. Without WebGL the headline is dark brown on plain sand, still split and sized to fit.
 
 ## Content
 
-Headline: "Slow it right down." Sentence: "Two quiet days, no signal, and somebody else does the cooking." Button: "Pick a weekend". Say that it is a sample retreat.
+To use your own words, type plain text over the heading in the HTML: the script splits it into even lines and shrinks it only when it has to, and hand-made lines can be kept by wrapping each one in a span. The sand, the stones and the wood are colour tokens. Sample headline: "Slow it right down." Sentence: "Two quiet days, no signal, and somebody else does the cooking." Button: "Pick a weekend". Say that it is a sample retreat.
 
 ## Dependencies
 
@@ -51,6 +32,7 @@ Use the project's own component structure, fonts, spacing and colour tokens wher
 
 ## Acceptance checks
 
+- No stone lies on a word, however long the headline is.
 - The light comes from the left everywhere, on the lines, letters and stones.
 - New grooves cut through old ones.
 - The stones cannot be raked away.

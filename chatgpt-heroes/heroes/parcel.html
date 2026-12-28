@@ -11,17 +11,51 @@
   font-weight: 100 1000;
   font-display: swap;
 }
+:root {
+  /* Typefaces */
+  --font-text: DM, Arial, sans-serif;
+  --font-mono: 'Courier New', monospace;
+  --font-text-2: Arial;
+  /* Page colours. A number is the lightness, a number after "a" is how solid it is. */
+  --ink: #191711;
+  --page: #ff6324;
+  --orange-77: #ff9349;
+  --red-70: #ff6729;
+  --red-68: #ff591f;
+  --focus: #fff;
+  --cream-97: #fff6d6;
+  --coal-28: #33271e;
+  --coal-21-a75: #20170dbf;
+  /* Colours of the drawing */
+  --brown-23-a14: #34130024;
+  --cream-97-a33: #fff7b455;
+  --gold-79: #ddb077;
+  --brown-61: #af7346;
+  --orange-74: #d99b60;
+  --orange-63: #b37a44;
+  --gold-70: #ca9051;
+  --brown-62: #b7733a;
+  --gold-79-2: #deb177;
+  --brown-40-a46: #74320675;
+  --brown-35-a41: #63261069;
+  --brown-36: #573218;
+  --gold-87: #f0ce8a;
+  --coal-29: #3c2719;
+  --coal-24: #281e12;
+  --cream-94: #fce9c8;
+  --coal-22: #241811;
+  --coal-22-2: #25180d;
+  --coal-21: #231305;
+}
 * {
   box-sizing: border-box;
 }
 body {
   margin: 0;
-  color: #191711;
-  background: #ff6324;
+  color: var(--ink);
+  background: var(--page);
   font:
-    16px DM,
-    Arial,
-    sans-serif;
+    16px var(--font-text);
 }
 main {
   position: relative;
@@ -31,7 +65,7 @@ main {
   display: grid;
   grid-template-columns: 39% 61%;
   grid-template-rows: auto 1fr 1fr auto;
-  background: radial-gradient(ellipse at 76% 47%, #ff9349, #ff6729 48%, #ff591f);
+  background: radial-gradient(ellipse at 76% 47%, var(--orange-77), var(--red-70) 48%, var(--red-68));
   align-items: center;
 }
 header,
@@ -48,14 +82,11 @@ footer {
   grid-column: 1/-1;
   justify-content: space-between;
   font:
-    600 14px 'Courier New',
-    monospace;
+    600 14px var(--font-mono);
 }
 .brand {
   font:
-    900 clamp(22px, 2.3vw, 36px) DM,
-    Arial,
-    sans-serif;
+    900 clamp(22px, 2.3vw, 36px) var(--font-text);
   letter-spacing: -0.065em;
   gap: 9px;
 }
@@ -74,9 +105,10 @@ button {
   gap: 9px;
   cursor: pointer;
 }
+a:focus-visible,
 button:focus-visible,
 input:focus-visible {
-  outline: 3px solid #fff;
+  outline: 3px solid var(--focus);
   outline-offset: 4px;
 }
 button svg {
@@ -89,12 +121,11 @@ button svg {
 }
 h1 {
   font:
-    1000 clamp(55px, min(8.3vw, 14.3vh), 165px)/0.88 DM,
-    Arial,
-    sans-serif;
+    1000 clamp(55px, min(8.3vw, 14.3vh), 165px)/0.88 var(--font-text);
   letter-spacing: -0.057em;
   margin: 0 0 0.24em;
   text-transform: uppercase;
+  text-wrap: balance;
 }
 p {
   margin: 0;
@@ -113,8 +144,7 @@ p {
 }
 label {
   font:
-    600 13px 'Courier New',
-    monospace;
+    600 13px var(--font-mono);
   flex: 1;
   min-width: 0;
 }
@@ -123,27 +153,60 @@ input {
   display: block;
   width: 100%;
   font:
-    720 clamp(20px, 2vw, 30px) DM,
-    Arial,
-    sans-serif;
+    720 clamp(20px, 2vw, 30px) var(--font-text);
   padding: 8px 10px;
   border: 1.6px solid currentColor;
   border-radius: 5px;
   margin-top: 6px;
   font-variant-numeric: tabular-nums;
 }
+.acts {
+  display: flex;
+  gap: 10px;
+  max-width: 390px;
+}
+#quote {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  background: var(--ink);
+  color: var(--cream-97);
+}
+#quote:hover {
+  background: var(--coal-28);
+}
 #fold {
-  background: #191711;
-  color: #fff6d6;
-  font-size: clamp(16px, 1.25vw, 22px);
-  font-weight: 690;
-  padding: 17px 24px;
-  margin-top: 24px;
-  border-radius: 5px;
-  gap: 26px;
+  border: 1.6px solid var(--ink);
 }
 #fold:hover {
-  background: #33271e;
+  background: var(--red-68);
+}
+.why {
+  max-width: 390px;
+  margin-top: 14px;
+  font-size: 15px;
+}
+.why:empty {
+  display: none;
+}
+#quote,
+#fold {
+  flex: 1;
+  white-space: nowrap;
+  transition: transform 0.16s ease-out;
+  font-size: clamp(16px, 1.25vw, 22px);
+  font-weight: 690;
+  padding: 14px 16px;
+  min-height: 54px;
+  margin-top: 24px;
+  border-radius: 5px;
+  gap: 12px;
+  justify-content: center;
+}
+#quote:active,
+#fold:active {
+  transform: scale(0.97);
 }
 #fold svg {
   width: 22px;
@@ -161,7 +224,7 @@ canvas {
   inset: 0;
 }
 footer {
-  border-top: 1.6px solid #20170dbf;
+  border-top: 1.6px solid var(--coal-21-a75);
   padding-top: 19px;
 }
 .result {
@@ -178,11 +241,11 @@ output {
   height: 22px;
   background: repeating-linear-gradient(
     90deg,
-    #191711 0 1px,
+    var(--ink) 0 1px,
     transparent 1px 4px,
-    #191711 4px 6px,
+    var(--ink) 4px 6px,
     transparent 6px 8px,
-    #191711 8px 12px,
+    var(--ink) 8px 12px,
     transparent 12px 13px
   );
 }
@@ -190,7 +253,7 @@ output {
   header,
   footer,
   label {
-    font-size: 12px;
+    font-size: 13px;
   }
   .result {
     gap: 18px;
@@ -219,7 +282,6 @@ output {
   h1 {
     font-size: clamp(33px, 11vw, 78px);
     margin-bottom: 0.28em;
-    white-space: nowrap;
   }
   h1 br {
     display: none;
@@ -238,11 +300,15 @@ output {
   .fields {
     max-width: none;
   }
+  .acts,
+  .why {
+    max-width: none;
+  }
+  #quote,
   #fold {
     margin-top: 15px;
-    padding: 13px 18px;
-    width: 100%;
-    justify-content: center;
+    padding: 10px 12px;
+    min-height: 48px;
   }
   footer {
     grid-row: 5;
@@ -257,13 +323,21 @@ output {
     grid-template-columns: 1fr 1fr;
     gap: 7px 14px;
     width: 100%;
-    font-size: 12px;
+    font-size: 13px;
   }
   .result span:first-child {
     grid-column: 1/-1;
   }
   input {
     padding: 6px 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }
 </style>
@@ -281,7 +355,12 @@ output {
    <label>Width (cm)<input id="width" type="number" min="5" max="75" value="22"></label>
    <label>Height (cm)<input id="height" type="number" min="3" max="50" value="12"></label>
   </div>
+  <div class="acts">
+  <!-- Main link: put the address of your quote form in data-quote. The size of the box is added to it -->
+  <a id="quote" data-primary href="#quote" data-quote="#quote?box=">Get a quote</a>
   <button id="fold" aria-pressed="false"><span>Fold my box</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 7l10-5 10 5v10l-10 5-10-5ZM12 22V12L2 7m10 5L22 7M7 4.5l10 5V14"/></svg></button>
+  </div>
+  <p class="why" role="status"></p>
  </section>
  <div class="scene"><canvas role="img" aria-label="A flat die-cut kraft parcel template with folding lines"></canvas></div>
  <footer>
@@ -294,6 +373,10 @@ output {
  </footer>
 </main>
 <script>
+// The drawing takes its colours from the :root tokens too
+const tokens = getComputedStyle(document.documentElement),
+  tones = {},
+  tone = (name) => (tones[name] ??= tokens.getPropertyValue(name).trim())
 const $ = (s) => document.querySelector(s),
   canvas = $('canvas'),
   ctx = canvas.getContext('2d')
@@ -314,7 +397,7 @@ const paper = document.createElement('canvas')
 paper.width = paper.height = 200
 const grain = paper.getContext('2d')
 for (let i = 0; i < 4200; i++) {
-  grain.fillStyle = i % 3 ? '#34130024' : '#fff7b455'
+  grain.fillStyle = i % 3 ? tone('--brown-23-a14') : tone('--cream-97-a33')
   grain.fillRect((Math.sin(i * 31) + 1) * 100, (Math.sin(i * 7.654) + 1) * 100, (i % 3) + 0.5, 1)
 }
 const texture = ctx.createPattern(paper, 'repeat')
@@ -336,13 +419,13 @@ function paint(progress) {
   const tuckAngle = lid + (Math.PI / 2) * clamp((t - 0.84) / 0.16)
   const faces = [
     // corner, width and length axes, panel dimensions, fill, artwork
-    [[0, 0, 0], across, along, l, w, '#ddb077', 'base'],
-    [[0, 0, 0], across, back, l, h, '#af7346', 'back'],
-    [[0, 0, 0], [-co, 0, si], along, h, w, '#d99b60', 'left'],
-    [[l, 0, 0], [co, 0, si], along, h, w, '#b37a44', 'right'],
-    [[0, w, 0], across, [0, co, si], l, h, '#ca9051', 'front'],
-    [tuck, across, [0, -Math.cos(tuckAngle), Math.sin(tuckAngle)], l, flap, '#b7733a', 'tab'],
-    [lidStart, across, cover, l, w, '#deb177', 'lid'],
+    [[0, 0, 0], across, along, l, w, tone('--gold-79'), 'base'],
+    [[0, 0, 0], across, back, l, h, tone('--brown-61'), 'back'],
+    [[0, 0, 0], [-co, 0, si], along, h, w, tone('--orange-74'), 'left'],
+    [[l, 0, 0], [co, 0, si], along, h, w, tone('--orange-63'), 'right'],
+    [[0, w, 0], across, [0, co, si], l, h, tone('--gold-70'), 'front'],
+    [tuck, across, [0, -Math.cos(tuckAngle), Math.sin(tuckAngle)], l, flap, tone('--brown-62'), 'tab'],
+    [lidStart, across, cover, l, w, tone('--gold-79-2'), 'lid'],
   ]
   const mapped = faces.map(([p, u, v, a, b]) =>
     [p, point(p, u, a), point(point(p, u, a), v, b), point(p, v, b)].map((q) => project(...q)),
@@ -379,9 +462,9 @@ function paint(progress) {
       ctx[i ? 'lineTo' : 'moveTo'](x + 4, y + 7)
     })
     ctx.closePath()
-    ctx.shadowColor = '#74320675'
+    ctx.shadowColor = tone('--brown-40-a46')
     ctx.shadowBlur = 13 * dpr
-    ctx.fillStyle = '#63261069'
+    ctx.fillStyle = tone('--brown-35-a41')
     ctx.fill()
     ctx.shadowBlur = 0
   }
@@ -395,15 +478,15 @@ function paint(progress) {
     ctx.fill()
     ctx.fillStyle = texture
     ctx.fill()
-    ctx.strokeStyle = '#573218'
+    ctx.strokeStyle = tone('--brown-36')
     ctx.lineWidth = 1.3
     ctx.stroke()
-    if (i !== 0) line(p[0], name === 'left' || name === 'right' ? p[3] : p[1], '#f0ce8a', 1.1, true)
+    if (i !== 0) line(p[0], name === 'left' || name === 'right' ? p[3] : p[1], tone('--gold-87'), 1.1, true)
     if (name === 'base' && t < 0.6) {
       ctx.beginPath()
       p.forEach((q, j) => ctx[j ? 'lineTo' : 'moveTo'](...q))
       ctx.closePath()
-      ctx.strokeStyle = '#3c2719'
+      ctx.strokeStyle = tone('--coal-29')
       ctx.setLineDash([5, 4])
       ctx.stroke()
       ctx.setLineDash([])
@@ -414,35 +497,35 @@ function paint(progress) {
     ctx.transform(u[0], u[1], v[0], v[1], ...p[0])
     ctx.translate(a / 2, b / 2)
     if ((name === 'lid' && t < 0.69) || (name === 'front' && t > 0.42)) ctx.scale(1, -1)
-    ctx.fillStyle = '#281e12'
+    ctx.fillStyle = tone('--coal-24')
     ctx.textAlign = 'center'
     if (name === 'lid' || name === 'base') {
       const s = Math.min(a / 34, b / 20)
       ctx.scale(s, s)
       if (name === 'base') {
-        ctx.fillStyle = '#fce9c8'
+        ctx.fillStyle = tone('--cream-94')
         ctx.fillRect(-11, -6, 22, 12)
-        ctx.fillStyle = '#241811'
+        ctx.fillStyle = tone('--coal-22')
         ctx.textAlign = 'left'
-        ctx.font = 'bold 2px Courier New'
-        ctx.fillText('FW • 01', -9, -2.7)
+        ctx.font = 'bold 2px ' + tone('--font-mono')
+        ctx.fillText('BOX 01', -9, -2.7)
         ctx.fillRect(6, -5, 4, 3)
-        ctx.font = 'bold 1.3px Courier New'
+        ctx.font = 'bold 1.3px ' + tone('--font-mono')
         ctx.fillText(l + ' × ' + w + ' × ' + h + ' CM', -9, -0.5)
         for (let j = 0; j < 49; j++) ctx.fillRect(-9 + j * 0.38, 1, 0.08 + ((j * 3) % 7) * 0.032, 3.8)
       } else {
-        ctx.font = '1000 5.1px DM, Arial'
-        ctx.fillText('Foldworks', 0, 1.7)
-        ctx.font = 'bold 1.14px Courier New'
+        ctx.font = '1000 5.1px ' + tone('--font-text')
+        ctx.fillText($('.brand').textContent.trim(), 0, 1.7, 30)
+        ctx.font = 'bold 1.14px ' + tone('--font-mono')
         ctx.fillText('MADE TO MEASURE', 0, 4.5)
       }
     } else {
       const s = Math.min(a / 25, b / 11)
       ctx.scale(s, s)
       if (name === 'front') {
-        ctx.font = '900 6px Arial'
+        ctx.font = '900 6px ' + tone('--font-text-2')
         ctx.fillText('↑↑', -7, 1.8)
-        ctx.font = 'bold 1.6px Courier New'
+        ctx.font = 'bold 1.6px ' + tone('--font-mono')
         ctx.fillText('THIS SIDE UP', 4, 1)
       } else {
         for (let j = 0; j < 10; j++) {
@@ -473,12 +556,12 @@ function paint(progress) {
       ctx.translate((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
       ctx.rotate(Math.atan2(dy, dx))
       ctx.translate(0, dir * 14)
-      line([-d / 2, 0], [d / 2, 0], '#25180d', 1)
-      for (const x of [-d / 2, d / 2]) line([x, -4], [x, 4], '#25180d', 1)
+      line([-d / 2, 0], [d / 2, 0], tone('--coal-22-2'), 1)
+      for (const x of [-d / 2, d / 2]) line([x, -4], [x, 4], tone('--coal-22-2'), 1)
       ctx.translate(0, dir * 11)
       if (dx < 0) ctx.rotate(Math.PI)
-      ctx.fillStyle = '#231305'
-      ctx.font = 'bold ' + (viewW < 440 ? 11 : 14) + 'px Courier New'
+      ctx.fillStyle = tone('--coal-21')
+      ctx.font = 'bold ' + (viewW < 440 ? 11 : 14) + 'px ' + tone('--font-mono')
       ctx.textAlign = 'center'
       ctx.textBaseline = 'middle'
       ctx.fillText(label + ' cm', 0, 0)
@@ -501,6 +584,7 @@ function sync() {
   $('#vol').value = ((l * w * h) / 1000).toFixed(1) + ' L'
   $('#cost').value =
     '$' + (0.52 + 0.00024 * (2 * l * w + 2 * h * (l + w) + l * Math.min(4, 0.28 * w))).toFixed(2)
+  $('#quote').href = $('#quote').dataset.quote + [l, w, h].join('x') + 'cm'
   paint(t)
 }
 function setFold(state, instant = false) {
@@ -510,7 +594,7 @@ function setFold(state, instant = false) {
     began = performance.now()
   cancelAnimationFrame(request)
   fold.setAttribute('aria-pressed', closed)
-  $('#fold span').textContent = closed ? 'Unfold template' : 'Fold my box'
+  $('#fold span').textContent = closed ? 'Unfold it' : 'Fold my box'
   canvas.setAttribute(
     'aria-label',
     closed
@@ -533,11 +617,21 @@ function resize() {
   canvas.height = Math.round(viewH * dpr)
   sync()
 }
+// Says in words why a size was not taken as typed
+const why = (d) => {
+  const name = d.parentElement.firstChild.textContent.replace(/ *\(.*/, ''),
+    typed = +d.value
+  if (!d.value) return name + ' was empty, so we used ' + d.min + ' cm, the smallest we make.'
+  if (typed > +d.max) return name + ' can be ' + d.max + ' cm at most, so we used ' + d.max + ' cm.'
+  if (typed < +d.min) return name + ' has to be at least ' + d.min + ' cm, so we used ' + d.min + ' cm.'
+  return typed % 1 ? 'We make boxes in whole centimetres, so we rounded the ' + name.toLowerCase() + '.' : ''
+}
 for (const d of dims) {
   d.oninput = () => {
     if (d.value && d.validity.valid) sync()
   }
   d.onchange = () => {
+    $('.why').textContent = why(d)
     d.value = clamp(Math.round(+d.value), +d.min, +d.max)
     sync()
   }
@@ -545,12 +639,32 @@ for (const d of dims) {
 fold.onclick = () => setFold(!closed)
 $('#reset').onclick = () => {
   dims.forEach((d) => (d.value = d.defaultValue))
+  $('.why').textContent = ''
   sync()
   setFold(false, true)
 }
 resize()
 new ResizeObserver(resize).observe(canvas)
 document.fonts.ready.then(sync)
+// Type any words over the headline: they wrap, and get smaller only when they need more room.
+// lines is how many lines of the full size it may take up
+function fitHeadline(h, lines, width = () => h.parentElement.clientWidth) {
+  const words = document.createRange()
+  const fit = () => {
+    h.style.fontSize = ''
+    const style = getComputedStyle(h),
+      tall = parseFloat(style.lineHeight) * lines + 2
+    for (let size = parseFloat(style.fontSize); size > 26; h.style.fontSize = (size *= 0.96) + 'px') {
+      words.selectNodeContents(h)
+      if (words.getBoundingClientRect().width <= width() + 2 && h.offsetHeight <= tall) break
+    }
+  }
+  document.fonts.ready.then(fit)
+  addEventListener('resize', fit)
+  fit()
+  return fit
+}
+fitHeadline($('h1'), 2.1, () => $('.title').clientWidth)
 </script>
 </body>
 </html>

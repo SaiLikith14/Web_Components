@@ -23,6 +23,7 @@
   --su-font: "DM Sans", "Avenir Next", "Segoe UI", sans-serif;
 }
 
+html { scroll-padding-top: 96px; }
 html, body { margin: 0; overflow-x: clip; }
 body {
   display: flex;
@@ -35,9 +36,12 @@ body {
 }
 
 /* Navbar */
+/* It stays at the top while you scroll; only the air above the name slides away. Prefer it to scroll off? Write position: relative. */
 .su {
-  position: relative;
+  position: sticky;
+  top: -12px;
   z-index: 10;
+  background: var(--su-paper);
   color: var(--su-ink);
   font-family: var(--su-font);
   line-height: 1.3;
@@ -45,6 +49,16 @@ body {
 .su *, .su *::before, .su *::after { box-sizing: border-box; }
 .su :where(ul, p) { margin: 0; padding: 0; list-style: none; }
 .su :where(a) { color: inherit; text-decoration: none; }
+/* The page fades out under the bar instead of meeting a hard line. */
+.su::after {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 16px;
+  background: linear-gradient(var(--su-paper), oklch(from var(--su-paper) l c h / 0));
+  pointer-events: none;
+}
+.su-sheet { z-index: 1; }
 .su a:focus-visible,
 .su button:focus-visible {
   outline: 2px solid var(--su-ink);
@@ -209,10 +223,11 @@ body {
 }
 
 @media (min-width: 768px) {
-  .su-bar { padding: 32px 32px 24px; flex-wrap: nowrap; }
+  .su { top: -20px; }
+  .su-bar { padding: 28px 32px 12px; flex-wrap: nowrap; }
   .su-menu-btn { display: none; }
   .su-nav { flex: 0 1 auto; }
-  .su-links { flex-wrap: nowrap; column-gap: 32px; }
+  .su-links { justify-content: flex-end; column-gap: 32px; }
   .su[data-js] .su-sheet,
   .su[data-js] .su-sheet.is-open {
     position: static;
@@ -225,7 +240,7 @@ body {
     visibility: visible;
     transition: none;
   }
-  .su[data-js] .su-sheet .su-links { flex-direction: row; gap: 8px 32px; }
+  .su[data-js] .su-sheet .su-links { flex-flow: row wrap; gap: 0 32px; }
   .su[data-js] .su-sheet .su-links a { min-height: 48px; font-size: 1.125rem; font-weight: 500; letter-spacing: 0; }
   .su[data-js] .su-sheet .su-scrib { bottom: 4px; height: 12px; }
   .su[data-js] .su-sheet.is-open .su-scrib path { stroke-dashoffset: 1.1; transition-delay: 0s; }
@@ -234,10 +249,11 @@ body {
 
 }
 @media (min-width: 1024px) {
-  .su-bar { padding: 40px 48px 32px; }
+  .su { top: -24px; }
+  .su-bar { padding: 36px 48px 16px; }
   .su-name { font-size: 2rem; }
   .su-links,
-  .su[data-js] .su-sheet .su-links { column-gap: 48px; }
+  .su[data-js] .su-sheet .su-links { column-gap: clamp(28px, 4vw - 12px, 48px); }
   .su-links a,
   .su[data-js] .su-sheet .su-links a { font-size: 1.1875rem; }
 
@@ -299,16 +315,16 @@ body {
 
     <nav class="su-nav su-sheet" id="su-sheet" aria-label="Main">
       <ul class="su-links">
-        <li style="--su-i: 0"><a href="#work" aria-current="page"><span class="su-label">Work</span>
+        <li><a href="#work" aria-current="page"><span class="su-label">Work</span>
           <svg class="su-ring" viewBox="0 0 100 50" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M34 5C62-1 97 7 96 25c-1 18-42 24-72 19C4 40 1 22 14 13 26 5 52 3 72 6"/></svg>
           <svg class="su-scrib" viewBox="0 0 60 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M2 7c10-4 18 3 28 0s18-5 28 1"/></svg></a></li>
-        <li style="--su-i: 1"><a href="#picture-books"><span class="su-label">Picture books</span>
+        <li><a href="#picture-books"><span class="su-label">Picture books</span>
           <svg class="su-scrib" viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M2 8 9 3l7 7 7-7 7 7 7-7 7 7 7-7 7 7 7-7 7 7 7-7 7 7 7-7 7 7 7-7 4 4"/></svg></a></li>
-        <li style="--su-i: 2"><a href="#shop"><span class="su-label">Shop</span>
+        <li><a href="#shop"><span class="su-label">Shop</span>
           <svg class="su-scrib" viewBox="0 0 54 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M2 9c6 0 10-6 8-7s-3 9 6 8 7-8 5-8-2 9 7 8 7-8 5-8-2 9 7 8 8-5 13-3"/></svg></a></li>
-        <li style="--su-i: 3"><a href="#about"><span class="su-label">About</span>
+        <li><a href="#about"><span class="su-label">About</span>
           <svg class="su-scrib" viewBox="0 0 64 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M2 8c6-7 12-7 15-1s9 6 14 0 10-6 14 0 10 5 17-2"/></svg></a></li>
-        <li style="--su-i: 4"><a href="#contact"><span class="su-label">Contact</span>
+        <li><a href="#contact"><span class="su-label">Contact</span>
           <svg class="su-scrib" viewBox="0 0 80 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M3 5c22-3 50-3 74-1M60 3C44 6 22 9 8 10c20 1 44 0 66-1"/></svg></a></li>
       </ul>
     </nav>
@@ -337,6 +353,7 @@ body {
   const wide = window.matchMedia('(min-width: 768px)');
 
   root.setAttribute('data-js', '');
+  sheet.querySelectorAll('li').forEach((li, i) => li.style.setProperty('--su-i', i));
 
   const isOpen = () => sheet.classList.contains('is-open');
   const open = () => {

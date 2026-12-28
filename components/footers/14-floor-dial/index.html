@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="An art deco hotel footer headed by an elevator floor dial whose brass needle swings to each floor link you point at.">
+<meta name="description" content="An art deco footer headed by an elevator dial that draws one mark for each link and swings its brass needle to the one you point at.">
 <title>Floor Dial footer for The Atrium</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -50,11 +50,11 @@ body {
 .fd-wrap {
   max-width: 1120px;
   margin-inline: auto;
-  padding: 56px clamp(20px, 5vw, 64px) 32px;
+  padding: 40px clamp(20px, 5vw, 64px) 24px;
 }
 
 /* Dial */
-.fd-dial { width: min(520px, 100%); margin: 0 auto; }
+.fd-dial { width: min(400px, 100%); margin: 0 auto; }
 .fd-dial svg { display: block; width: 100%; height: auto; overflow: visible; }
 .fd-frame, .fd-tick, .fd-minor, .fd-rays { fill: none; stroke: var(--fd-brass); }
 .fd-frame { stroke-width: 1.5; }
@@ -68,47 +68,39 @@ body {
   opacity: 0.5;
   transition: opacity 400ms ease;
 }
-.fd[data-floor="g"] .fd-mark--g,
-.fd[data-floor="1"] .fd-mark--1,
-.fd[data-floor="2"] .fd-mark--2,
-.fd[data-floor="3"] .fd-mark--3,
-.fd[data-floor="r"] .fd-mark--r { opacity: 1; }
+.fd-mark.is-on { opacity: 1; }
 .fd-needle {
   transform-box: view-box;
   transform-origin: 200px 210px;
-  transform: rotate(-72deg);
   transition: transform 850ms cubic-bezier(0.34, 1.45, 0.64, 1);
 }
-.fd[data-floor="1"] .fd-needle { transform: rotate(-36deg); }
-.fd[data-floor="2"] .fd-needle { transform: rotate(0deg); }
-.fd[data-floor="3"] .fd-needle { transform: rotate(36deg); }
-.fd[data-floor="r"] .fd-needle { transform: rotate(72deg); }
 .fd-needle-arm, .fd-hub { fill: var(--fd-brass); }
 .fd-hub-eye { fill: var(--fd-oxblood-deep); }
 .fd-readout {
-  margin: 12px 0 0;
+  margin: 8px 0 0;
   text-align: center;
   font-family: var(--fd-font-display);
   font-size: 22px;
   line-height: 1.3;
   color: var(--fd-brass);
-  min-height: 1.3em;
 }
+.fd-readout:empty { display: none; }
 
 .fd-name {
-  margin: 32px 0 0;
+  margin: 16px 0 0;
   text-align: center;
   font-family: var(--fd-font-display);
-  font-size: clamp(44px, 7vw, 88px);
+  font-size: clamp(44px, 6vw, 72px);
   line-height: 1;
   overflow-wrap: break-word;
   min-width: 0;
   text-wrap: balance;
 }
-.fd-tag { margin: 12px auto 0; max-width: 36ch; text-align: center; color: var(--fd-ivory-muted); text-wrap: balance; }
+.fd-tag { margin: 8px auto 0; max-width: 36ch; text-align: center; color: var(--fd-ivory-muted); text-wrap: balance; }
+.fd-book { margin: 20px 0 0; text-align: center; }
 
 /* Floors */
-.fd-floors { margin-top: 48px; }
+.fd-floors { margin-top: 32px; }
 .fd-floors ul {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -125,8 +117,8 @@ body {
   min-height: 56px;
   padding: 4px 8px;
   color: var(--fd-ivory);
+  line-height: 1.3;
   text-decoration: none;
-  white-space: nowrap;
 }
 .fd-key {
   display: grid;
@@ -142,7 +134,7 @@ body {
   color: var(--fd-brass);
   transition: transform 200ms ease;
 }
-.fd-room { font-size: 18px; }
+.fd-room { min-width: 0; font-size: 18px; overflow-wrap: anywhere; }
 .fd-floor:hover .fd-key, .fd-floor:focus-visible .fd-key { background: var(--fd-brass); color: var(--fd-oxblood-deep); }
 .fd-floor:hover .fd-room { text-decoration: underline; text-decoration-color: var(--fd-brass); text-underline-offset: 6px; }
 .fd-floor:active .fd-key { transform: scale(0.94); }
@@ -153,8 +145,8 @@ body {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 24px;
-  margin-top: 48px;
-  padding-top: 32px;
+  margin-top: 32px;
+  padding-top: 24px;
   border-top: 1px solid var(--fd-brass-dim);
   text-align: center;
   justify-items: center;
@@ -170,7 +162,7 @@ body {
   text-decoration: underline;
   text-decoration-color: var(--fd-brass-dim);
   text-underline-offset: 6px;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 .fd-tel:hover { text-decoration-color: var(--fd-brass); }
 .fd-tel:active { color: var(--fd-brass); }
@@ -195,21 +187,24 @@ body {
 .fd-btn--solid { background: var(--fd-brass); color: var(--fd-oxblood-deep); }
 .fd-btn:hover { background: var(--fd-brass); color: var(--fd-oxblood-deep); }
 .fd-btn--solid:hover { background: var(--fd-ivory); border-color: var(--fd-ivory); }
-.fd-btn:active { transform: translateY(1px); }
+.fd-btn:active { transform: scale(0.97); }
 .fd-btn:focus-visible { outline: 2px solid var(--fd-ivory); outline-offset: 3px; }
 .fd-btn:disabled { background: transparent; color: var(--fd-ivory-muted); border-style: dashed; cursor: not-allowed; }
 
-.fd-legal { margin: 40px 0 0; text-align: center; font-size: 14px; color: var(--fd-ivory-muted); }
+.fd-legal { margin: 24px 0 0; text-align: center; font-size: 14px; color: var(--fd-ivory-muted); }
 
 @media (min-width: 700px) {
-  .fd-floors ul { grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: none; gap: 16px; }
-  .fd-floor { flex-direction: column; gap: 12px; padding: 8px 4px 12px; }
+  /* A row that stays centred with any number of floors */
+  .fd-floors ul { display: flex; flex-wrap: wrap; justify-content: center; max-width: none; gap: 8px 16px; }
+  .fd-floors li { flex: 0 1 152px; }
+  .fd-floor { flex-direction: column; gap: 12px; padding: 8px 4px 12px; text-align: center; }
   .fd-key { width: 56px; height: 56px; font-size: 26px; }
   .fd-base { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .fd-needle, .fd-mark, .fd-key, .fd-btn { transition: none; }
+  .fd-btn:active, .fd-floor:active .fd-key { transform: none; }
 }
 </style>
 </head>
@@ -220,7 +215,7 @@ body {
 </main>
 <!-- sample page: end -->
 
-<footer class="fd" data-floor="g">
+<footer class="fd">
   <div class="fd-wrap">
     <div class="fd-dial" aria-hidden="true">
       <svg viewBox="0 0 400 228" focusable="false">
@@ -230,33 +225,28 @@ body {
         <circle class="fd-rays" cx="200" cy="210" r="72" pathLength="100" clip-path="url(#fd-upper)"/>
         <path class="fd-frame" d="M8 210 A192 192 0 0 1 392 210 M16 210 A184 184 0 0 1 384 210 M2 210 H398 M10 216 H390"/>
         <path class="fd-minor" pathLength="100" d="M34 210 A166 166 0 0 1 366 210"/>
-        <path class="fd-tick" d="M51.6 161.8 L32.6 155.6 M108.3 83.8 L96.5 67.6 M200 54 L200 34 M291.7 83.8 L303.5 67.6 M348.4 161.8 L367.4 155.6"/>
-        <g text-anchor="middle" dominant-baseline="central">
-          <text class="fd-mark fd-mark--g" x="68.8" y="167.4">G</text>
-          <text class="fd-mark fd-mark--1" x="118.9" y="98.4">1</text>
-          <text class="fd-mark fd-mark--2" x="200" y="72">2</text>
-          <text class="fd-mark fd-mark--3" x="281.1" y="98.4">3</text>
-          <text class="fd-mark fd-mark--r" x="331.2" y="167.4">R</text>
-        </g>
+        <!-- The script draws one mark here for each link in the list of floors -->
+        <g class="fd-marks" text-anchor="middle" dominant-baseline="central"></g>
         <g class="fd-needle">
           <path class="fd-needle-arm" d="M200 70 L205 196 L200 214 L195 196 Z"/>
           <circle class="fd-hub" cx="200" cy="210" r="12"/>
           <circle class="fd-hub-eye" cx="200" cy="210" r="4"/>
         </g>
       </svg>
-      <p class="fd-readout" data-fd-readout>Lobby</p>
+      <p class="fd-readout"></p>
     </div>
 
     <p class="fd-name">The Atrium</p>
     <p class="fd-tag">Rooms, dining and a rooftop terrace above Meridian Square.</p>
+    <p class="fd-book"><a class="fd-btn fd-btn--solid" href="#reserve">Reserve a room</a></p>
 
     <nav class="fd-floors" aria-label="Floors">
       <ul>
-        <li><a class="fd-floor" href="#lobby" data-floor="g" data-name="Lobby"><span class="fd-key" aria-hidden="true">G</span><span class="fd-room">Lobby</span></a></li>
-        <li><a class="fd-floor" href="#rooms" data-floor="1" data-name="Rooms"><span class="fd-key" aria-hidden="true">1</span><span class="fd-room">Rooms</span></a></li>
-        <li><a class="fd-floor" href="#dining" data-floor="2" data-name="Dining"><span class="fd-key" aria-hidden="true">2</span><span class="fd-room">Dining</span></a></li>
-        <li><a class="fd-floor" href="#spa" data-floor="3" data-name="Spa"><span class="fd-key" aria-hidden="true">3</span><span class="fd-room">Spa</span></a></li>
-        <li><a class="fd-floor" href="#rooftop" data-floor="r" data-name="Rooftop"><span class="fd-key" aria-hidden="true">R</span><span class="fd-room">Rooftop</span></a></li>
+        <li><a class="fd-floor" href="#lobby"><span class="fd-key" aria-hidden="true">G</span><span class="fd-room">Lobby</span></a></li>
+        <li><a class="fd-floor" href="#rooms"><span class="fd-key" aria-hidden="true">1</span><span class="fd-room">Rooms</span></a></li>
+        <li><a class="fd-floor" href="#dining"><span class="fd-key" aria-hidden="true">2</span><span class="fd-room">Dining</span></a></li>
+        <li><a class="fd-floor" href="#spa"><span class="fd-key" aria-hidden="true">3</span><span class="fd-room">Spa</span></a></li>
+        <li><a class="fd-floor" href="#rooftop"><span class="fd-key" aria-hidden="true">R</span><span class="fd-room">Rooftop</span></a></li>
       </ul>
     </nav>
 
@@ -267,8 +257,8 @@ body {
       </div>
       <div>
         <h2>Reservations</h2>
-        <p><a class="fd-tel" href="tel:+440000000000">+44 0000 000 000</a></p>
-        <p><a class="fd-btn fd-btn--solid" href="#reserve">Reserve a room</a></p>
+        <p><a class="fd-tel" href="tel:+441175550140">+44 117 555 0140</a></p>
+        <p><a class="fd-tel" href="mailto:stay@theatrium.example">stay@theatrium.example</a></p>
       </div>
       <div>
         <h2>Going up</h2>
@@ -284,42 +274,62 @@ body {
 (function () {
   var root = document.querySelector('.fd');
   if (!root) return;
+  root.setAttribute('data-js', '');
   var list = root.querySelector('.fd-floors');
-  var readout = root.querySelector('[data-fd-readout]');
+  var links = Array.prototype.slice.call(root.querySelectorAll('.fd-floor'));
+  var marks = root.querySelector('.fd-marks');
+  var needle = root.querySelector('.fd-needle');
+  var readout = root.querySelector('.fd-readout');
   var topLink = root.querySelector('[data-fd-top]');
-  var names = { g: 'Lobby', '1': 'Rooms', '2': 'Dining', '3': 'Spa', r: 'Rooftop' };
-  var rest = 'g';
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (!links.length) return;
 
-  function go(floor) {
-    if (!names[floor]) return;
-    root.setAttribute('data-floor', floor);
-    readout.textContent = names[floor];
+  // One tick and one letter for each link, spread evenly over the dial. Angles count from straight up.
+  function angle(i) { return links.length < 2 ? 0 : -72 + 144 * i / (links.length - 1); }
+  function at(deg, r) { var a = deg * Math.PI / 180; return [200 + r * Math.sin(a), 210 - r * Math.cos(a)]; }
+  function svg(name, attrs) {
+    var el = document.createElementNS('http://www.w3.org/2000/svg', name);
+    for (var k in attrs) el.setAttribute(k, attrs[k]);
+    return marks.appendChild(el);
   }
+  var letters = links.map(function (a, i) {
+    var p = at(angle(i), 138);
+    svg('path', { 'class': 'fd-tick', d: 'M' + at(angle(i), 156).join(' ') + ' L' + at(angle(i), 176).join(' ') });
+    var text = svg('text', { 'class': 'fd-mark', x: p[0], y: p[1] });
+    text.textContent = a.querySelector('.fd-key').textContent;
+    return text;
+  });
+
+  function go(i) {
+    needle.style.transform = 'rotate(' + angle(i) + 'deg)';
+    readout.textContent = links[i].querySelector('.fd-room').textContent;
+    letters.forEach(function (t, k) { t.classList.toggle('is-on', k === i); });
+  }
+  var rest = 0;
+  go(rest);
 
   function floorOf(target) {
-    var a = target && target.closest ? target.closest('.fd-floor') : null;
-    return a ? a.getAttribute('data-floor') : null;
+    return links.indexOf(target && target.closest ? target.closest('.fd-floor') : null);
   }
 
   list.addEventListener('pointerover', function (e) {
     var f = floorOf(e.target);
-    if (f) go(f);
+    if (f >= 0) go(f);
   });
   list.addEventListener('pointerleave', function () {
     if (!list.contains(document.activeElement)) go(rest);
   });
   list.addEventListener('focusin', function (e) {
     var f = floorOf(e.target);
-    if (f) go(f);
+    if (f >= 0) go(f);
   });
   list.addEventListener('focusout', function (e) {
     if (!list.contains(e.relatedTarget)) go(rest);
   });
 
-  topLink.addEventListener('click', function (e) {
+  if (topLink) topLink.addEventListener('click', function (e) {
     e.preventDefault();
-    go('r');
+    go(links.length - 1);
     window.scrollTo({ top: 0, behavior: reduce.matches ? 'auto' : 'smooth' });
   });
 })();

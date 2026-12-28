@@ -8,7 +8,7 @@ A slim top row. Then a row with the headline, sentence and button on the left, a
 
 ## Art direction
 
-Deep night blue, white text and one flat yellow for the line and the area under it. The area is the same yellow mixed into the blue, not a fade. Set everything in Instrument Sans, slightly narrow for the headline and the number, with fixed-width figures. Two faint lines mark 1,000 and 2,000 visits. No glow, shadow or gradient.
+Deep night blue, white text and one flat yellow for the line and the area under it. The area is the same yellow mixed into the blue, not a fade. Set everything in Instrument Sans, slightly narrow for the headline and the number, with fixed-width figures. Two faint lines mark round numbers, here 1,000 and 2,000 visits. No glow, shadow or gradient.
 
 ## Exact values
 
@@ -27,7 +27,7 @@ Match these values. They were measured from the finished component.
 
 **Type and sizes**
 
-- Largest words ("2,235") at 1440px wide: Instrument Sans, 174.4px, weight 500, width 75%, line height 0.78, letter spacing -0.055em. At 390px wide: 120.9px.
+- Largest words ("1,903") at 1440px wide: Instrument Sans, 174.4px, weight 500, width 75%, line height 0.78, letter spacing -0.055em. At 390px wide: 120.9px.
 - Body text: Instrument Sans, 19px, weight 400, line height 1.45, letter spacing 0, in `#b0bbd2`.
 - Main button "See your own numbers": 56px tall, corners 8px, side padding 28px, 18px at weight 600, `#0b152d` on `#f7d22a`. Full width on phones.
 
@@ -41,7 +41,7 @@ A native range input covers the chart, so arrow keys, Home and End work, and eac
 
 ## Content
 
-Headline: "See what changed, and why." Sentence: "Every jump in your traffic, with the reason beside it." Button: "See your own numbers". Make 60 days of believable sample visits from a fixed formula, with weekly dips and three events. Work out every change from the data.
+Headline: "See what changed, and why." Sentence: "Every jump in your traffic, with the reason beside it." Button: "See your own numbers". Sixty days of believable sample visits, with weekly dips and three events. Work out every change from the data. To use your own numbers, paste a plain list into `data-values` in the HTML, one number for each day, with spaces, commas or new lines between them. `data-start` is the first day and `data-what` says what is counted, such as "Energy used" or "Orders". Each note is a button with its date and a few words; keep the dates at least a week apart. The scale, the two lines and the size of the number follow by themselves. No photo is needed.
 
 ## Dependencies
 
@@ -55,6 +55,7 @@ Use the project's own component structure, fonts, spacing and colour tokens wher
 
 - The number always matches the point under the line.
 - The change is worked out from the day one week earlier.
+- A pasted list of any length and size draws a full chart with round marks.
 - The three notes never overlap each other or leave the screen.
 - The headline, sentence and button are visible at 1280 by 800 without scrolling.
 - A finger can move along the chart and still scroll the page.

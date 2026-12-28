@@ -339,19 +339,22 @@ body {
 .cd-sub { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; font-size: 1.125rem; font-weight: 700; }
 .cd-sub span:first-child { font-weight: 600; }
 .cd-checkout {
+  display: grid;
+  place-items: center;
   min-height: 52px;
   border: 0;
   border-radius: 999px;
   background: var(--cd-berry);
-  color: var(--cd-on-berry);
   font: inherit;
   font-size: 1.0625rem;
   font-weight: 800;
   white-space: nowrap;
   cursor: pointer;
 }
+.cd .cd-checkout { color: var(--cd-on-berry); }
 .cd-checkout:hover { background: var(--cd-berry-deep); }
-.cd-checkout:disabled { opacity: 0.5; cursor: not-allowed; }
+.cd-checkout:active { transform: translateY(1px); }
+.cd-checkout[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
 .cd-demo-note { margin: 0; color: var(--cd-muted); font-size: 0.9375rem; }
 
 @media (min-width: 600px) {
@@ -383,7 +386,7 @@ body {
     margin-top: 12px;
     border-top: 1px solid var(--cd-rule);
   }
-  .cd-links { display: flex; gap: 32px; }
+  .cd-links { display: flex; flex-wrap: wrap; gap: 0 clamp(16px, 2.6vw, 32px); }
   .cd-links a {
     position: relative;
     min-height: 52px;
@@ -398,8 +401,8 @@ body {
     position: absolute;
     left: 0;
     right: 0;
-    bottom: 12px;
-    height: 2px;
+    bottom: 11px;
+    height: 3px;
     background: currentColor;
     transform: scaleX(0);
     transform-origin: 0 50%;
@@ -413,7 +416,8 @@ body {
     align-self: stretch;
     display: flex;
     align-items: center;
-    margin-top: 12px;
+    margin: 12px 0 0 -24px; /* its rule meets the one over the links */
+    padding-left: 24px;
     border-top: 1px solid var(--cd-rule);
     white-space: nowrap;
   }
@@ -429,7 +433,7 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .cd-drawer, .cd-drawer::backdrop, .cd[data-js] .cd-toast, .cd-links a::after { transition: none; }
   .cd-count.is-pop { animation: none; }
-  .cd-add:active, .cd-menu-btn:active, .cd-bag:active, .cd-close:active, .cd-step button:active { transform: none; }
+  .cd-add:active, .cd-menu-btn:active, .cd-bag:active, .cd-close:active, .cd-checkout:active, .cd-step button:active { transform: none; }
 }
 
 /* sample page: start. It stands in for your own page; delete up to "sample page: end". */
@@ -508,8 +512,9 @@ body {
       </div>
       <div class="cd-sheet-foot">
         <p class="cd-sub"><span>Sample subtotal</span><span class="cd-total">£5.20</span></p>
-        <button class="cd-checkout" type="button" disabled aria-describedby="cd-demo-note">Checkout</button>
-        <p class="cd-demo-note" id="cd-demo-note">Checkout is switched off in this demo.</p>
+        <!-- Put the address of your own basket or payment page here. -->
+        <a class="cd-checkout" href="#checkout" aria-describedby="cd-demo-note">Go to checkout</a>
+        <p class="cd-demo-note" id="cd-demo-note">You choose a pick-up time and pay on the next page.</p>
       </div>
     </div>
   </dialog>
@@ -542,18 +547,20 @@ body {
   const total = root.querySelector('.cd-total');
   const closeBtn = root.querySelector('.cd-close');
   const search = root.querySelector('.cd-search');
+  const checkout = root.querySelector('.cd-checkout');
   const html = document.documentElement;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   const money = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP' });
 
   root.setAttribute('data-js', '');
 
-  // Products come from the page; the bag starts with one loaf.
+  // Products come from the page: any element with data-cd-id, data-cd-name and data-cd-price.
+  // In this sample the bag starts with one of the first. Start it with your shop's own basket.
   const products = new Map();
   document.querySelectorAll('[data-cd-id]').forEach((el) => {
     products.set(el.dataset.cdId, { name: el.dataset.cdName, price: Number(el.dataset.cdPrice) });
   });
-  const bagItems = new Map([['sourdough', 1]]);
+  const bagItems = new Map([...products.keys()].slice(0, 1).map((id) => [id, 1]));
 
   const itemCount = () => [...bagItems.values()].reduce((a, b) => a + b, 0);
   const plural = (n) => n + (n === 1 ? ' item' : ' items');
@@ -607,6 +614,8 @@ body {
     });
     total.textContent = money.format(sum);
     empty.hidden = n > 0;
+    if (n) checkout.removeAttribute('aria-disabled');
+    else checkout.setAttribute('aria-disabled', 'true');
   };
 
   // Add from the counter.
@@ -690,6 +699,14 @@ body {
   });
   drawer.addEventListener('click', (event) => {
     if (event.target === drawer) closeDrawer();
+  });
+  checkout.addEventListener('click', (event) => {
+    const demo = checkout.getAttribute('href') === '#checkout';
+    if (itemCount() && !demo) return;
+    event.preventDefault();
+    if (!itemCount()) return;
+    closeDrawer();
+    say('Demo: your basket or payment page opens here.');
   });
 
   // Phone menu: a disclosure under the bar.

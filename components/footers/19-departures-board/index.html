@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="A travel magazine footer laid out as a split-flap departures board whose rows flip their characters when you point at them.">
+<meta name="description" content="A footer laid out as a split-flap departures board: every link is a row of letter tiles that flip when you point at it.">
 <title>Departures Board footer for Interline</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,9 +38,8 @@ body {
 .demo-page p { margin: 0; font-size: 1.375rem; line-height: 1.4; text-wrap: balance; }
 
 .db {
-  --db-w: 19px;
-  --db-h: 30px;
-  --db-size: 16px;
+  /* Tile width. The script makes it smaller when the longest name needs the room. */
+  --db-w: 22px;
   margin-top: auto;
   background: var(--db-field);
   color: var(--db-yellow);
@@ -84,14 +83,14 @@ body {
   min-width: 0;
 }
 .db-tag { margin: 8px 0 0; color: var(--db-dim); max-width: 34ch; text-wrap: balance; }
-.db-clock { margin: 0; display: grid; gap: 8px; justify-items: start; }
+.db-clock { --db-w: 22px; margin: 0; display: grid; gap: 8px; justify-items: start; }
 .db-clock-label { font-size: 15px; color: var(--db-dim); }
 
 /* Board */
 .db-board { margin-top: 24px; }
 .db-head, .db-row {
   display: grid;
-  grid-template-columns: max-content max-content;
+  grid-template-columns: max-content minmax(0, 1fr);
   grid-template-areas: "dest dest" "gate status";
   justify-content: start;
   align-items: center;
@@ -106,9 +105,9 @@ body {
 .db-head .db-c-gate { grid-area: gate; }
 .db-head .db-c-status { grid-area: status; }
 /* Column widths match the tile count, so header and rows line up with or without tiles */
-.db-c-dest, .db-dest { min-width: calc(12 * var(--db-w) + 22px); }
-.db-c-gate, .db-gate { min-width: calc(2 * var(--db-w) + 2px); }
-.db-c-status, .db-status { min-width: calc(10 * var(--db-w) + 18px); }
+.db-c-dest, .db-dest { min-width: calc(var(--db-n1, 12) * (var(--db-w) + 2px) - 2px); }
+.db-c-gate, .db-gate { min-width: calc(var(--db-n2, 2) * (var(--db-w) + 2px) - 2px); }
+.db-c-status, .db-status { min-width: calc(var(--db-n3, 10) * (var(--db-w) + 2px) - 2px); }
 .db-board ol { margin: 0; padding: 0; list-style: none; }
 .db-row {
   min-height: 56px;
@@ -131,24 +130,25 @@ body {
   width: 3px;
   background: var(--db-yellow);
 }
-.db-row:active { transform: translateY(1px); }
+.db-row:active { background: var(--db-flap); }
 .db-row:focus-visible { outline: 2px solid var(--db-yellow); outline-offset: -2px; background: var(--db-row-hover); }
 
 .db-flap {
-  display: inline-flex;
-  gap: 2px;
+  display: inline-grid;
+  justify-content: start;
+  gap: 4px;
   font-family: var(--db-font-mono);
   font-weight: 500;
-  font-size: var(--db-size);
+  font-size: calc(var(--db-w) * 0.86);
   line-height: 1;
-  white-space: pre;
 }
+.db-line { display: flex; gap: 2px; }
 .db-tile {
   position: relative;
   display: inline-grid;
   place-items: center;
   width: var(--db-w);
-  height: var(--db-h);
+  height: calc(var(--db-w) * 1.56);
   overflow: hidden;
   border-radius: 3px;
   background: linear-gradient(var(--db-flap-top) 0 50%, var(--db-flap) 50% 100%);
@@ -170,7 +170,7 @@ body {
   to { transform: scaleY(1); opacity: 1; }
 }
 .db-flap--alert .db-tile { background: var(--db-yellow); color: var(--db-field); }
-.db-flap--alert .db-tile::after { opacity: 0.5; }
+.db-flap--alert .db-tile::after { opacity: 0.2; }
 .db-flap--alert:not(:has(.db-tile)) { background: var(--db-yellow); color: var(--db-field); padding: 4px 8px; }
 
 /* Base */
@@ -180,10 +180,31 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 8px 32px;
-  margin-top: 32px;
+  margin-top: 16px;
   padding-top: 16px;
   border-top: 2px solid var(--db-flap);
 }
+.db-base address { font-style: normal; color: var(--db-dim); }
+.db-base address a { display: inline-flex; align-items: center; min-height: 44px; margin-right: 24px; color: var(--db-yellow); text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.db-base address a:hover { text-decoration-thickness: 2px; }
+.db-base address a:active { color: var(--db-dim); }
+.db-base address a:focus-visible, .db-go:focus-visible { outline: 2px solid var(--db-yellow); outline-offset: 3px; }
+.db-go {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: 3px;
+  background: var(--db-yellow);
+  color: var(--db-field);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.db-go:hover { background: var(--db-page); }
+.db-go:active { transform: scale(0.97); }
+.db-low { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 32px; }
 .db-social ul { display: flex; flex-wrap: wrap; gap: 0 24px; margin: 0; padding: 0; list-style: none; }
 .db-social a {
   display: inline-flex;
@@ -200,11 +221,7 @@ body {
 .db-social a:focus-visible { outline: 2px solid var(--db-yellow); outline-offset: 2px; }
 .db-legal { margin: 0; font-size: 14px; color: var(--db-dim); }
 
-@media (min-width: 360px) {
-  .db { --db-w: 22px; --db-h: 34px; --db-size: 18px; }
-}
 @media (min-width: 720px) {
-  .db { --db-w: 20px; --db-h: 32px; --db-size: 17px; }
   .db-head, .db-row {
     grid-template-columns: max-content max-content max-content;
     grid-template-areas: "dest gate status";
@@ -214,13 +231,15 @@ body {
   .db-clock { justify-items: end; }
 }
 @media (min-width: 1100px) {
-  .db { --db-w: 28px; --db-h: 44px; --db-size: 24px; }
-  .db-row { min-height: 64px; }
+  .db { --db-w: 26px; }
+  .db-clock { --db-w: 26px; }
+  .db-row { min-height: 56px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .db-tile.is-flip .db-glyph { animation: none; }
-  .db-row:active { transform: none; }
+  .db-go { transition: none; }
+  .db-go:active { transform: none; }
 }
 </style>
 </head>
@@ -240,7 +259,7 @@ body {
       </div>
       <p class="db-clock">
         <span class="db-clock-label">Your local time</span>
-        <span class="db-flap" data-flap="5" data-db-clock>--:--</span>
+        <span class="db-flap" data-db-clock>--:--</span>
       </p>
     </div>
 
@@ -250,17 +269,23 @@ body {
         <span class="db-c-gate">Gate</span>
         <span class="db-c-status">Status</span>
       </div>
+      <!-- Type any names here. The tiles count themselves, get narrower, and wrap a long name onto a second line. -->
       <ol>
-        <li><a class="db-row" href="#features" aria-current="page"><span class="db-flap db-dest" data-flap="12">Features</span><span class="db-vh">, gate </span><span class="db-flap db-gate" data-flap="2">01</span><span class="db-vh">, </span><span class="db-flap db-status" data-flap="10">Boarding</span></a></li>
-        <li><a class="db-row" href="#destinations"><span class="db-flap db-dest" data-flap="12">Destinations</span><span class="db-vh">, gate </span><span class="db-flap db-gate" data-flap="2">02</span><span class="db-vh">, </span><span class="db-flap db-status" data-flap="10">On time</span></a></li>
-        <li><a class="db-row" href="#field-notes"><span class="db-flap db-dest" data-flap="12">Field notes</span><span class="db-vh">, gate </span><span class="db-flap db-gate" data-flap="2">03</span><span class="db-vh">, </span><span class="db-flap db-status" data-flap="10">On time</span></a></li>
-        <li><a class="db-row" href="#print"><span class="db-flap db-dest" data-flap="12">Print issue</span><span class="db-vh">, gate </span><span class="db-flap db-gate" data-flap="2">04</span><span class="db-vh">, </span><span class="db-flap db-status" data-flap="10">On time</span></a></li>
-        <li><a class="db-row" href="#about"><span class="db-flap db-dest" data-flap="12">About</span><span class="db-vh">, gate </span><span class="db-flap db-gate" data-flap="2">05</span><span class="db-vh">, </span><span class="db-flap db-status" data-flap="10">On time</span></a></li>
-        <li><a class="db-row" href="#subscribe"><span class="db-flap db-dest" data-flap="12">Subscribe</span><span class="db-vh">, gate </span><span class="db-flap db-gate" data-flap="2">06</span><span class="db-vh">, </span><span class="db-flap db-status db-flap--alert" data-flap="10">Final call</span></a></li>
+        <li><a class="db-row" href="#features"><span class="db-flap db-dest">Features</span> <span class="db-flap db-gate">01</span> <span class="db-flap db-status">Boarding</span></a></li>
+        <li><a class="db-row" href="#destinations"><span class="db-flap db-dest">Destinations</span> <span class="db-flap db-gate">02</span> <span class="db-flap db-status">On time</span></a></li>
+        <li><a class="db-row" href="#field-notes"><span class="db-flap db-dest">Field notes</span> <span class="db-flap db-gate">03</span> <span class="db-flap db-status">On time</span></a></li>
+        <li><a class="db-row" href="#print"><span class="db-flap db-dest">Print issue</span> <span class="db-flap db-gate">04</span> <span class="db-flap db-status db-flap--alert">Final call</span></a></li>
+        <li><a class="db-row" href="#about"><span class="db-flap db-dest">About</span> <span class="db-flap db-gate">05</span> <span class="db-flap db-status">On time</span></a></li>
+        <li><a class="db-row" href="#contact"><span class="db-flap db-dest">Contact</span> <span class="db-flap db-gate">06</span> <span class="db-flap db-status">On time</span></a></li>
       </ol>
     </nav>
 
     <div class="db-base">
+      <address>8 Signal Yard, London E8 3RL<br>
+        <a href="mailto:desk@interline.example">desk@interline.example</a>
+        <a href="tel:+442055550163">+44 20 5555 0163</a></address>
+      <a class="db-go" href="#subscribe">Get the next issue</a>
+      <div class="db-low">
       <nav class="db-social" aria-label="Elsewhere">
         <ul>
           <li><a href="#instagram">Instagram</a></li>
@@ -269,6 +294,7 @@ body {
         </ul>
       </nav>
       <p class="db-legal">© 2026 Interline, a fictional demo magazine.</p>
+      </div>
     </div>
   </div>
 </footer>
@@ -277,10 +303,11 @@ body {
 (function () {
   var root = document.querySelector('.db');
   if (!root) return;
+  root.setAttribute('data-js', '');
   var CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
   var NBSP = '\u00a0';
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var flaps = Array.prototype.slice.call(root.querySelectorAll('[data-flap]'));
+
   var rows = Array.prototype.slice.call(root.querySelectorAll('.db-row'));
   var clock = root.querySelector('[data-db-clock]');
 
@@ -295,68 +322,103 @@ body {
     tile.classList.add('is-flip');
   }
 
-  // Split each flap's text into tiles. The real text stays for assistive tech.
-  function build(el) {
-    var size = parseInt(el.getAttribute('data-flap'), 10);
-    var text = el.textContent.trim();
+  // Break a name into lines of tiles, at the spaces where that is possible.
+  function wrap(text, size) {
+    var lines = [''];
+    text.split(/\s+/).forEach(function (word) {
+      var last = lines[lines.length - 1];
+      if (last && (last + ' ' + word).length <= size) { lines[lines.length - 1] = last + ' ' + word; return; }
+      if (last) lines.push('');
+      while (word.length > size) { lines[lines.length - 1] = word.slice(0, size - 1) + '-'; word = word.slice(size - 1); lines.push(''); }
+      lines[lines.length - 1] = word;
+    });
+    return lines.map(function (l) { return (l + new Array(size + 1).join(' ')).slice(0, size); });
+  }
+
+  // Set a text in tiles. The real text stays for screen readers.
+  function build(el, size) {
+    var lines = wrap(el.text, size);
+    el.size = size;
     el.textContent = '';
-    var label = document.createElement('span');
-    label.className = 'db-vh';
-    label.textContent = text;
-    var strip = document.createElement('span');
-    strip.setAttribute('aria-hidden', 'true');
-    strip.style.display = 'contents';
+    el.label = document.createElement('span');
+    el.label.className = 'db-vh';
+    el.label.textContent = el.text;
+    el.appendChild(el.label);
     el.tiles = [];
-    for (var i = 0; i < size; i++) {
-      var tile = document.createElement('span');
-      tile.className = 'db-tile';
-      tile.glyph = document.createElement('span');
-      tile.glyph.className = 'db-glyph';
-      tile.appendChild(tile.glyph);
-      setGlyph(tile, text.charAt(i) || ' ', false);
-      el.tiles.push(tile);
-      strip.appendChild(tile);
-    }
-    el.text = text;
-    el.label = label;
-    el.token = 0;
-    el.appendChild(label);
-    el.appendChild(strip);
+    el.token = (el.token || 0) + 1;
+    lines.forEach(function (line) {
+      var strip = document.createElement('span');
+      strip.className = 'db-line';
+      strip.setAttribute('aria-hidden', 'true');
+      line.split('').forEach(function (ch) {
+        var tile = document.createElement('span');
+        tile.className = 'db-tile';
+        tile.glyph = document.createElement('span');
+        tile.glyph.className = 'db-glyph';
+        tile.appendChild(tile.glyph);
+        setGlyph(tile, ch, false);
+        el.tiles.push(tile);
+        strip.appendChild(tile);
+      });
+      el.appendChild(strip);
+    });
   }
 
   // spin: run every tile in the text through random letters; otherwise only flip tiles that change.
   function flipTo(el, text, spin, delay) {
-    var token = ++el.token;
+    var token = ++el.token, letters = wrap(text, el.size).join('');
     el.text = text;
     el.label.textContent = text;
     el.tiles.forEach(function (tile, i) {
-      var target = text.charAt(i) || ' ';
+      var target = letters.charAt(i) || ' ';
       if (reduce.matches) { setGlyph(tile, target, false); return; }
       var steps;
-      if (spin) steps = i < text.length ? 3 + Math.floor(Math.random() * 4) : (tile.ch !== target ? 1 : 0);
+      if (spin) steps = target !== ' ' ? 2 + Math.floor(Math.random() * 4) : (tile.ch !== target ? 1 : 0);
       else steps = tile.ch !== target ? 2 : 0;
       for (var s = 0; s < steps; s++) {
         (function (s, last) {
           setTimeout(function () {
             if (el.token !== token) return;
             setGlyph(tile, last ? target : randomChar(), true);
-          }, (delay || 0) + i * 32 + s * 64);
+          }, (delay || 0) + i * 16 + s * 48);
         })(s, s === steps - 1);
       }
     });
   }
 
-  flaps.forEach(build);
+  // Count the tiles: as many as the longest text in each column, as wide as the room allows.
+  var columns = ['.db-dest', '.db-gate', '.db-status'].map(function (s) { return Array.prototype.slice.call(root.querySelectorAll(s)); });
+  columns.concat([[clock]]).forEach(function (col) { col.forEach(function (el) { el.text = el.textContent.trim(); }); });
+  function layout() {
+    root.style.removeProperty('--db-w');
+    var most = parseFloat(getComputedStyle(root).getPropertyValue('--db-w')), least = 16;
+    var room = root.querySelector('.db-board').clientWidth - 24, wide = window.matchMedia('(min-width: 720px)').matches;
+    var need = columns.map(function (col) { return Math.max.apply(null, col.map(function (el) { return el.text.length; }).concat(1)); });
+    var side = need[1] + need[2], space = wide ? room - 48 : room;
+    // Phones: the name has a line of its own. Wide screens: all three share one.
+    var w = Math.max(least, Math.min(most, wide ? space / (need[0] + side) - 2 : Math.min(space / need[0], (space - 16) / side) - 2));
+    var left = Math.floor((space + 2) / (w + 2)) - (wide ? side : 0);
+    var counts = [Math.max(4, Math.min(need[0], left)), need[1], wide ? need[2] : Math.max(4, Math.min(need[2], Math.floor((space - 16) / (w + 2)) - need[1]))];
+    root.style.setProperty('--db-w', w + 'px');
+    columns.forEach(function (col, i) {
+      root.style.setProperty('--db-n' + (i + 1), counts[i]);
+      col.forEach(function (el) { if (el.size !== counts[i]) build(el, counts[i]); });
+    });
+  }
+  build(clock, 5);
+  layout();
+  var width = window.innerWidth;
+  window.addEventListener('resize', function () { if (window.innerWidth !== width) { width = window.innerWidth; layout(); } });
 
   function flipRow(row, delay) {
-    Array.prototype.forEach.call(row.querySelectorAll('[data-flap]'), function (el, k) {
-      flipTo(el, el.text, true, (delay || 0) + k * 90);
+    Array.prototype.forEach.call(row.querySelectorAll('.db-flap'), function (el, k) {
+      flipTo(el, el.text, true, (delay || 0) + k * 60);
     });
   }
 
   rows.forEach(function (row) {
-    row.addEventListener('pointerenter', function () { flipRow(row, 0); });
-    row.addEventListener('focus', function () { flipRow(row, 0); });
+    row.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') flipRow(row, 0); });
+    row.addEventListener('focus', function () { if (row.matches(':focus-visible')) flipRow(row, 0); });
   });
 
   // Arrival: the whole board flips once when it first scrolls into view.
@@ -364,7 +426,7 @@ body {
     var io = new IntersectionObserver(function (entries) {
       if (!entries[0].isIntersecting) return;
       io.disconnect();
-      rows.forEach(function (row, r) { flipRow(row, r * 140); });
+      rows.forEach(function (row, r) { flipRow(row, r * 90); });
     }, { threshold: 0.4 });
     io.observe(root.querySelector('.db-board'));
   }

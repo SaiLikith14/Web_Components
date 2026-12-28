@@ -15,8 +15,8 @@ for (const src of process.argv.slice(2)) {
   }
   for (const k in parts) parts[k] = parts[k].join('\n').trim();
   const m = eval('(' + parts.meta + ')');
-  const p = m.p, hero = m.dir.startsWith('hero'), cta = m.dir.startsWith('cta'), feat = m.dir.startsWith('feature');
-  const kind = hero ? 'hero' : cta ? 'call to action' : feat ? 'features' : 'cards';
+  const p = m.p, hero = m.dir.startsWith('hero'), cta = m.dir.startsWith('cta'), faq = m.dir.startsWith('faq'), feat = faq || m.dir.startsWith('feature');
+  const kind = hero ? 'hero' : cta ? 'call to action' : faq ? 'FAQ' : feat ? 'features' : 'cards';
   const THREE = m.three ? `https://cdn.jsdelivr.net/npm/three@${m.three}/build/three.module.min.js` : '';
   const photo = (s) => s
     // {{img:set:index:width:extra attributes}}

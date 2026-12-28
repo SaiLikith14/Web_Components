@@ -40,7 +40,7 @@ body { background: var(--rw-bg); color: var(--rw-ink); font-family: var(--rw-fon
 .rw-glass::after { content: ""; position: absolute; inset: 0; background: var(--rw-fog); opacity: 0.68; }
 .rw-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(16px); scale: 1.06; }
 .rw canvas { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; touch-action: pan-y; }
-.rw-word { position: relative; z-index: 1; margin-top: -42cqh; font: 700 min(19.5cqw, 46cqh)/0.9 var(--rw-finger); letter-spacing: -0.045em; white-space: nowrap; rotate: -2deg; }
+.rw-word { position: relative; z-index: 1; margin: -42cqh 0 0; text-align: center; font: 700 min(19.5cqw, 46cqh)/0.9 var(--rw-finger); letter-spacing: -0.045em; white-space: nowrap; rotate: -2deg; }
 .rw[data-live] .rw-glass::after { display: none; }
 .rw[data-live] .rw-word { opacity: 0; pointer-events: none; }
 .rw-slip { position: absolute; z-index: 2; right: max(32px, calc((100vi - 1760px) / 2)); bottom: 32px; width: 392px; padding: 24px; background: var(--rw-slip); }
@@ -69,7 +69,6 @@ body { background: var(--rw-bg); color: var(--rw-ink); font-family: var(--rw-fon
   .rw { height: auto; min-height: 100svh; }
   .rw-glass { position: relative; height: 62svh; min-height: 400px; }
   .rw-word { margin-top: 0; font-size: min(31cqw, 40cqh); line-height: 0.95; }
-  .rw-word span { display: block; }
   .rw-slip { position: static; width: 100%; padding: 20px 20px 24px; }
 }
 </style>
@@ -79,7 +78,7 @@ body { background: var(--rw-bg); color: var(--rw-ink); font-family: var(--rw-fon
   <section class="rw" aria-labelledby="rw-word">
     <div class="rw-glass">
       <img src="https://images.unsplash.com/photo-1761393574666-c7b435ef2983?w=2000&amp;q=80&amp;auto=format&amp;fit=crop" alt="A small Japanese bar at night, with paper lanterns, a blue curtain and someone stepping in" class="rw-photo" crossorigin="anonymous">
-      <h1 class="rw-word" id="rw-word"><span>Soup’s</span> <span>on.</span></h1>
+      <h1 class="rw-word" id="rw-word">Soup’s on.</h1>
       <canvas aria-hidden="true"></canvas>
     </div>
     <form class="rw-slip">
@@ -115,6 +114,31 @@ body { background: var(--rw-bg); color: var(--rw-ink); font-family: var(--rw-fon
   const chosen = () => { const n = form.elements['rw-n'].value; return `${n} ${n === '1' ? 'stool' : 'stools'} at ${form.elements['rw-t'].value}`; };
   form.addEventListener('change', () => { save.textContent = `Save ${chosen()}`; say.textContent = ''; });
   form.addEventListener('submit', (e) => { e.preventDefault(); say.textContent = `Saved: ${chosen()}. This is a demo, so nothing is sent.`; });
+
+  // Any headline works. Type plain text in the heading: it is split into even lines and only shrinks when it has to.
+  // To choose the lines yourself, wrap each one in a <span>. room() returns the space the words may use, in pixels.
+  const typed = new WeakMap();
+  function fitHeadline(h, { lines = 3, room }) {
+    if (!typed.has(h)) typed.set(h, { words: h.textContent.trim().split(/\s+/), own: [...h.querySelectorAll(':scope > span')].map((s) => s.textContent.trim().replace(/\s+/g, ' ')).filter(Boolean) });
+    h.style.fontSize = '';
+    const { words, own } = typed.get(h), css = getComputedStyle(h), cap = parseFloat(css.fontSize), high = (parseFloat(css.lineHeight) || cap * 1.1) / cap, { width, height } = room();
+    const pen = fitHeadline.pen ??= document.createElement('canvas').getContext('2d');
+    pen.font = `${css.fontStyle} ${css.fontWeight} ${cap}px ${css.fontFamily}`; pen.letterSpacing = css.letterSpacing === 'normal' ? '0px' : css.letterSpacing;
+    const long = (t) => pen.measureText(css.textTransform === 'uppercase' ? t.toUpperCase() : t).width, size = (set) => Math.min(cap, (cap * width) / Math.max(...set.map(long)), height / (set.length * high));
+    // The most even way to break the words into n lines
+    const split = (from, n) => {
+      if (n === 1) return [words.slice(from).join(' ')];
+      let best = null, least = Infinity;
+      for (let i = from + 1; i <= words.length - n + 1; i++) { const set = [words.slice(from, i).join(' '), ...split(i, n - 1)], w = Math.max(...set.map(long)); if (w < least) { least = w; best = set; } }
+      return best;
+    };
+    const ways = Array.from({ length: Math.min(lines, words.length) }, (_, i) => split(0, i + 1)), top = Math.max(...ways.map(size));
+    const set = own.length > 1 && size(own) >= top * 0.8 ? own : ways.find((w) => size(w) >= top * 0.94), px = Math.floor(size(set) * 10) / 10;
+    h.removeAttribute('aria-label');
+    h.replaceChildren(...set.flatMap((t, i) => { const s = document.createElement('span'); s.style.display = 'block'; s.style.whiteSpace = 'nowrap'; s.textContent = t; return i ? [' ', s] : [s]; }));
+    h.style.fontSize = `${px}px`;
+    return { lines: set, px };
+  }
 
   const glass = $('.rw-glass'), canvas = $('canvas'), photo = $('.rw-photo'), rainBtn = $('[data-rain]');
   const still = matchMedia('(prefers-reduced-motion: reduce)');
@@ -162,7 +186,8 @@ body { background: var(--rw-bg); color: var(--rw-ink); font-family: var(--rw-fon
     vec3 a = beads(p * 1.05 + 3.0, uTime, 0.5), b = beads(p * 2.4 + 11.0, uTime * 1.3, 0.66);
     vec4 c = runs(p * 0.62, uTime), e = runs(p * 0.95 + 37.0, uTime * 1.25);
     float clear = wet(uv), text = smoothstep(0.3, 0.7, texture(uText, uv).r);
-    b *= 1.0 - max(max(c.w, e.w), text);
+    float near = 0.0; for (int i = 0; i < 8; i++) { float t = float(i) * 0.785; near = max(near, texture(uText, uv + vec2(cos(t), sin(t)) * 26.0 / uRes).r); }
+    near = max(near, text); b *= 1.0 - max(max(c.w, e.w), near); a *= 1.0 - near;
     vec2 slope = a.xy + b.xy * (1.0 - a.z) + c.xy * 1.1 + e.xy;
     float water = clamp(max(max(a.z, b.z), max(c.z, e.z)), 0.0, 1.0), trail = max(c.w, e.w);
 
@@ -195,11 +220,13 @@ body { background: var(--rw-bg); color: var(--rw-ink); font-family: var(--rw-fon
     color = vec4(col, 1.0);
   }`;
 
+  // Without WebGL the headline is plain text on pale fog, and still has to fit
+  function flat() { const fit = () => fitHeadline($('.rw-word'), { lines: 3, room: () => ({ width: glass.clientWidth * 0.9, height: glass.clientHeight * 0.4 }) }); fit(); new ResizeObserver(fit).observe(glass); }
   async function start() {
     await photo.decode();
-    await document.fonts.load('700 100px "Playpen Sans"', 'Soup’s on.').catch(() => {});
+    await document.fonts.load('700 100px "Playpen Sans"', $('.rw-word').textContent).catch(() => {});
     const gl = canvas.getContext('webgl2', { alpha: false, antialias: false });
-    if (!gl) return;
+    if (!gl) return flat();
     const prog = gl.createProgram();
     for (const [type, code] of [[gl.VERTEX_SHADER, '#version 300 es\nvoid main() { gl_Position = vec4(vec2(gl_VertexID % 2, gl_VertexID / 2) * 4.0 - 1.0, 0.0, 1.0); }'], [gl.FRAGMENT_SHADER, FRAG]]) {
       const s = gl.createShader(type); gl.shaderSource(s, code); gl.compileShader(s);
@@ -232,7 +259,11 @@ body { background: var(--rw-bg); color: var(--rw-ink); font-family: var(--rw-fon
       gl.viewport(0, 0, canvas.width, canvas.height);
       const ph = photo.naturalWidth / photo.naturalHeight, me = W / H, unit = Math.max(46, Math.min(74, W * 0.05));
       gl.uniform2f(U.res, canvas.width, canvas.height); gl.uniform2f(U.cover, Math.min(1, me / ph), Math.min(1, ph / me)); gl.uniform2f(U.cell, W / unit, H / unit);
-      const h1 = $('.rw-word'), cs = getComputedStyle(h1), hb = h1.getBoundingClientRect(), cx = hb.left + hb.width / 2 - box.left, cy = hb.top + hb.height / 2 - box.top;
+      const h1 = $('.rw-word'), slip = form.getBoundingClientRect(), free = Math.min(H, slip.top - box.top - 12); h1.style.margin = '';
+      fitHeadline(h1, { lines: 3, room: () => ({ width: W * 0.92, height: free * 0.86 }) });
+      // Longer words move up, clear of the booking slip
+      if (free < H && h1.children.length > 1) h1.style.marginTop = `${free * 0.96 - H}px`;
+      const cs = getComputedStyle(h1), hb = h1.getBoundingClientRect(), cx = hb.left + hb.width / 2 - box.left, cy = hb.top + hb.height / 2 - box.top;
       h1.style.rotate = 'none';
       word.setTransform(HALF, 0, 0, HALF, 0, 0);
       word.translate(cx, cy); word.rotate(-Math.PI / 90); word.translate(-cx, -cy);

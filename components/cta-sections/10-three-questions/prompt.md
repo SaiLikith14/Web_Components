@@ -8,26 +8,7 @@ Two halves that meet in the middle of the page with no gap. The left half is dar
 
 ## Art direction
 
-Deep teal and pale apricot, each used as the ink on the other. Vollkorn at 700 for the headline and the verdict, 500 for the questions. Rules between the questions are thin and full width. Yes and No are underlined words, not coloured buttons, and the chosen one is a solid block. No ticks, no scores, no progress bar.
-
-## Exact values
-
-Match these values. They were measured from the finished component.
-
-**Colours**
-
-- `#003338` bg (page background, fills, text)
-- `#fcdbb9` ink (text, fills)
-- `#316469` line (lines)
-- `#0c4b51` over (hover)
-- `#f2c496` warm (fills)
-- `#fcdbb9` focus (focus ring)
-
-**Type and sizes**
-
-- Largest words ("Do you need an accountant?") at 1440px wide: Vollkorn, 93px, weight 700, line height 0.96, letter spacing -0.04em. At 390px wide: 50.7px.
-- Body text: Vollkorn, 24px, weight 400, line height 1.32, letter spacing 0, in `#003338`.
-- Main button "Talk to Tallyho": 76px tall, corners 0px, side padding 28px, 24px at weight 700, `#fcdbb9` on `#003338`. Full width on phones.
+Deep teal and pale apricot, each used as the ink on the other. Vollkorn at 700 for the headline and the verdict, 500 for the questions. Rules between the questions are thin and full width. Yes and No are large outlined blocks at the end of each question, and the chosen one is solid. No ticks, no scores, no progress bar.
 
 ## Interaction
 
@@ -39,7 +20,7 @@ Each question is a fieldset with its text as the legend, and the answers are rad
 
 ## Content
 
-Headline: "Do you need an accountant?" Questions: "Do you pay anyone besides yourself?", "Do you sell to other countries?", "Did your last tax return ruin a weekend?" Buttons: "Get the free checklist", "Book one free call", "Start with Tallyho".
+Headline: "Do you need an accountant?" Questions: "Do you pay anyone besides yourself?", "Do you sell to other countries?", "Did your last tax return ruin a weekend?" Buttons: "Get the free checklist", "Book one free call", "Start with Tallyho". Everything is in the HTML: type over the headline and the questions (a longer headline takes up to three lines and shrinks to fit), put the reason a "yes" adds in `data-why`, and write each verdict in its `<template>`. `data-yes` says from how many yes answers a verdict counts, and `{why}` stands for the reasons. Two to four questions fit. It suits a lawyer, a clinic, a repair shop or an insurer.
 
 ## Dependencies
 

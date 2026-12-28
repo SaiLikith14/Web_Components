@@ -6,17 +6,30 @@
   src: url('../assets/dm.woff2');
   font-weight: 100 1000;
 }
+:root {
+  /* Typefaces */
+  --font-text: DM, Arial, sans-serif;
+  --font-mono: monospace;
+  /* Page colours. A number is the lightness, a number after "a" is how solid it is. */
+  --page: #ff4926;
+  --ink: #111;
+  --focus: blue;
+  --white: #fff;
+  --pink-82: #c4c3c5;
+  --cream-95: #e5ff40;
+  --red-95: #efeee8;
+  --grey-20: #171716;
+  --pink-79: #bab9bb;
+}
 * {
   box-sizing: border-box;
 }
 body {
   margin: 0;
-  background: #ff4926;
-  color: #111;
+  background: var(--page);
+  color: var(--ink);
   font:
-    600 16px DM,
-    Arial,
-    sans-serif;
+    600 16px var(--font-text);
 }
 button {
   color: inherit;
@@ -26,9 +39,10 @@ button {
   font: inherit;
   padding: 0;
 }
+a:focus-visible,
 button:focus-visible,
 .strip:focus-visible {
-  outline: 3px solid blue;
+  outline: 3px solid var(--focus);
   outline-offset: -3px;
 }
 main {
@@ -53,7 +67,7 @@ aside {
   line-height: 1;
 }
 .logo sup {
-  font: 500 0.45em DM;
+  font: 500 0.45em var(--font-text);
   vertical-align: top;
 }
 h1 {
@@ -64,7 +78,13 @@ h1 {
   font-weight: 1000;
   transform: scaleX(0.735);
   transform-origin: left;
-  width: max-content;
+  width: calc(100% / 0.735);
+}
+/* Plain words in one go, without the hand-made break */
+h1:not(:has(br)) {
+  line-height: 0.92;
+  letter-spacing: -0.06em;
+  text-transform: uppercase;
 }
 aside p {
   max-width: 240px;
@@ -74,19 +94,32 @@ aside p {
   letter-spacing: -0.025em;
 }
 #shuffle,
-#save {
+#bag {
   border-radius: 2px;
   padding: 17px 20px;
-  background: #111;
-  color: #fff;
+  background: var(--ink);
+  color: var(--white);
   font-weight: 740;
   display: flex;
   align-items: center;
   gap: 12px;
   justify-content: center;
+  min-height: 44px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.16s ease-out;
+}
+#shuffle:active,
+#bag:active {
+  transform: scale(0.97);
+}
+#shuffle {
+  background: none;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 2px;
 }
 #shuffle svg,
-#save svg {
+#bag svg {
   width: 21px;
   height: 21px;
   stroke: currentColor;
@@ -94,18 +127,18 @@ aside p {
   fill: none;
 }
 #shuffle:hover,
-#save:hover {
-  background: white;
-  color: #111;
+#bag:hover {
+  background: var(--white);
+  color: var(--ink);
   box-shadow: inset 0 0 0 2px;
 }
 #shuffle:disabled {
-  opacity: 0.55;
+  opacity: 0.7;
   cursor: default;
 }
 #figure {
   position: relative;
-  background: #c4c3c5;
+  background: var(--pink-82);
   display: grid;
   grid-template-rows: 48% 42% 10%;
   isolation: isolate;
@@ -121,7 +154,7 @@ aside p {
   cursor: grabbing;
 }
 .strip + .strip {
-  border-top: 3px solid #111;
+  border-top: 3px solid var(--ink);
 }
 .strip div {
   height: 100%;
@@ -148,7 +181,7 @@ aside p {
   position: absolute;
   top: 5%;
   right: -4%;
-  background: #e5ff40;
+  background: var(--cream-95);
   padding: 8px 13px;
   transform: rotate(7deg);
   font-weight: 1000;
@@ -162,7 +195,7 @@ aside p {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  background: #efeee8;
+  background: var(--red-95);
   padding: 5vh 3vw 6vh;
   min-width: 0;
 }
@@ -170,23 +203,23 @@ aside p {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font: 600 13px monospace;
+  font: 600 13px var(--font-mono);
 }
 .code {
   width: 24%;
   height: 24px;
   background: repeating-linear-gradient(
     90deg,
-    #111 0 1px,
+    var(--ink) 0 1px,
     transparent 1px 3px,
-    #111 3px 6px,
+    var(--ink) 3px 6px,
     transparent 6px 7px,
-    #111 7px 9px,
+    var(--ink) 7px 9px,
     transparent 9px 11px
   );
 }
 .slot {
-  border-top: 1px solid #171716;
+  border-top: 1px solid var(--grey-20);
   padding-top: 1.8vh;
 }
 .row {
@@ -207,6 +240,7 @@ aside p {
   margin-top: 1.4vh;
 }
 .row button {
+  position: relative;
   border: 1px solid;
   width: clamp(33px, 3.2vw, 56px);
   height: clamp(33px, 3.2vw, 56px);
@@ -222,10 +256,15 @@ button svg {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+.row button::after {
+  content: '';
+  position: absolute;
+  inset: -5px -3px;
+}
 .row button:enabled:hover,
 .row button[aria-pressed='true'] {
-  background: #111;
-  color: white;
+  background: var(--ink);
+  color: var(--white);
 }
 .row button:disabled {
   opacity: 0.35;
@@ -237,7 +276,7 @@ button svg {
   transform: translateY(0);
 }
 small {
-  font: 14px monospace;
+  font: 14px var(--font-mono);
   margin-left: 6px;
 }
 @media (max-aspect-ratio: 3/2) and (min-aspect-ratio: 1/1) {
@@ -278,7 +317,12 @@ small {
     font-size: min(12vw, 7.5vh);
     margin: 0;
     transform: none;
+    width: auto;
+  }
+  /* The headline takes the full row, so the button keeps its margin */
+  aside > div:nth-child(2) {
     grid-column: span 2;
+    align-self: center;
   }
   h1 br {
     display: none;
@@ -301,7 +345,7 @@ small {
     margin: auto 0;
   }
   main {
-    background: linear-gradient(#ff4926 20%, #bab9bb 20%);
+    background: linear-gradient(var(--page) 20%, var(--pink-79) 20%);
   }
   .name {
     font-size: clamp(16px, 3.5vw, 25px);
@@ -313,17 +357,14 @@ small {
   small {
     display: none;
   }
-  .head {
-    font-size: 12px;
-  }
   #total {
     right: 5%;
     font-size: 18px;
     padding: 5px;
     top: 3%;
   }
-  #save {
-    font-size: 14px;
+  #bag {
+    font-size: 15px;
     padding: 14px 8px;
     gap: 6px;
   }
@@ -347,53 +388,53 @@ small {
     width: 32px;
   }
 }
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
 </style></head><body>
 <main>
 <aside>
 <div class="logo">OFFCUT<sup>®</sup></div>
-<div><h1>MIX.<br>MATCH.</h1><p>Swipe the model to swap pieces. Lock what you like, shuffle the rest.</p></div>
+<div><h1>MIX. <br>MATCH.</h1><p>Swipe the model to swap pieces. Lock what you like, shuffle the rest.</p></div>
 <button id="shuffle"><svg viewBox="0 0 24 24"><path d="M3 5h2c6 0 6 14 13 14h3m-4-4 4 4-4 4M3 19h2c2 0 3-2 4-4m6-8q1-2 4-2h2m-4-4 4 4-4 4"/></svg>Shuffle fit</button>
 </aside>
+<!-- Your pieces: three names with their price for each part, in the order of the people in the photo.
+     The photo is ../assets/looks.webp in the CSS: three people side by side, same pose, same size, on one plain ground -->
 <div id="figure" aria-label="Mix and match model">
-<div class="strip" tabindex="0" role="group"><div></div></div>
-<div class="strip" tabindex="0" role="group"><div></div></div>
-<div class="strip" tabindex="0" role="group"><div></div></div>
+<div class="strip" tabindex="0" role="group" data-part="top" data-pieces="Track shell 95, Box bomber 145, Core hoodie 80"><div></div></div>
+<div class="strip" tabindex="0" role="group" data-part="trousers" data-pieces="Flight cargos 110, Wide denim 90, Parachutes 85"><div></div></div>
+<div class="strip" tabindex="0" role="group" data-part="shoes" data-pieces="Court lows 75, Crimson 01 130, Lug boots 155"><div></div></div>
 <span id="total" aria-live="polite"></span>
 </div>
 <div id="items">
-<div class="head"><span>YOUR LINEUP</span><div class="code"></div></div>
+<div class="head"><span>Sample outfit</span><div class="code"></div></div>
 <template><div class="slot">
 <div class="row"><span class="name"></span><span class="price"></span></div>
 <div class="row"><button><svg viewBox="0 0 24 24"><path d="m10 5-7 7 7 7m-7-7h18"/></svg></button><button><svg viewBox="0 0 24 24"><path d="m14 5 7 7-7 7m7-7H3"/></svg></button><small></small>
 <button class="lock" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path/></svg></button></div></div></template>
-<button id="save"><svg viewBox="0 0 24 24"><path d="M12 3v12m-6-6 6 6 6-6M4 16v5h16v-5"/></svg>Save look</button>
+<!-- Main link: put the address of your basket in data-bag. The names of the chosen pieces are added to it -->
+<a id="bag" data-primary href="#bag" data-bag="#bag?pieces="><svg viewBox="0 0 24 24"><path d="M5 8h14l1 13H4zM8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>Add to bag</a>
 </div></main>
 <script>
-const wardrobe = [
-  [
-    ['Track shell', 95],
-    ['Box bomber', 145],
-    ['Core hoodie', 80],
-  ],
-  [
-    ['Flight cargos', 110],
-    ['Wide denim', 90],
-    ['Parachutes', 85],
-  ],
-  [
-    ['Court lows', 75],
-    ['Crimson 01', 130],
-    ['Lug boots', 155],
-  ],
-]
-const fit = [0, 0, 0],
-  locked = [false, false, false],
-  names = ['top', 'trousers', 'shoes']
 const $ = (s) => document.querySelector(s),
-  strips = [...document.querySelectorAll('.strip')]
+  strips = [...document.querySelectorAll('.strip')],
+  wardrobe = strips.map((el) =>
+    el.dataset.pieces.split(',').map((piece) => {
+      const [, name, price] = piece.trim().match(/^(.*) (\d+)$/)
+      return [name, +price]
+    }),
+  ),
+  names = strips.map((el) => el.dataset.part)
+const fit = [0, 0, 0],
+  locked = [false, false, false]
 const slots = strips.map((el, i) => {
   const slot = $('template').content.firstElementChild.cloneNode(true)
-  $('#items').insertBefore(slot, $('#save'))
+  $('#items').insertBefore(slot, $('#bag'))
   const [prev, next, lock] = slot.querySelectorAll('button')
   prev.ariaLabel = 'Previous ' + names[i]
   next.ariaLabel = 'Next ' + names[i]
@@ -450,6 +491,7 @@ function render() {
     el.style.cursor = locked[i] ? 'default' : 'grab'
   })
   $('#total').textContent = '$' + pieces().reduce((s, [n, p]) => s + p, 0)
+  $('#bag').href = $('#bag').dataset.bag + encodeURIComponent(pieces().map(([name]) => name).join(', '))
   $('#shuffle').disabled = locked.every(Boolean)
 }
 function change(i, d) {
@@ -466,19 +508,24 @@ function change(i, d) {
     )
 }
 $('#shuffle').onclick = () => fit.forEach((_, i) => change(i, Math.random() < 0.5 ? 1 : -1))
-$('#save').onclick = () => {
-  const link = document.createElement('a')
-  link.download = 'offcut-fit-' + fit.join('') + '.txt'
-  const text =
-    'OFFCUT / ' +
-    $('#total').textContent +
-    '\n' +
-    pieces()
-      .map(([n, p]) => n + '  $' + p)
-      .join('\n')
-  link.href = URL.createObjectURL(new Blob([text], { type: 'text/plain' }))
-  link.click()
-  setTimeout(() => URL.revokeObjectURL(link.href), 5000)
-}
 render()
+// Type any words over the headline: they wrap, and get smaller only when they need more room.
+// lines is how many lines of the full size it may take up
+function fitHeadline(h, lines, width = () => h.parentElement.clientWidth) {
+  const words = document.createRange()
+  const fit = () => {
+    h.style.fontSize = ''
+    const style = getComputedStyle(h),
+      tall = parseFloat(style.lineHeight) * lines + 2
+    for (let size = parseFloat(style.fontSize); size > 26; h.style.fontSize = (size *= 0.96) + 'px') {
+      words.selectNodeContents(h)
+      if (words.getBoundingClientRect().width <= width() + 2 && h.offsetHeight <= tall) break
+    }
+  }
+  document.fonts.ready.then(fit)
+  addEventListener('resize', fit)
+  fit()
+  return fit
+}
+fitHeadline($('h1'), 2, () => (innerWidth > innerHeight && innerWidth > 680 ? $('aside').clientWidth * 0.915 : innerWidth * 0.92))
 </script></body></html>

@@ -12,7 +12,7 @@
 <style>
 /* Hallmark · hero · custom · component scope · signature: pieces that snap off, tumble and leave crumbs */
 /* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: R, a bar that is eaten up leaves nothing, so a new bar is one press away */
-/* Hallmark · waive 26b · Hide one in my drawer · a bar can always be ordered, so the button never waits */
+/* Hallmark · waive 26b · Order a bar · a bar can always be ordered, so the button never waits */
 /* Hallmark · dismissed F1 · Or don · the typeface draws its curly apostrophe like an opening quote, so the headline keeps the straight one */
 /* Hallmark · dismissed F4 · Snap · it belongs to the counter in the other corner and is small */
 :root {
@@ -44,22 +44,21 @@ body { background: var(--cho-bg); color: var(--cho-ink); font-family: var(--cho-
 .cho { position: relative; height: 100svh; min-height: 640px; overflow: clip; container-type: inline-size; background: radial-gradient(80% 95% at 30% 18%, var(--cho-light), var(--cho-bg) 58%, var(--cho-deep)); }
 .cho canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; touch-action: pan-y; }
 .cho[data-live] canvas { opacity: 1; }
-.cho-say { position: absolute; left: 40px; top: 28px; bottom: 40px; display: flex; flex-direction: column; align-items: start; pointer-events: none; }
+.cho-say { position: absolute; left: 40px; width: calc(47% - 40px); top: 28px; bottom: 40px; display: flex; flex-direction: column; align-items: start; pointer-events: none; }
 .cho-say > button { pointer-events: auto; }
 .cho-brand { font-size: 1.125rem; font-weight: 700; }
-.cho h1 { margin: auto 0 0 -0.02em; font: 800 min(12cqi, 23svh)/0.86 var(--cho-big); letter-spacing: -0.035em; }
-.cho h1 span { display: block; white-space: nowrap; }
+.cho h1 { margin: auto 0 0 -0.02em; font: 800 min(12cqi, 23svh)/0.9 var(--cho-big); letter-spacing: -0.035em; }
 .cho-line { margin-top: 28px; max-width: 18em; font-size: 1.25rem; font-weight: 500; line-height: 1.35; }
 .cho-go { margin-top: 24px; min-height: 60px; padding: 0 32px; border: 0; border-radius: 16px; background: var(--cho-cream); color: var(--cho-ink); font: 700 1.125rem/1.2 var(--cho-font); cursor: pointer; }
 .cho-left { display: none; position: absolute; right: 24px; bottom: 24px; align-items: center; gap: 8px; padding: 8px 8px 8px 20px; border-radius: 16px; background: var(--cho-ink); color: var(--cho-cream); }
 .cho[data-live] .cho-left { display: flex; }
-.cho-left p { min-width: 13em; font-weight: 500; }
-.cho-left button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 11px; background: var(--cho-bg); color: var(--cho-ink); font: 700 1rem/1.2 var(--cho-font); cursor: pointer; }
-@media (hover: hover) and (pointer: fine) { .cho-go:hover { background: var(--cho-ink); color: var(--cho-cream); } .cho-left button:hover { background: var(--cho-cream); } }
+.cho-left p { min-width: 11em; font-weight: 500; }
+.cho-left button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 11px; background: none; color: var(--cho-cream); text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; font: 700 1rem/1.2 var(--cho-font); cursor: pointer; }
+@media (hover: hover) and (pointer: fine) { .cho-go:hover { background: var(--cho-ink); color: var(--cho-cream); } .cho-left button:hover { background: var(--cho-cream); color: var(--cho-ink); } }
 
 @media (max-width: 767px), (max-width: 1023px) and (orientation: portrait) {
   .cho { min-height: 700px; }
-  .cho-say { left: 20px; right: 20px; top: 20px; bottom: auto; }
+  .cho-say { left: 20px; right: 20px; width: auto; top: 20px; bottom: auto; }
   .cho h1 { margin-top: 20px; font-size: min(23cqi, 14svh); }
   .cho-line { margin-top: 16px; font-size: 1.125rem; }
   .cho-go { margin-top: 16px; }
@@ -76,9 +75,9 @@ body { background: var(--cho-bg); color: var(--cho-ink); font-family: var(--cho-
       <p class="cho-brand">Snap and Daughters</p>
       <h1 id="cho-title"><span>Share it.</span> <span>Or don't.</span></h1>
       <p class="cho-line">Seventy percent cocoa, twenty four pieces, no judgement. Sample price.</p>
-      <button class="cho-go" type="button" data-primary>Hide one in my drawer, $9</button>
+      <button class="cho-go" type="button" data-primary>Order a bar, $9</button>
     </div>
-    <div class="cho-left"><p role="status">24 left. Generous.</p><button type="button" data-snap>Snap</button></div>
+    <div class="cho-left"><p role="status">24 left. Generous.</p><button type="button" data-snap>Snap a piece</button></div>
   </section>
 </main>
 <script>
@@ -89,6 +88,33 @@ body { background: var(--cho-bg); color: var(--cho-ink); font-family: var(--cho-
 
   const canvas = $('canvas'), says = $('.cho-left p'), snap = $('[data-snap]'), still = matchMedia('(prefers-reduced-motion: reduce)'), slim = matchMedia('(max-width: 767px), (max-width: 1023px) and (orientation: portrait)');
   const line = (n) => `${n || 'None'} left. ${n > 22 ? 'Generous.' : n > 17 ? 'Just tasting.' : n > 11 ? 'Still enough for two.' : n > 6 ? 'Who is counting?' : n > 1 ? 'It is too late to share.' : n ? 'Be honest.' : 'We saw that.'}`;
+
+  // Any headline works. Type plain text in the heading: it is split into even lines and only shrinks when it has to.
+  // To choose the lines yourself, wrap each one in a <span>. room() returns the space the words may use, in pixels.
+  const typed = new WeakMap();
+  function fitHeadline(h, { lines = 3, room }) {
+    if (!typed.has(h)) typed.set(h, { words: h.textContent.trim().split(/\s+/), own: [...h.querySelectorAll(':scope > span')].map((s) => s.textContent.trim().replace(/\s+/g, ' ')).filter(Boolean) });
+    h.style.fontSize = '';
+    const { words, own } = typed.get(h), css = getComputedStyle(h), cap = parseFloat(css.fontSize), high = (parseFloat(css.lineHeight) || cap * 1.1) / cap, { width, height } = room();
+    const pen = fitHeadline.pen ??= document.createElement('canvas').getContext('2d');
+    pen.font = `${css.fontStyle} ${css.fontWeight} ${cap}px ${css.fontFamily}`; pen.letterSpacing = css.letterSpacing === 'normal' ? '0px' : css.letterSpacing;
+    const long = (t) => pen.measureText(css.textTransform === 'uppercase' ? t.toUpperCase() : t).width, size = (set) => Math.min(cap, (cap * width) / Math.max(...set.map(long)), height / (set.length * high));
+    // The most even way to break the words into n lines
+    const split = (from, n) => {
+      if (n === 1) return [words.slice(from).join(' ')];
+      let best = null, least = Infinity;
+      for (let i = from + 1; i <= words.length - n + 1; i++) { const set = [words.slice(from, i).join(' '), ...split(i, n - 1)], w = Math.max(...set.map(long)); if (w < least) { least = w; best = set; } }
+      return best;
+    };
+    const ways = Array.from({ length: Math.min(lines, words.length) }, (_, i) => split(0, i + 1)), top = Math.max(...ways.map(size));
+    const set = own.length > 1 && size(own) >= top * 0.8 ? own : ways.find((w) => size(w) >= top * 0.94), px = Math.floor(size(set) * 10) / 10;
+    h.removeAttribute('aria-label');
+    h.replaceChildren(...set.flatMap((t, i) => { const s = document.createElement('span'); s.style.display = 'block'; s.style.whiteSpace = 'nowrap'; s.textContent = t; return i ? [' ', s] : [s]; }));
+    h.style.fontSize = `${px}px`;
+    return { lines: set, px };
+  }
+  const title = $('h1'), fitTitle = () => fitHeadline(title, { lines: slim.matches ? 4 : 5, room: () => ({ width: title.parentElement.clientWidth, height: root.clientHeight * (slim.matches ? 0.22 : 0.54) }) });
+  document.fonts.ready.then(() => { fitTitle(); new ResizeObserver(fitTitle).observe(root); });
 
   // Draws only while something moves and can be seen. A slow device gets fewer pixels, not fewer frames.
   function motor(canvas, { size, step, draw, sharp = 1.6 }) {
@@ -128,7 +154,7 @@ body { background: var(--cho-bg); color: var(--cho-ink); font-family: var(--cho-
     const grains = new T.Points(dust, new T.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { uK: { value: 1 } }, vertexShader: 'attribute float aS; uniform float uK; varying float vS; void main() { vS = aS; vec4 p = modelViewMatrix * vec4(position, 1.0); gl_Position = projectionMatrix * p; gl_PointSize = aS * uK * 26.0 / -p.z; }', fragmentShader: 'varying float vS; void main() { float r = length(gl_PointCoord - 0.5); gl_FragColor = vec4(0.115, 0.036, 0.018, smoothstep(0.5, 0.3, r) * min(0.72, 0.30 + vS * 0.16)); }' })); bar.add(grains);
     const CR = 150, crumbs = new T.InstancedMesh(new T.DodecahedronGeometry(0.045, 0), torn, CR), bits = [], O = new T.Object3D(); crumbs.castShadow = true; crumbs.frustumCulled = false; bar.add(crumbs); for (let i = 0; i < CR; i++) { bits.push({ p: new T.Vector3(0, -5, 0), v: new T.Vector3(), s: 0, on: false }); O.position.y = -5; O.updateMatrix(); crumbs.setMatrixAt(i, O.matrix); } let nb = 0;
     let left = 24, kick = 0, vk = 0, slide = still.matches ? 0 : 1; const spot = (n) => { const s = slim.matches, a = n * 2.399 + 1.2, d = 0.3 + 0.26 * Math.sqrt(n); return s ? new T.Vector3(((n * 0.618) % 1 - 0.5) * 4.6, 0.02, 4.1 + ((n * 0.37) % 1) * 1.5) : new T.Vector3(-3.1 + Math.cos(a) * d * 1.05, 0.02 + (n > 15 ? 0.84 : n > 7 ? 0.42 : 0), 2.75 + Math.sin(a) * d); };
-    function off(g) { const u = g.userData; if (u.state) return; u.state = 1; u.t = still.matches ? 1 : 0; u.from = g.position.clone(); u.to = spot(24 - left); u.yaw = (rand() - 0.5) * 3; u.tip = left % 5 === 2 ? Math.PI : 0; left--; says.textContent = line(left); snap.textContent = left ? 'Snap' : 'New bar'; vk += 2.2; for (let i = 0; i < 14; i++) { const b = bits[nb]; nb = (nb + 1) % CR; b.on = true; b.s = 0.4 + 1.3 * rand() ** 2; b.p.copy(u.home).add(new T.Vector3((rand() - 0.5) * CW, 0.2, (rand() - 0.5) * CH)); b.v.set((rand() - 0.5) * 3.4 - 0.8, 1.2 + rand() * 2.6, (rand() - 0.5) * 3.4 + 0.5); if (still.matches) { b.p.y = 0.03; b.on = false; } } if (still.matches) lay(); m.wake(); }
+    function off(g) { const u = g.userData; if (u.state) return; u.state = 1; u.t = still.matches ? 1 : 0; u.from = g.position.clone(); u.to = spot(24 - left); u.yaw = (rand() - 0.5) * 3; u.tip = left % 5 === 2 ? Math.PI : 0; left--; says.textContent = line(left); snap.textContent = left ? 'Snap a piece' : 'New bar'; vk += 2.2; for (let i = 0; i < 14; i++) { const b = bits[nb]; nb = (nb + 1) % CR; b.on = true; b.s = 0.4 + 1.3 * rand() ** 2; b.p.copy(u.home).add(new T.Vector3((rand() - 0.5) * CW, 0.2, (rand() - 0.5) * CH)); b.v.set((rand() - 0.5) * 3.4 - 0.8, 1.2 + rand() * 2.6, (rand() - 0.5) * 3.4 + 0.5); if (still.matches) { b.p.y = 0.03; b.on = false; } } if (still.matches) lay(); m.wake(); }
     const lay = () => bits.forEach((b, i) => { O.position.copy(b.p); O.scale.setScalar(Math.max(0.01, b.s)); O.rotation.set(i, i * 2 + b.p.x * 3, b.p.z * 3); O.updateMatrix(); crumbs.setMatrixAt(i, O.matrix); });
     const next = () => pieces.filter((g) => !g.userData.state).sort((a, b) => b.userData.r - a.userData.r || a.userData.c - b.userData.c)[0];
     const m = motor(canvas, {
@@ -138,7 +164,7 @@ body { background: var(--cho-bg); color: var(--cho-ink); font-family: var(--cho-
     });
     const ray = new T.Raycaster(), at = new T.Vector2(), hit = (e) => { const b = canvas.getBoundingClientRect(); at.set(((e.clientX - b.left) / b.width) * 2 - 1, 1 - ((e.clientY - b.top) / b.height) * 2); ray.setFromCamera(at, camera); const h = ray.intersectObjects(pieces, true)[0]; return h && !h.object.parent.userData.state ? h.object.parent : null; }; let from = null;
     canvas.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') canvas.style.cursor = hit(e) ? 'pointer' : ''; }); canvas.addEventListener('pointerdown', (e) => { from = [e.clientX, e.clientY]; }); canvas.addEventListener('pointerup', (e) => { if (from && Math.hypot(e.clientX - from[0], e.clientY - from[1]) < 10) { const g = hit(e); if (g) off(g); } from = null; });
-    snap.addEventListener('click', () => { const g = next(); if (g) { off(g); return; } for (const p of pieces) p.userData.state = 0; for (const b of bits) { b.p.y = -5; b.on = false; } lay(); crumbs.instanceMatrix.needsUpdate = true; left = 24; says.textContent = line(24); snap.textContent = 'Snap'; slide = still.matches ? 0 : 1; m.wake(); });
+    snap.addEventListener('click', () => { const g = next(); if (g) { off(g); return; } for (const p of pieces) p.userData.state = 0; for (const b of bits) { b.p.y = -5; b.on = false; } lay(); crumbs.instanceMatrix.needsUpdate = true; left = 24; says.textContent = line(24); snap.textContent = 'Snap a piece'; slide = still.matches ? 0 : 1; m.wake(); });
     if (still.matches) { off(next()); } else setTimeout(() => { for (const i of [0, 1, 2]) setTimeout(() => { if (left === 24 - i) off(next()); }, i * 330); }, 1000); slim.addEventListener('change', () => m.fit());
   }
   import('https://cdn.jsdelivr.net/npm/three@0.184.0/build/three.module.min.js').then((T) => document.fonts.load('800 100px "Sour Gummy"', 'S').then(() => { try { start(T); } catch (e) { delete root.dataset.live; throw e; } })).catch((e) => console.info('Shown without 3D:', e.message));

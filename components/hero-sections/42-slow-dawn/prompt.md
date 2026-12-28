@@ -4,31 +4,11 @@ Build a hero for First Light, a fictional lamp that wakes people with a slow sun
 
 ## Composition
 
-The sky takes the upper two thirds and stays empty except for the brand. The land is a black band along the bottom, with two hazy ridges behind it. In the black stands the headline, in one line over the full width, and under it one row: the sentence and the button at the left, the time and its slider at the right.
+The sky takes the upper two thirds and stays empty except for the brand. The land is a black band along the bottom, with two hazy ridges behind it. In the black stands the headline, in one line or two, and under it one row: the button and the sentence at the left, the time and its slider at the right. A portrait photo of the lamp fills the right end of the black band; its own background is dark, so the lamp seems to stand on the land. On phones the photo stands beside the sentence and the button.
 
 ## Art direction
 
 No fixed palette. Before sunrise a deep blue with stars and a thin orange seam, then copper, rose and pale gold, then clear morning blue. High streaks of cloud catch the sun before the land does. Fahkwang, thin and wide open, in warm white on black.
-
-## Exact values
-
-Match these values. They were measured from the finished component.
-
-**Colours**
-
-- `#0b0604` bg (page background, fills, text)
-- `#f7eddf` ink (text, fills)
-- `#bfae9e` soft (text, fills)
-- `#132e50` night (fills)
-- `#c36953` rose (fills)
-- `#f8bf6c` gold (fills, hover)
-- `#f8bf6c` focus (focus ring)
-
-**Type and sizes**
-
-- Largest words ("Morning, at your own pace.") at 1440px wide: Fahkwang, 108.7px, weight 300, line height 1, letter spacing -0.045em. At 390px wide: 60.1px.
-- Body text: Fahkwang, 17px, weight 400, line height 1.4, letter spacing 0, in `#f7eddf`.
-- Main button "Order the lamp, $140": 52px tall, corners 26px, side padding 28px, 16px at weight 500, `#0b0604` on `#f7eddf`.
 
 ## Interaction
 
@@ -40,20 +20,21 @@ The headline is a real h1 on solid dark land. The slider has a name and speaks t
 
 ## Content
 
-Headline: "Morning, at your own pace." Sentence: "A lamp that takes forty minutes to get to the point." Button: "Order the lamp, $140". Times from 5:20 to 7:00. Say that times and price are samples.
+Headline: "Morning, at your own pace." Sentence: "A lamp that takes forty minutes to get to the point." Button: "Order the lamp, $140". Times from 5:20 to 7:00. Say that times and price are samples and credit the photographer. To make it yours, type plain text in the h1 and swap the photo; a product, a room or a cup on a dark ground fits best.
 
 ## Dependencies
 
-Plain HTML, CSS and JavaScript in one file. Fahkwang comes from Google Fonts. No libraries or build step.
+Plain HTML, CSS and JavaScript in one file. Fahkwang comes from Google Fonts, and the photos are linked from `images.unsplash.com` at a sensible size, with every photographer credited on the page. No libraries or build step.
 
 ## Integrating into an existing codebase
 
-Use the project's own component structure, fonts, spacing and colour tokens where they exist. Keep the `dwn` class prefix so styles cannot leak. Replace the sample text and data with real content, and connect the main button to the real flow. In React or Vue, keep the sample data in state and let the markup follow it, keep pointer tracking out of state, and remove listeners, timers and observers on unmount.
+Use the project's own component structure, fonts, spacing and colour tokens where they exist. Keep the `dwn` class prefix so styles cannot leak. Replace the sample photos, names and links with real ones, through the project's image component if it has one, and check the crop of each new photo. In React or Vue, keep the sample data in state and let the markup follow it, keep pointer tracking out of state, and remove listeners, timers and observers on unmount.
 
 ## Acceptance checks
 
 - The colours come from scattering, not from a list of gradients.
 - The headline stands on black at every minute.
+- Any headline typed in the h1 is split into at most two lines on wide screens and stays in the black.
 - Stars fade out before the sun appears.
 - Dragging the sky and moving the slider do the same thing.
-- The headline, the sentence and the button are visible at 1280 by 800.
+- The headline, the photo, the sentence and the button are visible at 1280 by 800.

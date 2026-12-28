@@ -22,7 +22,6 @@
   --lt-cork-light: oklch(75% 0.07 78);
   --lt-frame: oklch(36% 0.05 50);
   --lt-tape-black: oklch(23% 0.012 260);
-  --lt-tape-blue: oklch(46% 0.15 256);
   --lt-tape-red: oklch(52% 0.2 27);
   --lt-letter: oklch(97% 0.008 90);
   --lt-emboss-hi: oklch(99% 0.006 90 / 0.45);
@@ -159,13 +158,12 @@ body {
 .lt-tape:focus-visible { outline: 3px solid var(--lt-letter); outline-offset: 4px; }
 .lt-tape:disabled { opacity: 0.5; cursor: not-allowed; }
 
-/* Colours and the hand-stuck angles */
-.lt-nav li:nth-child(1) { --lt-tilt: -3deg; --lt-y: 2px; }
-.lt-nav li:nth-child(2) { --lt-tilt: 2deg; --lt-y: -2px; }
-.lt-nav li:nth-child(3) { --lt-tilt: -1.5deg; --lt-y: 3px; }
-.lt-nav li:nth-child(4) { --lt-tilt: 3deg; --lt-y: -1px; }
-.lt-nav li:nth-child(5) { --lt-tilt: -2.5deg; --lt-y: 1px; }
-.lt-nav li:nth-child(3) .lt-tape, .lt-nav li:nth-child(5) .lt-tape { --lt-color: var(--lt-tape-blue); }
+/* The hand-stuck angles. Every strip is black; red means "you are here" and nothing else. */
+.lt-nav li:nth-child(5n + 1) { --lt-tilt: -3deg; --lt-y: 2px; }
+.lt-nav li:nth-child(5n + 2) { --lt-tilt: 2deg; --lt-y: -2px; }
+.lt-nav li:nth-child(5n + 3) { --lt-tilt: -1.5deg; --lt-y: 3px; }
+.lt-nav li:nth-child(5n + 4) { --lt-tilt: 3deg; --lt-y: -1px; }
+.lt-nav li:nth-child(5n) { --lt-tilt: -2.5deg; --lt-y: 1px; }
 .lt-tape[aria-current="page"] { --lt-color: var(--lt-tape-red); }
 
 .lt-nav { flex-basis: 100%; min-width: 0; }
@@ -174,7 +172,6 @@ body {
 /* Menu tape: shown only once the script runs, on phones */
 .lt-menu { display: none; --lt-tilt: 2deg; }
 .lt-menu .lt-strip { font-size: 1.125rem; }
-.lt-menu[aria-expanded="true"] { --lt-color: var(--lt-tape-blue); }
 
 @media (max-width: 639px) {
   .lt[data-js] .lt-wrap { row-gap: 0; }
@@ -208,8 +205,8 @@ body {
 }
 @media (min-width: 1024px) {
   .lt-wrap { flex-wrap: nowrap; padding: 20px 32px; }
-  .lt-nav { flex-basis: auto; }
-  .lt-list { flex-wrap: nowrap; justify-content: flex-end; padding: 4px 0; gap: 16px; }
+  .lt-nav { flex: 0 1 auto; }
+  .lt-list { justify-content: flex-end; padding: 4px 0; gap: 16px 12px; }
   .lt-brand { font-size: 1.75rem; }
   .lt-disc { width: 56px; height: 56px; }
 }

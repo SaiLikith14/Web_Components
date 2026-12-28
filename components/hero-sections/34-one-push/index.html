@@ -66,7 +66,7 @@ body { background: var(--op-bg); color: var(--op-ink); font-family: var(--op-fon
 <main>
   <section class="op" aria-labelledby="op-word">
     <div class="op-field">
-      <h1 class="op-word" id="op-word"><span>One</span> <span>push.</span></h1>
+      <h1 class="op-word" id="op-word">One push.</h1>
       <canvas aria-hidden="true"></canvas>
       <p class="op-brand">Smallstart</p>
     </div>
@@ -88,12 +88,40 @@ body { background: var(--op-bg); color: var(--op-ink); font-family: var(--op-fon
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   $('[data-primary]').addEventListener('click', () => { note.textContent = 'Good start. This is a demo, so that was the whole habit.'; });
 
+  // Any headline works. Type plain text in the heading: it is split into even lines and only shrinks when it has to.
+  // To choose the lines yourself, wrap each one in a <span>. room() returns the space the words may use, in pixels.
+  const typed = new WeakMap();
+  function fitHeadline(h, { lines = 3, room }) {
+    if (!typed.has(h)) typed.set(h, { words: h.textContent.trim().split(/\s+/), own: [...h.querySelectorAll(':scope > span')].map((s) => s.textContent.trim().replace(/\s+/g, ' ')).filter(Boolean) });
+    h.style.fontSize = '';
+    const { words, own } = typed.get(h), css = getComputedStyle(h), cap = parseFloat(css.fontSize), high = (parseFloat(css.lineHeight) || cap * 1.1) / cap, { width, height } = room();
+    const pen = fitHeadline.pen ??= document.createElement('canvas').getContext('2d');
+    pen.font = `${css.fontStyle} ${css.fontWeight} ${cap}px ${css.fontFamily}`; pen.letterSpacing = css.letterSpacing === 'normal' ? '0px' : css.letterSpacing;
+    const long = (t) => pen.measureText(css.textTransform === 'uppercase' ? t.toUpperCase() : t).width, size = (set) => Math.min(cap, (cap * width) / Math.max(...set.map(long)), height / (set.length * high));
+    // The most even way to break the words into n lines
+    const split = (from, n) => {
+      if (n === 1) return [words.slice(from).join(' ')];
+      let best = null, least = Infinity;
+      for (let i = from + 1; i <= words.length - n + 1; i++) { const set = [words.slice(from, i).join(' '), ...split(i, n - 1)], w = Math.max(...set.map(long)); if (w < least) { least = w; best = set; } }
+      return best;
+    };
+    const ways = Array.from({ length: Math.min(lines, words.length) }, (_, i) => split(0, i + 1)), top = Math.max(...ways.map(size));
+    const set = own.length > 1 && size(own) >= top * 0.8 ? own : ways.find((w) => size(w) >= top * 0.94), px = Math.floor(size(set) * 10) / 10;
+    h.removeAttribute('aria-label');
+    h.replaceChildren(...set.flatMap((t, i) => { const s = document.createElement('span'); s.style.display = 'block'; s.style.whiteSpace = 'nowrap'; s.textContent = t; return i ? [' ', s] : [s]; }));
+    h.style.fontSize = `${px}px`;
+    return { lines: set, px };
+  }
+
+  const ready = document.fonts.load('400 100px "Bowlby One SC"', word.textContent).catch(() => {}).then(() => document.fonts.ready);
+  const fit = () => fitHeadline(word, { lines: field.clientWidth < 760 ? 6 : 3, room: () => ({ width: field.clientWidth * 0.9, height: field.clientHeight * 0.78 }) });
+
   // Size of one domino, and the space between two in a row and between two rows
   const TALL = 1.9, THICK = 0.24, PITCH = 0.92, WIDE = 0.96, LANE = 1.1, LEAN = Math.PI / 2 - Math.asin(THICK / PITCH) * 0.98, FALL = 0.34;
 
   function start() {
     const gl = canvas.getContext('webgl2', { alpha: true, antialias: true, premultipliedAlpha: true });
-    if (!gl) return;
+    if (!gl) return false;
     const prog = gl.createProgram();
     const add = (type, code) => { const s = gl.createShader(type); gl.shaderSource(s, '#version 300 es\nprecision highp float;\n' + code); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); gl.attachShader(prog, s); };
     // Every domino turns around its bottom edge. The push time of each one is all it needs to know.
@@ -132,7 +160,9 @@ body { background: var(--op-bg); color: var(--op-ink); font-family: var(--op-fon
     const mul = (a, b) => { const r = []; for (let c = 0; c < 4; c++) for (let i = 0; i < 4; i++) r.push(a[i] * b[c * 4] + a[i + 4] * b[c * 4 + 1] + a[i + 8] * b[c * 4 + 2] + a[i + 12] * b[c * 4 + 3]); return r; };
     function size() {
       W = field.clientWidth; H = field.clientHeight; const k = Math.min(devicePixelRatio || 1, 2); canvas.width = W * k; canvas.height = H * k; gl.viewport(0, 0, canvas.width, canvas.height);
-      const slim = W < 760, across = slim ? 54 : 92, lines = ['One', 'push.'];
+      const slim = W < 760, lines = fitHeadline(word, { lines: slim ? 6 : 3, room: () => ({ width: W * 0.86, height: H * 0.78 }) }).lines;
+      // More letters in a line need smaller dominoes to stay readable
+      const most = Math.max(...lines.map((t) => t.length)), across = Math.round(Math.min(slim ? 100 : 170, Math.max(slim ? 54 : 92, most * 9.5)));
       // The camera looks down at the field from the front
       const tip = 0.7, fov = 0.42, dist = (across * PITCH * 0.5) / (Math.tan(fov / 2) * Math.max(W / H, 0.1)) , f = 1 / Math.tan(fov / 2), s = Math.sin(tip), c = Math.cos(tip), far = dist * 3;
       const lens = [f / (W / H), 0, 0, 0, 0, f, 0, 0, 0, 0, -(far + 1) / (far - 1), -1, 0, 0, (-2 * far) / (far - 1), 0];
@@ -140,7 +170,7 @@ body { background: var(--op-bg); color: var(--op-ink); font-family: var(--op-fon
       view = { m: mul(lens, look), tip, dist, f }; gl.uniformMatrix4fv(u('uCam'), false, new Float32Array(view.m));
       const tallness = (dist * 2 * Math.tan(fov / 2)) / Math.cos(tip); cols = Math.ceil(across * 1.36); rows = Math.ceil((tallness * 1.36) / LANE);
       // Read the headline as one dot per domino
-      const q = 8; pen.canvas.width = cols * q; pen.canvas.height = rows * q; const fit = across * (slim ? 0.86 : 0.88) * q; let px = 200; pen.font = `400 ${px}px ${getComputedStyle(word).fontFamily}`; const seenRows = tallness / LANE; px *= Math.min(fit / Math.max(...lines.map((t) => pen.measureText(t).width)), (seenRows * 0.74 * q) / (lines.length * 200 * 0.86));
+      const q = 8; pen.canvas.width = cols * q; pen.canvas.height = rows * q; const fit = across * (slim ? 0.85 : 0.88) * q; let px = 200; pen.font = `400 ${px}px ${getComputedStyle(word).fontFamily}`; const seenRows = tallness / LANE; px *= Math.min(fit / Math.max(...lines.map((t) => pen.measureText(t).width)), (seenRows * 0.74 * q) / (lines.length * 200 * 0.86));
       const stretch = 1; pen.font = `400 ${px}px ${getComputedStyle(word).fontFamily}`; pen.textAlign = 'center'; pen.textBaseline = 'alphabetic';
       const cap = pen.measureText('O'), high = cap.actualBoundingBoxAscent + cap.actualBoundingBoxDescent, gap = high * 1.16 * stretch, squash = PITCH / LANE;
       lines.forEach((t, i) => { pen.save(); pen.translate((cols * q) / 2, (rows * q) / 2 + ((i - (lines.length - 1) / 2) * gap + (high * stretch) / 2) * squash); pen.scale(1, stretch * squash); pen.fillText(t, 0, 0); pen.restore(); });
@@ -174,12 +204,16 @@ body { background: var(--op-bg); color: var(--op-ink); font-family: var(--op-fon
     $('[data-stand]').addEventListener('click', () => { if (standing || up) return; next = null; if (still.matches) { time = -1; standing = true; draw(); return; } time = 99; up = 0.001; wake(); });
     new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen && (up || (time < end && !standing))) wake(); }).observe(field);
     canvas.addEventListener('webglcontextlost', () => { delete root.dataset.live; });
-    document.fonts.load('400 100px "Bowlby One SC"', 'One push.').catch(() => {}).then(() => document.fonts.ready).then(() => {
+    ready.then(() => {
       root.dataset.live = ''; if (!still.matches) time = -0.5; size(); if (!still.matches) wake();
       new ResizeObserver(() => { if (field.clientWidth !== W || field.clientHeight !== H) size(); }).observe(field);
     });
+    return true;
   }
-  try { start(); } catch (e) { console.warn(e.message); }
+  let drawn = false;
+  try { drawn = start(); } catch (e) { console.warn(e.message); }
+  // Without WebGL the headline still has to fit
+  if (!drawn) ready.then(() => { fit(); new ResizeObserver(() => fit()).observe(field); });
 })();
 </script>
 </body>

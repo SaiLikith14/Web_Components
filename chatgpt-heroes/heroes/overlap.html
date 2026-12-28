@@ -15,14 +15,77 @@
   box-sizing: border-box;
 }
 :root {
+  /* Typefaces */
+  --font-text: DM, Arial, sans-serif;
+  /* Page colours. A number is the lightness, a number after "a" is how solid it is. */
+  --pink-97: #f4f3f9;
+  --pink-83: #c4c3d4;
+  --white: #fff;
+  --violet-48: #555c78;
+  --violet-21-a21: #0d153835;
+  --violet-25-a48: #0b1c477b;
+  --violet-26-a34: #12224756;
+  --white-a68: #ffffffad;
+  --violet-32-a40: #28314e66;
+  --ink-30: #252b43;
+  --violet-30-a8: #282b4a14;
+  --violet-29-a25: #1429503f;
+  --cream-95-a13: #e2ff8020;
+  --cream-98: #f3ffc3;
+  --violet-85: #c9cbd9;
+  --violet-48-2: #565d74;
+  --green-93: #d7f1d5;
+  --green-49: #2a703d;
+  --brown-51: #98503b;
+  --cream-93: #ffe1cf;
+  --violet-22-a51: #0b173883;
+  /* Colours of the drawing */
+  --orange-78: #fa9974;
+  --violet-65: #7082f7;
+  --violet-32: #33285d;
+  --violet-25: #191b49;
+  --violet-52: #6360a2;
+  --violet-43: #4b4783;
+  --violet-33: #282e66;
+  --violet-25-2: #121e48;
+  --gold-87: #ffc881;
+  --red-80: #fba28a;
+  --cream-92: #ffe19e;
+  --red-75: #e99689;
+  --pink-60: #b66074;
+  --pink-47: #843f60;
+  --cream-95: #ffefaf;
+  --violet-55: #6a60bd;
+  --red-80-2: #f9a3a0;
+  --pink-63: #a672af;
+  --violet-47: #644a91;
+  --violet-33-2: #372864;
+  --gold-89: #ffd48a;
+  --blue-75: #5cbade;
+  --grey-96: #e4f5ed;
+  --blue-75-2: #74b7cf;
+  --blue-57: #3780a2;
+  --blue-42: #195078;
+  --blue-93: #c6eff8;
+  --cream-95-2: #ffedc0;
+  --cream-96: #fff3bd;
+  --violet-35: #343467;
+  --cream-99: #fffdf2;
+  --cream-96-2: #ffefcc;
+  --violet-28-a12: #221d5d1e;
+  --white-a27: #ffffff46;
+  --red-54: #bc3835;
+  --white-a53: #ffffff88;
+  --blue-87-a53: #a0e2ea88;
+  --cream-98-2: #fff9dc;
+  --cream-90: #ffdb87;
+  --cream-97-a54: #fff3cf8a;
+  --cream-97: #fff7c9;
   font:
-    500 16px/1.24 DM,
-    Arial,
-    sans-serif;
-  color: #171d38;
-  background: #f4f3f9;
+    500 16px/1.24 var(--font-text);
+  color: var(--dark);
+  background: var(--pink-97);
   --dark: #171d38;
-  --lime: #d7fa71;
   --accent: #5348c2;
 }
 body,
@@ -75,7 +138,9 @@ input {
   cursor: pointer;
   padding: 0;
 }
+a:focus-visible,
 button:focus-visible,
+select:focus-visible,
 input:focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 4px;
@@ -123,18 +188,30 @@ button svg,
 .calendar,
 .jump {
   border-radius: 999px;
-  border: 1px solid #c4c3d4;
+  border: 1px solid var(--pink-83);
   padding: 0.87em 1.35em;
 }
 .calendar:hover {
-  background: #fff;
+  background: var(--white);
 }
-.jump {
+.start {
+  border-radius: 999px;
+  padding: 0.87em 1.35em;
   background: var(--dark);
-  color: white;
-  border-color: var(--dark);
+  color: var(--white);
+  font-weight: 700;
+  font-size: clamp(14px, 1.1vw, 18px);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.16s ease-out;
 }
-.jump:hover,
+.start:active {
+  transform: scale(0.97);
+}
+.jump:hover {
+  background: var(--white);
+}
+.start:hover,
 .controls button:hover {
   background: var(--accent);
 }
@@ -146,6 +223,7 @@ button svg,
   margin-top: clamp(24px, 4.2vh, 58px);
 }
 h1 {
+  text-wrap: balance;
   font-size: clamp(36px, min(5.6vw, 8.6vh), 100px);
   letter-spacing: -0.065em;
   font-weight: 660;
@@ -154,7 +232,7 @@ h1 {
 .choose {
   gap: 11px;
   margin-bottom: 0.25em;
-  color: #555c78;
+  color: var(--violet-48);
   font-size: clamp(13px, 1.18vw, 19px);
 }
 .choose svg {
@@ -167,12 +245,14 @@ h1 {
   align-items: end;
   margin: clamp(20px, 3.8vh, 38px) 0 10px;
   height: 24px;
-  font-size: clamp(11px, 1.02vw, 16px);
+  font-size: clamp(12px, 1.02vw, 16px);
   font-weight: 650;
-  color: #70758c;
+  color: var(--violet-48-2);
   font-variant-numeric: tabular-nums;
 }
 .strip {
+  pointer-events: none;
+  z-index: 2;
   display: grid;
   position: relative;
   overflow: hidden;
@@ -184,10 +264,10 @@ h1 {
   display: flex;
   align-items: center;
   height: clamp(103px, 16.1svh, 222px);
-  color: #fff;
+  color: var(--white);
   position: relative;
   padding: 0 3vw;
-  text-shadow: 0 1px 6px #0d153835;
+  text-shadow: 0 1px 6px var(--violet-21-a21);
   isolation: isolate;
 }
 canvas {
@@ -197,15 +277,60 @@ canvas {
   height: 100%;
   z-index: -2;
 }
+/* Your own photo of a city, darker in the evening and at night */
+.scene img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(var(--daylight, 1));
+}
+.scene select {
+  pointer-events: auto;
+  position: relative;
+  z-index: 4;
+  appearance: none;
+  field-sizing: content;
+  min-height: 0;
+  margin: 0;
+  padding: 0 1.1em 0 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+.scene b {
+  position: relative;
+}
+.scene b:has(select)::after {
+  content: '';
+  position: absolute;
+  right: 0.2em;
+  top: 0.42em;
+  width: 0.38em;
+  height: 0.38em;
+  border: solid currentColor;
+  border-width: 0 0.1em 0.1em 0;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+.scene option {
+  color: var(--dark);
+  background: var(--white);
+}
 .scene::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, #0b1c477b 0, #12224756 26%, transparent 55%);
+  background: linear-gradient(90deg, var(--violet-25-a48) 0, var(--violet-26-a34) 26%, transparent 55%);
   z-index: -1;
 }
 .scene + .scene {
-  border-top: 2px solid #ffffffad;
+  border-top: 2px solid var(--white-a68);
 }
 .clock {
   gap: 3vw;
@@ -222,8 +347,14 @@ canvas {
   font-weight: 650;
   letter-spacing: -0.04em;
 }
+/* The dark patch keeps the date readable on every sky */
 .clock small {
-  font-size: clamp(11px, 1.04vw, 17px);
+  display: inline-block;
+  margin: 3px 0 0 -7px;
+  padding: 1px 7px;
+  border-radius: 9px;
+  background: var(--violet-22-a51);
+  font-size: clamp(12px, 1.04vw, 17px);
   font-weight: 560;
 }
 .track {
@@ -243,10 +374,10 @@ canvas {
   position: absolute;
   inset: 0 auto 0 var(--pos);
   height: 100%;
-  background: #fff;
+  background: var(--white);
   width: 2px;
   z-index: 2;
-  box-shadow: 0 0 5px #28314e66;
+  box-shadow: 0 0 5px var(--violet-32-a40);
   pointer-events: none;
 }
 #marker::after {
@@ -256,9 +387,9 @@ canvas {
   font-size: 24px;
   line-height: 1;
   font-weight: 800;
-  color: #252b43;
-  background: white;
-  border: 1px solid #282b4a14;
+  color: var(--ink-30);
+  background: var(--white);
+  border: 1px solid var(--violet-30-a8);
   position: absolute;
   top: 50%;
   left: 1px;
@@ -266,7 +397,7 @@ canvas {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  box-shadow: 0 4px 15px #1429503f;
+  box-shadow: 0 4px 15px var(--violet-29-a25);
   letter-spacing: -1px;
   padding-bottom: 3px;
 }
@@ -279,7 +410,7 @@ canvas {
   margin: 0;
   cursor: ew-resize;
   opacity: 0;
-  z-index: 3;
+  z-index: 1;
   touch-action: pan-y;
 }
 #time::-webkit-slider-thumb {
@@ -299,7 +430,7 @@ canvas {
 }
 #stamp {
   background: var(--dark);
-  color: white;
+  color: var(--white);
   border-radius: 8px;
   position: absolute;
   left: clamp(46px, var(--pos), 100% - 46px);
@@ -311,7 +442,7 @@ canvas {
   white-space: nowrap;
   font-weight: 700;
   letter-spacing: -0.02em;
-  box-shadow: 0 0 0 7px #f4f3f9;
+  box-shadow: 0 0 0 7px var(--pink-97);
 }
 .window {
   position: absolute;
@@ -319,8 +450,8 @@ canvas {
   top: 0;
   z-index: 1;
   pointer-events: none;
-  background: #e2ff8020;
-  border-inline: 1px dashed #f3ffc3;
+  background: var(--cream-95-a13);
+  border-inline: 1px dashed var(--cream-98);
 }
 footer {
   justify-content: space-between;
@@ -331,13 +462,13 @@ footer {
   gap: 9px;
 }
 .controls button {
-  border: 1px solid #c9cbd9;
+  border: 1px solid var(--violet-85);
   width: 43px;
   height: 43px;
   border-radius: 50%;
 }
 .controls button:hover {
-  color: white;
+  color: var(--white);
 }
 .controls svg {
   width: 20px;
@@ -356,11 +487,11 @@ footer {
   display: block;
   margin-top: 3px;
   font-size: clamp(12px, 1.03vw, 16px);
-  color: #565d74;
+  color: var(--violet-48-2);
 }
 .check {
-  background: #d7f1d5;
-  color: #2a703d;
+  background: var(--green-93);
+  color: var(--green-49);
   width: 35px;
   height: 35px;
   border-radius: 50%;
@@ -369,8 +500,8 @@ footer {
   font-size: 20px;
 }
 .pending .check {
-  color: #98503b;
-  background: #ffe1cf;
+  color: var(--brown-51);
+  background: var(--cream-93);
 }
 @media (max-width: 780px) {
   body {
@@ -399,7 +530,7 @@ footer {
     font-size: 16px;
   }
   .clock small {
-    font-size: 11px;
+    font-size: 12px;
   }
   .ruler span:nth-child(even) {
     display: none;
@@ -421,7 +552,7 @@ footer {
     display: none;
   }
   .scene::after {
-    background: linear-gradient(90deg, #0b173883, transparent 64%);
+    background: linear-gradient(90deg, var(--violet-22-a51) 26%, transparent 78%);
   }
   #marker::after {
     width: 30px;
@@ -431,7 +562,10 @@ footer {
 }
 @media (max-width: 400px) {
   header {
-    gap: 10px;
+    gap: 8px;
+  }
+  .start {
+    padding: 0.85em 1em;
   }
   .brand {
     font-size: 21px;
@@ -440,7 +574,7 @@ footer {
     font-size: 12px;
   }
   .available small {
-    font-size: 11px;
+    font-size: 12px;
   }
   .jump {
     padding: 0.85em 1.18em;
@@ -449,25 +583,55 @@ footer {
     font-size: 9.5vw;
   }
 }
+@media (max-width: 350px) {
+  .calendar {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
 </style>
 </head>
 <body>
 <main>
  <header>
-  <div class="brand"><svg viewBox="0 0 52 36" aria-hidden="true"><circle cx="18" cy="18" r="16" fill="#fa9974"/><circle cx="33" cy="18" r="16" fill="#7082f7"/><path d="M25.5 3.86a16 16 0 0 1 0 28.28 16 16 0 0 1 0-28.28" fill="#33285d"/></svg>Overlap</div>
+  <div class="brand"><svg viewBox="0 0 52 36" aria-hidden="true"><circle cx="18" cy="18" r="16" fill="var(--orange-78)"/><circle cx="33" cy="18" r="16" fill="var(--violet-65)"/><path d="M25.5 3.86a16 16 0 0 1 0 28.28 16 16 0 0 1 0-28.28" fill="var(--violet-32)"/></svg>Overlap</div>
   <label class="date"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 2v6m8-6v6M3 11h18"/></svg><span id="day"></span><svg viewBox="0 0 12 12" stroke="currentColor" stroke-width="1.6" fill="none" aria-hidden="true"><path d="M1 4l5 5 5-5"/></svg><input id="date" type="date" min="2000-01-01" max="2099-12-31" aria-label="Meeting date in UTC"></label>
   <button class="calendar" aria-label="Export meeting to calendar" title="Download a 30-minute calendar event"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2v14m-6-6 6 6 6-6M4 15v6h16v-6"/></svg><span>Export meeting</span></button>
+  <!-- Main link: put the address of your sign up or booking page in href -->
+  <a class="start" data-primary href="#start">Start free</a>
  </header>
  <div class="top">
   <h1>Find a time that fits.</h1>
   <p class="choose"><svg viewBox="0 0 28 18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 4 2 9l5 5M21 4l5 5-5 5M2 9h24"/></svg>Slide to compare local times</p>
  </div>
  <div class="ruler" aria-hidden="true"><span>00</span><span>03</span><span>06</span><span>09</span><span>12</span><span>15</span><span>18</span><span>21</span><span>24</span></div>
+ <!-- Your cities: type the names in the rows, each must stand in this list with its time zone. data-photo takes your own picture
+      of the city, for example data-photo="paris.jpg". Empty shows a drawn skyline that follows the hour. -->
+ <template id="cities">
+  <option value="America/Los_Angeles" data-skyline="bridge">San Francisco</option>
+  <option value="America/New_York" data-skyline="towers">New York</option>
+  <option value="America/Sao_Paulo">São Paulo</option>
+  <option value="Europe/London" data-skyline="wheel">London</option>
+  <option value="Europe/Paris">Paris</option>
+  <option value="Europe/Berlin">Berlin</option>
+  <option value="Asia/Dubai">Dubai</option>
+  <option value="Asia/Kolkata">Mumbai</option>
+  <option value="Asia/Singapore">Singapore</option>
+  <option value="Asia/Tokyo">Tokyo</option>
+  <option value="Australia/Sydney">Sydney</option>
+ </template>
  <div class="track">
   <div class="strip">
-   <div class="scene"><canvas></canvas><div class="clock"><strong></strong><div><b>San Francisco</b><small></small></div></div></div>
-   <div class="scene"><canvas></canvas><div class="clock"><strong></strong><div><b>New York</b><small></small></div></div></div>
-   <div class="scene"><canvas></canvas><div class="clock"><strong></strong><div><b>London</b><small></small></div></div></div>
+   <div class="scene" data-photo=""><canvas></canvas><div class="clock"><strong></strong><div><b>San Francisco</b><small></small></div></div></div>
+   <div class="scene" data-photo=""><canvas></canvas><div class="clock"><strong></strong><div><b>New York</b><small></small></div></div></div>
+   <div class="scene" data-photo=""><canvas></canvas><div class="clock"><strong></strong><div><b>London</b><small></small></div></div></div>
   </div>
   <div id="marker"></div><output id="stamp"></output>
   <input id="time" type="range" min="0" max="47" step="1" value="34" aria-label="Meeting time in UTC">
@@ -482,11 +646,35 @@ footer {
  </footer>
 </main>
 <script>
+// The drawing takes its colours from the :root tokens too
+const tokens = getComputedStyle(document.documentElement),
+  tones = {},
+  tone = (name) => (tones[name] ??= tokens.getPropertyValue(name).trim())
 const $ = (s) => document.querySelector(s),
   scenes = [...document.querySelectorAll('.scene')]
-const zones = ['America/Los_Angeles', 'America/New_York', 'Europe/London'].map(
-  (timeZone) =>
-    new Intl.DateTimeFormat('en-GB', {
+// Each city name turns into a list to choose from
+const menus = scenes.map((scene, i) => {
+  const name = scene.querySelector('b'),
+    menu = document.createElement('select')
+  menu.append($('#cities').content.cloneNode(true))
+  menu.value = [...menu.options].find((city) => city.text === name.textContent.trim())?.value
+  menu.setAttribute('aria-label', 'City ' + (i + 1))
+  menu.onchange = () => {
+    scene.querySelector('img')?.remove()
+    zones[i] = zone(menu.value)
+    makeDay()
+  }
+  name.replaceChildren(menu)
+  if (scene.dataset.photo) {
+    const photo = new Image()
+    photo.src = scene.dataset.photo
+    photo.alt = ''
+    scene.prepend(photo)
+  }
+  return menu
+})
+const zone = (timeZone) =>
+  new Intl.DateTimeFormat('en-GB', {
       timeZone,
       hour: '2-digit',
       minute: '2-digit',
@@ -494,8 +682,8 @@ const zones = ['America/Los_Angeles', 'America/New_York', 'Europe/London'].map(
       day: 'numeric',
       month: 'short',
       hourCycle: 'h23',
-    }),
-)
+  })
+const zones = menus.map((menu) => zone(menu.value))
 const input = $('#time'),
   date = $('#date'),
   pad = (x) => String(x).padStart(2, '0')
@@ -538,7 +726,11 @@ function makeDay() {
   }
   update()
 }
-function draw(canvas, hour, index) {
+function draw(scene, hour, index) {
+  scene.style.setProperty('--daylight', hour < 5.5 || hour >= 20 ? 0.5 : hour >= 16 ? 0.8 : 1)
+  if (scene.querySelector('img')) return
+  const canvas = scene.querySelector('canvas'),
+    skyline = menus[index].selectedOptions[0].dataset.skyline
   const w = canvas.clientWidth,
     h = canvas.clientHeight
   if (!w || !h) return
@@ -580,12 +772,12 @@ function draw(canvas, hour, index) {
     morn = hour >= 5.5 && hour < 11,
     eve = hour >= 16
   const palette = night
-    ? ['#191b49', '#6360a2', '#4b4783', '#282e66', '#121e48', '#ffc881']
+    ? [tone('--violet-25'), tone('--violet-52'), tone('--violet-43'), tone('--violet-33'), tone('--violet-25-2'), tone('--gold-87')]
     : morn
-      ? ['#fba28a', '#ffe19e', '#e99689', '#b66074', '#843f60', '#ffefaf']
+      ? [tone('--red-80'), tone('--cream-92'), tone('--red-75'), tone('--pink-60'), tone('--pink-47'), tone('--cream-95')]
       : eve
-        ? ['#6a60bd', '#f9a3a0', '#a672af', '#644a91', '#372864', '#ffd48a']
-        : ['#5cbade', '#e4f5ed', '#74b7cf', '#3780a2', '#195078', '#c6eff8']
+        ? [tone('--violet-55'), tone('--red-80-2'), tone('--pink-63'), tone('--violet-47'), tone('--violet-33-2'), tone('--gold-89')]
+        : [tone('--blue-75'), tone('--grey-96'), tone('--blue-75-2'), tone('--blue-57'), tone('--blue-42'), tone('--blue-93')]
   const [top, bottom, distant, mid, near, glass] = palette
   const gradient = ctx.createLinearGradient(0, 0, 0, 132)
   gradient.addColorStop(0, top)
@@ -593,44 +785,44 @@ function draw(canvas, hour, index) {
   rect(0, 0, W, 160, gradient)
   const sunX = W * (0.46 + (hour % 12) * 0.015),
     sunY = night ? 36 : morn ? 65 : eve ? 58 : 35
-  disk(sunX, sunY, night ? 13 : 25, night ? '#ffedc0' : '#fff3bd')
-  if (night) disk(sunX + 6, sunY - 4, 12, '#343467')
+  disk(sunX, sunY, night ? 13 : 25, night ? tone('--cream-95-2') : tone('--cream-96'))
+  if (night) disk(sunX + 6, sunY - 4, 12, tone('--violet-35'))
   ctx.globalAlpha = 0.45
   for (let i = 0; i < 25; i++) {
     const x = rand() * W,
       y = rand() * 86,
       len = 20 + rand() * 74
-    rect(x, y, len, 1.3, '#fffdf2')
-    rect(x + len * 0.17, y - 2, len * 0.45, 2.5, '#fffdf2')
+    rect(x, y, len, 1.3, tone('--cream-99'))
+    rect(x + len * 0.17, y - 2, len * 0.45, 2.5, tone('--cream-99'))
   }
   ctx.globalAlpha = 1
   for (let i = 0; i < 56; i++) {
     const x = rand() * W,
       y = rand() * 85
-    if (night || eve) disk(x, y, rand() * 0.8, '#ffefcc')
+    if (night || eve) disk(x, y, rand() * 0.8, tone('--cream-96-2'))
   }
   function block(x, y, width, color) {
     rect(x, y, width, 135 - y, color)
-    rect(x, y, width * 0.17, 135 - y, '#221d5d1e')
+    rect(x, y, width * 0.17, 135 - y, tone('--violet-28-a12'))
     for (let a = 3; a < width - 2; a += 5)
       for (let b = y + 5; b < 133; b += 6)
-        if (rand() > 0.59) rect(x + a, b, 2.6, 2.9, rand() > 0.45 ? glass : '#ffffff46')
+        if (rand() > 0.59) rect(x + a, b, 2.6, 2.9, rand() > 0.45 ? glass : tone('--white-a27'))
   }
   for (let i = 0; i < 2; i++) {
     let x = -5
     while (x < W) {
       const width = rand() * 28 + 13,
-        height = 10 + rand() * (index === 1 ? 68 : 38) + i * 6
+        height = 10 + rand() * (skyline === 'towers' ? 68 : skyline ? 38 : 56) + i * 6
       block(x, 135 - height, width + 1, i === 0 ? distant : mid)
       if (rand() > 0.45) rect(x + width * 0.3, 132 - height, width * 0.38, 4, i === 0 ? distant : mid)
       x += width
     }
   }
   const mobile = W < 680
-  if (index === 0) {
+  if (skyline === 'bridge') {
     const a = W * (mobile ? 0.52 : 0.53),
       b = W * 0.88,
-      bridge = morn ? '#bc3835' : near
+      bridge = morn ? tone('--red-54') : near
     const len = b - a
     for (let i = -1; i < 2; i++) {
       const start = a + i * len
@@ -652,8 +844,8 @@ function draw(canvas, hour, index) {
       rect(x + 4, 11, 4, 6, bridge)
     }
     rect(0, 97, W, 7, bridge)
-    for (let i = 0; i < W; i += 12) line(i, 98, i + 6, 102, '#ffffff88', 0.7)
-  } else if (index === 1) {
+    for (let i = 0; i < W; i += 12) line(i, 98, i + 6, 102, tone('--white-a53'), 0.7)
+  } else if (skyline === 'towers') {
     for (let i = 0; i < 16; i++) {
       const x = W * (0.36 + rand() * 0.63),
         y = 40 + rand() * 60,
@@ -671,10 +863,10 @@ function draw(canvas, hour, index) {
       block(x - 10, top + 29, 20, near)
       rect(x - 4, top + 17, 8, 15, near)
       line(x, top, x, top + 25, near, 2)
-      for (let i = -2; i <= 2; i++) line(x + i * 5, top + 43, x + i * 5, 119, '#a0e2ea88', 1)
-      disk(x, top, 1.5, '#fff9dc')
+      for (let i = -2; i <= 2; i++) line(x + i * 5, top + 43, x + i * 5, 119, tone('--blue-87-a53'), 1)
+      disk(x, top, 1.5, tone('--cream-98-2'))
     }
-  } else {
+  } else if (skyline === 'wheel') {
     const x = W * (mobile ? 0.51 : 0.54),
       y = 71,
       r = 48
@@ -700,7 +892,7 @@ function draw(canvas, hour, index) {
       near,
     )
     line(tower, 3, tower, 14, near, 2)
-    disk(tower, 63, 10, '#ffdb87')
+    disk(tower, 63, 10, tone('--cream-90'))
     line(tower, 63, tower, 55, near, 1.5)
     line(tower, 63, tower + 6, 65, near, 1.5)
     for (let x = tower - 111; x < tower - 18; x += 13) {
@@ -722,9 +914,9 @@ function draw(canvas, hour, index) {
     const x = rand() * W,
       y = 136 + rand() * 24,
       l = rand() * 24
-    rect(x, y, l, 1.2, i % 4 === 0 ? '#fff3cf8a' : near + '66')
+    rect(x, y, l, 1.2, i % 4 === 0 ? tone('--cream-97-a54') : near + '66')
   }
-  for (let i = 0; i < 16; i++) rect(sunX - 18 + rand() * 28, 136 + rand() * 22, rand() * 18, 1, '#fff7c9')
+  for (let i = 0; i < 16; i++) rect(sunX - 18 + rand() * 28, 136 + rand() * 22, rand() * 18, 1, tone('--cream-97'))
 }
 function update() {
   const n = Number(input.value),
@@ -745,19 +937,38 @@ function update() {
     section.querySelector('small').textContent = row[i].day
   })
   const count = row.filter((t) => t.work).length
-  $('.available').classList.toggle('pending', count !== 3)
-  $('.check').textContent = count === 3 ? '✓' : '◷'
+  $('.available').classList.toggle('pending', count !== zones.length)
+  $('.check').textContent = count === zones.length ? '✓' : '◷'
   $('.available strong').textContent =
-    count === 3 ? 'All three cities are in office hours' : count + ' of 3 cities in office hours'
-  $('.available small').textContent = '30-minute meeting · 09:00–18:00 local hours'
+    count === zones.length ? 'All cities are in office hours' : count + ' of ' + zones.length + ' cities in office hours'
+  $('.available small').textContent = 'Office hours are 09:00 to 18:00 local time'
   if (!pending)
     requestAnimationFrame(() => {
       pending = false
-      scenes.forEach((s, i) => draw(s.querySelector('canvas'), slots[+input.value][i].hour, i))
+      scenes.forEach((s, i) => draw(s, slots[+input.value][i].hour, i))
     })
   pending = true
 }
 makeDay()
+// Type any words over the headline: they wrap, and get smaller only when they need more room.
+// lines is how many lines of the full size it may take up
+function fitHeadline(h, lines, width = () => h.parentElement.clientWidth) {
+  const words = document.createRange()
+  const fit = () => {
+    h.style.fontSize = ''
+    const style = getComputedStyle(h),
+      tall = parseFloat(style.lineHeight) * lines + 2
+    for (let size = parseFloat(style.fontSize); size > 26; h.style.fontSize = (size *= 0.96) + 'px') {
+      words.selectNodeContents(h)
+      if (words.getBoundingClientRect().width <= width() + 2 && h.offsetHeight <= tall) break
+    }
+  }
+  document.fonts.ready.then(fit)
+  addEventListener('resize', fit)
+  fit()
+  return fit
+}
+fitHeadline($('h1'), innerWidth > 780 ? 1 : 2, () => $('.top').clientWidth - ($('.choose').offsetWidth ? $('.choose').offsetWidth + 20 : 0))
 new ResizeObserver(update).observe($('.strip'))
 date.onchange = makeDay
 input.oninput = update
@@ -770,7 +981,9 @@ $('#next').onclick = () => {
   update()
 }
 $('.jump').onclick = () => {
-  input.value = common[0] ?? 0
+  // Without a shared hour, the time that suits most cities
+  const most = (row) => row.filter((t) => t.work).length
+  input.value = common[0] ?? slots.reduce((best, row, i) => (most(row) > most(slots[best]) ? i : best), 0)
   update()
   input.focus()
 }

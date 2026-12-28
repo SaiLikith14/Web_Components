@@ -4,29 +4,11 @@ Build a hero for Third Hive, a fictional beekeeper with three hives. The page is
 
 ## Composition
 
-The headline fills the page from side to side over two lines, a little above the middle. Honey hangs over its upper part. Under the words, where the honey does not reach, stand the sentence and the button at the left and the slider at the right.
+The headline fills the page from side to side over two or three lines, a little above the middle. Honey hangs from the top edge and its longest drops run over a few letters, never over a whole word. Under the words, where the honey does not reach, stand the sentence and the button at the left and the slider at the right.
 
 ## Art direction
 
 Cream ground, dark brown ink, and honey from pale gold where it is thin to deep amber where it is thick. The round end of each drop gathers the light and glows. Hard small highlights show that it is wet. Calistoga for the headline, Krub for the rest.
-
-## Exact values
-
-Match these values. They were measured from the finished component.
-
-**Colours**
-
-- `#f9eecd` bg (page background, fills, text)
-- `#3e1b03` ink (text, fills, hover)
-- `#f7ae0c` gold (fills, hover)
-- `#cb6700` amber (fills)
-- `#3e1b03` focus (focus ring)
-
-**Type and sizes**
-
-- Largest words ("Third Hive") at 1440px wide: Calistoga, 24px, weight 400, line height 1, letter spacing 0. At 390px wide: 24px.
-- Body text: Krub, 18px, weight 500, line height 1.4, letter spacing 0, in `#3e1b03`.
-- Main button "Send me a jar, $14": 58px tall, corners 29px, side padding 28px, 18px at weight 700, `#f9eecd` on `#3e1b03`. Full width on phones.
 
 ## Interaction
 
@@ -38,7 +20,7 @@ The headline is a real h1 and is drawn once more behind the honey; its contrast 
 
 ## Content
 
-Headline: "Good things pour slowly." Sentence: "Three hives, one hillside, four hundred jars a year." Button: "Send me a jar, $14". Say that numbers and price are samples.
+Headline: "Good things pour slowly." Sentence: "Three hives, one hillside, four hundred jars a year." Button: "Send me a jar, $14". Say that numbers and price are samples. To use your own words, type them in the h1 as plain text: they are split into lines and fitted. For chocolate, syrup, sauce or paint change the honey, gold and amber tokens; the thick liquid takes its colour from them.
 
 ## Dependencies
 
@@ -51,6 +33,7 @@ Use the project's own component structure, fonts, spacing and colour tokens wher
 ## Acceptance checks
 
 - Letters behind the honey are bent, not only tinted.
+- Any headline typed in the h1 is drawn, fitted and can be read behind the honey.
 - Drops join where they touch.
 - Big drops run faster than small ones.
 - The honey stops and the drawing sleeps.

@@ -11,17 +11,65 @@
   font-weight: 100 1000;
   font-display: swap;
 }
+:root {
+  /* Typefaces */
+  --font-text: DM, Arial, sans-serif;
+  --font-display: Georgia, serif;
+  /* Page colours. A number is the lightness, a number after "a" is how solid it is. */
+  --page: #f9e8c4;
+  --ink: #143b31;
+  --focus: #f87943;
+  --ink-33: #153c31;
+  --cream-96: #fff1ca;
+  --ink-41: #295249;
+  --ink-24-a53: #02251d88;
+  --cream-97: #fff4d6;
+  --red-56: #c64421;
+  --ink-32: #203a30;
+  --ink-30: #10352e;
+  --cream-95: #ffedc5;
+  --green-84: #b9d2b2;
+  --cream-97-2: #fff2d4;
+  --gold-88-a40: #e8d5a766;
+  /* Colours of the drawing */
+  --cream-97-3: #fff4d4;
+  --cream-96-2: #fff1c8;
+  --red-70: #fc6a36;
+  --ink-31: #16362b;
+  --cream-94: #f4ecd2;
+  --cream-92: #ffdf9f;
+  --orange-75: #ea9862;
+  --red-67: #ee6736;
+  --cream-95-a60: #fff0b99a;
+  --gold-72: #c09c6d;
+  --cream-93-a69: #ffe6a8b0;
+  --green-61: #728878;
+  --gold-86-a82: #ddd098d0;
+  --teal-50: #426c5d;
+  --yellow-81-a62: #c0c7849d;
+  --ink-41-2: #275248;
+  --green-58: #628270;
+  --ink-33-2: #143d34;
+  --ink-41-3: #285549;
+  --teal-35: #124336;
+  --ink-33-3: #173e30;
+  --brown-31-a8: #44291414;
+  --cream-97-a13: #fff3ce21;
+  --red-68-a73: #ed693dba;
+  --orange-68-a0: #e8713600;
+  --cream-96-3: #fff0ca;
+  --orange-77: #ff9360;
+  --cream-96-4: #fff0cf;
+}
 * {
   box-sizing: border-box;
 }
 body {
   margin: 0;
-  background: #f9e8c4;
-  color: #143b31;
+  background: var(--page);
+  color: var(--ink);
   font:
-    16px DM,
-    Arial,
-    sans-serif;
+    16px var(--font-text);
 }
 main {
   min-height: max(560px, 100svh);
@@ -57,8 +105,7 @@ header {
 .brand {
   gap: 9px;
   font:
-    900 clamp(21px, 2.2vw, 34px) Georgia,
-    serif;
+    900 clamp(21px, 2.2vw, 34px) var(--font-display);
   letter-spacing: -0.06em;
 }
 .brand svg {
@@ -72,22 +119,46 @@ select {
   font: inherit;
   color: inherit;
 }
+a:focus-visible,
 button:focus-visible,
 select:focus-visible {
-  outline: 3px solid #f87943;
+  outline: 3px solid var(--focus);
   outline-offset: 4px;
 }
-#save {
+.acts {
+  display: flex;
   gap: 10px;
-  padding: 12px 20px;
-  background: #153c31;
-  color: #fff1ca;
+}
+#save,
+#book {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: transform 0.16s ease-out;
+  gap: 10px;
+  padding: 0 20px;
   border-radius: 40px;
   font-size: 14px;
   font-weight: 650;
 }
+#save {
+  border: 1.5px solid var(--ink-33);
+}
 #save:hover {
-  background: #295249;
+  background: var(--cream-96);
+}
+#book {
+  background: var(--ink-33);
+  color: var(--cream-96);
+}
+#book:hover {
+  background: var(--ink-41);
+}
+#save:active,
+#book:active {
+  transform: scale(0.97);
 }
 #save svg {
   width: 18px;
@@ -100,10 +171,10 @@ select:focus-visible {
 }
 h1 {
   font:
-    normal clamp(69px, min(12vw, 19vh), 200px)/1 Georgia,
-    serif;
+    normal clamp(69px, min(12vw, 19vh), 200px)/1 var(--font-display);
   letter-spacing: -0.075em;
   margin: 0;
+  text-wrap: balance;
 }
 p {
   font-weight: 620;
@@ -122,6 +193,23 @@ p {
   cursor: grab;
   padding: 0;
 }
+.stop {
+  position: absolute;
+  left: 50%;
+  padding: 3px 9px;
+  border-radius: 20px;
+  background: var(--ink-30);
+  color: var(--cream-97);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+#start .stop {
+  top: calc(100% + 14px);
+}
+#finish .stop {
+  bottom: calc(100% - 14px);
+}
 .pin:active {
   cursor: grabbing;
 }
@@ -131,26 +219,24 @@ p {
   left: 25px;
   width: 51px;
   overflow: visible;
-  filter: drop-shadow(1px 2px 0 #02251d88);
+  filter: drop-shadow(1px 2px 0 var(--ink-24-a53));
 }
 .pin text {
   font:
-    850 14px DM,
-    Arial,
-    sans-serif;
-  fill: #fff4d6;
+    850 14px var(--font-text);
+  fill: var(--cream-97);
 }
 .pin path {
-  fill: #c64421;
+  fill: var(--red-56);
 }
 #finish path {
-  fill: #203a30;
+  fill: var(--ink-32);
 }
 footer {
   justify-content: space-between;
   gap: 30px;
-  background: #10352e;
-  color: #ffedc5;
+  background: var(--ink-30);
+  color: var(--cream-95);
   padding: clamp(24px, 5vh, 50px) 5vw;
 }
 .endpoints,
@@ -160,7 +246,7 @@ footer {
 label,
 .stats div {
   font-weight: 520;
-  color: #b9d2b2;
+  color: var(--green-84);
   font-size: 14px;
   display: grid;
   gap: 5px;
@@ -168,19 +254,18 @@ label,
 select,
 .stats output {
   font:
-    clamp(20px, 2.15vw, 36px) Georgia,
-    serif;
-  color: #fff2d4;
+    clamp(20px, 2.15vw, 36px) var(--font-display);
+  color: var(--cream-97-2);
   line-height: 1.33;
   white-space: nowrap;
 }
 select {
   width: 100%;
   padding: 0 4px 4px 0;
-  border-bottom: 1px solid #e8d5a766;
+  border-bottom: 1px solid var(--gold-88-a40);
 }
 option {
-  background: #10352e;
+  background: var(--ink-30);
 }
 .stats output {
   font-variant-numeric: tabular-nums;
@@ -210,9 +295,15 @@ option {
     padding: 20px 5vw 0;
   }
   #save {
-    font-size: 12px;
-    gap: 6px;
-    padding: 10px 13px;
+    width: 44px;
+    justify-content: center;
+    padding: 0;
+  }
+  #save span {
+    display: none;
+  }
+  #book {
+    padding: 0 16px;
   }
   .brand {
     font-size: 18px;
@@ -269,34 +360,54 @@ option {
   .brand {
     font-size: 16px;
   }
-  #save {
-    font-size: 11px;
-    padding: 9px;
-  }
   .stats output,
   select {
     font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }
 </style>
 </head>
 <body>
 <main>
+ <!-- Your trail: every stop with its distance from the start in km and its height in m (300 to 1000 fits the drawing) -->
+ <ol id="stops" hidden>
+  <li data-km="0" data-m="340">Pine Lake</li>
+  <li data-km="1.4" data-m="545">Cedar Bend</li>
+  <li data-km="2.8" data-m="408">Fox Hollow</li>
+  <li data-km="4.5" data-m="695">High Camp</li>
+  <li data-km="6.1" data-m="855">Echo Pass</li>
+  <li data-km="7.2" data-m="740">Red Rock</li>
+  <li data-km="8.6" data-m="940">Summit</li>
+  <li data-km="10.5" data-m="610">Fern Ridge</li>
+  <li data-km="12" data-m="485">Mill Creek</li>
+ </ol>
  <div class="scene">
    <canvas aria-label="Illustrated pine forest and an elevation profile for a sample hiking route"></canvas>
    <header>
     <div class="brand"><svg viewBox="0 0 46 30" fill="currentColor" aria-hidden="true"><path d="M0 28L16 4L22 13L31 0L46 28H39L31 13L20 28H12L18 19L16 16L8 28Z"/></svg>Northbound</div>
-    <button id="save"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M11 1v14M5 9l6 6 6-6M2 14v6h18v-6"/></svg>Export route</button>
+    <div class="acts">
+    <button id="save" aria-label="Export route"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M11 1v14M5 9l6 6 6-6M2 14v6h18v-6"/></svg><span>Export route</span></button>
+    <!-- Main link: put the address of your booking page in href -->
+    <a id="book" data-primary href="#book">Book this walk</a>
+    </div>
    </header>
    <div class="copy">
     <h1>Ridgeline</h1>
     <p>Move the flags to plan a walk along this sample trail.</p>
    </div>
    <button class="pin" id="start" aria-label="Start flag. Use left and right arrow keys.">
-     <svg viewBox="0 0 54 78" aria-hidden="true"><path d="M8 2H52L43 16L52 31H8Z" stroke="#fff4d4" stroke-width="2"/><text x="20" y="22">A</text><path d="M8 1V70" stroke="#fff1c8" stroke-width="3"/><circle cx="8" cy="70" r="7" fill="#fc6a36" stroke="#fff1c8" stroke-width="3"/></svg>
+     <svg viewBox="0 0 54 78" aria-hidden="true"><path d="M8 2H52L43 16L52 31H8Z" stroke="var(--cream-97-3)" stroke-width="2"/><text x="20" y="22">A</text><path d="M8 1V70" stroke="var(--cream-96-2)" stroke-width="3"/><circle cx="8" cy="70" r="7" fill="var(--red-70)" stroke="var(--cream-96-2)" stroke-width="3"/></svg><span class="stop"></span>
    </button>
    <button class="pin" id="finish" aria-label="Finish flag. Use left and right arrow keys.">
-     <svg viewBox="0 0 54 78" aria-hidden="true"><path d="M8 2H52L43 16L52 31H8Z" stroke="#fff4d4" stroke-width="2"/><text x="20" y="22">B</text><path d="M8 1V70" stroke="#fff1c8" stroke-width="3"/><circle cx="8" cy="70" r="7" fill="#16362b" stroke="#fff1c8" stroke-width="3"/></svg>
+     <svg viewBox="0 0 54 78" aria-hidden="true"><path d="M8 2H52L43 16L52 31H8Z" stroke="var(--cream-97-3)" stroke-width="2"/><text x="20" y="22">B</text><path d="M8 1V70" stroke="var(--cream-96-2)" stroke-width="3"/><circle cx="8" cy="70" r="7" fill="var(--ink-31)" stroke="var(--cream-96-2)" stroke-width="3"/></svg><span class="stop"></span>
    </button>
  </div>
  <footer>
@@ -312,29 +423,24 @@ option {
  </footer>
 </main>
 <script>
+// The drawing takes its colours from the :root tokens too
+const tokens = getComputedStyle(document.documentElement),
+  tones = {},
+  tone = (name) => (tones[name] ??= tokens.getPropertyValue(name).trim())
 const $ = (s) => document.querySelector(s),
   canvas = $('canvas'),
   c = canvas.getContext('2d')
 const forest = document.createElement('canvas'),
   g = forest.getContext('2d')
-const trail = [
-  ['Pine Lake', 0, 340],
-  ['Cedar Bend', 1.4, 545],
-  ['Fox Hollow', 2.8, 408],
-  ['High Camp', 4.5, 695],
-  ['Echo Pass', 6.1, 855],
-  ['Red Rock', 7.2, 740],
-  ['Summit', 8.6, 940],
-  ['Fern Ridge', 10.5, 610],
-  ['Mill Creek', 12, 485],
-]
+const trail = [...document.querySelectorAll('#stops li')].map((li) => [li.textContent.trim(), +li.dataset.km, +li.dataset.m]),
+  last = trail.length - 1
 let a = 1,
-  b = 7,
+  b = last - 1,
   w,
   h,
   dpr,
   seed
-const x = (i) => w * (0.095 + (trail[i][1] / 12) * 0.798),
+const x = (i) => w * (0.095 + (trail[i][1] / trail[last][1]) * 0.798),
   y = (i) => h * (0.825 - (trail[i][2] - 340) * 0.000335)
 const range = (v, lo, hi) => Math.max(lo, Math.min(hi, v))
 function random() {
@@ -367,9 +473,9 @@ function art() {
   seed = 6097
   g.setTransform(dpr, 0, 0, dpr, 0, 0)
   const sky = g.createLinearGradient(0, 0, 0, h)
-  sky.addColorStop(0, '#f4ecd2')
-  sky.addColorStop(0.57, '#ffdf9f')
-  sky.addColorStop(1, '#ea9862')
+  sky.addColorStop(0, tone('--cream-94'))
+  sky.addColorStop(0.57, tone('--cream-92'))
+  sky.addColorStop(1, tone('--orange-75'))
   g.fillStyle = sky
   g.fillRect(0, 0, w, h)
   const sx = w * 0.79,
@@ -377,12 +483,12 @@ function art() {
     sr = Math.min(w * 0.086, h * 0.155)
   g.beginPath()
   g.arc(sx, sy, sr, 0, Math.PI * 2)
-  g.fillStyle = '#ee6736'
+  g.fillStyle = tone('--red-67')
   g.fill()
   for (let j = 0; j < 84; j++) {
     const dx = random() * w,
       dy = (0.36 + random() * 0.29) * h
-    stroke(dx, dy, dx + random() * w * 0.19, dy, '#fff0b99a', random() * 2.4)
+    stroke(dx, dy, dx + random() * w * 0.19, dy, tone('--cream-95-a60'), random() * 2.4)
   }
   // A seeded, recursively fractured ridge makes the woodcut repeatable at each width.
   function ridge(points, ink, shade, trees, rough) {
@@ -425,20 +531,20 @@ function art() {
   }
   ridge(
     [0.5, 0.42, 0.54, 0.39, 0.55, 0.5, 0.61, 0.55, 0.62, 0.43, 0.53, 0.49, 0.39],
-    '#c09c6d',
-    '#ffe6a8b0',
+    tone('--gold-72'),
+    tone('--cream-93-a69'),
     0,
     0.64,
   )
-  ridge([0.36, 0.54, 0.48, 0.59, 0.52, 0.63, 0.48, 0.57, 0.53, 0.43, 0.54], '#728878', '#ddd098d0', 0, 0.79)
-  ridge([0.51, 0.58, 0.65, 0.57, 0.66, 0.58, 0.7, 0.64, 0.54], '#426c5d', '#c0c7849d', 12, 0.52)
-  ridge([0.6, 0.71, 0.65, 0.75, 0.77, 0.64, 0.71, 0.55], '#275248', '#628270', 33, 0.41)
-  ridge([0.68, 0.76, 0.83, 0.8, 0.76, 0.85, 0.75, 0.67], '#143d34', '#285549', 42, 0.43)
-  ridge([0.69, 0.94, 0.9, 0.94, 0.87, 0.93, 0.87, 0.68], '#10352e', '#124336', 28, 0.36)
+  ridge([0.36, 0.54, 0.48, 0.59, 0.52, 0.63, 0.48, 0.57, 0.53, 0.43, 0.54], tone('--green-61'), tone('--gold-86-a82'), 0, 0.79)
+  ridge([0.51, 0.58, 0.65, 0.57, 0.66, 0.58, 0.7, 0.64, 0.54], tone('--teal-50'), tone('--yellow-81-a62'), 12, 0.52)
+  ridge([0.6, 0.71, 0.65, 0.75, 0.77, 0.64, 0.71, 0.55], tone('--ink-41-2'), tone('--green-58'), 33, 0.41)
+  ridge([0.68, 0.76, 0.83, 0.8, 0.76, 0.85, 0.75, 0.67], tone('--ink-33-2'), tone('--ink-41-3'), 42, 0.43)
+  ridge([0.69, 0.94, 0.9, 0.94, 0.87, 0.93, 0.87, 0.68], tone('--ink-30'), tone('--teal-35'), 28, 0.36)
   for (let j = 0; j < 45; j++) {
     const v = random() * 0.145,
       xx = j % 2 ? w * (1 - v) : w * v
-    pine(xx, h * (0.8 + v + 0.14 * random()), h * (0.37 - 1.9 * v) * (0.55 + random() * 0.6), '#10352e')
+    pine(xx, h * (0.8 + v + 0.14 * random()), h * (0.37 - 1.9 * v) * (0.55 + random() * 0.6), tone('--ink-30'))
   }
   for (let j = 0; j < 6; j++) {
     const xx = w * (0.14 + j * 0.023),
@@ -449,12 +555,12 @@ function art() {
     g.moveTo(xx - s, yy - 2)
     g.quadraticCurveTo(xx, yy - 1, xx, yy + 4)
     g.quadraticCurveTo(xx + 2, yy - 2, xx + s, yy - 2)
-    g.strokeStyle = '#173e30'
+    g.strokeStyle = tone('--ink-33-3')
     g.lineWidth = 1.45
     g.stroke()
   }
   for (let j = 0; j < (w * h) / 8; j++) {
-    g.fillStyle = j % 3 ? '#44291414' : '#fff3ce21'
+    g.fillStyle = j % 3 ? tone('--brown-31-a8') : tone('--cream-97-a13')
     g.fillRect(w * random(), h * 0.975 * random(), 1.25, 1.3)
   }
 }
@@ -474,22 +580,22 @@ function draw() {
   c.setTransform(dpr, 0, 0, dpr, 0, 0)
   c.drawImage(forest, 0, 0, w, h)
   const tint = c.createLinearGradient(0, h * 0.6, 0, h * 0.94)
-  tint.addColorStop(0, '#ed693dba')
-  tint.addColorStop(1, '#e8713600')
+  tint.addColorStop(0, tone('--red-68-a73'))
+  tint.addColorStop(1, tone('--orange-68-a0'))
   path(a, b, tint)
   c.setLineDash([5, 5])
-  c.strokeStyle = '#fff0ca'
+  c.strokeStyle = tone('--cream-96-3')
   c.lineWidth = 2
-  path(0, 8)
+  path(0, last)
   c.setLineDash([])
-  c.strokeStyle = '#ff9360'
+  c.strokeStyle = tone('--orange-77')
   c.lineWidth = 4
   c.lineJoin = 'round'
   path(a, b)
   trail.forEach((v, i) => {
     c.beginPath()
     c.arc(x(i), y(i), 4, 0, Math.PI * 2)
-    c.fillStyle = '#fff0cf'
+    c.fillStyle = tone('--cream-96-4')
     c.fill()
   })
   for (const [id, i] of [
@@ -499,6 +605,11 @@ function draw() {
     const el = $('#' + id)
     el.style.left = x(i) + 'px'
     el.style.top = y(i) + 'px'
+    // The name is centred on the flag, but never leaves the screen
+    const name = el.querySelector('.stop')
+    name.textContent = trail[i][0]
+    const half = name.offsetWidth / 2
+    name.style.transform = 'translateX(' + (range(x(i), half + 8, w - half - 8) - x(i) - half) + 'px)'
     el.setAttribute(
       'aria-label',
       (id === 'start' ? 'Start at ' : 'Finish at ') + trail[i][0] + '. Use left and right arrows.',
@@ -549,7 +660,7 @@ for (const [id, start] of [
   const pin = $('#' + id)
   function move(i) {
     if (start) a = range(i, 0, b - 1)
-    else b = range(i, a + 1, 8)
+    else b = range(i, a + 1, last)
     update()
   }
   pin.onpointerdown = (e) => {
@@ -587,6 +698,25 @@ $('#save').onclick = () => {
   setTimeout(() => URL.revokeObjectURL(url), 3000)
 }
 resize()
+// Type any words over the headline: they wrap, and get smaller only when they need more room.
+// lines is how many lines of the full size it may take up
+function fitHeadline(h, lines, width = () => h.parentElement.clientWidth) {
+  const words = document.createRange()
+  const fit = () => {
+    h.style.fontSize = ''
+    const style = getComputedStyle(h),
+      tall = parseFloat(style.lineHeight) * lines + 2
+    for (let size = parseFloat(style.fontSize); size > 26; h.style.fontSize = (size *= 0.96) + 'px') {
+      words.selectNodeContents(h)
+      if (words.getBoundingClientRect().width <= width() + 2 && h.offsetHeight <= tall) break
+    }
+  }
+  document.fonts.ready.then(fit)
+  addEventListener('resize', fit)
+  fit()
+  return fit
+}
+fitHeadline($('h1'), innerWidth > 750 ? 1.2 : 2, () => innerWidth * 0.92)
 new ResizeObserver(resize).observe(canvas)
 </script>
 </body>

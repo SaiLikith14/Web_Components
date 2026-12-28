@@ -7,29 +7,38 @@
   crit: 'P5 H5 E5 S5 R4 V5 · weakest: R, hotspots alone are hard to find by touch; the same four names are a list beside the photo',
   doc: {
     what: 'Build a feature section for the Oblong, a fictional leather backpack. One strong product photo carries four points. Choosing a point moves the photo in on that part of the bag and explains it. It should feel like picking the bag up and turning it in your hands.',
-    comp: 'A hard split. The left half is black and holds the headline at the top, the explanation in the middle and the four parts as a list at the bottom. The right half is the photo, edge to edge. On phones the photo comes after the headline in a square frame, followed by the list and the explanation.',
-    art: 'Black and the lime yellow of the photo background, nothing else. Geologica at 800 for the headline, 300 for the large explanation, 500 for the list. The points are 44px lime discs with a black plus. The chosen point turns into a ring. No shadows, borders or cards.',
-    inter: 'Choosing a part scales the photo to 1.5 and slides it so that part comes near the centre, in 700ms with a strong ease-out. The points stay the same size. The explanation changes. Pressing the chosen part again, or "Whole bag", moves back out. Escape also moves back out.',
-    acc: 'Points and list lines are buttons with the same names, and both show the pressed state. The points are kept out of the tab order, since the list does the same job. The explanation is a polite live region. Reduced motion jumps straight to the new view. With scripting off, all four explanations are listed.',
-    content: 'Headline: "Four things, done properly." Parts: "Handle", "Clasp", "Straps", "Base", each with one sentence about what it is made of and why. The bag and the brand are fictional. Point positions are written as percentages of the photo.',
-    accept: ['Each point sits on the part it names at every screen size.', 'The photo never shows an empty edge while zoomed.', 'The list and the points always agree.', 'Escape returns to the whole bag.', 'A new photo only needs four new positions.'] } }
+    comp: 'A hard split. The left half is black and holds the headline at the top, the explanation in the middle, the four parts as a list, and a last row with the price and one buy button. The right half is the photo, edge to edge. On phones the photo comes after the headline in a square frame, followed by the list, the explanation, and the price with a full-width button.',
+    art: 'Black and the lime yellow of the photo background, nothing else. Geologica at 800 for the headline, 300 for the large explanation, 500 for the list. The points are 44px lime discs with a black plus. The chosen point turns into a ring. The buy button is solid lime with black text. No shadows, borders or cards.',
+    inter: 'Choosing a part scales the photo to 1.5 and slides it so that part comes near the centre, in 700ms with a strong ease-out. The points stay the same size. The explanation changes. Pressing the chosen part again, or "Zoom out", moves back out. Escape also moves back out.',
+    acc: 'Points and list lines are buttons with the same names, and both show the pressed state. The points are kept out of the tab order, since the list does the same job. The explanation is a polite live region. Reduced motion jumps straight to the new view. With scripting off, all four explanations are listed under their names and the points are left out.',
+    content: 'Headline: "Four things, done properly." Parts: "Handle", "Clasp", "Straps", "Base", each with one sentence about what it is made of and why. Price and button: "$240", "Buy the Oblong". The bag, the brand and the price are samples. To make it yours, change the img and type over the words in the HTML. Each part is one list item that holds its name, its sentence and where its point sits, as --x and --y in percent of the photo. The script draws the points from that list, so parts can be added or taken away. Works for a shoe, a chair, a bike or a room.',
+    accept: ['Each point sits on the part it names at every screen size.', 'The photo never shows an empty edge while zoomed.', 'The list and the points always agree.', 'Escape returns to the whole bag.', 'A new photo only needs new positions in the list.', 'Name, sentence and position of a part are written in one place.', 'Price and button are in view without scrolling at 1280 by 800.'] } }
 === css
 :root {
   --hs-bg: oklch(16% 0.01 110);
   --hs-ink: oklch(92% 0.17 112);
   --hs-line: oklch(42% 0.03 110);
+  --hs-over: oklch(97% 0.09 112);
   --hs-focus: var(--hs-ink);
   --hs-font: "Geologica", "Segoe UI", system-ui, sans-serif;
 }
 
 .hs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.hs-text { display: grid; grid-template-rows: auto 1fr auto; gap: 32px; padding: 48px 48px 36px max(48px, calc((100vi - 1560px) / 2)); }
+.hs-text { display: grid; grid-template-rows: auto 1fr auto auto; gap: 28px; padding: 48px 48px 36px max(48px, calc((100vi - 1560px) / 2)); }
 .hs-title { max-width: 9ch; font-size: clamp(2.75rem, 0.6rem + 4.3vw, 5.75rem); font-weight: 800; line-height: 0.96; letter-spacing: -0.055em; overflow-wrap: break-word; }
 .hs-say { align-self: center; max-width: 25ch; min-height: 6.6em; font-size: clamp(1.375rem, 1rem + 1vw, 1.875rem); font-weight: 300; line-height: 1.32; }
 .hs-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; list-style: none; }
 .hs-list li { border-top: 1px solid var(--hs-line); }
 .hs-part { width: 100%; min-height: 56px; padding: 0; border: 0; background: transparent; color: inherit; font: 500 1.25rem/1 var(--hs-font); letter-spacing: -0.02em; text-align: left; cursor: pointer; }
 .hs-part:hover { text-decoration: underline; text-underline-offset: 6px; }
+.hs-list p { padding-bottom: 16px; }
+.hs[data-js] .hs-list p { display: none; }
+.hs-buy { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; }
+.hs-price { font-size: 2.25rem; font-weight: 800; line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.hs-price small { margin-left: 8px; font-size: 1rem; font-weight: 300; letter-spacing: 0; }
+.hs-go { display: inline-flex; align-items: center; justify-content: center; min-height: 60px; padding: 0 32px; background: var(--hs-ink); color: var(--hs-bg); font-size: 1.1875rem; font-weight: 500; text-decoration: none; white-space: nowrap; }
+.hs-go:hover { background: var(--hs-over); }
+.hs-go:active { translate: 0 1px; }
 .hs-part[aria-pressed="true"] { font-weight: 800; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 8px; }
 
 .hs-view { position: relative; min-height: 420px; overflow: clip; container-type: size; background: var(--hs-ink); }
@@ -48,7 +57,6 @@
 .hs-by { position: absolute; right: 0; bottom: 0; padding: 4px 12px; background: var(--hs-bg); font-size: 0.8125rem; }
 .hs-by a { color: inherit; }
 .hs-view :focus-visible { outline-color: var(--hs-bg); }
-.hs:not([data-js]) :is(.hs-dot, .hs-out) { display: none; }
 
 @media (max-width: 899px) {
   .hs { grid-template-columns: minmax(0, 1fr); }
@@ -57,57 +65,63 @@
   .hs-view { order: 2; min-height: 0; aspect-ratio: 1; }
   .hs-list { order: 3; padding: 12px 20px 0; }
   .hs-list li:nth-child(-n + 2) { border-top: 0; }
-  .hs-say { order: 4; max-width: none; min-height: 7em; padding: 16px 20px 28px; font-size: 1.25rem; }
+  .hs-say { order: 4; max-width: none; min-height: 6.6em; padding: 16px 20px 20px; font-size: 1.25rem; }
+  .hs-buy { order: 5; padding: 0 20px 28px; }
+  .hs-go { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { .hs-move, .hs-dot { transition: none; } }
 === html
 <section class="hs" aria-labelledby="hs-title">
   <div class="hs-text">
     <h2 class="hs-title" id="hs-title">Four things, done properly.</h2>
-    <p class="hs-say" aria-live="polite" data-say>The Oblong is one bag for work and weekends. Press a part to look closer.</p>
+    <p class="hs-say" aria-live="polite" data-say>One bag for work and weekends. Press a part to look closer.</p>
+    <!-- One item for each part. --x and --y: where its point sits, in percent of the photo. -->
     <ul class="hs-list">
-      <li><button class="hs-part" type="button" data-part="0" aria-pressed="false">Handle</button></li>
-      <li><button class="hs-part" type="button" data-part="1" aria-pressed="false">Clasp</button></li>
-      <li><button class="hs-part" type="button" data-part="2" aria-pressed="false">Straps</button></li>
-      <li><button class="hs-part" type="button" data-part="3" aria-pressed="false">Base</button></li>
+      <li style="--x:50;--y:28"><button class="hs-part" type="button" aria-pressed="false">Handle</button><p>The handle is one folded strip, stitched through to the back panel, so a full bag hangs straight.</p></li>
+      <li style="--x:55.5;--y:48"><button class="hs-part" type="button" aria-pressed="false">Clasp</button><p>The braid is leather over a magnet. It closes by itself and opens with one thumb.</p></li>
+      <li style="--x:26.5;--y:57"><button class="hs-part" type="button" aria-pressed="false">Straps</button><p>The straps unclip at the bottom. Swap them over and it carries on one shoulder.</p></li>
+      <li style="--x:42;--y:68"><button class="hs-part" type="button" aria-pressed="false">Base</button><p>The base is a double layer with rounded corners, because corners wear out first.</p></li>
     </ul>
+    <div class="hs-buy"><p class="hs-price">$240 <small>Sample price</small></p><a class="hs-go" href="#" data-primary>Buy the Oblong</a></div>
   </div>
   <div class="hs-view">
     <div class="hs-photo"><div class="hs-move" data-move>
       {{img:f04-backpack:0:1600}}
-      <button class="hs-dot" type="button" tabindex="-1" aria-label="Handle" aria-pressed="false" data-part="0" style="--x:50;--y:28"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></button>
-      <button class="hs-dot" type="button" tabindex="-1" aria-label="Clasp" aria-pressed="false" data-part="1" style="--x:55.5;--y:48"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></button>
-      <button class="hs-dot" type="button" tabindex="-1" aria-label="Straps" aria-pressed="false" data-part="2" style="--x:26.5;--y:57"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></button>
-      <button class="hs-dot" type="button" tabindex="-1" aria-label="Base" aria-pressed="false" data-part="3" style="--x:42;--y:68"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></button>
     </div></div>
-    <button class="hs-out" type="button" data-out hidden>Whole bag</button>
+    <button class="hs-out" type="button" data-out hidden>Zoom out</button>
     <p class="hs-by">{{credit:f04-backpack}}</p>
   </div>
 </section>
 === js
-// One line for each part, in the order of the points.
-const SAY = [
-  'The handle is one folded strip, stitched through to the back panel, so a full bag hangs straight.',
-  'The braid is leather over a magnet. It closes by itself and opens with one thumb.',
-  'The straps unclip at the bottom. Swap them over and it carries on one shoulder.',
-  'The base is a double layer with rounded corners, because corners wear out first.',
-];
 const HINT = $('[data-say]').textContent, ZOOM = 1.5;
-const dots = $$('.hs-dot'), move = $('[data-move]'), out = $('[data-out]');
+const move = $('[data-move]'), out = $('[data-out]'), rows = $$('.hs-list li');
+const parts = rows.map((li) => li.querySelector('.hs-part')), at = rows.map((li) => ['--x', '--y'].map((n) => Number(li.style.getPropertyValue(n))));
 let on = -1;
 
+// One point for each item in the list, so a name, its sentence and its place are written once.
+const dots = parts.map((part, i) => {
+  const dot = document.createElement('button');
+  dot.className = 'hs-dot';
+  dot.type = 'button';
+  dot.tabIndex = -1; // the list does the same job for the keyboard
+  dot.setAttribute('aria-label', part.textContent.trim());
+  dot.style.cssText = `--x:${at[i][0]};--y:${at[i][1]}`;
+  dot.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>';
+  move.append(dot);
+  return dot;
+});
 function look(i) {
   on = i === on ? -1 : i;
-  $$('[data-part]').forEach((b) => b.setAttribute('aria-pressed', Number(b.dataset.part) === on));
+  [parts, dots].forEach((set) => set.forEach((b, n) => b.setAttribute('aria-pressed', n === on)));
   out.hidden = on < 0;
-  $('[data-say]').textContent = on < 0 ? HINT : SAY[on];
-  const at = on < 0 ? null : ['--x', '--y'].map((n) => Number(dots[on].style.getPropertyValue(n)));
+  $('[data-say]').textContent = on < 0 ? HINT : rows[on].querySelector('p').textContent;
   // Slide towards the middle, but never so far that an edge of the photo shows.
   const slide = (n) => Math.max(-16, Math.min(16, (50 - n) * 0.7));
-  move.style.transform = at ? `scale(${ZOOM}) translate(${slide(at[0])}%, ${slide(at[1])}%)` : '';
-  dots.forEach((d) => { d.style.transform = at ? `scale(${1 / ZOOM})` : ''; });
+  move.style.transform = on < 0 ? '' : `scale(${ZOOM}) translate(${slide(at[on][0])}%, ${slide(at[on][1])}%)`;
+  dots.forEach((d) => { d.style.transform = on < 0 ? '' : `scale(${1 / ZOOM})`; });
 }
-$$('[data-part]').forEach((b) => b.addEventListener('click', () => look(Number(b.dataset.part))));
-const back = () => { if (on < 0) return; const from = $(`.hs-part[data-part="${on}"]`); look(on); from.focus({ preventScroll: true }); };
+[parts, dots].forEach((set) => set.forEach((b, i) => b.addEventListener('click', () => look(i))));
+const back = () => { if (on < 0) return; const from = parts[on]; look(on); from.focus({ preventScroll: true }); };
 out.addEventListener('click', back);
 root.addEventListener('keydown', (e) => { if (e.key === 'Escape') back(); });
+look(-1);

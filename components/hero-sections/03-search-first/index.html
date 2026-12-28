@@ -47,15 +47,16 @@ body { background: var(--se-field); color: var(--se-ink); font-family: var(--se-
 .se [hidden] { display: none; }
 .se :focus-visible { outline: 3px solid var(--se-ink); outline-offset: 3px; }
 
-.se-photo { grid-area: 1 / 2 / 4 / 3; min-height: 0; }
-.se-photo img { display: block; width: 100%; height: calc(100svh - 48px); min-height: 100%; border-radius: 20px; object-fit: cover; }
+.se-photo { grid-area: 1 / 2 / 4 / 3; display: grid; min-height: 0; }
+.se-photo img { grid-area: 1 / 1; display: block; width: 100%; height: calc(100svh - 48px); min-height: 100%; border-radius: 20px; object-fit: cover; }
 .se-top { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .se-brand { color: inherit; font-size: 1.375rem; font-weight: 800; letter-spacing: -0.03em; text-decoration: none; }
 .se-link { padding-block: 12px; color: inherit; font-weight: 600; text-underline-offset: 4px; }
 .se-link:hover { text-decoration-thickness: 2px; }
 
 .se-main { align-self: center; }
-.se-title { min-width: 0; font-size: clamp(2.875rem, 1rem + 4.4vw, 5.5rem); font-weight: 600; line-height: 0.98; letter-spacing: -0.045em; overflow-wrap: break-word; text-wrap: balance; }
+.se-title { min-width: 0; font-size: clamp(2.875rem, 1rem + 4.4vw, 5.5rem); font-weight: 600; line-height: 0.98; letter-spacing: -0.045em; overflow-wrap: break-word; }
+.se h1 { text-wrap: balance; }
 .se-lede { margin-top: 16px; color: var(--se-soft); font-size: 1.25rem; font-weight: 500; }
 
 .se-bar { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto; margin-top: 32px; border: 2px solid var(--se-ink); border-radius: 16px; background: var(--se-white); }
@@ -126,12 +127,13 @@ body { background: var(--se-field); color: var(--se-ink); font-family: var(--se-
       <p class="se-lede">Choose the job and a time, and a local fixer turns up.</p>
       <div class="se-bar">
         <label class="se-field"><span>What needs fixing?</span>
+          <!-- data-hours: how long the job takes -->
           <select data-job>
-            <option value="tap">A leaking tap</option>
-            <option value="shelf">Shelves to put up</option>
-            <option value="lock">A stuck door lock</option>
-            <option value="drain">A blocked drain</option>
-            <option value="light">A light to change</option>
+            <option value="tap" data-hours="1">A leaking tap</option>
+            <option value="shelf" data-hours="1.5">Shelves to put up</option>
+            <option value="lock" data-hours="1">A stuck door lock</option>
+            <option value="drain" data-hours="2">A blocked drain</option>
+            <option value="light" data-hours="0.5">A light to change</option>
           </select>
         </label>
         <label class="se-field"><span>Which day?</span>
@@ -139,14 +141,24 @@ body { background: var(--se-field); color: var(--se-ink); font-family: var(--se-
         </label>
         <button class="se-book" type="submit" data-primary>See free times</button>
       </div>
-      <ul class="se-list" data-list aria-label="Free times">
-        <li class="se-row"><p class="se-who"><b>Ana</b><span>Plumbing and locks</span></p><p class="se-price">$48 an hour</p></li>
-        <li class="se-row"><p class="se-who"><b>Joss</b><span>Drains and pipes</span></p><p class="se-price">$44 an hour</p></li>
-        <li class="se-row"><p class="se-who"><b>Imran</b><span>A bit of everything</span></p><p class="se-price">$40 an hour</p></li>
+      <!-- Your people. data-jobs: what they do. data-free: the free times of the next six days, one day between two strokes. -->
+      <ul class="se-list" data-list data-times="9:00 11:00 13:00 15:00 17:00" aria-label="Free times">
+        <li class="se-row" data-jobs="tap lock drain" data-free="9:00 13:00 15:00 / 11:00 17:00 / 9:00 11:00 13:00 / 15:00 17:00 / 11:00 15:00 / 9:00 13:00 17:00"><p class="se-who"><b>Ana</b><span>Plumbing and locks</span></p><p class="se-price">$48 an hour</p></li>
+        <li class="se-row" data-jobs="tap drain shelf" data-free="11:00 15:00 17:00 / 9:00 13:00 / 13:00 15:00 17:00 / 9:00 15:00 / 11:00 13:00 17:00 / 9:00 11:00"><p class="se-who"><b>Joss</b><span>Drains and pipes</span></p><p class="se-price">$44 an hour</p></li>
+        <li class="se-row" data-jobs="tap shelf lock light drain" data-free="11:00 13:00 / 9:00 15:00 17:00 / 11:00 15:00 / 11:00 13:00 17:00 / 9:00 15:00 17:00 / 13:00 15:00"><p class="se-who"><b>Imran</b><span>A bit of everything</span></p><p class="se-price">$40 an hour</p></li>
+        <li class="se-row" data-jobs="light shelf lock" data-free="9:00 11:00 17:00 / 11:00 13:00 15:00 / 9:00 17:00 / 9:00 11:00 13:00 / 13:00 15:00 / 11:00 15:00 17:00"><p class="se-who"><b>Wren</b><span>Lights and shelves</span></p><p class="se-price">$46 an hour</p></li>
+        <li class="se-row" data-jobs="light" data-free="9:00 15:00 / 13:00 17:00 / 11:00 13:00 15:00 / 11:00 17:00 / 9:00 13:00 / 9:00 15:00 17:00"><p class="se-who"><b>Marta</b><span>Small electrical jobs</span></p><p class="se-price">$52 an hour</p></li>
       </ul>
     </form>
-    <div class="se-foot"><p>Sample fixers, times and prices. Photo on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a> by <a href="https://unsplash.com/@sasun1990?utm_source=component_library&amp;utm_medium=referral">Sasun Bughdaryan</a>.</p><p role="status" data-say></p></div>
-    <div class="se-photo"><img src="https://images.unsplash.com/photo-1768839725085-829e6ac7ac26?w=1400&amp;q=80&amp;auto=format&amp;fit=crop" alt="Hands with two trowels smoothing fresh plaster on a cream wall" style="object-position:35% 60%"></div>
+    <div class="se-foot"><p>Sample fixers, times and prices. Photos on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a> by <a href="https://unsplash.com/@purzlbaum?utm_source=component_library&amp;utm_medium=referral">Claudio Schwarz</a>, <a href="https://unsplash.com/@charlesdeluvio?utm_source=component_library&amp;utm_medium=referral">charlesdeluvio</a>, <a href="https://unsplash.com/@themephotos?utm_source=component_library&amp;utm_medium=referral">Theme Photos</a>, <a href="https://unsplash.com/@shaker_jpg?utm_source=component_library&amp;utm_medium=referral">Timur Shakerzianov</a> and <a href="https://unsplash.com/@jakubzerdzicki?utm_source=component_library&amp;utm_medium=referral">Jakub Żerdzicki</a>.</p><p role="status" data-say></p></div>
+    <!-- One photo for each job. data-for is the value of the job in the first list. -->
+    <div class="se-photo" data-photos>
+      <img src="https://images.unsplash.com/photo-1584265549845-1284ac2db582?w=1400&amp;q=80&amp;auto=format&amp;fit=crop" alt="Two hands testing the water from a chrome tap" style="object-position:62% 50%" data-for="tap">
+      <img src="https://images.unsplash.com/photo-1623161551727-54c918bdcec1?w=1400&amp;q=80&amp;auto=format&amp;fit=crop" alt="Hands drilling into a white wall with a yellow drill" style="object-position:60% 60%" data-for="shelf" loading="lazy" hidden>
+      <img src="https://images.unsplash.com/photo-1562259929-b4e1fd3aef09?w=1400&amp;q=80&amp;auto=format&amp;fit=crop" alt="Hands screwing a door lock into place with a power tool" style="object-position:34% 50%" data-for="lock" loading="lazy" hidden>
+      <img src="https://images.unsplash.com/photo-1676210134190-3f2c0d5cf58d?w=1400&amp;q=80&amp;auto=format&amp;fit=crop" alt="Hands fixing the drain pipe under a kitchen sink" style="object-position:38% 50%" data-for="drain" loading="lazy" hidden>
+      <img src="https://images.unsplash.com/photo-1713857600361-146f62e4d90e?w=1400&amp;q=80&amp;auto=format&amp;fit=crop" alt="A hand reaching for a glowing light bulb" style="object-position:48% 50%" data-for="light" loading="lazy" hidden>
+    </div>
   </section>
 </main>
 <script>
@@ -155,19 +167,16 @@ body { background: var(--se-field); color: var(--se-ink); font-family: var(--se-
   const $ = (s) => root.querySelector(s);
   const job = $('[data-job]'), day = $('[data-day]'), book = $('[data-primary]'), list = $('[data-list]'), say = $('[data-say]');
 
-  // Edit these to change the sample. `hours` is how long each job takes.
-  const HOURS = { tap: 1, shelf: 1.5, lock: 1, drain: 2, light: 0.5 };
-  const TIMES = ['9:00', '11:00', '13:00', '15:00', '17:00'];
-  const FIXERS = [
-    { name: 'Ana', about: 'Plumbing and locks', rate: 48, jobs: ['tap', 'lock', 'drain'], free: [0b01101, 0b10010, 0b00111, 0b11000, 0b01010, 0b10101] },
-    { name: 'Joss', about: 'Drains and pipes', rate: 44, jobs: ['tap', 'drain', 'shelf'], free: [0b11010, 0b00101, 0b11100, 0b01001, 0b10110, 0b00011] },
-    { name: 'Imran', about: 'A bit of everything', rate: 40, jobs: ['tap', 'shelf', 'lock', 'light', 'drain'], free: [0b00110, 0b11001, 0b01010, 0b10110, 0b11001, 0b01100] },
-    { name: 'Wren', about: 'Lights and shelves', rate: 46, jobs: ['light', 'shelf', 'lock'], free: [0b10011, 0b01110, 0b10001, 0b00111, 0b01100, 0b11010] },
-    { name: 'Marta', about: 'Small electrical jobs', rate: 52, jobs: ['light'], free: [0b01001, 0b10100, 0b01110, 0b10010, 0b00101, 0b11001] },
-  ];
+  // The jobs, the people and their free times are read from the page
+  const TIMES = list.dataset.times.split(' ');
+  const FIXERS = [...list.children].map((li) => {
+    const [, sign, rate] = li.querySelector('.se-price').textContent.match(/^\s*(\D*)([\d.]+)/);
+    return { name: li.querySelector('b').textContent, about: li.querySelector('span').textContent, sign, rate: Number(rate), jobs: li.dataset.jobs.split(' '), free: li.dataset.free.split('/').map((d) => d.trim().split(/\s+/)) };
+  });
+  const photos = [...root.querySelectorAll('[data-for]')], still = matchMedia('(prefers-reduced-motion: reduce)');
 
   const make = (tag, cls, text) => { const el = document.createElement(tag); if (cls) el.className = cls; if (text) el.textContent = text; return el; };
-  const price = (f) => Math.round(f.rate * HOURS[job.value]);
+  const price = (f) => `${f.sign}${Math.round(f.rate * job.selectedOptions[0].dataset.hours)}`;
   const picked = () => list.querySelector('input:checked');
 
   // The next six days, by name.
@@ -186,39 +195,63 @@ body { background: var(--se-field); color: var(--se-ink); font-family: var(--se-
   function render() {
     const rows = FIXERS.filter((f) => f.jobs.includes(job.value)).map((f) => {
       const li = make('li'), row = make('fieldset', 'se-row'), who = make('p', 'se-who'), times = make('div', 'se-times');
-      row.setAttribute('aria-label', `${f.name}, $${price(f)}`);
+      row.setAttribute('aria-label', `${f.name}, ${price(f)}`);
       who.append(make('b', '', f.name), make('span', '', f.about));
-      TIMES.forEach((t, i) => {
+      TIMES.forEach((t) => {
         const tag = make('label', 'se-time'), input = make('input');
-        Object.assign(input, { type: 'radio', name: 'se-slot', value: t, disabled: !(f.free[day.value] >> i & 1) });
+        Object.assign(input, { type: 'radio', name: 'se-slot', value: t, disabled: !(f.free[day.value] || []).includes(t) });
         input.dataset.name = f.name;
         input.dataset.price = price(f);
         input.setAttribute('aria-label', `${f.name} at ${t}${input.disabled ? ', taken' : ''}`);
         tag.append(input, make('span', '', t));
         times.append(tag);
       });
-      row.append(who, make('p', 'se-price', `$${price(f)}`), times);
+      row.append(who, make('p', 'se-price', price(f)), times);
       li.append(row);
       return li;
     });
     list.replaceChildren(...rows);
-    const first = [...list.querySelectorAll('input:enabled')].sort((a, b) => parseInt(a.value) - parseInt(b.value))[0];
+    const first = [...list.querySelectorAll('input:enabled')].sort((a, b) => TIMES.indexOf(a.value) - TIMES.indexOf(b.value))[0];
     if (first) first.checked = true;
     say.textContent = '';
     label();
   }
 
-  job.addEventListener('change', render);
+  // The photo of the chosen job comes in over the last one as soon as it has loaded
+  async function show() {
+    const next = photos.find((img) => img.dataset.for === job.value);
+    if (!next || !next.hidden) return;
+    next.loading = 'eager';
+    try { await next.decode(); } catch { return; }
+    if (next.dataset.for !== job.value) return;
+    const last = photos.filter((img) => !img.hidden);
+    next.hidden = false;
+    next.parentElement.append(next);
+    const clear = () => last.forEach((img) => { img.hidden = img !== photos.find((p) => p.dataset.for === job.value); });
+    if (still.matches) clear();
+    else next.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 280, easing: 'ease-out' }).onfinish = clear;
+  }
+  job.addEventListener('change', () => { render(); show(); });
   day.addEventListener('change', render);
   list.addEventListener('change', () => { say.textContent = ''; label(); });
   $('[data-form]').addEventListener('submit', (e) => {
     e.preventDefault();
     const slot = picked();
-    if (slot) say.textContent = `Sample booking: ${slot.dataset.name}, ${day.selectedOptions[0].text} at ${slot.value}, $${slot.dataset.price}.`;
+    if (slot) say.textContent = `Sample booking: ${slot.dataset.name}, ${day.selectedOptions[0].text} at ${slot.value}, ${slot.dataset.price}.`;
   });
 
   root.dataset.js = '';
   render();
+
+  // Photos that drop on a shaky connection get two more tries.
+  const again = (img) => {
+    const n = Number(img.dataset.tries || 0);
+    if (n > 1) return;
+    img.dataset.tries = n + 1;
+    setTimeout(() => { img.src = img.src; }, 600 * (n + 1));
+  };
+  root.addEventListener('error', (e) => { if (e.target.tagName === 'IMG') again(e.target); }, true);
+  root.querySelectorAll('img').forEach((img) => { if (img.complete && !img.naturalWidth && img.src) again(img); });
 })();
 </script>
 </body>

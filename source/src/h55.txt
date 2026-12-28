@@ -8,12 +8,12 @@
   crit: 'P5 H5 E5 S5 R5 V5 · weakest: E, a clockwork is much to build, so every wheel comes from one small function',
   doc: {
     what: 'Build a hero for Tall Case, a fictional workshop that repairs watches and clocks. A clockwork hangs in the air of a pale studio: plates, barrel, a train of brass wheels with steel pinions, an escape wheel, a balance with its hairspring, blued screws and red jewels. It can be pulled apart along its axis like a drawing of its parts.',
-    comp: 'The clockwork takes the right two thirds and may leave the frame a little. The headline stands at the left in three lines, the sentence and the button under it. The slider for pulling apart lies at the bottom right with a small button that winds the movement.',
+    comp: 'The clockwork takes the right two thirds and may leave the frame a little. The headline stands at the left in two to four lines and keeps to its own part of the page; the sentence and the button stand under it. The slider for pulling apart lies at the bottom right with a small button that winds the movement.',
     art: 'Pale grey green mist, no horizon. Warm brass, cold steel, blued screws, ruby red as the only strong colour. The light is that of a large window. Brygada 1918 in regular weight for the headline, Asta Sans for the rest.',
     inter: 'On load the parts fly together and the train starts to run, then it slows down and stops. The slider pulls the layers apart one to one. Dragging turns the whole movement with some weight. Winding lets it run again for a few seconds.',
     acc: 'The headline is a real h1 on the plain mist. The slider speaks how far the movement is open. The wind button works from the keyboard. With reduced motion nothing runs by itself and parts change place at once. Without WebGL or scripting the words stand on a pale gradient.',
-    content: 'Headline: "Every part has a job." Sentence: "We take your watch apart, clean all of it, and there is nothing left over." Button: "Send in a watch". Small button: "Wind it". Say that the workshop is a sample.',
-    accept: ['Teeth of neighbouring wheels interlock and turn in opposite directions.', 'Small wheels turn faster by the right ratio.', 'Pulled apart, every layer keeps its axis.', 'The movement comes to rest and the drawing stops.', 'The headline, the sentence and the button are visible at 1280 by 800.'] } }
+    content: 'Headline: "Every part has a job." Sentence: "We take your watch apart, clean all of it, and there is nothing left over." Button: "Send in a watch". Small button: "Wind it". Say that the workshop is a sample. To use your own words, type them in the h1 as plain text: they are split into lines and fitted.',
+    accept: ['Any headline typed in the h1 stays clear of the clockwork.', 'Teeth of neighbouring wheels interlock and turn in opposite directions.', 'Small wheels turn faster by the right ratio.', 'Pulled apart, every layer keeps its axis.', 'The movement comes to rest and the drawing stops.', 'The headline, the sentence and the button are visible at 1280 by 800.'] } }
 === css
 :root {
   --tck-bg: oklch(91% 0.014 165);
@@ -30,11 +30,10 @@
 .tck canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; touch-action: pan-y; cursor: grab; }
 .tck canvas:active { cursor: grabbing; }
 .tck[data-live] canvas { opacity: 1; }
-.tck-say { position: absolute; left: 40px; top: 28px; bottom: 40px; display: flex; flex-direction: column; align-items: start; pointer-events: none; }
+.tck-say { position: absolute; left: 40px; width: calc(44% - 40px); top: 28px; bottom: 40px; display: flex; flex-direction: column; align-items: start; pointer-events: none; }
 .tck-say > button { pointer-events: auto; }
 .tck-brand { font-size: 1.125rem; font-weight: 600; }
-.tck h1 { margin: auto 0 0 -0.04em; font: 400 min(9.6cqi, 19svh)/0.92 var(--tck-big); letter-spacing: -0.045em; }
-.tck h1 span { display: block; white-space: nowrap; }
+.tck h1 { margin: auto 0 0 -0.04em; font: 400 min(9.6cqi, 19svh)/0.95 var(--tck-big); letter-spacing: -0.045em; }
 .tck-line { margin-top: 28px; max-width: 22em; font-size: 1.1875rem; line-height: 1.45; }
 .tck-go { margin-top: 28px; min-height: 56px; padding: 0 28px; border: 0; border-radius: 2px; background: var(--tck-blue); color: var(--tck-mist); font: 600 1.0625rem/1.2 var(--tck-font); cursor: pointer; }
 .tck-pull { display: none; position: absolute; right: 24px; bottom: 24px; width: 432px; padding: 12px 16px 8px 20px; border-radius: 2px; background: var(--tck-mist); grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 0 20px; }
@@ -51,7 +50,7 @@
 
 @media (max-width: 767px), (max-width: 1023px) and (orientation: portrait) {
   .tck { min-height: 740px; }
-  .tck-say { left: 20px; right: 20px; top: 20px; bottom: auto; }
+  .tck-say { left: 20px; right: 20px; width: auto; top: 20px; bottom: auto; }
   .tck h1 { margin-top: 20px; font-size: min(17cqi, 11svh); }
   .tck-line { margin-top: 16px; font-size: 1.0625rem; }
   .tck-go { margin-top: 16px; }
@@ -62,7 +61,7 @@
   <canvas aria-hidden="true"></canvas>
   <div class="tck-say">
     <p class="tck-brand">Tall Case</p>
-    <h1 id="tck-title"><span>Every part</span> <span>has a job.</span></h1>
+    <h1 id="tck-title">Every part has a job.</h1>
     <p class="tck-line">We take your watch apart, clean all of it, and there is nothing left over. A sample workshop.</p>
     <button class="tck-go" type="button" data-primary>Send in a watch</button>
   </div>
@@ -72,6 +71,10 @@
 const canvas = $('canvas'), slider = $('input'), out = $('output'), still = matchMedia('(prefers-reduced-motion: reduce)'), slim = matchMedia('(max-width: 767px), (max-width: 1023px) and (orientation: portrait)');
 const tell = () => { const v = Number(slider.value); out.textContent = v < 5 ? 'All together' : v < 35 ? 'A little' : v < 75 ? 'Halfway' : 'All in the air'; slider.setAttribute('aria-valuetext', out.textContent); };
 tell();
+
+{{kit:headline}}
+const title = $('h1'), fitTitle = () => fitHeadline(title, { lines: slim.matches ? 4 : 5, room: () => ({ width: title.parentElement.clientWidth, height: root.clientHeight * (slim.matches ? 0.19 : 0.52) }) });
+document.fonts.ready.then(() => { fitTitle(); new ResizeObserver(fitTitle).observe(root); });
 
 {{kit:motor}}
 {{kit:studio}}

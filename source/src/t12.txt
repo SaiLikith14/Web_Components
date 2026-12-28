@@ -8,12 +8,12 @@
   live: 'Free for ever, for one person · one row is always open with its own person or team, so there is always a button that works',
   doc: {
     what: 'Build a call to action for Cobble, a fictional shared notebook for teams. Different visitors need different next steps, so the section asks one thing, how many of you there are, and answers each group with its own sentence, price and button.',
-    comp: 'The headline sits in a slim band at the top. Three rows fill the rest from edge to edge, each a step darker than the last. A closed row shows only its giant label. The open row takes all the height that is left and adds a sentence, the price and the button, with the button on the right. On phones everything in the open row stacks.',
+    comp: 'The headline sits in a slim band at the top. Three rows fill the rest from edge to edge, each a step darker than the last. A closed row shows its giant label, and at the right its price and a plus sign, so it is clear that it opens. The open row takes all the height that is left and adds a sentence, the price and the button, with the button on the right. On phones everything in the open row stacks.',
     art: 'One hue, a clear sea green, in three steps from light to deep, with near-black ink on the first two and pale text on the last. Radio Canada Big at 700 for the labels, 500 for the price and 400 for sentences. The labels are cut close and very large. No cards, no ticks, no "most popular" badge, no icons.',
     inter: 'Pressing a closed row opens it and closes the one that was open. The rows change place at once, and the new content rises 16px and fades in over 280ms. Pressing the open row does nothing, so the section is never empty. For a team, a number field sits in the row and the price follows it.',
     acc: 'Each label is a heading that holds a button with `aria-expanded` and `aria-controls`. The contents are real regions, and the closed ones are hidden from everyone. Up and Down arrows also move between the rows. The price is a polite live region. Reduced motion shows the contents without the rise. With scripting off all three rows are open.',
-    content: 'Headline: "How many of you are there?" Rows: "Just me", free for one person; "A small team", $4 a person each month, from 2 to 20 people; "A whole company", a call with a person. Buttons: "Start my notebook", "Set up for 6", "Talk to a person". Prices are samples.',
-    accept: ['Exactly one row is open at any time.', 'The price equals $4 times the number of people.', 'The number stays between 2 and 20.', 'Every label fits on one line at 320px.', 'The open row holds its button without scrolling at 1280 by 800.'] } }
+    content: 'Headline: "How many of you are there?" Rows: "Just me", free for one person; "A small team", $4 a person each month, from 2 to 20 people; "A whole company", a call with a person. Buttons: "Start my notebook", "Set up for 6", "Talk to a person". Prices are samples. To use your own, type over the question, the labels, the sentences, the prices and the buttons in the HTML; a closed row shows the price written in it. The price of the team row is `data-each` times the number of people. Rows for "One visit", "Ten visits" and "A year" make it a price list for a gym or a salon.',
+    accept: ['Exactly one row is open at any time.', 'The price equals $4 times the number of people.', 'The number stays between 2 and 20.', 'Closed rows show a price and a plus sign.', 'A label of up to five words stays inside the page at 320px, on two lines if it must.', 'The open row holds its button without scrolling at 1280 by 800.'] } }
 === css
 :root {
   --wa-bg: oklch(95% 0.028 168);
@@ -28,14 +28,18 @@
 }
 
 .wa { --side: max(40px, calc((100vi - 1560px) / 2)); display: flex; flex-direction: column; }
-.wa-title { padding: 28px var(--side); font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.25rem); font-weight: 500; line-height: 1.15; letter-spacing: -0.03em; }
+.wa-title { padding: 28px var(--side); font-size: clamp(1.625rem, 1.2rem + 1.1vw, 2.25rem); font-weight: 500; line-height: 1.15; letter-spacing: -0.03em; }
 .wa-row { display: flex; flex-direction: column; background: var(--c); color: var(--t, var(--wa-ink)); }
 .wa-row[data-open] { flex: 1; }
 .wa-row:nth-of-type(1) { --c: var(--wa-one); }
 .wa-row:nth-of-type(2) { --c: var(--wa-two); }
 .wa-row:nth-of-type(3) { --c: var(--wa-three); --t: var(--wa-pale); }
-.wa-head button { display: block; width: 100%; padding: 12px var(--side) 20px; border: 0; background: none; color: inherit; font: 700 clamp(3rem, 8.8vw, 8.5rem)/0.95 var(--wa-font); letter-spacing: -0.05em; word-spacing: 0.06em; text-align: left; white-space: nowrap; cursor: pointer; }
-.wa-row:not([data-open]) .wa-head button:hover { text-decoration: underline; text-decoration-thickness: 0.05em; text-underline-offset: 0.1em; text-decoration-skip-ink: none; }
+.wa-head button { display: flex; align-items: center; justify-content: space-between; gap: 8px 24px; width: 100%; padding: 12px var(--side) 20px; border: 0; background: none; color: inherit; font: 700 clamp(3rem, 8.8vw, 8.5rem)/0.95 var(--wa-font); letter-spacing: -0.05em; word-spacing: 0.06em; text-align: left; text-wrap: balance; cursor: pointer; }
+.wa-head button span { min-width: 0; }
+.wa-row:not([data-open]) .wa-head button:hover span:first-child { text-decoration: underline; text-decoration-thickness: 0.05em; text-underline-offset: 0.1em; text-decoration-skip-ink: none; }
+.wa-head .wa-peek { flex: none; display: flex; align-items: center; gap: 20px; font-size: 1.25rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; word-spacing: 0; white-space: nowrap; }
+.wa-peek svg { width: 40px; height: 40px; fill: none; stroke: currentColor; stroke-width: 3; }
+.wa-row[data-open] .wa-peek { display: none; }
 .wa-head button:active { transform: translateY(1px); }
 .wa-head button:focus-visible { outline: 4px solid currentColor; outline-offset: -8px; }
 .wa-row[data-open] .wa-head button { cursor: default; }
@@ -59,7 +63,9 @@
 @media (max-width: 799px) {
   .wa { --side: 20px; }
   .wa-title { padding-block: 24px 20px; }
-  .wa-head button { padding-block: 12px 16px; font-size: clamp(2.25rem, 11.6vw, 6rem); }
+  .wa-head button { position: relative; flex-direction: column; align-items: flex-start; padding-block: 12px 16px; font-size: clamp(2.25rem, 11.6vw, 6rem); }
+  .wa-head .wa-peek { width: 100%; justify-content: space-between; font-size: 1.0625rem; }
+  .wa-peek svg { width: 28px; height: 28px; }
   .wa-in { grid-template-columns: minmax(0, 1fr); padding-bottom: 24px; }
 }
 @media (max-width: 479px) {
@@ -87,7 +93,7 @@
     <div class="wa-in" id="wa-2">
       <div>
         <p class="wa-text">Everyone writes in the same place, so nobody asks where the file is.</p>
-        <p class="wa-price" aria-live="polite" data-price>$24 a month for 6 people</p>
+        <p class="wa-price" aria-live="polite" data-price data-each="4">$24 a month for 6 people</p>
       </div>
       <div class="wa-act">
         <label>People<input type="number" min="2" max="20" value="6" inputmode="numeric" data-people></label>
@@ -108,9 +114,14 @@
   <p class="wa-done" role="status" data-done>Cobble is a shared notebook. Sample product and prices.</p>
 </section>
 === js
-const EACH = 4; // US dollars a person each month
+const EACH = Number($('[data-price]').dataset.each); // US dollars a person each month
 const rows = $$('.wa-row'), heads = $$('.wa-head button'), people = $('[data-people]'), done = $('[data-done]');
 
+// A closed row shows its own price and a plus sign.
+heads.forEach((h, i) => {
+  h.innerHTML = `<span>${h.innerHTML}</span><span class="wa-peek"><span></span><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4v32M4 20h32"/></svg></span>`;
+  h.querySelector('.wa-peek span').textContent = rows[i].querySelector('.wa-price').textContent;
+});
 function open(i) {
   rows.forEach((r, j) => {
     r.toggleAttribute('data-open', i === j);
@@ -129,7 +140,7 @@ heads.forEach((h, i) => {
 });
 function price() {
   const n = Math.max(2, Math.min(20, Math.round(Number(people.value)) || 2));
-  $('[data-price]').textContent = `$${n * EACH} a month for ${n} people`;
+  $('[data-price]').textContent = heads[rows.indexOf($('[data-price]').closest('.wa-row'))].querySelector('.wa-peek span').textContent = `$${n * EACH} a month for ${n} people`;
   $('[data-team]').textContent = `Set up for ${n}`;
   return n;
 }

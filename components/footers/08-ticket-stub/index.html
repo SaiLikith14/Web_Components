@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ticket Stub footer for Northside Hall, a music venue</title>
-<meta name="description" content="A footer built as a perforated concert ticket: three sample listings, a box office stub you can tear off, and directions underneath.">
+<meta name="description" content="A footer built as a perforated concert ticket: the next shows, box office hours, address and phone, and a souvenir stub you can tear off.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
 <style>
-/* Hallmark · footer · custom · component scope · genre: playful · posture: committed · signature: the box office stub tears off along a real perforation and falls past the footer edge, leaving directions on the floor */
+/* Hallmark · footer · custom · component scope · genre: playful · posture: committed · signature: the souvenir stub tears off along a real perforation and falls past the footer edge, with a goodbye on the floor underneath */
 /* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V5 · weakest: R, a ticket invites ornament; kept to one red frame, one perforation and two punches, no fake barcode or serial */
 :root {
   --tk-page: oklch(97% 0.006 250);
@@ -70,7 +70,7 @@ body {
 }
 .tk-top a:hover { border-bottom-color: currentColor; }
 .tk-top a:active { color: var(--tk-field-ink-2); }
-.tk-top a:focus-visible, .tk-door a:focus-visible { outline: 2px solid var(--tk-field-ink); outline-offset: 4px; transition: none; }
+.tk-top a:focus-visible { outline: 2px solid var(--tk-field-ink); outline-offset: 4px; transition: none; }
 .tk-legal { margin: 0; color: var(--tk-field-ink-2); font-size: 0.9375rem; }
 
 /* The ticket */
@@ -103,7 +103,7 @@ body {
   text-transform: uppercase;
   color: var(--tk-red);
   font-size: clamp(2.75rem, 1.6rem + 5vw, 6rem);
-  line-height: 1.02;
+  line-height: 1.12;
   text-wrap: balance;
 }
 .tk-admit { margin: 0; font-weight: 700; font-size: 1rem; }
@@ -125,6 +125,8 @@ body {
   font-size: 1.75rem;
   line-height: 1.05;
   text-transform: uppercase;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .tk-act { grid-area: act; margin: 0; font-weight: 700; font-size: 1.125rem; line-height: 1.3; }
 .tk-meta { grid-area: meta; margin: 0; color: var(--tk-ink-2); font-size: 0.9375rem; }
@@ -135,34 +137,41 @@ body {
   justify-content: center;
   height: 44px;
   padding: 0 20px;
-  border: 2px solid var(--tk-red);
   border-radius: 4px;
-  color: var(--tk-red);
+  background: var(--tk-red);
+  color: var(--tk-stock);
   font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
-  transition: background-color 160ms var(--tk-ease), color 160ms var(--tk-ease);
+  transition: background-color 160ms var(--tk-ease), transform 160ms var(--tk-ease);
 }
-.tk-buy:hover { background: var(--tk-red); color: var(--tk-stock); }
-.tk-buy:active { background: var(--tk-red-deep); border-color: var(--tk-red-deep); color: var(--tk-stock); }
-.tk-buy:focus-visible, .tk-tear:focus-visible { outline: 2px solid var(--tk-ink); outline-offset: 3px; transition: none; }
+.tk-buy:hover { background: var(--tk-red-deep); }
+.tk-buy:active { background: var(--tk-red-deep); transform: scale(0.97); }
+
+/* Hours, address and phone: always on the ticket, never on the part that tears off */
+.tk-visit { display: grid; gap: 4px 32px; margin-top: 24px; }
+.tk-visit h3 { margin: 0 0 4px; font-family: var(--tk-font-display); font-weight: 400; color: var(--tk-red); font-size: 1.75rem; line-height: 1.05; text-transform: uppercase; }
+.tk-visit p, .tk-visit address { margin: 0; font-style: normal; }
+.tk-visit a { display: inline-flex; align-items: center; min-height: 44px; margin-right: 24px; color: var(--tk-ink); font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; overflow-wrap: anywhere; }
+.tk-visit a:hover { color: var(--tk-red); }
+.tk-visit a:active { color: var(--tk-red-deep); }
+.tk-visit a:focus-visible, .tk-buy:focus-visible, .tk-tear:focus-visible { outline: 2px solid var(--tk-ink); outline-offset: 3px; transition: none; }
 
 .tk [hidden] { display: none; }
-.tk-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 24px; }
+.tk-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 16px; }
 .tk-tear {
   height: 44px;
-  padding: 0 20px;
-  border: 2px solid var(--tk-ink);
+  padding: 0 16px;
+  border: 1px solid var(--tk-ink-2);
   border-radius: 4px;
-  background: var(--tk-ink);
-  color: var(--tk-stock);
+  background: transparent;
+  color: var(--tk-ink);
   font: inherit;
-  font-weight: 700;
   white-space: nowrap;
   cursor: pointer;
   transition: background-color 160ms var(--tk-ease), color 160ms var(--tk-ease);
 }
-.tk-tear:hover { background: var(--tk-stock); color: var(--tk-ink); }
+.tk-tear:hover { background: var(--tk-ink); color: var(--tk-stock); }
 .tk-tear:active { background: var(--tk-ink-2); color: var(--tk-stock); }
 .tk-tear:disabled { opacity: 0.5; cursor: not-allowed; }
 .tk-hint { margin: 0; font-size: 0.875rem; color: var(--tk-ink-2); }
@@ -185,13 +194,13 @@ body {
   font-family: var(--tk-font-display);
   font-weight: 400;
   color: var(--tk-red);
-  font-size: 2rem;
-  line-height: 1.05;
+  font-size: 3.5rem;
+  line-height: 1;
   text-transform: uppercase;
   text-wrap: balance;
+  overflow-wrap: break-word;
 }
-.tk-stub p, .tk-stub address { margin: 0 0 12px; font-style: normal; }
-.tk-stub p:last-child { margin-bottom: 0; }
+.tk-stub p { margin: 0; max-width: 24ch; }
 .tk-hours { font-weight: 700; }
 /* Punched semicircles at both ends of the perforation */
 .tk-slot::before, .tk-slot::after {
@@ -220,19 +229,7 @@ body {
   min-width: 0;
   overflow-wrap: break-word;
 }
-.tk-door a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--tk-field-ink);
-  font-weight: 700;
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
-  white-space: nowrap;
-}
-.tk-door a:hover { text-decoration-thickness: 3px; }
-.tk-door a:active { color: var(--tk-field-ink-2); }
+
 .tk-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* Scripted: stack the door beneath the stub */
@@ -245,29 +242,34 @@ body {
 .tk.is-torn .tk-stub { transform: translate(6%, 68%) rotate(-6deg); pointer-events: none; }
 
 @media (min-width: 900px) {
-  .tk-inner { padding: 64px 48px 56px; }
-  .tk-top { grid-template-columns: minmax(0, 1fr) auto; align-items: center; margin-bottom: 48px; }
+  .tk-inner { padding: 40px 48px 56px; }
+  .tk-top { grid-template-columns: minmax(0, 1fr) auto; align-items: center; margin-bottom: 32px; }
   .tk-side { display: flex; align-items: center; gap: 32px; }
   .tk-ticket { grid-template-columns: minmax(0, 1fr) minmax(280px, 30%); }
-  .tk-main { border-radius: 12px 0 0 12px; padding: 48px 56px 40px; }
+  .tk-main { border-radius: 12px 0 0 12px; padding: 40px 48px 32px; }
+  .tk-visit { grid-template-columns: auto minmax(0, 1fr); }
+  .tk-visit h3 { grid-column: 1 / -1; }
   .tk-main::before { inset: 12px; }
-  .tk-head { grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 8px 32px; margin-bottom: 32px; }
-  .tk-head-note { text-align: right; padding-bottom: 12px; }
+  .tk-head { gap: 0; margin-bottom: 16px; }
+  .tk-head-note { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; }
   .tk-show {
     grid-template-columns: 9.5rem minmax(0, 1fr) auto;
     grid-template-areas: "date act buy" "date meta buy";
     gap: 0 24px;
-    padding: 16px 0;
+    padding: 12px 0;
   }
   .tk-date { font-size: 2rem; }
   .tk-stub {
     border-top: 0;
     border-left: 3px dashed var(--tk-ink-2);
     border-radius: 0 12px 12px 0;
-    padding: 48px 40px;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
     transform-origin: 0 0;
   }
-  .tk-stub h3 { font-size: 2.5rem; text-wrap: balance; }
+  .tk-stub h3 { font-size: 5.5rem; }
   .tk-slot::before { left: -16px; top: -16px; }
   .tk-slot::after { left: -16px; right: auto; top: auto; bottom: -16px; }
   .tk.is-js .tk-door { padding: 48px 40px 0; }
@@ -275,6 +277,7 @@ body {
 }
 @media (prefers-reduced-motion: reduce) {
   .tk-top a, .tk-buy, .tk-tear, .tk-stub { transition: none; }
+  .tk-buy:active { transform: none; }
   .tk.is-torn .tk-stub { transform: none; opacity: 0; }
 }
 </style>
@@ -314,7 +317,7 @@ body {
         <div class="tk-head">
           <h2 class="tk-name">Northside Hall</h2>
           <div class="tk-head-note">
-            <p class="tk-admit">Admit one</p>
+            <p class="tk-admit">The next three nights</p>
             <p class="tk-sample">Sample listings</p>
           </div>
         </div>
@@ -338,22 +341,27 @@ body {
             <a class="tk-buy" href="#tickets-low-tide-static" aria-label="Tickets for Low Tide Static, Thursday 4 February">Tickets</a>
           </li>
         </ol>
+        <div class="tk-visit">
+          <h3>Box office</h3>
+          <p class="tk-hours">Tue to Sat, 12:00 to 18:00<br>Show nights until last entry</p>
+          <address>3 Foundry Lane, Leeds LS7 2QT<br>
+            <a href="tel:+441135550139">+44 113 555 0139</a>
+            <a href="#directions">Get directions</a></address>
+          <p class="tk-sample">Sample hours</p>
+        </div>
         <div class="tk-controls" hidden>
-          <button class="tk-tear" type="button" aria-controls="tk-stub">Tear stub</button>
-          <p class="tk-hint">or drag the stub sideways</p>
+          <button class="tk-tear" type="button" aria-controls="tk-stub" data-again="Put the stub back">Tear off the stub</button>
+          <p class="tk-hint">or drag it sideways</p>
         </div>
       </div>
 
       <div class="tk-slot">
         <div class="tk-stub" id="tk-stub">
-          <h3>Box office</h3>
-          <p class="tk-hours">Tue to Sat, 12:00 to 18:00<br>Show nights until last entry</p>
-          <address>3 Foundry Lane<br>Leeds LS7 2QT</address>
-          <p class="tk-sample">Sample hours</p>
+          <h3>Admit one</h3>
+          <p>A souvenir. Keep this half for the fridge door.</p>
         </div>
         <div class="tk-door">
           <p class="tk-door-line">See you at the door</p>
-          <a href="#directions">Get directions</a>
         </div>
       </div>
     </div>
@@ -365,11 +373,13 @@ body {
 (() => {
   const root = document.querySelector('.tk');
   if (!root) return;
+  root.setAttribute('data-js', '');
   const stub = root.querySelector('.tk-stub');
   const door = root.querySelector('.tk-door');
   const controls = root.querySelector('.tk-controls');
   const btn = root.querySelector('.tk-tear');
   const status = root.querySelector('.tk-status');
+  const words = [btn.textContent, btn.dataset.again];
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   const THRESHOLD = 72;
   let torn = false;
@@ -382,9 +392,23 @@ body {
     torn = next;
     root.classList.toggle('is-torn', torn);
     door.inert = !torn;
-    btn.textContent = torn ? 'Reattach' : 'Tear stub';
-    if (announce) status.textContent = torn ? 'Stub torn off. See you at the door.' : 'Stub reattached.';
+    btn.textContent = words[Number(torn)];
+    if (announce) status.textContent = torn ? door.textContent.trim() : '';
   };
+
+  // Long words shrink until they fit on the paper.
+  const fit = (el) => {
+    el.style.fontSize = '';
+    Object.assign(el.style, { width: 'min-content', overflowWrap: 'normal' });
+    const need = el.getBoundingClientRect().width;
+    el.style.width = el.style.overflowWrap = '';
+    const room = el.getBoundingClientRect().width;
+    if (need > room) el.style.fontSize = parseFloat(getComputedStyle(el).fontSize) * room / need * 0.98 + 'px';
+  };
+  const layout = () => { if (!torn) root.querySelectorAll('.tk-name, .tk-stub h3').forEach(fit); };
+  layout();
+  if (document.fonts) document.fonts.ready.then(layout);
+  window.addEventListener('resize', layout);
   btn.addEventListener('click', () => setTorn(!torn, true));
 
   // Drag the stub away from the perforation.

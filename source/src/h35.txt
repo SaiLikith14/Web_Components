@@ -7,12 +7,12 @@
   crit: 'P5 H5 E5 S5 R4 V5 · weakest: H, raking over the letters rubs them out, so one button brings them back',
   doc: {
     what: 'Build a hero for Long Exhale, a fictional weekend retreat. The whole screen is a dry sand garden seen from above in low evening sun. The headline is pressed into the sand, three smooth stones lie beside it, and raked lines flow around them. The visitor holds the rake.',
-    comp: 'The sand fills the screen. The headline lies left of the middle in two lines. The stones sit on the right, one large and two small, with rings raked around them. A solid strip of dark wood runs along the bottom and carries the sentence, the reset and the button. On phones the stones sit under the headline.',
+    comp: 'The sand fills the screen. The headline lies left of the middle in three or four lines and uses at most six tenths of the width. The stones sit on the right, one large and two small, with rings raked around them, and each one moves aside when a line of the headline comes near. A solid strip of dark wood runs along the bottom and carries the sentence, the reset and the button. On phones the stones sit under the headline.',
     art: 'Everything is one warm sand colour, shaped only by light and shadow from the left. The stones are dark grey and slightly rough. The strip is dark brown with pale text. The type is plain and wide so it can be read in shadow.',
     inter: 'Dragging pulls a wooden rake with seven teeth through the sand. It leaves real grooves with ridges, crosses older lines and wipes them out, and flows over the letters too. "Smooth the sand" brings the first pattern back in one slow wave from left to right.',
-    acc: 'The headline is a real h1 and the canvas is hidden from screen readers. Nothing moves by itself. The reset is a button. With reduced motion the sand is smooth again at once. Without WebGL the headline is dark brown on plain sand.',
-    content: 'Headline: "Slow it right down." Sentence: "Two quiet days, no signal, and somebody else does the cooking." Button: "Pick a weekend". Say that it is a sample retreat.',
-    accept: ['The light comes from the left everywhere, on the lines, letters and stones.', 'New grooves cut through old ones.', 'The stones cannot be raked away.', 'Nothing is drawn while nobody rakes.', 'The headline, sentence and button are visible at 1280 by 800.'] } }
+    acc: 'The headline is a real h1 and the canvas is hidden from screen readers. Nothing moves by itself. The reset is a button. With reduced motion the sand is smooth again at once. Without WebGL the headline is dark brown on plain sand, still split and sized to fit.',
+    content: 'To use your own words, type plain text over the heading in the HTML: the script splits it into even lines and shrinks it only when it has to, and hand-made lines can be kept by wrapping each one in a span. The sand, the stones and the wood are colour tokens. Sample headline: "Slow it right down." Sentence: "Two quiet days, no signal, and somebody else does the cooking." Button: "Pick a weekend". Say that it is a sample retreat.',
+    accept: ['No stone lies on a word, however long the headline is.', 'The light comes from the left everywhere, on the lines, letters and stones.', 'New grooves cut through old ones.', 'The stones cannot be raked away.', 'Nothing is drawn while nobody rakes.', 'The headline, sentence and button are visible at 1280 by 800.'] } }
 === css
 :root {
   --rs-sand: oklch(82% 0.062 72);
@@ -28,9 +28,7 @@
 .rs { position: relative; display: flex; flex-direction: column; height: 100svh; min-height: 640px; background: var(--rs-wood); color: var(--rs-pale); font-size: 1.1875rem; overflow: clip; }
 .rs-bed { position: relative; container-type: size; flex: 1; min-height: 0; background: var(--rs-sand); }
 .rs canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: crosshair; }
-.rs-word { position: absolute; left: max(32px, calc((100vi - 1760px) / 2)); top: 50%; translate: 0 -46%; color: var(--rs-shade); font: 400 min(11.2cqw, 23cqh)/1.02 var(--rs-wide); letter-spacing: -0.075em; white-space: nowrap; pointer-events: none; }
-.rs-word span { display: block; }
-.rs-word i { font-style: normal; }
+.rs-word { position: absolute; left: max(32px, calc((100vi - 1760px) / 2)); top: 50%; translate: 0 -46%; color: var(--rs-shade); font: 400 min(11.2cqw, 23cqh)/1.02 var(--rs-wide); letter-spacing: -0.075em; pointer-events: none; }
 .rs[data-live] .rs-word { opacity: 0; }
 .rs-brand { position: absolute; left: max(32px, calc((100vi - 1760px) / 2)); top: 0; padding: 20px 20px 12px; background: var(--rs-wood); font-size: 1.375rem; font-weight: 700; line-height: 1.2; }
 .rs-strip { display: flex; align-items: center; gap: 28px; padding: 20px max(32px, calc((100vi - 1760px) / 2)); }
@@ -48,7 +46,6 @@
   .rs { height: auto; min-height: 100svh; }
   .rs-bed { flex: 1 0 62svh; }
   .rs-word { left: 20px; top: 12%; translate: none; font-size: min(17.6cqw, 13cqh); }
-  .rs-word i { display: block; }
   .rs-brand { left: 20px; padding: 12px 16px; }
   .rs-strip { flex-wrap: wrap; gap: 12px 24px; padding: 20px; }
   .rs-say { font-size: 1.25rem; }
@@ -58,7 +55,7 @@
 === html
 <section class="rs" aria-labelledby="rs-word">
   <div class="rs-bed">
-    <h1 class="rs-word" id="rs-word" aria-label="Slow it right down."><span><i>Slow</i> <i>it</i></span><span><i>right</i></span><span>down.</span></h1>
+    <h1 class="rs-word" id="rs-word">Slow it right down.</h1>
     <canvas aria-hidden="true"></canvas>
     <p class="rs-brand">Long Exhale</p>
   </div>
@@ -72,6 +69,11 @@
 const bed = $('.rs-bed'), canvas = $('canvas'), word = $('.rs-word'), note = $('.rs-note');
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 $('[data-primary]').addEventListener('click', () => { note.textContent = 'Phone off, please. This is a demo, so nothing is sent.'; });
+
+{{kit:headline}}
+
+const ready = document.fonts.load('400 100px "Rubik Mono One"', word.textContent).catch(() => {}).then(() => document.fonts.ready);
+const fit = () => { const w = bed.clientWidth, h = bed.clientHeight, slim = w < 760; fitHeadline(word, { lines: slim ? 5 : 4, room: () => ({ width: slim ? w - 40 : w * 0.6, height: h * (slim ? 0.46 : 0.76) }) }); };
 
 const HEAD = `#version 300 es
 precision highp float;
@@ -146,9 +148,13 @@ function start() {
   const common = (p) => { gl.useProgram(p.prog); gl.uniform2f(p.at('uSize'), W * k, H * k); gl.uniform1f(p.at('uUnit'), unit * k); gl.uniform4fv(p.at('uStone'), stones.flatMap(([x, y, r]) => [x * k, y * k, r * k, 0])); };
   const into = (m) => { gl.bindFramebuffer(gl.FRAMEBUFFER, m.f); gl.viewport(0, 0, canvas.width, canvas.height); };
   function size() {
+    fit();
     W = bed.clientWidth; H = bed.clientHeight; k = Math.min(devicePixelRatio || 1, 1.5); canvas.width = Math.round(W * k); canvas.height = Math.round(H * k); const slim = W < 760; unit = slim ? 9 : Math.max(12, Math.min(18, W / 95));
     stones = slim ? [[W * 0.70, H * 0.76, unit * 5.6], [W * 0.22, H * 0.86, unit * 2.9], [W * 0.34, H * 0.70, unit * 1.7]] : [[W * 0.80, H * 0.44, unit * 6.6], [W * 0.64, H * 0.76, unit * 3.2], [W * 0.93, H * 0.80, unit * 2.2]];
-    const cs = getComputedStyle(word), box = bed.getBoundingClientRect(), r = document.createRange(), walk = document.createTreeWalker(word, NodeFilter.SHOW_TEXT);
+    const cs = getComputedStyle(word), box = bed.getBoundingClientRect(), r = document.createRange();
+    // No stone may lie on a word: move each one to the right of the lines beside it
+    if (!slim) for (const s of stones) for (const line of word.children) { r.selectNodeContents(line); const b = r.getBoundingClientRect(), room = s[2] + unit * 3.4; if (s[1] + room > b.top - box.top && s[1] - room < b.bottom - box.top) s[0] = Math.min(W - s[2] * 0.6, Math.max(s[0], b.right - box.left + room)); }
+    const walk = document.createTreeWalker(word, NodeFilter.SHOW_TEXT);
     pen.canvas.width = canvas.width; pen.canvas.height = canvas.height; pen.setTransform(k, 0, 0, k, 0, 0); pen.font = `400 ${cs.fontSize} ${cs.fontFamily}`; pen.letterSpacing = cs.letterSpacing;
     while (walk.nextNode()) { const t = walk.currentNode.textContent.trim(); if (!t) continue; r.selectNodeContents(walk.currentNode); const b = r.getBoundingClientRect(), m = pen.measureText(t); pen.fillText(t, b.left - box.left, b.top - box.top + (b.height - m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2 + m.fontBoundingBoxAscent); }
     setup(text); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, pen.canvas); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
@@ -178,6 +184,10 @@ function start() {
   for (const t of ['pointerup', 'pointercancel']) canvas.addEventListener(t, () => { hand = null; show = 0; wake(); });
   $('[data-smooth]').addEventListener('click', () => { if (still.matches) { pass([0, 0, 0, 0], 2); draw(); } else { sweep = -0.05; wake(); } note.textContent = 'Smooth again. Take your time.'; });
   canvas.addEventListener('webglcontextlost', () => { delete root.dataset.live; });
-  document.fonts.load('400 100px "Rubik Mono One"', 'Slow it right down.').catch(() => {}).then(() => document.fonts.ready).then(() => { root.dataset.live = ''; size(); new ResizeObserver(() => { if (bed.clientWidth !== W || bed.clientHeight !== H) size(); }).observe(bed); });
+  ready.then(() => { root.dataset.live = ''; size(); new ResizeObserver(() => { if (bed.clientWidth !== W || bed.clientHeight !== H) size(); }).observe(bed); });
+  return true;
 }
-try { start(); } catch (e) { console.warn(e.message); }
+let drawn = false;
+try { drawn = start(); } catch (e) { console.warn(e.message); }
+// Without WebGL the headline still has to fit
+if (!drawn) ready.then(() => { fit(); new ResizeObserver(() => fit()).observe(bed); });

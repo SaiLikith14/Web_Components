@@ -4,42 +4,23 @@ Build a hero for Second Helpings, a fictional supper club where strangers share 
 
 ## Composition
 
-Photos fill the screen in staggered columns and run off every edge. In the centre lies one large white circle with the headline, the sentence and the button. The name is top left and the controls bottom right, each on a solid patch. On phones the plate is a little wider than the screen.
+Photos fill the screen in staggered columns and run off every edge. In the centre lies one large white circle with the headline, the sentence and the button. The name is top left and the line about dragging bottom right, each on a solid patch. On phones the plate is a little wider than the screen.
 
 ## Art direction
 
 Deep olive table, a pure white plate, and all other colour from the food. The photos are bright, close and seen from above. Chonburi, a display face with fat and thin strokes like a menu board, for the headline. Sarabun for the rest.
 
-## Exact values
-
-Match these values. They were measured from the finished component.
-
-**Colours**
-
-- `#31391b` table (fills)
-- `#fcfcf9` plate (focus ring, fills, shadow)
-- `#e3e2d9` rim (shadow)
-- `#1c220b` ink (text, lines, fills)
-- `#101404 at 50%` shade (shadow)
-- `#1c220b` focus (focus ring)
-
-**Type and sizes**
-
-- Largest words ("Stay for") at 1440px wide: Chonburi, 72px, weight 400, line height 0.98, letter spacing -0.03em. At 390px wide: 54.6px.
-- Body text: Sarabun, 20px, weight 500, line height 1.35, letter spacing 0, in `#1c220b`.
-- Main button "Save me a chair": 56px tall, corners 28px, side padding 28px, 18px at weight 700, `#fcfcf9` on `#1c220b`.
-
 ## Interaction
 
-Dragging pulls the whole table. A flick lets it glide and slow down. The photos near the edges turn towards the viewer, so the wall feels round. Pointing at a dish shows its name. The table drifts slowly until it is touched, and "Hold still" stops the drift.
+Dragging pulls the whole table. A flick lets it glide and slow down. The photos near the edges turn towards the viewer, so the wall feels round. Pointing at a dish shows its name. The table stands still until somebody moves it, so nothing competes with the words. A short line in the corner says that it can be dragged, and "see more dishes" in the same line pulls it one long way without dragging.
 
 ## Accessibility and fallbacks
 
-The headline is a real h1 on solid white. Every photo has a real description, and no photo is repeated for screen readers. The table can be moved with the arrow keys. The drift can be stopped and stops off screen. With reduced motion there is no drift and no glide. Without scripting the photos form a plain grid.
+The headline is a real h1 on solid white. Every photo has a real description, and no photo is repeated for screen readers. The table can be moved with the arrow keys and with a button. Nothing moves by itself. With reduced motion there is no glide. Without scripting the photos form a plain grid.
 
 ## Content
 
-Headline: "Stay for seconds." Sentence: "One long table, twenty strangers and too much food, every Thursday." Button: "Save me a chair". Twelve dish names. Credit every photographer. Say that it is a sample club.
+To use your own words, type plain text over the heading in the HTML: it wraps by itself and the plate grows with it. Each dish is an ordinary img with a caption: swap the picture and the name, for any twelve things you sell. Sample headline: "Stay for seconds." Sentence: "One long table, twenty strangers and too much food, every Thursday." Button: "Save me a chair". Twelve dish names. Credit every photographer. Say that it is a sample club.
 
 ## Dependencies
 
@@ -51,6 +32,7 @@ Use the project's own component structure, fonts, spacing and colour tokens wher
 
 ## Acceptance checks
 
+- Nothing moves until the table is dragged, keyed or asked to.
 - There is never an empty spot, however far the table is pulled.
 - The photos are sharp and turn smoothly at the edges.
 - The plate stays in place and its text is always readable.

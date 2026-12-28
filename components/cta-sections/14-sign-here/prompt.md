@@ -4,34 +4,15 @@ Build a call to action for Keep the Lido, a fictional campaign to reopen an outd
 
 ## Composition
 
-The headline fills the left of the top row in very heavy type, with the petition itself, two sentences, on the right. The signing area runs from edge to edge in the middle: one thick line with a cross at its start and empty space above it. Below are the printed name, the button and the small print. On phones the petition follows the headline and the signing area keeps a height of 200px.
+The headline fills the left of the top row in very heavy type, with the petition itself, two sentences, on the right. The signing area runs from edge to edge in the middle: one thick line with a cross at its start and empty space above it. Below are the printed name, an email field and the button in one row, with the small print under them. On phones the petition follows the headline and the signing area keeps a height of 200px.
 
 ## Art direction
 
 Pale pool aqua with deep navy for text and for ink. Passion One at 700 for the headline, Kumbh Sans for the rest. The line and the cross are 4px thick. The ink is 4px, round and smooth, and a little thinner when the hand moves fast. No paper texture, no pen picture, no waves.
 
-## Exact values
-
-Match these values. They were measured from the finished component.
-
-**Colours**
-
-- `#b4eaec` bg (page background, fills)
-- `#022453` ink (text, fills, drawing)
-- `#114081` lift (text, hover)
-- `#f0fbfc` pale (fills, text)
-- `#a50e15` err (lines, text)
-- `#022453` focus (focus ring)
-
-**Type and sizes**
-
-- Largest words ("Sign for the lido.") at 1440px wide: Passion One, 187.2px, weight 700, line height 0.84, letter spacing -0.035em. At 390px wide: 89.7px.
-- Body text: Kumbh Sans, 20px, weight 400, line height 1.4, letter spacing 0, in `#022453`.
-- Main button "Add my signature": 60px tall, corners 8px, side padding 28px, 19px at weight 600, `#f0fbfc` on `#022453`. Full width on phones.
-
 ## Interaction
 
-Pressing and moving draws; every stroke is smoothed through the middle points of the movement. The drawing is kept as points, so it stays sharp and in place when the window changes size. "Start again" clears it. "Type it instead" swaps the drawing area for a text field on the same line. The button checks that there is a signature and a printed name, then thanks the visitor by name.
+Pressing and moving draws; every stroke is smoothed through the middle points of the movement. The drawing is kept as points, so it stays sharp and in place when the window changes size. "Start again" clears it. "Type it instead" swaps the drawing area for a text field on the same line. The button checks that there is a signature, a printed name and an email address, then thanks the visitor by name.
 
 ## Accessibility and fallbacks
 
@@ -39,7 +20,7 @@ Typing is an equal way to sign, one press away, because drawing is impossible fo
 
 ## Content
 
-Headline: "Sign for the lido." Petition: "Shore Road pool has been shut since last September. We ask the council to open it again by next summer." Button: "Add my signature". Do not show a number of signatures unless it is real. The campaign is a sample.
+Headline: "Sign for the lido." Petition: "Shore Road pool has been shut since last September. We ask the council to open it again by next summer." Button: "Add my signature". The small print says what the email is for. Do not show a number of signatures unless it is real. The campaign is a sample. To use it, type over the headline (a longer one gets smaller, so the form stays in view), the text, the labels and the button. Clubs can use it for a pledge, schools for a permission slip, and a workshop for a waiver. If a postcode proves more than an email, change the label and the `type` of that field.
 
 ## Dependencies
 
@@ -54,5 +35,6 @@ Use the project's own component structure, fonts, spacing and colour tokens wher
 - Ink follows the pointer with no gap at the start of a stroke.
 - The signature survives a change of window size.
 - Typing and drawing both satisfy the check.
+- A signature without a valid email is not accepted, and the message says why.
 - "Start again" clears the line and the message.
 - The line spans the page at every width.

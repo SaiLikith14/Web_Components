@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chat Thread testimonials for Pantry</title>
-<meta name="description" content="Sample testimonials set as a delivery chat: customer messages arrive one by one after a typing indicator, with short replies from the team.">
+<meta name="description" content="Sample testimonials set as a delivery chat: customer messages with short replies from the team, the last one typed as you reach it.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* Hallmark · testimonials · custom · component scope · signature: an evening of the delivery chat that types itself in, each customer message preceded by its own typing indicator and answered in deep green */
+/* Hallmark · testimonials · custom · component scope · signature: an evening of the delivery chat, answered in deep green, with the team still typing its last reply when you get there */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: E, grey and white chat can look like any messenger; the deep green team voice, initials avatars in two tones and the doorbell heading give it Pantry's own register */
 :root {
   --ct-paper: oklch(95.5% 0.006 150);
@@ -38,7 +38,7 @@ body {
 }
 
 .ct {
-  padding: 80px 24px 112px;
+  padding: 48px 24px 80px;
   background: var(--ct-paper);
   color: var(--ct-ink);
   font-family: var(--ct-font);
@@ -62,7 +62,7 @@ body {
 
 .ct-intro { position: sticky; top: 40px; container-type: inline-size; }
 .ct-title {
-  font-size: min(clamp(2.25rem, 1.2rem + 3vw, 4rem), 16cqi);
+  font-size: min(clamp(2.5rem, 1.2rem + 3.6vw, 4.5rem), 16cqi);
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.035em;
@@ -71,26 +71,24 @@ body {
 }
 .ct-lede { max-width: 34ch; margin-top: 20px; font-size: 1.125rem; }
 .ct-sample { max-width: 38ch; margin-top: 24px; color: var(--ct-muted); font-size: 0.9375rem; }
-.ct-sample strong { color: var(--ct-ink); font-weight: 700; }
 
-.ct-all {
+.ct-go {
   display: inline-flex;
   align-items: center;
-  min-height: 48px;
-  margin-top: 32px;
-  padding: 0 24px;
-  border: 2px solid var(--ct-green);
+  min-height: 56px;
+  margin-top: 28px;
+  padding: 0 28px;
   border-radius: 999px;
-  background: transparent;
-  color: var(--ct-green);
-  font: 700 1rem/1 var(--ct-font);
+  background: var(--ct-green);
+  color: var(--ct-on-green);
+  font-weight: 700;
+  font-size: 1.125rem;
+  text-decoration: none;
   white-space: nowrap;
-  cursor: pointer;
+  transition: transform 140ms ease;
 }
-.ct-all:hover { background: var(--ct-green); color: var(--ct-on-green); }
-.ct-all:active { transform: translateY(1px); }
-.ct-all:disabled { border-color: var(--ct-rule); background: transparent; color: var(--ct-muted); cursor: default; }
-.ct:not([data-js]) .ct-all, .ct .ct-all[hidden] { display: none; }
+.ct-go:hover { background: var(--ct-green-deep); }
+.ct-go:active { transform: scale(0.97); }
 
 /* Thread */
 .ct-day {
@@ -98,33 +96,34 @@ body {
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
   gap: 16px;
-  margin-bottom: 32px;
+  margin-bottom: 20px;
   color: var(--ct-muted);
   font-size: 0.875rem;
   font-weight: 600;
 }
 .ct-day::before, .ct-day::after { content: ""; height: 1px; background: var(--ct-rule); }
 
-.ct-thread { display: grid; gap: 20px; }
-.ct-thread:focus { outline: none; }
-.ct-thread:focus-visible { outline: 3px solid var(--ct-green); outline-offset: 8px; border-radius: 8px; }
+.ct-thread { display: grid; gap: 16px; }
 
 .ct-msg { position: relative; display: grid; }
-.ct-in { grid-template-columns: 44px minmax(0, 1fr); gap: 12px; align-items: end; justify-items: start; }
+.ct-in { grid-template-columns: 56px minmax(0, 1fr); gap: 12px; align-items: end; justify-items: start; }
 .ct-out { justify-items: end; margin-top: -4px; }
 
 .ct-avatar {
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
-  margin-bottom: 28px;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 24px;
+  overflow: hidden;
   border-radius: 50%;
   background: var(--ct-sprout);
   color: var(--ct-green-deep);
-  font-size: 0.875rem;
+  font-size: 1.0625rem;
   font-weight: 800;
 }
+/* A customer photo goes where the initials are and is cropped to the circle */
+.ct-avatar img { width: 100%; height: 100%; object-fit: cover; }
 .ct-msg:nth-child(4n+3) .ct-avatar { background: var(--ct-oat); color: var(--ct-ink); }
 
 .ct-fig { display: grid; justify-items: start; gap: 8px; max-width: 34rem; }
@@ -136,8 +135,10 @@ body {
   padding: 12px 20px;
   border-radius: 24px 24px 24px 6px;
   background: var(--ct-white);
-  font-size: 1.0625rem;
-  line-height: 1.55;
+  font-size: 1.1875rem;
+  font-weight: 500;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
   box-shadow: 0 1px 2px var(--ct-shadow);
 }
 .ct-out .ct-bubble {
@@ -151,7 +152,7 @@ body {
 .ct-from { padding-right: 16px; margin-bottom: 8px; color: var(--ct-muted); font-size: 0.875rem; font-weight: 600; }
 .ct-time { padding-inline: 16px; color: var(--ct-muted); font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
 
-/* Typing sequence, only once the script runs */
+/* The last reply is typed once it comes into view, only with the script */
 .ct-typing {
   position: absolute;
   bottom: 28px;
@@ -163,7 +164,7 @@ body {
   border-radius: 22px 22px 22px 6px;
   background: var(--ct-white);
 }
-.ct-in .ct-typing { left: 56px; }
+.ct-in .ct-typing { left: 68px; }
 .ct-out .ct-typing { right: 0; border-radius: 22px 22px 6px 22px; background: var(--ct-green); }
 .ct-typing i { width: 8px; height: 8px; border-radius: 50%; background: var(--ct-muted); animation: ct-dot 1s ease-in-out infinite; }
 .ct-out .ct-typing i { background: var(--ct-on-green); }
@@ -176,31 +177,26 @@ body {
 .ct-msg.is-arrived > :not(.ct-typing) { animation: ct-arrive 320ms cubic-bezier(0.2, 0.8, 0.2, 1); }
 @keyframes ct-arrive { from { opacity: 0; transform: translateY(8px) scale(0.98); } to { opacity: 1; transform: none; } }
 
-.ct-sr {
-  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
-}
-
 @media (max-width: 959px) {
-  .ct { padding: 64px 24px 88px; }
+  .ct { padding: 48px 24px 72px; }
   .ct-wrap { grid-template-columns: minmax(0, 1fr); }
   .ct-intro { position: static; }
   .ct-thread-wrap { max-width: 640px; }
 }
 @media (max-width: 599px) {
-  .ct { padding: 48px 16px 72px; }
-  .ct-in { grid-template-columns: 36px minmax(0, 1fr); gap: 8px; }
-  .ct-avatar { width: 36px; height: 36px; font-size: 0.8125rem; }
-  .ct-in .ct-typing { left: 44px; }
-  .ct-bubble { padding: 12px 16px; font-size: 1rem; }
+  .ct { padding: 40px 16px 56px; }
+  .ct-in { grid-template-columns: 44px minmax(0, 1fr); gap: 8px; }
+  .ct-avatar { width: 44px; height: 44px; font-size: 0.875rem; }
+  .ct-in .ct-typing { left: 52px; }
+  .ct-bubble { padding: 12px 16px; font-size: 1.0625rem; }
   .ct-out { padding-left: 32px; }
-  .ct-all { width: 100%; justify-content: center; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .ct-typing i { animation: none; opacity: 0.7; }
   .ct-msg.is-arrived > :not(.ct-typing) { animation: none; }
-  .ct-all:active { transform: none; }
+  .ct-go { transition: none; }
+  .ct-go:active { transform: none; }
 }
 </style>
 </head>
@@ -211,14 +207,14 @@ body {
       <div class="ct-intro">
         <h2 class="ct-title" id="ct-title">Messages after the doorbell</h2>
         <p class="ct-lede">Customers write in once the bags are inside. Someone on the Pantry team writes back.</p>
+        <a class="ct-go" href="#order">Order your first bag</a>
         <p class="ct-sample">Sample conversation for a fictional brand.</p>
-        <button class="ct-all" type="button" aria-controls="ct-thread">Show all messages</button>
-        <p class="ct-sr" role="status" aria-live="polite" data-ct-live></p>
       </div>
 
       <div class="ct-thread-wrap">
         <p class="ct-day">Thursday evening</p>
-        <ol class="ct-thread" id="ct-thread" aria-label="Sample chat between Pantry customers and the Pantry team" tabindex="-1">
+        <!-- ct-in is a customer, ct-out is you. The initials can be a photo: <img src="..." alt=""> -->
+        <ol class="ct-thread" aria-label="Chat between customers and the team">
           <li class="ct-msg ct-in">
             <span class="ct-avatar" aria-hidden="true">DO</span>
             <figure class="ct-fig">
@@ -284,77 +280,29 @@ body {
 (() => {
   const root = document.querySelector('.ct');
   if (!root) return;
-  root.setAttribute('data-js', '');
+  // Everything can be read at once. Only the last message is typed, when it comes into view.
+  const msgs = root.querySelectorAll('.ct-msg');
+  const last = msgs[msgs.length - 1];
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (msgs.length < 2 || still || !('IntersectionObserver' in window)) return;
 
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const thread = root.querySelector('.ct-thread');
-  const button = root.querySelector('.ct-all');
-  const live = root.querySelector('[data-ct-live]');
-  const msgs = Array.from(thread.querySelectorAll('.ct-msg'));
-  const total = msgs.length;
-
-  if (reduce || !('IntersectionObserver' in window)) {
-    button.hidden = true;
-    return;
-  }
-
-  // Everything after the first message waits its turn behind a typing indicator.
-  const pending = msgs.slice(1);
-  pending.forEach((msg) => {
-    const dots = document.createElement('span');
-    dots.className = 'ct-typing';
-    dots.setAttribute('aria-hidden', 'true');
-    dots.append(document.createElement('i'), document.createElement('i'), document.createElement('i'));
-    msg.append(dots);
-    msg.classList.add('is-pending');
-  });
-
-  let timer = 0;
-  let index = 0;
-  let finished = false;
-
-  const finish = (announce) => {
-    if (finished) return;
-    finished = true;
-    window.clearTimeout(timer);
-    pending.forEach((msg) => msg.classList.remove('is-pending', 'is-typing'));
-    if (document.activeElement === button) thread.focus();
-    button.disabled = true;
-    button.textContent = 'All ' + total + ' messages shown';
-    if (announce) live.textContent = 'All ' + total + ' messages shown.';
-  };
-
-  const arrive = (msg) => {
-    msg.classList.remove('is-pending', 'is-typing');
-    msg.classList.add('is-arrived');
-  };
-
-  const next = () => {
-    if (finished) return;
-    if (index >= pending.length) { finish(false); return; }
-    const msg = pending[index];
-    msg.classList.add('is-typing');
-    // Longer messages take a little longer to type.
-    const words = msg.textContent.trim().split(/\s+/).length;
-    const typing = Math.min(1800, 700 + words * 28);
-    timer = window.setTimeout(() => {
-      arrive(msg);
-      index += 1;
-      timer = window.setTimeout(next, 420);
-    }, typing);
-  };
+  const dots = document.createElement('span');
+  dots.className = 'ct-typing';
+  dots.setAttribute('aria-hidden', 'true');
+  for (let i = 0; i < 3; i += 1) dots.append(document.createElement('i'));
 
   const io = new IntersectionObserver((entries) => {
     if (!entries.some((e) => e.isIntersecting)) return;
     io.disconnect();
-    timer = window.setTimeout(next, 500);
-  }, { threshold: 0.2 });
-  io.observe(thread);
-
-  button.addEventListener('click', () => {
-    io.disconnect();
-    finish(true);
-  });
+    last.append(dots);
+    last.classList.add('is-pending', 'is-typing');
+    window.setTimeout(() => {
+      last.classList.remove('is-pending', 'is-typing');
+      last.classList.add('is-arrived');
+      dots.remove();
+    }, 1500);
+  }, { threshold: 0.6 });
+  io.observe(last);
 })();
 </script>
 </body>

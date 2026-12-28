@@ -15,16 +15,54 @@
   box-sizing: border-box;
 }
 :root {
+  /* Typefaces */
+  /* Type the headline as plain text, these two colours draw it in pixels */
+  --pixel: #a3ffa0;
+  --font-mono: Consolas, 'Courier New', monospace;
+  /* Page colours. A number is the lightness, a number after "a" is how solid it is. */
+  --ink-24: #14241a;
+  --ink-43: #455546;
+  --ink-28: #1c2d23;
+  --ink-34: #293c2c;
+  --green-59: #6a846f;
+  --ink-21: #0c1c12;
+  --green-34: #11432a;
+  --ink-25: #08291c;
+  --ink-19: #041911;
+  --ink-23: #132117;
+  --green-49: #506653;
+  --ink-24-2: #12231a;
+  --black-a73: #000b;
+  --green-89-a44: #60ff8970;
+  --ink-15-a17: #010e062c;
+  --grey-99-a7: #ecfffd11;
+  --white-a0: #fff0;
+  --green-90-a60: #81ff7c99;
+  --green-86-a45: #59f57974;
+  --green-91: #91ff9e;
+  --green-83-a33: #25ef5b53;
+  --green-77-a56: #6ecc868e;
+  --green-74: #98dba9;
+  --ink-22: #032012;
+  --green-74-a34: #70be8b57;
+  --cream-91: #ffdf8d;
+  --green-85-a33: #79ec9355;
+  --green-90-a60-2: #84ff8c99;
+  --green-96: #d1ffd0;
+  --green-89-a48: #77ff777a;
+  --green-93: #adffb1;
+  --ink-25-2: #09291d;
+  --green-89-a25: #65ff7540;
+  --green-42: #0d5e2a;
+  --red-97: #f5f5ed;
   font:
-    500 16px/1.28 Consolas,
-    'Courier New',
-    monospace;
+    500 16px/1.28 var(--font-mono);
   --green: #92ff98;
-  --soft: #70ca88;
+  --soft: #a5ecb5;
   --pale: #d3ffd6;
   --dark: #031d13;
   color: var(--green);
-  background: #14241a;
+  background: var(--ink-24);
 }
 body,
 h1,
@@ -36,27 +74,27 @@ body {
   padding: clamp(10px, 1.5vw, 28px);
   min-height: 100svh;
   display: flex;
-  background: linear-gradient(160deg, #455546 0, #1c2d23 23%, #293c2c 96%);
+  background: linear-gradient(160deg, var(--ink-43) 0, var(--ink-28) 23%, var(--ink-34) 96%);
   box-shadow:
-    inset 0 3px 2px #6a846f,
-    inset 0 -4px 2px #0c1c12;
+    inset 0 3px 2px var(--green-59),
+    inset 0 -4px 2px var(--ink-21);
 }
 .crt {
   width: 100%;
   display: flex;
   flex-direction: column;
   border-radius: clamp(21px, 4.8vw, 96px);
-  background: radial-gradient(ellipse at 45% 46%, #11432a, #08291c 47%, #041911 84%);
-  border: clamp(4px, 0.65vw, 12px) solid #132117;
+  background: radial-gradient(ellipse at 45% 46%, var(--green-34), var(--ink-25) 47%, var(--ink-19) 84%);
+  border: clamp(4px, 0.65vw, 12px) solid var(--ink-23);
   box-shadow:
-    0 2px 0 #506653,
-    0 -3px 0 #12231a,
-    inset 0 0 48px #000b;
+    0 2px 0 var(--green-49),
+    0 -3px 0 var(--ink-24-2),
+    inset 0 0 48px var(--black-a73);
   overflow: hidden;
   position: relative;
   isolation: isolate;
   padding: clamp(20px, 4.5svh, 80px) 4.3vw clamp(18px, 4svh, 72px);
-  text-shadow: 0 0 5px #60ff8970;
+  text-shadow: 0 0 5px var(--green-89-a44);
 }
 .crt::after,
 .crt::before {
@@ -67,13 +105,12 @@ body {
   pointer-events: none;
 }
 .crt::after {
-  background: repeating-linear-gradient(0deg, #010e062c 0 1px, transparent 1px 3px);
+  background: repeating-linear-gradient(0deg, var(--ink-15-a17) 0 1px, transparent 1px 3px);
 }
 .crt::before {
-  background: linear-gradient(158deg, #ecfffd11, #fff0 37%);
+  background: linear-gradient(158deg, var(--grey-99-a7), var(--white-a0) 37%);
 }
 header,
-footer,
 .identity,
 button,
 .prompt,
@@ -82,7 +119,6 @@ button,
 .guide,
 .log,
 .exec,
-.progress,
 .buttons {
   display: flex;
   align-items: center;
@@ -100,7 +136,7 @@ header {
 }
 .identity svg {
   width: 1.85em;
-  filter: drop-shadow(0 0 4px #81ff7c99);
+  filter: drop-shadow(0 0 4px var(--green-90-a60));
 }
 .mode {
   font-size: 0.93em;
@@ -126,6 +162,7 @@ button:focus-visible {
   color: var(--dark);
   text-shadow: none;
 }
+a:focus-visible,
 button:focus-visible,
 input:focus-visible {
   outline: 2px dashed var(--pale);
@@ -148,14 +185,20 @@ main {
 }
 h1 {
   width: 100%;
+  font-size: clamp(30px, 4vw, 60px);
   font-weight: 700;
   line-height: 1;
+  text-wrap: balance;
+}
+h1 span {
+  position: absolute;
+  clip-path: inset(100%);
 }
 h1 svg {
   display: block;
   width: 96%;
   height: auto;
-  filter: drop-shadow(0 0 7px #59f57974);
+  filter: drop-shadow(0 0 7px var(--green-86-a45));
 }
 .tagline {
   font-size: clamp(18px, 1.95vw, 37px);
@@ -173,21 +216,21 @@ h1 svg {
   user-select: none;
   text-align: right;
   min-height: 17em;
-  color: #91ff9e;
-  filter: drop-shadow(0 0 4px #25ef5b53);
+  color: var(--green-91);
+  filter: drop-shadow(0 0 4px var(--green-83-a33));
 }
 .steps {
-  border-block: 1px dashed #6ecc868e;
+  border-block: 1px dashed var(--green-77-a56);
   padding: clamp(12px, 2vh, 30px) 0;
   margin-top: clamp(16px, 3vh, 50px);
   justify-content: space-between;
   gap: 1em;
 }
 .step {
-  font-size: clamp(12px, 1.33vw, 23px);
+  font-size: clamp(14px, 1.33vw, 23px);
   gap: 10px;
   letter-spacing: -0.035em;
-  color: #75be88;
+  color: var(--green-74);
 }
 .step strong {
   font-size: 0.85em;
@@ -200,7 +243,7 @@ h1 svg {
 .step.active strong,
 .run {
   background: var(--green);
-  color: #032012;
+  color: var(--ink-22);
   font-weight: 700;
   text-shadow: none;
   padding: 0.2em 0.52em;
@@ -211,7 +254,7 @@ h1 svg {
 .steps i {
   flex: 1;
   height: 1px;
-  background: #70be8b57;
+  background: var(--green-74-a34);
 }
 .log {
   justify-content: space-between;
@@ -224,7 +267,7 @@ h1 svg {
   color: var(--pale);
 }
 #message.error {
-  color: #ffdf8d;
+  color: var(--cream-91);
 }
 .prompt {
   font-size: clamp(18px, 1.8vw, 32px);
@@ -246,12 +289,12 @@ input {
   cursor: text;
   caret-color: var(--green);
   height: 2.1em;
-  border-bottom: 1px solid #79ec9355;
+  border-bottom: 1px solid var(--green-85-a33);
   line-height: 1.2;
   color: var(--pale);
 }
 input::placeholder {
-  opacity: 0.57;
+  opacity: 1;
   color: var(--soft);
 }
 .exec::before {
@@ -262,7 +305,7 @@ input::placeholder {
   height: 53%;
   width: 0.58em;
   background: var(--green);
-  box-shadow: 0 0 10px #84ff8c99;
+  box-shadow: 0 0 10px var(--green-90-a60-2);
   animation: blink 1.15s steps(2, end) infinite;
   pointer-events: none;
 }
@@ -278,45 +321,49 @@ input::placeholder {
 .run {
   padding: 0.8em 1.15em;
   font-size: clamp(14px, 1.24vw, 22px);
-  min-height: 42px;
+}
+.start {
+  background: var(--green);
+  color: var(--ink-22);
+  font-weight: 700;
+  text-shadow: none;
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 0.75em 1.1em;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  transition: transform 0.16s ease-out;
+}
+.start:active {
+  transform: scale(0.97);
+}
+.start:hover {
+  background: var(--green-96);
+}
+#restart {
+  min-height: 44px;
+}
+.run {
+  min-height: 44px;
+  background: none;
+  color: var(--pale);
+  border: 1px solid var(--green);
 }
 .run:hover {
-  background: #d1ffd0;
-  box-shadow: 0 0 11px #77ff777a;
+  background: var(--green);
+  box-shadow: 0 0 11px var(--green-89-a48);
 }
 .guide {
   justify-content: space-between;
   margin-top: 11px;
-  font-size: clamp(12px, 1.08vw, 19px);
+  font-size: clamp(14px, 1.15vw, 19px);
   color: var(--soft);
 }
 .guide kbd {
   font: inherit;
-  color: #adffb1;
+  color: var(--green-93);
   font-weight: bold;
-}
-footer {
-  color: var(--soft);
-  font-size: clamp(12px, 1.02vw, 18px);
-  justify-content: space-between;
-  gap: 1em;
-}
-.progress {
-  gap: 1ch;
-}
-.track {
-  letter-spacing: 0.04em;
-  color: #8afc96;
-}
-.track i {
-  font-style: normal;
-  opacity: 0.48;
-}
-#starter {
-  color: var(--green);
-}
-#starter:hover {
-  color: var(--dark);
 }
 [hidden] {
   display: none !important;
@@ -326,10 +373,10 @@ footer {
   inset: 0 2vw;
   display: flex;
   flex-direction: column;
-  background: #09291d;
+  background: var(--ink-25-2);
   border: 2px solid var(--green);
   z-index: 2;
-  box-shadow: 0 0 14px #65ff7540;
+  box-shadow: 0 0 14px var(--green-89-a25);
 }
 .preview .buttons {
   background: var(--green);
@@ -341,7 +388,7 @@ footer {
   font-size: clamp(14px, 1.5vw, 22px);
 }
 #close:hover {
-  color: #0d5e2a;
+  color: var(--green-42);
   text-decoration: underline;
 }
 iframe {
@@ -349,31 +396,21 @@ iframe {
   border: 0;
   flex: 1;
   min-height: 240px;
-  background: #f5f5ed;
-}
-.sr {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  clip-path: inset(100%);
-  overflow: hidden;
+  background: var(--red-97);
 }
 @media (max-width: 850px) {
   .tagline {
     font-size: 17px;
   }
   .mode {
-    font-size: 12px;
+    font-size: 13px;
   }
   .steps {
     gap: 8px;
   }
   .step {
-    font-size: 12px;
+    font-size: 14px;
     gap: 5px;
-  }
-  .guide {
-    font-size: 11px;
   }
   #city {
     font-size: 7.6px;
@@ -384,17 +421,21 @@ iframe {
     padding: 23px 4.1vw;
   }
   .identity {
-    font-size: 12px;
+    font-size: 13px;
+  }
+  .version {
+    display: none;
   }
   .mode {
     position: absolute;
     bottom: 20px;
     left: 50%;
     transform: translateX(-50%);
-    font-size: 11px;
+    font-size: 13px;
+    white-space: nowrap;
   }
   header {
-    font-size: 12px;
+    font-size: 13px;
   }
   .lead {
     display: flex;
@@ -427,11 +468,11 @@ iframe {
   .step {
     flex-direction: column;
     gap: 4px;
-    font-size: 12px;
+    font-size: 14px;
     letter-spacing: 0;
   }
   .step strong {
-    font-size: 11px;
+    font-size: 13px;
   }
   .step .prefix {
     display: none;
@@ -463,45 +504,34 @@ iframe {
     margin-top: 7px;
   }
   .guide {
-    font-size: 11px;
+    font-size: 13px;
     justify-content: center;
     text-align: center;
   }
   .guide span:last-child {
     display: none;
   }
-  footer {
-    margin-bottom: 25px;
-    font-size: 11px;
-    gap: 6px;
-  }
   .preview {
     inset: 8px 0;
   }
 }
 @media (max-width: 355px) {
-  .track {
-    display: none;
-  }
   .prompt {
     font-size: 14px;
-  }
-  .step {
-    font-size: 11px;
-  }
-  .guide {
-    font-size: 10px;
   }
   .tagline {
     font-size: 13px;
   }
-  .identity {
-    font-size: 11px;
+  #restart svg {
+    display: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *,
+  *::before,
+  *::after {
     animation: none !important;
+    transition: none !important;
   }
 }
 </style>
@@ -509,77 +539,164 @@ iframe {
 <body>
 <div class="crt">
  <header>
-  <div class="identity"><svg viewBox="0 0 32 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M0 6h4V0h4v4h16V0h4v6h4v12h-4v6h-6v-6H10v6H4v-6H0ZM7 9v5h5V9zm13 0v5h5V9Z"/></svg>LAUNCH OS / 1.0</div>
-  <span class="mode">[ LOCAL SIMULATION ]</span>
+  <div class="identity"><svg viewBox="0 0 32 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M0 6h4V0h4v4h16V0h4v6h4v12h-4v6h-6v-6H10v6H4v-6H0ZM7 9v5h5V9zm13 0v5h5V9Z"/></svg>LAUNCH OS<span class="version">/ 1.0</span></div>
+  <span class="mode">[ demo, nothing is sent ]</span>
   <button id="restart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v7h7M3 10a9 9 0 1 1 1 7"/></svg>Restart</button>
+  <!-- Main link: put the address of your sign up page in href -->
+  <a class="start" data-primary href="#signup">Start free</a>
  </header>
  <main>
   <section class="console">
    <div class="lead">
     <div class="hero">
-     <h1><span class="sr">Launch</span><svg id="logo" viewBox="0 0 407 79" aria-hidden="true"></svg></h1>
-     <p class="tagline">Your first deploy in three commands.</p>
+     <h1>Launch</h1>
+     <p class="tagline">Put your website online in three short commands.</p>
     </div>
     <pre id="city" aria-hidden="true"></pre>
    </div>
+   <!-- Your three steps: each step is a command, data-done is the answer to it -->
    <div class="steps">
-    <div class="step"><strong>01</strong><span><span class="prefix">orbit </span>init</span></div><i></i>
-    <div class="step"><strong>02</strong><span><span class="prefix">orbit </span>build</span></div><i></i>
-    <div class="step"><strong>03</strong><span><span class="prefix">orbit </span>deploy</span></div>
+    <div class="step" data-done="Project ready. Build the files."><strong>01</strong><span><span class="prefix">orbit </span>init</span></div><i></i>
+    <div class="step" data-done="Build complete. Launch the preview."><strong>02</strong><span><span class="prefix">orbit </span>build</span></div><i></i>
+    <div class="step" data-done="Your sample page is live in a local preview."><strong>03</strong><span><span class="prefix">orbit </span>deploy</span></div>
    </div>
-   <div class="log" role="status"><span id="message"></span><b id="suggest"></b></div>
+   <div class="log" role="status"><span id="message">Ready. Start a sample project.</span><b id="suggest"></b></div>
    <form class="prompt" autocomplete="off">
     <span>~/app $</span>
     <label class="exec"><input id="cmd" aria-label="Simulated command" placeholder="  Type here" spellcheck="false" autocapitalize="off" maxlength="48" enterkeyhint="go"></label>
     <button class="run"><span id="runtext"></span><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" fill="none" aria-hidden="true"><path d="M20 4v12H4m6-6-6 6 6 6"/></svg></button>
    </form>
-   <div class="guide"><span><kbd>Tab</kbd> to complete · <kbd>Enter</kbd> to run</span><span>Or use the suggested command</span></div>
+   <div class="guide"><span><kbd>Tab</kbd> to complete, <kbd>Enter</kbd> to run</span><span>Or use the suggested command</span></div>
   </section>
   <section class="preview" hidden>
    <div class="buttons"><span>localhost / preview</span><button id="close">Close ×</button></div>
    <iframe sandbox="allow-scripts" title="Local sample application"></iframe>
   </section>
  </main>
- <footer>
-  <div class="progress"><span class="track" aria-hidden="true"></span><span id="percent"></span></div>
-  <button id="starter"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M12 2v14m-6-6 6 6 6-6M4 15v6h16v-6"/></svg>Get starter.html</button>
- </footer>
 </div>
 <script>
 const $ = (s) => document.querySelector(s)
-const logo = [
-  '10000 10000 10000 10000 10000 10000 11111',
-  '01110 11011 11011 11111 11011 11011 11011',
-  '11011 11011 11011 11011 11011 11011 01110',
-  '10001 11001 11101 11111 10111 10011 10001',
-  '01111 11000 11000 11000 11000 11000 01111',
-  '11011 11011 11011 11111 11011 11011 11011',
-]
-for (let layer = 0; layer < 2; layer++) {
-  let path = ''
-  logo.forEach((glyph, g) =>
-    glyph.split(' ').forEach((row, y) =>
-      [...row].forEach((bit, x) => {
-        if (bit === '1')
-          path +=
-            'M' +
-            (g * 68 + x * 12 + (layer ? 0 : 4)) +
-            ' ' +
-            (y * 10 + (layer ? 0 : 6)) +
-            'h12.2v9.3h-12.2Z'
-      }),
-    ),
-  )
-  $('#logo').innerHTML += '<path fill="' + (layer ? '#a3ffa0' : '#349667') + '" d="' + path + '"/>'
+// Pixel letters: the words of the h1 are drawn with these, 5 by 6 dots each
+const glyphs = {
+  '0': '01110 11011 11011 11011 11011 01110',
+  '1': '00110 01110 00110 00110 00110 11111',
+  '2': '11110 00011 00110 01100 11000 11111',
+  '3': '11110 00011 01110 00011 00011 11110',
+  '4': '11011 11011 11011 11111 00011 00011',
+  '5': '11111 11000 11110 00011 00011 11110',
+  '6': '01110 11000 11110 11011 11011 01110',
+  '7': '11111 00011 00110 00110 01100 01100',
+  '8': '01110 11011 01110 11011 11011 01110',
+  '9': '01110 11011 11011 01111 00011 01110',
+  A: '01110 11011 11011 11111 11011 11011',
+  B: '11110 11011 11110 11011 11011 11110',
+  C: '01111 11000 11000 11000 11000 01111',
+  D: '11110 11011 11011 11011 11011 11110',
+  E: '11111 11000 11110 11000 11000 11111',
+  F: '11111 11000 11110 11000 11000 11000',
+  G: '01111 11000 11011 11011 11011 01111',
+  H: '11011 11011 11011 11111 11011 11011',
+  I: '11111 00110 00110 00110 00110 11111',
+  J: '00111 00011 00011 00011 11011 01110',
+  K: '11011 11011 11110 11110 11011 11011',
+  L: '10000 10000 10000 10000 10000 11111',
+  M: '10001 11011 11111 10101 10001 10001',
+  N: '10001 11001 11101 11111 10111 10011',
+  O: '01110 11011 11011 11011 11011 01110',
+  P: '11110 11011 11011 11110 11000 11000',
+  Q: '01110 11011 11011 11011 01110 00011',
+  R: '11110 11011 11011 11110 11011 11011',
+  S: '01111 11000 01110 00011 00011 11110',
+  T: '11111 00110 00110 00110 00110 00110',
+  U: '11011 11011 11011 11011 11011 01110',
+  V: '11011 11011 11011 11011 01110 00100',
+  W: '10001 10001 10101 11111 11011 10001',
+  X: '11011 11011 01110 01110 11011 11011',
+  Y: '11011 11011 01110 00110 00110 00110',
+  Z: '11111 00011 00110 01100 11000 11111',
+  '.': '00000 00000 00000 00000 01100 01100',
+  ',': '00000 00000 00000 01100 01100 11000',
+  '!': '00110 00110 00110 00110 00000 00110',
+  '?': '11110 00011 00110 00110 00000 00110',
+  "'": '01100 01100 11000 00000 00000 00000',
+  '-': '00000 00000 01110 01110 00000 00000',
+  ':': '00000 01100 01100 00000 01100 01100',
+  '&': '01100 10010 01100 10111 10010 01101',
+  '/': '00011 00011 00110 01100 11000 11000',
+  '+': '00000 00100 01110 01110 00100 00000',
 }
+const marks = {
+  '\u0300': '01000 00100',
+  '\u0301': '00010 00100',
+  '\u0302': '00100 01010',
+  '\u0303': '01101 10110',
+  '\u0308': '01010 01010',
+  '\u030a': '00100 00100',
+}
+const title = $('h1'),
+  words = title.textContent.trim().replace(/\s+/g, ' '),
+  spoken = document.createElement('span'),
+  logo = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+spoken.textContent = words
+logo.setAttribute('aria-hidden', 'true')
+title.replaceChildren(spoken, logo)
+// The most even way to break the words into n lines
+function wrap(list, n) {
+  if (n === 1) return [list.join(' ')]
+  let best
+  for (let i = 1; i <= list.length - n + 1; i++) {
+    const lines = [list.slice(0, i).join(' '), ...wrap(list.slice(i), n - 1)],
+      longest = Math.max(...lines.map((line) => line.length))
+    if (!best || longest < best.longest) best = { lines, longest }
+  }
+  return best.lines
+}
+function letters() {
+  const list = words.toUpperCase().replace(/[’‘]/g, "'").split(' '),
+    accents = /[\u0300-\u036f]/.test(words.normalize('NFD')) ? 26 : 0,
+    leading = 86 + accents,
+    room = title.clientWidth * 0.96,
+    tall = Math.max(160, innerHeight * 0.26)
+  let best
+  for (let n = 1; n <= Math.min(5, list.length); n++) {
+    const lines = wrap(list, n),
+      width = Math.max(...lines.map((line) => line.length)) * 68 - 1,
+      height = accents + 79 + leading * (n - 1),
+      scale = Math.min(room / width, tall / height)
+    if (!best || scale > best.scale * 1.08) best = { lines, width, height, scale }
+  }
+  let art = ''
+  for (const shade of [true, false]) {
+    let path = ''
+    const dots = (rows, left, top) =>
+      rows.split(' ').forEach((row, y) =>
+        [...row].forEach((bit, x) => {
+          if (bit === '1')
+            path += 'M' + (left + x * 12 + (shade ? 4 : 0)) + ' ' + (top + y * 10 + (shade ? 6 : 0)) + 'h12.2v9.3h-12.2Z'
+        }),
+      )
+    best.lines.forEach((line, l) =>
+      [...line].forEach((letter, g) => {
+        const [base, ...extra] = letter.normalize('NFD'),
+          top = accents + l * leading
+        if (glyphs[base]) dots(glyphs[base], g * 68, top)
+        for (const mark of extra) if (marks[mark]) dots(marks[mark], g * 68, top - 24)
+        if (extra.includes('\u0327')) dots('00110 01100', g * 68, top + 60)
+      }),
+    )
+    art += '<path fill="var(--pixel' + (shade ? '-shade' : '') + ')" d="' + path + '"/>'
+  }
+  logo.setAttribute('viewBox', '0 0 ' + best.width + ' ' + best.height)
+  logo.style.width = best.scale * best.width < room - 1 ? best.scale * best.width + 'px' : ''
+  logo.innerHTML = art
+}
+letters()
+addEventListener('resize', letters)
 const input = $('#cmd'),
-  commands = ['orbit init', 'orbit build', 'orbit deploy']
-const messages = [
-  'Ready. Start a sample project.',
-  'Project ready. Build the files.',
-  'Build complete. Launch the preview.',
-  'Deployed to a local preview.',
-]
+  steps = [...document.querySelectorAll('.step')],
+  commands = steps.map((step) => step.lastElementChild.textContent),
+  messages = [$('#message').textContent, ...steps.map((step) => step.dataset.done)]
+// The page the demo pretends to put online
 const source =
   '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Daylight</title><style>*{box-sizing:border-box}body{margin:0;font:600 16px Arial,sans-serif;color:#192f52;background:#beebfc;min-height:100svh;display:grid;place-items:center;text-align:center}main{padding:20px}h1{font:normal clamp(38px,9vw,85px)/1 Georgia,serif;letter-spacing:-.06em;margin:15px 0 22px}button{border:1px solid currentColor;border-radius:60px;color:inherit;background:none;padding:12px 20px;cursor:pointer;font:inherit}i{display:block;border-radius:50%;background:#ffe96a;width:90px;aspect-ratio:1;margin:auto}body.night{background:#171d43;color:#d4daf7}.night i{background:#f9eac7;box-shadow:inset -24px -6px #171d43}</style><main><i></i><h1>Good morning.</h1><button onclick="const night=document.body.classList.toggle(&quot;night&quot;);document.querySelector(&quot;h1&quot;).textContent=night?&quot;Good evening.&quot;:&quot;Good morning.&quot;;this.textContent=night?&quot;Sunrise&quot;:&quot;Sunset&quot;">Sunset</button></main></html>'
 let stage = 0
@@ -626,13 +743,11 @@ function render() {
   $('#suggest').textContent = done ? '3 / 3' : 'Next: ' + commands[stage]
   $('#runtext').textContent = done ? 'Open preview' : 'Run ' + commands[stage]
   $('.guide').hidden = done
-  document.querySelectorAll('.step').forEach((el, i) => {
+  steps.forEach((el, i) => {
     el.classList.toggle('active', i === stage)
     el.classList.toggle('done', i < stage)
     el.querySelector('strong').textContent = i < stage ? 'OK' : '0' + (i + 1)
   })
-  $('.track').innerHTML = '█'.repeat(stage * 4) + '<i>' + '░'.repeat(12 - stage * 4) + '</i>'
-  $('#percent').textContent = Math.round((stage / 3) * 100) + '% ready'
 }
 function preview() {
   $('iframe').srcdoc = source
@@ -675,13 +790,6 @@ $('#restart').onclick = () => {
   closePreview()
   stage = 0
   render()
-}
-$('#starter').onclick = () => {
-  const a = document.createElement('a')
-  a.href = URL.createObjectURL(new Blob([source], { type: 'text/html' }))
-  a.download = 'starter.html'
-  a.click()
-  setTimeout(() => URL.revokeObjectURL(a.href), 1500)
 }
 render()
 </script>

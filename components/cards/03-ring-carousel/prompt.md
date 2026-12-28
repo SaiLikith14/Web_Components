@@ -4,11 +4,11 @@ Build a 3D product carousel for Fourlegs, a fictional chair shop. Eight photo ca
 
 ## Composition
 
-One full-height screen in four rows: a centred headline, the ring, a row with the chair name, price, description and an Add to bag button between two round arrow buttons, then the photo credits. The ring uses the full width of the section and is cut at its edges. The front card is about 21% of the width, at a 5 by 7 ratio. On phones the front card is 58% of the width and its neighbours show at both sides.
+One full-height screen in four rows: a centred headline, the ring, a row with the chair name, price, description and an Add to bag button between two round arrow buttons, with room under it for a link to the bag, then the photo credits. The ring uses the full width of the section and is cut at its edges. The front card is about 21% of the width, at a 5 by 7 ratio. On phones the front card is 70% of the width and its neighbours show at both sides.
 
 ## Art direction
 
-A deep teal background close in tone to the darker photos, near-white text and one orange for the button and focus. Set the headline and chair names in Unbounded and the rest in Figtree. Cards have 20px corners. Use one chair per photo against a plain coloured wall. Cards get darker as they turn away from the front.
+A deep teal background close in tone to the darker photos, near-white text and one orange for the button and focus. Set the headline and chair names in Unbounded and the rest in Figtree. Cards have 20px corners. Use one chair per photo against a plain coloured wall. Cards get only a little darker as they turn away from the front, so every chair can be seen.
 
 ## Exact values
 
@@ -32,15 +32,15 @@ Match these values. They were measured from the finished component.
 
 ## Interaction
 
-Dragging turns the ring at the speed of the hand, so the front card stays under the pointer. Letting go keeps the momentum, and a damped spring settles the ring on the nearest chair. The arrow buttons and the left and right keys move one chair at a time. Place cards with `rotateY` and a negative `translateZ`, and set the perspective from the ring radius so the shape holds at every size. Fade out cards that pass beside or behind the viewer. The Add to bag button remembers which chairs were added.
+Dragging turns the ring at the speed of the hand, so the front card stays under the pointer. Letting go keeps the momentum, and a damped spring settles the ring on the nearest chair. The arrow buttons and the left and right keys move one chair at a time. Place cards with `rotateY` and a negative `translateZ`, and set the perspective from the ring radius so the shape holds at every size. Fade out cards that pass beside or behind the viewer. The Add to bag button remembers which chairs were added, and takes them out again. While the bag holds something, a link under the button leads to it, with the number of chairs and the total.
 
 ## Accessibility and fallbacks
 
-The name and price are real text in a polite live region. Only the front card is exposed to screen readers. Arrow buttons are 56px with clear labels. `touch-action: pan-y` keeps the page scrolling. Reduced motion jumps from chair to chair. Without scripting, the chairs are a row that scrolls sideways. A photo that fails to load is tried twice more.
+The name and price are real text in a polite live region. Only the front card is exposed to screen readers. Arrow buttons are 56px with clear labels. `touch-action: pan-y` keeps the page scrolling. Reduced motion jumps from chair to chair. Without scripting, the chairs are a row that scrolls sideways, each with its name, price and link. A photo that fails to load is tried twice more.
 
 ## Content
 
-Headline: "Take one for a spin". Eight chairs with short names, one descriptive phrase and a sample price each. Say that products and prices are samples, and credit every photographer with links to their Unsplash profile and to Unsplash.
+Headline: "Take one for a spin". It is plain text and wraps by itself. Eight chairs with short names, one descriptive phrase, a sample price and a link to their own page, all typed once in the list item of the photo; the row below the ring reads them from there. Any upright photo works, so the ring also suits shoes, lamps or bottles. Say that products and prices are samples, and credit every photographer with links to their Unsplash profile and to Unsplash.
 
 ## Dependencies
 
@@ -56,4 +56,5 @@ Use the project's own component structure, fonts, spacing and colour tokens wher
 - The front card tracks the pointer during a drag.
 - Side cards never cover the headline or the buttons.
 - The loop has no visible start or end.
+- Whatever is added can be taken out, and the total is always right.
 - The animation loop stops when the ring is at rest.

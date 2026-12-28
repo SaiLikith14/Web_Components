@@ -8,17 +8,42 @@
   src: url('../assets/dm.woff2');
   font-weight: 100 1000;
 }
+:root {
+  /* Typefaces */
+  --font-text: DM, Arial, sans-serif;
+  /* Page colours. A number is the lightness, a number after "a" is how solid it is. */
+  --page: #131416;
+  --ink: #fff;
+  --focus: #ffa12b;
+  --black-a53: #0008;
+  --black-a27: #0004;
+  --white-a48: #ffffff7a;
+  --grey-21-a38: #19191960;
+  --grey-18-a83: #121212d4;
+  --grey-18-a47: #1117;
+  --black-a20: #0003;
+  --pink-100: #fffdfa;
+  --grey-21: #17181a;
+  --gold-82: #ffb340;
+  --grey-15-a82: #0a0b0bd1;
+  --pink-85: #ccc;
+  --cream-91: #ffdb8e;
+  --grey-29: #2c2c2b;
+  --white-a10: #ffffff19;
+  --gold-88: #f8d56c;
+  --grey-19: #151414;
+  --cream-93: #ffe780;
+  --grey-20-a93: #151515ec;
+}
 * {
   box-sizing: border-box;
 }
 body {
   margin: 0;
   font:
-    500 15px DM,
-    Arial,
-    sans-serif;
-  background: #131416;
-  color: #fff;
+    500 15px var(--font-text);
+  background: var(--page);
+  color: var(--ink);
 }
 main {
   display: grid;
@@ -50,16 +75,17 @@ button,
   justify-content: center;
   gap: 9px;
 }
+a:focus-visible,
 button:focus-visible,
 .upload:focus-within {
-  outline: 3px solid #ffa12b;
+  outline: 3px solid var(--focus);
   outline-offset: 4px;
 }
 header {
   position: absolute;
   inset: 0 0 auto;
   padding: 3vh 4vw;
-  background: linear-gradient(#0008, transparent);
+  background: linear-gradient(var(--black-a53), transparent);
   height: clamp(80px, 13vh, 135px);
   z-index: 2;
   pointer-events: none;
@@ -72,23 +98,25 @@ header > * {
   font-weight: 730;
   letter-spacing: -0.075em;
   gap: 10px;
-  text-shadow: 0 1px 9px #0004;
+  text-shadow: 0 1px 9px var(--black-a27);
 }
 .brand svg {
   width: 1.15em;
 }
 .upload,
-#download {
+#download,
+#book {
   position: relative;
-  border: 1px solid #ffffff7a;
+  min-height: 44px;
+  border: 1px solid var(--white-a48);
   padding: 13px 21px;
   border-radius: 35px;
-  background: #19191960;
+  background: var(--grey-21-a38);
   backdrop-filter: blur(12px);
   font-weight: 620;
 }
 .upload:hover {
-  background: #121212d4;
+  background: var(--grey-18-a83);
 }
 .upload input {
   position: absolute;
@@ -121,17 +149,16 @@ header > * {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(0deg, #1117, transparent 30%), linear-gradient(90deg, #1212124d, transparent 53%);
+    linear-gradient(0deg, var(--grey-18-a47), transparent 30%), linear-gradient(90deg, var(--grey-18-a47) 22%, transparent 62%);
   pointer-events: none;
-}
-#scene.clean:after {
-  background: none;
 }
 h1 {
   position: absolute;
   left: 4%;
   top: 48%;
+  max-width: 40%;
   margin: 0;
+  text-wrap: balance;
   transform: translateY(-50%);
   font-weight: 640;
   font-size: min(8.4vw, 14.8vh);
@@ -139,10 +166,9 @@ h1 {
   letter-spacing: -0.087em;
   z-index: 1;
   pointer-events: none;
-  text-shadow: 0 2px 25px #0003;
-}
-#scene.clean h1 {
-  display: none;
+  text-shadow:
+    0 2px 25px var(--black-a20),
+    0 1px 14px var(--black-a27);
 }
 #split {
   position: absolute;
@@ -160,7 +186,7 @@ h1 {
   bottom: 0;
   left: var(--split);
   width: 2px;
-  background: #fffdfa;
+  background: var(--pink-100);
   pointer-events: none;
   display: grid;
   align-items: center;
@@ -170,15 +196,15 @@ h1 {
 #seam div {
   display: grid;
   place-items: center;
-  background: #fff;
+  background: var(--ink);
   width: 48px;
   aspect-ratio: 1;
   border-radius: 50%;
-  color: #17181a;
-  box-shadow: 0 2px 17px #0003;
+  color: var(--grey-21);
+  box-shadow: 0 2px 17px var(--black-a20);
 }
 #split:focus-visible + #seam div {
-  outline: 4px solid #ffb340;
+  outline: 4px solid var(--gold-82);
 }
 .compare {
   z-index: 1;
@@ -191,7 +217,7 @@ h1 {
 }
 .compare span,
 .compare button {
-  background: #0a0b0bd1;
+  background: var(--grey-15-a82);
   border-radius: 4px;
   font-size: 13px;
   padding: 7px 12px;
@@ -212,15 +238,15 @@ footer {
   padding: 6px 13px 6px 6px;
   border-radius: 9px;
   border: 1px solid transparent;
-  color: #ccc;
+  color: var(--pink-85);
 }
 .filters button[aria-pressed='true'] {
-  color: white;
-  border-color: #ffdb8e;
-  background: #2c2c2b;
+  color: var(--ink);
+  border-color: var(--cream-91);
+  background: var(--grey-29);
 }
 .filters button:hover {
-  background: #ffffff19;
+  background: var(--white-a10);
 }
 .filters img {
   width: 55px;
@@ -229,21 +255,39 @@ footer {
   border-radius: 5px;
 }
 #download {
-  background: #f8d56c;
-  color: #151414;
-  border: none;
   white-space: nowrap;
 }
 #download:hover {
-  background: #ffe780;
+  background: var(--grey-29);
+}
+#book {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--gold-88);
+  color: var(--grey-19);
+  border-color: transparent;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: transform 0.16s ease-out;
+}
+#book:hover {
+  background: var(--cream-93);
+}
+#book:active,
+#download:active {
+  transform: scale(0.97);
+}
+.tools {
+  gap: 10px;
 }
 #note {
   position: absolute;
   top: 20%;
   left: 50%;
   transform: translateX(-50%);
-  background: #151515ec;
-  color: #fff;
+  background: var(--grey-20-a93);
+  color: var(--ink);
   padding: 15px;
   z-index: 3;
   max-width: 90%;
@@ -292,6 +336,7 @@ footer {
     bottom: 17%;
     transform: none;
     left: 6%;
+    max-width: 88%;
   }
   #seam {
     align-items: start;
@@ -320,8 +365,11 @@ footer {
     width: 100%;
     height: clamp(39px, 11vw, 65px);
   }
-  #download {
+  .tools {
     width: 100%;
+  }
+  .tools > * {
+    flex: 1;
     padding: 12px;
   }
   .compare span,
@@ -340,6 +388,14 @@ footer {
     font-size: 18px;
   }
 }
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
 </style></head>
 <body><main>
 <div id="scene">
@@ -352,32 +408,34 @@ footer {
 <div class="compare"><span id="which">Silver 400</span><button id="reset" hidden>Reset</button><span>Original</span></div>
 <div id="note" role="status"></div>
 </div>
-<footer><div class="filters" role="group" aria-label="Film looks"></div><button id="download">Save JPEG <svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 2v11m-5-5 5 5 5-5M2 13v5h16v-5"/></svg></button></footer>
+<footer><!-- Your looks: a name and a CSS filter each. Your photo: swap darkroom.webp in #original -->
+<div class="filters" role="group" aria-label="Film looks">
+<button data-filter="grayscale(1) contrast(1.25) brightness(.83)">Silver 400</button>
+<button data-filter="sepia(.5) contrast(1.12) saturate(1.5)">Amber 50</button>
+<button data-filter="hue-rotate(38deg) saturate(.72) brightness(1.12)">Arctic 100</button>
+<button data-filter="contrast(.73) saturate(.56) brightness(1.14)">Fade 200</button>
+</div><div class="tools"><button id="download">Save JPEG <svg width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 2v11m-5-5 5 5 5-5M2 13v5h16v-5"/></svg></button>
+<!-- Main link: put the address of your booking page in href -->
+<a id="book" data-primary href="#book">Book a shoot</a></div></footer>
 </main>
 <script>
 const $ = (s) => document.querySelector(s)
-const looks = [
-  ['Silver 400', 'grayscale(1) contrast(1.25) brightness(.83)'],
-  ['Amber 50', 'sepia(.5) contrast(1.12) saturate(1.5)'],
-  ['Arctic 100', 'hue-rotate(38deg) saturate(.72) brightness(1.12)'],
-  ['Fade 200', 'contrast(.73) saturate(.56) brightness(1.14)'],
-]
+const controls = [...document.querySelectorAll('.filters button')],
+  looks = controls.map((btn) => [btn.textContent, btn.dataset.filter])
 const original = $('#original'),
   processed = $('#processed'),
   scene = $('#scene'),
   split = $('#split'),
-  sample = original.src
+  sample = original.src,
+  sampleAlt = original.alt
 let current = 0,
   local = null
-const controls = looks.map(([name, filter], i) => {
-  const btn = document.createElement('button')
+controls.forEach((btn, i) => {
   const img = new Image()
-  img.style.filter = filter
+  img.style.filter = looks[i][1]
   img.alt = ''
-  btn.append(img, name)
+  btn.prepend(img)
   btn.onclick = () => choose(i)
-  $('.filters').append(btn)
-  return btn
 })
 function choose(i) {
   current = i
@@ -391,7 +449,6 @@ function choose(i) {
 }
 function compare() {
   scene.style.setProperty('--split', split.value + '%')
-  scene.classList.add('clean')
   $('#reset').hidden = false
   split.setAttribute('aria-valuetext', split.value + '% film treatment')
 }
@@ -399,7 +456,7 @@ function setPhoto(url) {
   if (local) URL.revokeObjectURL(local)
   local = url === sample ? null : url
   original.src = processed.src = url
-  original.alt = local ? 'Your selected photograph' : 'Surfer looking out at the ocean at sunset'
+  original.alt = local ? 'Your selected photograph' : sampleAlt
   controls.forEach((b) => (b.querySelector('img').src = url))
   $('#note').textContent = ''
 }
@@ -409,7 +466,6 @@ $('#reset').onclick = () => {
   split.value = 43
   compare()
   choose(0)
-  scene.classList.remove('clean')
   $('#reset').hidden = true
 }
 $('#file').onchange = async (e) => {
@@ -455,11 +511,30 @@ $('#download').onclick = async () => {
     setTimeout(() => URL.revokeObjectURL(a.href), 5000)
   } catch {
     $('#note').textContent =
-      'Export needs a supported browser. Try a local photo in Chrome or open the packaged HTML.'
+      'Browsers only save photos from the same website. Try your own photo, or put this page online.'
   } finally {
     btn.disabled = false
   }
 }
 setPhoto(sample)
 choose(0)
+// Type any words over the headline: they wrap, and get smaller only when they need more room.
+// lines is how many lines of the full size it may take up
+function fitHeadline(h, lines, width = () => h.parentElement.clientWidth) {
+  const words = document.createRange()
+  const fit = () => {
+    h.style.fontSize = ''
+    const style = getComputedStyle(h),
+      tall = parseFloat(style.lineHeight) * lines + 2
+    for (let size = parseFloat(style.fontSize); size > 26; h.style.fontSize = (size *= 0.96) + 'px') {
+      words.selectNodeContents(h)
+      if (words.getBoundingClientRect().width <= width() + 2 && h.offsetHeight <= tall) break
+    }
+  }
+  document.fonts.ready.then(fit)
+  addEventListener('resize', fit)
+  fit()
+  return fit
+}
+fitHeadline($('h1'), 2.3, () => scene.clientWidth * (innerWidth > 650 ? 0.36 : 0.88))
 </script></body></html>

@@ -1,19 +1,19 @@
 === meta
 { dir: 'cta-sections/03-slide-to-start', p: 'go', title: 'Slide to Start', brand: 'Pip', style: 'Full-width slide control', diff: 'medium', genre: 'playful',
-  summary: 'A scooter hire section where you start your ride by sliding a black knob across the page.',
-  interaction: 'Slide the knob across, or press it. The ride starts and a clock counts the cost.',
+  summary: 'Pick an amount or a time, then slide a black knob across the page to book it.',
+  interaction: 'Choose one of three options and the slider repeats it. Slide the knob across, or press it, to book.',
   fonts: ['Funnel Display:wght@400;600;800'],
   sig: 'the slide control everyone knows from their phone, made as wide as the page',
-  crit: 'P5 H5 E5 S5 R5 V4 · weakest: V, one control on one colour; its size and the running meter keep it from feeling bare',
-  live: 'It costs $1 to start and 20 cents a minute · before the scooter starts the knob is always ready, so nothing has to be greyed out',
+  crit: 'P5 H5 E5 S5 R5 V4 · weakest: V, one control on one colour; its size and the three choices keep it from feeling bare',
+  live: 'Pick the scooter up at the station and leave it by any bike rack · one choice is always made, so the knob for the scooter is always ready',
   doc: {
-    what: 'Build a call to action for Pip, a fictional scooter hire company. Its app starts a ride with a slide, so the section does too: a slide control as wide as the page. Sliding it all the way starts a sample ride with a running clock and price.',
-    comp: 'A huge headline runs across the full width on one line. One sentence with the price sits under it. The slide control crosses the whole width at the bottom, 136px tall, with the knob at the left and its instruction in the middle of the track. Under it, a quiet row has the plain alternative on the left and the sample note on the right. On phones everything stacks and the control stays full width at 88px.',
-    art: 'Strong turquoise field, black ink, black knob with a turquoise arrow, and a darker turquoise track. As the knob moves, black fills the track behind it. Funnel Display at 800 for the headline and 600 for the control. The ends of the track are fully round. No scooter picture, no gradients.',
-    inter: 'The knob follows the pointer exactly and cannot leave the track. Letting go before 85 percent sends it back; past that it completes by itself. When it lands, the headline changes to "Off you go.", the track is black, and a clock starts with the price worked out from it. "End the ride" puts everything back and says what it would have cost. Pressing the knob without dragging, or pressing Enter or Space, starts the ride as well.',
-    acc: 'The knob is a real button named "Start Pip 214", so nobody has to drag. The plain text button below does the same thing and is always visible. The start and end of a ride are announced once; the clock is not a live region. Touch scrolling still works when a finger moves up or down over the control. Reduced motion moves the knob without sliding.',
-    content: 'Headline: "Slide to ride." Line: "It costs $1 to start and 20 cents a minute. Leave it by any bike rack." Track: "Slide to start Pip 214". Riding: a clock and a price. The scooter number and prices are samples.',
-    accept: ['The knob stays under the pointer for the whole drag.', 'Letting go early returns it with no ride started.', 'Click, Enter and Space all start the ride.', 'The price equals $1 plus 20 cents for each started minute.', 'Ending the ride returns focus to the knob.'] } }
+    what: 'Build a call to action where the visitor confirms by sliding instead of pressing a small button. The sample is Pip, a fictional scooter hire company: choose an hour, half a day or a whole day, then slide to book it. The same section takes a donation, a table booking or a quick order when the words change.',
+    comp: 'A huge headline runs across the full width. Under it one sentence stands on the left and three choices on the right, each with its price. The slide control crosses the whole width at the bottom, 136px tall, with the knob at the left and the chosen option written in the middle of the track. Under it, a quiet row has the plain alternative on the left and the sample note on the right. On phones everything stacks and the control stays full width at 88px.',
+    art: 'Strong turquoise field, black ink, black knob with a turquoise arrow, and a darker turquoise track. As the knob moves, black fills the track behind it. The choices are outlined pills, and the chosen one is solid black. Funnel Display at 800 for the headline and 600 for the controls. The ends of the track are fully round. No scooter picture, no gradients.',
+    inter: 'Choosing an option rewrites the words on the track: "Slide to book half a day, $14". The knob follows the pointer exactly and cannot leave the track. Letting go before 85 percent sends it back; past that it completes by itself. When it lands, the headline changes to the thank-you line, the track is black and repeats what was booked, and the choices are locked. "Cancel the booking" puts everything back. Pressing the knob without dragging, or pressing Enter or Space, does the same as sliding.',
+    acc: 'The knob is a real button named after the choice, such as "Book half a day, $14", so nobody has to drag. The plain text button below does the same thing and is always visible. The choices are radio buttons in a named group. The result is announced once. Touch scrolling still works when a finger moves up or down over the control. Reduced motion moves the knob without sliding.',
+    content: 'Headline: "Slide to book." After: "Booked. See you soon." Line: "Pick the scooter up at the station and leave it by any bike rack." Choices: "One hour" $6, "Half a day" $14, "All day" $22. All of these words are in the HTML, so type over them there; the script reads them. For a charity write "Slide to give", with "A meal" $5, "A week" $25 and "A month" $90. Add or remove choices freely. Send the booking from the marked line in the script. The scooter and the prices are samples.',
+    accept: ['The headline, the choices and the slider are visible at 1280 by 800.', 'The knob stays under the pointer for the whole drag.', 'Letting go early returns it with nothing booked.', 'Click, Enter and Space all book.', 'The track always repeats the chosen option and its price.', 'A headline of 4 to 7 words stays inside the page.'] } }
 === css
 :root {
   --go-bg: oklch(82% 0.135 195);
@@ -25,30 +25,43 @@
   --go-size: 136px;
 }
 
-.go { display: grid; grid-template-rows: 1fr auto auto; gap: 20px; padding: 40px max(32px, calc((100% - 1560px) / 2)) 20px; }
-.go-top { display: grid; align-content: start; gap: 28px; }
-.go-title { font-size: clamp(4rem, 16vw, 19rem); font-weight: 800; line-height: 0.86; letter-spacing: -0.035em; overflow-wrap: break-word; }
-.go-line { max-width: 36ch; font-size: clamp(1.1875rem, 1rem + 0.7vw, 1.75rem); line-height: 1.35; }
+.go { display: grid; grid-template-rows: 1fr auto auto auto; gap: 24px; padding: 40px max(32px, calc((100% - 1560px) / 2)) 16px; }
+.go-title { font-size: clamp(3.5rem, 16vw, 19rem); font-weight: 800; line-height: 0.9; letter-spacing: -0.035em; overflow-wrap: break-word; }
+.go-mid { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px 48px; }
+.go-line { flex: 1 1 320px; max-width: 34ch; font-size: clamp(1.1875rem, 1rem + 0.6vw, 1.625rem); line-height: 1.35; }
+
+.go-picks { display: flex; flex-wrap: wrap; gap: 8px; }
+.go-picks label { position: relative; display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 0 28px; border: 3px solid var(--go-ink); border-radius: 32px; font-size: 1.25rem; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.go-picks label:hover { background: var(--go-pale); }
+.go-picks label:has(:checked) { background: var(--go-ink); color: var(--go-pale); }
+.go-picks label:has(:focus-visible) { outline: 3px solid var(--go-focus); outline-offset: 3px; }
+.go-picks input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.go-picks:disabled label { cursor: default; }
+.go-picks:disabled label:not(:has(:checked)) { display: none; }
 
 .go-track { position: relative; height: var(--go-size); border-radius: calc(var(--go-size) / 2); background: var(--go-track); overflow: clip; }
 .go-fill { position: absolute; inset: 0; background: var(--go-ink); border-radius: inherit; transform: translateX(calc(var(--at, 0px) - 100% + var(--go-size))); }
-.go-text { position: absolute; inset: 0; display: grid; place-items: center; padding: 0 calc(var(--go-size) + 12px); font-size: clamp(1.25rem, 0.8rem + 2vw, 2.75rem); font-weight: 600; letter-spacing: -0.03em; text-align: center; }
+.go-text { position: absolute; inset: 0; display: grid; place-content: center; padding: 0 28px 0 calc(var(--go-size) + 12px); font-size: clamp(1.25rem, 0.8rem + 2vw, 2.75rem); font-weight: 600; line-height: 1.15; letter-spacing: -0.03em; text-align: center; }
 .go-knob { position: absolute; left: 0; top: 0; display: grid; place-items: center; width: var(--go-size); height: var(--go-size); padding: 0; border: 0; border-radius: 50%; background: var(--go-ink); color: var(--go-bg); cursor: grab; transform: translateX(var(--at, 0px)); touch-action: pan-y; -webkit-tap-highlight-color: transparent; }
 .go-knob:hover { color: var(--go-pale); }
 .go-knob:active { cursor: grabbing; }
 .go-knob:focus-visible { outline-color: var(--go-pale); outline-offset: -10px; }
 .go-knob svg { width: 46%; height: 46%; }
-.go-track:not([data-drag]) :is(.go-fill, .go-knob) { transition: transform 380ms cubic-bezier(0.2, 0.9, 0.25, 1); }
-.go-track[data-on] .go-text { color: var(--go-pale); padding-inline: 32px var(--go-size); font-variant-numeric: tabular-nums; }
+.go-track:not([data-drag]) :is(.go-fill, .go-knob) { transition: transform 380ms cubic-bezier(0.23, 1, 0.32, 1); }
+.go-track[data-on] .go-text { color: var(--go-pale); padding-inline: 28px var(--go-size); }
+.go-track[data-on] .go-knob svg { transform: rotate(180deg); }
 
-.go-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 32px; }
+.go-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 32px; }
 .go-plain { min-height: 48px; padding: 0; border: 0; background: none; color: inherit; font: 600 1.125rem/1.2 var(--go-font); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; white-space: nowrap; cursor: pointer; }
 .go-plain:hover { text-decoration-thickness: 4px; }
 .go-plain:active { transform: translateY(1px); }
 
 @media (max-width: 799px) {
-  .go { --go-size: 88px; padding: 28px 16px 16px; }
-  .go-title { font-size: clamp(4rem, 23vw, 10rem); }
+  .go { --go-size: 88px; gap: 20px; padding: 28px 16px 12px; }
+  .go-title { font-size: clamp(3.5rem, 23vw, 10rem); }
+  .go-line { flex-basis: 100%; }
+  .go-picks { width: 100%; }
+  .go-picks label { flex: 1 1 0; flex-direction: column; justify-content: center; gap: 0; min-height: 68px; padding: 0 8px; border-radius: 20px; font-size: 1.0625rem; line-height: 1.25; }
 }
 @media (prefers-reduced-motion: reduce) {
   .go-track:not([data-drag]) :is(.go-fill, .go-knob) { transition: none; }
@@ -56,57 +69,57 @@
 === html
 <section class="go" aria-labelledby="go-title">
   <div class="go-top">
-    <h2 class="go-title" id="go-title" data-title>Slide to ride.</h2>
-    <p class="go-line" role="status" data-line>It costs $1 to start and 20 cents a minute. Leave it by any bike rack.</p>
+    <h2 class="go-title" id="go-title" data-title>Slide to book.</h2>
+    <p class="go-title" data-title-done hidden>Booked. See you soon.</p>
+  </div>
+  <div class="go-mid">
+    <p class="go-line">Pick the scooter up at the station and leave it by any bike rack.</p>
+    <fieldset class="go-picks" aria-label="How long do you want it?" data-picks>
+      <label><input type="radio" name="go-pick"><span>One hour</span><span>$6</span></label>
+      <label><input type="radio" name="go-pick" checked><span>Half a day</span><span>$14</span></label>
+      <label><input type="radio" name="go-pick"><span>All day</span><span>$22</span></label>
+    </fieldset>
   </div>
   <div class="go-track" data-track>
     <span class="go-fill" aria-hidden="true"></span>
-    <p class="go-text" data-text>Slide to start Pip 214</p>
-    <button class="go-knob" type="button" aria-label="Start Pip 214" data-knob data-primary>{{arrow:right}}</button>
+    <p class="go-text"><span data-text>Slide to book <span data-pick>half a day, $14</span></span><span data-text-done hidden>Yours for <span data-pick>half a day, $14</span></span></p>
+    <button class="go-knob" type="button" aria-label="Book" data-knob data-primary>{{arrow:right}}</button>
   </div>
   <div class="go-foot">
-    <button class="go-plain" type="button" data-plain>Start it without sliding</button>
-    <p>Sample scooter and prices</p>
+    <button class="go-plain" type="button" data-plain data-undo="Cancel the booking">Book without sliding</button>
+    <p role="status" data-say>Sample scooter and prices</p>
   </div>
 </section>
 === js
-const track = $('[data-track]'), knob = $('[data-knob]'), plain = $('[data-plain]');
-const line = $('[data-line]'), offer = line.textContent;
+{{kit:headline}}
+const track = $('[data-track]'), knob = $('[data-knob]'), plain = $('[data-plain]'), say = $('[data-say]'), picks = $('[data-picks]');
+const book = plain.textContent, note = say.textContent;
 const room = () => track.clientWidth - knob.offsetWidth;
 const put = (x) => track.style.setProperty('--at', x + 'px');
-let on = false, from = null, moved = false, began = 0, timer;
+let on = false, from = null, moved = false;
 
-const cost = () => 1 + 0.2 * Math.ceil((Date.now() - began) / 60000 || 1);
-const tell = () => {
-  const s = Math.floor((Date.now() - began) / 1000);
-  $('[data-text]').textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}, $${cost().toFixed(2)} so far`;
-};
-function ride() {
-  on = true;
-  began = Date.now();
-  put(room());
-  track.dataset.on = '';
-  knob.setAttribute('aria-label', 'End the ride');
-  plain.textContent = 'End the ride';
-  $('[data-title]').textContent = 'Off you go.';
-  line.textContent = 'Pip 214 is yours. This is a demo, so nothing was charged.';
-  tell();
-  timer = setInterval(tell, 1000);
+// The words on the slider come from the chosen option.
+function write() {
+  const chosen = $('[data-picks] label:has(:checked)');
+  if (chosen) {
+    const text = [...chosen.querySelectorAll('span')].map((s) => s.textContent.trim()).join(', ');
+    $$('[data-pick]').forEach((p) => { p.textContent = text[0].toLowerCase() + text.slice(1); });
+  }
+  knob.setAttribute('aria-label', on ? plain.dataset.undo : $('[data-text]').textContent.trim());
 }
-function end() {
-  on = false;
-  clearInterval(timer);
-  put(0);
-  delete track.dataset.on;
-  knob.setAttribute('aria-label', 'Start Pip 214');
-  plain.textContent = 'Start it without sliding';
-  $('[data-title]').textContent = 'Slide to ride.';
-  $('[data-text]').textContent = 'Slide to start Pip 214';
-  line.textContent = `That ride would have cost $${cost().toFixed(2)}. ${offer}`;
-  knob.focus({ focusVisible: false });
+function set(now) {
+  on = now;
+  put(on ? room() : 0);
+  track.toggleAttribute('data-on', on);
+  picks.disabled = on;
+  $('[data-text]').hidden = $('[data-title]').hidden = on;
+  $('[data-text-done]').hidden = $('[data-title-done]').hidden = !on;
+  plain.textContent = on ? plain.dataset.undo : book;
+  // Send the booking, the order or the gift from here.
+  say.textContent = on ? 'Booked. This is a demo, so nothing was sent.' : `Cancelled. ${note}`;
+  write();
+  fit();
 }
-const flip = () => (on ? end() : ride());
-
 knob.addEventListener('pointerdown', (e) => {
   if (e.button) return;
   from = { x: e.clientX, at: on ? room() : 0 };
@@ -124,12 +137,22 @@ const drop = (e) => {
   from = null;
   delete track.dataset.drag;
   if (!moved) return;
-  if (!on && at > 0.85 && e.type === 'pointerup') ride();
-  else if (on && at < 0.15 && e.type === 'pointerup') end();
+  if (!on && at > 0.85 && e.type === 'pointerup') set(true);
+  else if (on && at < 0.15 && e.type === 'pointerup') set(false);
   else put(on ? room() : 0);
 };
 knob.addEventListener('pointerup', drop);
 knob.addEventListener('pointercancel', drop);
-knob.addEventListener('click', () => { if (!moved) flip(); moved = false; });
-plain.addEventListener('click', flip);
-addEventListener('resize', () => { if (on) put(room()); });
+knob.addEventListener('click', () => { if (!moved) set(!on); moved = false; });
+plain.addEventListener('click', () => set(!on));
+picks.addEventListener('change', write);
+
+// The headline fills the space the controls leave.
+function fit() {
+  const used = ['.go-mid', '.go-track', '.go-foot'].reduce((n, s) => n + $(s).offsetHeight, 140), wide = $('.go-top').clientWidth;
+  $$('.go-title').forEach((t) => fitHeadline(t, { lines: 4, room: () => ({ width: wide, height: Math.max(innerWidth < 800 ? 260 : 160, Math.min(innerHeight, 860) - used) }) }));
+}
+let last = 0;
+new ResizeObserver(() => { if (root.clientWidth !== last) { last = root.clientWidth; fit(); if (on) put(room()); } }).observe(root);
+document.fonts.load('800 100px "Funnel Display"').then(fit);
+write();

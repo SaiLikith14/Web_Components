@@ -10,37 +10,17 @@ The card takes up most of the screen: up to 1240px wide and about 72% of the hei
 
 A near-black page with one bright yellow card, the yellow of the backdrop in the photo. The giant word is a deeper yellow. The photo lies on top of it with `mix-blend-mode: multiply`, so its yellow lets the word through and the black headphones cover it. Use Anybody at full width and weight 900 for the word, and Rethink Sans for the rest. No shine, glow or gradient.
 
-## Exact values
-
-Match these values. They were measured from the finished component.
-
-**Colours**
-
-- `#0f0d08` bg (page background, fills)
-- `#f8f5ea` ink (text, hover)
-- `#b6b1a3` soft (text)
-- `#ffd302` card (fills)
-- `#ed9f00` word (text)
-- `#130f06` dark (text, shadow, focus ring)
-- `#ffd302` focus (focus ring)
-
-**Type and sizes**
-
-- Largest words ("Hum One, headphones for thinking") at 1440px wide: Rethink Sans, 42.1px, weight 700, line height 1, letter spacing -0.045em. At 390px wide: 28px.
-- Body text: Rethink Sans, 14px, weight 400, line height 1.45, letter spacing 0, in `#b6b1a3`.
-- Main button "Add to bag": 60px tall, corners 12px, side padding 32px, 19px at weight 700, `#f8f5ea` on `#130f06`. Full width on phones.
-
 ## Interaction
 
-The card follows the pointer with a short lag, up to 7 degrees on each axis, and returns to flat when the pointer leaves. The word, the photo and the controls move by different amounts, which gives the depth. The view switch wipes from one photo to the other. The button counts what is in the bag.
+The card follows the pointer with a short lag, up to 7 degrees on each axis, and returns to flat when the pointer leaves. The word, the photo and the controls move by different amounts, which gives the depth. The view switch wipes from one photo to the other. After the first press the button gives way to a small counter with minus and plus, and a link to check out with the total. Taking the last pair out brings the button back.
 
 ## Accessibility and fallbacks
 
-The views are native radio buttons. The button says what it adds, and the count is a status region. The giant word is decoration, so it is hidden from screen readers, and the heading carries the name. Touch can tilt the card by dragging sideways, and the page still scrolls. Reduced motion keeps the card flat. With scripting off, the card is complete and still.
+The views are native radio buttons. The counter buttons have names, the count is a status region, and focus moves with the control that replaces another. The giant word is decoration, so it is hidden from screen readers, and the heading carries the name. Touch can tilt the card by dragging sideways, and the page still scrolls. Reduced motion keeps the card flat. With scripting off, the card is complete and still, with a link to check out.
 
 ## Content
 
-Heading: "Hum One, headphones for thinking." A sample price, two views named "Standing" and "Lying down", and three sample facts: battery hours, weight and charging port. Credit the photographer.
+Heading: "Hum One, headphones for thinking." It is plain text and wraps by itself. A sample price, typed once, two views named "Standing" and "Lying down", and three sample facts: battery hours, weight and charging port. For your own product, use a photo with a plain bright backdrop, give `--tc-card` that colour, and keep the giant word to three or four letters. Credit the photographer.
 
 ## Dependencies
 
@@ -57,3 +37,4 @@ Use the project's own component structure, fonts, spacing and colour tokens wher
 - The tilt never goes over 7 degrees.
 - The card returns to flat when the pointer leaves.
 - The headphones are not cut off on a phone.
+- Anything added can be taken out again.

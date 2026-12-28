@@ -5,11 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Swing Tags pricing section for Spoke &amp; Chain</title>
 <meta name="description" content="Bike repair services hang as kraft swing tags on a pegboard rail; turn a tag over for turnaround time and booking.">
+<link rel="preconnect" href="https://images.unsplash.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-/* Hallmark · pricing · custom · component scope · signature: three kraft swing tags hang on strings from a pegboard rail at different drops, sway when you reach for them and turn over to show turnaround and the booking deposit */
+/* Hallmark · pricing · custom · component scope · signature: three kraft swing tags hang on strings from a pegboard rail at different drops, each with its price and a booking button, sway when you reach for them and turn over to show when the work is ready */
 /* Hallmark · pre-emit critique: P4 H4 E5 S5 R4 V5 · weakest: R, three tags side by side could slide back into a three-card row; uneven string drops, per-tag tilt and the red stamp on one tag keep them reading as objects on a wall */
 :root {
   --sw-wall: oklch(42% 0.1 252);
@@ -42,7 +43,7 @@ body {
 }
 
 .sw {
-  padding: 64px 16px 80px;
+  padding: 40px 16px 64px;
   font-family: var(--sw-font);
   font-size: 1rem;
   line-height: 1.5;
@@ -58,7 +59,9 @@ body {
 
 .sw-wrap { max-width: 1200px; margin-inline: auto; }
 
-.sw-head { display: grid; gap: 12px; max-width: 620px; margin-bottom: 40px; }
+.sw-head { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: center; gap: 24px 48px; margin-bottom: 40px; }
+.sw-words { display: grid; gap: 12px; }
+.sw-photo { display: block; width: 100%; height: 100%; min-height: 200px; max-height: 260px; object-fit: cover; border-radius: 4px; background: var(--sw-board-edge); }
 .sw-title {
   font-weight: 800;
   font-size: clamp(2.25rem, 3.4vw + 1rem, 3.5rem);
@@ -69,6 +72,8 @@ body {
 }
 .sw-intro { font-size: 1.125rem; color: var(--sw-wall-muted); max-width: 50ch; }
 .sw-sample { font-size: 0.875rem; color: var(--sw-wall-muted); }
+.sw-sample a { text-underline-offset: 3px; }
+.sw-sample a:hover { color: var(--sw-wall-ink); }
 
 /* The rack: a strip of pegboard with one peg per tag */
 .sw-rack {
@@ -156,8 +161,8 @@ body {
   position: relative;
   display: grid;
   align-content: start;
-  gap: 16px;
-  padding: 56px 24px 24px;
+  gap: 12px;
+  padding: 52px 24px 16px;
   border-radius: 28px 28px 6px 6px;
   color: var(--sw-ink);
   background:
@@ -180,9 +185,9 @@ body {
   box-shadow: 0 0 0 4px var(--sw-kraft-deep);
 }
 
-.sw-name { font-weight: 700; font-size: 1.375rem; line-height: 1.2; }
+.sw-name { font-weight: 700; font-size: 1.375rem; line-height: 1.2; overflow-wrap: break-word; }
 .sw-price { font-variant-numeric: tabular-nums; font-weight: 800; font-size: 3.5rem; line-height: 1; letter-spacing: -0.02em; }
-.sw-list { display: grid; gap: 8px; padding-top: 16px; border-top: 2px dashed var(--sw-kraft-deep); }
+.sw .sw-list { display: grid; gap: 4px; padding-top: 12px; border-top: 2px dashed var(--sw-kraft-deep); }
 .sw-list li { padding-left: 20px; position: relative; }
 .sw-list li::before {
   content: "";
@@ -207,8 +212,8 @@ body {
   border-radius: 50%;
   color: var(--sw-stamp);
   font-weight: 700;
-  font-size: 0.75rem;
-  line-height: 1.15;
+  font-size: 0.8125rem;
+  line-height: 1.1;
   text-align: center;
   transform: rotate(-12deg);
 }
@@ -218,27 +223,23 @@ body {
 .sw-pay { color: var(--sw-ink-soft); }
 .sw-pay strong { color: var(--sw-ink); font-weight: 700; }
 
-.sw-btn,
-.sw-flip {
-  display: inline-flex;
+.sw-btn {
+  display: flex;
   align-items: center;
   justify-content: center;
-  justify-self: start;
   min-height: 48px;
+  margin-top: 4px;
   padding: 0 20px;
-  border: 2px solid var(--sw-ink);
   border-radius: 6px;
+  background: var(--sw-ink);
+  color: var(--sw-kraft);
   font: 700 1rem/1 var(--sw-font);
   text-decoration: none;
   white-space: nowrap;
-  cursor: pointer;
   transition: transform 120ms ease;
 }
-.sw-btn { background: var(--sw-ink); color: var(--sw-kraft); }
-.sw-btn:hover { background: var(--sw-ink-soft); border-color: var(--sw-ink-soft); }
-.sw-flip { background: transparent; color: var(--sw-ink); }
-.sw-flip:hover { background: var(--sw-kraft-deep); }
-.sw-btn:active, .sw-flip:active { transform: translateY(1px); }
+.sw-btn:hover { background: var(--sw-ink-soft); }
+.sw-btn:active { transform: translateY(1px); }
 
 .sw-turn {
   justify-self: start;
@@ -254,16 +255,14 @@ body {
   white-space: nowrap;
 }
 .sw-turn:hover { text-decoration-thickness: 2px; }
-.sw-flip:disabled, .sw-turn:disabled { opacity: 0.5; cursor: not-allowed; }
 
-/* Turning controls need the script */
-.sw-flip, .sw-turn { display: none; }
-.sw[data-js] .sw-flip { display: inline-flex; }
+/* Turning needs the script */
+.sw-turn { display: none; }
 .sw[data-js] .sw-turn { display: inline-block; }
 
 /* Without the script the back of each tag reads underneath the front */
 .sw:not([data-js]) .sw-back { border-radius: 6px; padding-top: 24px; margin-top: -4px; }
-.sw:not([data-js]) .sw-back::before { display: none; }
+.sw:not([data-js]) .sw-back::before, .sw:not([data-js]) .sw-back .sw-btn, .sw:not([data-js]) .sw-back-name { display: none; }
 
 /* With the script the faces stack and the tag turns over */
 .sw[data-js] .sw-card {
@@ -282,6 +281,8 @@ body {
 }
 
 @media (max-width: 839px) {
+  .sw-head { grid-template-columns: minmax(0, 1fr); }
+  .sw-photo { height: auto; aspect-ratio: 5 / 2; min-height: 0; }
   .sw-rack { grid-template-columns: minmax(0, 1fr); gap: 48px; padding-top: 0; }
   .sw-rack::before { display: none; }
   .sw-item { padding-top: calc(32px + var(--sw-drop, 32px)); }
@@ -308,8 +309,8 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .sw-item:hover .sw-swing, .sw-item:focus-within .sw-swing { animation: none; }
-  .sw-swing, .sw-btn, .sw-flip { transition: none; }
-  .sw-btn:active, .sw-flip:active { transform: none; }
+  .sw-swing, .sw-btn { transition: none; }
+  .sw-btn:active { transform: none; }
   .sw[data-js] .sw-card, .sw[data-js] .is-flipped .sw-card { transform: none; transition: none; }
   .sw[data-js] .sw-back { transform: none; opacity: 0; }
   .sw[data-js] .sw-face { transition: opacity 160ms linear; }
@@ -323,13 +324,17 @@ body {
   <section class="sw" aria-labelledby="sw-title">
     <div class="sw-wrap">
       <div class="sw-head">
-        <h2 class="sw-title" id="sw-title">Pick a tag, we fix the bike</h2>
-        <p class="sw-intro">Three services, priced before anyone picks up a spanner. Turn a tag over for the turnaround and booking.</p>
-        <p class="sw-sample">Sample prices in US dollars. Parts are extra and quoted first.</p>
+        <div class="sw-words">
+          <h2 class="sw-title" id="sw-title">Pick a tag, we fix the bike</h2>
+          <p class="sw-intro">Three services, priced before anyone picks up a spanner.</p>
+          <p class="sw-sample">Sample prices in US dollars. Parts are extra and quoted first. Photo by <a href="https://unsplash.com/@tonchik?utm_source=component_library&amp;utm_medium=referral">Anton Savinov</a> on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a>.</p>
+        </div>
+        <img class="sw-photo" src="https://images.unsplash.com/photo-1671543565338-8b22a87b8359?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Blue-handled bike tools in tidy rows on a white pegboard">
       </div>
 
-      <ul class="sw-rack">
-        <li class="sw-item" data-sw="quick">
+      <!-- Type each price once, in any currency. data-deposit: how much of it is paid when booking, in percent. -->
+      <ul class="sw-rack" data-deposit="20">
+        <li class="sw-item">
           <span class="sw-peg" aria-hidden="true"></span>
           <div class="sw-swing">
             <div class="sw-card">
@@ -339,22 +344,22 @@ body {
                 <ul class="sw-list">
                   <li>Tyres pumped and checked</li>
                   <li>Brakes adjusted</li>
-                  <li>Gears indexed</li>
+                  <li>Gears tuned</li>
                 </ul>
-                <button class="sw-flip" type="button" aria-controls="sw-back-quick" aria-expanded="false">Turn over<span class="sw-sr"> the Quick check tag</span></button>
+                <a class="sw-btn" href="#book-quick">Book this service</a>
+                <button class="sw-turn" type="button" data-sw-flip aria-controls="sw-back-quick" aria-expanded="false">When is it ready?<span class="sw-sr"> Quick check</span></button>
               </div>
               <div class="sw-face sw-back" id="sw-back-quick">
                 <p class="sw-back-name">Quick check</p>
-                <p class="sw-turnaround" data-sw-time>Same day if in by 10am</p>
-                <p class="sw-pay" data-sw-pay>Pay <strong>$7</strong> to book and <strong>$28</strong> at pick-up.</p>
+                <p class="sw-turnaround">Same day if in by 10 am</p>
+                <p class="sw-pay">Pay <strong data-sw-deposit>$7</strong> to book and <strong data-sw-rest>$28</strong> at pick-up.</p>
                 <a class="sw-btn" href="#book-quick">Book this service</a>
-                <button class="sw-turn" type="button">Turn the tag back</button>
+                <button class="sw-turn" type="button" data-sw-back>Turn the tag back</button>
               </div>
             </div>
           </div>
         </li>
-
-        <li class="sw-item" data-sw="full">
+        <li class="sw-item">
           <span class="sw-peg" aria-hidden="true"></span>
           <div class="sw-swing">
             <div class="sw-card">
@@ -364,23 +369,23 @@ body {
                 <p class="sw-price" data-sw-price>$95</p>
                 <ul class="sw-list">
                   <li>All of the quick check</li>
-                  <li>Drivetrain cleaned and oiled</li>
-                  <li>Wheels trued</li>
+                  <li>Chain cleaned and oiled</li>
+                  <li>Wheels made straight</li>
                 </ul>
-                <button class="sw-flip" type="button" aria-controls="sw-back-full" aria-expanded="false">Turn over<span class="sw-sr"> the Full service tag</span></button>
+                <a class="sw-btn" href="#book-full">Book this service</a>
+                <button class="sw-turn" type="button" data-sw-flip aria-controls="sw-back-full" aria-expanded="false">When is it ready?<span class="sw-sr"> Full service</span></button>
               </div>
               <div class="sw-face sw-back" id="sw-back-full">
                 <p class="sw-back-name">Full service</p>
-                <p class="sw-turnaround" data-sw-time>Ready in 2 working days</p>
-                <p class="sw-pay" data-sw-pay>Pay <strong>$19</strong> to book and <strong>$76</strong> at pick-up.</p>
+                <p class="sw-turnaround">Ready in 2 working days</p>
+                <p class="sw-pay">Pay <strong data-sw-deposit>$19</strong> to book and <strong data-sw-rest>$76</strong> at pick-up.</p>
                 <a class="sw-btn" href="#book-full">Book this service</a>
-                <button class="sw-turn" type="button">Turn the tag back</button>
+                <button class="sw-turn" type="button" data-sw-back>Turn the tag back</button>
               </div>
             </div>
           </div>
         </li>
-
-        <li class="sw-item" data-sw="overhaul">
+        <li class="sw-item">
           <span class="sw-peg" aria-hidden="true"></span>
           <div class="sw-swing">
             <div class="sw-card">
@@ -389,17 +394,18 @@ body {
                 <p class="sw-price" data-sw-price>$210</p>
                 <ul class="sw-list">
                   <li>All of the full service</li>
-                  <li>Stripped and regreased</li>
-                  <li>Cables and bearings renewed</li>
+                  <li>Taken apart and greased</li>
+                  <li>New cables and bearings</li>
                 </ul>
-                <button class="sw-flip" type="button" aria-controls="sw-back-overhaul" aria-expanded="false">Turn over<span class="sw-sr"> the Overhaul tag</span></button>
+                <a class="sw-btn" href="#book-overhaul">Book this service</a>
+                <button class="sw-turn" type="button" data-sw-flip aria-controls="sw-back-overhaul" aria-expanded="false">When is it ready?<span class="sw-sr"> Overhaul</span></button>
               </div>
               <div class="sw-face sw-back" id="sw-back-overhaul">
                 <p class="sw-back-name">Overhaul</p>
-                <p class="sw-turnaround" data-sw-time>Ready in 5 working days</p>
-                <p class="sw-pay" data-sw-pay>Pay <strong>$42</strong> to book and <strong>$168</strong> at pick-up.</p>
+                <p class="sw-turnaround">Ready in 5 working days</p>
+                <p class="sw-pay">Pay <strong data-sw-deposit>$42</strong> to book and <strong data-sw-rest>$168</strong> at pick-up.</p>
                 <a class="sw-btn" href="#book-overhaul">Book this service</a>
-                <button class="sw-turn" type="button">Turn the tag back</button>
+                <button class="sw-turn" type="button" data-sw-back>Turn the tag back</button>
               </div>
             </div>
           </div>
@@ -416,24 +422,10 @@ body {
   if (!root) return;
   root.setAttribute('data-js', '');
 
-  // Pricing data and arithmetic. Every derived figure is computed from these sample numbers.
-  const DEPOSIT_RATE = 0.2;
-  const SERVICES = {
-    quick: { name: 'Quick check', price: 35, time: 'Same day if in by 10am' },
-    full: { name: 'Full service', price: 95, time: 'Ready in 2 working days' },
-    overhaul: { name: 'Overhaul', price: 210, time: 'Ready in 5 working days' },
-  };
-  const money = (n) => new Intl.NumberFormat('en-US', {
-    style: 'currency', currency: 'USD',
-    minimumFractionDigits: Number.isInteger(n) ? 0 : 2,
-    maximumFractionDigits: 2,
-  }).format(n);
-  // Deposit rounds to whole dollars; the balance is whatever is left, so the two always add up.
-  const split = (price) => {
-    const deposit = Math.round(price * DEPOSIT_RATE);
-    return { deposit, balance: price - deposit };
-  };
-  // End of pricing arithmetic
+  // Names, prices and the currency sign are read from the tags, so there is nothing to change down here.
+  const share = Number(root.querySelector('.sw-rack').dataset.deposit) / 100;
+  const [, before, after] = root.querySelector('[data-sw-price]').textContent.trim().match(/^([^\d]*)[\d.,]+(.*)$/);
+  const money = (n) => before + n.toLocaleString('en-US', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 }) + after;
 
   const live = root.querySelector('[data-sw-live]');
   let timer = 0;
@@ -442,28 +434,19 @@ body {
     timer = window.setTimeout(() => { live.textContent = text; }, 300);
   };
 
-  const items = [...root.querySelectorAll('.sw-item')];
-  const state = items.map((item) => {
-    const key = item.getAttribute('data-sw');
-    const s = SERVICES[key];
-    const parts = split(s.price);
-    item.querySelector('[data-sw-price]').textContent = money(s.price);
-    item.querySelector('[data-sw-time]').textContent = s.time;
-    const pay = item.querySelector('[data-sw-pay]');
-    pay.textContent = '';
-    const a = document.createElement('strong');
-    a.textContent = money(parts.deposit);
-    const b = document.createElement('strong');
-    b.textContent = money(parts.balance);
-    pay.append('Pay ', a, ' to book and ', b, ' at pick-up.');
-
-    const front = item.querySelector('.sw-front');
-    const back = item.querySelector('.sw-back');
-    const flip = item.querySelector('.sw-flip');
-    const turn = item.querySelector('.sw-turn');
-    const book = item.querySelector('.sw-btn');
+  const state = [...root.querySelectorAll('.sw-item')].map((item) => {
+    const find = (s) => item.querySelector(s);
+    const price = Number(find('[data-sw-price]').textContent.replace(/[^\d.]/g, ''));
+    // The deposit rounds to whole money; the rest is whatever is left, so the two always add up.
+    const deposit = Math.round(price * share);
+    find('[data-sw-deposit]').textContent = money(deposit);
+    find('[data-sw-rest]').textContent = money(Math.round((price - deposit) * 100) / 100);
+    const name = find('.sw-name').textContent.trim();
+    find('.sw-back-name').textContent = name;
+    find('[data-sw-flip] .sw-sr').textContent = ' ' + name;
+    const back = find('.sw-back');
     back.inert = true;
-    return { item, key, s, parts, front, back, flip, turn, book };
+    return { item, name, front: find('.sw-front'), back, flip: find('[data-sw-flip]'), turn: find('[data-sw-back]') };
   });
 
   const setFlipped = (t, on, focus) => {
@@ -472,7 +455,7 @@ body {
     t.front.inert = on;
     t.back.inert = !on;
     if (!focus) return;
-    if (on) t.book.focus({ preventScroll: true });
+    if (on) t.turn.focus({ preventScroll: true });
     else t.flip.focus({ preventScroll: true });
   };
 
@@ -480,11 +463,10 @@ body {
     t.flip.addEventListener('click', () => {
       state.forEach((o) => { if (o !== t && o.item.classList.contains('is-flipped')) setFlipped(o, false, false); });
       setFlipped(t, true, true);
-      announce(t.s.name + ', ' + money(t.s.price) + '. ' + t.s.time + '. Pay ' + money(t.parts.deposit) + ' to book and ' + money(t.parts.balance) + ' at pick-up.');
+      announce(t.name + '. ' + t.back.querySelector('.sw-turnaround').textContent + '. ' + t.back.querySelector('.sw-pay').textContent);
     });
     t.turn.addEventListener('click', () => {
       setFlipped(t, false, true);
-      announce(t.s.name + ' turned back.');
     });
     t.back.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') { e.preventDefault(); setFlipped(t, false, true); }

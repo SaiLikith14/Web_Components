@@ -4,30 +4,11 @@ Build a hero for Snap and Daughters, a fictional maker of dark chocolate. A whol
 
 ## Composition
 
-The bar lies at the right and runs out of the picture at the corner. The headline stands at the left in two lines of fat letters, the sentence and the button under it. At the bottom right a small counter says how many pieces are left and what that means.
+The bar lies at the right and runs out of the picture at the corner. The headline stands on the plain left half in two to four lines of fat letters, the sentence and the button under it. At the bottom right a small counter says how many pieces are left and what that means.
 
 ## Art direction
 
 Hot pink light on a pink table, nearly black chocolate with soft window reflections, and cocoa dust. The ink is the brown of the chocolate, the button is cream. Sour Gummy for the headline, Red Rose for the rest.
-
-## Exact values
-
-Match these values. They were measured from the finished component.
-
-**Colours**
-
-- `#ff88a7` bg (page background, fills, text)
-- `#33150e` ink (text, fills, hover)
-- `#ffbbc0` light (fills)
-- `#e75084` deep (fills)
-- `#fef4e3` cream (fills, text, hover)
-- `#33150e` focus (focus ring)
-
-**Type and sizes**
-
-- Largest words ("Share it.") at 1440px wide: Sour Gummy, 172.8px, weight 800, line height 0.86, letter spacing -0.035em. At 390px wide: 89.7px.
-- Body text: Red Rose, 20px, weight 500, line height 1.35, letter spacing 0, in `#33150e`.
-- Main button "Hide one in my drawer, $9": 60px tall, corners 16px, side padding 32px, 18px at weight 700, `#33150e` on `#fef4e3`.
 
 ## Interaction
 
@@ -39,7 +20,7 @@ The headline is a real h1 on the plain table. The counter is announced. The butt
 
 ## Content
 
-Headline: "Share it. Or don’t." Sentence: "Seventy percent cocoa, twenty four pieces, no judgement." Button: "Hide one in my drawer, $9". Counter lines from "24 left. Generous." to "None left. We saw that." Say that the price is a sample.
+Headline: "Share it. Or don’t." Sentence: "Seventy percent cocoa, twenty four pieces, no judgement." Button: "Order a bar, $9". Counter lines from "24 left. Generous." to "None left. We saw that." Say that the price is a sample. To use your own words, type them in the h1 as plain text: they are split into lines and fitted.
 
 ## Dependencies
 
@@ -51,6 +32,7 @@ Use the project's own component structure, fonts, spacing and colour tokens wher
 
 ## Acceptance checks
 
+- Any headline typed in the h1 stays on the pink table, clear of the chocolate.
 - Any piece can be broken off, not only the next one.
 - Crumbs fall and stay on the table.
 - Shadows of pieces and bar fall on the pink table.

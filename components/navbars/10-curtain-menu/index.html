@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Curtain Menu navbar for Northbound</title>
-<meta name="description" content="A minimal bar with a large Menu button that drops a full-screen cobalt curtain of five giant links, each revealing its index and a one-line description.">
+<meta name="description" content="A minimal bar with two key links and a large Menu button that drops a full-screen cobalt curtain of giant links, each with a one-line note.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
 <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&display=swap" rel="stylesheet">
 <noscript><style>.cm .cm-toggle { display: none; }</style></noscript>
 <style>
-/* Hallmark · navbar · custom · component scope · nav: wordmark and one oversized Menu button at every width, dropping a full-screen curtain menu · footer: none · signature: a cobalt curtain falls over the page and five ultra-wide links rise into it, each underscored in warm yellow with its index and a one-line note */
-/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V5 · weakest: E, every link sits behind one click at every width; the Menu button is the largest thing in the bar, opens on click, Enter or Space, and the curtain shows all five links at once */
+/* Hallmark · navbar · custom · component scope · nav: wordmark, two key links from 900px and one oversized Menu button that drops a full-screen curtain menu · footer: none · signature: a cobalt curtain falls over the page and five ultra-wide links rise into it, each underscored in warm yellow with a one-line note */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V5 · weakest: E, most links sit behind one click; the two that matter stand beside the button, which is the largest thing in the bar, and the curtain shows every link at once */
 :root {
   --cm-paper: oklch(97.2% 0.006 95);
   --cm-ink: oklch(27% 0.12 263);
@@ -102,6 +102,23 @@ body {
 }
 .cm-mark svg { width: 16px; height: 20px; flex: none; fill: currentColor; }
 
+/* The key links: copies of the menu links marked data-bar */
+.cm-side { display: flex; align-items: center; gap: 24px; }
+.cm-key { display: none; }
+.cm-key a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  font-size: 1.125rem;
+  font-weight: 700;
+  font-stretch: 115%;
+  white-space: nowrap;
+}
+.cm-key a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.3em; }
+.cm-key a[aria-current="page"] { background: var(--cm-yellow); }
+.cm[data-dark] .cm-key { visibility: hidden; }
+
 .cm-toggle {
   display: inline-flex;
   align-items: center;
@@ -190,9 +207,6 @@ body {
 .cm-links a:focus-visible .cm-word::after,
 .cm-links a[aria-current="page"] .cm-word::after { transform: scaleX(1); }
 .cm-aside {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
   min-width: 0;
   color: var(--cm-soft-on-cobalt);
   font-size: 1rem;
@@ -200,7 +214,6 @@ body {
   font-stretch: 100%;
   transition: opacity 240ms ease-out, transform 320ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-.cm-idx { color: var(--cm-yellow); font-weight: 700; font-variant-numeric: tabular-nums; }
 
 .cm-foot {
   display: flex;
@@ -263,6 +276,10 @@ body {
   .cm-toggle { min-height: 60px; padding: 0 24px 0 32px; font-size: 1.375rem; }
 }
 
+@media (min-width: 900px) {
+  .cm-key { display: flex; gap: 8px; }
+}
+
 /* Wide screens with a pointer: the note sits beside the link and appears on hover or focus */
 @media (min-width: 1200px) {
   .cm-bar, .cm-stage { padding-inline: 48px; }
@@ -271,7 +288,7 @@ body {
     align-items: center;
     column-gap: 40px;
   }
-  .cm-aside { flex-direction: column; gap: 4px; font-size: 1.125rem; }
+  .cm-aside { font-size: 1.125rem; }
 }
 @media (min-width: 1200px) and (hover: hover) {
   .cm[data-js] .cm-aside { opacity: 0; transform: translateX(-12px); }
@@ -324,22 +341,25 @@ body {
       <svg viewBox="0 0 16 20" aria-hidden="true" focusable="false"><path d="M8 0 16 20 8 15 0 20Z"/></svg>
       <span>Northbound</span>
     </a>
-    <button class="cm-toggle" type="button" aria-expanded="false" aria-controls="cm-curtain">
-      <span class="cm-toggle-label">Menu</span>
-      <span class="cm-bars" aria-hidden="true"><span></span><span></span></span>
-    </button>
+    <div class="cm-side">
+      <button class="cm-toggle" type="button" aria-expanded="false" aria-controls="cm-curtain">
+        <span class="cm-toggle-label">Menu</span>
+        <span class="cm-bars" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
   </div>
 
   <div class="cm-curtain" id="cm-curtain">
     <div class="cm-stage">
       <nav aria-label="Main">
-        <ol class="cm-links">
-          <li><a href="#work" aria-current="page" style="--cm-i: 0"><span class="cm-mask"><span class="cm-word">Work</span></span><span class="cm-aside"><span class="cm-idx">01</span><span>Selected identities and launches</span></span></a></li>
-          <li><a href="#services" style="--cm-i: 1"><span class="cm-mask"><span class="cm-word">Services</span></span><span class="cm-aside"><span class="cm-idx">02</span><span>Strategy, naming, identity, motion</span></span></a></li>
-          <li><a href="#studio" style="--cm-i: 2"><span class="cm-mask"><span class="cm-word">Studio</span></span><span class="cm-aside"><span class="cm-idx">03</span><span>A small team in an old boathouse</span></span></a></li>
-          <li><a href="#journal" style="--cm-i: 3"><span class="cm-mask"><span class="cm-word">Journal</span></span><span class="cm-aside"><span class="cm-idx">04</span><span>Notes on making brands travel</span></span></a></li>
-          <li><a href="#contact" style="--cm-i: 4"><span class="cm-mask"><span class="cm-word">Contact</span></span><span class="cm-aside"><span class="cm-idx">05</span><span>Tell us where you are headed</span></span></a></li>
-        </ol>
+        <!-- A link with data-bar also stands in the bar beside Menu on laptops. Two is a good number. -->
+        <ul class="cm-links">
+          <li><a href="#work" data-bar aria-current="page"><span class="cm-mask"><span class="cm-word">Work</span></span><span class="cm-aside">Selected identities and launches</span></a></li>
+          <li><a href="#services"><span class="cm-mask"><span class="cm-word">Services</span></span><span class="cm-aside">Strategy, naming, identity, motion</span></a></li>
+          <li><a href="#studio"><span class="cm-mask"><span class="cm-word">Studio</span></span><span class="cm-aside">A small team in an old boathouse</span></a></li>
+          <li><a href="#journal"><span class="cm-mask"><span class="cm-word">Journal</span></span><span class="cm-aside">Notes on making brands travel</span></a></li>
+          <li><a href="#contact" data-bar><span class="cm-mask"><span class="cm-word">Contact</span></span><span class="cm-aside">Tell us where you are headed</span></a></li>
+        </ul>
       </nav>
       <div class="cm-foot">
         <p><a href="mailto:hello@northbound.example">hello@northbound.example</a></p>
@@ -380,6 +400,19 @@ body {
 
   root.setAttribute('data-js', '');
   curtain.inert = true;
+
+  // The links are written once, in the menu. Those marked data-bar are copied into the bar.
+  const key = document.createElement('nav');
+  key.className = 'cm-key';
+  key.setAttribute('aria-label', 'Key pages');
+  root.querySelectorAll('.cm-links a').forEach((link, i) => {
+    link.style.setProperty('--cm-i', i);
+    if (!link.hasAttribute('data-bar')) return;
+    const copy = link.cloneNode(false);
+    copy.textContent = link.querySelector('.cm-word').textContent;
+    key.append(copy);
+  });
+  toggle.before(key);
 
   const isOpen = () => root.hasAttribute('data-open');
   const open = () => {

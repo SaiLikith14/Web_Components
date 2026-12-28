@@ -4,32 +4,15 @@ Build a wall of photos for Elsewhere Prints, a fictional print shop. Fourteen la
 
 ## Composition
 
-The headline is a sentence with the filter inside it: "Take me to", followed by five large words to choose from. The wall has four columns on wide screens, three on small laptops and two on phones, with gaps of 16px. Each photo has a caption line with the name of the place on the left. The credit for the photographer stands in the same line.
+The headline is a sentence with the filter inside it: "Take me to", followed by five large words to choose from. The wall has four columns on wide screens, three on small laptops and two on phones, with gaps of 16px. Each photo is a link to its own page, and has a caption line with its name on the left. The credit for the photographer stands in the same line.
 
 ## Art direction
 
 A pale blue-grey field with ink blue text. The chosen word is solid ink, and the others are a lighter ink that still reads well. Set everything in Epilogue, 500 for the headline with tight spacing. Photos have square corners and no borders. The photos bring all the other colour.
 
-## Exact values
-
-Match these values. They were measured from the finished component.
-
-**Colours**
-
-- `#e1e9ef` bg (page background, fills)
-- `#081e33` ink (text, hover, focus ring)
-- `#536676` soft (text)
-- `#acb9c3` wait (fills)
-- `#081e33` focus (focus ring)
-
-**Type and sizes**
-
-- Largest words ("Take me to") at 1440px wide: Epilogue, 51.7px, weight 500, line height 1.02, letter spacing -0.06em. At 390px wide: 37.4px.
-- Body text: Epilogue, 15px, weight 400, line height 1.4, letter spacing 0, in `#081e33`.
-
 ## Interaction
 
-The wall is laid out with CSS columns. When the filter changes, note where every photo is, hide the ones that do not match, and move the rest from their old place to the new one with `transform` in just under half a second. Photos that come back fade in and grow slightly. The number of photos is announced.
+The wall is laid out with CSS columns. When the filter changes, note where every photo is, hide the ones that do not match, and move the rest from their old place to the new one with `transform` in just under half a second. Photos that come back fade in and grow slightly. Pointing at a photo underlines its name. The number of photos is announced.
 
 ## Accessibility and fallbacks
 
@@ -37,7 +20,7 @@ The filter is a radio group, so the arrow keys work, and the words are its label
 
 ## Content
 
-Headline: "Take me to the sea, desert, forest or city." Fourteen photos in four groups with short, general captions, never a made-up location. Link every photographer beside their own photo.
+Headline: "Take me to the sea, desert, forest or city." The words are plain labels in the HTML, and each has to match the `data-kind` of its photos. Fourteen photos in four groups with short, general captions, never a made-up location, and one link each. Photos of any shape work: write the shape in `--r`. The wall also suits kitchens, weddings or finished jobs. Link every photographer beside their own photo.
 
 ## Dependencies
 
@@ -52,5 +35,6 @@ Use the project's own component structure, fonts, spacing and colour tokens wher
 - No gaps are left in the columns after filtering.
 - Fast changes never leave a photo in the wrong place.
 - Captions stay with their photos during the move.
+- Every photo opens its own page.
 - The filter fits in the headline at 320px.
 - Every photographer is credited.

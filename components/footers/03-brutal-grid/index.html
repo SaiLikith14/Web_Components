@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KILN footer: Brutal Grid</title>
-<meta name="description" content="A brutalist footer for a risograph shop: thick-ruled link cells that invert on hover, a live shop clock and a giant back-to-top cell.">
+<meta name="description" content="A brutalist footer of thick-ruled cells that turn solid ink under the pointer, with a live shop clock and one giant invitation to visit.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
@@ -78,11 +78,11 @@ body {
 .bg__brand::after {
   content: "";
   position: absolute;
-  inset: 0 0 0 50%;
+  inset: 0 0 0 max(50%, 100% - 340px);
   background-image: radial-gradient(circle, var(--bg-ink) 1.6px, transparent 2px);
   background-size: 10px 10px;
-  -webkit-mask-image: linear-gradient(90deg, transparent, var(--bg-ink) 75%);
-  mask-image: linear-gradient(90deg, transparent, var(--bg-ink) 75%);
+  -webkit-mask-image: linear-gradient(135deg, transparent 45%, var(--bg-ink) 90%);
+  mask-image: linear-gradient(135deg, transparent 45%, var(--bg-ink) 90%);
   pointer-events: none;
 }
 .bg__mark {
@@ -92,7 +92,7 @@ body {
   font-size: clamp(3.5rem, 26cqi, 15rem);
   font-weight: 900;
   font-stretch: 125%;
-  line-height: 0.8;
+  line-height: 0.88;
   overflow-wrap: break-word;
   min-width: 0;
 }
@@ -103,20 +103,21 @@ body {
   font-size: 1rem;
   font-weight: 500;
   line-height: 1.4;
-  max-width: 24ch;
+  max-width: 22ch;
 }
 
-.bg__nav {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: subgrid;
-  gap: 4px;
-}
+/* Any number of links: the last row stretches, so no cell is left empty */
+.bg__nav { grid-column: 1 / -1; display: grid; }
 .bg__nav ul {
-  display: contents;
+  --bg-row: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
   list-style: none;
 }
-.bg__nav li { display: flex; min-width: 0; }
+.bg__nav li { display: flex; flex: 1 1 calc((100% - (var(--bg-row) - 1) * 4px) / var(--bg-row) - 1px); min-width: 0; }
 .bg__link {
   flex: 1;
   min-height: 128px;
@@ -127,7 +128,7 @@ body {
   font-size: clamp(1.125rem, 13cqi, 1.875rem);
   font-weight: 800;
   line-height: 1;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 .bg__note {
   font-size: 0.875rem;
@@ -150,6 +151,8 @@ body {
 /* Inversion is instant, like swapping the drum on the press */
 .bg__link:hover,
 .bg__link:focus-visible,
+.bg__visit:hover,
+.bg__visit:focus-visible,
 .bg__top:hover,
 .bg__top:focus-visible {
   background: var(--bg-ink);
@@ -158,12 +161,14 @@ body {
 .bg__link:hover .bg__glyph,
 .bg__link:focus-visible .bg__glyph { transform: translate(4px, -4px); }
 .bg__link:focus-visible,
+.bg__visit:focus-visible,
 .bg__top:focus-visible {
   outline: 4px solid var(--bg-paper);
   outline-offset: -12px;
 }
 .bg__link:active,
-.bg__top:active { transform: translateY(2px); }
+.bg__visit:active,
+.bg__top:active { background: var(--bg-ink-soft); color: var(--bg-paper); }
 
 .bg__address {
   grid-column: 1 / -1;
@@ -171,6 +176,10 @@ body {
   font-style: normal;
 }
 .bg__address p { margin: 0; font-size: 1rem; line-height: 1.4; }
+.bg__address a { display: inline-flex; align-items: center; min-height: 44px; margin-right: 24px; color: var(--bg-ink); font-weight: 700; text-decoration-thickness: 2px; text-underline-offset: 4px; overflow-wrap: anywhere; }
+.bg__address a:hover { background: var(--bg-ink); color: var(--bg-paper); }
+.bg__address a:active { background: var(--bg-ink-soft); color: var(--bg-paper); }
+.bg__address a:focus-visible { outline: 3px solid var(--bg-ink); outline-offset: 2px; }
 .bg__small {
   font-size: 0.875rem;
   font-weight: 500;
@@ -190,65 +199,74 @@ body {
   min-width: 0;
 }
 
-.bg__top {
+/* The one big invitation */
+.bg__visit {
   grid-column: 1 / -1;
-  min-height: 160px;
+  min-height: 144px;
   text-decoration: none;
   outline: none;
   flex-direction: column-reverse;
   align-items: flex-start;
 }
-.bg__top .bg__glyph {
+.bg__visit .bg__glyph {
   align-self: flex-end;
   width: 40px;
   height: 40px;
 }
-.bg__top-text {
-  font-size: clamp(2rem, 11cqi, 7.5rem);
+.bg__visit-text {
+  font-size: clamp(2rem, 11cqi, 7rem);
   font-weight: 900;
-  line-height: 0.85;
-  white-space: nowrap;
+  line-height: 0.95;
+  overflow-wrap: break-word;
   min-width: 0;
 }
+.bg__visit:hover .bg__glyph,
+.bg__visit:focus-visible .bg__glyph { transform: translate(8px, -8px); }
+
+.bg__top { grid-column: 1 / -1; min-height: 64px; flex-direction: row; align-items: center; text-decoration: none; outline: none; font-size: 1rem; font-weight: 700; }
 .bg__top:hover .bg__glyph,
-.bg__top:focus-visible .bg__glyph { transform: translateY(-8px); }
+.bg__top:focus-visible .bg__glyph { transform: translateY(-4px); }
 
 @media (max-width: 359px) {
   .bg__grid { grid-template-columns: minmax(0, 1fr); }
+  .bg__nav ul { --bg-row: 1; }
 }
 
 @media (min-width: 640px) {
   .bg { padding: 0 24px 24px; }
   .bg__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .bg__cell { padding: 20px; }
-  .bg__address { grid-column: span 1; }
+  .bg__nav ul { --bg-row: 3; }
   .bg__clock { grid-column: span 2; }
-  .bg__top { flex-direction: row; align-items: flex-end; }
-  .bg__top .bg__glyph { align-self: auto; width: 64px; height: 64px; }
-  .bg__top-text { font-size: clamp(2rem, 9cqi, 7.5rem); font-stretch: 125%; }
+  .bg__top { grid-column: span 1; flex-direction: column-reverse; align-items: flex-start; }
+  .bg__top .bg__glyph { align-self: flex-end; }
+  .bg__visit { flex-direction: row; align-items: flex-end; }
+  .bg__visit .bg__glyph { align-self: auto; width: 64px; height: 64px; }
+  .bg__visit-text { font-size: clamp(2rem, 7.6cqi, 7rem); font-stretch: 125%; }
 }
 
 @media (min-width: 1200px) {
   .bg { padding: 0 32px 32px; }
   .bg__grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .bg__cell { padding: 24px; }
-  .bg__brand { grid-column: 1 / 4; grid-row: 1 / 3; min-height: 0; }
-  .bg__nav { grid-column: 4 / 7; grid-row: 1 / 3; grid-template-rows: subgrid; }
-  .bg__address { grid-column: 1 / 3; grid-row: 3; }
-  .bg__clock { grid-column: 3 / 7; grid-row: 3; }
-  .bg__link { min-height: 168px; }
-  .bg__top { grid-column: 1 / -1; min-height: 216px; }
-  .bg__top .bg__glyph { width: 88px; height: 88px; }
+  .bg__brand { grid-column: 1 / 4; min-height: 0; }
+  .bg__nav { grid-column: 4 / 7; }
+  .bg__address { grid-column: 1 / 4; }
+  .bg__clock { grid-column: 4 / 6; }
+  .bg__top { grid-column: 6 / 7; }
+  .bg__link { min-height: 144px; }
+  .bg__visit { min-height: 168px; }
+  .bg__visit .bg__glyph { width: 88px; height: 88px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .bg__glyph { transition: none; }
   .bg__link:hover .bg__glyph,
   .bg__link:focus-visible .bg__glyph,
+  .bg__visit:hover .bg__glyph,
+  .bg__visit:focus-visible .bg__glyph,
   .bg__top:hover .bg__glyph,
   .bg__top:focus-visible .bg__glyph { transform: none; }
-  .bg__link:active,
-  .bg__top:active { transform: none; }
 }
 </style>
 </head>
@@ -280,9 +298,9 @@ body {
           <span class="bg__top-row"><span class="bg__note">Set up two-colour files</span><svg class="bg__glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10" fill="none" stroke="currentColor" stroke-width="3"/></svg></span>
           <span class="bg__label">Files guide</span>
         </a></li>
-        <li><a class="bg__cell bg__link" href="#visit">
-          <span class="bg__top-row"><span class="bg__note">Counter and studio</span><svg class="bg__glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10" fill="none" stroke="currentColor" stroke-width="3"/></svg></span>
-          <span class="bg__label">Visit</span>
+        <li><a class="bg__cell bg__link" href="#workshops">
+          <span class="bg__top-row"><span class="bg__note">Learn to print in a day</span><svg class="bg__glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10" fill="none" stroke="currentColor" stroke-width="3"/></svg></span>
+          <span class="bg__label">Workshops</span>
         </a></li>
         <li><a class="bg__cell bg__link" href="#instagram">
           <span class="bg__top-row"><span class="bg__note">Prints off the drum</span><svg class="bg__glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10" fill="none" stroke="currentColor" stroke-width="3"/></svg></span>
@@ -296,18 +314,26 @@ body {
     </nav>
 
     <address class="bg__cell bg__address">
-      <p>Unit 4, 22 Mill Lane<br>Leeds LS9 8AB</p>
+      <p>Unit 4, 22 Mill Lane, Leeds LS9 8AB<br>
+        <a href="mailto:counter@kiln.example">counter@kiln.example</a>
+        <a href="tel:+441135550171">+44 113 555 0171</a></p>
       <p class="bg__small">&copy; 2026 KILN Print Co.</p>
     </address>
 
     <div class="bg__cell bg__clock">
       <p class="bg__small">Shop time, Leeds</p>
-      <time class="bg__time" data-bg-clock>UK time</time>
+      <!-- data-zone is the time zone of the shop, for example Europe/Paris -->
+      <time class="bg__time" data-zone="Europe/London" data-bg-clock>UK time</time>
     </div>
 
     <a class="bg__cell bg__top" href="#top" data-bg-top>
-      <span class="bg__top-text">Back to top</span>
+      <span>Back to top</span>
       <svg class="bg__glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V4M5 11l7-7 7 7" fill="none" stroke="currentColor" stroke-width="3"/></svg>
+    </a>
+
+    <a class="bg__cell bg__visit" href="#visit">
+      <span class="bg__visit-text">Visit the shop</span>
+      <svg class="bg__glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10" fill="none" stroke="currentColor" stroke-width="3"/></svg>
     </a>
   </div>
 </footer>
@@ -316,12 +342,31 @@ body {
 (function () {
   var root = document.querySelector('.bg');
   if (!root) return;
+  root.setAttribute('data-js', '');
+
+  // A long name shrinks until its longest word fits its cell.
+  var big = [root.querySelector('.bg__mark'), root.querySelector('.bg__visit-text')];
+  function fit() {
+    big.forEach(function (el) {
+      el.style.fontSize = '';
+      el.style.width = 'min-content';
+      el.style.overflowWrap = 'normal';
+      var need = el.getBoundingClientRect().width;
+      el.style.width = el.style.overflowWrap = '';
+      var box = el.parentNode, cs = getComputedStyle(box);
+      var room = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      if (need > room) el.style.fontSize = parseFloat(getComputedStyle(el).fontSize) * room / need * 0.98 + 'px';
+    });
+  }
+  fit();
+  if (document.fonts) document.fonts.ready.then(fit);
+  window.addEventListener('resize', fit);
 
   var clock = root.querySelector('[data-bg-clock]');
   var fmt = null;
   try {
     fmt = new Intl.DateTimeFormat('en-GB', {
-      timeZone: 'Europe/London',
+      timeZone: clock.getAttribute('data-zone'),
       hour: '2-digit',
       minute: '2-digit',
       second: '2-digit',

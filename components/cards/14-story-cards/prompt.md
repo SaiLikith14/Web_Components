@@ -4,35 +4,11 @@ Build a recipe for Crumb, a fictional home baking guide, in the form of a phone 
 
 ## Composition
 
-Three parts in a row on wide screens: the headline and play button on the left, the tall story card in the middle, and the list of steps on the right. The card is 9:16 and about 80% of the height of the screen. It has five progress bars at the top and one short instruction at the bottom. On phones the order is headline, card and list, and the card takes the full width.
+Three parts in a row on wide screens: the headline, one solid link to the full recipe and a quieter play button on the left, the tall story card in the middle, and the list of steps on the right. The card is 9:16 and about 80% of the height of the screen. It has five progress bars at the top and one short instruction at the bottom. On phones the order is headline, card and list, and the card takes the full width but only half of the height, so the first step can be read below it.
 
 ## Art direction
 
 A pale mint field with very dark green text, so the warm browns of the bread stand out. Set everything in Rubik, 800 for the headline with tight spacing. The card has 24px corners. White text on the photo sits on a dark fade at its lower edge. No phone frame, avatar or fake interface.
-
-## Exact values
-
-Match these values. They were measured from the finished component.
-
-**Colours**
-
-- `#b3e5ce` bg (page background, fills)
-- `#002117` ink (text, fills, hover)
-- `#204c3e` soft (text, hover)
-- `#86b7a3` line (lines)
-- `#fdfcf7` white (text, fills, focus ring)
-- `#fdfdf8 at 42%` rail (fills)
-- `#30271f` wait (fills)
-- `#090602 at 90%` shade (fills)
-- `#090502 at 55%` top (fills)
-- `#000000 at 0%` clear (fills)
-- `#002117` focus (focus ring)
-
-**Type and sizes**
-
-- Largest words ("A loaf in five steps") at 1440px wide: Rubik, 82.2px, weight 800, line height 0.92, letter spacing -0.055em. At 390px wide: 44px.
-- Body text: Rubik, 19px, weight 400, line height 1.4, letter spacing 0, in `#204c3e`.
-- Main button "Play the recipe": 56px tall, corners 28px, side padding 28px, 18px at weight 500, `#fdfcf7` on `#002117`.
 
 ## Interaction
 
@@ -44,7 +20,7 @@ Nothing plays until the visitor asks. The tap zones are real buttons with names,
 
 ## Content
 
-Headline: "A loaf in five steps." Five steps with a name, an honest time and one sentence: mix, shape, score, bake and cut. Quantities and temperatures must work in a real kitchen. Credit the photographers.
+Headline: "A loaf in five steps." It is plain text and wraps by itself. Five steps with a name, an honest time and one sentence: mix, shape, score, bake and cut. The sentences are typed once, in the list, and the card reads them from there. Quantities and temperatures must work in a real kitchen. Any upright photo works, one for each step in the same order, for repairs, exercises or a first visit too. Credit the photographers.
 
 ## Dependencies
 

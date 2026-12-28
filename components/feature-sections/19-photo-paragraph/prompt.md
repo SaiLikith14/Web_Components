@@ -4,27 +4,11 @@ Build a feature section for Fell House, a fictional country inn. The features of
 
 ## Composition
 
-One column that fills the section. A small headline is at the top left, the paragraph fills the middle at a very large size, and a line at the bottom has the link on the left and the credits on the right. The photos are about two and a half times as wide as the text is high. On phones the paragraph is smaller and taller, in the same order.
+One column that fills the section. A small headline is at the top left, the paragraph fills the middle at a very large size, and a line at the bottom has one solid button on the left and the credits on the right. The photos are about two and a half times as wide as the text is high. On phones the paragraph is smaller and taller, in the same order.
 
 ## Art direction
 
-White paper and one deep pine ink. Ibarra Real Nova, a Spanish book face, at 400 for the paragraph and 500 for the headline. Photos in the text have rounded ends, like a pill. No captions, icons, rules or boxes on the page.
-
-## Exact values
-
-Match these values. They were measured from the finished component.
-
-**Colours**
-
-- `#f8fbf9` bg (page background, fills, text)
-- `#0d3325` ink (text, fills, hover)
-- `#05100b` shade (fills)
-- `#0d3325` focus (focus ring)
-
-**Type and sizes**
-
-- Largest words ("You wake up and open the doors before you open y") at 1440px wide: Ibarra Real Nova, 64.3px, weight 400, line height 1.16, letter spacing -0.035em. At 390px wide: 35.1px.
-- Body text: Ibarra Real Nova, 64.3px, weight 400, line height 1.16, letter spacing -0.035em, in `#0d3325`.
+White paper and one deep pine ink. Ibarra Real Nova, a Spanish book face, at 400 for the paragraph and 500 for the headline. Photos in the text have rounded ends, like a pill, and each carries a small white disc with a plus at its right end, so it is clear that it opens. The button is solid pine with rounded ends, the shape of the photos. No captions, rules or boxes on the page.
 
 ## Interaction
 
@@ -36,7 +20,7 @@ Each photo is a button named after what it shows, and the paragraph still makes 
 
 ## Content
 
-Headline: "What a night here is like." One paragraph of about fifty words with four photos: the doors, the lake, breakfast, dinner. Each photo has one more sentence in the full view. The inn is fictional.
+Headline: "What a night here is like." One paragraph of about fifty words with four photos: the doors, the lake, breakfast, dinner. Each photo has one more sentence in the full view. Button: "See which nights are free". The inn is fictional. To make it yours, type over the paragraph in the HTML and move the photo buttons to the nouns they belong to: each holds one img and its longer sentence in data-more. Use as many photos as you like. A restaurant, a venue, a trip or a wedding photographer can tell a day this way.
 
 ## Dependencies
 
@@ -53,3 +37,5 @@ Use the project's own component structure, fonts, spacing and colour tokens wher
 - Focus returns to the same photo after closing.
 - The paragraph reads well without the photos.
 - Words in the full view are readable on every photo.
+- Every photo shows its plus on touch screens too, not only on hover.
+- The booking button is the only solid shape on the page.

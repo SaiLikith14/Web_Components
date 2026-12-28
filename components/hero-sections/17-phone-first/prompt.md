@@ -1,10 +1,10 @@
 # Phone First
 
-Build a hero for Tend, a fictional app for small daily habits. The app itself stands in the middle of the screen at the size of a phone, and it works. The headline is split around it: two words on the left, two on the right.
+Build a hero for Tend, a fictional app for small daily habits. The app itself stands in the screen at the size of a phone, and it works. The headline is whole and stands beside it.
 
 ## Composition
 
-A photograph of a steaming mug by a window fills the screen. Over it, three columns under a slim top row. The app is a white sheet 380px wide in the middle, running off the bottom of the screen. "Small habits," stands to the left of it and "kept daily." to the right, both very large and both on the same line. The sentence sits at the bottom left, and the two download buttons at the bottom right. On phones the headline is one block, followed by the sentence and buttons, and the app takes the full width below.
+A photograph of a steaming mug by a window fills the screen. Over it, three columns under a slim top row. The left one is the widest and holds the words at its foot: a very large headline, the sentence, and the two download buttons side by side. The app is a white sheet 380px wide next to it, running off the bottom of the screen. A narrow column on the right is left empty, so the mug can be seen. On phones the words come first and the app takes the full width below.
 
 ## Art direction
 
@@ -28,8 +28,8 @@ Match these values. They were measured from the finished component.
 
 **Type and sizes**
 
-- Largest words ("Small habits,") at 1440px wide: Lexend, 89.6px, weight 500, line height 0.98, letter spacing -0.06em. At 390px wide: 58.5px.
-- Body text: Lexend, 19px, weight 400, line height 1.4, letter spacing 0, in `#fbfaf6`.
+- Largest words ("Small habits, kept daily.") at 1440px wide: Lexend, 87px, weight 500, line height 0.98, letter spacing -0.06em. At 390px wide: 58.5px.
+- Body text: Lexend, 20px, weight 400, line height 1.4, letter spacing 0, in `#fbfaf6`.
 - Main button "Get it for iPhone": 56px tall, corners 28px, side padding 28px, 17px at weight 600, `#1a1e17` on `#fbfaf6`. Full width on phones.
 
 ## Interaction
@@ -38,11 +38,11 @@ Tapping a habit ticks it: the row fills with green from the left with `clip-path
 
 ## Accessibility and fallbacks
 
-Habits are native checkboxes with labels that fill the row. The week is a list with spoken values. The count is a status region. The split headline is one `h1` in the right order. The add form works with Enter. Reduced motion fills rows at once. With scripting off, the app shows its sample day.
+Habits are native checkboxes with labels that fill the row. The week is a list with spoken values. The count is a status region. The add form works with Enter. Reduced motion fills rows at once. With scripting off, the app shows its sample day.
 
 ## Content
 
-Headline: "Small habits, kept daily." Sentence: "Tick it off in one tap. No streak shaming, no sad owl." Buttons: "Get it for iPhone" and "Get it for Android". Four believable habits and a sample week.
+Headline: "Small habits, kept daily." Sentence: "Tick it off in one tap. No streak shaming, no sad owl." Buttons: "Get it for iPhone" and "Get it for Android". Four believable habits and a sample week. To use your own words, type over the heading and the four rows, and set the six past days with `data-share`, from 0 to 1. The rows can be anything that gets ticked off: lessons, chores, doses, orders. Swap the photo for any quiet photo with its subject on the right.
 
 ## Dependencies
 

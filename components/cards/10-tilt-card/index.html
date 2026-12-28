@@ -38,7 +38,7 @@ body { background: var(--tc-bg); color: var(--tc-ink); font-family: var(--tc-fon
 
 .tc { display: grid; align-content: center; gap: 28px; padding: 32px max(32px, calc((100% - 1240px) / 2)); }
 .tc-stage { perspective: 1400px; touch-action: pan-y; }
-.tc-card { position: relative; container-type: inline-size; isolation: isolate; height: clamp(440px, 72svh, 720px); border-radius: 24px; background: var(--tc-card); color: var(--tc-dark); overflow: hidden; }
+.tc-card { position: relative; container-type: inline-size; isolation: isolate; height: clamp(440px, 72svh, 720px); border-radius: 24px; background: var(--tc-card); color: var(--tc-dark); overflow: clip; }
 .tc-word { position: absolute; inset: 0; display: grid; place-items: center; color: var(--tc-word); font: 900 26.5cqw/0.8 var(--tc-big); font-stretch: 150%; letter-spacing: -0.06em; user-select: none; }
 /* The edges of the photo fade into the card, which has the same yellow. */
 .tc-view { position: absolute; top: 0; bottom: 0; left: 50%; aspect-ratio: 3 / 2; transform: translateX(-50%); filter: brightness(1.45); mix-blend-mode: multiply; mask: linear-gradient(90deg, transparent 15%, var(--tc-dark) 28%, var(--tc-dark) 72%, transparent 84%), linear-gradient(transparent, var(--tc-dark) 8%, var(--tc-dark) 90%, transparent); mask-composite: intersect; }
@@ -61,23 +61,40 @@ body { background: var(--tc-bg); color: var(--tc-ink); font-family: var(--tc-fon
 .tc-go:active { transform: scale(0.98); }
 .tc-go:focus-visible { outline-color: var(--tc-dark); }
 
+.tc-buy, .tc-bag { display: flex; align-items: center; gap: 12px; }
+a.tc-go { display: grid; place-items: center; text-decoration: none; }
+.tc-bag > button { display: grid; place-items: center; width: 60px; height: 60px; padding: 0; border: 2px solid var(--tc-dark); border-radius: 12px; background: transparent; color: inherit; cursor: pointer; }
+.tc-bag > button:hover { background: var(--tc-dark); color: var(--tc-card); }
+.tc-bag > button:focus-visible { outline-color: var(--tc-dark); }
+.tc-bag svg { width: 24px; height: 24px; }
+.tc-count { min-width: 1.6em; font-size: 1.5rem; font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; }
+.tc:not([data-js]) :is(button, .tc-views) { display: none; }
+
 .tc-under { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 40px; }
 .tc-facts { display: flex; flex-wrap: wrap; gap: 4px 32px; list-style: none; font-weight: 500; }
-.tc-say { font-weight: 700; }
 .tc-credit { color: var(--tc-soft); font-size: 0.875rem; }
 .tc-credit a { color: inherit; text-underline-offset: 3px; }
 .tc-credit a:hover { color: var(--tc-ink); }
 
 @media (max-width: 767px) {
   .tc { gap: 20px; padding: 16px 12px 24px; }
-  .tc-card { height: auto; height: 560px; border-radius: 16px; }
+  .tc-card { height: 560px; border-radius: 16px; }
   .tc-view { top: 112px; bottom: 128px; }
   .tc-word { inset: 112px 0 128px; }
   .tc-top { inset: 20px 20px auto; }
   .tc-title { max-width: 7em; }
-  .tc-foot { inset: auto 20px 20px; flex-direction: column; align-items: stretch; }
-
+  .tc-foot { inset: auto 20px 20px; flex-direction: column; align-items: stretch; gap: 8px; }
+  .tc-go { flex: 1; padding-inline: 12px; font-size: 1.125rem; }
+  .tc-bag { flex: 1; gap: 4px; min-width: 0; }
+  .tc-bag > button { width: 52px; }
   .tc-under { padding-inline: 8px; }
+}
+@media (max-width: 379px) {
+  .tc-card { height: 610px; }
+  .tc-view { bottom: 184px; }
+  .tc-word { inset-block-end: 184px; }
+  .tc-bag { flex-wrap: wrap; justify-content: center; }
+  .tc-bag .tc-go { flex: 1 0 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
   .tc-go:active { transform: none; }
@@ -101,13 +118,12 @@ body { background: var(--tc-bg); color: var(--tc-ink); font-family: var(--tc-fon
             <label class="tc-pick"><input type="radio" name="tc-view" value="0" checked><span>Standing</span></label>
             <label class="tc-pick"><input type="radio" name="tc-view" value="1"><span>Lying down</span></label>
           </div>
-          <button class="tc-go" type="button" data-add>Add to bag</button>
+          <div class="tc-buy"><button class="tc-go" type="button" data-add>Add to bag</button><div class="tc-bag" data-bag><button type="button" aria-label="One pair less" data-by="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/></svg></button><span class="tc-count" role="status" data-count></span><button type="button" aria-label="One pair more" data-by="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button><a class="tc-go" href="#checkout" data-pay>Check out</a></div></div>
         </div>
       </article>
     </div>
     <div class="tc-under">
       <ul class="tc-facts"><li>30 hours on one charge</li><li>240 grams</li><li>USB-C</li></ul>
-      <p class="tc-say" role="status" data-say></p>
       <p class="tc-credit">Sample product. Photos on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a> by <a href="https://unsplash.com/@cdx2?utm_source=component_library&amp;utm_medium=referral">C D-X</a>.</p>
     </div>
   </section>
@@ -121,10 +137,10 @@ body { background: var(--tc-bg); color: var(--tc-ink); font-family: var(--tc-fon
   const stage = $('[data-stage]'), card = $('[data-card]'), layers = $$('[data-depth]'), views = $$('[data-view]');
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const MOST = 7; // Degrees
-  let x = 0, y = 0, toX = 0, toY = 0, frame = 0, then = 0, bag = 0;
+  let x = 0, y = 0, toX = 0, toY = 0, frame = 0, then = 0;
 
   function step(now) {
-    const pull = 1 - Math.exp(-Math.min(64, now - then) / 120); // The same speed at any frame rate
+    const pull = 1 - Math.exp(-Math.max(0, Math.min(64, now - then)) / 120); // The same speed at any frame rate
     then = now;
     x += (toX - x) * pull;
     y += (toY - y) * pull;
@@ -152,10 +168,19 @@ body { background: var(--tc-bg); color: var(--tc-ink); font-family: var(--tc-fon
     next.animate([{ clipPath: cut[0] }, { clipPath: cut[1] }], time);
     last.animate([{ clipPath: cut[2] }, { clipPath: cut[3] }], time).onfinish = () => { if (r.checked) last.removeAttribute('data-on'); };
   }));
-  $('[data-add]').addEventListener('click', () => {
-    bag += 1;
-    $('[data-say]').textContent = `${bag} ${bag === 1 ? 'pair' : 'pairs'} in your bag, $${bag * 189}`;
-  });
+  const add = $('[data-add]'), bag = $('[data-bag]'), price = $('.tc-price').textContent, one = Number(price.replace(/[^\d.]/g, ''));
+  let pairs = 0;
+  function put(n, by) {
+    pairs = Math.max(0, n);
+    bag.hidden = !pairs;
+    add.hidden = pairs > 0;
+    $('[data-count]').textContent = pairs;
+    $('[data-pay]').textContent = `Check out, ${price.replace(/[\d.,]+/, (pairs * one).toLocaleString('en-US'))}`;
+    if (by && !pairs) add.focus(); else if (by && pairs === 1 && document.activeElement === document.body) $('[data-by="1"]').focus();
+  }
+  add.addEventListener('click', () => put(1, 1));
+  $$('[data-by]').forEach((b) => b.addEventListener('click', () => put(pairs + Number(b.dataset.by), 1)));
+  put(0);
 
   // Photos that drop on a shaky connection get two more tries.
   const again = (img) => {

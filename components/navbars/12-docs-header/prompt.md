@@ -8,6 +8,7 @@ Build the header for the documentation of Lattice, a UI library. It is a two-tie
 - 960px and up, row 1 (at least 64px): the lattice logo (a link) and the product switcher, the version chip, the search field (`flex: 0 1 360px`), `<nav aria-label="Main">` pushed right, and an icon-only theme button. The tools wrapper uses `display: contents` here so everything sits in one flex row.
 - Row 2: `<nav aria-label="Breadcrumb">` with Lattice, v3.2, Components, Button (current), separated by small chevrons; the older-version note and a search status follow.
 - Under 960px: logo, product switcher and a Menu button. Menu opens a full-height sheet below the bar with the version selector (its list opens inline), search, the links as 52px rows and the theme toggle with its label. The breadcrumb row scrolls sideways.
+- The product menu, the version menu and the breadcrumb row are each marked "optional" in the HTML. Delete the ones you do not need and the rest keeps working.
 
 ## Art direction
 
@@ -15,7 +16,7 @@ Build the header for the documentation of Lattice, a UI library. It is a two-tie
   - Light: page oklch(99.2% 0.002 270), surface oklch(96.4% 0.004 270), text oklch(24% 0.012 270), muted oklch(47% 0.012 270), rule oklch(89% 0.006 270), indigo oklch(49% 0.19 272), soft indigo oklch(94.5% 0.028 272).
   - Dark: page oklch(17% 0.006 270), surface oklch(23% 0.008 270), text oklch(94% 0.005 270), muted oklch(73% 0.01 270), rule oklch(31% 0.01 270), indigo oklch(78% 0.12 275), soft indigo oklch(28% 0.05 275).
 - Atkinson Hyperlegible 400 and 700. Body 16px, product name 18px bold, breadcrumb 15px.
-- Indigo marks the current link, the version crumb, the selected menu item (soft indigo fill plus a check), the pressed theme button and focus rings. No gradients.
+- Indigo marks the current link, the version crumb, the selected menu item (soft indigo fill plus a check), the current link (the same soft fill), the pressed theme button and focus rings. No gradients.
 - Menus are 12px-radius panels with a 1px rule and no shadow. The version chip has a 1px border; the product name does not.
 
 ## Interaction
@@ -36,7 +37,7 @@ Build the header for the documentation of Lattice, a UI library. It is a two-tie
 
 ## Content
 
-Lattice, the products and descriptions, version numbers and labels, link names and the Button breadcrumb are placeholders.
+Lattice, the products and descriptions, version numbers and labels, link names and the Button breadcrumb are placeholders. To make it yours, type over them in the lists: the script reads every name from there, and the first version in the list counts as the latest. Move `aria-current="page"` to the page you are on.
 
 ## Dependencies
 
@@ -54,6 +55,7 @@ Google Fonts: Atkinson Hyperlegible (400, 700). No libraries.
 - [ ] The theme button switches the whole demo and the choice survives a reload.
 - [ ] Choosing v3.1 changes the chip and the crumb and shows the older-version note; "Go to v3.2" clears it.
 - [ ] Product and version menus work with arrow keys, Esc and outside clicks; only one is open.
+- [ ] With the product menu, the version menu and the breadcrumb deleted, search, links, theme and the phone menu still work.
 - [ ] `/` focuses search; submitting says nothing was searched.
 - [ ] Under 960px Menu opens a sheet that traps focus, locks scroll and closes on Esc.
 - [ ] With scripting off every link is reachable.

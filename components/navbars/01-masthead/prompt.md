@@ -7,15 +7,15 @@ Build the top of The Northern Review, a weekly paper, as a real newspaper masthe
 - Container 1240px max, centred; gutters 16px, 24px from 768px, 40px from 1180px.
 - Three bands in `<header class="ms">`:
   1. Dateline, 44px, hairline under: today's date and "Issue 2,417 (sample)" left; Subscribe and Sign in right.
-  2. Mast: the name centred, an italic motto under it.
-  3. Section strip: 4px double rule on top, 1px ink rule under, seven links centred in 48px cells.
+  2. Mast: the name centred, an italic motto under it. On short screens, 860px high or less, the name and the air around it get smaller, so the first story shows on a laptop.
+  3. Section strip: 4px double rule on top, 1px ink rule under, seven links centred in 48px cells. Their padding shrinks with the window, so longer names fit.
 - 768px and up: the strip is a grid `minmax(0, 1fr) auto minmax(0, 1fr)`; links in the middle, the condensed name left and a Subscribe link right (both shown only when condensed). Below 1180px the condensed name reads "TNR", with the full name kept for screen readers.
 - Under 768px: the dateline stacks; the strip holds a Sections button left and, when condensed, the small name right. The button opens a full-width list.
 
 ## Art direction
 
 - `--ms-paper` oklch(94.6% 0.005 250), a cool newsprint grey, not cream; `--ms-paper-deep` oklch(90.5% 0.006 250); `--ms-ink` oklch(18% 0.01 262); `--ms-ink-soft` oklch(39% 0.01 262); `--ms-rule` oklch(80% 0.008 255); `--ms-red` oklch(51% 0.2 27); `--ms-shadow` oklch(18% 0.01 262 / 0.18).
-- Libre Caslon Text 700 for the name (`clamp(1.875rem, 0.9rem + 4.4vw, 5.5rem)`, balanced), italic for the motto, roman 22px for the mobile list. Libre Franklin 500 and 600 for the interface: sections 15px, dateline 13px.
+- Libre Caslon Text 700 for the name (`clamp(1.875rem, 0.9rem + 4.4vw, 5.5rem)`, balanced), italic for the motto, roman 22px for the mobile list. Libre Franklin 500 and 600 for the interface: sections 15px (700 for the current one), dateline 13px.
 - Red appears once: the 3px sliding rule (a 3px left rule on the current item in the mobile list).
 
 ## Interaction
@@ -35,11 +35,11 @@ Build the top of The Northern Review, a weekly paper, as a real newspaper masthe
 
 ## Content
 
-Name, motto, issue number (labelled sample), sections and link targets are placeholders. The date is real, from `Intl.DateTimeFormat('en-GB')`.
+Name, motto, issue number (labelled sample), sections and link targets are placeholders. The date is real, from `Intl.DateTimeFormat('en-GB')`. To make it yours, type over the name, the short name ("TNR") and the sections, add or delete an `<li>`, and move `aria-current="page"`; the red rule finds it.
 
 ## Dependencies
 
-Google Fonts: Libre Caslon Text (400, 400 italic, 700) and Libre Franklin (400, 500, 600). No libraries.
+Google Fonts: Libre Caslon Text (400, 400 italic, 700) and Libre Franklin (400, 500, 600, 700). No libraries.
 
 ## Integrating into an existing codebase
 

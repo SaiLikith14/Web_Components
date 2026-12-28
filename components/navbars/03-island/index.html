@@ -71,7 +71,7 @@ body {
 .il .il-skip:focus { transform: none; }
 .il .il-skip:focus-visible { outline-offset: -6px; }
 
-.il-nav { position: relative; width: min(720px, 100%); margin-inline: auto; }
+.il-nav { position: relative; width: min(840px, 100%); margin-inline: auto; }
 .il-bg { position: absolute; inset: 0; border-radius: 28px; background: var(--il-pill); }
 
 .il-bar {
@@ -121,22 +121,26 @@ body {
 .il-links a:hover,
 .il-trigger:hover,
 .il-trigger[aria-expanded="true"] { color: var(--il-text); background: var(--il-raise); }
-.il-links a[aria-current="page"] { color: var(--il-text); }
+.il-links a[aria-current="page"] { color: var(--il-text); background: var(--il-raise); font-weight: 600; }
 .il-trigger svg { width: 12px; height: 12px; transition: transform 200ms ease; }
 .il-trigger[aria-expanded="true"] svg { transform: rotate(180deg); }
 
 .il-bag,
 .il-menu {
-  display: inline-grid;
-  place-items: center;
-  width: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 44px;
   height: 44px;
-  padding: 0;
+  padding: 0 16px 0 12px;
   border: 0;
   border-radius: 999px;
   background: none;
   color: var(--il-text);
   font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
 }
 .il-bag:hover, .il-menu:hover { background: var(--il-raise); }
@@ -186,7 +190,7 @@ body {
 
 /* Enhanced: the island floats and morphs */
 .il[data-js] { position: sticky; top: 0; height: 80px; padding: 0; pointer-events: none; }
-.il[data-js] .il-nav { position: absolute; top: 12px; left: 0; right: 0; width: min(720px, calc(100% - 24px)); }
+.il[data-js] .il-nav { position: absolute; top: 12px; left: 0; right: 0; width: min(840px, calc(100% - 24px)); }
 .il[data-js] .il-bg {
   border-radius: 0;
   pointer-events: auto;
@@ -224,10 +228,10 @@ body {
 
 @media (max-width: 767px) {
   .il-bar { width: 100%; }
-  .il-links { order: 5; flex-basis: 100%; }
+  .il-bar .il-links { order: 5; flex-basis: 100%; }
   .il-bag { margin-left: auto; }
   .il-panels { grid-template-columns: minmax(0, 1fr); }
-  .il[data-js] .il-menu { display: inline-grid; }
+  .il[data-js] .il-menu { display: inline-flex; }
   .il[data-js] .il-links li:has(.il-trigger) { display: none; }
   .il[data-js] .il-panels .il-links {
     display: grid;
@@ -238,8 +242,11 @@ body {
     transition: opacity 140ms ease, transform 140ms ease, visibility 0s linear 140ms;
   }
   .il[data-js] .il-panels .il-links a { min-height: 52px; padding: 0; font-size: 1.5rem; font-weight: 600; color: var(--il-text); background: none; }
+  .il[data-js] .il-panels .il-links a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
   .il[data-js] .il-panels .il-links a:hover { color: var(--il-focus); }
   .il[data-js] .il-sec { grid-area: auto; }
+  /* A long menu scrolls inside the island. */
+  .il[data-js] .il-panels { max-height: calc(100dvh - 80px); overflow-y: auto; overscroll-behavior: contain; }
   .il[data-js][data-view="menu"] .il-panels .il-links,
   .il[data-js][data-view="menu"] .il-sec {
     visibility: visible;
@@ -248,6 +255,12 @@ body {
     pointer-events: auto;
     transition: opacity 220ms ease 120ms, transform 220ms ease 120ms, visibility 0s;
   }
+}
+
+@media (max-width: 359px) {
+  .il-brand { padding-right: 8px; }
+  .il-bag { padding: 0 12px; }
+  .il-bag span:first-of-type { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -310,12 +323,12 @@ body {
       </ul>
       <a class="il-bag" href="#bag">
         <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 7h12l-1 10H5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M7.5 7V5.5a2.5 2.5 0 0 1 5 0V7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
-        <span class="il-sr">Bag, empty</span>
+        <span>Bag</span><span class="il-sr">, empty</span>
       </a>
       <button class="il-menu" type="button" aria-expanded="false" aria-controls="il-panels">
         <svg class="il-lines" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 7.5h12M4 12.5h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
         <svg class="il-x" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m5.5 5.5 9 9M14.5 5.5l-9 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-        <span class="il-sr">Menu</span>
+        <span>Menu</span>
       </button>
     </div>
 
@@ -418,6 +431,7 @@ body {
     else { root.removeAttribute('data-view'); openedBy = null; }
     triggers.forEach((t) => t.setAttribute('aria-expanded', String(t.dataset.view === next)));
     menuBtn.setAttribute('aria-expanded', String(next === 'menu'));
+    menuBtn.lastElementChild.textContent = next === 'menu' ? 'Close' : 'Menu';
     measure();
   }
   const cancelClose = () => { window.clearTimeout(closeTimer); closeTimer = 0; };

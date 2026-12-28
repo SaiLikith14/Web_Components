@@ -125,26 +125,24 @@ body {
 .ft .ft-call:focus-visible { outline-color: var(--ft-text); }
 
 /* Folder tabs */
+/* The nav ends in a strip of the ledger paper, so the front tab always has a sheet to join, whatever page follows. */
 .ft-nav { min-width: 0; }
+.ft-nav::after { content: ""; position: relative; z-index: 6; display: block; height: 12px; background: var(--ft-manila); }
 .ft-tabs {
   display: flex;
-  padding: 8px 16px 0;
-  overflow-x: auto;
-  overflow-y: hidden;
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: 16px;
-  scrollbar-width: none;
+  flex-wrap: wrap-reverse;
+  padding: 8px 8px 0 16px;
 }
-.ft-tabs::-webkit-scrollbar { display: none; }
-.ft-tabs li { flex: none; position: relative; scroll-snap-align: start; }
-.ft-tabs li + li { margin-left: -12px; }
-.ft-tabs li:nth-child(1) { z-index: 5; }
-.ft-tabs li:nth-child(2) { z-index: 4; }
-.ft-tabs li:nth-child(3) { z-index: 3; }
-.ft-tabs li:nth-child(4) { z-index: 2; }
-.ft-tabs li:nth-child(5) { z-index: 1; }
+.ft-tabs li { flex: none; position: relative; z-index: 1; margin-right: -8px; }
+.ft-tabs li:nth-child(1) { z-index: 6; }
+.ft-tabs li:nth-child(2) { z-index: 5; }
+.ft-tabs li:nth-child(3) { z-index: 4; }
+.ft-tabs li:nth-child(4) { z-index: 3; }
+.ft-tabs li:nth-child(5) { z-index: 2; }
 .ft-tabs li.is-front,
-.ft-tabs li:has([aria-current="page"]) { z-index: 6; }
+.ft-tabs li:has([aria-current="page"]) { z-index: 7; }
+/* Too many tabs for one row: they stand in two, and the chosen one comes to the front row, against the paper. */
+.ft[data-rows] .ft-tabs li.is-front { order: -1; }
 
 .ft-tab {
   --ft-tab: var(--ft-manila-2);
@@ -152,10 +150,10 @@ body {
   display: flex;
   align-items: center;
   min-height: 52px;
-  padding: 4px 32px 8px;
+  padding: 4px clamp(8px, 2.75vw, 28px) 8px;
   border-radius: 8px 8px 0 0;
   color: var(--ft-text);
-  font-size: 1rem;
+  font-size: clamp(0.875rem, 0.7rem + 0.7vw, 1rem);
   font-weight: 500;
   white-space: nowrap;
   transform: translateY(6px);
@@ -192,9 +190,9 @@ body {
   .ft-brand svg { width: 32px; height: 32px; }
   .ft-signin { padding: 0 12px; font-size: 1rem; }
   .ft-call { padding: 0 20px; font-size: 1rem; }
-  .ft-tabs { padding: 12px 24px 0; scroll-padding-inline: 24px; }
+  .ft-tabs { padding: 12px 24px 0; }
   .ft-tab { min-height: 56px; padding: 4px 40px 8px; font-size: 1.0625rem; }
-  .ft-tabs li + li { margin-left: -16px; }
+  .ft-tabs li { margin-right: -16px; }
 }
 @media (min-width: 1024px) {
   .ft-desk { padding: 24px 32px 16px; }
@@ -223,7 +221,7 @@ body {
   flex: 1;
   max-width: 1200px;
   margin-inline: auto;
-  padding: 32px 16px 64px 44px;
+  padding: 20px 16px 64px 44px;
   background-color: var(--ft-manila);
   background-image:
     linear-gradient(to right, transparent 23px, var(--ft-red) 23px 24px, transparent 24px 27px, var(--ft-red) 27px 28px, transparent 28px),
@@ -243,7 +241,7 @@ body {
 .demo-ledger tfoot :is(th, td) { color: var(--ft-ink); font-weight: 600; }
 .demo-late { color: var(--ft-text); font-weight: 600; }
 @media (min-width: 768px) {
-  .demo-page { padding: 32px 48px 96px 80px; background-image:
+  .demo-page { padding: 20px 48px 96px 80px; background-image:
     linear-gradient(to right, transparent 47px, var(--ft-red) 47px 48px, transparent 48px 51px, var(--ft-red) 51px 52px, transparent 52px),
     repeating-linear-gradient(to bottom, transparent 0 31px, var(--ft-line) 31px 32px); }
   .demo-ledger { font-size: 1.0625rem; }
@@ -335,11 +333,24 @@ body {
   if (!root) return;
   const list = root.querySelector('.ft-tabs');
   const tabs = Array.from(root.querySelectorAll('.ft-tab'));
-  const panels = tabs.map((tab) => document.getElementById(tab.getAttribute('href').slice(1)));
-  if (!list || !tabs.length || panels.some((panel) => !panel)) return;
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-
+  if (!list || !tabs.length) return;
   root.setAttribute('data-js', '');
+
+  // The tab you are on comes to the front. If the tabs need two rows, its row is the one that touches the paper.
+  let front = Math.max(0, tabs.findIndex((tab) => tab.getAttribute('aria-current') === 'page'));
+  const lift = () => {
+    root.removeAttribute('data-rows');
+    tabs.forEach((tab, i) => tab.parentElement.classList.toggle('is-front', i === front));
+    root.toggleAttribute('data-rows', tabs[0].parentElement.offsetTop !== tabs[tabs.length - 1].parentElement.offsetTop);
+  };
+  lift();
+  window.addEventListener('resize', lift);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(lift);
+
+  // Links to other pages stay ordinary links. If every tab opens a section of this page (href="#ft-invoices"),
+  // the rest turns them into tabs that swap the sheet.
+  const panels = tabs.map((tab) => { const to = tab.getAttribute('href'); return to[0] === '#' && document.getElementById(to.slice(1)); });
+  if (panels.some((panel) => !panel)) return;
   list.setAttribute('role', 'tablist');
   list.setAttribute('aria-label', 'Ledgerly sections');
   list.querySelectorAll('li').forEach((li) => li.setAttribute('role', 'presentation'));
@@ -355,28 +366,17 @@ body {
     panel.setAttribute('tabindex', '0');
   });
 
-  // Keep the chosen tab fully inside the scroller on narrow screens.
-  const reveal = (tab) => {
-    const box = list.getBoundingClientRect();
-    const r = tab.getBoundingClientRect();
-    const pad = 16;
-    let dx = 0;
-    if (r.left < box.left + pad) dx = r.left - box.left - pad;
-    else if (r.right > box.right - pad) dx = r.right - box.right + pad;
-    if (dx) list.scrollBy({ left: dx, behavior: reduce.matches ? 'auto' : 'smooth' });
-  };
-
   const select = (index, moveFocus) => {
+    front = index;
+    lift();
     tabs.forEach((tab, i) => {
       const on = i === index;
       tab.classList.toggle('is-active', on);
-      tab.parentElement.classList.toggle('is-front', on);
       tab.setAttribute('aria-selected', on ? 'true' : 'false');
       tab.setAttribute('tabindex', on ? '0' : '-1');
       panels[i].hidden = !on;
     });
     if (moveFocus) tabs[index].focus({ preventScroll: true });
-    reveal(tabs[index]);
   };
 
   list.addEventListener('click', (event) => {
@@ -401,7 +401,7 @@ body {
   });
 
   const fromHash = panels.findIndex((panel) => '#' + panel.id === window.location.hash);
-  select(fromHash === -1 ? 0 : fromHash, false);
+  select(fromHash === -1 ? front : fromHash, false);
 })();
 </script>
 </body>

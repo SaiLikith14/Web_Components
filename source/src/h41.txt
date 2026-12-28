@@ -1,20 +1,19 @@
 === meta
 { dir: 'hero-sections/41-wild-side', p: 'sfm', title: 'Wild Side', brand: 'Plain Bar', style: 'A soap film as large as the screen', diff: 'advanced', genre: 'atmospheric',
-  summary: 'The whole screen is one thin film of soap, with real interference colours to blow around and pop.',
-  interaction: 'Move across the film to blow it into swirls, and press to pop it and dip a new one.',
-  live: 'Buy the bar · the bar can always be bought and the film always popped, nothing waits',
-  waive: ['dismissed F4 · Blow on it · the small buttons are outlined on black film and stand far from the bar'],
+  summary: 'A product photo and its button on a screen-wide film of soap, with real colours that swirl under the hand.',
+  interaction: 'Move across the film to blow it into swirls. A press pops it, and a new one is pulled up.',
+  live: 'Buy the bar · the bar can always be bought, so the button never waits',
   fonts: ['Imbue:opsz,wght@10..100,400', 'Wix Madefor Text:wght@500;700'],
   sig: 'colours that come from the thickness of a film, not from a palette',
   crit: 'P5 H5 E5 S5 R5 V5 · weakest: H, the film is loud, so the words keep to the black part where a real film is thinnest',
   doc: {
     what: 'Build a hero for Plain Bar, a fictional maker of plain soap. The screen is one soap film, stretched upright. Gravity pulls it thin at the top, where a real film turns black, and thick at the bottom, where it glows in bands of gold, magenta, blue and green. The headline stands in the black.',
-    comp: 'The upper part is black film. The brand, the sentence and the button share one row at the top, and under it the headline runs over the whole width in one line, as tall as it can be. On phones it takes two lines, with the sentence and the button below. Below, the colours fill the whole width. Two small solid buttons stand at the bottom left. There is no other interface.',
+    comp: 'The upper part is black film. The brand stands at the top left, and under it the headline runs over the whole width in one line, as tall as it can be; longer ones take two. Below, the colours fill the whole width. At the bottom right a black panel lies on the film: a square photo of the product, flush with its edges, and beside it the sentence and the button. On phones the headline takes two or three lines and the panel runs over the full width.',
     art: 'All colour is computed: light that bounces off the front and the back of the film cancels some wavelengths and doubles others. From thin to thick that gives black, silver, straw, magenta, blue, green, and then paler pink and green. The words are a warm white. Imbue, tall and fine, for the headline, and Wix Madefor Text for the rest.',
-    inter: 'Moving over the film blows it: colours curl, fold and stretch like a liquid, and calm down within seconds, keeping their last shape. Pressing the film pops it from that spot in a third of a second, with a bright rim, and a fresh film is pulled up from the bottom. One button blows across the film, the other pops it.',
-    acc: 'The headline is a real h1 on black. Both effects have buttons. Nothing depends on colour. With reduced motion the film is shown still, and a press on a button swaps it for another still film. Without WebGL or scripting a still gradient with the same order of colours takes its place. The drawing stops when the film is calm.',
-    content: 'Headline: "Soap has a wild side." Sentence: "All these colours are only soap, water and light." Button: "Buy the bar, $9". Small buttons: "Blow on it" and "Pop it". Say that the price is a sample.',
-    accept: ['The order of the colours follows the thickness: black, silver, straw, magenta, blue, green.', 'The words always stand on black, however hard the film is blown.', 'A popped film opens from the pressed spot.', 'The film comes to rest and the drawing stops a few seconds after the last touch.', 'The headline, the sentence and the button are visible at 1280 by 800.'] } }
+    inter: 'Moving over the film blows it: colours curl, fold and stretch like a liquid, and calm down within seconds, keeping their last shape. Pressing the film pops it from that spot in a third of a second, with a bright rim, and a fresh film is pulled up from the bottom. The film has no buttons of its own: the only thing to press is the offer.',
+    acc: 'The headline is a real h1 on black. The film is decoration, so nothing is lost without a pointer. Nothing depends on colour. With reduced motion the film is shown still, and a press swaps it for another still film. Without WebGL or scripting a still gradient with the same order of colours takes its place. The drawing stops when the film is calm.',
+    content: 'Headline: "Soap has a wild side." Sentence: "One plain white bar. The colours are only soap, water and light." Button: "Buy the bar, $9". Say that the price is a sample and credit the photographer. To make it yours, type plain text in the h1 and swap the photo: any square picture of a product, a bottle or a record works.',
+    accept: ['The order of the colours follows the thickness: black, silver, straw, magenta, blue, green.', 'The words always stand on black, however hard the film is blown.', 'A popped film opens from the pressed spot.', 'The film comes to rest and the drawing stops a few seconds after the last touch.', 'Any headline typed in the h1 is fitted, and the colours begin under its last word.', 'The headline, the photo, the sentence and the button are visible at 1280 by 800.'] } }
 === css
 :root {
   --sfm-bg: oklch(12% 0.008 300);
@@ -31,46 +30,50 @@
 
 .sfm { position: relative; height: 100svh; min-height: 640px; overflow: clip; background: linear-gradient(var(--sfm-bg) 50%, var(--sfm-silver) 57%, var(--sfm-straw) 63%, var(--sfm-rose) 71%, var(--sfm-blue) 79%, var(--sfm-green) 88%, var(--sfm-straw) 94%, var(--sfm-rose)); font-weight: 500; }
 .sfm[data-live] { background: var(--sfm-bg); }
-.sfm canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; touch-action: pan-y; cursor: crosshair; }
+.sfm canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; touch-action: pan-y; }
 .sfm[data-live] canvas { opacity: 1; }
 .sfm-brand { position: absolute; left: 40px; top: 24px; z-index: 1; font-size: 1.125rem; font-weight: 700; }
 .sfm-title { position: absolute; left: 36px; top: 92px; z-index: 1; font: 400 min(18.9vw, 36svh)/0.86 var(--sfm-big); letter-spacing: -0.045em; pointer-events: none; }
-.sfm-title span { white-space: nowrap; }
-.sfm-say { position: absolute; right: 40px; top: 24px; z-index: 1; display: flex; align-items: center; gap: 28px; }
-.sfm-say p { font-size: 1.25rem; line-height: 1.35; }
-.sfm button { min-height: 48px; padding: 0 20px; border: 2px solid var(--sfm-ink); border-radius: 0; background: var(--sfm-bg); color: var(--sfm-ink); font: 700 1rem/1.2 var(--sfm-font); cursor: pointer; }
-.sfm button:hover { background: var(--sfm-ink); color: var(--sfm-bg); }
+.sfm-offer { position: absolute; right: 40px; bottom: 32px; z-index: 1; display: grid; grid-template-columns: 232px minmax(0, 1fr); width: 600px; background: var(--sfm-bg); }
+.sfm-offer img { width: 100%; height: 100%; min-height: 232px; object-fit: cover; display: block; }
+.sfm-offer div { display: grid; align-content: space-between; justify-items: start; gap: 16px; padding: 20px 24px; }
+.sfm-line { font-size: 1.25rem; line-height: 1.35; }
+.sfm button { min-height: 56px; padding: 0 28px; border: 0; border-radius: 0; background: var(--sfm-ink); color: var(--sfm-bg); font: 700 1.0625rem/1.2 var(--sfm-font); cursor: pointer; }
 .sfm button:active { transform: translateY(1px); }
-.sfm .sfm-go { min-height: 56px; padding: 0 28px; background: var(--sfm-ink); color: var(--sfm-bg); font-size: 1.0625rem; }
-.sfm .sfm-go:hover { background: var(--sfm-focus); border-color: var(--sfm-focus); }
-.sfm-play { position: absolute; left: 40px; bottom: 32px; z-index: 1; display: none; gap: 12px; }
-.sfm[data-live] .sfm-play { display: flex; }
-.sfm-note { position: absolute; right: 40px; bottom: 32px; z-index: 1; padding: 8px 12px; background: var(--sfm-bg); font-size: 0.9375rem; }
+@media (hover: hover) and (pointer: fine) { .sfm button:hover { background: var(--sfm-focus); } }
+.sfm-note { font-size: 0.875rem; line-height: 1.4; }
+.sfm-note a { color: inherit; }
 
 @media (max-width: 767px), (max-width: 1023px) and (orientation: portrait) {
   .sfm { min-height: 720px; }
   .sfm-brand { left: 20px; top: 20px; }
-  .sfm-title { left: 18px; top: 60px; font-size: min(34.5vw, 24svh); line-height: 0.82; }
-  .sfm-title span { display: block; }
-  .sfm-say { left: 20px; right: 20px; top: calc(76px + min(34.5vw, 24svh) * 1.66); max-width: 440px; flex-direction: column; align-items: start; gap: 16px; }
-  .sfm-say p { font-size: 1.125rem; }
-  .sfm-play { left: 20px; bottom: 64px; }
-  .sfm-note { left: 20px; right: auto; bottom: 16px; }
+  .sfm-title { left: 18px; top: 60px; font-size: min(34.5vw, 24svh); line-height: 0.84; }
+  .sfm-offer { left: 20px; right: 20px; bottom: 20px; width: auto; max-width: 520px; grid-template-columns: 34% minmax(0, 1fr); }
+  .sfm-offer img { min-height: 0; }
+  .sfm-offer div { gap: 12px; padding: 16px; }
+  .sfm-line { font-size: 1.0625rem; }
+  .sfm button { min-height: 52px; padding: 0 20px; }
 }
 === html
 <section class="sfm" aria-labelledby="sfm-title">
   <canvas aria-hidden="true"></canvas>
   <p class="sfm-brand">Plain Bar</p>
-  <h1 class="sfm-title" id="sfm-title"><span>Soap has</span> <span>a wild side.</span></h1>
-  <div class="sfm-say">
-    <p>All these colours are only soap, water and light.</p>
-    <button class="sfm-go" type="button" data-primary>Buy the bar, $9</button>
+  <h1 class="sfm-title" id="sfm-title">Soap has a wild side.</h1>
+  <div class="sfm-offer">
+    {{img:h41-soap:0:700:}}
+    <div>
+      <p class="sfm-line">One plain white bar. The colours are only soap, water and light.</p>
+      <button type="button" data-primary>Buy the bar, $9</button>
+      <p class="sfm-note">Sample shop and price. Photo {{by:h41-soap:0}}, {{unsplash}}.</p>
+    </div>
   </div>
-  <div class="sfm-play"><button type="button" data-blow>Blow on it</button><button type="button" data-pop>Pop it</button></div>
-  <p class="sfm-note">A sample shop and price.</p>
 </section>
 === js
-const canvas = $('canvas'), still = matchMedia('(prefers-reduced-motion: reduce)'), slim = matchMedia('(max-width: 767px), (max-width: 1023px) and (orientation: portrait)');
+const canvas = $('canvas'), title = $('h1'), offer = $('.sfm-offer'), still = matchMedia('(prefers-reduced-motion: reduce)'), slim = matchMedia('(max-width: 767px), (max-width: 1023px) and (orientation: portrait)');
+
+{{kit:headline}}
+// The words may take the upper half; the rest belongs to the colours and the offer
+const fitTitle = () => { fitHeadline(title, { lines: slim.matches ? 4 : 2, room: () => ({ width: root.clientWidth - title.offsetLeft * 2, height: Math.min(root.clientHeight * (slim.matches ? 0.46 : 0.52), offer.offsetTop - title.offsetTop - 60) }) }); };
 
 // The colour of a film: for every thickness, add up what each wavelength sends back.
 // Light from the front and the back of the film is half a wave apart, so a film of almost nothing is black.
@@ -144,7 +147,7 @@ function start() {
   function pop(x, y) { if (stage !== 'whole') return; if (still.matches) { fresh(); draw(); return; } hole = [x, y, 0, 1]; stage = 'pop'; wake(); }
   function size() {
     W = canvas.clientWidth; H = canvas.clientHeight; const k = Math.min(devicePixelRatio, 1.75), was = asp; canvas.width = Math.round(W * k); canvas.height = Math.round(H * k); asp = W / H;
-    const box = root.getBoundingClientRect(), low = Math.max($('h1').getBoundingClientRect().bottom, $('.sfm-say').getBoundingClientRect().bottom) - box.top; line = Math.max(0.3, 1 - (low + (slim.matches ? 30 : 66)) / H); // colours begin under the last word
+    fitTitle(); const low = title.offsetTop + title.offsetHeight; line = Math.max(0.3, 1 - (low + (slim.matches ? 30 : 66)) / H); // colours begin under the last word
     if (!film || Math.abs(was / asp - 1) > 0.02) { const h = Math.round(640 / Math.max(1, asp ** 0.5)), s = 150; film = field(Math.round(h * asp), h); speed = field(Math.round(s * asp), s); span = field(speed.w, s); press = field(speed.w, s); fresh(); if (!still.matches) { for (let i = 0; i < 3; i++) blow([0.22, 0.75, 0.5][i], line * [0.5, 0.65, 0.22][i], [2.6, -2.8, 0.9][i], [0.9, -0.5, 1.9][i], 0.016); } else live = 0; }
     draw(); if (live) wake();
   }
@@ -152,9 +155,7 @@ function start() {
   root.addEventListener('pointermove', (e) => { const [x, y] = at(e); if (px && !still.matches && stage !== 'pop') { const dx = (x - px[0]) * asp, dy = y - px[1], d = Math.hypot(dx, dy); if (d > 0.002) { const k = Math.min(16, 1.1 / d); blow(x, y, dx * k * Math.min(1, d * 26), dy * k * Math.min(1, d * 26), 0.0045); wake(); } } px = [x, y]; });
   root.addEventListener('pointerleave', () => { px = null; }); let down = null;
   canvas.addEventListener('pointerdown', (e) => { down = [e.clientX, e.clientY]; }); canvas.addEventListener('pointerup', (e) => { if (down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 8) pop(...at(e)); down = null; });
-  $('[data-blow]').addEventListener('click', () => { if (still.matches) { fresh(); draw(); return; } plan = Array.from({ length: 14 }, (_, i) => [i * 0.045, [0.04 + i * 0.066, line * (0.5 + 0.22 * Math.sin(i * 0.8)), 1.3, 0.7 * Math.cos(i * 0.8), 0.008]]); wake(); });
-  $('[data-pop]').addEventListener('click', () => pop(0.3 + 0.4 * Math.random(), line * 0.6));
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen && (live || stage !== 'whole')) wake(); }).observe(canvas); canvas.addEventListener('webglcontextlost', () => { delete root.dataset.live; });
   document.fonts.ready.then(() => { size(); root.dataset.live = ''; new ResizeObserver(() => { if (canvas.clientWidth !== W || canvas.clientHeight !== H) size(); }).observe(canvas); });
 }
-try { start(); } catch (e) { console.info('Shown without the film:', e.message); }
+try { start(); } catch (e) { document.fonts.ready.then(fitTitle); console.info('Shown without the film:', e.message); }

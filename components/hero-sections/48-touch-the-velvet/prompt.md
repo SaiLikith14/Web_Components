@@ -4,41 +4,23 @@ Build a hero for Plush Row, a fictional small cinema with velvet seats. The whol
 
 ## Composition
 
-The headline fills the middle of the curtain over two lines, centred, woven in satin. The brand hangs at the top centre. At the bottom one row: the sentence at the left, the button in the middle, the smoothing button at the right.
+The headline fills the middle of the curtain over two or three lines, centred, woven in satin. The brand hangs at the top centre. At the bottom one row: the sentence at the left, the button in the middle, one small text button at the right.
 
 ## Art direction
 
 One cloth, deep peacock, falling in slow vertical folds. All other colour is lamp light on pile: copper on one side, sea green on the other, mixed where strokes cross. The satin letters are pale champagne. Gravitas One for the headline, Mukta Malar for the rest.
 
-## Exact values
-
-Match these values. They were measured from the finished component.
-
-**Colours**
-
-- `#00181f` bg (page background, fills, text)
-- `#f6e6c7` ink (text, fills)
-- `#003f46` fold (fills)
-- `#e8894a` copper (hover)
-- `#e8894a` focus (focus ring)
-
-**Type and sizes**
-
-- Largest words ("Plush Row") at 1440px wide: Gravitas One, 20px, weight 400, line height 1.2, letter spacing 0. At 390px wide: 20px.
-- Body text: Mukta Malar, 17px, weight 500, line height 1.35, letter spacing 0, in `#f6e6c7`.
-- Main button "Reserve two seats": 52px tall, corners 26px, side padding 28px, 17px at weight 700, `#00181f` on `#f6e6c7`. Full width on phones.
-
 ## Interaction
 
-The stroke follows the pointer one to one, wide and soft like a palm, and stays. On load an unseen hand draws one long wave under the headline. The smoothing button wipes the curtain from left to right with a broad stroke.
+The stroke follows the pointer one to one, wide and soft like a palm, and stays. On load an unseen hand brushes one broad, soft stroke across the curtain, so the copper shows before anyone touches it. The small button wipes the curtain smooth from left to right; pressed again, it brushes it.
 
 ## Accessibility and fallbacks
 
-The headline is a real h1, drawn a second time in the cloth. The smoothing button and a drawing button work from the keyboard. With reduced motion strokes appear, but nothing moves by itself. Without WebGL or scripting the headline stands in champagne on a dark curtain gradient.
+The headline is a real h1, drawn a second time in the cloth. The small button does both from the keyboard. With reduced motion strokes appear, but nothing moves by itself. Without WebGL or scripting the headline stands in champagne on a dark curtain gradient.
 
 ## Content
 
-Headline: "Go on, touch it." Sentence: "Thirty two velvet seats, one screen, no trailers." Button: "Reserve two seats". Small buttons: "Draw something" and "Smooth it". Say that the cinema is a sample.
+Headline: "Good films, velvet seats." Sentence: "Thirty two seats, one screen, no trailers. Tonight at eight." Button: "Reserve two seats". Small button: "Smooth the velvet", then "Stroke the velvet". Say that the cinema is a sample. To use your own words, type them in the h1 as plain text: they are split into lines, fitted and woven in.
 
 ## Dependencies
 
@@ -52,6 +34,7 @@ Use the project's own component structure, fonts, spacing and colour tokens wher
 
 - A stroke to the left and a stroke to the right leave different colours.
 - Strokes stay until they are smoothed.
+- Any headline typed in the h1 is woven into the cloth and fits the curtain.
 - The headline can be read after any amount of stroking.
 - The cloth is only drawn while it is touched.
 - The headline, the sentence and the button are visible at 1280 by 800.

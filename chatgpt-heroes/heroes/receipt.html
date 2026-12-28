@@ -15,16 +15,58 @@
   box-sizing: border-box;
 }
 :root {
+  /* Typefaces */
+  --font-text: DM, Arial, sans-serif;
+  --font-mono: 'Courier New', monospace;
+  /* Page colours. A number is the lightness, a number after "a" is how solid it is. */
+  --green-55: #0d8558;
+  --green-47: #006c45;
+  --green-40: #005738;
+  --focus: #ffdf5b;
+  --green-95: #d6f8e4;
+  --green-25-a39: #00291563;
+  --ink-32: #28352f;
+  --teal-25-a60: #002a1b99;
+  --sand-83: #c8c8b8;
+  --red-100: #fffefa;
+  --cream-100: #fffeef;
+  --cream-97: #f7f5e9;
+  --cream-100-2: #fffef4;
+  --red-94: #edece3;
+  --red-100-2: #fffef5;
+  --sand-88: #dbd8cc;
+  --cream-92: #e7e3d4;
+  --red-100-3: #fffef8;
+  --sand-90: #deddd1;
+  --sand-77: #b4b3a8;
+  --grey-26-a20: #26221e33;
+  --black: #000;
+  --ink-31: #26342e;
+  --cream-91: #d2ed9e;
+  --green-54: #44803c;
+  --cream-94: #e7f1ce;
+  --green-46: #09693f;
+  --cream-92-2: #ffe48b;
+  --brown-61: #ac7528;
+  --grey-98-a31: #e9fff64f;
+  --teal-38-a50: #00503580;
+  --white: #fff;
+  --green-95-a35: #d2f7e659;
+  --brown-29: #3b2703;
+  --green-87: #a5e5ba;
+  --green-97: #d9ffe0;
+  --green-92: #cdf0bd;
+  --cream-93-a67: #ffe995ab;
+  --green-92-a16: #d2eece28;
+  /* Colours of the drawing */
+  --cream-96: #fff2ac;
   --green: #006340;
-  --base: #047548;
   --paper: #fffcf0;
   --mint: #b6f4bc;
   --yellow: #ffe995;
   --ink: #003925;
   font:
-    500 16px/1.25 DM,
-    Arial,
-    sans-serif;
+    500 16px/1.25 var(--font-text);
   color: var(--paper);
   background: var(--green);
 }
@@ -35,7 +77,7 @@ p {
   margin: 0;
 }
 body {
-  background: radial-gradient(ellipse at 30% 10%, #0d8558, #006c45 60%, #005738);
+  background: radial-gradient(ellipse at 30% 10%, var(--green-55), var(--green-47) 60%, var(--green-40));
   min-height: 100svh;
   display: flex;
   justify-content: center;
@@ -98,14 +140,41 @@ button {
   gap: 0.55em;
   justify-content: center;
 }
+a:focus-visible,
 button:focus-visible,
 input:focus-visible {
-  outline: 3px solid #ffdf5b;
+  outline: 3px solid var(--focus);
   outline-offset: 4px;
 }
 button svg {
   width: 1.22em;
   height: 1.22em;
+}
+#reset {
+  margin-left: auto;
+  min-height: 44px;
+  padding: 0 6px;
+}
+#try {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1.2em;
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: clamp(14px, 1.17vw, 20px);
+  font-weight: 750;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.16s ease-out;
+}
+#try:hover {
+  background: var(--green-92);
+}
+#try:active,
+.go button:active {
+  transform: scale(0.97);
 }
 #reset:hover {
   text-decoration: underline;
@@ -118,12 +187,13 @@ h1 {
   line-height: 0.97;
   margin: clamp(20px, 4vh, 52px) 0 13px;
   max-width: 11ch;
+  text-wrap: balance;
 }
 .lede {
   font-size: clamp(15px, 1.35vw, 24px);
   max-width: 37ch;
   line-height: 1.45;
-  color: #d6f8e4;
+  color: var(--green-95);
   letter-spacing: -0.02em;
 }
 .preview {
@@ -139,29 +209,28 @@ h1 {
   width: 90%;
   max-width: 49svh;
   min-width: 300px;
-  filter: drop-shadow(15px 23px 16px #00291563);
+  filter: drop-shadow(15px 23px 16px var(--green-25-a39));
 }
 .receipt {
   position: relative;
   isolation: isolate;
   transform: rotate(-4deg);
   font:
-    600 clamp(14px, min(1.34vw, 2.05svh), 24px)/1.25 'Courier New',
-    monospace;
-  color: #28352f;
-  box-shadow: 0 28px 18px -26px #002a1b99;
+    600 clamp(14px, min(1.34vw, 2.05svh), 24px)/1.25 var(--font-mono);
+  color: var(--ink-32);
+  box-shadow: 0 28px 18px -26px var(--teal-25-a60);
 }
 .paper {
   background: linear-gradient(
     176deg,
-    #c8c8b8,
-    #fffefa 9%,
-    #fffeef 21%,
-    #f7f5e9 34%,
-    #fffef4 53%,
-    #edece3 72%,
-    #fffef5 86%,
-    #dbd8cc 99%
+    var(--sand-83),
+    var(--red-100) 9%,
+    var(--cream-100) 21%,
+    var(--cream-97) 34%,
+    var(--cream-100-2) 53%,
+    var(--red-94) 72%,
+    var(--red-100-2) 86%,
+    var(--sand-88) 99%
   );
   padding: 12% 8% 6%;
   position: relative;
@@ -182,9 +251,9 @@ h1 {
   height: 12%;
   left: 0;
   top: -2%;
-  background: linear-gradient(#e7e3d4, #fffef8 35%, #deddd1 75%, #b4b3a8);
+  background: linear-gradient(var(--cream-92), var(--red-100-3) 35%, var(--sand-90) 75%, var(--sand-77));
   border-radius: 3% 2% 90% 5%/28% 54% 12% 29%;
-  box-shadow: 0 8px 10px #26221e33;
+  box-shadow: 0 8px 10px var(--grey-26-a20);
   transform: skewX(-4deg);
   pointer-events: none;
   clip-path: polygon(
@@ -212,8 +281,8 @@ h1 {
   position: absolute;
   bottom: -14px;
   width: 100%;
-  background: #dbd8cc;
-  mask: linear-gradient(135deg, #000 67%, transparent 68%) 0 0/12px 100% repeat-x;
+  background: var(--sand-88);
+  mask: linear-gradient(135deg, var(--black) 67%, transparent 68%) 0 0/12px 100% repeat-x;
 }
 .merchant {
   text-align: center;
@@ -225,7 +294,7 @@ h1 {
   height: 2.5em;
 }
 h2 {
-  font-family: DM, Arial, sans-serif;
+  font-family: var(--font-text);
   font-weight: 920;
   letter-spacing: -0.065em;
   font-size: 2.2em;
@@ -233,16 +302,16 @@ h2 {
   margin: 3px auto 6px;
 }
 .merchant p {
-  font-size: 0.83em;
+  font-size: max(12px, 0.83em);
   letter-spacing: 0.12em;
 }
 .record {
   justify-content: space-between;
-  font-size: 0.8em;
+  font-size: max(12px, 0.8em);
   margin-bottom: 1.1em;
 }
 .printRows {
-  border-block: 1.8px dashed #26342e;
+  border-block: 1.8px dashed var(--ink-31);
   padding: 0.8em 0;
 }
 .printRow {
@@ -258,25 +327,26 @@ h2 {
   position: relative;
 }
 .printRow span:first-child {
-  font-size: 0.83em;
+  font-size: max(12px, 0.83em);
 }
 .printRow span:nth-child(2) {
   flex: 1;
   margin-left: 5px;
+  text-transform: uppercase;
 }
 .printRow[aria-pressed='true'] {
-  background: #d2ed9e;
-  box-shadow: -3px 0 #44803c;
+  background: var(--cream-91);
+  box-shadow: -3px 0 var(--green-54);
 }
 .printRow:hover {
-  background: #e7f1ce;
+  background: var(--cream-94);
 }
 .printRow:focus-visible {
-  outline-color: #09693f;
+  outline-color: var(--green-46);
 }
 .printRow.bad {
-  background: #ffe48b;
-  box-shadow: -3px 0 #ac7528;
+  background: var(--cream-92-2);
+  box-shadow: -3px 0 var(--brown-61);
 }
 .bill {
   justify-content: space-between;
@@ -289,20 +359,20 @@ h2 {
   margin: 1.45em auto 6px;
   background: repeating-linear-gradient(
     90deg,
-    #28352f 0 2px,
+    var(--ink-32) 0 2px,
     transparent 2px 4px,
-    #28352f 4px 8px,
+    var(--ink-32) 4px 8px,
     transparent 8px 10px,
-    #28352f 10px 11px,
+    var(--ink-32) 10px 11px,
     transparent 11px 15px,
-    #28352f 15px 18px,
+    var(--ink-32) 15px 18px,
     transparent 18px 19px,
-    #28352f 19px 20px,
+    var(--ink-32) 19px 20px,
     transparent 20px 23px
   );
 }
 .thanks {
-  font-size: 0.78em;
+  font-size: max(12px, 0.78em);
   text-align: center;
   letter-spacing: 0.12em;
 }
@@ -310,7 +380,7 @@ h2 {
   margin: clamp(13px, 2.8svh, 39px) 0 0;
 }
 .row {
-  border-bottom: 1px solid #e9fff64f;
+  border-bottom: 1px solid var(--grey-98-a31);
   justify-content: space-between;
   font-size: clamp(15px, 1.46vw, 23px);
   letter-spacing: -0.025em;
@@ -324,9 +394,9 @@ h2 {
   flex: 1;
 }
 .amount {
-  background: #00503580;
-  color: white;
-  border: 1px solid #d2f7e659;
+  background: var(--teal-38-a50);
+  color: var(--white);
+  border: 1px solid var(--green-95-a35);
   padding: 0.36em 0.57em 0.36em 0.65em;
   border-radius: 8px;
   gap: 0;
@@ -354,7 +424,7 @@ h2 {
 }
 .active .amount.invalid {
   background: var(--yellow);
-  color: #3b2703;
+  color: var(--brown-29);
 }
 .invalid:not(.amount) {
   color: var(--yellow);
@@ -368,7 +438,7 @@ h2 {
   gap: 10px;
 }
 .info .good {
-  color: #a5e5ba;
+  color: var(--green-87);
 }
 .amount span {
   font-size: 0.9em;
@@ -386,7 +456,7 @@ h2 {
 .status {
   gap: 0.45em;
   font-size: clamp(12px, 1.06vw, 20px);
-  color: #d9ffe0;
+  color: var(--green-97);
 }
 .status.warn {
   color: var(--yellow);
@@ -400,6 +470,8 @@ h2 {
   padding-top: clamp(6px, 1vh, 24px);
 }
 .go button {
+  white-space: nowrap;
+  transition: transform 0.16s ease-out;
   font-size: clamp(14px, 1.17vw, 20px);
   border-radius: 12px;
   min-height: 44px;
@@ -407,11 +479,10 @@ h2 {
   font-weight: 750;
 }
 #export {
-  background: var(--paper);
-  color: var(--ink);
+  border: 1px solid var(--grey-98-a31);
 }
 #export:hover {
-  background: #cdf0bd;
+  background: var(--green-92-a16);
 }
 #export:disabled {
   opacity: 0.52;
@@ -419,10 +490,10 @@ h2 {
 }
 #fix {
   color: var(--yellow);
-  border: 1px solid #ffe995ab;
+  border: 1px solid var(--cream-93-a67);
 }
 #fix:hover {
-  background: #d2eece28;
+  background: var(--green-92-a16);
 }
 .go button[hidden] {
   display: none;
@@ -476,8 +547,14 @@ h2 {
     width: 100%;
   }
   .receipt {
-    font-size: clamp(9px, 2.18vw, 14px);
+    font-size: clamp(12px, 3.5vw, 20px);
     transform: rotate(-2deg);
+  }
+  .record,
+  .merchant p,
+  .barcode,
+  .thanks {
+    display: none;
   }
   .paper {
     padding-inline: 7%;
@@ -501,14 +578,12 @@ h2 {
   .merchant {
     padding-top: 6%;
   }
-  .merchant p {
-    font-size: 0.77em;
-  }
   h2 {
-    font-size: 2em;
+    font-size: 1.55em;
   }
   .printRow {
-    padding: 1.2em 3px;
+    padding: 1em 3px;
+    min-height: 44px;
     width: 100%;
     margin-inline: 0;
     letter-spacing: -0.035em;
@@ -518,9 +593,6 @@ h2 {
   }
   .printRow span:nth-child(2) {
     margin: 0;
-  }
-  .barcode {
-    height: 30px;
   }
   .row {
     font-size: 14px;
@@ -558,7 +630,10 @@ h2 {
   }
   .go button {
     padding: 0.72em 1em;
-    min-height: 37px;
+    min-height: 44px;
+  }
+  #reset {
+    font-size: 13px;
   }
   .go button svg {
     width: 16px;
@@ -569,28 +644,30 @@ h2 {
   .go button {
     font-size: 12px;
   }
-  .receipt {
-    font-size: 8.35px;
-  }
   .info {
     font-size: 12px;
   }
   .row {
     padding: 5px 0;
   }
-  .status {
-    font-size: 11px;
-  }
-  .record {
-    font-size: 0.77em;
-  }
   #reset {
     font-size: 13px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
     transition: none !important;
+  }
+}
+#reset {
+  white-space: nowrap;
+}
+@media (max-width: 370px) {
+  #reset svg {
+    display: none;
   }
 }
 </style>
@@ -599,8 +676,10 @@ h2 {
 <main>
  <div class="title">
   <header>
-   <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true" stroke="#b6f4bc" stroke-width="4.6" stroke-linecap="round"><path d="M7 7v26M16 7v26M25 7v26M34 7v26M3 29 37 11"/></svg>Tally</div>
+   <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true" stroke="var(--mint)" stroke-width="4.6" stroke-linecap="round"><path d="M7 7v26M16 7v26M25 7v26M34 7v26M3 29 37 11"/></svg>Tally</div>
    <button id="reset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 3v7h7M3 10a9 9 0 1 1 1 7"/></svg>Reset sample</button>
+   <!-- Main link: put the address of your sign up page in href -->
+   <a id="try" data-primary href="#start">Try it free</a>
   </header>
   <h1>Every cent counts.</h1>
   <p class="lede">Check the scanned amounts against your receipt. Select a line to correct it.</p>
@@ -616,7 +695,13 @@ h2 {
       <p>NEIGHBORHOOD GROCERY</p>
      </div>
      <div class="record"><span>08/16/2026</span><span>11:42 AM</span><span>#0281</span></div>
-     <div class="printRows"></div>
+     <!-- Your lines: the words and the price. data-scanned is the wrong amount that the scan read -->
+     <div class="printRows">
+      <button class="printRow"><span>1×</span><span>Gala apples</span><span>$3.40</span></button>
+      <button class="printRow" data-scanned="8.25"><span>1×</span><span>Sourdough</span><span>$6.25</span></button>
+      <button class="printRow"><span>1×</span><span>Oat milk</span><span>$4.89</span></button>
+      <button class="printRow"><span>1×</span><span>Olive oil</span><span>$11.95</span></button>
+     </div>
      <div class="bill"><span>TOTAL</span><strong id="printed"></strong></div>
      <div class="record"><span>VISA •••• 4057</span><span>APPROVED</span></div>
      <div class="barcode"></div>
@@ -634,19 +719,15 @@ h2 {
    <button id="export"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v14m-6-6 6 6 6-6M4 15v6h16v-6"/></svg>Export CSV</button>
   </div>
  </section>
- <svg id="line" aria-hidden="true"><path fill="none" stroke="#fff2ac" stroke-width="1.7" stroke-dasharray="4 5" stroke-linecap="round"/><circle r="3.5" fill="#fff2ac"/></svg>
+ <svg id="line" aria-hidden="true"><path fill="none" stroke="var(--cream-96)" stroke-width="1.7" stroke-dasharray="4 5" stroke-linecap="round"/><circle r="3.5" fill="var(--cream-96)"/></svg>
 </main>
 <script>
 const $ = (s) => document.querySelector(s)
-const items = [
-  ['Gala apples', 340],
-  ['Sourdough', 625],
-  ['Oat milk', 489],
-  ['Olive oil', 1195],
-]
+const paper = [...document.querySelectorAll('.printRow')],
+  items = paper.map(({ children: [, name, price] }) => [name.textContent, Math.round(price.textContent.replace(/[^0-9.]/g, '') * 100)]),
+  mistake = Math.max(0, paper.findIndex((line) => line.dataset.scanned))
 const rows = [],
-  fields = [],
-  paper = []
+  fields = []
 const money = (n) => '$' + (n / 100).toFixed(2)
 const total = items.reduce((sum, item) => sum + item[1], 0)
 const icon = (bad) =>
@@ -655,15 +736,10 @@ const icon = (bad) =>
   '" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="' +
   (bad ? 'M12 6v8m0 1.5V18' : 'm7 12 3 3 7-7') +
   '"/></svg>'
-let active = 1
+let active = mistake
 $('#printed').textContent = money(total)
-for (const [i, [name, price]] of items.entries()) {
-  const button = document.createElement('button')
-  button.className = 'printRow'
-  button.innerHTML =
-    '<span>1×</span><span>' + name.toUpperCase() + '</span><span>' + money(price) + '</span>'
-  $('.printRows').append(button)
-  paper.push(button)
+for (const [i, [name]] of items.entries()) {
+  const button = paper[i]
   const row = document.createElement('div')
   row.className = 'row'
   row.innerHTML =
@@ -757,8 +833,8 @@ $('#fix').onclick = () => {
   }
 }
 function reset() {
-  active = 1
-  fields.forEach((el, i) => (el.value = i === 1 ? '8.25' : (items[i][1] / 100).toFixed(2)))
+  active = mistake
+  fields.forEach((el, i) => (el.value = paper[i].dataset.scanned || (items[i][1] / 100).toFixed(2)))
   render()
 }
 $('#reset').onclick = reset
@@ -772,13 +848,32 @@ $('#export').onclick = () => {
   ]
   const a = document.createElement('a')
   a.href = URL.createObjectURL(new Blob([lines.join('\r\n')], { type: 'text/csv' }))
-  a.download = 'market-lane.csv'
+  a.download = $('h2').textContent.trim().toLowerCase().replace(/\s+/g, '-') + '.csv'
   a.click()
   setTimeout(() => URL.revokeObjectURL(a.href), 1500)
 }
 new ResizeObserver(connector).observe($('main'))
 document.fonts.ready.then(connector)
 reset()
+// Type any words over the headline: they wrap, and get smaller only when they need more room.
+// lines is how many lines of the full size it may take up
+function fitHeadline(h, lines, width = () => h.parentElement.clientWidth) {
+  const words = document.createRange()
+  const fit = () => {
+    h.style.fontSize = ''
+    const style = getComputedStyle(h),
+      tall = parseFloat(style.lineHeight) * lines + 2
+    for (let size = parseFloat(style.fontSize); size > 26; h.style.fontSize = (size *= 0.96) + 'px') {
+      words.selectNodeContents(h)
+      if (words.getBoundingClientRect().width <= width() + 2 && h.offsetHeight <= tall) break
+    }
+  }
+  document.fonts.ready.then(fit)
+  addEventListener('resize', fit)
+  fit()
+  return fit
+}
+fitHeadline($('h1'), 2.1)
 </script>
 </body>
 </html>

@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Gasoek+One&amp;family=Hanken+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
 <style>
 /* Hallmark · hero · custom · component scope · signature: type as a tray of ink: the letters are the only picture on the page, and you make it */
-/* Hallmark · pre-emit critique: P5 H5 E5 S5 R4 V5 · weakest: R, it needs very heavy letters to give the ink room; keep the headline short */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R4 V5 · weakest: R, it needs very heavy letters to give the ink room, so a long headline shows less of it */
 :root {
   --ik-paper: oklch(97.5% 0.004 230);
   --ik-ink: oklch(19% 0.03 265);
@@ -20,16 +20,6 @@
   --ik-c: oklch(91% 0.095 92);
   --ik-d: oklch(52% 0.2 258);
   --ik-e: oklch(83% 0.095 8);
-  --ik-2a: oklch(33% 0.09 152);
-  --ik-2b: oklch(82% 0.17 82);
-  --ik-2c: oklch(95% 0.035 105);
-  --ik-2d: oklch(58% 0.215 22);
-  --ik-2e: oklch(76% 0.13 135);
-  --ik-3a: oklch(20% 0.04 300);
-  --ik-3b: oklch(66% 0.255 358);
-  --ik-3c: oklch(88% 0.19 118);
-  --ik-3d: oklch(44% 0.17 300);
-  --ik-3e: oklch(79% 0.12 205);
   --ik-focus: var(--ik-ink);
   --ik-block: "Gasoek One", "Arial Black", Impact, sans-serif;
   --ik-font: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
@@ -47,13 +37,12 @@ body { background: var(--ik-bg); color: var(--ik-ink); font-family: var(--ik-fon
 .ik :focus-visible { outline: 3px solid var(--ik-focus); outline-offset: 3px; }
 
 .ik { position: relative; container-type: inline-size; height: 100svh; min-height: 640px; padding: 20px max(32px, calc((100vi - 1760px) / 2)) 28px; background: var(--ik-paper); color: var(--ik-ink); display: flex; flex-direction: column; overflow: clip; }
-.ik[data-inks="orchard"] { --ik-a: var(--ik-2a); --ik-b: var(--ik-2b); --ik-c: var(--ik-2c); --ik-d: var(--ik-2d); --ik-e: var(--ik-2e); }
-.ik[data-inks="night"] { --ik-a: var(--ik-3a); --ik-b: var(--ik-3b); --ik-c: var(--ik-3c); --ik-d: var(--ik-3d); --ik-e: var(--ik-3e); }
 .ik-top { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center; font-weight: 700; }
 .ik-brand { font-size: 1.25rem; letter-spacing: -0.03em; }
 .ik-top a { padding-block: 12px; color: inherit; text-underline-offset: 4px; }
 .ik-top a:hover { text-decoration-thickness: 3px; }
-.ik-word { flex: 1; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; margin: 0; color: var(--ik-a); font: 400 min(26.2cqi, 46svh)/0.98 var(--ik-block); letter-spacing: -0.02em; word-spacing: -0.12em; white-space: nowrap; }
+.ik-word { flex: 1; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; margin: 0; color: var(--ik-a); font: 400 min(26.2cqi, 46svh)/0.98 var(--ik-block); letter-spacing: -0.02em; word-spacing: -0.12em; }
+.ik-word[data-above] { justify-content: flex-start; padding-top: 8px; }
 .ik-word span { display: block; }
 .ik canvas { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; touch-action: pan-y; }
 .ik[data-live] .ik-word { opacity: 0; }
@@ -62,43 +51,32 @@ body { background: var(--ik-bg); color: var(--ik-ink); font-family: var(--ik-fon
 .ik-book { min-height: 56px; margin-top: 20px; padding: 0 28px; border: 0; background: var(--ik-ink); color: var(--ik-paper); font: 700 1.125rem/1 var(--ik-font); cursor: pointer; }
 .ik-book:hover { background: var(--ik-a); text-decoration: underline; text-underline-offset: 5px; }
 .ik-book:active { translate: 0 1px; }
-.ik-sets { display: flex; flex-wrap: wrap; gap: 0 20px; margin: 16px 0 0; padding: 0; border: 0; }
-.ik-sets label { display: flex; align-items: center; min-height: 44px; font-weight: 700; cursor: pointer; }
-.ik-sets input { appearance: none; width: 20px; height: 20px; margin: 0 8px 0 0; border: 2px solid var(--ik-ink); border-radius: 50%; cursor: pointer; }
-.ik-sets input:checked { background: radial-gradient(circle, var(--ik-ink) 0 5px, transparent 5.5px); }
-.ik-sets label:hover { text-decoration: underline; text-underline-offset: 4px; }
-.ik-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
-.ik-tools button { min-height: 44px; padding: 0 12px; border: 2px solid var(--ik-ink); background: var(--ik-paper); color: inherit; font: 700 1rem/1 var(--ik-font); cursor: pointer; }
-.ik-tools button:hover { background: var(--ik-ink); color: var(--ik-paper); }
+.ik-tools { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 12px; }
+.ik-tools button { min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: 700 1rem/1 var(--ik-font); text-decoration: underline; text-underline-offset: 5px; cursor: pointer; }
+.ik-tools button:hover { text-decoration-thickness: 3px; }
 .ik-tools button:active { translate: 0 1px; }
-.ik:not([data-live]) :is(.ik-tools, .ik-sets) { display: none; }
+.ik:not([data-live]) .ik-tools { display: none; }
 .ik-note { min-height: 1.4em; margin-top: 8px; font-size: 0.9375rem; line-height: 1.4; }
 
 @media (max-width: 767px), (max-width: 1023px) and (orientation: portrait) {
   .ik { height: auto; min-height: 100svh; padding: 12px 20px 24px; }
-  .ik-word { flex: none; margin-top: 8px; font-size: min(50cqi, 25svh); line-height: 0.88; white-space: normal; }
+  .ik-word { flex: none; margin-top: 8px; font-size: min(50cqi, 25svh); line-height: 0.92; }
   .ik-side { position: relative; right: auto; bottom: auto; width: auto; margin-top: 16px; }
   .ik-say { font-size: 1.25rem; }
   .ik-book { width: 100%; margin-top: 16px; }
-  .ik-sets { margin-top: 8px; gap: 0 16px; }
 }
 </style>
 </head>
 <body>
 <main>
-  <section class="ik" aria-labelledby="ik-word" data-inks="harbour">
+  <section class="ik" aria-labelledby="ik-word">
     <div class="ik-top"><p class="ik-brand">Float and Comb</p><a href="#">See the prints</a></div>
-    <h1 class="ik-word" id="ik-word" aria-label="Stir the ink."><span>Stir the</span><span>ink.</span></h1>
+    <h1 class="ik-word" id="ik-word"><span>Stir the</span> <span>ink.</span></h1>
     <canvas aria-hidden="true"></canvas>
     <div class="ik-side">
       <p class="ik-say">Then lift it onto paper. Two-hour marbling classes, every Thursday.</p>
       <button class="ik-book" type="button" data-primary>Book a tray, $38</button>
-      <fieldset class="ik-sets" aria-label="Inks">
-        <label><input type="radio" name="ik-inks" value="harbour" checked>Harbour</label>
-        <label><input type="radio" name="ik-inks" value="orchard">Orchard</label>
-        <label><input type="radio" name="ik-inks" value="night">Night market</label>
-      </fieldset>
-      <div class="ik-tools"><button type="button" data-comb>Comb it</button><button type="button" data-fresh>Fresh tray</button><button type="button" data-save>Save my print</button></div>
+      <div class="ik-tools"><button type="button" data-comb>Stir it for me</button><button type="button" data-save>Save my print</button></div>
       <p class="ik-note" role="status">Sample class and price.</p>
     </div>
   </section>
@@ -112,6 +90,42 @@ body { background: var(--ik-bg); color: var(--ik-ink); font-family: var(--ik-fon
   const canvas = $('canvas'), word = $('.ik-word'), note = $('.ik-note');
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   $('[data-primary]').addEventListener('click', () => { note.textContent = 'One tray held for Thursday. This is a demo, so nothing is sent.'; });
+
+  // Any headline works. Type plain text in the heading: it is split into even lines and only shrinks when it has to.
+  // To choose the lines yourself, wrap each one in a <span>. room() returns the space the words may use, in pixels.
+  const typed = new WeakMap();
+  function fitHeadline(h, { lines = 3, room }) {
+    if (!typed.has(h)) typed.set(h, { words: h.textContent.trim().split(/\s+/), own: [...h.querySelectorAll(':scope > span')].map((s) => s.textContent.trim().replace(/\s+/g, ' ')).filter(Boolean) });
+    h.style.fontSize = '';
+    const { words, own } = typed.get(h), css = getComputedStyle(h), cap = parseFloat(css.fontSize), high = (parseFloat(css.lineHeight) || cap * 1.1) / cap, { width, height } = room();
+    const pen = fitHeadline.pen ??= document.createElement('canvas').getContext('2d');
+    pen.font = `${css.fontStyle} ${css.fontWeight} ${cap}px ${css.fontFamily}`; pen.letterSpacing = css.letterSpacing === 'normal' ? '0px' : css.letterSpacing;
+    const long = (t) => pen.measureText(css.textTransform === 'uppercase' ? t.toUpperCase() : t).width, size = (set) => Math.min(cap, (cap * width) / Math.max(...set.map(long)), height / (set.length * high));
+    // The most even way to break the words into n lines
+    const split = (from, n) => {
+      if (n === 1) return [words.slice(from).join(' ')];
+      let best = null, least = Infinity;
+      for (let i = from + 1; i <= words.length - n + 1; i++) { const set = [words.slice(from, i).join(' '), ...split(i, n - 1)], w = Math.max(...set.map(long)); if (w < least) { least = w; best = set; } }
+      return best;
+    };
+    const ways = Array.from({ length: Math.min(lines, words.length) }, (_, i) => split(0, i + 1)), top = Math.max(...ways.map(size));
+    const set = own.length > 1 && size(own) >= top * 0.8 ? own : ways.find((w) => size(w) >= top * 0.94), px = Math.floor(size(set) * 10) / 10;
+    h.removeAttribute('aria-label');
+    h.replaceChildren(...set.flatMap((t, i) => { const s = document.createElement('span'); s.style.display = 'block'; s.style.whiteSpace = 'nowrap'; s.textContent = t; return i ? [' ', s] : [s]; }));
+    h.style.fontSize = `${px}px`;
+    return { lines: set, px };
+  }
+
+  const ready = document.fonts.load('400 100px "Gasoek One"', word.textContent).catch(() => {}).then(() => document.fonts.ready);
+  const narrow = matchMedia('(max-width: 767px), (max-width: 1023px) and (orientation: portrait)');
+  // The lines use the whole height, as long as they leave the corner with the button free. If they do not, the headline moves above it.
+  function fit() {
+    delete word.dataset.above; const width = $('.ik-top').clientWidth;
+    if (narrow.matches) { fitHeadline(word, { lines: 5, room: () => ({ width, height: innerHeight * 0.6 }) }); return; }
+    const high = word.clientHeight, side = $('.ik-side').getBoundingClientRect(); fitHeadline(word, { lines: 3, room: () => ({ width, height: high }) });
+    if (![...word.children].some((s) => { const b = s.getBoundingClientRect(); return b.right > side.left - 24 && b.bottom > side.top; })) return;
+    word.dataset.above = ''; fitHeadline(word, { lines: 3, room: () => ({ width, height: (side.top - word.getBoundingClientRect().top) * 0.78 }) });
+  }
 
   const HEAD = '#version 300 es\nprecision highp float;\nprecision highp sampler2D;\nin vec2 uv;\nout vec4 o;\nuniform vec2 uCell, uSize;\nuniform float uDt;\n';
   const SHADERS = {
@@ -245,6 +259,7 @@ body { background: var(--ik-bg); color: var(--ik-ink); font-family: var(--ik-fon
     }
     // The headline is drawn again on a hidden canvas, letter for letter, and becomes the shape of the tray
     function cut() {
+      fit();
       const box = root.getBoundingClientRect(), cs = getComputedStyle(word), k = Math.min(devicePixelRatio || 1, 2), shape = W && Math.abs(root.clientWidth / root.clientHeight - W / H) < 0.02;
       W = root.clientWidth; H = root.clientHeight; size = [W / H, 1];
       canvas.width = pen.canvas.width = Math.round(W * k); canvas.height = pen.canvas.height = Math.round(H * k);
@@ -252,7 +267,7 @@ body { background: var(--ik-bg); color: var(--ik-ink); font-family: var(--ik-fon
       for (const s of word.children) {
         const range = document.createRange(), node = s.firstChild;
         const m = pen.measureText(s.textContent), up = m.fontBoundingBoxAscent, all = up + m.fontBoundingBoxDescent;
-        // On a phone a line can wrap, so each word is placed by itself
+        // Each word is placed by itself, so the narrow gaps between words match the page
         for (const w of s.textContent.matchAll(/\S+/g)) { range.setStart(node, w.index); range.setEnd(node, w.index + w[0].length); const r = range.getBoundingClientRect(); pen.fillText(w[0], r.left - box.left, r.top - box.top + (r.height - all) / 2 + up); }
       }
       gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, text); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
@@ -273,22 +288,24 @@ body { background: var(--ik-bg); color: var(--ik-ink); font-family: var(--ik-fon
       }
       from = { p, t: e.timeStamp };
     });
-    $('[data-comb]').addEventListener('click', () => { comb(); note.textContent = 'Combed. Now stir it with your pointer.'; });
-    $('[data-fresh]').addEventListener('click', () => { combing = null; clean(); show(); note.textContent = 'A fresh tray, nothing stirred yet.'; });
+    $('[data-comb]').addEventListener('click', () => { comb(); note.textContent = 'Stirred. Now try it with your pointer.'; });
     $('[data-save]').addEventListener('click', () => {
       show();
       canvas.toBlob((blob) => { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'my-marbled-print.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); note.textContent = 'Saved as my-marbled-print.png.'; });
     });
-    $$('.ik-sets input').forEach((r) => r.addEventListener('change', () => { root.dataset.inks = r.value; colours(); show(); }));
     new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen && combing) wake(); }).observe(root);
     canvas.addEventListener('webglcontextlost', () => { delete root.dataset.live; });
-    document.fonts.load('400 100px "Gasoek One"', 'Stir the ink.').catch(() => {}).then(() => document.fonts.ready).then(() => {
+    ready.then(() => {
       colours(); cut(); root.dataset.live = '';
       if (!still.matches) comb();
       new ResizeObserver(() => { if (root.clientWidth !== W || root.clientHeight !== H) cut(); }).observe(root);
     });
+    return true;
   }
-  try { start(); } catch (e) { console.warn(e.message); }
+  let drawn = false;
+  try { drawn = start(); } catch (e) { console.warn(e.message); }
+  // Without WebGL the headline still has to fit
+  if (!drawn) ready.then(() => { fit(); new ResizeObserver(() => fit()).observe(root); });
 })();
 </script>
 </body>

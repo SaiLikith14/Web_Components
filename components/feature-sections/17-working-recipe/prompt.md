@@ -1,45 +1,26 @@
 # Working Recipe
 
-Build a feature section for Ladle, a fictional cooking app. It shows one recipe page, for eggs in tomato sauce, and the features are the parts of that page that work: it does the sums, converts the units and times the pan. No separate explanation is needed, because visitors just use it.
+Build a feature section for Ladle, a fictional shop that sends recipe boxes. It shows one recipe page, for eggs in tomato sauce, and the parts of that page work: it does the sums, converts the units and times the pan. The main button orders the box for exactly the number of people that was chosen.
 
 ## Composition
 
-Two columns. A tall photo of the pan fills the left five parts of twelve, from top to bottom. The right seven parts hold the headline and, under it, two columns: ingredients with the people and unit controls, and the four steps with the timer. On phones the photo comes after the headline and everything is one column.
+Two columns. A tall photo of the pan fills the left five parts of thirteen, from top to bottom. The right eight parts hold the headline and, under it, two columns: ingredients with the people and unit controls and the main button, and the steps with the timer. On phones the photo comes after the headline and everything is one column.
 
 ## Art direction
 
-White page, near-black text, and tomato red for everything that can be used. Alike, a calm serif, for the headline and column heads, and Cabin for the text. Amounts are bold and line up in their own column. Thin rules between lines. No cards, tags, stars or cooking icons.
-
-## Exact values
-
-Match these values. They were measured from the finished component.
-
-**Colours**
-
-- `#fdfbfa` bg (page background, fills, hover)
-- `#1f1613` ink (text)
-- `#be2517` red (text, lines, hover)
-- `#90120d` deep (hover)
-- `#d8d3cf` line (fills, lines)
-- `#be2517` focus (focus ring)
-
-**Type and sizes**
-
-- Largest words ("A recipe that does the sums.") at 1440px wide: Alike, 86.6px, weight 400, line height 1.06, letter spacing -0.035em. At 390px wide: 48.8px.
-- Body text: Cabin, 13px, weight 400, line height 1.45, letter spacing 0, in `#1f1613`.
-- Main button "Start timer": 44px tall, corners 22px, side padding 0px, 16px at weight 700, `#fdfbfa` on `#be2517`.
+White page, near-black text, and tomato red for everything that can be used. Alike, a calm serif, for the headline and column heads, and Cabin for the text. Amounts are bold and line up in their own column. Thin rules between lines. The order button is the only large solid shape; the timer button is an outline. No cards, tags, stars or cooking icons.
 
 ## Interaction
 
-People go from 1 to 8 and every amount follows, rounded to something a kitchen can measure, with proper fractions. Units switch between metric and US cups and ounces. Steps can be ticked and are then crossed out. The timer counts down ten minutes, can be paused, and says when it is done.
+People go from 1 to 8 and every amount follows, rounded to something a kitchen can measure, with proper fractions. The order button follows too. Units switch between metric and US cups and ounces. Steps can be ticked and are then crossed out. The timer counts down, can be paused and set back with Reset, and says when it is done.
 
 ## Accessibility and fallbacks
 
-The amount of people is announced when it changes. Units are radio buttons and steps are checkboxes with the full step as the label. The timer is spoken only when it starts, pauses and ends, not every second. Buttons are 44px or larger. With scripting off, the recipe for two is complete.
+The amount of people is announced when it changes. Units are radio buttons and steps are checkboxes with the full step as the label. The timer is spoken only when it starts, pauses and ends, not every second. Buttons are 44px or larger. With scripting off, the recipe for two and its button are complete.
 
 ## Content
 
-Headline: "A recipe that does the sums." Six ingredients with an amount for two people and a unit, and four short steps. The recipe is real enough to cook. The app is fictional.
+Headline: "A recipe that does the sums." Six ingredients for two people and four short steps. Button: "Order the box for 2". The recipe is real enough to cook; the shop is fictional. To make it yours, change the img and type over the words, amounts and steps in the HTML. The script reads the amounts, the number of people and the time from the page, so each is typed once. Give an ingredient data-cup, the grams in one US cup, if it should turn into cups. The same page works for a food blog, a cook shop, a craft kit, a paint mix or a garden feed: anything with amounts and steps.
 
 ## Dependencies
 
@@ -54,5 +35,7 @@ Use the project's own component structure, fonts, spacing and colour tokens wher
 - Amounts for four people are exactly double those for two.
 - No amount ever shows more than one fraction.
 - Switching units and back gives the same amounts.
+- The number on the order button equals the number of people.
 - The timer keeps the right time even if the tab was in the background.
+- Reset brings back the full time at any moment.
 - A ticked step can be read by a screen reader as done.

@@ -4,28 +4,11 @@ Build a carousel for Chrome Sunday, a fictional place that rents out classic car
 
 ## Composition
 
-The billboard is as wide as the screen and three quarters as high, inside a dark frame with two rows of rivets. Below it is one row: the name of the car in very large letters, a short fact, the price for a day and two arrows. On phones the board is square and the facts are stacked below.
+The billboard is as wide as the screen and two thirds as high, inside a dark frame with two rows of rivets. The headline is lettered on the top edge of the frame. Below the board is one row: the name of the car in very large letters, a short fact, the price for a day, one solid booking link and two outlined arrows. On phones the board is a little wider than high, so the whole car is seen, and the facts are stacked below.
 
 ## Art direction
 
 Butter yellow like the wall in the first photo, near-black green type and frame. The photos are bright and full of chrome. Bungee, a face made for shop signs, for the names, and Rokkitt for the rest.
-
-## Exact values
-
-Match these values. They were measured from the finished component.
-
-**Colours**
-
-- `#f1dc70` bg (page background, fills, text)
-- `#0d251b` ink (text, fills, hover)
-- `#0d251b` frame (fills)
-- `#768c82` rivet (fills)
-- `#0d251b` focus (focus ring)
-
-**Type and sizes**
-
-- Largest words ("Mint Beetle") at 1440px wide: Bungee, 74.9px, weight 400, line height 0.95, letter spacing -0.04em. At 390px wide: 40.6px.
-- Body text: Rokkitt, 16px, weight 500, line height 1.45, letter spacing 0, in `#0d251b`.
 
 ## Interaction
 
@@ -33,11 +16,11 @@ Each slat is a real prism with three sides. Dragging moves the wave across the b
 
 ## Accessibility and fallbacks
 
-The arrows are buttons and the name of the car is announced. The slats are hidden from screen readers, and the current photo has a description. Reduced motion changes the photo at once. Without scripting the photos stand in a row that scrolls.
+The arrows are buttons and the name of the car is announced. The slats are hidden from screen readers, and the current photo has a description. Reduced motion changes the photo at once. Without scripting the cars stand in a row that scrolls, each with its price and booking link.
 
 ## Content
 
-Headline: "Sunday drivers welcome." Seven cars, each with a name, one short remark and a price for one day. Say that cars and prices are samples and credit every photographer.
+Headline: "Sunday drivers welcome." It is plain text and wraps by itself. Seven cars, each one a list item with a wide photo, a name, one short remark, a price for one day and a link; change those and the script reads the rest from there. Vans, boats, sofas or holiday homes work as well. Say that cars and prices are samples and credit every photographer.
 
 ## Dependencies
 
@@ -53,4 +36,5 @@ Use the project's own component structure, fonts, spacing and colour tokens wher
 - Half a drag leaves the board half turned.
 - It turns the same way for ever without a jump.
 - The sides of a slat are darker while they turn.
-- Name and price always belong to the photo.
+- Name, price and link always belong to the photo.
+- On a phone the whole car is in the picture.

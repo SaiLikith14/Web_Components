@@ -41,9 +41,13 @@ body { background: var(--st-bg); color: var(--st-ink); font-family: var(--st-fon
 .st { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 32px 64px; align-items: center; padding: 32px max(32px, calc((100% - 1280px) / 2)); }
 .st-title { font-size: clamp(2.75rem, 1rem + 4.6vw, 5.25rem); font-weight: 800; line-height: 0.92; letter-spacing: -0.055em; overflow-wrap: break-word; }
 .st-lede { max-width: 20em; margin-top: 16px; color: var(--st-soft); font-size: 1.1875rem; line-height: 1.4; }
-.st-play { min-height: 56px; margin-top: 28px; padding: 0 28px; border: 0; border-radius: 28px; background: var(--st-ink); color: var(--st-white); font: 500 1.125rem/1 var(--st-font); white-space: nowrap; cursor: pointer; }
-.st-play:hover { background: var(--st-soft); }
-.st-play:active { transform: scale(0.98); }
+.st-do { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.st-do > * { display: grid; place-items: center; min-height: 56px; padding: 0 24px; border: 2px solid var(--st-ink); border-radius: 28px; font: 500 1.125rem/1 var(--st-font); text-decoration: none; white-space: nowrap; cursor: pointer; }
+.st-get { background: var(--st-ink); color: var(--st-white); }
+.st-get:hover { background: var(--st-soft); }
+.st-play { background: transparent; color: var(--st-ink); }
+.st-play:hover { background: var(--st-ink); color: var(--st-white); }
+.st-do > :active { transform: scale(0.98); }
 .st:not([data-js]) :is(.st-play, .st-zone, .st-bars) { display: none; }
 
 .st-card { position: relative; width: min(calc((100svh - 64px) * 0.5625), 420px); aspect-ratio: 9 / 16; border-radius: 24px; background: var(--st-wait); color: var(--st-white); overflow: hidden; user-select: none; -webkit-touch-callout: none; }
@@ -83,11 +87,14 @@ body { background: var(--st-bg); color: var(--st-ink); font-family: var(--st-fon
   .st-card { width: min(100%, 420px, calc(88svh * 0.5625)); margin-inline: auto; }
 }
 @media (max-width: 599px) {
-  .st { gap: 24px; padding: 32px 16px 24px; }
-  .st-card { width: 100%; aspect-ratio: 4 / 6.4; border-radius: 20px; }
+  .st { gap: 20px; padding: 28px 16px 24px; }
+  .st-lede { margin-top: 12px; font-size: 1.125rem; }
+  .st-do { gap: 8px; margin-top: 16px; }
+  .st-do > * { flex: 1 1 auto; padding: 0 16px; font-size: 1.0625rem; }
+  .st-card { width: 100%; aspect-ratio: auto; height: clamp(320px, 50svh, 460px); border-radius: 20px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .st-play:active, .st-step:active { transform: none; }
+  .st-do > :active, .st-step:active { transform: none; }
 }
 </style>
 </head>
@@ -97,7 +104,7 @@ body { background: var(--st-bg); color: var(--st-ink); font-family: var(--st-fon
     <div>
       <h2 class="st-title" id="st-title">A loaf in five steps</h2>
       <p class="st-lede">Flour, water, salt and a starter. Most of the work is leaving it alone.</p>
-      <button class="st-play" type="button" data-play>Play the recipe</button>
+      <div class="st-do"><a class="st-get" href="#recipe">Get the full recipe</a><button class="st-play" type="button" data-play>Play the steps</button></div>
     </div>
     <div class="st-card" data-card>
       <img src="https://images.unsplash.com/photo-1549590143-d5855148a9d5?w=1000&amp;q=80&amp;auto=format&amp;fit=crop" alt="Hands clapping a cloud of flour over a dark table with eggs and a whisk" style="object-position:50% 45%" data-on>
@@ -106,7 +113,7 @@ body { background: var(--st-bg); color: var(--st-ink); font-family: var(--st-fon
       <img src="https://images.unsplash.com/photo-1625489602996-c770d63da9df?w=1000&amp;q=80&amp;auto=format&amp;fit=crop" alt="Golden loaf baking on an oven rack" style="object-position:50% 45%">
       <img src="https://images.unsplash.com/photo-1767065887348-6e76f3338c80?w=1000&amp;q=80&amp;auto=format&amp;fit=crop" alt="Hands holding a sourdough loaf cut in half to show the open crumb" style="object-position:50% 45%">
       <div class="st-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-      <p class="st-say" aria-live="polite" data-say>500&nbsp;g flour, 350&nbsp;g water, 100&nbsp;g starter, 10&nbsp;g salt.</p>
+      <p class="st-say" aria-live="polite" data-say></p>
       <button class="st-zone" type="button" aria-label="Previous step" data-step="-1" disabled></button>
       <button class="st-zone" type="button" aria-label="Next step" data-step="1"></button>
     </div>
@@ -166,13 +173,13 @@ body { background: var(--st-bg); color: var(--st-ink); font-family: var(--st-fon
     share = 0;
     then = performance.now();
     say.setAttribute('aria-live', go ? 'off' : 'polite');
-    play.textContent = go ? 'Pause' : now === LAST ? 'Play it again' : 'Play the recipe';
+    play.textContent = go ? 'Pause' : now === LAST ? 'Play it again' : 'Play the steps';
     fill();
     if (go) requestAnimationFrame(tick);
   }
   function tick(t) {
     if (!playing) return;
-    if (!held) share += Math.min(250, t - then) / TIME;
+    if (!held) share += Math.max(0, Math.min(250, t - then)) / TIME;
     then = t;
     if (share >= 1) {
       if (now === LAST) { run(false); return; }
@@ -185,7 +192,7 @@ body { background: var(--st-bg); color: var(--st-ink); font-family: var(--st-fon
     const to = now + by;
     if (to < 0 || to > LAST) return;
     show(to);
-    if (!playing) play.textContent = to === LAST ? 'Play it again' : 'Play the recipe';
+    if (!playing) play.textContent = to === LAST ? 'Play it again' : 'Play the steps';
   };
 
   play.addEventListener('click', () => run(!playing));

@@ -6,17 +6,42 @@
   src: url('../assets/dm.woff2');
   font-weight: 100 1000;
 }
+:root {
+  /* Typefaces */
+  --font-text: DM, Arial, sans-serif;
+  --font-display: Georgia, serif;
+  /* Page colours. A number is the lightness, a number after "a" is how solid it is. */
+  --page: #f8e3bf;
+  --ink: #20396b;
+  --cream-93: #f8e6c9;
+  --orange-67-a5: #bc8b5c0c;
+  --white-a33: #fff5;
+  --focus: #0862cf;
+  --white-a40: #fff6;
+  --cream-97: #fff3d8;
+  --red-99: #fffaf0;
+  --brown-46-a19: #764c2130;
+  --violet-36: #153779;
+  --white: #fff;
+  --blue-68: #659ed1;
+  --violet-36-2: #173974;
+  --cream-98: #fff6df;
+  --violet-30: #0f2b5a;
+  --cream-98-2: #fff6de;
+  --brown-54-a22: #8f663739;
+  --cream-99: #fffbef;
+  --brown-48-a21: #74562a35;
+  --sand-71: #aaa387;
+}
 * {
   box-sizing: border-box;
 }
 body {
   margin: 0;
-  background: #f8e3bf;
-  color: #20396b;
+  background: var(--page);
+  color: var(--ink);
   font:
-    550 15px DM,
-    Arial,
-    sans-serif;
+    550 15px var(--font-text);
 }
 main {
   min-height: 100svh;
@@ -24,10 +49,10 @@ main {
   flex-direction: column;
   justify-content: space-between;
   padding: 4.2vh 5vw 6vh;
-  background-color: #f8e6c9;
+  background-color: var(--cream-93);
   background-image:
-    repeating-linear-gradient(0deg, #bc8b5c0c 0 1px, transparent 1px 3px),
-    repeating-linear-gradient(90deg, #fff5 0 1px, transparent 1px 3px);
+    repeating-linear-gradient(0deg, var(--orange-67-a5) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, var(--white-a33) 0 1px, transparent 1px 3px);
 }
 button {
   font: inherit;
@@ -37,8 +62,9 @@ button {
   padding: 0;
   background: none;
 }
+a:focus-visible,
 button:focus-visible {
-  outline: 3px solid #0862cf;
+  outline: 3px solid var(--focus);
   outline-offset: 5px;
 }
 header,
@@ -57,7 +83,7 @@ header,
   justify-content: space-between;
 }
 .brand {
-  font: italic 700 clamp(25px, 2.4vw, 50px) Georgia;
+  font: italic 700 clamp(25px, 2.4vw, 50px) var(--font-display);
   letter-spacing: -0.065em;
   gap: 9px;
 }
@@ -68,12 +94,13 @@ header,
 #save {
   gap: 10px;
   padding: 11px 18px;
+  min-height: 44px;
   border: 1.5px solid;
   border-radius: 30px;
   font-size: 14px;
 }
 #save:hover {
-  background: #fff6;
+  background: var(--white-a40);
 }
 .body {
   margin: auto 0;
@@ -85,9 +112,10 @@ section {
   flex: none;
 }
 h1 {
-  font: 700 min(6.9vw, 12vh)/0.96 Georgia;
+  font: 700 min(6.9vw, 12vh)/0.96 var(--font-display);
   letter-spacing: -0.075em;
   margin: 0;
+  text-wrap: balance;
 }
 h1 span {
   white-space: nowrap;
@@ -107,16 +135,16 @@ p {
 .stamp {
   width: clamp(78px, 7.5vw, 145px);
   aspect-ratio: 0.92;
-  color: #fff3d8;
+  color: var(--cream-97);
   padding: 7px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   background: var(--ink);
-  outline: 5px dotted #fffaf0;
-  border: 4px solid #fffaf0;
-  box-shadow: 0 4px 9px #764c2130;
+  outline: 5px dotted var(--red-99);
+  border: 4px solid var(--red-99);
+  box-shadow: 0 4px 9px var(--brown-46-a19);
   transform: rotate(var(--tilt));
   transition: transform 0.22s;
   position: relative;
@@ -127,7 +155,7 @@ p {
   margin: 0 auto 4px;
 }
 .stamp span {
-  font: 600 clamp(12px, 1vw, 18px) Georgia;
+  font: 600 clamp(12px, 1vw, 18px) var(--font-display);
 }
 .stamp:hover,
 .stamp[aria-pressed='true'] {
@@ -140,25 +168,49 @@ p {
   position: absolute;
   right: -10px;
   top: -11px;
-  background: #153779;
-  color: white;
+  background: var(--violet-36);
+  color: var(--white);
   border-radius: 100%;
   width: 25px;
   height: 25px;
 }
 .stamp:focus-visible {
-  box-shadow: 0 0 0 9px #659ed1;
+  box-shadow: 0 0 0 9px var(--blue-68);
+}
+.acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+#book {
+  background: var(--violet-36-2);
+  color: var(--cream-98);
+  text-decoration: none;
 }
 #flip {
-  background: #173974;
-  color: #fff6df;
-  gap: 16px;
+  gap: 10px;
+  border: 1.5px solid;
+}
+#book,
+#flip {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  white-space: nowrap;
+  transition: transform 0.16s ease-out;
   border-radius: 30px;
   font-weight: 650;
-  padding: 14px 24px;
+  padding: 10px 20px;
+}
+#book:hover {
+  background: var(--violet-30);
 }
 #flip:hover {
-  background: #0f2b5a;
+  background: var(--white-a40);
+}
+#book:active,
+#flip:active {
+  transform: scale(0.97);
 }
 #paper {
   flex: 1;
@@ -170,9 +222,9 @@ p {
   content: '';
   position: absolute;
   inset: 1% 2% 0;
-  background: #fff6de;
+  background: var(--cream-98-2);
   transform: rotate(-8deg);
-  box-shadow: 0 18px 26px #8f663739;
+  box-shadow: 0 18px 26px var(--brown-54-a22);
 }
 .card {
   display: grid;
@@ -187,8 +239,8 @@ p {
   grid-area: 1/1;
   backface-visibility: hidden;
   padding: 1.3vw;
-  background: #fffbef;
-  box-shadow: 0 8px 22px #74562a35;
+  background: var(--cream-99);
+  box-shadow: 0 8px 22px var(--brown-48-a21);
   position: relative;
 }
 .front {
@@ -208,11 +260,11 @@ p {
   justify-content: space-between;
   gap: 12px;
   padding: 10px 0 0;
-  font: italic bold 2.5vw Georgia;
+  font: italic bold 2.5vw var(--font-display);
   letter-spacing: -0.065em;
 }
 .caption small {
-  font: 600 1vw DM;
+  font: 600 max(12px, 1vw) var(--font-text);
   letter-spacing: 0;
 }
 .back {
@@ -224,11 +276,11 @@ p {
   gap: 1.6vw;
 }
 .backhead {
-  border-bottom: 1px solid #aaa387;
+  border-bottom: 1px solid var(--sand-71);
   padding-bottom: 12px;
 }
 h2 {
-  font: italic bold 3.1vw Georgia;
+  font: italic bold 3.1vw var(--font-display);
   letter-spacing: -0.06em;
   margin: 0;
 }
@@ -236,7 +288,7 @@ h2 {
   padding: 9px;
   border: 1px dashed currentColor;
   transform: rotate(6deg);
-  font: 600 1.1vw DM;
+  font: 600 max(12px, 1.1vw) var(--font-text);
 }
 h3 {
   margin: 0;
@@ -296,15 +348,12 @@ footer {
     font-size: 15px;
   }
   #stamps,
-  #flip {
+  .acts {
     justify-content: center;
   }
   #stamps {
     margin: 26px 0;
     gap: 23px;
-  }
-  #flip {
-    margin: auto;
   }
   .front {
     padding: 10px;
@@ -317,7 +366,7 @@ footer {
   }
   .caption small,
   .backhead span {
-    font-size: 11px;
+    font-size: 12px;
   }
   .back {
     gap: 12px;
@@ -351,9 +400,6 @@ footer {
   .caption {
     font-size: 20px;
   }
-  .caption small {
-    font-size: 10px;
-  }
 }
 @media (max-width: 350px) {
   .brand {
@@ -368,12 +414,12 @@ footer {
   h2 {
     font-size: 24px;
   }
-  .backhead span {
-    font-size: 10px;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
     transition: none !important;
   }
 }
@@ -381,40 +427,34 @@ footer {
 <header><div class="brand"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="18" cy="18" r="16"/><ellipse cx="18" cy="18" rx="7.5" ry="16"/><path d="M2 18h32M6 8q12 6 24 0M6 28q12-6 24 0"/></svg>Postmarked</div>
 <button id="save"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 1v13m-5-5 5 5 5-5M2 13v5h16v-5"/></svg>Save itinerary</button></header>
 <div class="body">
-<section><h1>48 hours <br><span>in Lisbon.</span></h1><p>Pick a stamp and flip the postcard for a weekend built around what you love.</p>
+<section><h1>48 hours <br><span>in Lisbon.</span></h1><p>Pick a stamp. The postcard turns over and shows a weekend built around what you love.</p>
+<!-- Your themes. The words on the stamp, the title and the two days on the back of the card, and the page to book.
+     data-photo is optional: a picture for this theme, for example data-photo="market.jpg". Empty keeps the one on the card -->
 <div id="stamps" role="group" aria-label="Choose a weekend theme">
-<button class="stamp" style="--ink:#c34727;--tilt:-4deg"><svg viewBox="0 0 50 44" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14Q25-8 46 14l-5 20Q26 43 9 34zM4 14Q24 30 46 14M12 21l3 13m5-10 1 12m7-12v12m9-15-2 14"/><ellipse cx="25" cy="13" rx="13" ry="6"/></svg><span>Food</span></button>
-<button class="stamp" style="--ink:#1e5c99;--tilt:5deg"><svg viewBox="0 0 50 44" fill="none" stroke="currentColor" stroke-width="2"><path d="M25 3v28H5zM30 10l11 20H30zM3 34q5-3 10 0t10 0 10 0 10 0M3 40q5-3 10 0t10 0 10 0 10 0"/></svg><span>Coast</span></button>
-<button class="stamp" style="--ink:#537647;--tilt:-3deg"><svg viewBox="0 0 50 44" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14 25 2l21 12zM6 18h38M10 20v14m10-14v14m10-14v14m10-14v14M6 36h38M3 41h44"/></svg><span>Culture</span></button>
+<button class="stamp" style="--ink:#bb4222;--tilt:-4deg" data-photo="" data-href="#food" data-title="A table for two"
+ data-one="Begin in Belém with a warm custard tart. Walk by the river, then head for the food stalls at Mercado da Ribeira."
+ data-two="Find a neighborhood café in Graça. Take a long lunch in Alfama and end the day with a cherry liqueur in Rossio."><svg viewBox="0 0 50 44" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14Q25-8 46 14l-5 20Q26 43 9 34zM4 14Q24 30 46 14M12 21l3 13m5-10 1 12m7-12v12m9-15-2 14"/><ellipse cx="25" cy="13" rx="13" ry="6"/></svg><span>Food</span></button>
+<button class="stamp" style="--ink:#1e5c99;--tilt:5deg" data-photo="" data-href="#coast" data-title="Along the water"
+ data-one="Walk the riverfront from the Tower of Belém toward the MAAT. Stay for the sunset over the Tagus."
+ data-two="Take the train west to Cascais. Walk the promenade toward Estoril with a picnic stop at the beach."><svg viewBox="0 0 50 44" fill="none" stroke="currentColor" stroke-width="2"><path d="M25 3v28H5zM30 10l11 20H30zM3 34q5-3 10 0t10 0 10 0 10 0M3 40q5-3 10 0t10 0 10 0 10 0"/></svg><span>Coast</span></button>
+<button class="stamp" style="--ink:#537647;--tilt:-3deg" data-photo="" data-href="#culture" data-title="Tiles &amp; tales"
+ data-one="Explore the courtyards and painted tiles at the National Tile Museum. Wander the lanes of Alfama after lunch."
+ data-two="Look for contemporary art in Chiado. Browse the bookshops and spend the evening listening to fado."><svg viewBox="0 0 50 44" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14 25 2l21 12zM6 18h38M10 20v14m10-14v14m10-14v14m10-14v14M6 36h38M3 41h44"/></svg><span>Culture</span></button>
 </div>
-<button id="flip"><span>Flip postcard</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 9c5-7 17-7 20 0m-7 0h7V2M2 15c5 7 17 7 20 0M2 22v-7h7"/></svg></button></section>
+<div class="acts">
+<!-- Main link: every stamp has its own address in data-href -->
+<a id="book" data-primary href="#food">Book this weekend</a>
+<button id="flip"><span>Flip postcard</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 9c5-7 17-7 20 0m-7 0h7V2M2 15c5 7 17 7 20 0M2 22v-7h7"/></svg></button></div></section>
 <div id="paper"><div class="card">
 <div class="front"><img src="../assets/postcard.webp" alt="Yellow tram on a sunny hillside above the Lisbon waterfront"><div class="caption">Lisboa, Portugal<small id="edition"></small></div></div>
 <div class="back" aria-hidden="true"><div class="backhead"><h2 id="trip"></h2><span>Lisboa<br>48h</span></div><div><h3>Day one</h3><p id="first"></p></div><div><h3>Day two</h3><p id="second"></p></div></div>
-</div></div></div><footer>Weekend guides &nbsp; / &nbsp; Portugal</footer>
+</div></div></div><footer>Weekend guides to Portugal</footer>
 </main><script>
 const $ = (s) => document.querySelector(s)
-const guides = [
-  [
-    'Food',
-    'A table for two',
-    'Begin in Belém with a warm custard tart. Walk by the river, then head for the food stalls at Mercado da Ribeira.',
-    'Find a neighborhood café in Graça. Take a long lunch in Alfama and end the day with a cherry liqueur in Rossio.',
-  ],
-  [
-    'Coast',
-    'Along the water',
-    'Walk the riverfront from the Tower of Belém toward the MAAT. Stay for the sunset over the Tagus.',
-    'Take the train west to Cascais. Walk the promenade toward Estoril with a picnic stop at the beach.',
-  ],
-  [
-    'Culture',
-    'Tiles & tales',
-    'Explore the courtyards and painted tiles at the National Tile Museum. Wander the lanes of Alfama after lunch.',
-    'Look for contemporary art in Chiado. Browse the bookshops and spend the evening listening to fado.',
-  ],
-]
-const stamps = [...document.querySelectorAll('.stamp')]
+const stamps = [...document.querySelectorAll('.stamp')],
+  guides = stamps.map(({ textContent, dataset: { title, one, two } }) => [textContent.trim(), title, one, two]),
+  photo = $('.front img'),
+  usual = photo.getAttribute('src')
 let choice = 0,
   flipped = false
 function show(turn) {
@@ -433,17 +473,27 @@ function select(i) {
   $('#trip').textContent = title
   $('#first').textContent = first
   $('#second').textContent = second
+  $('#book').href = stamps[i].dataset.href
+  photo.src = stamps[i].dataset.photo || usual
 }
-stamps.forEach((el, i) => (el.onclick = () => select(i)))
+// A stamp turns the card to its two days
+stamps.forEach(
+  (el, i) =>
+    (el.onclick = () => {
+      select(i)
+      show(true)
+    }),
+)
 $('#flip').onclick = () => show(!flipped)
 $('#save').onclick = () => {
   const [theme, title, first, second] = guides[choice]
   const a = document.createElement('a')
-  a.download = 'lisbon-' + theme.toLowerCase() + '.txt'
+  a.download = 'weekend-' + theme.toLowerCase() + '.txt'
   a.href = URL.createObjectURL(
     new Blob(
       [
-        '48 hours in Lisbon / ' +
+        $('h1').textContent.trim() +
+          '\n' +
           title +
           '\n\nDay one\n' +
           first +
@@ -459,4 +509,23 @@ $('#save').onclick = () => {
 }
 select(0)
 show(false)
+// Type any words over the headline: they wrap, and get smaller only when they need more room.
+// lines is how many lines of the full size it may take up
+function fitHeadline(h, lines, width = () => h.parentElement.clientWidth) {
+  const words = document.createRange()
+  const fit = () => {
+    h.style.fontSize = ''
+    const style = getComputedStyle(h),
+      tall = parseFloat(style.lineHeight) * lines + 2
+    for (let size = parseFloat(style.fontSize); size > 26; h.style.fontSize = (size *= 0.96) + 'px') {
+      words.selectNodeContents(h)
+      if (words.getBoundingClientRect().width <= width() + 2 && h.offsetHeight <= tall) break
+    }
+  }
+  document.fonts.ready.then(fit)
+  addEventListener('resize', fit)
+  fit()
+  return fit
+}
+fitHeadline($('h1'), 2.1)
 </script></body></html>

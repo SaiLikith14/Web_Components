@@ -1,18 +1,18 @@
 === meta
 { dir: 'hero-sections/21-poke-the-jelly', p: 'jl', title: 'Poke the Jelly', brand: 'Setting Point', style: 'Real-time 3D you can touch', diff: 'advanced', genre: 'playful',
-  summary: 'A glossy fruit jelly in real 3D, set in front of one giant word. Poke it and it wobbles.',
+  summary: 'A glossy fruit jelly in real 3D stands in front of a giant headline. Poke it and it wobbles.',
   interaction: 'Poke, drag or shove the jelly, and change its flavour. It moves on real springs.',
   fonts: ['Modak', 'Quicksand:wght@600;700'],
   sig: 'a jelly that bends the giant word behind it',
-  crit: 'P5 H5 E5 S5 R4 V5 · weakest: R, it needs WebGL; without it the word, the sentence and the button still make a full hero',
+  crit: 'P5 H5 E5 S5 R5 V5 · weakest: E, it needs WebGL; without it the headline, the sentence and the button still make a full hero',
   doc: {
-    what: 'Build a hero for Setting Point, a fictional shop that sends fresh fruit jelly by post. One real-time 3D jelly stands on a plate in front of a single giant word. It is see-through, it bends the letters behind it, and it wobbles when touched. It should make people grin and poke it again.',
-    comp: 'The word "Wobble" fills the width of the screen, its middle hidden behind the jelly. The jelly stands on a white plate in the centre, about six tenths of the screen high. The brand sits top left. The sentence and the order button sit bottom left, and the four flavours are listed bottom right. On phones the word is above, the jelly fills the middle, and the words, flavours and button follow under the plate.',
+    what: 'Build a hero for Setting Point, a fictional shop that sends fresh fruit jelly by post. One real-time 3D jelly stands on a plate in front of a giant headline. It is see-through, it bends the letters behind it, and it wobbles when touched. It should make people grin and poke it again. Another business can put a photo of its own product in the place of the jelly, and it wobbles in the same way.',
+    comp: 'A one-word headline fills the width of the screen, with the jelly in front of its middle. A longer headline takes two or three lines and stays above the jelly, so no word is hidden. The jelly stands on a white plate in the centre, about six tenths of the screen high. The brand sits top left. The sentence and the order button sit bottom left, and the four flavours are listed bottom right. On phones the word is above, the jelly fills the middle, and the words, flavours and button follow under the plate.',
     art: 'One flat field of colour for each flavour, with the word in a dark version of the same hue. Modak for the word, because it is as fat and soft as the product. Quicksand at 700 for everything else. The jelly gets its look from light: colour that deepens where it is thick, two window reflections, whole cherries inside, and a glow of its own colour on the plate.',
     inter: 'The jelly drops onto the plate when the page opens. A press pushes a dent where the pointer is and sets the whole body swinging; holding and dragging pulls it over, and letting go springs it back. Moving the pointer fast across it gives it a shove. Changing the flavour recolours the page at once with a small bounce.',
     acc: 'The headline is real text behind the canvas, and the canvas is hidden from screen readers. A "Poke it" button does the same as a press. Flavours are radio buttons. The drawing loop sleeps when the jelly is at rest, off screen or in a hidden tab. Reduced motion shows the jelly standing still and skips the drop and the wobble. Without WebGL the word, sentence and buttons remain.',
-    content: 'Word: "Wobble". Sentence: "Real fruit jelly, set overnight and posted on ice." Button: "Order a jelly, $24". Flavours: Cherry, Lime, Blood orange, Blackcurrant. Say that prices are samples.',
-    accept: ['The letters behind the jelly are visibly bent by it, and line up with the real letters at its edge.', 'A poke on the left pushes it right, and it comes to rest in about two seconds.', 'The jelly never leaves the plate or clips through it.', 'Changing the flavour changes the field, the word, the jelly and the fruit.', 'The loop stops when nothing moves.', 'The word, sentence and button are visible at 1280 by 800.'] } }
+    content: 'To use your own words, type plain text over the heading in the HTML: the script splits it into even lines and shrinks it only when it has to, and hand-made lines can be kept by wrapping each one in a span. To show another product, take the <img class="jl-own"> line out of its comment and put in a picture, best with a clear background; the jelly and plate then disappear, and the picture stands there and wobbles on the same springs. Sample headline: "Wobble". Sentence: "Real fruit jelly, set overnight and posted on ice." Button: "Order a jelly, $24". Flavours: Cherry, Lime, Blood orange, Blackcurrant. The flavours are four colour sets for the page and can be renamed. Say that prices are samples.',
+    accept: ['A headline of seven words is split into lines, fits the screen and is not covered by the jelly.', 'The letters behind the jelly are visibly bent by it, and line up with the real letters at its edge.', 'A poke on the left pushes it right, and it comes to rest in about two seconds.', 'The jelly never leaves the plate or clips through it.', 'Changing the flavour changes the field, the word, the jelly and the fruit.', 'The loop stops when nothing moves.', 'The word, sentence and button are visible at 1280 by 800.'] } }
 === css
 :root {
   --jl-bg: oklch(85% 0.1 8);
@@ -31,8 +31,9 @@
   --jl-orange-fruit: oklch(48% 0.17 34);
   --jl-currant-bg: oklch(82% 0.075 308);
   --jl-currant-ink: oklch(29% 0.12 308);
-  --jl-currant-jelly: oklch(43% 0.19 318);
+  --jl-currant-jelly: oklch(55% 0.21 318);
   --jl-currant-fruit: oklch(22% 0.08 305);
+  --jl-shade: oklch(20% 0.06 16 / 0.35);
   --jl-focus: var(--jl-ink);
   --jl-font: "Quicksand", "Segoe UI", system-ui, sans-serif;
   --jl-fat: "Modak", "Arial Black", system-ui, sans-serif;
@@ -46,7 +47,9 @@
 .jl-brand { font-size: 1.375rem; letter-spacing: -0.03em; }
 .jl-top a { padding-block: 12px; color: inherit; text-underline-offset: 5px; text-decoration-thickness: 2px; }
 .jl-top a:hover { text-decoration-thickness: 4px; }
-.jl-word { align-self: center; justify-self: center; margin-top: -2svh; font: 400 min(30.5cqi, 74svh)/0.8 var(--jl-fat); letter-spacing: -0.02em; white-space: nowrap; }
+.jl-word { align-self: center; justify-self: center; margin-top: -2svh; font: 400 min(30.5cqi, 74svh)/0.8 var(--jl-fat); letter-spacing: -0.02em; text-align: center; }
+.jl-word[data-long] { align-self: start; margin-top: 12px; line-height: 0.88; }
+.jl-own { position: absolute; z-index: 1; left: 50%; bottom: 36px; height: min(56svh, 40cqi); max-width: 46cqi; translate: -50% 0; border-radius: 24px; transform-origin: 50% 100%; object-fit: cover; filter: drop-shadow(0 22px 18px var(--jl-shade)); cursor: grab; }
 .jl canvas { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; touch-action: pan-y; }
 .jl-foot { z-index: 2; display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; pointer-events: none; }
 .jl-foot > * { pointer-events: auto; }
@@ -68,7 +71,8 @@
 
 @media (max-width: 767px), (max-width: 1023px) and (orientation: portrait) {
   .jl { height: auto; min-height: 100svh; grid-template-rows: auto auto minmax(0, 1fr); padding: 16px 20px 24px; }
-  .jl-word { margin-top: 4px; font-size: 30.5cqi; }
+  .jl-word, .jl-word[data-long] { margin-top: 4px; font-size: 30.5cqi; }
+  .jl-own { bottom: auto; top: 45%; height: min(66cqi, 33svh); max-width: 86cqi; translate: -50% -50%; }
   .jl-foot { display: grid; gap: 16px; margin-top: min(86vw, 52svh); align-self: end; }
   .jl-pick { order: -1; grid-template-columns: 1fr 1fr; justify-items: start; column-gap: 16px; }
   .jl-pick label { font-size: 1.125rem; }
@@ -83,6 +87,9 @@
   <div class="jl-top"><p class="jl-brand">Setting Point</p><a href="#">What is in it</a></div>
   <h1 class="jl-word" id="jl-word">Wobble</h1>
   <canvas aria-hidden="true"></canvas>
+  <!-- Something else to poke: take the next line out of this comment and put in your own picture. A photo with a clear background looks best. It stands where the jelly stood and wobbles the same way.
+  <img class="jl-own" src="your-product.png" alt="Say what it shows">
+  -->
   <div class="jl-foot">
     <div>
       <p class="jl-say">Real fruit jelly, set overnight and posted on ice.</p>
@@ -98,8 +105,21 @@
   </div>
 </section>
 === js
-const canvas = $('canvas'), word = $('.jl-word'), note = $('.jl-note');
-const still = matchMedia('(prefers-reduced-motion: reduce)');
+const canvas = $('canvas'), word = $('.jl-word'), note = $('.jl-note'), own = $('.jl-own');
+const still = matchMedia('(prefers-reduced-motion: reduce)'), narrow = matchMedia('(max-width: 767px), (max-width: 1023px) and (orientation: portrait)');
+
+{{kit:headline}}
+
+const ready = document.fonts.load('400 100px Modak', word.textContent).catch(() => {}).then(() => document.fonts.ready);
+// A short headline is as big as the page, with the jelly in front of its middle. A longer one takes more lines and stays above the jelly.
+function fit() {
+  const top = $('.jl-top'), width = top.clientWidth, w = root.clientWidth, h = root.clientHeight; delete word.dataset.long;
+  if (narrow.matches) { word.dataset.long = ''; fitHeadline(word, { lines: 5, room: () => ({ width, height: innerHeight * 0.36 }) }); return; }
+  if (fitHeadline(word, { lines: 1, room: () => ({ width, height: h * 0.6 }) }).px > w * 0.15) return;
+  word.dataset.long = '';
+  const jelly = h - Math.min(h * 0.335, w * 0.202) * 1.88;
+  fitHeadline(word, { lines: 3, room: () => ({ width, height: jelly - top.offsetTop - top.offsetHeight + 24 }) });
+}
 const gl = canvas.getContext('webgl2', { alpha: true, antialias: true, premultipliedAlpha: true });
 $('[data-primary]').addEventListener('click', () => { note.textContent = `One ${$('input:checked').parentElement.textContent.trim().toLowerCase()} jelly. This is a demo, so nothing is sent.`; });
 
@@ -256,15 +276,16 @@ function start() {
 
   // The word is drawn again on a hidden canvas, in the same place, so the jelly has something to bend
   function paper() {
-    const box = root.getBoundingClientRect(), cs = getComputedStyle(word), range = document.createRange();
-    range.selectNodeContents(word);
-    const at = range.getBoundingClientRect(), k = Math.min(1, 1600 / box.width);
+    const box = root.getBoundingClientRect(), cs = getComputedStyle(word), range = document.createRange(), k = Math.min(1, 1600 / box.width);
     page.width = Math.round(box.width * k); page.height = Math.round(box.height * k);
     ink.setTransform(k, 0, 0, k, 0, 0);
     ink.fillStyle = cs.getPropertyValue('--jl-bg'); ink.fillRect(0, 0, box.width, box.height);
     ink.fillStyle = cs.color; ink.font = `400 ${cs.fontSize} ${cs.fontFamily}`; ink.letterSpacing = cs.letterSpacing;
-    const m = ink.measureText(word.textContent), high = m.fontBoundingBoxAscent + m.fontBoundingBoxDescent;
-    ink.fillText(word.textContent, at.left - box.left, at.top - box.top + (at.height - high) / 2 + m.fontBoundingBoxAscent);
+    for (const line of word.children) {
+      range.selectNodeContents(line);
+      const at = range.getBoundingClientRect(), m = ink.measureText(line.textContent), high = m.fontBoundingBoxAscent + m.fontBoundingBoxDescent;
+      ink.fillText(line.textContent, at.left - box.left, at.top - box.top + (at.height - high) / 2 + m.fontBoundingBoxAscent);
+    }
     gl.bindTexture(gl.TEXTURE_2D, tex);
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.SRGB8_ALPHA8, gl.RGBA, gl.UNSIGNED_BYTE, page);
@@ -273,8 +294,8 @@ function start() {
     gl.uniform3fv(U.uTint, read('--jl-jelly')); gl.uniform3fv(U.uFruit, read('--jl-fruit')); gl.uniform3fv(U.uBg, read('--jl-bg')); gl.uniform3fv(U.uPlate, read('--jl-plate'));
   }
   function size() {
-    const w = root.clientWidth, h = root.clientHeight, dpr = Math.min(devicePixelRatio || 1, 2);
-    const slim = matchMedia('(max-width: 767px), (max-width: 1023px) and (orientation: portrait)').matches, edge = root.getBoundingClientRect().top;
+    fit();
+    const w = root.clientWidth, h = root.clientHeight, dpr = Math.min(devicePixelRatio || 1, 2), slim = narrow.matches, edge = root.getBoundingClientRect().top;
     W = w; H = h;
     canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
     gl.viewport(0, 0, canvas.width, canvas.height);
@@ -294,6 +315,7 @@ function start() {
   tilt.x = tilt.to = 0.3; turn.x = turn.to = -0.12;
 
   function draw() {
+    if (own) { const tall = 1 + Math.max(-0.3, Math.min(0.3, sq.x)); own.style.transform = `translateY(${(-drop * unit).toFixed(1)}px) skewX(${(-lx.x * 24).toFixed(2)}deg) scale(${(1 / Math.sqrt(tall)).toFixed(3)}, ${tall.toFixed(3)})`; return; }
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     const ry = turn.x, rx = tilt.x, eye = [-Math.sin(ry) * Math.cos(rx) * 7, 0.45 + Math.sin(rx) * 7, Math.cos(ry) * Math.cos(rx) * 7];
     gl.uniform2f(U.uView, ry, rx); gl.uniform3fv(U.uEye, eye);
@@ -353,10 +375,11 @@ function start() {
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) wake(); }).observe(root);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { late = 0; wake(); } });
   canvas.addEventListener('webglcontextlost', () => { root.dataset.flat = ''; });
-  document.fonts.load(`400 100px Modak`, 'Wobble').catch(() => {}).then(() => document.fonts.ready).then(() => {
+  if (own) own.draggable = false;
+  ready.then(() => {
     if (!still.matches) drop = 2.4;
     size(); new ResizeObserver(size).observe(root);
   });
 }
 if (gl) { try { start(); } catch (e) { root.dataset.flat = ''; console.warn(e.message); } } else root.dataset.flat = '';
-if (root.dataset.flat === '') $$('.jl-pick input').forEach((r) => r.addEventListener('change', () => { root.dataset.flavour = r.value; }));
+if (root.dataset.flat === '') { ready.then(() => { fit(); new ResizeObserver(fit).observe(root); }); $$('.jl-pick input').forEach((r) => r.addEventListener('change', () => { root.dataset.flavour = r.value; })); }

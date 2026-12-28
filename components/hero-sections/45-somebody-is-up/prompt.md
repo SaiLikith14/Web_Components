@@ -4,30 +4,11 @@ Build a hero for Night Desk, a fictional pharmacy that never closes. The view go
 
 ## Composition
 
-The headline stands in the dark sky at the left, over two lines, with the sentence and the button under it. The avenue runs to a point right of the middle, where the cross hangs. The hour and its slider sit in a slim row at the bottom left.
+The headline stands in the dark sky at the left, over two or three lines, with the sentence and the button under it. The night is a little deeper behind them, so small words stay easy to read. The avenue runs to a point right of the middle, where the cross hangs. The hour and its slider sit in a slim row at the bottom left.
 
 ## Art direction
 
 Teal black above, sodium orange below, both only as fog and light on concrete. Windows are warm white, a few are blue from a television. Bodoni Moda SC in soft bone for the headline, Bai Jamjuree for the rest.
-
-## Exact values
-
-Match these values. They were measured from the finished component.
-
-**Colours**
-
-- `#021215` bg (page background, fills, text)
-- `#f3ead9` ink (text, fills, hover)
-- `#c5bda8` soft (text, fills)
-- `#d67523` lamp (fills)
-- `#27ef8e` cross (fills)
-- `#27ef8e` focus (focus ring)
-
-**Type and sizes**
-
-- Largest words ("Somebody") at 1440px wide: Bodoni Moda SC, 149.8px, weight 500, line height 0.9, letter spacing -0.035em. At 390px wide: 67.9px.
-- Body text: Bai Jamjuree, 19px, weight 500, line height 1.4, letter spacing 0, in `#f3ead9`.
-- Main button "Ring the night desk": 54px tall, corners 4px, side padding 28px, 17px at weight 700, `#021215` on `#27ef8e`.
 
 ## Interaction
 

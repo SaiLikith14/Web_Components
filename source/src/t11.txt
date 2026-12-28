@@ -8,12 +8,12 @@
   live: 'We meet on Tuesday at 6.30 by the bandstand · you may come with every excuse intact, so the button for Tuesday is never off',
   doc: {
     what: 'Build a call to action for Slow Miles, a fictional running club for slow runners. The section says the visitor\'s excuses out loud, as big as the page, and lets them strike each one out. Every excuse gets a short, kind reply.',
-    comp: 'The headline and one sentence share the top row at a modest size. Four excuses fill the middle, one per line, in type so large that the longest nearly touches the right edge. The reply to a struck excuse appears at the right end of its own line. The button sits at the bottom left with the place and time beside it. On phones the reply drops under its excuse.',
+    comp: 'The headline and one sentence share the top row at a modest size. Four excuses fill the middle, one per line, in very large type. The first is already struck out with its reply beside it, so the page explains itself. The reply to a struck excuse appears at the right end of its own line. The button sits at the bottom left with the place and time beside it. On phones the reply drops under its excuse.',
     art: 'Bright yellow, black and one red. Antonio at 700 for the excuses, 600 for the headline and 400 for replies. The strike is a thick red bar with slightly uneven ends, a little tilted, drawn across the full words. Struck excuses fade to a darker yellow so the replies come forward. No runners, no shoes, no motion lines.',
-    inter: 'Each excuse is a toggle. Pressing it draws the strike from left to right in 260ms and shows the reply. Pressing again brings the excuse back. The button counts along: "Come with 3 excuses", then "Come with one excuse", and finally "No excuses left. Come on Tuesday". The button works in every state, because excuses are welcome too.',
+    inter: 'Each excuse is a toggle. Pressing it draws the strike from left to right in 260ms and shows the reply. Pressing again brings the excuse back. The button counts along: "Come with 3 excuses", then "Come with one excuse", and finally "No excuses left. Come on Tuesday". Until the first press it simply says "Come on Tuesday". The button works in every state, because excuses are welcome too.',
     acc: 'Each excuse is a button with a pressed state, and its reply is linked to it as a description. The replies are real text in the page, hidden until they are needed. The count is announced through the button text and a status line. The strike is not the only sign: the colour and the reply change as well. Reduced motion shows the strike at once. With scripting off, all replies are visible.',
-    content: 'Headline: "What is stopping you?" Excuses: "I am too slow", "It might rain", "I only own old shoes", "I will be the only new one". Replies are one sentence each. Meeting point: the bandstand, Tuesday at 6.30. The club is invented. No body talk, no calories, no shame.',
-    accept: ['All four excuses can be struck and brought back.', 'The button always counts the excuses that are left.', 'The strike covers the words at every width, even when an excuse wraps.', 'Replies never push the lines around on desktop.', 'The button is visible at 1280 by 800.'] } }
+    content: 'Headline: "What is stopping you?" Excuses: "I am too slow", "It might rain", "I only own old shoes", "I will be the only new one". Replies are one sentence each. Meeting point: the bandstand, Tuesday at 6.30. The club is invented. No body talk, no calories, no shame. Every word is in the HTML, so type over the excuses and the replies, and add or remove lines freely; a long excuse wraps and the strike covers each of its lines. A dentist, a language class or a gym can use the same section with other worries.',
+    accept: ['One excuse is struck and one reply shows before any press.', 'All four excuses can be struck and brought back.', 'The button always counts the excuses that are left.', 'The strike covers the words at every width, even when an excuse wraps.', 'Replies never push the lines around on desktop.', 'The button is visible at 1280 by 800.'] } }
 === css
 :root {
   --nx-bg: oklch(89% 0.185 98);
@@ -35,7 +35,7 @@
 .nx-say:active { transform: translateY(1px); }
 .nx-say:focus-visible { outline-offset: 0; }
 .nx-say[aria-pressed="true"] { color: var(--nx-gone); }
-.nx-line { position: absolute; inset: 53% -12px auto; height: 0.11em; background: var(--nx-red); clip-path: polygon(0 18%, 42% 0, 100% 26%, 99% 82%, 55% 100%, 0.4% 88%); transform: rotate(-0.8deg) scaleX(0); transform-origin: 0 50%; transition: transform 260ms cubic-bezier(0.3, 0.8, 0.3, 1); }
+.nx-line { position: absolute; inset: calc(53% + var(--down, 0em)) -12px auto; height: 0.11em; background: var(--nx-red); clip-path: polygon(0 18%, 42% 0, 100% 26%, 99% 82%, 55% 100%, 0.4% 88%); transform: rotate(-0.8deg) scaleX(0); transform-origin: 0 50%; transition: transform 260ms cubic-bezier(0.23, 1, 0.32, 1); }
 .nx-say[aria-pressed="true"] .nx-line { transform: rotate(-0.8deg); }
 .nx-back { max-width: 26ch; font-size: clamp(1.25rem, 1rem + 0.6vw, 1.625rem); line-height: 1.25; }
 .nx[data-js] .nx-item:not(:has([aria-pressed="true"])) .nx-back { visibility: hidden; }
@@ -67,7 +67,7 @@
   </div>
   <ul class="nx-list" data-list>
     <li class="nx-item">
-      <button class="nx-say" type="button" aria-pressed="false" aria-describedby="nx-b1">I am too slow<span class="nx-line" aria-hidden="true"></span></button>
+      <button class="nx-say" type="button" aria-pressed="true" aria-describedby="nx-b1">I am too slow<span class="nx-line" aria-hidden="true"></span></button>
       <p class="nx-back" id="nx-b1">So are we. It is in the name. Nobody gets left behind.</p>
     </li>
     <li class="nx-item">
@@ -89,11 +89,25 @@
   </div>
 </section>
 === js
-const go = $('[data-primary]'), status = $('[data-status]'), says = $$('.nx-say'), place = status.textContent;
+const go = $('[data-primary]'), status = $('[data-status]'), says = $$('.nx-say'), place = status.textContent, come = go.textContent;
+
+// One strike for every line an excuse takes.
+function lines() {
+  says.forEach((s) => {
+    const css = getComputedStyle(s), high = parseFloat(css.lineHeight), n = Math.max(1, Math.round(s.offsetHeight / high));
+    const all = s.querySelectorAll('.nx-line');
+    if (all.length === n) return;
+    all.forEach((l, i) => { if (i) l.remove(); });
+    for (let i = 1; i < n; i++) s.append(all[0].cloneNode());
+    s.querySelectorAll('.nx-line').forEach((l, i) => l.style.setProperty('--down', `${((i - (n - 1) / 2) * high) / parseFloat(css.fontSize)}em`));
+  });
+}
+new ResizeObserver(lines).observe(root);
+document.fonts.load('700 100px Antonio').then(lines);
 
 function count() {
   const left = says.filter((s) => s.getAttribute('aria-pressed') === 'false').length;
-  go.textContent = left === says.length ? 'Come on Tuesday' : left > 1 ? `Come with ${left} excuses` : left ? 'Come with one excuse' : 'No excuses left. Come on Tuesday';
+  go.textContent = left === says.length ? come : left > 1 ? `Come with ${left} excuses` : left ? 'Come with one excuse' : `No excuses left. ${come}`;
   status.textContent = place;
 }
 says.forEach((s) => s.addEventListener('click', () => {

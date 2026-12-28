@@ -7,12 +7,12 @@
   crit: 'P5 H5 E5 S5 R4 V5 · weakest: R, it leans on one strong photograph; any place with warm lights and people works',
   doc: {
     what: 'Build a hero for Eleven Stools, a fictional noodle bar. The visitor stands outside on a wet night and looks in through a steamed-up window. The headline has been written in the steam with a finger, and the lights of the bar show through the letters. It should make people cold, then hungry.',
-    comp: 'The window fills the whole screen. The headline is written across it in one line, a little above the middle. A solid booking slip hangs in the bottom right corner, about 380 pixels wide, and holds every word that must be read easily. On phones the window takes the top two thirds of the screen, the headline breaks into two lines, and the slip follows underneath at full width.',
+    comp: 'The window fills the whole screen. The headline is written across it, a little above the middle: a short one in one line, a longer one in two or three lines that move up, clear of the slip. A solid booking slip hangs in the bottom right corner, about 380 pixels wide, and holds every word that must be read easily. On phones the window takes the top two thirds of the screen, the headline breaks into two to three lines, and the slip follows underneath at full width.',
     art: 'The photograph brings the colour: lanterns, a blue curtain, dark wood. The fog is a pale blue grey. The slip is flat persimmon with near-black text and square corners. Playpen Sans Bold for the finger writing, as it has even strokes and round ends. Zen Kaku Gothic New for the slip, at 500, 700 and 900.',
-    inter: 'Moving the pointer over the glass wipes a wide, soft-edged streak and the sharp photo shows through. Water gathers at the bottom edge and runs down in stops and starts. The fog returns over about ten seconds, but never over the headline. Rain drops sit on the outside and show the bar upside down, as real drops do; some slide and leave a trail. On the slip, choosing stools and a time rewrites the button.',
-    acc: 'The headline is a real h1 kept in the page, and the canvas is hidden from screen readers. "Wipe the glass" does the same as the pointer. "Stop the rain" stops all movement that goes on by itself. Reduced motion starts with the rain stopped, and wiping still works. Text that must be read is on the solid slip, never on the glass. Without WebGL the photo is blurred with CSS and the headline is dark on pale fog.',
-    content: 'Headline: "Soup\u2019s on." Sentence: "Eleven stools, one broth, and the rain stays outside." Stools: 1 to 4. Times: 18:30, 20:00, 21:30. Button: "Save 2 stools at 20:00". Say that it is a sample bar and credit the photographer.',
-    accept: ['The photo is sharp inside the letters and blurred everywhere else.', 'Wiped streaks fill with fog again, and the headline does not.', 'Drops show an upside-down view of the photo.', 'The button always says the stools and time that are chosen.', 'Stopping the rain stops the drawing loop too.', 'The headline, sentence and button are visible at 1280 by 800.'] } }
+    inter: 'Moving the pointer over the glass wipes a wide, soft-edged streak and the sharp photo shows through. Water gathers at the bottom edge and runs down in stops and starts. The fog returns over about ten seconds, but never over the headline. Rain drops sit on the outside and show the bar upside down, as real drops do; some slide and leave a trail. No drop sits on or close to a letter, so the headline stays clear. On the slip, choosing stools and a time rewrites the button.',
+    acc: 'The headline is a real h1 kept in the page, and the canvas is hidden from screen readers. "Wipe the glass" does the same as the pointer. "Stop the rain" stops all movement that goes on by itself. Reduced motion starts with the rain stopped, and wiping still works. Text that must be read is on the solid slip, never on the glass. Without WebGL the photo is blurred with CSS and the headline is dark on pale fog, still split and sized to fit.',
+    content: 'To use your own words, type plain text over the heading in the HTML: the script splits it into even lines and shrinks it only when it has to, and hand-made lines can be kept by wrapping each one in a span. The photo behind the glass is an ordinary img: swap it for any place with warm lights, and keep crossorigin="anonymous" when it comes from another domain. Sample headline: "Soup\u2019s on." Sentence: "Eleven stools, one broth, and the rain stays outside." Stools: 1 to 4. Times: 18:30, 20:00, 21:30. Button: "Save 2 stools at 20:00". Say that it is a sample bar and credit the photographer.',
+    accept: ['Any headline typed in the h1 is split into lines and sized to fit above the booking slip.', 'The photo is sharp inside the letters and blurred everywhere else.', 'Wiped streaks fill with fog again, and the headline does not.', 'Drops show an upside-down view of the photo.', 'The button always says the stools and time that are chosen.', 'Stopping the rain stops the drawing loop too.', 'The headline, sentence and button are visible at 1280 by 800.'] } }
 === css
 :root {
   --rw-fog: oklch(80% 0.022 225);
@@ -31,7 +31,7 @@
 .rw-glass::after { content: ""; position: absolute; inset: 0; background: var(--rw-fog); opacity: 0.68; }
 .rw-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(16px); scale: 1.06; }
 .rw canvas { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; touch-action: pan-y; }
-.rw-word { position: relative; z-index: 1; margin-top: -42cqh; font: 700 min(19.5cqw, 46cqh)/0.9 var(--rw-finger); letter-spacing: -0.045em; white-space: nowrap; rotate: -2deg; }
+.rw-word { position: relative; z-index: 1; margin: -42cqh 0 0; text-align: center; font: 700 min(19.5cqw, 46cqh)/0.9 var(--rw-finger); letter-spacing: -0.045em; white-space: nowrap; rotate: -2deg; }
 .rw[data-live] .rw-glass::after { display: none; }
 .rw[data-live] .rw-word { opacity: 0; pointer-events: none; }
 .rw-slip { position: absolute; z-index: 2; right: max(32px, calc((100vi - 1760px) / 2)); bottom: 32px; width: 392px; padding: 24px; background: var(--rw-slip); }
@@ -60,14 +60,13 @@
   .rw { height: auto; min-height: 100svh; }
   .rw-glass { position: relative; height: 62svh; min-height: 400px; }
   .rw-word { margin-top: 0; font-size: min(31cqw, 40cqh); line-height: 0.95; }
-  .rw-word span { display: block; }
   .rw-slip { position: static; width: 100%; padding: 20px 20px 24px; }
 }
 === html
 <section class="rw" aria-labelledby="rw-word">
   <div class="rw-glass">
     {{img:h22-window:0:2000:class="rw-photo" crossorigin="anonymous"}}
-    <h1 class="rw-word" id="rw-word"><span>Soup’s</span> <span>on.</span></h1>
+    <h1 class="rw-word" id="rw-word">Soup’s on.</h1>
     <canvas aria-hidden="true"></canvas>
   </div>
   <form class="rw-slip">
@@ -97,6 +96,8 @@ const form = $('form'), save = $('[data-primary]'), say = $('[data-say]');
 const chosen = () => { const n = form.elements['rw-n'].value; return `${n} ${n === '1' ? 'stool' : 'stools'} at ${form.elements['rw-t'].value}`; };
 form.addEventListener('change', () => { save.textContent = `Save ${chosen()}`; say.textContent = ''; });
 form.addEventListener('submit', (e) => { e.preventDefault(); say.textContent = `Saved: ${chosen()}. This is a demo, so nothing is sent.`; });
+
+{{kit:headline}}
 
 const glass = $('.rw-glass'), canvas = $('canvas'), photo = $('.rw-photo'), rainBtn = $('[data-rain]');
 const still = matchMedia('(prefers-reduced-motion: reduce)');
@@ -144,7 +145,8 @@ void main() {
   vec3 a = beads(p * 1.05 + 3.0, uTime, 0.5), b = beads(p * 2.4 + 11.0, uTime * 1.3, 0.66);
   vec4 c = runs(p * 0.62, uTime), e = runs(p * 0.95 + 37.0, uTime * 1.25);
   float clear = wet(uv), text = smoothstep(0.3, 0.7, texture(uText, uv).r);
-  b *= 1.0 - max(max(c.w, e.w), text);
+  float near = 0.0; for (int i = 0; i < 8; i++) { float t = float(i) * 0.785; near = max(near, texture(uText, uv + vec2(cos(t), sin(t)) * 26.0 / uRes).r); }
+  near = max(near, text); b *= 1.0 - max(max(c.w, e.w), near); a *= 1.0 - near;
   vec2 slope = a.xy + b.xy * (1.0 - a.z) + c.xy * 1.1 + e.xy;
   float water = clamp(max(max(a.z, b.z), max(c.z, e.z)), 0.0, 1.0), trail = max(c.w, e.w);
 
@@ -177,11 +179,13 @@ void main() {
   color = vec4(col, 1.0);
 }`;
 
+// Without WebGL the headline is plain text on pale fog, and still has to fit
+function flat() { const fit = () => fitHeadline($('.rw-word'), { lines: 3, room: () => ({ width: glass.clientWidth * 0.9, height: glass.clientHeight * 0.4 }) }); fit(); new ResizeObserver(fit).observe(glass); }
 async function start() {
   await photo.decode();
-  await document.fonts.load('700 100px "Playpen Sans"', 'Soup’s on.').catch(() => {});
+  await document.fonts.load('700 100px "Playpen Sans"', $('.rw-word').textContent).catch(() => {});
   const gl = canvas.getContext('webgl2', { alpha: false, antialias: false });
-  if (!gl) return;
+  if (!gl) return flat();
   const prog = gl.createProgram();
   for (const [type, code] of [[gl.VERTEX_SHADER, '#version 300 es\nvoid main() { gl_Position = vec4(vec2(gl_VertexID % 2, gl_VertexID / 2) * 4.0 - 1.0, 0.0, 1.0); }'], [gl.FRAGMENT_SHADER, FRAG]]) {
     const s = gl.createShader(type); gl.shaderSource(s, code); gl.compileShader(s);
@@ -214,7 +218,11 @@ async function start() {
     gl.viewport(0, 0, canvas.width, canvas.height);
     const ph = photo.naturalWidth / photo.naturalHeight, me = W / H, unit = Math.max(46, Math.min(74, W * 0.05));
     gl.uniform2f(U.res, canvas.width, canvas.height); gl.uniform2f(U.cover, Math.min(1, me / ph), Math.min(1, ph / me)); gl.uniform2f(U.cell, W / unit, H / unit);
-    const h1 = $('.rw-word'), cs = getComputedStyle(h1), hb = h1.getBoundingClientRect(), cx = hb.left + hb.width / 2 - box.left, cy = hb.top + hb.height / 2 - box.top;
+    const h1 = $('.rw-word'), slip = form.getBoundingClientRect(), free = Math.min(H, slip.top - box.top - 12); h1.style.margin = '';
+    fitHeadline(h1, { lines: 3, room: () => ({ width: W * 0.92, height: free * 0.86 }) });
+    // Longer words move up, clear of the booking slip
+    if (free < H && h1.children.length > 1) h1.style.marginTop = `${free * 0.96 - H}px`;
+    const cs = getComputedStyle(h1), hb = h1.getBoundingClientRect(), cx = hb.left + hb.width / 2 - box.left, cy = hb.top + hb.height / 2 - box.top;
     h1.style.rotate = 'none';
     word.setTransform(HALF, 0, 0, HALF, 0, 0);
     word.translate(cx, cy); word.rotate(-Math.PI / 90); word.translate(-cx, -cy);

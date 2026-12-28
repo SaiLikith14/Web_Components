@@ -1,144 +1,101 @@
 === meta
-{ dir: 'feature-sections/09-live-captions', p: 'lc', title: 'Live Captions', brand: 'Subline', style: 'Full photo with working captions', diff: 'medium', genre: 'atmospheric',
-  summary: 'A full-screen workshop photo with captions you can play, translate, enlarge and move.',
-  interaction: 'Play four lines, switch between five languages, and change the size and place of the caption.',
+{ dir: 'feature-sections/09-live-captions', p: 'lc', title: 'Live Captions', brand: 'Long Grain', style: 'Full photo with a caption in five languages', diff: 'easy', genre: 'atmospheric',
+  summary: 'A full-screen workshop photo with a film caption and a booking button that switch between five languages.',
+  interaction: 'Press a language. The caption on the photo and the button change to it at once.',
   fonts: ['Atkinson Hyperlegible Next:wght@400;600;700', 'Noto Sans JP:wght@600'],
-  sig: 'the feature is demonstrated in the only place it matters, on the picture',
-  crit: 'P5 H5 E5 S5 R4 V5 · weakest: R, white text on a photo is risky; every caption brings its own solid black box',
+  sig: 'the invitation is set like a film caption, and the button changes language with it',
+  crit: 'P5 H5 E5 S5 R5 V5 · weakest: E, a language switch is plain; here it changes the one sentence that sells and the button beside it',
   doc: {
-    what: 'Build a feature section for Subline, a fictional captioning tool for video makers. The section is one full-screen photograph from a woodwork lesson, with real captions running on it. Three features, languages, size and position, are controls that change those captions. It should feel like a player, but honest that the picture is a still.',
-    comp: 'The photo fills the section. The headline sits at the top left over the dark part of the photo. The caption is centred near the bottom, or near the top when moved. One bar along the bottom edge holds play, languages, size and place. On phones the bar stacks into rows and the languages scroll sideways.',
-    art: 'Warm dark photo, white type, black caption box, and one amber for the active control. Atkinson Hyperlegible Next, made for easy reading, for everything, and Noto Sans JP for Japanese. The bar is solid near-black. No play button drawn over the picture, no fake progress of a video.',
-    inter: 'Play runs four caption lines, 2.8 seconds each, and stops at the end; pressing it again pauses or starts over. Four small steps show which line is on and can be pressed to jump. Changing the language swaps the current line at once and sets its language. Size goes from normal to largest in three steps. Place moves the caption to the top or bottom.',
-    acc: 'Nothing plays until asked. Languages, size and place are radio groups. The caption has the right lang value, so a screen reader pronounces it. The caption is not a live region while it plays, to avoid talking over the page. The box behind the caption keeps it above 12:1 on any photo. Reduced motion needs no change, since lines swap without movement.',
-    content: 'Headline: "Said once. Read in five languages." Four lines of a woodworking lesson in English, Spanish, French, German and Japanese. The lines are samples; have real translations checked by a speaker.',
-    accept: ['Every line exists in all five languages.', 'The caption never covers the headline or the bar.', 'Playing stops by itself after the last line.', 'The largest size still fits on a 320px screen.', 'Changing the language does not restart the lines.'] } }
+    what: 'Build a feature section for Long Grain, a fictional woodworking school that teaches in five languages. The section is one full-screen photograph from a lesson with an invitation on it, set like a caption in a film. Choosing a language changes the caption and the button at once. Visitors see the promise kept instead of reading about it.',
+    comp: 'The photo fills the section. The headline sits at the top left over the dark part of the photo. The caption is at the bottom left, with the main button under it. One bar along the bottom edge holds the five languages on the left and the photo credit on the right. On phones the languages scroll sideways in one row, with the credit under them.',
+    art: 'Warm dark photo, white type, black behind each line of the caption like a subtitle, and one amber for the button and the chosen language. Atkinson Hyperlegible Next, made for easy reading, for everything, and Noto Sans JP for Japanese. The bar is solid near-black. No flags, no play button, no fake progress of a video.',
+    inter: 'Pressing a language swaps the caption and the button at once, without movement. If one of the languages is the language of the visitor\'s browser, the section starts in it. The row of languages is built from the captions, so adding or removing one needs a single change.',
+    acc: 'The languages are a radio group, each written in its own language with the right lang value. Each caption has its lang value too, so a screen reader pronounces it, and the change is announced politely. The box behind the caption keeps it above 12:1 on any photo. With scripting off, all five captions are listed with their buttons.',
+    content: 'Headline: "We speak your language." One invitation of two short sentences and a button, in English, Spanish, French, German and Japanese. They are samples; have real translations checked by a speaker. To make it yours, change the img and type over the headline and the captions in the HTML. Each caption block holds its language, its sentence, its button and its link. A clinic, a hotel, a museum, a tour or a language school can use it as it is. With one block only, the row of languages disappears and a photo with a caption and a button is left.',
+    accept: ['The caption, the button and its link change together.', 'The caption never covers the headline or the bar.', 'The layout does not jump when the language changes.', 'The longest caption still fits on a 320px screen.', 'Deleting a caption block also removes its language from the row.'] } }
 === css
 :root {
   --lc-bg: oklch(14% 0.01 50);
   --lc-ink: oklch(98% 0.005 80);
   --lc-amber: oklch(82% 0.15 75);
-  --lc-line: oklch(42% 0.015 60);
+  --lc-over: oklch(90% 0.1 80);
   --lc-focus: var(--lc-amber);
   --lc-font: "Atkinson Hyperlegible Next", "Noto Sans JP", "Segoe UI", system-ui, sans-serif;
 }
 
-.lc { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
-.lc-view { position: relative; display: grid; grid-template-rows: auto 1fr auto; padding: 40px max(40px, calc((100vi - 1640px) / 2)) 32px; overflow: clip; }
+.lc { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
+.lc-view { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 48px; padding: 40px max(40px, calc((100vi - 1640px) / 2)) 40px; overflow: clip; }
 .lc-view > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .lc-view::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, var(--lc-bg), transparent 62%); opacity: 0.88; }
 .lc-view > :not(img) { position: relative; z-index: 1; }
-.lc-title { max-width: 10ch; font-size: clamp(2.75rem, 0.6rem + 4.6vw, 6rem); font-weight: 700; line-height: 0.96; letter-spacing: -0.045em; overflow-wrap: break-word; }
-.lc-cap { grid-row: 3; justify-self: center; max-width: min(30em, 100%); padding: 0.35em 0.7em; background: var(--lc-bg); font-size: calc(clamp(1.125rem, 0.9rem + 0.8vw, 1.75rem) * var(--size, 1)); font-weight: 600; line-height: 1.3; text-align: center; text-wrap: balance; }
-.lc[data-place="top"] .lc-cap { grid-row: 1; justify-self: end; }
-.lc[data-place="top"] .lc-title { grid-row: 3; align-self: end; }
+.lc-title { max-width: 9ch; font-size: clamp(3rem, 0.6rem + 5.6vw, 7rem); font-weight: 700; line-height: 0.94; letter-spacing: -0.05em; overflow-wrap: break-word; }
+.lc-says { display: grid; }
+.lc-say { display: flex; flex-direction: column; align-items: flex-start; gap: 28px; }
+.lc[data-js] .lc-say { grid-area: 1 / 1; justify-content: flex-end; }
+.lc[data-js] .lc-say:not([data-on]) { visibility: hidden; }
+.lc:not([data-js]) .lc-say { padding-bottom: 28px; }
+.lc-cap { max-width: 25em; font-size: clamp(1.375rem, 0.9rem + 1.5vw, 2.25rem); font-weight: 600; line-height: 1.42; letter-spacing: -0.01em; }
+.lc-cap span { padding: 0.12em 0.36em; background: var(--lc-bg); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.lc-go { display: inline-flex; align-items: center; justify-content: center; min-height: 64px; padding: 0 40px; border-radius: 4px; background: var(--lc-amber); color: var(--lc-bg); font-size: 1.3125rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.lc-go:hover { background: var(--lc-over); }
+.lc-go:active { translate: 0 1px; }
+.lc-go:focus-visible { outline-color: var(--lc-ink); }
 
-.lc-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; padding: 16px max(40px, calc((100vi - 1640px) / 2)) 12px; background: var(--lc-bg); }
-.lc-play { display: flex; align-items: center; justify-content: center; gap: 8px; width: 112px; min-height: 48px; padding: 0; border: 0; border-radius: 4px; background: var(--lc-amber); color: var(--lc-bg); font: 700 1.0625rem/1 var(--lc-font); cursor: pointer; }
-.lc-play:hover { background: var(--lc-ink); }
-.lc-play svg { width: 18px; height: 18px; }
-.lc-group { display: flex; align-items: center; gap: 4px; }
-.lc-run { display: flex; align-items: center; gap: 12px; }
-.lc-steps { display: flex; }
-.lc-step { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: transparent; color: inherit; font: 600 1rem/1 var(--lc-font); cursor: pointer; }
-.lc-step:hover { text-decoration: underline; text-underline-offset: 5px; }
-.lc-step[aria-current] { color: var(--lc-amber); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 8px; }
+.lc-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; padding: 12px max(40px, calc((100vi - 1640px) / 2)); background: var(--lc-bg); }
+.lc-langs { display: flex; gap: 4px; margin-left: -16px; }
 .lc-pick { position: relative; flex: none; }
 .lc-pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.lc-pick span { display: grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0 12px; border-radius: 4px; white-space: nowrap; }
-.lc-pick input:hover + span { text-decoration: underline; text-underline-offset: 5px; }
-.lc-pick input:checked + span { box-shadow: inset 0 0 0 2px var(--lc-amber); color: var(--lc-amber); text-decoration: none; }
-.lc-pick input:focus-visible + span { outline: 3px solid var(--lc-focus); outline-offset: 2px; }
-.lc-pick:nth-child(2) .lc-a { font-size: 1.25rem; }
-.lc-pick:nth-child(3) .lc-a { font-size: 1.5rem; }
-.lc-by { flex-basis: 100%; padding-top: 8px; border-top: 1px solid var(--lc-line); font-size: 0.875rem; }
+.lc-pick span { display: grid; place-items: center; min-height: 52px; padding: 0 16px; font-size: 1.1875rem; font-weight: 600; white-space: nowrap; }
+.lc-pick input:hover + span { text-decoration: underline; text-underline-offset: 6px; }
+.lc-pick input:checked + span { color: var(--lc-amber); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 8px; }
+.lc-pick input:focus-visible + span { outline: 3px solid var(--lc-focus); outline-offset: -4px; }
+.lc-by { font-size: 0.875rem; }
 .lc-by a { color: inherit; }
-.lc:not([data-js]) :is(.lc-run, .lc-group) { display: none; }
 
 @media (max-width: 899px) {
   .lc { min-height: 100svh; }
-  .lc-view { min-height: 480px; padding: 32px 20px 20px; }
+  .lc-view { padding: 32px 20px 24px; }
   .lc-view::after { background: linear-gradient(to bottom, var(--lc-bg), transparent 80%); }
-  .lc-title { font-size: clamp(2.75rem, 13vw, 5rem); }
-  .lc[data-place="top"] .lc-cap { justify-self: center; }
-  .lc[data-place="top"] .lc-view::after { background: linear-gradient(to top, var(--lc-bg), transparent 80%); }
-  .lc-bar { gap: 8px 16px; padding: 16px 20px 12px; }
-  .lc-langs { order: 1; width: calc(100% + 40px); margin-inline: -20px; padding: 4px 20px; overflow-x: auto; scrollbar-width: none; }
-  .lc-sizes, .lc-places { order: 2; }
-  .lc-by { order: 3; }
+  .lc-title { font-size: clamp(3rem, 15vw, 5.5rem); }
+  .lc-say { gap: 20px; }
+  .lc-go { width: 100%; }
+  .lc-bar { padding: 8px 20px 12px; }
+  .lc-langs { width: calc(100% + 40px); margin-inline: -20px; padding-inline: 4px; overflow-x: auto; scrollbar-width: none; }
+  .lc-pick span { padding: 0 12px; font-size: 1.0625rem; }
 }
-@media (max-width: 379px) { .lc-pick span { padding: 0 8px; } }
 === html
 <section class="lc" aria-labelledby="lc-title">
   <div class="lc-view">
     {{img:x03-repair:1:2400}}
-    <h2 class="lc-title" id="lc-title">Said once. Read in five languages.</h2>
-    <p class="lc-cap" lang="en" data-cap>Always plane in the direction the grain rises.</p>
+    <h2 class="lc-title" id="lc-title">We speak your language.</h2>
+    <!-- One block for each language: its lang code, its name, its caption and its button. The first one is the fallback. -->
+    <div class="lc-says" aria-live="polite">
+    <div class="lc-say" lang="en" data-name="English" data-on><p class="lc-cap"><span>Plane your first board with us. Small classes, sharp tools, and a team that speaks English.</span></p><a class="lc-go" href="#" data-primary>Book a class</a></div>
+    <div class="lc-say" lang="es" data-name="Español"><p class="lc-cap"><span>Cepilla tu primera tabla con nosotros. Grupos pequeños, herramientas afiladas y un equipo que habla español.</span></p><a class="lc-go" href="#">Reservar una clase</a></div>
+    <div class="lc-say" lang="fr" data-name="Français"><p class="lc-cap"><span>Rabotez votre première planche avec nous. Petits groupes, outils affûtés et une équipe qui parle français.</span></p><a class="lc-go" href="#">Réserver un cours</a></div>
+    <div class="lc-say" lang="de" data-name="Deutsch"><p class="lc-cap"><span>Hobeln Sie Ihr erstes Brett mit uns. Kleine Gruppen, scharfe Werkzeuge und ein Team, das Deutsch spricht.</span></p><a class="lc-go" href="#">Kurs buchen</a></div>
+    <div class="lc-say" lang="ja" data-name="日本語"><p class="lc-cap"><span>はじめての一枚を、いっしょに削りましょう。少人数制、よく研いだ道具、日本語が話せるスタッフ。</span></p><a class="lc-go" href="#">クラスを予約する</a></div>
+    </div>
   </div>
   <div class="lc-bar">
-    <div class="lc-run">
-      <button class="lc-play" type="button" data-play><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path data-icon d="M6 3l15 9-15 9z"/></svg><span data-word>Play</span></button>
-      <div class="lc-steps" role="group" aria-label="Caption lines">
-        <button class="lc-step" type="button" aria-label="Line 1" aria-current="true">1</button><button class="lc-step" type="button" aria-label="Line 2">2</button><button class="lc-step" type="button" aria-label="Line 3">3</button><button class="lc-step" type="button" aria-label="Line 4">4</button>
-      </div>
-    </div>
-    <div class="lc-group lc-langs" role="radiogroup" aria-label="Language">
-      <label class="lc-pick"><input type="radio" name="lc-lang" value="en" checked><span lang="en">English</span></label>
-      <label class="lc-pick"><input type="radio" name="lc-lang" value="es"><span lang="es">Español</span></label>
-      <label class="lc-pick"><input type="radio" name="lc-lang" value="fr"><span lang="fr">Français</span></label>
-      <label class="lc-pick"><input type="radio" name="lc-lang" value="de"><span lang="de">Deutsch</span></label>
-      <label class="lc-pick"><input type="radio" name="lc-lang" value="ja"><span lang="ja">日本語</span></label>
-    </div>
-    <div class="lc-group lc-sizes" role="radiogroup" aria-label="Caption size">
-      <label class="lc-pick"><input type="radio" name="lc-size" value="1" aria-label="Normal" checked><span class="lc-a">A</span></label>
-      <label class="lc-pick"><input type="radio" name="lc-size" value="1.3" aria-label="Large"><span class="lc-a">A</span></label>
-      <label class="lc-pick"><input type="radio" name="lc-size" value="1.6" aria-label="Largest"><span class="lc-a">A</span></label>
-    </div>
-    <div class="lc-group lc-places" role="radiogroup" aria-label="Caption place">
-      <label class="lc-pick"><input type="radio" name="lc-place" value="top"><span>Top</span></label>
-      <label class="lc-pick"><input type="radio" name="lc-place" value="bottom" checked><span>Bottom</span></label>
-    </div>
-    <p class="lc-by">Sample captions on a still photo. {{credit:x03-repair:1}}</p>
+    <div class="lc-langs" role="radiogroup" aria-label="Language" data-langs></div>
+    <p class="lc-by">Sample captions. {{credit:x03-repair:1}}</p>
   </div>
 </section>
 === js
-// Sample lines. Have real translations checked by a speaker.
-const LINES = {
-  en: ['Always plane in the direction the grain rises.', 'If it tears, turn the board around.', 'Light pressure. Let the blade do the work.', 'Hear that? A clean cut whispers.'],
-  es: ['Cepilla siempre en el sentido en que sube la veta.', 'Si se astilla, dale la vuelta a la tabla.', 'Poca presión. Deja que trabaje la cuchilla.', '¿Lo oyes? Un corte limpio susurra.'],
-  fr: ['Rabotez toujours dans le sens du fil montant.', 'Si le bois s’arrache, retournez la planche.', 'Appuyez peu. Laissez la lame travailler.', 'Vous entendez ? Une coupe nette murmure.'],
-  de: ['Hobeln Sie immer in Richtung der steigenden Faser.', 'Wenn es ausreißt, drehen Sie das Brett um.', 'Wenig Druck. Lassen Sie die Klinge arbeiten.', 'Hören Sie das? Ein sauberer Schnitt flüstert.'],
-  ja: ['木目が上がる方向に、かんなをかけます。', '逆目が立ったら、板の向きを変えます。', '力は軽く。刃に仕事をさせましょう。', '聞こえますか。きれいな削りは、ささやくような音です。'],
-};
-const cap = $('[data-cap]'), steps = $$('.lc-step'), HOLD = 2800;
-let at = 0, timer = 0, ended = false;
+const says = $$('.lc-say'), langs = $('[data-langs]');
+const show = (i) => says.forEach((s, n) => s.toggleAttribute('data-on', n === i));
 
-function say() {
-  const lang = $('[name="lc-lang"]:checked').value;
-  cap.lang = lang;
-  cap.textContent = LINES[lang][at];
-  steps.forEach((s, i) => (i === at ? s.setAttribute('aria-current', 'true') : s.removeAttribute('aria-current')));
-}
-function button(playing) {
-  $('[data-word]').textContent = playing ? 'Pause' : ended ? 'Again' : 'Play';
-  $('[data-icon]').setAttribute('d', playing ? 'M5 3h5v18H5zM14 3h5v18h-5z' : 'M6 3l15 9-15 9z');
-}
-function stop() { clearTimeout(timer); timer = 0; button(false); }
-function next() {
-  if (at === steps.length - 1) { ended = true; stop(); return; }
-  at += 1;
-  say();
-  timer = setTimeout(next, HOLD);
-}
-$('[data-play]').addEventListener('click', () => {
-  if (timer) { stop(); return; }
-  if (ended) { at = 0; ended = false; say(); }
-  button(true);
-  timer = setTimeout(next, HOLD);
+// Start in the language of the visitor's browser when there is a caption for it.
+const mine = (navigator.languages ?? [navigator.language]).map((l) => l.slice(0, 2)), first = Math.max(0, says.findIndex((s) => s.lang.slice(0, 2) === mine[0]));
+says.forEach((s, i) => {
+  const label = document.createElement('label'), input = document.createElement('input'), name = document.createElement('span');
+  label.className = 'lc-pick';
+  Object.assign(input, { type: 'radio', name: 'lc-lang', value: s.lang, checked: i === first });
+  Object.assign(name, { lang: s.lang, textContent: s.dataset.name });
+  input.addEventListener('change', () => show(i));
+  label.append(input, name);
+  langs.append(label);
 });
-steps.forEach((s, i) => s.addEventListener('click', () => { at = i; ended = false; stop(); say(); }));
-root.addEventListener('change', (e) => {
-  if (e.target.name === 'lc-size') cap.style.setProperty('--size', e.target.value);
-  else if (e.target.name === 'lc-place') root.dataset.place = e.target.value;
-  else say();
-});
+langs.hidden = says.length < 2;
+show(first);

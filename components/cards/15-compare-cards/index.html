@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Compare Cards cards for Two Wheels Good</title>
-<meta name="description" content="Two bikes side by side, each swappable, with the differences worked out in plain words between them.">
+<meta name="description" content="Two bikes side by side, each swappable, with the differences in plain words and a link to view each.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
@@ -41,15 +41,24 @@ body { background: var(--cc-bg); color: var(--cc-ink); font-family: var(--cc-fon
 .cc-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .cc-picks { display: flex; gap: 8px; padding: 12px var(--cc-side) 0 24px; overflow-x: auto; scrollbar-width: none; }
 .cc-half:first-child .cc-picks { justify-content: flex-end; padding: 12px 24px 0 var(--cc-side); }
-.cc-pick { position: relative; flex: 0 1 64px; min-width: 48px; }
+.cc-pick { position: relative; flex: 0 1 76px; min-width: 60px; }
 .cc-pick input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .cc-pick img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
-.cc-pick::after { content: ""; display: block; height: 6px; margin-top: 4px; background: var(--cc-ink); transform: scaleX(0); }
-.cc-pick:has(input:checked)::after { transform: none; }
-.cc-pick:hover::after { transform: scaleX(0.35); }
-.cc-pick:has(input:checked):hover::after { transform: none; }
+.cc-pick span { display: block; margin-top: 4px; font: 500 1.0625rem/1.5 var(--cc-big); text-align: center; }
+.cc-pick input:checked ~ span { background: var(--cc-ink); color: var(--cc-bg); font-weight: 700; }
+.cc-pick:hover span { text-decoration: underline; text-underline-offset: 3px; }
+.cc-view { position: absolute; bottom: 20px; left: var(--cc-side); z-index: 1; display: grid; place-items: center; min-height: 52px; padding: 0 24px; background: var(--cc-ink); color: var(--cc-bg); font-weight: 700; text-decoration: none; white-space: nowrap; }
+.cc-half:last-child .cc-view { right: var(--cc-side); left: auto; }
+.cc-view:hover { background: var(--cc-bg); color: var(--cc-ink); }
+.cc-view:focus-visible { outline-color: var(--cc-bg); outline-offset: -6px; }
 .cc-pick input:focus-visible ~ img { outline: 3px solid var(--cc-ink); outline-offset: -3px; }
-.cc:not([data-js]) .cc-picks { display: none; }
+.cc:not([data-js]) :is(.cc-pair, .cc-table) { display: none; }
+.cc[data-js] .cc-bikes { display: none; }
+.cc-bikes { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 32px 20px; margin-top: 28px; padding-inline: var(--cc-side); list-style: none; }
+.cc-bikes img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.cc-bikes h3 { margin-top: 12px; font: 900 2rem/1 var(--cc-big); }
+.cc-bikes div { display: flex; justify-content: space-between; gap: 16px; }
+.cc-bikes a { color: inherit; font-weight: 700; line-height: 44px; }
 
 .cc-table { width: calc(100% - 2 * var(--cc-side)); margin: 16px auto 0; border-collapse: collapse; table-layout: fixed; }
 .cc-table :is(th, td) { padding: 8px 0; border-top: 1px solid var(--cc-ink); vertical-align: baseline; }
@@ -68,7 +77,12 @@ body { background: var(--cc-bg); color: var(--cc-ink); font-family: var(--cc-fon
 @media (max-width: 767px) {
   .cc { --cc-side: 16px; padding-block: 24px; }
   .cc-title { font-size: clamp(3.5rem, 18vw, 6rem); }
-  .cc-photo { height: 46vw; min-height: 180px; }
+  .cc-photo { height: auto; background: none; }
+  .cc-photo > div { position: relative; height: 46vw; min-height: 160px; background: var(--cc-wait); overflow: hidden; }
+  .cc-view, .cc-half:last-child .cc-view { position: static; min-height: 48px; margin: 8px 16px 4px 4px; padding: 0 8px; font: 700 1.1875rem/1 var(--cc-big); }
+  .cc-half:first-child .cc-view { margin: 8px 4px 4px 16px; }
+  .cc-pick { min-width: 0; }
+  .cc-pick span { font-size: clamp(0.875rem, 4vw, 1.0625rem); }
   .cc-picks, .cc-half:first-child .cc-picks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 8px 16px 0 4px; }
   .cc-half:first-child .cc-picks { padding: 8px 4px 0 16px; }
   .cc-table tbody th { padding-inline: 4px; font-size: 1rem; line-height: 1.2; }
@@ -81,23 +95,31 @@ body { background: var(--cc-bg); color: var(--cc-ink); font-family: var(--cc-fon
     <h2 class="cc-title" id="cc-title">Pick two. Keep one.</h2>
     <div class="cc-pair">
       <div class="cc-half" data-half="0">
-        <div class="cc-photo" data-photo><img src="https://images.unsplash.com/photo-1507035895480-2b3156c31fc8?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Grey bicycle with orange wheels against a white painted brick wall" style="object-position:52% 96%"></div>
+        <div class="cc-photo"><div data-photo></div><a class="cc-view" href="#" data-view></a></div>
         <div class="cc-picks" role="radiogroup" aria-label="Bike on the left" data-picks></div>
       </div>
       <div class="cc-half" data-half="1">
-        <div class="cc-photo" data-photo><img src="https://images.unsplash.com/photo-1606310241970-4858d5d08f6b?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Pale blue city bike with a basket against a bright blue wall" style="object-position:50% 62%"></div>
+        <div class="cc-photo"><div data-photo></div><a class="cc-view" href="#" data-view></a></div>
         <div class="cc-picks" role="radiogroup" aria-label="Bike on the right" data-picks></div>
       </div>
     </div>
     <table class="cc-table">
-      <thead><tr><th scope="col" data-name>Tangerine</th><td></td><th scope="col" data-name>Picnic</th></tr></thead>
+      <thead><tr><th scope="col" data-name></th><td></td><th scope="col" data-name></th></tr></thead>
       <tbody>
-        <tr data-row="weight"><td data-best>9.8 kg</td><th scope="row">Tangerine is 5.4 kg lighter</th><td>15.2 kg</td></tr>
-        <tr data-row="gears"><td>1 gear</td><th scope="row">Picnic has 6 more gears</th><td data-best>7 gears</td></tr>
-        <tr data-row="price"><td data-best>$420</td><th scope="row">Tangerine costs $270 less</th><td>$690</td></tr>
-        <tr data-row="use"><td>Flat cities</td><th scope="row">Made for</th><td>Slow Sundays</td></tr>
+        <tr data-row="Weight" data-best="less" data-say="{name} is {by} lighter" data-same="The same weight"><td></td><th scope="row"></th><td></td></tr>
+        <tr data-row="Gears" data-best="more" data-say="{name} has {by} more" data-same="The same number of gears"><td></td><th scope="row"></th><td></td></tr>
+        <tr data-row="Price" data-best="less" data-say="{name} costs {by} less" data-same="The same price"><td></td><th scope="row"></th><td></td></tr>
+        <tr data-row="Made for"><td></td><th scope="row"></th><td></td></tr>
       </tbody>
     </table>
+    <ul class="cc-bikes">
+      <li><img src="https://images.unsplash.com/photo-1507035895480-2b3156c31fc8?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Grey bicycle with orange wheels against a white painted brick wall" style="object-position:52% 96%" loading="lazy"><h3>Tangerine</h3><dl><div><dt>Weight</dt><dd>9.8 kg</dd></div><div><dt>Gears</dt><dd>1 gear</dd></div><div><dt>Price</dt><dd>$420</dd></div><div><dt>Made for</dt><dd>Flat cities</dd></div></dl><a href="#tangerine">View Tangerine</a></li>
+      <li><img src="https://images.unsplash.com/photo-1505705694340-019e1e335916?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="White bicycle leaning on a teal wooden wall" style="object-position:50% 55%" loading="lazy"><h3>Harbour</h3><dl><div><dt>Weight</dt><dd>10.6 kg</dd></div><div><dt>Gears</dt><dd>8 gears</dd></div><div><dt>Price</dt><dd>$560</dd></div><div><dt>Made for</dt><dd>Every day</dd></div></dl><a href="#harbour">View Harbour</a></li>
+      <li><img src="https://images.unsplash.com/photo-1606310241970-4858d5d08f6b?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Pale blue city bike with a basket against a bright blue wall" style="object-position:50% 62%" loading="lazy"><h3>Picnic</h3><dl><div><dt>Weight</dt><dd>15.2 kg</dd></div><div><dt>Gears</dt><dd>7 gears</dd></div><div><dt>Price</dt><dd>$690</dd></div><div><dt>Made for</dt><dd>Slow Sundays</dd></div></dl><a href="#picnic">View Picnic</a></li>
+      <li><img src="https://images.unsplash.com/photo-1501236570302-906143a7c9f8?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Light blue step-through bicycle beside a red bench and red brick wall" style="object-position:58% 84%" loading="lazy"><h3>Postie</h3><dl><div><dt>Weight</dt><dd>14.4 kg</dd></div><div><dt>Gears</dt><dd>3 gears</dd></div><div><dt>Price</dt><dd>$480</dd></div><div><dt>Made for</dt><dd>Errands</dd></div></dl><a href="#postie">View Postie</a></li>
+      <li><img src="https://images.unsplash.com/photo-1569943228307-a66beab7cd96?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Green vintage bicycle against a white wall hung with autumn ivy" style="object-position:62% 65%" loading="lazy"><h3>Orchard</h3><dl><div><dt>Weight</dt><dd>11.2 kg</dd></div><div><dt>Gears</dt><dd>10 gears</dd></div><div><dt>Price</dt><dd>$740</dd></div><div><dt>Made for</dt><dd>Long lanes</dd></div></dl><a href="#orchard">View Orchard</a></li>
+      <li><img src="https://images.unsplash.com/photo-1667837896876-012372133bbd?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Copper fixed-gear bicycle against a white indoor wall" style="object-position:49% 58%" loading="lazy"><h3>Penny</h3><dl><div><dt>Weight</dt><dd>8.9 kg</dd></div><div><dt>Gears</dt><dd>1 gear</dd></div><div><dt>Price</dt><dd>$880</dd></div><div><dt>Made for</dt><dd>Showing off</dd></div></dl><a href="#penny">View Penny</a></li>
+    </ul>
     <p class="cc-heard" role="status" data-heard></p>
     <p class="cc-credit">Sample bikes and prices. Photos on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a> by <a href="https://unsplash.com/@tiffanylnutt?utm_source=component_library&amp;utm_medium=referral">Tiffany Nutt</a>, <a href="https://unsplash.com/@archduk3?utm_source=component_library&amp;utm_medium=referral">Carl Nenzen Loven</a>, <a href="https://unsplash.com/@pooorliza?utm_source=component_library&amp;utm_medium=referral">Liza Pooor</a>, <a href="https://unsplash.com/@woodpecker65?utm_source=component_library&amp;utm_medium=referral">Christian Stahl</a>, <a href="https://unsplash.com/@robin_popa?utm_source=component_library&amp;utm_medium=referral">Robin Popa</a> and <a href="https://unsplash.com/@markusspiske?utm_source=component_library&amp;utm_medium=referral">Markus Spiske</a>.</p>
   </section>
@@ -108,65 +130,66 @@ body { background: var(--cc-bg); color: var(--cc-ink); font-family: var(--cc-fon
   const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
   root.dataset.js = '';
 
-  // Edit these to change the bikes. Weight in kilograms, price in US dollars.
-  const BIKES = [
-    { name: 'Tangerine', weight: 9.8, gears: 1, price: 420, use: 'Flat cities', photo: `<img src="https://images.unsplash.com/photo-1507035895480-2b3156c31fc8?w=240&amp;q=80&amp;auto=format&amp;fit=crop" alt="Grey bicycle with orange wheels against a white painted brick wall" style="object-position:52% 96%">` },
-    { name: 'Harbour', weight: 10.6, gears: 8, price: 560, use: 'Every day', photo: `<img src="https://images.unsplash.com/photo-1505705694340-019e1e335916?w=240&amp;q=80&amp;auto=format&amp;fit=crop" alt="White bicycle leaning on a teal wooden wall" style="object-position:50% 55%">` },
-    { name: 'Picnic', weight: 15.2, gears: 7, price: 690, use: 'Slow Sundays', photo: `<img src="https://images.unsplash.com/photo-1606310241970-4858d5d08f6b?w=240&amp;q=80&amp;auto=format&amp;fit=crop" alt="Pale blue city bike with a basket against a bright blue wall" style="object-position:50% 62%">` },
-    { name: 'Postie', weight: 14.4, gears: 3, price: 480, use: 'Errands', photo: `<img src="https://images.unsplash.com/photo-1501236570302-906143a7c9f8?w=240&amp;q=80&amp;auto=format&amp;fit=crop" alt="Light blue step-through bicycle beside a red bench and red brick wall" style="object-position:58% 84%">` },
-    { name: 'Orchard', weight: 11.2, gears: 10, price: 740, use: 'Long lanes', photo: `<img src="https://images.unsplash.com/photo-1569943228307-a66beab7cd96?w=240&amp;q=80&amp;auto=format&amp;fit=crop" alt="Green vintage bicycle against a white wall hung with autumn ivy" style="object-position:62% 65%">` },
-    { name: 'Penny', weight: 8.9, gears: 1, price: 880, use: 'Showing off', photo: `<img src="https://images.unsplash.com/photo-1667837896876-012372133bbd?w=240&amp;q=80&amp;auto=format&amp;fit=crop" alt="Copper fixed-gear bicycle against a white indoor wall" style="object-position:49% 58%">` },
-  ];
-  const halves = $$('[data-half]'), names = $$('[data-name]');
+  // The bikes and their facts are read from the list in the HTML.
+  const BIKES = $$('.cc-bikes li').map((li) => ({
+    name: li.querySelector('h3').textContent, img: li.querySelector('img'), link: li.querySelector('a'),
+    facts: Object.fromEntries([...li.querySelectorAll('dl > div')].map((d) => [d.children[0].textContent, d.children[1].textContent])),
+  }));
+  const halves = $$('[data-half]'), names = $$('[data-name]'), rows = $$('[data-row]');
   const still = matchMedia('(prefers-reduced-motion: reduce)');
-  const pair = [0, 2];
-
-  const s = (n) => (n === 1 ? '' : 's');
-  const ROWS = {
-    weight: { say: (b) => `${b.weight.toFixed(1)} kg`, best: Math.min, diff: (n, by) => `${n} is ${by.toFixed(1)} kg lighter`, same: 'The same weight' },
-    gears: { say: (b) => `${b.gears} gear${s(b.gears)}`, best: Math.max, diff: (n, by) => `${n} has ${by} more gear${s(by)}`, same: 'The same number of gears' },
-    price: { say: (b) => `$${b.price}`, best: Math.min, diff: (n, by) => `${n} costs $${by} less`, same: 'The same price' },
-  };
-  const make = (html) => { const t = document.createElement('template'); t.innerHTML = html; return t.content.firstChild; };
+  const pair = [0, 2]; // The two bikes shown first
+  const copy = (bike, width) => { const img = bike.img.cloneNode(); img.loading = 'eager'; img.src = img.src.replace(/w=\d+/, `w=${width}`); return img; };
 
   halves.forEach((half, side) => half.querySelector('[data-picks]').append(...BIKES.map((bike, i) => {
     const label = document.createElement('label'), input = Object.assign(document.createElement('input'), { type: 'radio', name: `cc-${side}`, value: i, checked: pair[side] === i });
-    const img = make(bike.photo);
+    const img = copy(bike, 240), name = Object.assign(document.createElement('span'), { textContent: bike.name });
     img.alt = '';
     label.className = 'cc-pick';
-    input.setAttribute('aria-label', bike.name);
-    label.append(input, img);
+    label.append(input, img, name);
     input.addEventListener('change', () => choose(side, i));
     return label;
   })));
 
-  function photo(side) {
-    const box = halves[side].querySelector('[data-photo]'), old = [...box.children], img = make(BIKES[pair[side]].photo);
-    img.src = img.src.replace('w=240', 'w=1200');
+  function photo(side, quick) {
+    const box = halves[side].querySelector('[data-photo]'), old = [...box.children], img = copy(BIKES[pair[side]], 1200);
     box.append(img);
     const clear = () => old.forEach((el) => el.remove());
-    if (still.matches) clear();
+    if (quick || still.matches) clear();
     else img.animate([{ clipPath: side ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)' }, { clipPath: 'inset(0)' }], { duration: 420, easing: 'cubic-bezier(0.3, 0.7, 0.1, 1)' }).onfinish = clear;
   }
   function choose(side, i) {
     if (pair[1 - side] === i) { pair[1 - side] = pair[side]; pair[side] = i; photo(1 - side); } else pair[side] = i;
     photo(side);
     halves.forEach((half, n) => half.querySelectorAll('input').forEach((r, k) => { r.checked = pair[n] === k; }));
-    compare();
+    $('[data-heard]').textContent = `${compare().join('. ')}.`;
+  }
+  const NUMBER = /\d[\d,]*(\.\d+)?/;
+  const count = (text) => Number(text.match(NUMBER)[0].replaceAll(',', ''));
+  // Puts the difference where the number was: "9.8 kg" becomes "5.4 kg".
+  function between(text, a, b) {
+    const places = Math.max(...[a, b].map((n) => (String(n).split('.')[1] || '').length));
+    const by = Math.abs(a - b).toLocaleString('en-US', { minimumFractionDigits: places, maximumFractionDigits: places });
+    return text.replace(NUMBER, by).replace(/^1 (\w+)s$/, '1 $1');
   }
   function compare() {
-    const bikes = pair.map((i) => BIKES[i]), heard = [];
-    bikes.forEach((b, n) => { names[n].textContent = b.name; });
-    for (const key in ROWS) {
-      const { say, best, diff, same } = ROWS[key], [a, b] = bikes.map((x) => x[key]);
-      const row = $(`[data-row="${key}"]`), cells = row.querySelectorAll('td'), win = a === b ? -1 : best(a, b) === a ? 0 : 1;
-      cells.forEach((td, n) => { td.textContent = say(bikes[n]); td.toggleAttribute('data-best', n === win); });
-      row.querySelector('th').textContent = win < 0 ? same : diff(bikes[win].name, Math.abs(a - b));
-      heard.push(row.querySelector('th').textContent);
-    }
-    $$('[data-row="use"] td').forEach((td, n) => { td.textContent = bikes[n].use; });
-    $('[data-heard]').textContent = `${heard.join('. ')}.`;
+    const two = pair.map((i) => BIKES[i]);
+    two.forEach((b, n) => {
+      const view = halves[n].querySelector('[data-view]');
+      names[n].textContent = b.name;
+      view.textContent = b.link.textContent;
+      view.href = b.link.getAttribute('href');
+    });
+    return rows.map((row) => {
+      const { row: fact, best, say, same } = row.dataset, said = two.map((b) => b.facts[fact]), cells = row.querySelectorAll('td'), middle = row.querySelector('th');
+      const [a, b] = best ? said.map(count) : [0, 0], win = a === b ? -1 : (a < b) === (best === 'less') ? 0 : 1;
+      cells.forEach((td, n) => { td.textContent = said[n]; td.toggleAttribute('data-best', n === win); });
+      middle.textContent = !best ? fact : win < 0 ? same : say.replace('{name}', two[win].name).replace('{by}', () => between(said[a > b ? 0 : 1], a, b));
+      return middle.textContent;
+    });
   }
+  photo(0, true);
+  photo(1, true);
+  compare();
 
   // Photos that drop on a shaky connection get two more tries.
   const again = (img) => {

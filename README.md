@@ -60,6 +60,7 @@
 - **No two alike.** Every section has its own layout, colours, typeface and fictional brand.
 - **The prompt is part of the product.** It describes the layout, art direction, interaction, accessibility and acceptance checks, with exact colours and type sizes measured from the finished section.
 - **Nothing to untangle.** HTML, CSS and JavaScript sit in one file, with a class prefix so styles stay in the section. No libraries, except a few 3D heroes that load three.js from a CDN and say so.
+- **Made for your words.** `tools/words.mjs` types new headlines into a hero, short and long, on a laptop and a phone, and reports what does not fit.
 - **Checked at seven widths**, from 320 to 1920 pixels, for sideways scrolling, cut text and script errors.
 - **Calm when asked.** Every section that animates follows the reduced-motion setting.
 
@@ -438,16 +439,18 @@ index.html        the library, with viewer.js, viewer.css and themes.js
 
 1. Make a folder, `components/<category>/<NN>-<slug>/`, with `index.html`, `prompt.md` and `meta.json`.
 2. Follow [COMPONENT_SPEC.md](COMPONENT_SPEC.md).
-3. Run these from the project folder:
+3. Say which businesses it suits in `uses.json`.
+4. Run these from the project folder:
 
 ```bash
 node tools/values.mjs <category>/<NN>-<slug>   # writes the measured colours and sizes into the prompt
 node tools/thumbs.mjs <category>/<NN>-<slug>   # takes its preview picture
+node tools/words.mjs <category>/<NN>-<slug>    # types new headlines in to see if they fit
 node build.mjs                                 # adds it to the library
 node tools/readme.mjs                          # adds it to this README
 ```
 
-The first two need [Playwright Core](https://playwright.dev) (`npm install --no-save playwright-core`) and Chrome or Edge.
+The first three need [Playwright Core](https://playwright.dev) (`npm install --no-save playwright-core`) and Chrome or Edge.
 
 </details>
 

@@ -8,12 +8,12 @@
   live: 'Shore Road pool has been shut since last September · an unsigned line gets a kind reminder about the pool petition instead of a dead button',
   doc: {
     what: 'Build a call to action for Keep the Lido, a fictional campaign to reopen an outdoor pool. A petition asks for a signature, so the section gives the visitor a line to sign on, across the whole page, that takes real ink from a finger, a pen or a mouse.',
-    comp: 'The headline fills the left of the top row in very heavy type, with the petition itself, two sentences, on the right. The signing area runs from edge to edge in the middle: one thick line with a cross at its start and empty space above it. Below are the printed name, the button and the small print. On phones the petition follows the headline and the signing area keeps a height of 200px.',
+    comp: 'The headline fills the left of the top row in very heavy type, with the petition itself, two sentences, on the right. The signing area runs from edge to edge in the middle: one thick line with a cross at its start and empty space above it. Below are the printed name, an email field and the button in one row, with the small print under them. On phones the petition follows the headline and the signing area keeps a height of 200px.',
     art: 'Pale pool aqua with deep navy for text and for ink. Passion One at 700 for the headline, Kumbh Sans for the rest. The line and the cross are 4px thick. The ink is 4px, round and smooth, and a little thinner when the hand moves fast. No paper texture, no pen picture, no waves.',
-    inter: 'Pressing and moving draws; every stroke is smoothed through the middle points of the movement. The drawing is kept as points, so it stays sharp and in place when the window changes size. "Start again" clears it. "Type it instead" swaps the drawing area for a text field on the same line. The button checks that there is a signature and a printed name, then thanks the visitor by name.',
+    inter: 'Pressing and moving draws; every stroke is smoothed through the middle points of the movement. The drawing is kept as points, so it stays sharp and in place when the window changes size. "Start again" clears it. "Type it instead" swaps the drawing area for a text field on the same line. The button checks that there is a signature, a printed name and an email address, then thanks the visitor by name.',
     acc: 'Typing is an equal way to sign, one press away, because drawing is impossible for some people. The canvas has a label that says how much has been drawn, and it does not trap the keyboard. Page scrolling is only held while a finger is on the line area. Errors are announced and move focus to what is missing. There is no animation.',
-    content: 'Headline: "Sign for the lido." Petition: "Shore Road pool has been shut since last September. We ask the council to open it again by next summer." Button: "Add my signature". Do not show a number of signatures unless it is real. The campaign is a sample.',
-    accept: ['Ink follows the pointer with no gap at the start of a stroke.', 'The signature survives a change of window size.', 'Typing and drawing both satisfy the check.', '"Start again" clears the line and the message.', 'The line spans the page at every width.'] } }
+    content: 'Headline: "Sign for the lido." Petition: "Shore Road pool has been shut since last September. We ask the council to open it again by next summer." Button: "Add my signature". The small print says what the email is for. Do not show a number of signatures unless it is real. The campaign is a sample. To use it, type over the headline (a longer one gets smaller, so the form stays in view), the text, the labels and the button. Clubs can use it for a pledge, schools for a permission slip, and a workshop for a waiver. If a postcode proves more than an email, change the label and the `type` of that field.',
+    accept: ['Ink follows the pointer with no gap at the start of a stroke.', 'The signature survives a change of window size.', 'Typing and drawing both satisfy the check.', 'A signature without a valid email is not accepted, and the message says why.', '"Start again" clears the line and the message.', 'The line spans the page at every width.'] } }
 === css
 :root {
   --sy-bg: oklch(90% 0.055 200);
@@ -43,14 +43,14 @@
 .sy-tools button:hover { text-decoration-thickness: 4px; }
 .sy-tools button:active { transform: translateY(1px); }
 
-.sy-form { display: grid; grid-template-columns: minmax(0, 400px) auto minmax(0, 1fr); align-items: end; gap: 8px 16px; padding-inline: var(--side); }
+.sy-form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; align-items: end; gap: 8px 16px; padding-inline: var(--side); }
 .sy-form label { display: block; padding-bottom: 8px; font-weight: 600; }
 .sy-form input { width: 100%; min-height: 60px; padding: 0 16px; border: 3px solid var(--sy-ink); border-radius: 8px; background: var(--sy-pale); color: inherit; font: 400 1.125rem/1 var(--sy-font); }
 .sy-form input[aria-invalid] { border-color: var(--sy-err); }
 .sy-go { min-height: 60px; padding: 0 28px; border: 0; border-radius: 8px; background: var(--sy-ink); color: var(--sy-pale); font: 600 1.1875rem/1 var(--sy-font); white-space: nowrap; cursor: pointer; }
 .sy-go:hover { background: var(--sy-lift); }
 .sy-go:active { transform: translateY(1px); }
-.sy-say { align-self: center; padding: 28px 0 0 12px; line-height: 1.35; }
+.sy-say { grid-column: 1 / -1; min-height: 24px; padding-top: 4px; line-height: 1.35; }
 .sy-say[data-bad] { color: var(--sy-err); font-weight: 600; }
 
 @media (max-width: 899px) {
@@ -81,14 +81,27 @@
       <label for="sy-name">Your name, printed</label>
       <input id="sy-name" type="text" autocomplete="name" aria-describedby="sy-say" data-name>
     </div>
+    <div>
+      <label for="sy-mail">Your email</label>
+      <input id="sy-mail" type="email" autocomplete="email" aria-describedby="sy-say" data-mail>
+    </div>
     <button class="sy-go" type="submit" data-primary>Add my signature</button>
-    <p class="sy-say" id="sy-say" role="status" data-say>Draw on the line above. Sample campaign.</p>
+    <p class="sy-say" id="sy-say" role="status" data-say>Draw on the line above. We only use your email to check that you are real. Sample campaign.</p>
   </form>
 </section>
 === js
-const ink = $('[data-ink]'), typed = $('[data-typed]'), name = $('[data-name]'), say = $('[data-say]'), swap = $('[data-swap]');
+{{kit:headline}}
+// Your headline leaves room for the line and the form: a longer one gets smaller instead of pushing them down.
+const title = $('.sy-title');
+const fit = () => { const top = title.parentElement, css = getComputedStyle(top), wide = root.clientWidth > 899, all = top.clientWidth - parseFloat(css.paddingLeft) - parseFloat(css.paddingRight); fitHeadline(title, { lines: wide ? 3 : 4, room: () => ({ width: wide ? (all - 56) * 0.655 : all, height: parseFloat(getComputedStyle(title).fontSize) * (wide ? 1.7 : 2.2) }) }); };
+fit();
+if (document.fonts) document.fonts.ready.then(fit);
+addEventListener('resize', fit);
+
+const ink = $('[data-ink]'), field = $('[data-typed]'), name = $('[data-name]'), mail = $('[data-mail]'), say = $('[data-say]'), swap = $('[data-swap]');
 const pen = ink.getContext('2d');
-let hint = say.textContent;
+const draws = say.textContent;
+let hint = draws;
 let strokes = [], live = null, w = 0, h = 0;
 
 // Points are stored from the left edge and from the line, so the ink stays put when the size changes.
@@ -138,28 +151,33 @@ const lift = () => { live = null; };
 ink.addEventListener('pointerup', lift);
 ink.addEventListener('pointercancel', lift);
 
-function clear() { strokes = []; typed.value = ''; tell(hint); paint(); }
+function clear() { strokes = []; field.value = ''; tell(hint); paint(); }
 $('[data-clear]').addEventListener('click', clear);
 swap.addEventListener('click', () => {
-  const typing = typed.hidden;
-  hint = `${typing ? 'Type your name on' : 'Draw on'} the line above. Sample campaign.`;
+  const typing = field.hidden;
+  hint = typing ? 'Type your name on the line above.' : draws;
   clear();
-  typed.hidden = !typing;
+  field.hidden = !typing;
   ink.hidden = typing;
   swap.textContent = typing ? 'Draw it instead' : 'Type it instead';
-  if (typing) typed.focus(); else paint();
+  if (typing) field.focus(); else paint();
 });
 $('[data-form]').addEventListener('submit', (e) => {
   e.preventDefault();
-  const signed = typed.hidden ? strokes.some((s) => s.length > 4) : typed.value.trim();
+  const signed = field.hidden ? strokes.some((s) => s.length > 4) : field.value.trim();
   name.removeAttribute('aria-invalid');
+  mail.removeAttribute('aria-invalid');
   if (!signed) {
-    tell(typed.hidden ? 'The line is still empty. Draw on it, or type your name instead.' : 'The line is still empty. Type your name on it.', true);
-    (typed.hidden ? swap : typed).focus();
+    tell(field.hidden ? 'The line is still empty. Draw on it, or type your name instead.' : 'The line is still empty. Type your name on it.', true);
+    (field.hidden ? swap : field).focus();
   } else if (!name.value.trim()) {
     name.setAttribute('aria-invalid', 'true');
     tell('Print your name too, so the council can read it.', true);
     name.focus();
+  } else if (!mail.value.trim() || !mail.checkValidity()) {
+    mail.setAttribute('aria-invalid', 'true');
+    tell('Add your email, such as ana@mail.example, so your signature can be checked.', true);
+    mail.focus();
   } else tell(`Thank you, ${name.value.trim().split(' ')[0]}. This is a demo, so nothing was sent.`);
 });
 new ResizeObserver(paint).observe(ink);

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Two Modes pricing for Inkwell</title>
-<meta name="description" content="A writing app's pricing that flips between Personal, warm yellow with one plan, and Business, deep navy with two team plans, from one big switch.">
+<meta name="description" content="A writing app's pricing that flips between Personal, warm yellow with a monthly and a yearly price, and Business, deep navy with two team plans, from one big switch.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400..900&display=swap" rel="stylesheet">
@@ -35,7 +35,7 @@ body {
   font-family: var(--tm-font);
   -webkit-font-smoothing: antialiased;
 }
-main { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+main { flex: 1; display: grid; }
 
 /* Section and its two colour layers */
 .tm {
@@ -44,7 +44,9 @@ main { flex: 1; display: flex; flex-direction: column; justify-content: center; 
   --tm-bgc: var(--tm-yellow);
   position: relative;
   isolation: isolate;
-  padding: 56px 16px;
+  display: grid;
+  align-content: center;
+  padding: 40px 16px;
   color: var(--tm-fg);
   font-family: var(--tm-font);
   font-size: 1rem;
@@ -56,8 +58,8 @@ main { flex: 1; display: flex; flex-direction: column; justify-content: center; 
   --tm-bgc: var(--tm-navy);
 }
 .tm *, .tm *::before, .tm *::after { box-sizing: border-box; }
-.tm :where(h2, h3, p, ul, fieldset) { margin: 0; }
-.tm :where(ul) { padding: 0; list-style: none; }
+.tm :where(h2, h3, p, fieldset) { margin: 0; }
+.tm :where(ul) { margin: 0; padding: 0; list-style: none; }
 .tm :where(a) { color: inherit; }
 .tm h2 { text-wrap: balance; }
 .tm :focus-visible { outline: 3px solid var(--tm-fg); outline-offset: 3px; }
@@ -68,7 +70,7 @@ main { flex: 1; display: flex; flex-direction: column; justify-content: center; 
 .tm-bg-business { background: var(--tm-navy); opacity: 0; }
 .tm[data-mode="business"] .tm-bg-business { opacity: 1; }
 
-.tm-wrap { max-width: 1200px; margin-inline: auto; display: grid; gap: 40px; }
+.tm-wrap { width: 100%; max-width: 1200px; margin-inline: auto; display: grid; gap: 32px; }
 
 .tm-top {
   display: flex;
@@ -175,15 +177,21 @@ main { flex: 1; display: flex; flex-direction: column; justify-content: center; 
   font-weight: 800;
   text-decoration: none;
   white-space: nowrap;
+  transition: transform 140ms ease;
 }
 .tm-btn:hover { text-decoration: underline; text-underline-offset: 4px; }
-.tm-btn:active { transform: translateY(2px); }
+.tm-btn:active { transform: scale(0.97); }
 .tm-btn-solid { background: var(--tm-fg); color: var(--tm-bgc); }
 
 /* Personal: one plan, a big price and a ruled sheet */
 .tm-personal { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 48px 64px; }
 .tm-personal .tm-plan { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
-.tm-personal .tm-amount { font-size: clamp(6rem, 15vw, 11rem); }
+/* Two ways to pay, side by side, each with its own button */
+.tm-ways { display: flex; flex-wrap: wrap; align-items: end; gap: 32px 40px; margin-top: 8px; }
+.tm-way { display: grid; justify-items: start; gap: 12px; }
+.tm-way .tm-price { display: grid; gap: 12px; }
+.tm-way .tm-amount { font-size: clamp(6rem, 13vw, 10rem); }
+.tm-way + .tm-way .tm-amount { font-size: clamp(3.75rem, 6.5vw, 5.25rem); }
 .tm-sheet {
   padding: 32px 32px 40px 64px;
   border-radius: 4px;
@@ -205,11 +213,11 @@ main { flex: 1; display: flex; flex-direction: column; justify-content: center; 
 .tm-alt-title { font-size: clamp(2.25rem, 5vw, 3.5rem); font-weight: 900; letter-spacing: -0.04em; line-height: 1; }
 .tm[data-js] .tm-alt-title { display: none; }
 .tm-duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: stretch; gap: 24px; }
-.tm-biz { display: flex; flex-direction: column; gap: 16px; min-width: 0; padding: 32px; border-radius: 24px; }
+.tm-biz { display: flex; flex-direction: column; gap: 12px; min-width: 0; padding: 28px 32px; border-radius: 24px; }
 .tm-team { border: 2px solid var(--tm-fg); }
 .tm-company { --tm-fg: var(--tm-navy); --tm-fg-soft: var(--tm-navy-raise); --tm-bgc: var(--tm-paper); background: var(--tm-paper); color: var(--tm-navy); }
 .tm-biz .tm-amount { font-size: clamp(3.5rem, 5.5vw, 5rem); }
-.tm-feats { display: grid; gap: 8px; margin-top: 8px; padding-top: 16px; border-top: 1px solid currentColor; }
+.tm-feats { display: grid; gap: 4px; margin-top: 4px; padding-top: 16px; border-top: 1px solid currentColor; }
 .tm-feats li { position: relative; padding-left: 28px; }
 .tm-feats li::before {
   content: "";
@@ -247,7 +255,7 @@ main { flex: 1; display: flex; flex-direction: column; justify-content: center; 
   .tm-duo { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 599px) {
-  .tm { padding: 48px 16px; }
+  .tm { padding: 40px 16px; }
   .tm-wrap { gap: 32px; }
   .tm-pill { width: 100%; }
   .tm-lab { min-height: 52px; padding: 0 12px; font-size: 1.125rem; }
@@ -257,10 +265,12 @@ main { flex: 1; display: flex; flex-direction: column; justify-content: center; 
     var(--tm-sheet); }
   .tm-sheet li { font-size: 1rem; }
   .tm-biz { padding: 24px 20px; }
+  .tm-ways { gap: 32px 20px; }
+  .tm-way .tm-btn { padding: 0 18px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tm-bg span, .tm-thumb, .tm-thumb-track, .tm-swap, .tm-sheet { transition: none; }
+  .tm-bg span, .tm-thumb, .tm-thumb-track, .tm-swap, .tm-sheet, .tm-btn { transition: none; }
   .tm[data-phase] .tm-swap { transform: none; }
   .tm-btn:active { transform: none; }
 }
@@ -278,7 +288,7 @@ main { flex: 1; display: flex; flex-direction: column; justify-content: center; 
           <div class="tm-pill">
             <label class="tm-side"><input type="radio" name="tm-mode" value="personal" checked><span class="tm-lab">Personal</span></label>
             <label class="tm-side"><input type="radio" name="tm-mode" value="business"><span class="tm-lab">Business</span></label>
-            <span class="tm-thumb" aria-hidden="true"><span class="tm-thumb-track"><span class="tm-lab">Personal</span><span class="tm-lab">Business</span></span></span>
+            <span class="tm-thumb" aria-hidden="true"><span class="tm-thumb-track"></span></span>
           </div>
         </fieldset>
       </div>
@@ -287,47 +297,56 @@ main { flex: 1; display: flex; flex-direction: column; justify-content: center; 
         <div class="tm-plan">
           <h3 class="tm-name">Inkwell Personal</h3>
           <p class="tm-for">For journals, drafts and the novel you keep promising yourself.</p>
-          <p class="tm-price"><span class="tm-amount" data-tm-price="personal">$6</span><span class="tm-unit">a month</span></p>
-          <p class="tm-calc" data-tm-calc="personal">Or $60 for a whole year, which saves <strong>$12</strong>.</p>
-          <a class="tm-btn tm-btn-solid" href="#personal-trial">Start writing free for 14 days</a>
+          <div class="tm-ways">
+            <div class="tm-way">
+              <p class="tm-price"><span class="tm-amount" data-tm-month>$6</span><span class="tm-unit">a month</span></p>
+              <a class="tm-btn tm-btn-solid" href="#personal-monthly">Start monthly</a>
+            </div>
+            <div class="tm-way">
+              <p class="tm-price"><span class="tm-amount" data-tm-year>$60</span><span class="tm-unit">a year, saves <span data-tm-save>$12</span></span></p>
+              <a class="tm-btn" href="#personal-yearly">Start yearly</a>
+            </div>
+          </div>
+          <p class="tm-calc">Both start with 14 free days.</p>
         </div>
         <div class="tm-sheet">
           <h3>What you get</h3>
           <ul>
             <li>Unlimited drafts and notebooks</li>
             <li>Focus mode for one line at a time</li>
-            <li>Sync on phone, tablet and laptop</li>
-            <li>Export to Markdown, PDF or Word</li>
+            <li>On your phone, tablet and laptop</li>
+            <li>Save as Word or PDF</li>
           </ul>
         </div>
       </div>
 
+      <!-- This heading replaces the big one when Business is chosen -->
       <div class="tm-panel tm-business tm-swap" data-tm-panel="business">
         <h3 class="tm-alt-title">Write as a team</h3>
         <div class="tm-duo">
           <article class="tm-biz tm-team" aria-labelledby="tm-team">
             <h3 class="tm-name" id="tm-team">Team</h3>
             <p class="tm-for">For editorial and content teams of 3 to 50 writers.</p>
-            <p class="tm-price"><span class="tm-amount" data-tm-price="team">$10</span><span class="tm-unit">per writer a month</span></p>
-            <p class="tm-calc" data-tm-calc="team">From <strong>$30 a month</strong> for the minimum of 3 writers.</p>
+            <p class="tm-price"><span class="tm-amount">$10</span><span class="tm-unit">per writer a month</span></p>
+            <p class="tm-calc">From <strong data-tm-from>$30</strong> a month for 3 writers.</p>
             <a class="tm-btn" href="#team-trial">Start a team trial</a>
             <ul class="tm-feats">
               <li>Shared folders and comments</li>
               <li>One house style guide</li>
-              <li>Admin console for seats</li>
+              <li>Add or remove writers yourself</li>
             </ul>
           </article>
           <article class="tm-biz tm-company" aria-labelledby="tm-company">
             <h3 class="tm-name" id="tm-company">Company</h3>
-            <p class="tm-for">Recommended once you need single sign-on or more than 50 writers.</p>
-            <p class="tm-price"><span class="tm-amount" data-tm-price="company">$18</span><span class="tm-unit">per writer a month</span></p>
-            <p class="tm-calc" data-tm-calc="company">From <strong>$180 a month</strong> for the minimum of 10 writers.</p>
+            <p class="tm-for">Pick this for more than 50 writers, or one login for everyone.</p>
+            <p class="tm-price"><span class="tm-amount">$18</span><span class="tm-unit">per writer a month</span></p>
+            <p class="tm-calc">From <strong data-tm-from>$180</strong> a month for 10 writers.</p>
             <a class="tm-btn tm-btn-solid" href="#company">Choose Company</a>
             <ul class="tm-feats">
               <li>Everything in Team</li>
-              <li>Single sign-on with SAML</li>
-              <li>Audit log and data export</li>
-              <li>Invoice billing</li>
+              <li>One login for the whole company</li>
+              <li>A record of every change</li>
+              <li>Pay by invoice</li>
             </ul>
           </article>
         </div>
@@ -344,51 +363,33 @@ main { flex: 1; display: flex; flex-direction: column; justify-content: center; 
   const root = document.querySelector('.tm');
   if (!root) return;
 
-  // <calc> Sample prices in whole US dollars.
-  const PLANS = {
-    personal: { month: 6, year: 60 },
-    team: { seat: 10, minSeats: 3 },
-    company: { seat: 18, minSeats: 10 },
-  };
-  const personalSaving = () => PLANS.personal.month * 12 - PLANS.personal.year;
-  const minimumMonthly = (id) => PLANS[id].seat * PLANS[id].minSeats;
-  // </calc>
-
   root.setAttribute('data-js', '');
 
-  const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
   const title = root.querySelector('#tm-title');
   const live = root.querySelector('[data-tm-live]');
   const panels = {
     personal: root.querySelector('[data-tm-panel="personal"]'),
     business: root.querySelector('[data-tm-panel="business"]'),
   };
-  const TITLES = { personal: 'Write for yourself', business: 'Write as a team' };
+  const TITLES = { personal: title.textContent, business: root.querySelector('.tm-alt-title').textContent };
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   const q = (sel) => root.querySelector(sel);
 
-  // Every figure comes from PLANS
-  q('[data-tm-price="personal"]').textContent = usd.format(PLANS.personal.month);
-  q('[data-tm-price="team"]').textContent = usd.format(PLANS.team.seat);
-  q('[data-tm-price="company"]').textContent = usd.format(PLANS.company.seat);
-  const calcLine = (el, parts) => {
-    el.textContent = '';
-    parts.forEach((p) => {
-      if (typeof p === 'string') { el.append(p); return; }
-      const s = document.createElement('strong');
-      s.textContent = p.strong;
-      el.append(s);
-    });
-  };
-  calcLine(q('[data-tm-calc="personal"]'), ['Or ' + usd.format(PLANS.personal.year) + ' for a whole year, which saves ', { strong: usd.format(personalSaving()) }, '.']);
-  ['team', 'company'].forEach((id) => {
-    calcLine(q('[data-tm-calc="' + id + '"]'), ['From ', { strong: usd.format(minimumMonthly(id)) + ' a month' }, ' for the minimum of ' + PLANS[id].minSeats + ' writers.']);
+  // Prices and names are read from the page; the saving and the two "From" prices are worked out here.
+  const amount = (el) => Number(el.textContent.replace(/[^\d.]/g, ''));
+  const [, before, after] = q('.tm-amount').textContent.trim().match(/^([^\d]*)[\d.,]+(.*)$/);
+  const money = (n) => before + n.toLocaleString('en-US', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 }) + after;
+  q('[data-tm-save]').textContent = money(Math.round((amount(q('[data-tm-month]')) * 12 - amount(q('[data-tm-year]'))) * 100) / 100);
+  root.querySelectorAll('[data-tm-from]').forEach((el) => {
+    const people = Number(el.nextSibling.textContent.match(/\d+/)[0]);
+    el.textContent = money(Math.round(amount(el.closest('.tm-biz').querySelector('.tm-amount')) * people * 100) / 100);
   });
-
-  const SAY = {
-    personal: 'Personal plan shown: ' + usd.format(PLANS.personal.month) + ' a month, or ' + usd.format(PLANS.personal.year) + ' a year.',
-    business: 'Business plans shown: Team ' + usd.format(PLANS.team.seat) + ' and Company ' + usd.format(PLANS.company.seat) + ' per writer a month.',
-  };
+  // The thumb carries a copy of the two labels
+  q('.tm-thumb-track').append(...[...root.querySelectorAll('.tm-side .tm-lab')].map((l) => l.cloneNode(true)));
+  const say = (mode) => TITLES[mode] + '. ' + [...panels[mode].querySelectorAll('.tm-price')].map((p) => {
+    const card = p.closest('.tm-biz');
+    return (card ? card.querySelector('.tm-name').textContent + ' ' : '') + [...p.children].map((c) => c.textContent).join(' ');
+  }).join(', ') + '.';
 
   const show = (mode) => {
     root.setAttribute('data-mode', mode);
@@ -407,7 +408,7 @@ main { flex: 1; display: flex; flex-direction: column; justify-content: center; 
     root.setAttribute('data-pick', mode);
     root.style.setProperty('--tm-dir', mode === 'business' ? '1' : '-1');
     window.clearTimeout(liveTimer);
-    liveTimer = window.setTimeout(() => { live.textContent = SAY[mode]; }, 300);
+    liveTimer = window.setTimeout(() => { live.textContent = say(mode); }, 300);
     if (reduce.matches) {
       root.removeAttribute('data-phase');
       show(mode);

@@ -1,32 +1,14 @@
 # Coverflow Albums
 
-Build a coverflow for Low Tide Records, a fictional record label. Seven square sleeves stand in a row in perspective. The front one faces you and the others lean away on both sides. Under them is the track list of the front record.
+Build a coverflow for Low Tide Records, a fictional record label. Seven square sleeves stand in a row in perspective. The front one faces you and the others turn away a little on both sides, open enough to see each cover. Under them is the track list of the front record.
 
 ## Composition
 
-A headline at the top left and two arrow buttons at the top right. The sleeves run across the full width of the section, with the front one in the centre at up to 360px. A short reflection falls under each. Below them, the title and artist of the record stand on the left, and its five tracks with their lengths on the right in one column. On phones the sleeve is 60% of the width and the tracks follow the title.
+A headline at the top left and two arrow buttons at the top right. The sleeves run across the full width of the section, with the front one in the centre at up to 360px. A short reflection falls under each. Below them, the title, the artist, the price and one solid link to listen stand on the left, and its five tracks with their lengths on the right in one column. On phones the sleeve is 60% of the width and the tracks follow the title.
 
 ## Art direction
 
 A soft lilac field with near-black text, so the dark covers stand out like objects on a shelf. Set everything in Red Hat Display, 900 for the title. Covers have square corners, no border and nothing printed on them. The reflection is a flipped copy that fades out, at a quarter of full strength.
-
-## Exact values
-
-Match these values. They were measured from the finished component.
-
-**Colours**
-
-- `#cdbfe9` bg (page background, fills, hover)
-- `#151024` ink (text, lines, hover)
-- `#413659` soft (text)
-- `#a496c1` line (lines)
-- `#2f2b3b` wait (fills)
-- `#151024` focus (focus ring)
-
-**Type and sizes**
-
-- Largest words ("Seven records for late hours") at 1440px wide: Red Hat Display, 64px, weight 900, line height 0.96, letter spacing -0.05em. At 390px wide: 36px.
-- Body text: Red Hat Display, 17px, weight 500, line height 1.45, letter spacing 0, in `#413659`.
 
 ## Interaction
 
@@ -38,7 +20,7 @@ Sleeves are buttons named after their record, and the front one has `aria-curren
 
 ## Content
 
-Headline: "Seven records for late hours." Seven invented records with invented artists and five tracks each. Add up the total time from the track lengths. Say that they are samples and credit the photographers.
+Headline: "Seven records for late hours." It is plain text and wraps by itself. Seven invented records with invented artists, a price, a link and five tracks each, all typed in the HTML in the same order as the covers. Any square crop works as a cover, so it also suits podcasts and books. Add up the total time from the track lengths. Say that they are samples and credit the photographers.
 
 ## Dependencies
 
@@ -54,4 +36,5 @@ Use the project's own component structure, fonts, spacing and colour tokens wher
 - Dragging follows the pointer without lag.
 - The total time matches the tracks.
 - Side sleeves can be pressed.
+- Every record has its own link.
 - The page still scrolls when a touch starts on the sleeves.

@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Comparison Matrix pricing for Northstar</title>
-<meta name="description" content="A CRM pricing comparison table with a sticky plan header, collapsible feature groups and a switch that shows only the rows where plans differ.">
+<meta name="description" content="A pricing comparison table with big prices, one plan in solid teal from top to bottom, a sticky plan header, collapsible feature groups and a switch that shows only the rows where plans differ.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* Hallmark · pricing · custom · component scope · signature: a plan header that rides along eighteen rows while one switch strips every row where the three plans agree */
+/* Hallmark · pricing · custom · component scope · signature: one plan runs as a solid teal column through the whole table, under very large prices, while one switch strips every row where the three plans agree */
 /* Hallmark · pre-emit critique: P4 H4 E5 S4 R5 V4 · weakest: S, a comparison table is expected; the sticky header, grouped rowgroups and the differences switch make the table the product instead of an appendix */
 :root {
   --cx-page: oklch(97% 0.004 245);
@@ -20,8 +20,8 @@
   --cx-muted: oklch(46% 0.02 252);
   --cx-faint: oklch(62% 0.015 252);
   --cx-rule: oklch(88% 0.01 250);
-  --cx-teal: oklch(47% 0.09 192);
-  --cx-teal-soft: oklch(94% 0.03 190);
+  --cx-teal: oklch(44% 0.09 192);
+  --cx-teal-rule: oklch(56% 0.08 192);
   --cx-on-teal: oklch(99% 0.005 190);
   --cx-shadow: oklch(25% 0.025 252 / 0.18);
   --cx-font-display: "Red Hat Display", "Segoe UI", system-ui, sans-serif;
@@ -40,7 +40,7 @@ body {
 }
 
 .cx {
-  padding: 64px 24px 96px;
+  padding: 40px 24px 64px;
   background: var(--cx-paper);
   color: var(--cx-ink);
   font-family: var(--cx-font);
@@ -61,19 +61,19 @@ body {
   align-items: flex-end;
   justify-content: space-between;
   gap: 24px 48px;
-  margin-bottom: 32px;
+  margin-bottom: 24px;
 }
 .cx-title {
-  max-width: 18ch;
+  max-width: 20ch;
   font-family: var(--cx-font-display);
-  font-size: clamp(2rem, 1.4rem + 2vw, 3rem);
+  font-size: clamp(2.25rem, 1.4rem + 2.8vw, 3.75rem);
   font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
+  line-height: 1;
+  letter-spacing: -0.03em;
   overflow-wrap: break-word;
   min-width: 0;
 }
-.cx-lede { max-width: 46ch; margin-top: 20px; color: var(--cx-muted); font-size: 1.0625rem; }
+.cx-lede { max-width: 46ch; margin-top: 12px; color: var(--cx-muted); font-size: 1.0625rem; }
 
 .cx-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; }
 .cx:not([data-js]) .cx-tools { display: none; }
@@ -159,32 +159,39 @@ body {
 }
 .cx-corner { color: var(--cx-muted); font-size: 0.875rem; font-weight: 400; }
 .cx-plan { font-weight: 400; }
-.cx-plan-growth { box-shadow: inset 0 4px 0 var(--cx-teal); }
+/* The plan to pick: solid colour from the header to the last row */
+.cx-table thead .cx-plan-pick { background: var(--cx-teal); border-bottom-color: var(--cx-teal); border-radius: 16px 16px 0 0; color: var(--cx-on-teal); }
+.cx-table tbody tr:not(.cx-ghead) > :nth-child(3) { background: var(--cx-teal); border-bottom-color: var(--cx-teal-rule); color: var(--cx-on-teal); }
+.cx-table tbody tr:not(.cx-ghead) > :nth-child(3) svg { color: currentColor; }
+.cx-table tbody:last-child tr:last-child > :nth-child(3) { border-radius: 0 0 16px 16px; border-bottom: 0; }
 .cx-pname { display: block; font-family: var(--cx-font-display); font-size: 1.375rem; font-weight: 800; line-height: 1.1; }
 .cx-for { display: block; margin-top: 4px; color: var(--cx-muted); font-size: 0.875rem; }
-.cx-price { display: block; margin-top: 12px; font-family: var(--cx-font-display); font-size: 2rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
-.cx-per { display: block; margin-top: 4px; color: var(--cx-muted); font-size: 0.8125rem; }
+.cx-price { display: block; margin-top: 12px; font-family: var(--cx-font-display); font-size: clamp(3rem, 1rem + 4.4vw, 4.5rem); font-weight: 800; line-height: 0.95; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.cx-per { display: block; margin-top: 4px; color: var(--cx-muted); font-size: 0.875rem; }
+.cx-plan-pick :is(.cx-for, .cx-per) { color: inherit; }
 .cx-cta {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
+  min-height: 48px;
   margin-top: 16px;
-  padding: 0 16px;
+  padding: 0 20px;
   border: 2px solid var(--cx-ink);
   border-radius: 8px;
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
+  transition: transform 140ms ease;
 }
 .cx .cx-cta:hover { background: var(--cx-group); }
-.cx .cx-cta-primary { background: var(--cx-teal); border-color: var(--cx-teal); color: var(--cx-on-teal); }
-.cx .cx-cta-primary:hover { background: var(--cx-ink); border-color: var(--cx-ink); }
-.cx .cx-cta:active, .cx-gbtn:active, .cx-switch:active { transform: translateY(1px); }
+.cx .cx-cta-primary { background: var(--cx-on-teal); border-color: var(--cx-on-teal); color: var(--cx-teal); }
+.cx .cx-cta-primary:hover { background: var(--cx-ink); border-color: var(--cx-ink); color: var(--cx-on-teal); }
+.cx .cx-plan-pick :focus-visible { outline-color: var(--cx-on-teal); }
+.cx .cx-cta:active { transform: scale(0.97); }
 .cx-gbtn:disabled, .cx-switch:disabled { color: var(--cx-faint); cursor: not-allowed; }
 
 /* Group head rows */
-.cx-ghead th { padding: 0; background: var(--cx-group); text-align: left; }
+.cx-ghead th { padding: 0; background: linear-gradient(90deg, var(--cx-group) 56%, var(--cx-teal) 56% 78%, var(--cx-group) 78%); text-align: left; }
 .cx-gbtn {
   display: flex;
   align-items: center;
@@ -199,7 +206,7 @@ body {
   text-align: left;
   cursor: pointer;
 }
-.cx-gbtn:hover { background: var(--cx-rule); }
+.cx-gbtn:hover span:first-of-type { text-decoration: underline; text-underline-offset: 4px; }
 .cx-gbtn svg { width: 16px; height: 16px; flex: none; transition: transform 180ms ease; }
 .cx-gbtn[aria-expanded="false"] svg { transform: rotate(-90deg); }
 .cx-gcount { margin-left: auto; color: var(--cx-muted); font: 500 0.875rem/1.2 var(--cx-font); white-space: nowrap; }
@@ -222,7 +229,8 @@ body {
 
 /* Narrow: one plan column beside the feature names */
 @media (max-width: 719px) {
-  .cx { padding: 48px 16px 64px; }
+  .cx { padding: 40px 16px 56px; }
+  .cx-ghead th { background: var(--cx-group); }
   .cx-tools { width: 100%; flex-direction: column; align-items: stretch; }
   .cx[data-js] .cx-pick { display: block; }
   .cx-switch { justify-content: flex-start; }
@@ -236,12 +244,11 @@ body {
   .cx[data-js] .cx-table[data-plan="scale"] tr > :is(:nth-child(2), :nth-child(3)) { display: none; }
   .cx-table thead th, .cx-table thead td { padding: 16px 12px 12px; }
   .cx-table tbody th[scope="row"], .cx-table tbody td { padding: 12px; }
-  .cx-price { font-size: 1.75rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cx-track::after, .cx-gbtn svg { transition: none; }
-  .cx .cx-cta:active, .cx-gbtn:active, .cx-switch:active { transform: none; }
+  .cx-track::after, .cx-gbtn svg, .cx-cta { transition: none; }
+  .cx .cx-cta:active { transform: none; }
 }
 </style>
 </head>
@@ -251,8 +258,8 @@ body {
     <div class="cx-wrap">
       <div class="cx-top">
         <div>
-          <h2 class="cx-title" id="cx-title">Compare every Northstar plan, row by row</h2>
-          <p class="cx-lede">Three plans, eighteen features. Fold away the groups you don’t need, or keep only the rows where plans differ.</p>
+          <h2 class="cx-title" id="cx-title">Every plan, row by row</h2>
+          <p class="cx-lede">Northstar keeps your customers in one place. Fold away what you don’t need, or keep only the rows where the plans differ.</p>
         </div>
         <div class="cx-tools">
           <button class="cx-switch" type="button" role="switch" aria-checked="false">
@@ -270,6 +277,7 @@ body {
         </div>
       </div>
 
+      <!-- The middle column is the coloured one: put the plan you want people to pick there. Each row is plain words; the script only reads them. -->
       <div class="cx-scroll">
         <table class="cx-table" data-plan="growth">
           <caption class="cx-sr">Northstar plans compared feature by feature. Sample prices in US dollars per user a month.</caption>
@@ -285,21 +293,21 @@ body {
               <th scope="col" class="cx-plan">
                 <span class="cx-pname">Starter</span>
                 <span class="cx-for">For your first sales hires</span>
-                <span class="cx-price" data-cx-price="1500">$15</span>
+                <span class="cx-price">$15</span>
                 <span class="cx-per">per user a month</span>
                 <a class="cx-cta" href="#trial-starter">Try Starter</a>
               </th>
-              <th scope="col" class="cx-plan cx-plan-growth">
+              <th scope="col" class="cx-plan cx-plan-pick">
                 <span class="cx-pname">Growth</span>
-                <span class="cx-for">For teams of 5 or more reps</span>
-                <span class="cx-price" data-cx-price="3900">$39</span>
+                <span class="cx-for">For teams of 5 or more</span>
+                <span class="cx-price">$39</span>
                 <span class="cx-per">per user a month</span>
                 <a class="cx-cta cx-cta-primary" href="#trial-growth">Try Growth</a>
               </th>
               <th scope="col" class="cx-plan">
                 <span class="cx-pname">Scale</span>
                 <span class="cx-for">For several sales teams</span>
-                <span class="cx-price" data-cx-price="7900">$79</span>
+                <span class="cx-price">$79</span>
                 <span class="cx-per">per user a month</span>
                 <a class="cx-cta" href="#talk-scale">Talk to sales</a>
               </th>
@@ -327,7 +335,7 @@ body {
               <td><svg class="cx-yes" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cx-sr">Included</span></td>
               <td><svg class="cx-yes" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cx-sr">Included</span></td>
             </tr>
-            <tr id="cx-r5"><th scope="row">Company hierarchies</th>
+            <tr id="cx-r5"><th scope="row">Companies inside companies</th>
               <td><svg class="cx-no" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M6 10h8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="cx-sr">Not included</span></td>
               <td><svg class="cx-yes" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cx-sr">Included</span></td>
               <td><svg class="cx-yes" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cx-sr">Included</span></td>
@@ -375,18 +383,18 @@ body {
                 </button>
               </th>
             </tr>
-            <tr id="cx-r11"><th scope="row">Workflow rules</th><td>5</td><td>50</td><td>500</td></tr>
+            <tr id="cx-r11"><th scope="row">Automatic steps</th><td>5</td><td>50</td><td>500</td></tr>
             <tr id="cx-r12" data-band><th scope="row">Email sequences</th>
               <td><svg class="cx-no" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M6 10h8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="cx-sr">Not included</span></td>
               <td><svg class="cx-yes" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cx-sr">Included</span></td>
               <td><svg class="cx-yes" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cx-sr">Included</span></td>
             </tr>
-            <tr id="cx-r13"><th scope="row">Lead scoring</th>
+            <tr id="cx-r13"><th scope="row">Best leads first</th>
               <td><svg class="cx-no" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M6 10h8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="cx-sr">Not included</span></td>
               <td><svg class="cx-no" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M6 10h8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="cx-sr">Not included</span></td>
               <td><svg class="cx-yes" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cx-sr">Included</span></td>
             </tr>
-            <tr id="cx-r14" data-band><th scope="row">API access</th><td>Read only</td><td>Full</td><td>Full</td></tr>
+            <tr id="cx-r14" data-band><th scope="row">Links to other tools</th><td>Read only</td><td>Full</td><td>Full</td></tr>
           </tbody>
 
           <tbody>
@@ -404,12 +412,12 @@ body {
               <td><svg class="cx-yes" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cx-sr">Included</span></td>
             </tr>
             <tr id="cx-r16" data-band><th scope="row">Roles and permissions</th><td>Basic</td><td>Custom</td><td>Custom</td></tr>
-            <tr id="cx-r17"><th scope="row">Single sign-on</th>
+            <tr id="cx-r17"><th scope="row">One login for all tools</th>
               <td><svg class="cx-no" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M6 10h8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="cx-sr">Not included</span></td>
               <td><svg class="cx-no" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M6 10h8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="cx-sr">Not included</span></td>
               <td><svg class="cx-yes" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="m4.5 10.5 3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cx-sr">Included</span></td>
             </tr>
-            <tr id="cx-r18" data-band><th scope="row">Audit log history</th>
+            <tr id="cx-r18" data-band><th scope="row">Record of changes</th>
               <td><svg class="cx-no" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M6 10h8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span class="cx-sr">Not included</span></td>
               <td>30 days</td>
               <td>1 year</td>
@@ -442,12 +450,6 @@ body {
   const toggle = root.querySelector('.cx-switch');
   const live = root.querySelector('[data-cx-live]');
   const picks = root.querySelectorAll('input[name="cx-plan"]');
-  const fmt = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
-
-  root.querySelectorAll('[data-cx-price]').forEach((el) => {
-    el.textContent = fmt.format(Number(el.dataset.cxPrice) / 100);
-  });
-
   const groups = Array.from(table.tBodies).map((body) => {
     const btn = body.querySelector('.cx-gbtn');
     const rows = Array.from(body.rows).filter((r) => !r.classList.contains('cx-ghead')).map((el) => ({

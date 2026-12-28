@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Marquee Contact footer for Brightside</title>
-<meta name="description" content="A footer led by a giant scrolling band of the studio email address; click the band to copy it.">
+<meta name="description" content="A footer led by a giant scrolling band made from your own email address; press the band to copy it. Links and address sit below.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;700;800&display=swap" rel="stylesheet">
-<noscript><style>.mq .mq-js-hint { display: none; } .mq .mq-band { cursor: default; }</style></noscript>
+<noscript><style>.mq .mq-js-hint, .mq .mq-controls { display: none; }</style></noscript>
 <style>
 /* Hallmark · footer · custom · component scope · signature: a tilted orange band scrolls the studio address at poster size, and the whole band is the copy button */
 /* Hallmark · pre-emit critique: P4 H5 E4 S4 R4 V5 · weakest: E, moving text is hard to read and to stop; it pauses on hover and focus, has a no-script pause switch, and goes static under reduced motion */
@@ -70,32 +70,31 @@ body {
   text-wrap: balance;
 }
 .mq-hint { color: var(--mq-text-dim); max-width: 48ch; }
+.mq-hint a { display: inline-flex; align-items: center; min-height: 44px; font-size: 1.125rem; font-weight: 500; overflow-wrap: anywhere; }
+.mq [hidden] { display: none; }
 
 /* The band */
 .mq-stage { padding-block: 24px; overflow: clip; }
 .mq-band {
-  display: block;
   position: relative;
   width: calc(100% + 64px);
   margin-inline-start: -32px;
   padding: 20px 0;
-  border: 0;
-  border-radius: 0;
   background: var(--mq-band);
   color: var(--mq-band-ink);
-  font: inherit;
-  text-align: start;
   white-space: nowrap;
-  cursor: copy;
   overflow: hidden;
   transform: rotate(-2deg);
   container-type: inline-size;
 }
-.mq-band:active { background: var(--mq-band-press); }
-.mq-band:focus-visible { outline: 3px solid var(--mq-band-ink); outline-offset: -10px; }
-.mq-track { display: flex; width: max-content; animation: mq-scroll 36s linear infinite; }
+.mq-band:has(.mq-press:active) { background: var(--mq-band-press); }
+/* The button lies over the whole band */
+.mq-press { position: absolute; inset: 0; width: 100%; padding: 0; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; cursor: copy; }
+.mq-press:focus-visible { outline: 3px solid var(--mq-band-ink); outline-offset: -10px; }
+/* The script fills the track and sets the time, so a short and a long address move at the same speed */
+.mq-track { display: flex; width: max-content; animation: mq-scroll var(--mq-time, 36s) linear infinite; }
 .mq-band:hover .mq-track,
-.mq-band:focus .mq-track,
+.mq-band:focus-within .mq-track,
 .mq:has(.mq-pause:checked) .mq-track { animation-play-state: paused; }
 .mq-group { display: flex; align-items: center; }
 .mq-email {
@@ -116,8 +115,9 @@ body {
   padding: 8px 20px;
   border-radius: 999px;
   background: var(--mq-band-ink);
+  box-shadow: 0 0 0 8px var(--mq-band); /* keeps it apart from the dark letters */
   color: var(--mq-text);
-  font-size: 1rem;
+  font-size: 1.125rem;
   font-weight: 700;
   opacity: 0;
   transform: translate(-50%, -50%) rotate(2deg) scale(0.92);
@@ -177,8 +177,9 @@ body {
   color: var(--mq-text-dim);
 }
 .mq-mark { color: var(--mq-text); font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; }
+.mq-base address { font-style: normal; }
 .mq-social ul { display: flex; flex-wrap: wrap; column-gap: 24px; }
-.mq-social a { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; }
+.mq-social a { display: inline-flex; align-items: center; min-height: 44px; }
 
 .mq-sr {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -198,12 +199,12 @@ body {
 }
 @media (min-width: 1280px) {
   .mq-wrap { padding-inline: 48px; }
-  .mq-top { padding-block: 96px 48px; }
+  .mq-top { padding-block: 64px 32px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .mq-track { animation: none; width: auto; justify-content: center; }
-  .mq-group + .mq-group, .mq-star { display: none; }
+  .mq-group + .mq-group, .mq-star, .mq-email ~ .mq-email { display: none; }
   .mq-email { font-size: clamp(1rem, 4.2cqi, 8.5rem); white-space: normal; overflow-wrap: anywhere; }
   .mq-band { padding-inline: 48px; text-align: center; }
   .mq-flag { transition: none; }
@@ -223,25 +224,21 @@ body {
   <div class="mq-wrap">
     <div class="mq-top">
       <h2 class="mq-head">Have a project in mind? Say hello.</h2>
-      <p class="mq-hint" id="mq-hint"><span class="mq-js-hint">Click the orange band to copy our address. </span>Or write from your mail app: <a href="mailto:hello@brightside.studio">hello@brightside.studio</a></p>
+      <!-- The only place the address is written. The band is built from this link. -->
+      <p class="mq-hint"><a href="mailto:hello@brightside.example">hello@brightside.example</a><span class="mq-js-hint"><br>Press the band to copy it.</span></p>
     </div>
   </div>
 
-  <div class="mq-stage">
-    <button class="mq-band" type="button" data-email="hello@brightside.studio" aria-describedby="mq-hint">
-      <span class="mq-sr">Copy the email address hello@brightside.studio</span>
-      <span class="mq-track" aria-hidden="true">
-        <span class="mq-group">
-          <span class="mq-email">hello@brightside.studio</span>
-          <svg class="mq-star" viewBox="0 0 20 20" focusable="false"><path fill="currentColor" d="M10 0l2.2 6.6L19 4.2l-4.3 5.8L19 15.8l-6.8-2.4L10 20l-2.2-6.6L1 15.8l4.3-5.8L1 4.2l6.8 2.4z"/></svg>
-        </span>
-        <span class="mq-group">
-          <span class="mq-email">hello@brightside.studio</span>
-          <svg class="mq-star" viewBox="0 0 20 20" focusable="false"><path fill="currentColor" d="M10 0l2.2 6.6L19 4.2l-4.3 5.8L19 15.8l-6.8-2.4L10 20l-2.2-6.6L1 15.8l4.3-5.8L1 4.2l6.8 2.4z"/></svg>
-        </span>
-      </span>
-      <span class="mq-flag" aria-hidden="true">Copied</span>
-    </button>
+  <div class="mq-stage" hidden>
+    <div class="mq-band">
+      <div class="mq-track" aria-hidden="true"></div>
+      <button class="mq-press" type="button">
+        <span class="mq-sr">Copy our email address</span>
+        <span class="mq-flag" aria-hidden="true">Copied</span>
+      </button>
+    </div>
+    <!-- The star between two addresses -->
+    <template><svg class="mq-star" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 0l2.2 6.6L19 4.2l-4.3 5.8L19 15.8l-6.8-2.4L10 20l-2.2-6.6L1 15.8l4.3-5.8L1 4.2l6.8 2.4z"/></svg></template>
   </div>
 
   <div class="mq-wrap">
@@ -252,15 +249,17 @@ body {
 
     <div class="mq-base">
       <p class="mq-mark">Brightside</p>
-      <nav class="mq-social" aria-label="Social">
+      <nav class="mq-social" aria-label="Footer">
         <ul>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#about">About</a></li>
           <li><a href="#instagram">Instagram</a></li>
           <li><a href="#arena">Are.na</a></li>
           <li><a href="#linkedin">LinkedIn</a></li>
-          <li><a href="#vimeo">Vimeo</a></li>
         </ul>
       </nav>
-      <p>Studio in Bristol, UK</p>
+      <address>41 Wharf Road, Bristol BS1 6XY</address>
       <p>&copy; 2026 Brightside Studio Ltd.</p>
     </div>
   </div>
@@ -271,11 +270,39 @@ body {
   const root = document.querySelector('.mq');
   if (!root) return;
   const band = root.querySelector('.mq-band');
+  const press = root.querySelector('.mq-press');
   const flag = root.querySelector('.mq-flag');
   const status = root.querySelector('.mq-status');
-  const email = band.dataset.email || '';
+  const track = root.querySelector('.mq-track');
+  const email = root.querySelector('.mq-hint a').textContent.trim();
+  const copied = flag.textContent;
   let flagTimer = 0;
   root.setAttribute('data-js', '');
+
+  // Fill the band: the address repeats until one group is wider than the screen, then the group is doubled for the loop.
+  const SPEED = 80; // pixels a second
+  const star = root.querySelector('.mq-stage template').content;
+  const fill = () => {
+    const group = document.createElement('span');
+    group.className = 'mq-group';
+    const add = () => {
+      const word = document.createElement('span');
+      word.className = 'mq-email';
+      word.textContent = email;
+      group.append(word, star.cloneNode(true));
+    };
+    add();
+    track.replaceChildren(group);
+    const one = group.getBoundingClientRect().width || 1;
+    for (let i = Math.ceil(band.clientWidth / one); i > 1; i -= 1) add();
+    track.append(group.cloneNode(true));
+    track.style.setProperty('--mq-time', group.offsetWidth / SPEED + 's');
+  };
+  root.querySelector('.mq-stage').hidden = false;
+  fill();
+  if (document.fonts) document.fonts.ready.then(fill);
+  let width = window.innerWidth;
+  window.addEventListener('resize', () => { if (window.innerWidth !== width) { width = window.innerWidth; fill(); } });
 
   const fallbackCopy = (text) => {
     const area = document.createElement('textarea');
@@ -287,7 +314,7 @@ body {
     let ok = false;
     try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
     area.remove();
-    band.focus({ preventScroll: true });
+    press.focus({ preventScroll: true });
     return ok;
   };
 
@@ -308,9 +335,9 @@ body {
     window.setTimeout(() => { status.textContent = message; }, 60);
   };
 
-  band.addEventListener('click', async () => {
+  press.addEventListener('click', async () => {
     const ok = await copy(email);
-    flag.textContent = ok ? 'Copied' : 'Use the link above';
+    flag.textContent = ok ? copied : 'Use the link above';
     say(ok ? 'Copied ' + email + ' to your clipboard.' : 'Copying is blocked here. Use the email link above instead.');
     band.classList.add('is-flagged');
     window.clearTimeout(flagTimer);

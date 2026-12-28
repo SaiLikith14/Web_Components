@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Scroll Stack cards for Slowline</title>
-<meta name="description" content="Five train journeys that pin and pile up as you scroll, leaving a list of their names behind.">
+<meta name="description" content="Four train journeys that pin and pile up as you scroll, leaving a list of their names behind.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
@@ -36,13 +36,13 @@ body { background: var(--ss-bg); color: var(--ss-ink); font-family: var(--ss-fon
 .ss [hidden] { display: none; }
 .ss :focus-visible { outline: 3px solid var(--ss-focus); outline-offset: 3px; }
 
-.ss { --ss-strip: 60px; padding: 72px max(32px, calc((100% - 1360px) / 2)) 32px; }
+.ss { --ss-strip: 60px; --ss-count: 4; /* The number of cards in the list */ padding: 72px max(32px, calc((100% - 1360px) / 2)) 32px; }
 .ss-head { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px 64px; align-items: end; }
 .ss-title { font-size: clamp(2.5rem, 1rem + 4.8vw, 5.5rem); font-stretch: 110%; font-weight: 700; line-height: 0.96; letter-spacing: -0.045em; overflow-wrap: break-word; }
 .ss-lede { font-size: 1.1875rem; line-height: 1.4; }
 
 .ss-list { display: grid; gap: 40px; margin-top: 56px; list-style: none; }
-.ss-card { position: sticky; top: calc(var(--i) * var(--ss-strip)); height: calc(100svh - 5 * var(--ss-strip)); min-height: 380px; display: grid; grid-template-rows: var(--ss-strip) minmax(0, 1fr); background: var(--ss-ink); color: var(--ss-dark); box-shadow: 0 -1px 0 var(--ss-bg); }
+.ss-card { position: sticky; top: calc(var(--i) * var(--ss-strip)); height: calc(100svh - var(--ss-count) * var(--ss-strip)); min-height: 380px; display: grid; grid-template-rows: var(--ss-strip) minmax(0, 1fr); background: var(--ss-ink); color: var(--ss-dark); box-shadow: 0 -1px 0 var(--ss-bg); }
 .ss-strip { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-inline: 24px; }
 .ss-strip h3 { font-size: clamp(1.125rem, 0.9rem + 0.8vw, 1.625rem); font-stretch: 112%; font-weight: 700; letter-spacing: -0.03em; }
 .ss-go { min-height: var(--ss-strip); padding: 0; border: 0; background: transparent; color: inherit; font: inherit; letter-spacing: inherit; text-align: left; white-space: nowrap; cursor: pointer; }
@@ -83,32 +83,28 @@ body { background: var(--ss-bg); color: var(--ss-ink); font-family: var(--ss-fon
 <main>
   <section class="ss" aria-labelledby="ss-title">
     <div class="ss-head">
-      <h2 class="ss-title" id="ss-title">Five trains worth going slow for</h2>
+      <h2 class="ss-title" id="ss-title">Four trains worth going slow for</h2>
       <p class="ss-lede">Sit on the left, bring lunch and leave the phone in your bag.</p>
     </div>
     <ol class="ss-list" data-list>
       <li class="ss-card" style="--i:0">
         <div class="ss-strip"><h3>Red Lake Line</h3><p>4 hours</p></div>
-        <div class="ss-photo"><img src="https://images.unsplash.com/photo-1578244735162-17d2a0c5bb62?w=1800&amp;q=80&amp;auto=format&amp;fit=crop" alt="Red train curving past a turquoise mountain lake, seen from its own window" style="object-position:40% 50%"><div class="ss-say"><p>The track hugs a lake the colour of toothpaste.</p><a href="#">Ride the Red Lake Line</a></div></div>
+        <div class="ss-photo"><img src="https://images.unsplash.com/photo-1578244735162-17d2a0c5bb62?w=1800&amp;q=80&amp;auto=format&amp;fit=crop" alt="Red train curving past a turquoise mountain lake, seen from its own window" style="object-position:40% 50%"><div class="ss-say"><p>The track hugs a lake the colour of toothpaste.</p><a href="#red-lake-line">Ride the Red Lake Line</a></div></div>
       </li>
       <li class="ss-card" style="--i:1">
         <div class="ss-strip"><h3>Maple Trestle</h3><p>2 hours</p></div>
-        <div class="ss-photo"><img src="https://images.unsplash.com/photo-1541427468627-a89a96e5ca1d?w=1800&amp;q=80&amp;auto=format&amp;fit=crop" alt="Train with its lights on crossing a trestle bridge through red and orange autumn trees" style="object-position:50% 60%"><div class="ss-say"><p>Three weeks each autumn the whole valley turns red.</p><a href="#">Ride the Maple Trestle</a></div></div>
+        <div class="ss-photo"><img src="https://images.unsplash.com/photo-1541427468627-a89a96e5ca1d?w=1800&amp;q=80&amp;auto=format&amp;fit=crop" alt="Train with its lights on crossing a trestle bridge through red and orange autumn trees" style="object-position:50% 60%"><div class="ss-say"><p>Three weeks each autumn the whole valley turns red.</p><a href="#maple-trestle">Ride the Maple Trestle</a></div></div>
       </li>
       <li class="ss-card" style="--i:2">
         <div class="ss-strip"><h3>Under the Peaks</h3><p>50 minutes</p></div>
-        <div class="ss-photo"><img src="https://images.unsplash.com/photo-1593186344142-ef775a6e596f?w=1800&amp;q=80&amp;auto=format&amp;fit=crop" alt="Red and white mountain train below snow-covered peaks" style="object-position:55% 50%"><div class="ss-say"><p>Short, steep and quiet enough to hear cowbells.</p><a href="#">Ride Under the Peaks</a></div></div>
+        <div class="ss-photo"><img src="https://images.unsplash.com/photo-1593186344142-ef775a6e596f?w=1800&amp;q=80&amp;auto=format&amp;fit=crop" alt="Red and white mountain train below snow-covered peaks" style="object-position:55% 50%"><div class="ss-say"><p>Short, steep and quiet enough to hear cowbells.</p><a href="#under-the-peaks">Ride Under the Peaks</a></div></div>
       </li>
       <li class="ss-card" style="--i:3">
-        <div class="ss-strip"><h3>Stone Arches</h3><p>5 hours</p></div>
-        <div class="ss-photo"><img src="https://images.unsplash.com/photo-1649140068309-6f82e4db2081?w=1800&amp;q=80&amp;auto=format&amp;fit=crop" alt="Small orange train rounding a tall stone viaduct on a hillside" style="object-position:25% 60%" loading="lazy"><div class="ss-say"><p>A small orange train that takes its time on every bend.</p><a href="#">Ride the Stone Arches</a></div></div>
-      </li>
-      <li class="ss-card" style="--i:4">
         <div class="ss-strip"><h3>Cliff Edge Pass</h3><p>3 hours</p></div>
-        <div class="ss-photo"><img src="https://images.unsplash.com/photo-1582339882749-20f9776984a9?w=1800&amp;q=80&amp;auto=format&amp;fit=crop" alt="Yellow and green engine on a cliff-side track above a pine valley with snowy mountains" style="object-position:25% 60%" loading="lazy"><div class="ss-say"><p>Rock on one side, a very long way down on the other.</p><a href="#">Ride the Cliff Edge Pass</a></div></div>
+        <div class="ss-photo"><img src="https://images.unsplash.com/photo-1582339882749-20f9776984a9?w=1800&amp;q=80&amp;auto=format&amp;fit=crop" alt="Yellow and green engine on a cliff-side track above a pine valley with snowy mountains" style="object-position:25% 60%" loading="lazy"><div class="ss-say"><p>Rock on one side, a very long way down on the other.</p><a href="#cliff-edge-pass">Ride the Cliff Edge Pass</a></div></div>
       </li>
     </ol>
-    <p class="ss-credit">Sample journeys. Photos on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a> by <a href="https://unsplash.com/@groblechnersara?utm_source=component_library&amp;utm_medium=referral">Sara Groblechner</a>, <a href="https://unsplash.com/@balazsbusznyak?utm_source=component_library&amp;utm_medium=referral">Balazs Busznyak</a>, <a href="https://unsplash.com/@pioterek62?utm_source=component_library&amp;utm_medium=referral">Piotr Guzik</a>, <a href="https://unsplash.com/@reubx?utm_source=component_library&amp;utm_medium=referral">Reubx</a> and <a href="https://unsplash.com/@ronaldwong57?utm_source=component_library&amp;utm_medium=referral">Ronald Wong</a>.</p>
+    <p class="ss-credit">Sample journeys. Photos on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a> by <a href="https://unsplash.com/@groblechnersara?utm_source=component_library&amp;utm_medium=referral">Sara Groblechner</a>, <a href="https://unsplash.com/@balazsbusznyak?utm_source=component_library&amp;utm_medium=referral">Balazs Busznyak</a>, <a href="https://unsplash.com/@pioterek62?utm_source=component_library&amp;utm_medium=referral">Piotr Guzik</a> and <a href="https://unsplash.com/@ronaldwong57?utm_source=component_library&amp;utm_medium=referral">Ronald Wong</a>.</p>
   </section>
 </main>
 <script>

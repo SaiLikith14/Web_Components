@@ -1,46 +1,26 @@
 # Scratch Card
 
-Build a call to action for Dough Club, a fictional pizza place with a standing Tuesday offer. The offer is under a scratch-off foil, purely for fun. The section says openly that everyone gets the same offer, so the game is never a trick.
+Build a call to action for Dough Club, a fictional pizza place with a standing Tuesday offer. A scratch-off foil lies over the photo, and somebody has already scratched the offer clear, with a slice of pizza beside it. Rubbing off the rest is purely for fun. The section says openly that everyone gets the same offer, so the game is never a trick.
 
 ## Composition
 
-Two halves. On the left are the headline, one sentence and the actions. On the right the scratch area fills the full height to the edge of the page. Under the foil is a photograph of a whole pizza with the offer set over it in giant type. On phones the scratch area comes second and is nearly square.
+Two halves. On the left are the headline, one sentence and the actions. On the right the scratch area fills the full height to the edge of the page. Under the foil is a photograph of a whole pizza with the offer set over it in giant type. On phones the scratch area comes second, nearly square, with the offer at its top so it shows on the first screen.
 
 ## Art direction
 
-Fresh basil green, tomato red foil and cream text. The pizza photograph sits on its own pale ground. Paytone One for the headline and the offer, Golos Text for the rest. The foil is flat tomato with the words "Scratch here" repeated over it in a slightly darker red, like a printed card. No silver gradient, no coins, no confetti.
-
-## Exact values
-
-Match these values. They were measured from the finished component.
-
-**Colours**
-
-- `#1c5f2c` bg (page background, fills)
-- `#faf5e3` ink (text, fills)
-- `#072610` deep (text)
-- `#ede2b5` lift (hover, fills)
-- `#e5462c` foil
-- `#ca2e1a` print
-- `#faf5e3` focus (focus ring)
-
-**Type and sizes**
-
-- Largest words ("Something good is under here.") at 1440px wide: Paytone One, 90.9px, weight 400, line height 0.98, letter spacing -0.035em. At 390px wide: 50.7px.
-- Body text: Golos Text, 22px, weight 500, line height 1.35, letter spacing 0, in `#faf5e3`.
-- Main button "Just show me": 64px tall, corners 32px, side padding 32px, 20px at weight 600, `#072610` on `#faf5e3`. Full width on phones.
+Fresh basil green, tomato red foil and cream text. The pizza photograph sits on its own pale ground. Paytone One for the headline and the offer, Golos Text for the rest. The foil is flat tomato with the words "Scratch here" repeated quietly over it, one shade darker, like a printed card. No silver gradient, no coins, no confetti.
 
 ## Interaction
 
-Dragging rubs out the foil with a wide, uneven brush, and quick movements leave no gaps. When about 45 percent is gone, the rest fades out by itself. "Just show me" clears it at once and suits a keyboard. After that the button changes to "Order for Tuesday" and the second action becomes "Put the foil back". On a phone the page does not scroll while the finger is on the foil.
+The foil starts with a few rough strokes missing: over the offer, and across the photo next to it. Dragging rubs out more with a wide, uneven brush, and quick movements leave no gaps. When about two thirds are gone, the rest fades out by itself. The main button is "Order for Tuesday" at all times. The quiet second action is "Clear the foil", which suits a keyboard, and then "Put the foil back". On a phone, rubbing sideways scratches and swiping up or down still scrolls the page.
 
 ## Accessibility and fallbacks
 
-The offer is written in the page as text and is announced when it is revealed. A button does the same as scratching, so no fine movement is needed. The canvas is hidden from screen readers. Reduced motion removes the fade. With scripting off there is no foil and the offer is simply there. The text has at least 4.5:1 contrast on its own block.
+The offer is written in the page as text and can be read by everyone from the start. A button does the same as scratching, so no fine movement is needed. The canvas is hidden from screen readers. Reduced motion removes the fade. With scripting off there is no foil and the offer is simply there. The text has at least 4.5:1 contrast on its own block.
 
 ## Content
 
-Headline: "Something good is under here." Line: "Everyone gets the same one, so scratch for fun." Offer: "Two for one on Tuesday". Buttons: "Just show me", "Order for Tuesday". One real photograph of a pepperoni pizza, credited. The offer is a sample. Never fake chances or a timer.
+Headline: "Something good is under here." Line: "Everyone gets the same one, so scratch for fun." Offer: "Two for one on Tuesday". Buttons: "Order for Tuesday", "Clear the foil". One real photograph of a pepperoni pizza, credited. The offer is a sample. To use your own, type over the headline, the offer and the button, and swap the `<img>`; the strokes that are already missing follow the size of your offer. The words printed on the foil are in `data-print`. Never fake chances or a timer.
 
 ## Dependencies
 
@@ -52,8 +32,8 @@ Use the project's own component structure, fonts, spacing and colour tokens wher
 
 ## Acceptance checks
 
+- The offer, part of the photo and the order button are visible before anyone scratches.
 - Scratching follows the pointer without gaps.
-- The rest clears by itself at about 45 percent.
-- The button reveals the offer without any scratching.
+- The rest clears by itself at about two thirds.
 - The foil redraws correctly when the window changes size.
 - The page says that everyone gets the same offer.

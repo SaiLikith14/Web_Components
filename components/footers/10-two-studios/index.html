@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="An agency footer with two studio tabs that move a pin across an abstract map and show each studio's address, email and local time.">
+<meta name="description" content="A footer for a company with more than one address: city tabs wipe in a photo of each place beside its local time, address and email.">
+<link rel="preconnect" href="https://images.unsplash.com">
 <title>Two Studios footer for Okan and Reyes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&display=swap">
 <style>
-/* Hallmark · footer · custom · component scope · signature: an ultramarine pin that hops between a Mexico City street grid and a Rotterdam river bend when you switch studios */
-/* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V5 · weakest: E, the map read as filler, so the active city brightens and the pin arcs along a drawn route */
+/* Hallmark · footer · custom · component scope · signature: city tabs that wipe a full photo of each place in over an ultramarine block, beside the time it is there now */
+/* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V5 · weakest: H, the photo could outshout the address, so the local time is set as large as a headline and the email stays bold beside it */
 
 :root {
   --two-paper: oklch(0.955 0.006 265);
@@ -50,11 +51,30 @@ body {
   padding: 48px clamp(20px, 5vw, 64px) 32px;
 }
 
-.two-head { display: grid; gap: 12px; }
+.two [hidden], .two-time:empty { display: none; }
+.two-head { display: grid; gap: 12px 40px; justify-items: start; }
+.two-start {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  margin-top: 8px;
+  padding: 0 28px;
+  border-radius: 4px;
+  background: var(--two-ink);
+  color: var(--two-on-ink);
+  font-size: 18px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 160ms ease;
+}
+.two-start:hover { background: var(--two-ink-soft); }
+.two-start:active { transform: scale(0.97); }
+.two-start:focus-visible { outline: 2px solid var(--two-ink); outline-offset: 3px; }
 .two-mark {
   margin: 0;
   font-weight: 700;
-  font-size: clamp(48px, 10vw, 136px);
+  font-size: clamp(48px, 9vw, 120px);
   line-height: 0.9;
   letter-spacing: -0.035em;
   overflow-wrap: break-word;
@@ -62,50 +82,21 @@ body {
 }
 .two-lede { margin: 0; max-width: 40ch; color: var(--two-ink-soft); font-size: 18px; text-wrap: balance; }
 
-.two-split {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 32px;
-  margin-top: 40px;
-}
-
-/* Map panel */
-.two-map {
-  margin: 0;
-  background: var(--two-panel);
-  border-radius: 4px;
-  overflow: hidden;
-}
-.two-map svg { display: block; width: 100%; height: auto; }
-.two-city { fill: none; stroke: var(--two-line); stroke-width: 1; opacity: 0.35; transition: opacity 500ms ease; }
-.two-city .two-major { stroke-width: 3; }
-.two-city .two-river { stroke-width: 2; }
-.two-map[data-at="cdmx"] .two-city--cdmx,
-.two-map[data-at="rtm"] .two-city--rtm { opacity: 1; }
-.two-route { fill: none; stroke: var(--two-line); stroke-width: 1.5; stroke-dasharray: 4 8; opacity: 0.5; }
-.two-label { fill: currentColor; font-family: var(--two-font); font-size: 22px; font-weight: 600; }
-.two-pin { transition: transform 900ms cubic-bezier(0.65, 0, 0.35, 1); }
-.two-map[data-at="cdmx"] .two-pin { transform: translate(168px, 258px); }
-.two-map[data-at="rtm"] .two-pin { transform: translate(476px, 182px); }
-.two-pin-body { fill: currentColor; }
-.two-pin-eye { fill: var(--two-panel); }
-.two-pin-shadow { fill: currentColor; opacity: 0.2; }
-.two-pin-hop.is-hopping { animation: two-hop 900ms cubic-bezier(0.65, 0, 0.35, 1); }
-@keyframes two-hop {
-  0% { transform: translateY(0); }
-  50% { transform: translateY(-64px); }
-  100% { transform: translateY(0); }
-}
-
-/* Studios */
-.two-studios { display: grid; align-content: start; gap: 24px; }
-.two-tabs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-bottom: 2px solid var(--two-ink); }
+/* Studios: tabs, then for each studio a photo and its details */
+.two-studios { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; margin-top: 32px; }
+.two-tabs { display: flex; flex-wrap: wrap; gap: 0 28px; border-bottom: 2px solid var(--two-ink); }
+.two-panels { display: grid; gap: 40px; }
+.two-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+.two-photo { margin: 0; aspect-ratio: 3 / 2; border-radius: 4px; overflow: hidden; background: var(--two-ink); }
+.two-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.two-panel.is-in .two-photo img { animation: two-wipe 700ms cubic-bezier(0.77, 0, 0.175, 1) both; }
+@keyframes two-wipe { from { clip-path: inset(0 100% 0 0); transform: scale(1.06); } to { clip-path: inset(0); transform: none; } }
 .two-tab {
   appearance: none;
   display: flex;
   align-items: flex-end;
   min-height: 64px;
-  padding: 8px 12px 12px 0;
+  padding: 8px 0 12px;
   border: 0;
   background: transparent;
   color: var(--two-ink-soft);
@@ -115,7 +106,7 @@ body {
   line-height: 1.1;
   letter-spacing: -0.015em;
   text-align: left;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
   cursor: pointer;
   position: relative;
 }
@@ -123,7 +114,7 @@ body {
   content: "";
   position: absolute;
   left: 0;
-  right: 12px;
+  right: 0;
   bottom: -2px;
   height: 6px;
   background: var(--two-ink);
@@ -138,7 +129,6 @@ body {
 .two-tab:focus-visible { outline: 2px solid var(--two-ink); outline-offset: 4px; }
 .two-tab:disabled { color: var(--two-ink-soft); background: var(--two-panel); cursor: not-allowed; }
 
-.two-panels { display: grid; gap: 32px; }
 .two-panel h2 { margin: 0 0 8px; font-size: 24px; font-weight: 600; line-height: 1.2; text-wrap: balance; }
 .two.is-tabbed .two-panel h2 {
   position: absolute;
@@ -169,17 +159,19 @@ body {
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 6px;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
+.two-way { display: flex; width: fit-content; align-items: center; min-height: 44px; color: var(--two-ink); text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .two-mail:hover { text-decoration-thickness: 4px; }
-.two-mail:active { opacity: 0.7; }
-.two-mail:focus-visible { outline: 2px solid var(--two-ink); outline-offset: 2px; }
+.two-way:hover { text-decoration-thickness: 2px; }
+.two-mail:active, .two-way:active { opacity: 0.7; }
+.two-mail:focus-visible, .two-way:focus-visible { outline: 2px solid var(--two-ink); outline-offset: 2px; }
 
 /* Base */
 .two-base {
   display: grid;
   gap: 16px;
-  margin-top: 48px;
+  margin-top: 40px;
   padding-top: 16px;
   border-top: 1px solid var(--two-ink);
 }
@@ -197,15 +189,32 @@ body {
 .two-nav a:active { opacity: 0.7; }
 .two-nav a:focus-visible { outline: 2px solid var(--two-ink); outline-offset: 2px; }
 .two-legal { margin: 0; font-size: 14px; color: var(--two-ink-soft); }
+.two-legal a { color: inherit; text-underline-offset: 3px; }
+.two-legal a:hover { color: var(--two-ink); }
+.two-legal a:active { opacity: 0.7; }
+.two-legal a:focus-visible { outline: 2px solid var(--two-ink); outline-offset: 2px; }
 
 @media (min-width: 900px) {
-  .two-split { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; align-items: start; }
+  .two-head { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+  .two-mark { grid-column: 1 / -1; width: 100%; }
+  .two-start { margin: 0; }
+  .two-panel { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 0 56px; align-items: start; }
+  .two-photo { height: 100%; min-height: 380px; aspect-ratio: auto; position: relative; }
+  .two-photo img { position: absolute; inset: 0; }
+  /* With tabs: they sit above the details, and the photo stands beside both */
+  .two.is-tabbed .two-studios { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: auto 1fr; gap: 24px 56px; }
+  .two.is-tabbed .two-tabs { grid-area: 1 / 2; position: relative; z-index: 1; }
+  .two.is-tabbed .two-panels { display: contents; }
+  .two.is-tabbed .two-panel { grid-area: 1 / 1 / 3 / 3; grid-template-columns: subgrid; grid-template-rows: subgrid; }
+  .two.is-tabbed .two-photo { grid-area: 1 / 1 / 3 / 2; }
+  .two.is-tabbed .two-info { grid-area: 2 / 2; }
   .two-base { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .two-city, .two-pin, .two-tab::after { transition: none; }
-  .two-pin-hop.is-hopping { animation: none; }
+  .two-start, .two-tab::after { transition: none; }
+  .two-start:active { transform: none; }
+  .two-panel.is-in .two-photo img { animation: none; }
 }
 </style>
 </head>
@@ -221,61 +230,35 @@ body {
     <div class="two-head">
       <p class="two-mark">Okan &amp; Reyes</p>
       <p class="two-lede">Brand identity and type, from two studios an ocean apart.</p>
+      <a class="two-start" href="#start">Start a project</a>
     </div>
 
-    <div class="two-split">
-      <figure class="two-map" data-at="cdmx" data-two-map>
-        <svg viewBox="0 0 640 400" role="img" aria-label="Abstract map with a pin on the selected studio">
-          <g class="two-city two-city--cdmx">
-            <g transform="rotate(-9 170 250)">
-              <path d="M60 130 V380 M88 120 V390 M116 116 V392 M144 112 V396 M172 112 V398 M200 114 V396 M228 118 V390 M256 124 V384 M284 132 V376"/>
-              <path d="M44 150 H300 M40 178 H304 M40 206 H306 M40 234 H306 M40 262 H306 M40 290 H306 M40 318 H304 M44 346 H300 M52 374 H292"/>
-            </g>
-            <path class="two-major" d="M24 372 L320 96"/>
-            <circle cx="168" cy="258" r="22"/>
-            <circle cx="168" cy="258" r="34"/>
-          </g>
-          <g class="two-city two-city--rtm">
-            <path class="two-river" d="M348 300 C 410 270, 430 250, 470 238 S 560 228, 628 168"/>
-            <path class="two-river" d="M348 340 C 414 306, 440 290, 480 280 S 566 262, 628 214"/>
-            <path class="two-major" d="M450 160 L506 330"/>
-            <path d="M372 120 h56 v40 h-56 z M440 104 h44 v52 h-44 z M500 96 h60 v36 h-60 z M572 84 h44 v60 h-44 z M380 176 h40 v40 h-40 z M520 150 h40 v44 h-40 z M392 352 h56 v28 h-56 z M540 308 h52 v44 h-52 z M470 330 h40 v40 h-40 z"/>
-          </g>
-          <path class="two-route" d="M168 258 Q 320 40 476 182"/>
-          <text class="two-label" x="60" y="40">Mexico City</text>
-          <text class="two-label" x="512" y="40">Rotterdam</text>
-          <g class="two-pin">
-            <ellipse class="two-pin-shadow" cx="0" cy="0" rx="10" ry="4"/>
-            <g class="two-pin-hop">
-              <path class="two-pin-body" d="M0 0 C -4 -10 -16 -18 -16 -30 A 16 16 0 1 1 16 -30 C 16 -18 4 -10 0 0 Z"/>
-              <circle class="two-pin-eye" cx="0" cy="-30" r="6"/>
-            </g>
-          </g>
-        </svg>
-      </figure>
-
-      <div class="two-studios">
-        <div class="two-tabs" role="tablist" aria-label="Studios" data-two-tabs hidden>
-          <button class="two-tab" type="button" role="tab" id="two-tab-cdmx" aria-controls="two-panel-cdmx" aria-selected="true" tabindex="0" data-city="cdmx">Mexico City</button>
-          <button class="two-tab" type="button" role="tab" id="two-tab-rtm" aria-controls="two-panel-rtm" aria-selected="false" tabindex="-1" data-city="rtm">Rotterdam</button>
-        </div>
-
-        <div class="two-panels">
-          <section class="two-panel" id="two-panel-cdmx" data-city="cdmx">
-            <h2>Mexico City studio</h2>
-            <p class="two-time" data-zone="America/Mexico_City">CDMX</p>
-            <p class="two-when" data-two-when>Local time in Mexico City</p>
+    <!-- One section for each place: the script makes the tabs from the h2 lines. data-zone is its time zone. -->
+    <div class="two-studios">
+      <div class="two-tabs" role="tablist" aria-label="Studios" hidden></div>
+      <div class="two-panels">
+        <section class="two-panel" id="two-mexico-city">
+          <figure class="two-photo"><img src="https://images.unsplash.com/photo-1531166473306-c4c0827f3a89?w=1200&amp;h=800&amp;q=80&amp;auto=format&amp;fit=crop&amp;crop=focalpoint&amp;fp-y=0.42" width="1200" height="800" alt="A dark wooden door in a coral wall, with a lantern above it and palm shadows on both sides"></figure>
+          <div class="two-info">
+            <h2>Mexico City</h2>
+            <p class="two-time" data-zone="America/Mexico_City"></p>
+            <p class="two-when" hidden><span data-day></span>, local time</p>
             <address>Calle Orizaba 118, Roma Norte<br>06700 Ciudad de México</address>
             <a class="two-mail" href="mailto:hola@okanreyes.example">hola@okanreyes.example</a>
-          </section>
-          <section class="two-panel" id="two-panel-rtm" data-city="rtm">
-            <h2>Rotterdam studio</h2>
-            <p class="two-time" data-zone="Europe/Amsterdam">RTM</p>
-            <p class="two-when" data-two-when>Local time in Rotterdam</p>
+            <a class="two-way" href="#directions-mexico-city">Get directions</a>
+          </div>
+        </section>
+        <section class="two-panel" id="two-rotterdam">
+          <figure class="two-photo"><img src="https://images.unsplash.com/photo-1655045070274-c56baecd2c70?w=1200&amp;h=800&amp;q=80&amp;auto=format&amp;fit=crop" width="1200" height="800" alt="A wide square at dusk under the tall arch of a market hall, with a cyclist crossing"></figure>
+          <div class="two-info">
+            <h2>Rotterdam</h2>
+            <p class="two-time" data-zone="Europe/Amsterdam"></p>
+            <p class="two-when" hidden><span data-day></span>, local time</p>
             <address>Van Vollenhovenstraat 42<br>3016 BH Rotterdam</address>
             <a class="two-mail" href="mailto:hallo@okanreyes.example">hallo@okanreyes.example</a>
-          </section>
-        </div>
+            <a class="two-way" href="#directions-rotterdam">Get directions</a>
+          </div>
+        </section>
       </div>
     </div>
 
@@ -290,7 +273,7 @@ body {
           <li><a href="#linkedin">LinkedIn</a></li>
         </ul>
       </nav>
-      <p class="two-legal">© 2026 Okan &amp; Reyes, a fictional demo studio.</p>
+      <p class="two-legal">© 2026 Okan &amp; Reyes, a fictional demo studio. Photos by <a href="https://unsplash.com/@holatania?utm_source=component_library&amp;utm_medium=referral">Tania Orozco</a> and <a href="https://unsplash.com/@rhfhanssen?utm_source=component_library&amp;utm_medium=referral">Ruben Hanssen</a> on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a></p>
     </div>
   </div>
 </footer>
@@ -299,50 +282,77 @@ body {
 (function () {
   var root = document.querySelector('.two');
   if (!root) return;
-  var tablist = root.querySelector('[data-two-tabs]');
-  var tabs = Array.prototype.slice.call(root.querySelectorAll('.two-tab'));
+  root.setAttribute('data-js', '');
+  var tablist = root.querySelector('.two-tabs');
   var panels = Array.prototype.slice.call(root.querySelectorAll('.two-panel'));
-  var map = root.querySelector('[data-two-map]');
-  var hop = root.querySelector('.two-pin-hop');
-  var times = Array.prototype.slice.call(root.querySelectorAll('[data-zone]'));
-  var formats = {};
+  var mark = root.querySelector('.two-mark');
 
-  times.forEach(function (el) {
+  // A long name shrinks until its longest word fits.
+  function fitName() {
+    mark.style.fontSize = '';
+    mark.style.width = 'min-content';
+    mark.style.overflowWrap = 'normal';
+    var need = mark.getBoundingClientRect().width;
+    mark.style.width = mark.style.overflowWrap = '';
+    var room = Math.min(mark.getBoundingClientRect().width, mark.parentNode.getBoundingClientRect().width);
+    if (need > room) mark.style.fontSize = parseFloat(getComputedStyle(mark).fontSize) * room / need * 0.98 + 'px';
+  }
+  fitName();
+  if (document.fonts) document.fonts.ready.then(fitName);
+  window.addEventListener('resize', fitName);
+
+  // The clock of each place, in the language of the page.
+  var clocks = [];
+  root.querySelectorAll('[data-zone]').forEach(function (el) {
     var zone = el.getAttribute('data-zone');
     try {
-      formats[zone] = {
+      clocks.push({
+        el: el,
+        when: el.parentNode.querySelector('.two-when'),
         time: new Intl.DateTimeFormat('en-GB', { timeZone: zone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }),
-        day: new Intl.DateTimeFormat('en-GB', { timeZone: zone, weekday: 'long' })
-      };
-    } catch (e) { /* leave the static label */ }
+        day: new Intl.DateTimeFormat(document.documentElement.lang || 'en', { timeZone: zone, weekday: 'long' })
+      });
+    } catch (e) { /* an unknown zone simply shows no clock */ }
   });
-
   function tick() {
     var now = new Date();
-    times.forEach(function (el) {
-      var f = formats[el.getAttribute('data-zone')];
-      if (!f) return;
-      el.textContent = f.time.format(now);
-      var when = el.parentNode.querySelector('[data-two-when]');
-      if (when) when.textContent = f.day.format(now) + ', local time';
+    clocks.forEach(function (c) {
+      c.el.textContent = c.time.format(now);
+      if (!c.when) return;
+      c.when.querySelector('[data-day]').textContent = c.day.format(now);
+      c.when.hidden = false;
     });
   }
+  tick();
+  setTimeout(function () { tick(); setInterval(tick, 60000); }, 60050 - (Date.now() % 60000));
+
+  if (panels.length < 2) return;
+
+  // One tab for each place, named by its h2.
+  var tabs = panels.map(function (p, i) {
+    var t = document.createElement('button');
+    t.className = 'two-tab';
+    t.type = 'button';
+    t.id = p.id + '-tab';
+    t.textContent = p.querySelector('h2').textContent;
+    t.setAttribute('role', 'tab');
+    t.setAttribute('aria-controls', p.id);
+    p.setAttribute('role', 'tabpanel');
+    p.setAttribute('aria-labelledby', t.id);
+    tablist.appendChild(t);
+    return t;
+  });
 
   function select(tab, moveFocus) {
-    var city = tab.getAttribute('data-city');
-    var changed = map.getAttribute('data-at') !== city;
-    tabs.forEach(function (t) {
+    if (tab.getAttribute('aria-selected') === 'true') return;
+    var first = tabs.every(function (t) { return !t.hasAttribute('aria-selected'); });
+    tabs.forEach(function (t, i) {
       var on = t === tab;
-      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.setAttribute('aria-selected', String(on));
       t.tabIndex = on ? 0 : -1;
+      panels[i].hidden = !on;
+      panels[i].classList.toggle('is-in', on && !first);
     });
-    panels.forEach(function (p) { p.hidden = p.getAttribute('data-city') !== city; });
-    map.setAttribute('data-at', city);
-    if (changed) {
-      hop.classList.remove('is-hopping');
-      void hop.getBoundingClientRect();
-      hop.classList.add('is-hopping');
-    }
     if (moveFocus) tab.focus();
   }
 
@@ -362,20 +372,11 @@ body {
     e.preventDefault();
     select(next, true);
   });
-  hop.addEventListener('animationend', function () { hop.classList.remove('is-hopping'); });
 
-  // Enhance: content starts visible, tabs only appear once the script runs.
-  panels.forEach(function (p, i) {
-    p.setAttribute('role', 'tabpanel');
-    p.setAttribute('aria-labelledby', tabs[i].id);
-  });
+  // Every place is on the page from the start; the tabs only appear once the script runs.
   tablist.hidden = false;
   root.classList.add('is-tabbed');
   select(tabs[0], false);
-
-  tick();
-  var wait = 60000 - (Date.now() % 60000);
-  setTimeout(function () { tick(); setInterval(tick, 60000); }, wait + 50);
 })();
 </script>
 </body>

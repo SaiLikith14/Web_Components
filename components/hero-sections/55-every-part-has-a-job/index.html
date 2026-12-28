@@ -43,11 +43,10 @@ body { background: var(--tck-bg); color: var(--tck-ink); font-family: var(--tck-
 .tck canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; touch-action: pan-y; cursor: grab; }
 .tck canvas:active { cursor: grabbing; }
 .tck[data-live] canvas { opacity: 1; }
-.tck-say { position: absolute; left: 40px; top: 28px; bottom: 40px; display: flex; flex-direction: column; align-items: start; pointer-events: none; }
+.tck-say { position: absolute; left: 40px; width: calc(44% - 40px); top: 28px; bottom: 40px; display: flex; flex-direction: column; align-items: start; pointer-events: none; }
 .tck-say > button { pointer-events: auto; }
 .tck-brand { font-size: 1.125rem; font-weight: 600; }
-.tck h1 { margin: auto 0 0 -0.04em; font: 400 min(9.6cqi, 19svh)/0.92 var(--tck-big); letter-spacing: -0.045em; }
-.tck h1 span { display: block; white-space: nowrap; }
+.tck h1 { margin: auto 0 0 -0.04em; font: 400 min(9.6cqi, 19svh)/0.95 var(--tck-big); letter-spacing: -0.045em; }
 .tck-line { margin-top: 28px; max-width: 22em; font-size: 1.1875rem; line-height: 1.45; }
 .tck-go { margin-top: 28px; min-height: 56px; padding: 0 28px; border: 0; border-radius: 2px; background: var(--tck-blue); color: var(--tck-mist); font: 600 1.0625rem/1.2 var(--tck-font); cursor: pointer; }
 .tck-pull { display: none; position: absolute; right: 24px; bottom: 24px; width: 432px; padding: 12px 16px 8px 20px; border-radius: 2px; background: var(--tck-mist); grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 0 20px; }
@@ -64,7 +63,7 @@ body { background: var(--tck-bg); color: var(--tck-ink); font-family: var(--tck-
 
 @media (max-width: 767px), (max-width: 1023px) and (orientation: portrait) {
   .tck { min-height: 740px; }
-  .tck-say { left: 20px; right: 20px; top: 20px; bottom: auto; }
+  .tck-say { left: 20px; right: 20px; width: auto; top: 20px; bottom: auto; }
   .tck h1 { margin-top: 20px; font-size: min(17cqi, 11svh); }
   .tck-line { margin-top: 16px; font-size: 1.0625rem; }
   .tck-go { margin-top: 16px; }
@@ -78,7 +77,7 @@ body { background: var(--tck-bg); color: var(--tck-ink); font-family: var(--tck-
     <canvas aria-hidden="true"></canvas>
     <div class="tck-say">
       <p class="tck-brand">Tall Case</p>
-      <h1 id="tck-title"><span>Every part</span> <span>has a job.</span></h1>
+      <h1 id="tck-title">Every part has a job.</h1>
       <p class="tck-line">We take your watch apart, clean all of it, and there is nothing left over. A sample workshop.</p>
       <button class="tck-go" type="button" data-primary>Send in a watch</button>
     </div>
@@ -94,6 +93,33 @@ body { background: var(--tck-bg); color: var(--tck-ink); font-family: var(--tck-
   const canvas = $('canvas'), slider = $('input'), out = $('output'), still = matchMedia('(prefers-reduced-motion: reduce)'), slim = matchMedia('(max-width: 767px), (max-width: 1023px) and (orientation: portrait)');
   const tell = () => { const v = Number(slider.value); out.textContent = v < 5 ? 'All together' : v < 35 ? 'A little' : v < 75 ? 'Halfway' : 'All in the air'; slider.setAttribute('aria-valuetext', out.textContent); };
   tell();
+
+  // Any headline works. Type plain text in the heading: it is split into even lines and only shrinks when it has to.
+  // To choose the lines yourself, wrap each one in a <span>. room() returns the space the words may use, in pixels.
+  const typed = new WeakMap();
+  function fitHeadline(h, { lines = 3, room }) {
+    if (!typed.has(h)) typed.set(h, { words: h.textContent.trim().split(/\s+/), own: [...h.querySelectorAll(':scope > span')].map((s) => s.textContent.trim().replace(/\s+/g, ' ')).filter(Boolean) });
+    h.style.fontSize = '';
+    const { words, own } = typed.get(h), css = getComputedStyle(h), cap = parseFloat(css.fontSize), high = (parseFloat(css.lineHeight) || cap * 1.1) / cap, { width, height } = room();
+    const pen = fitHeadline.pen ??= document.createElement('canvas').getContext('2d');
+    pen.font = `${css.fontStyle} ${css.fontWeight} ${cap}px ${css.fontFamily}`; pen.letterSpacing = css.letterSpacing === 'normal' ? '0px' : css.letterSpacing;
+    const long = (t) => pen.measureText(css.textTransform === 'uppercase' ? t.toUpperCase() : t).width, size = (set) => Math.min(cap, (cap * width) / Math.max(...set.map(long)), height / (set.length * high));
+    // The most even way to break the words into n lines
+    const split = (from, n) => {
+      if (n === 1) return [words.slice(from).join(' ')];
+      let best = null, least = Infinity;
+      for (let i = from + 1; i <= words.length - n + 1; i++) { const set = [words.slice(from, i).join(' '), ...split(i, n - 1)], w = Math.max(...set.map(long)); if (w < least) { least = w; best = set; } }
+      return best;
+    };
+    const ways = Array.from({ length: Math.min(lines, words.length) }, (_, i) => split(0, i + 1)), top = Math.max(...ways.map(size));
+    const set = own.length > 1 && size(own) >= top * 0.8 ? own : ways.find((w) => size(w) >= top * 0.94), px = Math.floor(size(set) * 10) / 10;
+    h.removeAttribute('aria-label');
+    h.replaceChildren(...set.flatMap((t, i) => { const s = document.createElement('span'); s.style.display = 'block'; s.style.whiteSpace = 'nowrap'; s.textContent = t; return i ? [' ', s] : [s]; }));
+    h.style.fontSize = `${px}px`;
+    return { lines: set, px };
+  }
+  const title = $('h1'), fitTitle = () => fitHeadline(title, { lines: slim.matches ? 4 : 5, room: () => ({ width: title.parentElement.clientWidth, height: root.clientHeight * (slim.matches ? 0.19 : 0.52) }) });
+  document.fonts.ready.then(() => { fitTitle(); new ResizeObserver(fitTitle).observe(root); });
 
   // Draws only while something moves and can be seen. A slow device gets fewer pixels, not fewer frames.
   function motor(canvas, { size, step, draw, sharp = 1.6 }) {

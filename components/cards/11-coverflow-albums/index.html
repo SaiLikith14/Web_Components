@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Coverflow Albums cards for Low Tide Records</title>
-<meta name="description" content="Record sleeves you flick through in perspective, with a reflection below and the track list of the front one.">
+<meta name="description" content="Record sleeves you flick through in perspective, with the track list and a listen button for the front one.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
@@ -49,10 +49,10 @@ body { background: var(--cf-bg); color: var(--cf-ink); font-family: var(--cf-fon
 .cf-sleeve { display: block; width: 100%; padding: 0; border: 0; background: var(--cf-wait); cursor: pointer; }
 .cf-row img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; pointer-events: none; user-select: none; }
 .cf-mirror { display: none; }
-.cf[data-js] .cf-row { position: relative; display: block; height: calc(var(--cf-size) * 1.28); padding: 0; overflow: visible; perspective: 1200px; touch-action: pan-y; cursor: grab; }
+.cf[data-js] .cf-row { position: relative; display: block; height: calc(var(--cf-size) * 1.2); padding: 0; overflow: visible; perspective: 1200px; touch-action: pan-y; cursor: grab; }
 .cf[data-js] .cf-row[data-drag] { cursor: grabbing; }
 .cf[data-js] .cf-row li { position: absolute; left: calc(50% - var(--cf-size) / 2); top: 0; will-change: transform; }
-.cf[data-js] .cf-mirror { display: block; height: calc(var(--cf-size) * 0.26); margin-top: 4px; overflow: hidden; opacity: 0.28; mask-image: linear-gradient(var(--cf-ink), transparent); }
+.cf[data-js] .cf-mirror { display: block; height: calc(var(--cf-size) * 0.18); margin-top: 4px; overflow: hidden; opacity: 0.28; mask-image: linear-gradient(var(--cf-ink), transparent); }
 .cf[data-js] .cf-mirror img { transform: scaleY(-1); }
 
 .cf-discs { padding-inline: var(--cf-side); }
@@ -60,6 +60,9 @@ body { background: var(--cf-bg); color: var(--cf-ink); font-family: var(--cf-fon
 .cf-disc + .cf-disc { margin-top: 32px; }
 .cf-disc h3 { font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.75rem); font-weight: 900; line-height: 1; letter-spacing: -0.045em; overflow-wrap: break-word; }
 .cf-disc p { margin-top: 8px; color: var(--cf-soft); }
+.cf-play { display: inline-flex; align-items: center; min-height: 52px; margin-top: 16px; padding: 0 28px; border-radius: 26px; background: var(--cf-ink); color: var(--cf-bg); font-weight: 700; text-decoration: none; white-space: nowrap; }
+.cf-play:hover { background: var(--cf-wait); }
+.cf-play:active { transform: scale(0.98); }
 .cf-disc ol { display: grid; gap: 4px; list-style: none; }
 .cf-disc li { display: flex; justify-content: space-between; gap: 16px; }
 .cf-disc time { font-variant-numeric: tabular-nums; }
@@ -73,7 +76,7 @@ body { background: var(--cf-bg); color: var(--cf-ink); font-family: var(--cf-fon
   .cf-disc { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .cf-arrow:active { transform: none; }
+  .cf-arrow:active, .cf-play:active { transform: none; }
 }
 </style>
 </head>
@@ -97,15 +100,15 @@ body { background: var(--cf-bg); color: var(--cf-ink); font-family: var(--cf-fon
       <li><button class="cf-sleeve" type="button"><img src="https://images.unsplash.com/photo-1751317178341-dafa6d3ae8e2?w=800&amp;q=80&amp;auto=format&amp;fit=crop" alt="Sweeping yellow light streaks on black" style="object-position:45% 45%"></button></li>
     </ul>
     <div class="cf-discs" data-discs>
-      <article class="cf-disc"><div><h3>No One on the Common</h3><p>Pale Orchard<span data-total></span></p></div><ol><li>First Bus <time>3:12</time></li><li>Grey Coat <time>4:05</time></li><li>The Trees Lean In <time>5:31</time></li><li>Breath You Can See <time>2:48</time></li><li>Turn Back Here <time>4:40</time></li></ol></article>
-      <article class="cf-disc"><div><h3>Peach and Salt</h3><p>Marisol Quay<span data-total></span></p></div><ol><li>Low Water <time>3:20</time></li><li>Towel on the Rail <time>2:55</time></li><li>Undertow <time>4:18</time></li><li>All the Same Blue <time>3:46</time></li><li>Shell Phone <time>3:02</time></li></ol></article>
-      <article class="cf-disc"><div><h3>Last Tram, Pink Rain</h3><p>Neon Umbrella<span data-total></span></p></div><ol><li>Platform Two <time>4:11</time></li><li>Wet Rails <time>3:37</time></li><li>Your Side of the Street <time>4:52</time></li><li>Signal Red <time>3:09</time></li><li>Nobody Walks Slowly <time>5:06</time></li></ol></article>
-      <article class="cf-disc"><div><h3>One Tree, Good Shade</h3><p>The Dry Season<span data-total></span></p></div><ol><li>Noon <time>5:14</time></li><li>Water at the Next Town <time>4:27</time></li><li>Orange, Then Violet <time>6:03</time></li><li>Goats <time>1:58</time></li><li>Long Shadow <time>4:44</time></li></ol></article>
-      <article class="cf-disc"><div><h3>Hands on the Wheel</h3><p>Fast Weather<span data-total></span></p></div><ol><li>Ring Road <time>2:59</time></li><li>Tail Lights <time>3:33</time></li><li>Third Exit <time>3:15</time></li><li>Open Window <time>4:21</time></li><li>Home by Two <time>3:50</time></li></ol></article>
-      <article class="cf-disc"><div><h3>Gold Before Supper</h3><p>Ida Fenn<span data-total></span></p></div><ol><li>Haze <time>4:36</time></li><li>Skipping Stones <time>3:08</time></li><li>Warm on One Side <time>3:57</time></li><li>Boats Come Back <time>5:22</time></li><li>Put the Light On <time>4:01</time></li></ol></article>
-      <article class="cf-disc"><div><h3>Yellow Line</h3><p>Exit Music Club<span data-total></span></p></div><ol><li>Sodium <time>3:44</time></li><li>Slow Shutter <time>4:16</time></li><li>Underpass <time>2:39</time></li><li>Blur <time>5:10</time></li><li>Yellow Line <time>4:33</time></li></ol></article>
+      <article class="cf-disc"><div><h3>No One on the Common</h3><p>Pale Orchard<span data-total></span>, $18 on vinyl</p><a class="cf-play" href="#no-one-on-the-common">Listen and buy</a></div><ol><li>First Bus <time>3:12</time></li><li>Grey Coat <time>4:05</time></li><li>The Trees Lean In <time>5:31</time></li><li>Breath You Can See <time>2:48</time></li><li>Turn Back Here <time>4:40</time></li></ol></article>
+      <article class="cf-disc"><div><h3>Peach and Salt</h3><p>Marisol Quay<span data-total></span>, $16 on vinyl</p><a class="cf-play" href="#peach-and-salt">Listen and buy</a></div><ol><li>Low Water <time>3:20</time></li><li>Towel on the Rail <time>2:55</time></li><li>Undertow <time>4:18</time></li><li>All the Same Blue <time>3:46</time></li><li>Shell Phone <time>3:02</time></li></ol></article>
+      <article class="cf-disc"><div><h3>Last Tram, Pink Rain</h3><p>Neon Umbrella<span data-total></span>, $18 on vinyl</p><a class="cf-play" href="#last-tram-pink-rain">Listen and buy</a></div><ol><li>Platform Two <time>4:11</time></li><li>Wet Rails <time>3:37</time></li><li>Your Side of the Street <time>4:52</time></li><li>Signal Red <time>3:09</time></li><li>Nobody Walks Slowly <time>5:06</time></li></ol></article>
+      <article class="cf-disc"><div><h3>One Tree, Good Shade</h3><p>The Dry Season<span data-total></span>, $20 on vinyl</p><a class="cf-play" href="#one-tree-good-shade">Listen and buy</a></div><ol><li>Noon <time>5:14</time></li><li>Water at the Next Town <time>4:27</time></li><li>Orange, Then Violet <time>6:03</time></li><li>Goats <time>1:58</time></li><li>Long Shadow <time>4:44</time></li></ol></article>
+      <article class="cf-disc"><div><h3>Hands on the Wheel</h3><p>Fast Weather<span data-total></span>, $16 on vinyl</p><a class="cf-play" href="#hands-on-the-wheel">Listen and buy</a></div><ol><li>Ring Road <time>2:59</time></li><li>Tail Lights <time>3:33</time></li><li>Third Exit <time>3:15</time></li><li>Open Window <time>4:21</time></li><li>Home by Two <time>3:50</time></li></ol></article>
+      <article class="cf-disc"><div><h3>Gold Before Supper</h3><p>Ida Fenn<span data-total></span>, $18 on vinyl</p><a class="cf-play" href="#gold-before-supper">Listen and buy</a></div><ol><li>Haze <time>4:36</time></li><li>Skipping Stones <time>3:08</time></li><li>Warm on One Side <time>3:57</time></li><li>Boats Come Back <time>5:22</time></li><li>Put the Light On <time>4:01</time></li></ol></article>
+      <article class="cf-disc"><div><h3>Yellow Line</h3><p>Exit Music Club<span data-total></span>, $20 on vinyl</p><a class="cf-play" href="#yellow-line">Listen and buy</a></div><ol><li>Sodium <time>3:44</time></li><li>Slow Shutter <time>4:16</time></li><li>Underpass <time>2:39</time></li><li>Blur <time>5:10</time></li><li>Yellow Line <time>4:33</time></li></ol></article>
     </div>
-    <p class="cf-credit">Sample records and artists. Photos on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a> by <a href="https://unsplash.com/@behnams?utm_source=component_library&amp;utm_medium=referral">Behnam Samipour</a>, <a href="https://unsplash.com/@msohebzaidi?utm_source=component_library&amp;utm_medium=referral">Soheb Zaidi</a>, <a href="https://unsplash.com/@sickle?utm_source=component_library&amp;utm_medium=referral">Sergey Pesterev</a>, <a href="https://unsplash.com/@litvinov?utm_source=component_library&amp;utm_medium=referral">Egor Litvinov</a>, <a href="https://unsplash.com/@joelvodell?utm_source=component_library&amp;utm_medium=referral">Joel Vodell</a>, <a href="https://unsplash.com/@calowaii?utm_source=component_library&amp;utm_medium=referral">Shane Monarc</a> and <a href="https://unsplash.com/@ggiqueaux?utm_source=component_library&amp;utm_medium=referral">Geronimo Giqueaux</a>.</p>
+    <p class="cf-credit">Sample records, artists and prices. Photos on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a> by <a href="https://unsplash.com/@behnams?utm_source=component_library&amp;utm_medium=referral">Behnam Samipour</a>, <a href="https://unsplash.com/@msohebzaidi?utm_source=component_library&amp;utm_medium=referral">Soheb Zaidi</a>, <a href="https://unsplash.com/@sickle?utm_source=component_library&amp;utm_medium=referral">Sergey Pesterev</a>, <a href="https://unsplash.com/@litvinov?utm_source=component_library&amp;utm_medium=referral">Egor Litvinov</a>, <a href="https://unsplash.com/@joelvodell?utm_source=component_library&amp;utm_medium=referral">Joel Vodell</a>, <a href="https://unsplash.com/@calowaii?utm_source=component_library&amp;utm_medium=referral">Shane Monarc</a> and <a href="https://unsplash.com/@ggiqueaux?utm_source=component_library&amp;utm_medium=referral">Geronimo Giqueaux</a>.</p>
   </section>
 </main>
 <script>
@@ -142,7 +145,7 @@ body { background: var(--cf-bg); color: var(--cf-ink); font-family: var(--cf-fon
     const size = covers[0].offsetWidth;
     covers.forEach((li, i) => {
       const d = i - pos, near = clamp(d, -1, 1);
-      li.style.transform = `translateX(${(near * 0.66 + (d - near) * 0.34) * size}px) translateZ(${-Math.abs(near) * 130}px) rotateY(${near * -56}deg)`;
+      li.style.transform = `translateX(${(near * 0.86 + (d - near) * 0.62) * size}px) translateZ(${-Math.abs(near) * 150}px) rotateY(${near * -28}deg)`;
       li.style.zIndex = 50 - Math.round(Math.abs(d) * 5);
     });
     const now = Math.round(clamp(pos, 0, LAST));
@@ -152,7 +155,7 @@ body { background: var(--cf-bg); color: var(--cf-ink); font-family: var(--cf-fon
     sleeves.forEach((b, i) => { if (i === now) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
   }
   function glide(now) {
-    pos += (goal - pos) * (1 - Math.exp(-Math.min(64, now - then) / 95)); // The same speed at any frame rate
+    pos += (goal - pos) * (1 - Math.exp(-Math.max(0, Math.min(64, now - then)) / 95)); // The same speed at any frame rate
     then = now;
     const done = Math.abs(goal - pos) < 0.002;
     if (done) pos = goal;

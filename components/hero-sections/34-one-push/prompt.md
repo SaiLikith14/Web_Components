@@ -4,31 +4,11 @@ Build a hero for Smallstart, a fictional app for building habits. A field of sta
 
 ## Composition
 
-The field is seen from above and a little in front, and runs off all sides of the screen. The headline lies across it in two lines. A flat bar at the bottom holds the sentence, the reset control and the button. On phones the field is narrower and the headline keeps its two lines.
+The field is seen from above and a little in front, and runs off all sides of the screen. The headline lies across it in two or three lines. A flat bar at the bottom holds the sentence, the reset control and the button. On phones the field is narrower and a long headline takes up to six short lines, so the letters stay large.
 
 ## Art direction
 
 Lavender floor, ivory dominoes, violet faces, and lemon faces for the letters. Clear, flat light from the left with true shadows on the floor. Bowlby One SC for the letters, Grandstander for the rest.
-
-## Exact values
-
-Match these values. They were measured from the finished component.
-
-**Colours**
-
-- `#baa4e5` floor (fills)
-- `#9478c4` shade
-- `#f6f2e3` body
-- `#6226b0` back (fills)
-- `#f8e94c` letter (text, fills)
-- `#251144` ink (text, fills, lines)
-- `#251144` focus (focus ring)
-
-**Type and sizes**
-
-- Largest words ("Smallstart") at 1440px wide: Grandstander, 22px, weight 700, line height 1, letter spacing 0. At 390px wide: 22px.
-- Body text: Grandstander, 22px, weight 700, line height 1.2, letter spacing 0, in `#251144`.
-- Main button "Start with one": 60px tall, corners 8px, side padding 32px, 19px at weight 700, `#f8e94c` on `#251144`. Full width on phones.
 
 ## Interaction
 
@@ -36,11 +16,11 @@ The field falls by itself once, from the left. A click on the field stands all t
 
 ## Accessibility and fallbacks
 
-The headline is a real h1 and the canvas is hidden from screen readers. The button "Push" does the same as a click. Drawing stops when the last domino lies still. With reduced motion the dominoes are already down. Without WebGL the headline is lemon on violet.
+The headline is a real h1 and the canvas is hidden from screen readers. The button "Push" does the same as a click. Drawing stops when the last domino lies still. With reduced motion the dominoes are already down. Without WebGL the headline is lemon on violet, still split and sized to fit.
 
 ## Content
 
-Headline: "One push." Sentence: "Pick one tiny habit. We handle what happens next." Button: "Start with one". Say that it is a sample app.
+To use your own words, type plain text over the heading in the HTML: the script splits it into even lines and shrinks it only when it has to, and hand-made lines can be kept by wrapping each one in a span. More letters in a line get smaller dominoes, so they stay sharp. The floor, faces and letters are colour tokens. Sample headline: "One push." Sentence: "Pick one tiny habit. We handle what happens next." Button: "Start with one". Say that it is a sample app.
 
 ## Dependencies
 
@@ -52,6 +32,7 @@ Use the project's own component structure, fonts, spacing and colour tokens wher
 
 ## Acceptance checks
 
+- The dominoes spell whatever is typed in the h1, in as many lines as it needs.
 - Each domino leans on the next one, not through it.
 - The wave starts exactly where the field was clicked.
 - The headline can be read as soon as the wave has passed.

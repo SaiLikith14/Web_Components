@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Slow Dawn hero for First Light</title>
-<meta name="description" content="Drag the sun over the edge of the world, and the whole sky changes the way real air does.">
+<meta name="description" content="A lamp stands in the dark below a real sunrise. Move the slider and the sky changes like real air.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
 <link href="https://fonts.googleapis.com/css2?family=Fahkwang:wght@300;500&amp;display=swap" rel="stylesheet">
 <style>
 /* Hallmark · hero · custom · component scope · signature: a sky that is calculated, never painted */
@@ -44,11 +45,14 @@ body { background: var(--dwn-bg); color: var(--dwn-ink); font-family: var(--dwn-
 .dwn:not([data-live]) .dwn-time { visibility: hidden; } /* a control that has nothing to move */
 .dwn canvas:active { cursor: grabbing; }
 .dwn-brand { position: absolute; left: 40px; top: 28px; font-size: 1.125rem; font-weight: 500; text-shadow: 0 0 12px oklch(from var(--dwn-bg) l c h / 0.6); pointer-events: none; }
-.dwn-land { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 40px 36px; }
-.dwn-land h1 { font: 300 min(7.55cqi, 17svh)/1 var(--dwn-font); letter-spacing: -0.045em; white-space: nowrap; margin-left: -0.05em; }
-.dwn-row { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 48px; align-items: end; margin-top: 28px; }
+.dwn-land { position: absolute; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: minmax(0, 1fr) 216px; column-gap: 40px; padding: 0 40px 32px; }
+.dwn-land h1 { align-self: end; font: 300 min(6.1cqi, 13svh)/1.04 var(--dwn-font); letter-spacing: -0.045em; margin-left: -0.05em; }
+.dwn-land > img { grid-column: 2; grid-row: 1 / 4; width: 100%; height: 0; min-height: 100%; object-fit: cover; border-radius: 4px; }
+.dwn-row { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 40px; align-items: end; margin-top: 28px; }
 .dwn-row > div:first-child { display: flex; align-items: center; gap: 28px; }
-.dwn-row p { max-width: 24em; font-size: 1.0625rem; line-height: 1.4; }
+.dwn-row p { max-width: 19em; font-size: 1.0625rem; line-height: 1.4; }
+.dwn-note { margin-top: 8px; font-size: 0.875rem; line-height: 1.5; color: var(--dwn-soft); }
+.dwn-note a { color: inherit; }
 .dwn-go { flex: none; min-height: 52px; padding: 0 28px; border: 0; border-radius: 26px; background: var(--dwn-ink); color: var(--dwn-bg); font: 500 1rem/1.2 var(--dwn-font); cursor: pointer; }
 .dwn-time { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 16px; align-items: baseline; }
 .dwn-time b { font-size: 1.75rem; font-weight: 300; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; line-height: 1; }
@@ -63,10 +67,15 @@ body { background: var(--dwn-bg); color: var(--dwn-ink); font-family: var(--dwn-
 @media (max-width: 767px), (max-width: 1023px) and (orientation: portrait) {
   .dwn { background: linear-gradient(var(--dwn-night), var(--dwn-rose) 38%, var(--dwn-gold) 48%, var(--dwn-bg) 48.2%); }
   .dwn-brand { left: 20px; top: 20px; }
-  .dwn-land { padding: 0 20px 24px; }
-  .dwn-land h1 { font-size: min(15.4cqi, 11svh); line-height: 0.98; white-space: normal; }
-  .dwn-row { grid-template-columns: minmax(0, 1fr); gap: 20px; margin-top: 16px; }
-  .dwn-row > div:first-child { flex-direction: column; align-items: start; gap: 16px; }
+  .dwn-land { grid-template-columns: 116px minmax(0, 1fr); column-gap: 20px; padding: 0 20px 16px; }
+  .dwn-land h1 { grid-column: 1 / -1; font-size: min(14cqi, 9.5svh); line-height: 1; }
+  .dwn-land > img { grid-column: 1; grid-row: 2; margin-top: 16px; height: 112px; min-height: 0; }
+  .dwn-row { display: contents; }
+  .dwn-row > div:first-child { display: contents; }
+  .dwn-row p { grid-column: 2; grid-row: 2; align-self: center; margin-top: 16px; font-size: 1.125rem; }
+  .dwn-go { grid-column: 1 / -1; grid-row: 3; margin-top: 16px; }
+  .dwn-time { grid-column: 1 / -1; margin-top: 16px; }
+  .dwn-note { grid-column: 1 / -1; margin-top: 0; }
 }
 </style>
 </head>
@@ -77,10 +86,12 @@ body { background: var(--dwn-bg); color: var(--dwn-ink); font-family: var(--dwn-
     <p class="dwn-brand">First Light</p>
     <div class="dwn-land">
       <h1 id="dwn-title">Morning, at your own pace.</h1>
+      <img src="https://images.unsplash.com/photo-1786325835316-6af65bd31231?w=700&amp;q=80&amp;auto=format&amp;fit=crop" alt="Lamp with a softly glowing dome on a dark table" style="object-position:50% 62%">
       <div class="dwn-row">
-        <div><button class="dwn-go" type="button" data-primary>Order the lamp, $140</button><p>A lamp that takes forty minutes to get to the point. Sample price and times.</p></div>
+        <div><button class="dwn-go" type="button" data-primary>Order the lamp, $140</button><p>A lamp that takes forty minutes to get to the point.</p></div>
         <div class="dwn-time"><b>5:56</b> <span role="status">The clouds know already</span><input type="range" min="0" max="100" value="36" aria-label="How far the morning has come"></div>
       </div>
+      <p class="dwn-note">Sample price and times. Photo <a href="https://unsplash.com/@ashtonlandry?utm_source=component_library&amp;utm_medium=referral">Ashton Landry</a>, <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a>.</p>
     </div>
   </section>
 </main>
@@ -90,10 +101,37 @@ body { background: var(--dwn-bg); color: var(--dwn-ink); font-family: var(--dwn-
   const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
   root.dataset.js = '';
 
-  const canvas = $('canvas'), slider = $('input'), clock = $('.dwn-time b'), says = $('.dwn-time span'), still = matchMedia('(prefers-reduced-motion: reduce)');
+  const canvas = $('canvas'), title = $('h1'), slider = $('input'), clock = $('.dwn-time b'), says = $('.dwn-time span'), still = matchMedia('(prefers-reduced-motion: reduce)');
   const LIGHT = [[0, 'Still night'], [14, 'A seam of orange'], [28, 'The clouds know already'], [34, 'The sun looks over the edge'], [52, 'Everything is gold'], [70, 'Soft morning'], [88, 'Day. Coffee is allowed']];
   function tell() { const v = Number(slider.value), m = 320 + v; clock.textContent = `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`; const line = LIGHT.filter(([from]) => v >= from).pop()[1]; if (says.textContent !== line) says.textContent = line; slider.setAttribute('aria-valuetext', `${clock.textContent}, ${line}`); }
   tell();
+
+  // Any headline works. Type plain text in the heading: it is split into even lines and only shrinks when it has to.
+  // To choose the lines yourself, wrap each one in a <span>. room() returns the space the words may use, in pixels.
+  const typed = new WeakMap();
+  function fitHeadline(h, { lines = 3, room }) {
+    if (!typed.has(h)) typed.set(h, { words: h.textContent.trim().split(/\s+/), own: [...h.querySelectorAll(':scope > span')].map((s) => s.textContent.trim().replace(/\s+/g, ' ')).filter(Boolean) });
+    h.style.fontSize = '';
+    const { words, own } = typed.get(h), css = getComputedStyle(h), cap = parseFloat(css.fontSize), high = (parseFloat(css.lineHeight) || cap * 1.1) / cap, { width, height } = room();
+    const pen = fitHeadline.pen ??= document.createElement('canvas').getContext('2d');
+    pen.font = `${css.fontStyle} ${css.fontWeight} ${cap}px ${css.fontFamily}`; pen.letterSpacing = css.letterSpacing === 'normal' ? '0px' : css.letterSpacing;
+    const long = (t) => pen.measureText(css.textTransform === 'uppercase' ? t.toUpperCase() : t).width, size = (set) => Math.min(cap, (cap * width) / Math.max(...set.map(long)), height / (set.length * high));
+    // The most even way to break the words into n lines
+    const split = (from, n) => {
+      if (n === 1) return [words.slice(from).join(' ')];
+      let best = null, least = Infinity;
+      for (let i = from + 1; i <= words.length - n + 1; i++) { const set = [words.slice(from, i).join(' '), ...split(i, n - 1)], w = Math.max(...set.map(long)); if (w < least) { least = w; best = set; } }
+      return best;
+    };
+    const ways = Array.from({ length: Math.min(lines, words.length) }, (_, i) => split(0, i + 1)), top = Math.max(...ways.map(size));
+    const set = own.length > 1 && size(own) >= top * 0.8 ? own : ways.find((w) => size(w) >= top * 0.94), px = Math.floor(size(set) * 10) / 10;
+    h.removeAttribute('aria-label');
+    h.replaceChildren(...set.flatMap((t, i) => { const s = document.createElement('span'); s.style.display = 'block'; s.style.whiteSpace = 'nowrap'; s.textContent = t; return i ? [' ', s] : [s]; }));
+    h.style.fontSize = `${px}px`;
+    return { lines: set, px };
+  }
+  const fitTitle = () => fitHeadline(title, { lines: root.clientWidth < 1024 ? 4 : 2, room: () => ({ width: title.parentElement.clientWidth - (root.clientWidth < 768 || root.clientWidth < root.clientHeight ? 40 : 336), height: root.clientHeight * 0.3 }) });
+  document.fonts.ready.then(() => { fitTitle(); new ResizeObserver(fitTitle).observe(root); });
 
   // One shader over the whole canvas. Numbers and lists become uniforms by their length.
   function sheet(canvas, body, alpha = false, keep = false) {
@@ -159,7 +197,7 @@ body { background: var(--dwn-bg); color: var(--dwn-ink); font-family: var(--dwn-
   function start() {
     const s = sheet(canvas, SKY), goal = () => { const v = Number(slider.value) / 100; return (-9 + 31 * v ** 1.18) * Math.PI / 180; }; let sun = -9 * Math.PI / 180, speed = 0;
     const m = motor(canvas, {
-      sharp: 1.25, size(W, H, k) { s.size(W, H, k); const box = root.getBoundingClientRect(), top = $('.dwn-land').getBoundingClientRect().top - box.top; s.set({ uEdge: 1 - (top - 44) / H, uSlim: W < 768 ? 1 : 0 }); },
+      sharp: 1.25, size(W, H, k) { fitTitle(); s.size(W, H, k); const box = root.getBoundingClientRect(), top = $('.dwn-land').getBoundingClientRect().top - box.top; s.set({ uEdge: 1 - (top - 44) / H, uSlim: W < 768 ? 1 : 0 }); },
       step(dt) { if (still.matches) { sun = goal(); return false; } speed += ((goal() - sun) * 5.5 - speed * 4.4) * dt; sun += speed * dt; if (Math.abs(goal() - sun) < 2e-5 && Math.abs(speed) < 6e-5) { sun = goal(); speed = 0; return false; } return true; },
       draw() { s.set({ uSun: sun }); s.draw(); },
     });
@@ -169,6 +207,16 @@ body { background: var(--dwn-bg); color: var(--dwn-ink); font-family: var(--dwn-
     for (const t of ['pointerup', 'pointercancel']) canvas.addEventListener(t, () => { from = null; });
   }
   document.fonts.ready.then(start).catch((e) => console.info('Shown as a still picture:', e.message));
+
+  // Photos that drop on a shaky connection get two more tries.
+  const again = (img) => {
+    const n = Number(img.dataset.tries || 0);
+    if (n > 1) return;
+    img.dataset.tries = n + 1;
+    setTimeout(() => { img.src = img.src; }, 600 * (n + 1));
+  };
+  root.addEventListener('error', (e) => { if (e.target.tagName === 'IMG') again(e.target); }, true);
+  root.querySelectorAll('img').forEach((img) => { if (img.complete && !img.naturalWidth && img.src) again(img); });
 })();
 </script>
 </body>

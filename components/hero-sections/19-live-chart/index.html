@@ -48,7 +48,7 @@ body { background: var(--lc-bg); color: var(--lc-ink); font-family: var(--lc-fon
 .lc-go:hover { background: var(--lc-ink); }
 .lc-go:active { transform: translateY(1px); }
 .lc-read { min-width: 24rem; text-align: right; }
-.lc-num { font-size: clamp(5.5rem, 1rem + 11vw, 13rem); font-stretch: 75%; font-weight: 500; line-height: 0.78; letter-spacing: -0.055em; font-variant-numeric: tabular-nums; }
+.lc-num { font-size: calc(clamp(5.5rem, 1rem + 11vw, 13rem) * var(--k, 1)); font-stretch: 75%; font-weight: 500; line-height: 0.78; letter-spacing: -0.055em; font-variant-numeric: tabular-nums; }
 .lc-day { margin-top: 28px; font-size: 1.1875rem; font-weight: 500; }
 .lc-why { color: var(--lc-soft); }
 .lc-why[data-note] { color: var(--lc-gold); }
@@ -80,7 +80,7 @@ body { background: var(--lc-bg); color: var(--lc-ink); font-family: var(--lc-fon
   .lc { --lc-side: 20px; padding-top: 12px; }
   .lc-title { font-size: clamp(2.75rem, 14vw, 5rem); }
   .lc-go { width: 100%; }
-  .lc-num { font-size: 31vw; }
+  .lc-num { font-size: calc(31vw * var(--k, 1)); }
   .lc-notes { position: absolute; inset: auto var(--lc-side) 20px; display: flex; justify-content: space-between; gap: 8px; }
   .lc-note { position: static; padding: 0 8px; font-size: 0.9375rem; transform: none; }
 }
@@ -103,20 +103,30 @@ body { background: var(--lc-bg); color: var(--lc-ink); font-family: var(--lc-fon
         <a class="lc-go" href="#" data-primary>See your own numbers</a>
       </div>
       <div class="lc-read">
-        <p class="lc-num" data-num>2,140</p>
-        <p class="lc-day" data-day>Sample visits in one day</p>
-        <p class="lc-why" data-why>Newsletter sent</p>
+        <p class="lc-num" data-num>1,903</p>
+        <p class="lc-day" data-day>Sample visits, Sunday, October 11</p>
+        <p class="lc-why" data-why>Newsletter</p>
       </div>
     </div>
-    <div class="lc-chart" data-chart>
+    <!-- Your numbers: paste one for each day, with spaces, commas or new lines between them -->
+    <div class="lc-chart" data-chart data-start="2026-09-07" data-what="Sample visits" data-values="
+      890 946 848 776 834 607 554 812 950 969 920 977 1362 1117 1170
+      1141 1111 1005 1009 827 828 1055 1079 1125 1032 940 724 766 1015 1042
+      1178 1207 1124 815 1903 1926 1656 1585 1559 1441 1067 1106 1455 1328 1289
+      1325 1252 843 886 1315 649 1049 1307 1390 936 918 1335 1298 1220 1293">
       <div class="lc-plot" data-plot>
       <svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path class="lc-fill" data-fill/><path class="lc-grid" data-grid/><path class="lc-path" data-path/></svg>
-      <span class="lc-tick" data-tick="1000" aria-hidden="true">1,000</span>
-      <span class="lc-tick" data-tick="2000" aria-hidden="true">2,000</span>
+      <span class="lc-tick" aria-hidden="true"></span>
+      <span class="lc-tick" aria-hidden="true"></span>
       </div>
       <div class="lc-at" data-at><span class="lc-dot" data-dot></span></div>
       <input type="range" min="0" step="1" aria-label="Day" data-range>
-      <ul class="lc-notes" aria-label="What happened" data-notes></ul>
+      <!-- The chart opens on the pressed note -->
+      <ul class="lc-notes" aria-label="What happened">
+        <li><button class="lc-note" type="button" data-date="2026-09-19">Blog post</button></li>
+        <li><button class="lc-note" type="button" data-date="2026-10-11" aria-pressed="true">Newsletter</button></li>
+        <li><button class="lc-note" type="button" data-date="2026-10-27">Shop down</button></li>
+      </ul>
     </div>
   </section>
 </main>
@@ -126,50 +136,37 @@ body { background: var(--lc-bg); color: var(--lc-ink); font-family: var(--lc-fon
   const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
   root.dataset.js = '';
 
-  // Sixty sample days from a fixed formula, so the page is the same for everyone.
-  const EVENTS = [
-    { day: 12, text: 'Blog post', lift: 620, fade: 3 },
-    { day: 34, text: 'Newsletter', lift: 1050, fade: 4 },
-    { day: 50, text: 'Shop down', lift: -640, fade: 1 },
-  ];
-  const COUNT = 60, TOP = 2700;
-  const first = new Date();
-  first.setDate(first.getDate() - COUNT);
+  // The numbers, the first day and the notes are read from the page
+  const chart = $('[data-chart]'), range = $('[data-range]'), at = $('[data-at]'), dot = $('[data-dot]'), why = $('[data-why]'), notes = $$('.lc-note');
+  const visits = (chart.dataset.values.match(/\d+(\.\d+)?/g) || ['0', '0']).map(Number), COUNT = visits.length;
+  const noon = (text) => new Date(`${text}T12:00`), first = noon(chart.dataset.start);
   const date = (i) => { const d = new Date(first); d.setDate(d.getDate() + i); return d; };
-  const visits = Array.from({ length: COUNT }, (_, i) => {
-    const weekend = [0, 6].includes(date(i).getDay()) ? 0.72 : 1;
-    let v = (820 + i * 9 + Math.sin(i * 1.7) * 60 + Math.cos(i * 0.6) * 70) * weekend;
-    EVENTS.forEach((e) => { if (i >= e.day) v += e.lift * Math.exp(-(i - e.day) / e.fade); });
-    return Math.max(120, Math.round(v));
-  });
-
-  const chart = $('[data-chart]'), range = $('[data-range]'), at = $('[data-at]'), dot = $('[data-dot]'), why = $('[data-why]');
+  const days = notes.map((b) => Math.min(COUNT - 1, Math.max(0, Math.round((noon(b.dataset.date) - first) / 864e5))));
+  // Two round marks that fit under the top of the chart
+  const TOP = Math.max(...visits, 1) * 1.12, ten = 10 ** Math.floor(Math.log10(TOP / 2)), mark = [5, 2.5, 2, 1].find((n) => n * ten * 2 <= TOP) * ten;
   const num = new Intl.NumberFormat('en-US'), day = new Intl.DateTimeFormat('en', { weekday: 'long', day: 'numeric', month: 'long' });
   const x = (i) => (i / (COUNT - 1)) * 1000, y = (v) => 100 - (v / TOP) * 100;
   const line = visits.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(v).toFixed(2)}`).join('');
   $('[data-path]').setAttribute('d', line);
   $('[data-fill]').setAttribute('d', `${line}V100H0Z`);
-  $('[data-grid]').setAttribute('d', [1000, 2000].map((v) => `M0 ${y(v)}H1000`).join(''));
-  $$('[data-tick]').forEach((t) => { t.style.top = `${y(Number(t.dataset.tick))}%`; });
+  $('[data-grid]').setAttribute('d', [mark, mark * 2].map((v) => `M0 ${y(v)}H1000`).join(''));
+  $$('.lc-tick').forEach((t, i) => { t.style.top = `${y(mark * (i + 1))}%`; t.textContent = num.format(mark * (i + 1)); });
+  root.style.setProperty('--k', Math.min(1, 5.2 / Math.max(...visits.map((v) => num.format(v).length))));
 
-  const notes = EVENTS.map((e) => {
-    const li = document.createElement('li'), b = Object.assign(document.createElement('button'), { type: 'button', className: 'lc-note', textContent: e.text });
-    b.style.left = `${x(e.day) / 10}%`;
-    b.addEventListener('click', () => { range.value = e.day; read(); });
-    li.append(b);
-    $('[data-notes]').append(li);
-    return b;
+  notes.forEach((b, n) => {
+    b.style.left = `clamp(80px, ${x(days[n]) / 10}%, 100% - 80px)`;
+    b.addEventListener('click', () => { range.value = days[n]; read(); });
   });
   function read() {
-    const i = Number(range.value), v = visits[i], event = EVENTS.findIndex((e) => e.day === i);
+    const i = Number(range.value), v = visits[i], event = days.indexOf(i);
     const change = i > 6 ? Math.round((v / visits[i - 7] - 1) * 100) : null;
-    const text = change === null ? 'First week of the sample' : change === 0 ? 'Same as a week before' : `${Math.abs(change)}% ${change > 0 ? 'more' : 'fewer'} than a week before`;
+    const text = change === null ? 'The first week' : change === 0 ? 'Same as a week before' : `${Math.abs(change)}% ${change > 0 ? 'more' : 'less'} than a week before`;
     $('[data-num]').textContent = num.format(v);
-    $('[data-day]').textContent = `Sample visits, ${day.format(date(i))}`;
-    why.textContent = event < 0 ? text : `${EVENTS[event].text}: ${text}`;
+    $('[data-day]').textContent = `${chart.dataset.what}, ${day.format(date(i))}`;
+    why.textContent = event < 0 ? text : `${notes[event].textContent}: ${text}`;
     why.toggleAttribute('data-note', event >= 0);
     notes.forEach((b, n) => b.setAttribute('aria-pressed', n === event));
-    range.setAttribute('aria-valuetext', `${day.format(date(i))}, ${v} visits. ${why.textContent}`);
+    range.setAttribute('aria-valuetext', `${chart.dataset.what}, ${day.format(date(i))}: ${num.format(v)}. ${why.textContent}`);
     const box = $('[data-plot]').getBoundingClientRect();
     at.style.transform = `translateX(${(x(i) / 1000) * box.width}px)`;
     dot.style.transform = `translateY(${(y(v) / 100) * box.height}px)`;
@@ -180,7 +177,7 @@ body { background: var(--lc-bg); color: var(--lc-ink); font-family: var(--lc-fon
     read();
   }
   range.max = COUNT - 1;
-  range.value = EVENTS[1].day;
+  range.value = days[notes.findIndex((b) => b.getAttribute('aria-pressed') === 'true')] ?? COUNT - 1;
   range.addEventListener('input', read);
   range.addEventListener('pointermove', point);
   range.addEventListener('pointerdown', point);

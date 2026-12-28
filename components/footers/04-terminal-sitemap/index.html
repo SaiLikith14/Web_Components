@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Terminal Sitemap footer for Patchwork</title>
-<meta name="description" content="A footer set as a terminal pane: the sitemap is ls output and a live prompt answers a handful of commands.">
+<meta name="description" content="A footer set as a terminal window: the links are a file listing, the contact details a printed file, and a prompt opens any page by name.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <noscript><style>.ts .ts-live { display: none; }</style></noscript>
 <style>
-/* Hallmark · footer · custom · component scope · signature: the sitemap is real ls output, and the prompt under it answers six commands with a block caret that tracks the cursor */
+/* Hallmark · footer · custom · component scope · signature: the sitemap is a file listing, and the prompt under it opens any page you name, with a block caret that tracks the cursor */
 /* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V5 · weakest: E, a drawn caret can drift from the text; it is positioned in ch units on the mono face so it sits exactly on the cursor */
 :root {
   --ts-page: oklch(21% 0.014 60);
@@ -72,6 +72,24 @@ body {
 }
 .ts-tag { color: var(--ts-amber-dim); max-width: 32ch; }
 .ts-legal { color: var(--ts-amber-dim); font-size: 0.875rem; display: grid; gap: 4px; }
+.ts-get {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  margin-top: 12px;
+  padding: 0 24px;
+  border-radius: 4px;
+  background: var(--ts-amber);
+  color: var(--ts-amber-ink);
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.ts-get:hover { background: var(--ts-page-ink); }
+.ts-get:active { transform: scale(0.97); }
 
 /* The pane */
 .ts-main { display: grid; gap: 16px; min-width: 0; }
@@ -100,12 +118,23 @@ body {
   margin-inline-start: -8px;
   color: var(--ts-amber);
   font-weight: 500;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
   text-decoration: none;
-  white-space: nowrap;
   border-radius: 4px;
 }
 .ts-ls a.ts-file { color: var(--ts-amber-dim); font-weight: 400; }
 .ts-ls a:hover { background: var(--ts-amber); color: var(--ts-amber-ink); }
+.ts-ls a:active { background: var(--ts-amber-dim); color: var(--ts-amber-ink); }
+
+/* The contact file */
+.ts-card { display: grid; margin-bottom: 8px; font-style: normal; }
+.ts-card div { display: grid; grid-template-columns: 8ch minmax(0, 1fr); column-gap: 8px; align-items: center; min-height: 44px; }
+.ts-card dt { color: var(--ts-amber-dim); }
+.ts-card dd { overflow-wrap: anywhere; }
+.ts-card a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ts-amber); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.ts-card a:hover { background: var(--ts-amber); color: var(--ts-amber-ink); text-decoration: none; }
+.ts-card a:active { background: var(--ts-amber-dim); color: var(--ts-amber-ink); }
 .ts a:focus-visible,
 .ts button:focus-visible {
   outline: 2px solid var(--ts-amber);
@@ -114,12 +143,14 @@ body {
 
 /* Output printed by commands */
 .ts-out { display: grid; gap: 12px; }
+.ts-out:empty { display: none; }
 .ts-entry { display: grid; gap: 4px; }
 .ts-o { white-space: pre-wrap; overflow-wrap: break-word; }
 .ts-dim { color: var(--ts-amber-dim); }
 .ts-err { color: var(--ts-error); }
 .ts-out a { color: var(--ts-amber); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
 .ts-out a:hover { background: var(--ts-amber); color: var(--ts-amber-ink); text-decoration: none; }
+.ts-entry a { overflow-wrap: anywhere; }
 .ts-help { display: grid; grid-template-columns: 11ch minmax(0, 1fr); column-gap: 8px; padding-inline-start: 16px; }
 .ts-help dt { color: var(--ts-amber); }
 .ts-help dd { color: var(--ts-amber-dim); }
@@ -164,24 +195,6 @@ body {
 .ts-field.is-typing .ts-caret { animation: none; }
 @keyframes ts-blink { 50% { opacity: 0; } }
 
-/* Command chips for touch */
-.ts-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.ts-chips p { flex-basis: 100%; color: var(--ts-amber-dim); font-size: 0.875rem; }
-.ts-chip {
-  min-height: 44px;
-  padding: 0 16px;
-  border: 1px solid var(--ts-rule);
-  border-radius: 4px;
-  background: transparent;
-  color: var(--ts-amber);
-  font: inherit;
-  font-size: 0.9375rem;
-  white-space: nowrap;
-  cursor: pointer;
-}
-.ts-chip:hover { background: var(--ts-amber); border-color: var(--ts-amber); color: var(--ts-amber-ink); }
-.ts-chip:active { transform: translateY(1px); }
-.ts-chip:disabled { opacity: 0.5; cursor: not-allowed; }
 
 .ts-sr {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -194,6 +207,8 @@ body {
 @media (min-width: 768px) {
   .ts-wrap { padding: 64px 32px 40px; gap: 40px; }
   .ts-pane { padding: 24px; }
+  .ts-card div { min-height: 32px; }
+  .ts-card a { min-height: 32px; }
 }
 @media (min-width: 1024px) {
   .ts-wrap {
@@ -202,7 +217,7 @@ body {
     grid-template-rows: auto 1fr;
     column-gap: 48px;
     row-gap: 32px;
-    padding: 80px 48px 64px;
+    padding: 64px 48px 48px;
   }
   .ts-intro { grid-area: intro; }
   .ts-main { grid-area: main; }
@@ -212,7 +227,8 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .ts-field:focus-within .ts-caret { animation: none; opacity: 1; }
-  .ts-chip:active { transform: none; }
+  .ts-get { transition: none; }
+  .ts-get:active { transform: none; }
 }
 </style>
 </head>
@@ -228,6 +244,7 @@ body {
     <div class="ts-intro">
       <p class="ts-mark">patchwork</p>
       <p class="ts-tag">Release notes, stitched from your commits.</p>
+      <a class="ts-get" href="#install">Install patchwork</a>
     </div>
 
     <div class="ts-main">
@@ -254,27 +271,38 @@ body {
             <li><a class="ts-file" href="#rss">rss.xml</a></li>
           </ul>
         </nav>
+        <p class="ts-cmdline"><span class="ts-ps1" aria-hidden="true">$ </span>cat contact.txt</p>
+        <dl class="ts-card">
+          <div><dt>email</dt><dd><a href="mailto:hello@patchwork.example">hello@patchwork.example</a></dd></div>
+          <div><dt>post</dt><dd>Oudegracht 118, 3511 AZ Utrecht</dd></div>
+        </dl>
 
         <div class="ts-out" role="log" aria-label="Command output"></div>
 
         <form class="ts-prompt ts-live" autocomplete="off">
           <label for="ts-cmd"><span aria-hidden="true">$</span><span class="ts-sr">Type a command, for example help, then press Enter</span></label>
           <div class="ts-field">
-            <input class="ts-input" id="ts-cmd" name="cmd" type="text" maxlength="24" placeholder="type help" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="go">
+            <input class="ts-input" id="ts-cmd" name="cmd" type="text" maxlength="48" placeholder="type help" spellcheck="false" autocapitalize="off" autocorrect="off" enterkeyhint="go">
             <span class="ts-caret" aria-hidden="true"></span>
           </div>
         </form>
       </div>
 
-      <div class="ts-chips ts-live" role="group" aria-labelledby="ts-chips-label">
-        <p id="ts-chips-label">Run a command</p>
-        <button class="ts-chip" type="button" data-cmd="help">help</button>
-        <button class="ts-chip" type="button" data-cmd="docs">docs</button>
-        <button class="ts-chip" type="button" data-cmd="changelog">changelog</button>
-        <button class="ts-chip" type="button" data-cmd="contact">contact</button>
-        <button class="ts-chip" type="button" data-cmd="top">top</button>
-        <button class="ts-chip" type="button" data-cmd="clear">clear</button>
-      </div>
+      <!-- What the prompt prints. Every link above is a command already; a template here prints text instead of opening the page. -->
+      <template data-cmd="help" data-what="list what you can type">
+        <p class="ts-o">Type the name of any page above to open it, or:</p>
+        <dl class="ts-help"></dl>
+        <p class="ts-o ts-dim">Tab completes a name. Up and down recall earlier ones.</p>
+      </template>
+      <template data-cmd="changelog" data-what="print the latest releases">
+        <p class="ts-o ts-dim">Sample changelog, latest three:</p>
+        <p class="ts-o ts-log-row"><span>2.4.0</span><span>Dec 12</span><span>stitch reads .patchrc from the repo root</span></p>
+        <p class="ts-o ts-log-row"><span>2.3.2</span><span>Nov 28</span><span>empty merge commits no longer crash</span></p>
+        <p class="ts-o ts-log-row"><span>2.3.0</span><span>Nov 03</span><span>new --since flag for partial notes</span></p>
+        <p class="ts-o ts-dim">Full history in <a href="#changelog">changelog/</a>.</p>
+      </template>
+      <template data-cmd="top" data-what="go back to the top of the page"></template>
+      <template data-cmd="clear" data-what="empty this window"></template>
     </div>
 
     <div class="ts-legal">
@@ -288,12 +316,29 @@ body {
 (() => {
   const root = document.querySelector('.ts');
   if (!root) return;
+  root.setAttribute('data-js', '');
   const form = root.querySelector('.ts-prompt');
   const input = root.querySelector('.ts-input');
   const field = root.querySelector('.ts-field');
   const out = root.querySelector('.ts-out');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const COMMANDS = ['help', 'docs', 'changelog', 'contact', 'top', 'clear'];
+  const templates = Array.from(root.querySelectorAll('template[data-cmd]'));
+  const nameOf = (a) => a.textContent.trim().toLowerCase().replace(/\/$/, '');
+  const links = new Map(Array.from(root.querySelectorAll('.ts-ls a'), (a) => [nameOf(a), a]));
+  const COMMANDS = [...new Set([...templates.map((t) => t.dataset.cmd), ...links.keys()])];
+  const mark = root.querySelector('.ts-mark');
+  // A long name shrinks until its longest word fits.
+  const fit = () => {
+    mark.style.fontSize = '';
+    Object.assign(mark.style, { width: 'min-content', overflowWrap: 'normal' });
+    const need = mark.getBoundingClientRect().width;
+    mark.style.width = mark.style.overflowWrap = '';
+    const room = mark.getBoundingClientRect().width;
+    if (need > room) mark.style.fontSize = parseFloat(getComputedStyle(mark).fontSize) * room / need * 0.98 + 'px';
+  };
+  fit();
+  if (document.fonts) document.fonts.ready.then(fit);
+  window.addEventListener('resize', fit);
   const MAX_ENTRIES = 3;
   const history = [];
   let recall = 0;
@@ -305,71 +350,28 @@ body {
     if (text != null) node.textContent = text;
     return node;
   };
-  const link = (href, text) => {
-    const a = make('a', '', text);
-    a.href = href;
-    return a;
-  };
-  const line = (parts, cls) => {
-    const p = make('p', 'ts-o' + (cls ? ' ' + cls : ''));
-    parts.forEach((part) => p.append(part));
-    return p;
-  };
+  const line = (text, cls) => make('p', 'ts-o' + (cls ? ' ' + cls : ''), text);
 
-  const outputs = {
-    help() {
-      const list = make('dl', 'ts-help');
-      [
-        ['help', 'list these commands'],
-        ['docs', 'find the guides and reference'],
-        ['changelog', 'print recent releases'],
-        ['contact', 'reach the maintainers'],
-        ['top', 'scroll back to the top'],
-        ['clear', 'empty this pane'],
-      ].forEach(([name, what]) => list.append(make('dt', '', name), make('dd', '', what)));
-      return [
-        line(['Commands you can run here:']),
-        list,
-        line(['Tab completes a command. Up and down recall earlier ones.'], 'ts-dim'),
-      ];
-    },
-    docs() {
-      return [
-        line(['The reference lives in ', link('#docs', 'docs/'), '.']),
-        line(['New here? Start with ', link('#install', 'install/'), ', then ', link('#guides', 'guides/'), '.'], 'ts-dim'),
-      ];
-    },
-    changelog() {
-      const rows = [
-        ['2.4.0', 'Dec 12', 'stitch reads .patchrc from the repo root'],
-        ['2.3.2', 'Nov 28', 'empty merge commits no longer crash'],
-        ['2.3.0', 'Nov 03', 'new --since flag for partial notes'],
-      ].map((cells) => {
-        const row = make('p', 'ts-o ts-log-row');
-        cells.forEach((c) => row.append(make('span', '', c)));
-        return row;
-      });
-      return [
-        line(['Sample changelog, latest three:'], 'ts-dim'),
-        ...rows,
-        line(['Full history in ', link('#changelog', 'changelog/'), '.'], 'ts-dim'),
-      ];
-    },
-    contact() {
-      return [
-        line(['Write to ', link('mailto:maintainers@patchwork-cli.dev', 'maintainers@patchwork-cli.dev')]),
-        line(['Bugs and ideas go to ', link('#github', 'github'), '; chat happens on ', link('#discord', 'discord'), '.'], 'ts-dim'),
-      ];
-    },
-    top() {
+  // Text comes from the templates, page names from the links.
+  const answer = (cmd) => {
+    if (cmd === 'top') {
       window.scrollTo({ top: 0, behavior: reduce.matches ? 'auto' : 'smooth' });
-      return [line(['Scrolling back to the top of the page.'], 'ts-dim')];
-    },
+      return [line('Going back to the top of the page.', 'ts-dim')];
+    }
+    const printed = templates.find((t) => t.dataset.cmd === cmd);
+    if (printed) {
+      const nodes = printed.content.cloneNode(true), list = nodes.querySelector('.ts-help');
+      if (list) templates.forEach((t) => list.append(make('dt', '', t.dataset.cmd), make('dd', '', t.dataset.what)));
+      return [nodes];
+    }
+    if (!links.has(cmd)) return null;
+    window.setTimeout(() => links.get(cmd).click(), 0);
+    return [line('Opening ' + links.get(cmd).textContent.trim(), 'ts-dim')];
   };
 
   const run = (raw) => {
     const typed = raw.trim();
-    const cmd = typed.toLowerCase();
+    const cmd = typed.toLowerCase().replace(/^cd\s+/, '').replace(/^\.\//, '').replace(/\/$/, '');
     if (!cmd) return;
     if (history[history.length - 1] !== cmd) history.push(cmd);
     recall = history.length;
@@ -383,12 +385,9 @@ body {
     ps.setAttribute('aria-hidden', 'true');
     echo.append(ps, typed);
     entry.append(echo);
-    if (Object.prototype.hasOwnProperty.call(outputs, cmd)) {
-      entry.append(...outputs[cmd]());
-    } else {
-      const shown = typed.length > 16 ? typed.slice(0, 16) + '...' : typed;
-      entry.append(line(['patchwork: "' + shown + '" is not a command here. Type help to see the list.'], 'ts-err'));
-    }
+    const nodes = answer(cmd);
+    if (nodes) entry.append(...nodes);
+    else entry.append(line('There is no page called \u201c' + typed + '\u201d. Type help to see what works.', 'ts-err'));
     out.append(entry);
     while (out.children.length > MAX_ENTRIES) out.firstElementChild.remove();
   };
@@ -420,7 +419,7 @@ body {
       } else if (matches.length > 1) {
         event.preventDefault();
         const entry = make('div', 'ts-entry');
-        entry.append(line([matches.join('   ')], 'ts-dim'));
+        entry.append(line(matches.join('   '), 'ts-dim'));
         out.append(entry);
         while (out.children.length > MAX_ENTRIES) out.firstElementChild.remove();
       }
@@ -448,9 +447,6 @@ body {
     if (document.activeElement === input) syncCaret();
   });
 
-  root.querySelectorAll('.ts-chip').forEach((chip) => {
-    chip.addEventListener('click', () => run(chip.dataset.cmd || ''));
-  });
 
   syncCaret();
 })();

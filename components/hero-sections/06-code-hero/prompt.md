@@ -1,10 +1,10 @@
 # Code Hero
 
-Build a developer hero for Pigeon, a fictional API that prices parcels. The lower half of the screen is a real code sample, and the two values that matter, the country and the weight, can be edited inside the code. The reply beside it is worked out from those values.
+Build a developer hero for Pigeon, a fictional API that prices parcels. The lower half of the screen is a real code sample, and the two values that matter, the country and the weight, can be edited inside the code. The reply beside it is worked out from those values and set as a large, plain price list that anybody can read.
 
 ## Composition
 
-The upper part has a slim top row, then a very large headline on the left with the sentence and the main button to its right, both sitting on the same baseline. The lower part is one black band that touches both sides and the bottom of the screen. Inside it, the request takes the left half and the reply the right half, split by one thin line. The language choice sits above the request. On phones everything stacks: headline, sentence, button, request, reply.
+The upper part has a slim top row, then a very large headline on the left with the sentence and the main button to its right, both sitting on the same baseline, close under the top row. The lower part is one black band that takes the rest of the screen and touches both sides. Inside it, the request takes the left half and the reply the right half, split by one thin line. The view of the request (plain form, cURL, JavaScript, Python) is chosen above it, and the view of the reply (prices or code) above the reply. On phones everything stacks: headline, sentence, button, request, reply.
 
 ## Art direction
 
@@ -34,15 +34,15 @@ Match these values. They were measured from the finished component.
 
 ## Interaction
 
-The country is a select and the weight is a number field, both placed in the line of code where the value belongs. Changing either one updates the reply. Switching between cURL, JavaScript and Python rewrites the request around the same two controls and keeps their values. A weight outside 1 to 20,000 grams returns a believable 422 reply that explains the problem.
+The country is a select and the weight is a number field, both placed in the line of code where the value belongs. Changing either one updates the reply. Switching between the plain form, cURL, JavaScript and Python rewrites the request around the same two controls and keeps their values. "As code" shows the reply as JSON. A weight outside 1 to 20,000 grams returns a believable 422 reply and one plain sentence that explains the problem.
 
 ## Accessibility and fallbacks
 
-Languages are native radio buttons. Both controls have spoken labels. The reply is announced after a short pause, as one sentence instead of raw code. The code can be reached and scrolled with the keyboard. Contrast is above 4.5:1 for every colour in the band. With scripting off, a finished cURL request and its reply are in the page.
+Languages are native radio buttons. Both controls have spoken labels. The reply is announced after a short pause, as one sentence instead of raw code. The code can be reached and scrolled with the keyboard. Contrast is above 4.5:1 for every colour in the band. With scripting off, a finished cURL request and its prices are in the page.
 
 ## Content
 
-Headline: "Ship anything with one request." Sentence: "Send a weight and a country. Get back prices and days." Button: "Get an API key". Four countries and three delivery services with sample rates.
+Headline: "Ship anything with one request." Sentence: "Send a weight and a country. Get back prices and days." Button: "Get an API key". Four countries and three delivery services with sample rates. To use your own words, type over the heading and change the two lists in the HTML: each country is an option with its rates, and each service is a row with a name and a factor. For a page without developers, move `checked` to "Plain form" and delete the other views. No photo is needed.
 
 ## Dependencies
 
@@ -58,4 +58,5 @@ Use the project's own component structure, fonts, spacing and colour tokens wher
 - Switching language keeps the values already entered.
 - A weight of 0 or an empty field gives the error reply.
 - The headline, sentence and button are visible at 1280 by 800 without scrolling.
+- The prices can be read without knowing any code.
 - No line of code is cut off at 390px.

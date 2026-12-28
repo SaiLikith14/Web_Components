@@ -4,18 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Walk After Rain cards for Last Train Tokyo</title>
-<meta name="description" content="Walk down a dark street of glowing Tokyo photos. The wet ground mirrors every one of them as you pass.">
+<meta name="description" content="Glowing city photos stand on a dark wet street. The chosen walk faces you, with price and booking link.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
 <link href="https://fonts.googleapis.com/css2?family=RocknRoll+One&amp;family=M+PLUS+2:wght@500;700&amp;display=swap" rel="stylesheet">
 <style>
 /* Hallmark · cards · custom · component scope · signature: photos that stand in the street and shine on the wet ground */
-/* Hallmark · pre-emit critique: P5 H5 E5 S5 R4 V5 · weakest: R, a narrow phone shows one side of the street at a time */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R4 V5 · weakest: R, a narrow phone shows one photo and only the edges of the next two */
 /* Hallmark · waive 26b · Walk down the street · the street has no end, so the slider is never switched off */
 :root {
   --wr-bg: oklch(17% 0.045 262);
   --wr-ink: oklch(93% 0.09 98);
+  --wr-lamp: oklch(98% 0.03 98);
   --wr-line: oklch(48% 0.07 262);
   --wr-focus: var(--wr-ink);
   --wr-shop: "RocknRoll One", "Arial Rounded MT Bold", "Trebuchet MS", sans-serif;
@@ -33,33 +34,44 @@ body { background: var(--wr-bg); color: var(--wr-ink); font-family: var(--wr-fon
 .wr [hidden] { display: none; }
 .wr :focus-visible { outline: 3px solid var(--wr-focus); outline-offset: 3px; }
 
-.wr { display: flex; flex-direction: column; height: 100svh; min-height: 620px; font-weight: 500; overflow: clip; }
-.wr-street { position: relative; flex: 1; min-height: 0; touch-action: pan-x; cursor: grab; }
+.wr { display: flex; flex-direction: column; height: 100svh; min-height: 640px; font-weight: 500; overflow: clip; }
+.wr-street { position: relative; flex: 1; min-height: 0; touch-action: pan-y; cursor: grab; }
 .wr-street:active { cursor: grabbing; }
 .wr-street canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.wr-track { display: flex; gap: 16px; height: 100%; padding: 24px 32px; overflow-x: auto; }
-.wr-track img { flex: none; height: 100%; width: auto; aspect-ratio: 7 / 10; object-fit: cover; user-select: none; }
-.wr[data-live] .wr-track { overflow: hidden; opacity: 0; pointer-events: none; }
-.wr-base { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: end; gap: 16px 64px; width: 100%; max-width: 1680px; margin-inline: auto; padding: 8px 32px 20px; }
-.wr-base h2 { font: 400 min(4.6vi, 4.5rem)/1.06 var(--wr-shop); letter-spacing: -0.03em; }
-.wr-now { margin-bottom: 4px; display: flex; justify-content: space-between; gap: 16px; }
-.wr-now b { font-size: 1.5rem; line-height: 1.2; }
-.wr-base input { width: 100%; height: 44px; margin: 0; background: transparent; appearance: none; cursor: pointer; }
+.wr-track { display: flex; gap: 24px; height: 100%; padding: 24px 32px; overflow-x: auto; list-style: none; }
+.wr-track li { flex: none; display: flex; flex-direction: column; width: 300px; }
+.wr-track img { flex: 1; width: 100%; min-height: 0; margin-bottom: 12px; object-fit: cover; user-select: none; }
+.wr-track a { color: inherit; line-height: 44px; }
+.wr[data-live] .wr-track { overflow: hidden; visibility: hidden; }
+.wr-base { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: end; gap: 16px 64px; width: 100%; max-width: 1680px; margin-inline: auto; padding: 8px 32px 20px; }
+.wr-base h2 { font: 400 min(4.6vi, 4.5rem)/1.08 var(--wr-shop); letter-spacing: -0.03em; overflow-wrap: break-word; }
+.wr-now { display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; }
+.wr-now b { display: block; font-size: 1.5rem; line-height: 1.2; }
+.wr-now p { margin-top: 4px; }
+.wr-go { flex: none; display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border-radius: 26px; background: var(--wr-ink); color: var(--wr-bg); font-weight: 700; text-decoration: none; white-space: nowrap; }
+.wr-go:hover { background: var(--wr-lamp); }
+.wr-pace { display: flex; align-items: center; gap: 20px; margin-top: 8px; white-space: nowrap; }
+.wr-base input { flex: 1; min-width: 0; height: 44px; margin: 0; background: transparent; appearance: none; cursor: pointer; }
 .wr-base input:focus-visible { outline-offset: -2px; border-radius: 22px; }
 .wr-base input::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: var(--wr-line); }
 .wr-base input::-moz-range-track { height: 4px; border-radius: 2px; background: var(--wr-line); }
-.wr-base input::-webkit-slider-thumb { width: 32px; height: 32px; margin-top: -14px; border: 0; border-radius: 50%; background: var(--wr-ink); appearance: none; }
-.wr-base input::-moz-range-thumb { width: 32px; height: 32px; border: 0; border-radius: 50%; background: var(--wr-ink); }
+.wr-base input::-webkit-slider-thumb { width: 28px; height: 28px; margin-top: -12px; border: 0; border-radius: 50%; background: var(--wr-ink); appearance: none; }
+.wr-base input::-moz-range-thumb { width: 28px; height: 28px; border: 0; border-radius: 50%; background: var(--wr-ink); }
 .wr-by { grid-column: 1 / -1; font-size: 0.875rem; }
 .wr-by a { color: inherit; white-space: nowrap; }
 .wr:not([data-live]) .wr-walk { display: none; }
 
 @media (max-width: 767px), (max-width: 1023px) and (orientation: portrait) {
   .wr { height: auto; min-height: 100svh; }
-  .wr-street { flex: 1 0 56svh; }
+  .wr-street { flex: 1 0 54svh; }
+  .wr:not([data-live]) .wr-track { height: 60svh; }
   .wr-base { grid-template-columns: minmax(0, 1fr); padding: 8px 20px 20px; }
   .wr-base h2 { font-size: min(8.6vi, 4rem); }
-  .wr-now b { font-size: 1.25rem; }
+}
+@media (max-width: 599px) {
+  .wr-now { flex-direction: column; align-items: stretch; }
+  .wr-now b { font-size: 1.375rem; }
+  .wr-go { justify-content: center; }
 }
 </style>
 </head>
@@ -67,24 +79,27 @@ body { background: var(--wr-bg); color: var(--wr-ink); font-family: var(--wr-fon
 <main>
   <section class="wr" aria-labelledby="wr-title">
     <div class="wr-street">
-      <div class="wr-track">
-        <img src="https://images.unsplash.com/photo-1578593050839-28efab21e431?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="A crowded street under many yellow signs" data-name="Everybody is hungry" crossorigin="anonymous" draggable="false">
-        <img src="https://images.unsplash.com/photo-1536768139911-e290a59011e4?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="An empty street in bright magenta light" data-name="The pink street" crossorigin="anonymous" draggable="false">
-        <img src="https://images.unsplash.com/photo-1535913917396-518c020c6a1f?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="A paved lane in green and red light" data-name="The green shortcut" crossorigin="anonymous" loading="lazy" draggable="false">
-        <img src="https://images.unsplash.com/photo-1701888281351-b9f44b3250bc?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="A street in blue light with tall bright signs" data-name="Signs, floor by floor" crossorigin="anonymous" loading="lazy" draggable="false">
-        <img src="https://images.unsplash.com/photo-1544885935-98dd03b09034?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="Taxis on a wide street in blue green light" data-name="Taxis, still running" crossorigin="anonymous" loading="lazy" draggable="false">
-        <img src="https://images.unsplash.com/photo-1572491671626-ca1747c3cc57?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="A dark corner with one red sign" data-name="Around the back" crossorigin="anonymous" loading="lazy" draggable="false">
-        <img src="https://images.unsplash.com/photo-1705397133419-58f0eb503fee?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="A busy crossing under pink and yellow signs" data-name="One more corner" crossorigin="anonymous" loading="lazy" draggable="false">
-        <img src="https://images.unsplash.com/photo-1559245718-212fba2d22e2?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="A small lane in violet light" data-name="Two steps off the map" crossorigin="anonymous" loading="lazy" draggable="false">
-        <img src="https://images.unsplash.com/photo-1601042879364-f3947d3f9c16?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="A wet empty road with blue and red reflections" data-name="It has just stopped" crossorigin="anonymous" loading="lazy" draggable="false">
-        <img src="https://images.unsplash.com/photo-1727853531180-0c4a7ec70ccb?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="A crowded crossing between glass towers" data-name="Everyone at once" crossorigin="anonymous" loading="lazy" draggable="false">
-      </div>
+      <ul class="wr-track">
+        <li><img src="https://images.unsplash.com/photo-1578593050839-28efab21e431?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="A crowded street under many yellow signs" crossorigin="anonymous" draggable="false"><b>Everybody is hungry</b><p>Street food, 3 hours, $60</p><a href="#everybody-is-hungry">Book this walk</a></li>
+        <li><img src="https://images.unsplash.com/photo-1536768139911-e290a59011e4?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="An empty street in bright magenta light" crossorigin="anonymous" draggable="false"><b>The pink street</b><p>Photo walk, 2 hours, $45</p><a href="#the-pink-street">Book this walk</a></li>
+        <li><img src="https://images.unsplash.com/photo-1705397133419-58f0eb503fee?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="A busy crossing under pink and yellow signs" crossorigin="anonymous" draggable="false"><b>One more corner</b><p>First night in town, 2 hours, $40</p><a href="#one-more-corner">Book this walk</a></li>
+        <li><img src="https://images.unsplash.com/photo-1701888281351-b9f44b3250bc?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="A street in blue light with tall bright signs" crossorigin="anonymous" loading="lazy" draggable="false"><b>Signs, floor by floor</b><p>Rooftop bars, 3 hours, $70</p><a href="#signs-floor-by-floor">Book this walk</a></li>
+        <li><img src="https://images.unsplash.com/photo-1535913917396-518c020c6a1f?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="A paved lane in green and red light" crossorigin="anonymous" loading="lazy" draggable="false"><b>The green shortcut</b><p>Back lanes, 90 minutes, $30</p><a href="#the-green-shortcut">Book this walk</a></li>
+        <li><img src="https://images.unsplash.com/photo-1544885935-98dd03b09034?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="Taxis on a wide street in blue green light" crossorigin="anonymous" loading="lazy" draggable="false"><b>Taxis, still running</b><p>Late walk, 2 hours, $45</p><a href="#taxis-still-running">Book this walk</a></li>
+        <li><img src="https://images.unsplash.com/photo-1572491671626-ca1747c3cc57?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="A dark corner with one red sign" crossorigin="anonymous" loading="lazy" draggable="false"><b>Around the back</b><p>Small bars, 3 hours, $65</p><a href="#around-the-back">Book this walk</a></li>
+        <li><img src="https://images.unsplash.com/photo-1559245718-212fba2d22e2?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="A small lane in violet light" crossorigin="anonymous" loading="lazy" draggable="false"><b>Two steps off the map</b><p>Quiet lanes, 2 hours, $40</p><a href="#two-steps-off-the-map">Book this walk</a></li>
+        <li><img src="https://images.unsplash.com/photo-1601042879364-f3947d3f9c16?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="A wet empty road with blue and red reflections" crossorigin="anonymous" loading="lazy" draggable="false"><b>It has just stopped</b><p>Rain walk, 90 minutes, $30</p><a href="#it-has-just-stopped">Book this walk</a></li>
+        <li><img src="https://images.unsplash.com/photo-1727853531180-0c4a7ec70ccb?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="A crowded crossing between glass towers" crossorigin="anonymous" loading="lazy" draggable="false"><b>Everyone at once</b><p>Big crossings, 1 hour, $20</p><a href="#everyone-at-once">Book this walk</a></li>
+      </ul>
       <canvas aria-hidden="true"></canvas>
     </div>
     <div class="wr-base">
       <h2 id="wr-title">The city is best after the rain.</h2>
-      <div class="wr-walk"><p class="wr-now"><b data-name>Everybody is hungry</b><span data-count>1 of 10</span></p><input type="range" min="0" max="9" step="1" value="0" aria-label="Walk down the street"></div>
-      <p class="wr-by">Sample guide. Photos on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a> by <a href="https://unsplash.com/@josh?utm_source=component_library&amp;utm_medium=referral">Josh Soto</a>, <a href="https://unsplash.com/@sergio_rola?utm_source=component_library&amp;utm_medium=referral">Sérgio Rola</a>, <a href="https://unsplash.com/@duncanlewis?utm_source=component_library&amp;utm_medium=referral">Duncan Lewis</a>, <a href="https://unsplash.com/@mosdesign?utm_source=component_library&amp;utm_medium=referral">mos design</a>, <a href="https://unsplash.com/@derchlee?utm_source=component_library&amp;utm_medium=referral">Derch</a>, <a href="https://unsplash.com/@aoirostudio?utm_source=component_library&amp;utm_medium=referral">Francois Hoang</a>, <a href="https://unsplash.com/@shadoweng93?utm_source=component_library&amp;utm_medium=referral">LIM ENG</a>, <a href="https://unsplash.com/@gregjeanneau?utm_source=component_library&amp;utm_medium=referral">Gregoire Jeanneau</a>, <a href="https://unsplash.com/@valentinbvs?utm_source=component_library&amp;utm_medium=referral">Valentin BEAUVAIS</a> and <a href="https://unsplash.com/@lobostudiohamburg?utm_source=component_library&amp;utm_medium=referral">LoboStudio Hamburg</a>.</p>
+      <div class="wr-walk">
+        <div class="wr-now"><div role="status"><b data-name></b><p data-facts></p></div><a class="wr-go" href="#" data-primary></a></div>
+        <div class="wr-pace"><input type="range" min="0" max="9" step="1" value="0" aria-label="Walk down the street"><span data-count></span></div>
+      </div>
+      <p class="wr-by">Sample walks and prices. Photos on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a> by <a href="https://unsplash.com/@josh?utm_source=component_library&amp;utm_medium=referral">Josh Soto</a>, <a href="https://unsplash.com/@sergio_rola?utm_source=component_library&amp;utm_medium=referral">Sérgio Rola</a>, <a href="https://unsplash.com/@duncanlewis?utm_source=component_library&amp;utm_medium=referral">Duncan Lewis</a>, <a href="https://unsplash.com/@mosdesign?utm_source=component_library&amp;utm_medium=referral">mos design</a>, <a href="https://unsplash.com/@derchlee?utm_source=component_library&amp;utm_medium=referral">Derch</a>, <a href="https://unsplash.com/@aoirostudio?utm_source=component_library&amp;utm_medium=referral">Francois Hoang</a>, <a href="https://unsplash.com/@shadoweng93?utm_source=component_library&amp;utm_medium=referral">LIM ENG</a>, <a href="https://unsplash.com/@gregjeanneau?utm_source=component_library&amp;utm_medium=referral">Gregoire Jeanneau</a>, <a href="https://unsplash.com/@valentinbvs?utm_source=component_library&amp;utm_medium=referral">Valentin BEAUVAIS</a> and <a href="https://unsplash.com/@lobostudiohamburg?utm_source=component_library&amp;utm_medium=referral">LoboStudio Hamburg</a>.</p>
     </div>
   </section>
 </main>
@@ -94,8 +109,9 @@ body { background: var(--wr-bg); color: var(--wr-ink); font-family: var(--wr-fon
   const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
   root.dataset.js = '';
 
-  const street = $('.wr-street'), photos = $$('.wr-track img'), canvas = $('canvas'), slider = $('input'), still = matchMedia('(prefers-reduced-motion: reduce)');
+  const street = $('.wr-street'), walks = $$('.wr-track li'), photos = walks.map((w) => w.querySelector('img')), canvas = $('canvas'), slider = $('input'), still = matchMedia('(prefers-reduced-motion: reduce)');
   const N = photos.length, wrap = (i) => ((i % N) + N) % N;
+  slider.max = N - 1;
   // Everything stands on a floor at y = -1. A mirrored photo is the same card with y turned round that floor.
   const CARD = `#version 300 es
   layout(location = 0) in vec2 at; uniform vec4 uCard; uniform vec3 uLens; uniform float uFlip, uTurn; out vec2 uv; out float vFar;
@@ -106,7 +122,7 @@ body { background: var(--wr-bg); color: var(--wr-ink); font-family: var(--wr-fon
   float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
   float noise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y); }
   void main() {
-    float mist = exp(-max(vFar - 2.2, 0.0) * 0.16); vec2 q = uv; float a = uNear, soft = 0.0;
+    float mist = exp(-max(vFar - 2.3, 0.0) * 0.20); vec2 q = uv; float a = uNear, soft = 0.0;
     if (uFlip > 0.5) {
       vec2 s = gl_FragCoord.xy / uSize * 2.0 - 1.0; float hem = smoothstep(-1.0, -0.66, s.y); s.y -= uLens.z; float far = -uLens.x / min(s.y, -0.02); vec2 g = vec2(s.x * uLens.y / uLens.x * far, far + uWalk); // the wet spot we look at
       float wave = noise(g * vec2(9.0, 26.0)) - 0.5, slow = noise(g * vec2(2.6, 7.0) + 4.0) - 0.5; q += vec2(wave * 0.05 + slow * 0.05, wave * 0.07 + slow * 0.10);
@@ -129,30 +145,49 @@ body { background: var(--wr-bg); color: var(--wr-ink); font-family: var(--wr-fon
       if (!made.has(im)) { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); made.set(im, t); }
       return made.get(im);
     }
-    const GAP = 0.85, FIRST = 2.15, WIDE = 1.5, TALL = 1.9; let W = 0, H = 0, at = 0, goal = 0, speed = 0, drag = null, shown = -1, raf = 0, last = 0;
+    // Where a photo stands, by its distance from the walker: 0 is the one in the middle, facing us.
+    // Every second one stands on the other side. Each row is [how far to the side, how far away].
+    const PLACES = [[0, 2.15], [0.66, 3.0], [0.68, 3.15], [1.06, 4.3], [1.09, 4.5], [1.42, 5.8], [1.46, 6]], LENS = 1.86, WIDE = 1.5, TALL = 1.85;
+    function place(d) {
+      if (d < 0) return { out: -d * 1.5, far: 2.15 + d * 1.1, near: Math.max(0, Math.min(1, 1.1 + d * 1.3)) };
+      const i = Math.min(PLACES.length - 2, Math.floor(d)), f = Math.min(1, d - i), [a, b] = [PLACES[i], PLACES[i + 1]];
+      return { out: a[0] + (b[0] - a[0]) * f, far: a[1] + (b[1] - a[1]) * f, near: Math.max(0, Math.min(1, PLACES.length - 1 - d)) };
+    }
+    let W = 0, H = 0, at = 0, goal = 0, speed = 0, drag = null, moved = 0, shown = -1, raf = 0, last = 0, boxes = [];
+    function tell(n) {
+      if (n === shown) return; shown = n; const w = walks[n], link = w.querySelector('a'), go = $('.wr-go');
+      $('[data-name]').textContent = w.querySelector('b').textContent; $('[data-facts]').textContent = w.querySelector('p').textContent; go.textContent = link.textContent; go.href = link.getAttribute('href');
+      $('[data-count]').textContent = `${n + 1} of ${N}`; slider.setAttribute('aria-valuetext', w.querySelector('b').textContent); if (document.activeElement !== slider || drag) slider.value = n;
+    }
     function draw() {
-      const ratio = W / H, side = Math.max(0.25, Math.min(1.35, ratio * 0.7 - 0.25)), lens = 1.86, base = Math.floor(at) - 1;
-      gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform3f(u('uLens'), lens, ratio, 0.16); gl.uniform2f(u('uSize'), canvas.width, canvas.height); gl.uniform1f(u('uWalk'), at * GAP);
-      for (const flip of [1, 0]) for (let i = base + 9; i >= base; i--) {
-        const far = FIRST + (i - at) * GAP; if (far < 0.45) continue; const im = photos[wrap(i)], t = film(im); if (!t) continue;
-        gl.bindTexture(gl.TEXTURE_2D, t); const s = Math.max(WIDE / im.naturalWidth, TALL / im.naturalHeight), fx = WIDE / (im.naturalWidth * s), fy = TALL / (im.naturalHeight * s), [px, py] = getComputedStyle(im).objectPosition.split(' ').map((v) => parseFloat(v) / 100), dir = wrap(i) % 2 ? 1 : -1;
-        const pass = Math.max(0, i - at < 0 ? at - i : 0); gl.uniform4f(u('uFit'), fx, fy, (1 - fx) * px, (1 - fy) * py); gl.uniform4f(u('uCard'), dir * (side + pass * Math.max(0.72, 1.5 - ratio * 0.4)), far, WIDE, TALL); gl.uniform1f(u('uTurn'), dir * -0.30); gl.uniform1f(u('uFlip'), flip); gl.uniform1f(u('uNear'), Math.min(1, Math.max(0, (far - 0.6) / 0.4))); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      const ratio = W / H, base = Math.floor(at); boxes = [];
+      gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform3f(u('uLens'), LENS, ratio, 0.16); gl.uniform2f(u('uSize'), canvas.width, canvas.height); gl.uniform1f(u('uWalk'), at * 0.85);
+      for (const flip of [1, 0]) for (let i = base + 6; i >= base; i--) {
+        const { out, far, near } = place(i - at); if (near <= 0) continue; const im = photos[wrap(i)], t = film(im); if (!t) continue;
+        // Odd and even photos keep their own side, whatever number of photos there is
+        const dir = Math.abs(i) % 2 ? 1 : -1, x = dir * out * far, s = Math.max(WIDE / im.naturalWidth, TALL / im.naturalHeight), fx = WIDE / (im.naturalWidth * s), fy = TALL / (im.naturalHeight * s), [px, py] = getComputedStyle(im).objectPosition.split(' ').map((v) => parseFloat(v) / 100);
+        gl.bindTexture(gl.TEXTURE_2D, t); gl.uniform4f(u('uFit'), fx, fy, (1 - fx) * px, (1 - fy) * py); gl.uniform4f(u('uCard'), x, far, WIDE, TALL); gl.uniform1f(u('uTurn'), dir * -0.34 * Math.min(1, Math.abs(i - at))); gl.uniform1f(u('uFlip'), flip); gl.uniform1f(u('uNear'), near); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        if (!flip) { const to = (v) => ((v / far) * LENS / ratio + 1) / 2 * W; boxes.unshift([to(x - WIDE / 2), to(x + WIDE / 2), i]); }
       }
-      const n = wrap(Math.round(at)); if (n !== shown) { shown = n; $('b[data-name]').textContent = photos[n].dataset.name; $('[data-count]').textContent = `${n + 1} of ${N}`; slider.setAttribute('aria-valuetext', photos[n].dataset.name); if (document.activeElement !== slider || drag) slider.value = n; }
+      tell(wrap(Math.round(drag ? at : goal)));
     }
     function frame(now) {
-      raf = 0; const dt = Math.min(0.034, (now - last) / 1000); last = now;
-      if (drag) at += (goal - at) * (1 - Math.exp(-dt * 14)); else { speed += ((goal - at) * 11 - speed * 6) * dt; at += speed * dt; }
+      raf = 0; const dt = Math.max(0.001, Math.min(0.034, (now - last) / 1000)); last = now;
+      if (drag) at += (goal - at) * (1 - Math.exp(-dt * 14)); else { speed += ((goal - at) * 30 - speed * 10) * dt; at += speed * dt; }
       const busy = !!drag || Math.abs(goal - at) > 0.0005 || Math.abs(speed) > 0.003; if (!busy) { at = goal; speed = 0; } draw(); if (busy) raf = requestAnimationFrame(frame);
     }
     const wake = () => { if (still.matches) { at = goal = Math.round(goal); speed = 0; draw(); return; } if (!raf) { last = performance.now() - 16; raf = requestAnimationFrame(frame); } };
-    slider.addEventListener('input', () => { const d = Number(slider.value) - wrap(Math.round(goal)); goal = Math.round(goal) + d; wake(); });
-    street.addEventListener('pointerdown', (e) => { if (e.button) return; drag = { x: e.clientX, y: e.clientY, t: e.timeStamp, v: 0 }; goal = at; street.setPointerCapture(e.pointerId); });
-    street.addEventListener('pointermove', (e) => { if (!drag) return; const d = ((e.clientY - drag.y) - (e.clientX - drag.x)) / (Math.min(W, H) * 0.42), dt = Math.max(0.008, (e.timeStamp - drag.t) / 1000); goal += d; drag.v = drag.v * 0.6 + (d / dt) * 0.4; drag.x = e.clientX; drag.y = e.clientY; drag.t = e.timeStamp; if (!still.matches) wake(); });
-    for (const t of ['pointerup', 'pointercancel']) street.addEventListener(t, (e) => { if (!drag) return; speed = e.timeStamp - drag.t > 90 ? 0 : Math.max(-6, Math.min(6, drag.v)); goal = Math.round(goal + speed * 0.35); drag = null; wake(); });
+    slider.addEventListener('input', () => { goal = Math.round(goal) + Number(slider.value) - wrap(Math.round(goal)); wake(); });
+    street.addEventListener('pointerdown', (e) => { if (e.button) return; drag = { x: e.clientX, t: e.timeStamp, v: 0 }; moved = 0; goal = at; street.setPointerCapture(e.pointerId); });
+    street.addEventListener('pointermove', (e) => { if (!drag) return; const d = -(e.clientX - drag.x) / Math.min(W * 0.6, H * 0.8), dt = Math.max(0.008, (e.timeStamp - drag.t) / 1000); goal += d; moved += Math.abs(e.clientX - drag.x); drag.v = drag.v * 0.6 + (d / dt) * 0.4; drag.x = e.clientX; drag.t = e.timeStamp; if (!still.matches) wake(); });
+    for (const t of ['pointerup', 'pointercancel']) street.addEventListener(t, (e) => {
+      if (!drag) return; const v = e.timeStamp - drag.t > 90 ? 0 : Math.max(-6, Math.min(6, drag.v)); drag = null;
+      if (moved < 6 && t === 'pointerup') { const x = e.clientX - street.getBoundingClientRect().left, hit = boxes.find((b) => x > b[0] && x < b[1]); goal = hit ? hit[2] : Math.round(goal); } else { speed = v; goal = Math.round(goal + v * 0.2); }
+      wake();
+    });
     function size() { const k = Math.min(devicePixelRatio || 1, 2); W = street.clientWidth; H = street.clientHeight; canvas.width = W * k; canvas.height = H * k; gl.viewport(0, 0, canvas.width, canvas.height); draw(); }
     photos.forEach((p) => p.addEventListener('load', draw)); canvas.addEventListener('webglcontextlost', () => { delete root.dataset.live; });
-    root.dataset.live = ''; size(); new ResizeObserver(size).observe(street); if (!still.matches) { at = -1.6; wake(); }
+    root.dataset.live = ''; if (!still.matches) at = -1; size(); new ResizeObserver(size).observe(street); wake();
   }
   try { start(); } catch (e) { delete root.dataset.live; console.warn(e.message); }
 

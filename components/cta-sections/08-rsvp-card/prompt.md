@@ -4,32 +4,11 @@ Build a call to action for Room Nine, a fictional gallery holding an opening nig
 
 ## Composition
 
-One wide card almost fills a powder blue field. A single rule divides it: the left part is the invitation, with the question as the headline and the date, time and place at the bottom; the right part is the reply, with three answers in giant type on one line, then the follow-up question, then the button. On phones the card fills the screen edge to edge and the two parts stack.
+One wide card almost fills a powder blue field. A single rule divides it: the left part is the invitation, with the question as the headline and the date, time and place at the bottom; the right part is the reply, set as one close group in the middle of its height: three answers in giant type on one line, then the follow-up question, then the button. On phones the card fills the screen edge to edge and the two parts stack.
 
 ## Art direction
 
 Powder blue field, soft white card, midnight ink, and one pen red used only for the ring. Yeseva One for the question and the answers, Commissioner for everything small. The ring is a loose ellipse that overshoots its own start, as if drawn by hand. Square card corners, one flat shadow, no gold and no script lettering.
-
-## Exact values
-
-Match these values. They were measured from the finished component.
-
-**Colours**
-
-- `#a4d2ee` bg (page background, fills, hover)
-- `#0e1c36` ink (text, lines, fills)
-- `#3f4e66` soft (hover, text)
-- `#253c67` lift (hover)
-- `#f7fbfe` card (fills, text)
-- `#79abcf` shade (shadow, hover)
-- `#cd171e` pen (drawing, lines)
-- `#0e1c36` focus (focus ring)
-
-**Type and sizes**
-
-- Largest words ("Will you come?") at 1440px wide: Yeseva One, 105.3px, weight 400, line height 0.98, letter spacing -0.03em. At 390px wide: 58.5px.
-- Body text: Yeseva One, 28px, weight 400, line height 1.15, letter spacing 0, in `#0e1c36`.
-- Main button "Put me on the list": 60px tall, corners 0px, side padding 28px, 18px at weight 600, `#f7fbfe` on `#0e1c36`.
 
 ## Interaction
 
@@ -41,7 +20,7 @@ The three answers are radio buttons in a fieldset named "Your answer", so arrow 
 
 ## Content
 
-Headline: "Will you come?" Event: "Small Paintings, Big Rooms", Friday 14 May 2027, 6 to 9 in the evening, 9 Tanner Lane. Buttons: "Put me on the list for 2", "Remind me on Monday", "Send my regrets". The gallery and the event are samples.
+Headline: "Will you come?" Event: "Small Paintings, Big Rooms", Friday 14 May 2027, 6 to 9 in the evening, 9 Tanner Lane. Buttons: "Put me on the list for 2", "Remind me on Monday", "Send my regrets". The gallery and the event are samples. All of it is in the HTML: type over the question, the event and the three answers, and change what each answer says in its `data-button`, `data-hint`, `data-missing` and `data-thanks`. It works for a wedding, a school evening, a tasting or a launch.
 
 ## Dependencies
 

@@ -1,6 +1,6 @@
 // Viewer for the sections library.
 // library.js (names and summaries) loads first; library/<category>.js (code and prompts) loads when it is needed.
-// Addresses: "#" front page, "#navbars" one category, "#navbars/01-masthead" one section.
+// Addresses: "#" front page, "#navbars" one category, "#navbars/01-masthead" one section, "#for/food" all that suit one trade, "#experiments".
 (() => {
   // Desktop pages are drawn at least this wide, then scaled to fit
   const DEVICES = { desktop: { w: 1440, h: 900, label: 'Desktop' }, tablet: { w: 768, h: 1024, label: 'Tablet' }, mobile: { w: 390, h: 844, label: 'Mobile' } };
@@ -11,7 +11,7 @@
   const els = {
     home: $('#home'), board: $('#board'), menu: $('#menu'), find: $('#find'), wall: $('#wall'), detail: $('#detail'), more: $('#more'),
     nowTitle: $('#now-title'), nowSummary: $('#now-summary'), nowOpen: $('#now-open'), nowCopy: $('#now-copy'), nowNext: $('#now-next'), nowScreen: $('#now-screen'),
-    title: $('#title'), summary: $('#summary'), facts: $('#facts'), theme: $('#theme'), themeWrap: $('#theme-wrap'),
+    title: $('#title'), summary: $('#summary'), good: $('#good'), facts: $('#facts'), theme: $('#theme'), themeWrap: $('#theme-wrap'),
     stage: $('#stage'), wrap: $('#frame-wrap'), frame: $('#frame'), size: $('#size'), devices: $('.devices'),
     code: $('#code'), prompt: $('#prompt'), openTab: $('#open-tab'), copyCode: $('#copy-code'), copyPrompt: $('#copy-prompt'),
     prev: $('#prev'), next: $('#next'), fullscreen: $('#fullscreen'), reload: $('#reload'), toast: $('#toast'),
@@ -32,6 +32,9 @@
   const items = library.categories.flatMap((c) => c.items.map((i) => ({ ...i, cat: c.id, category: c.title })));
   const byId = new Map(items.map((i) => [i.id, i]));
   const inCat = (id) => items.filter((i) => i.cat === id);
+  const trades = library.trades || [], tests = items.filter((i) => i.experiment);
+  // The best known kinds of business first, as words under a picture
+  const suits = (item) => { const t = (item.goodFor || '').split(', ').slice(0, 3).join(', '); return t && t[0].toUpperCase() + t.slice(1); };
   const picks = (library.featured || []).map((id) => byId.get(id)).filter(Boolean);
   const calm = matchMedia('(prefers-reduced-motion: reduce)'), mouse = matchMedia('(hover: hover) and (min-width: 768px)');
   const narrow = () => innerWidth < 768;
@@ -97,18 +100,19 @@
   function tile(item, showCategory) {
     const pic = el('span', { className: 'tile-pic' }, el('img', { src: item.thumb, alt: '', width: 1080, height: 675, loading: 'lazy', decoding: 'async' }));
     const link = el('a', { className: 'tile-link', href: '#' + item.id }, pic, el('span', { className: 'tile-name', textContent: item.title }));
-    if (showCategory) link.append(el('span', { className: 'tile-kind', textContent: item.category }));
+    const under = showCategory ? item.category : suits(item);
+    if (under) link.append(el('span', { className: 'tile-kind', textContent: under }));
     link.addEventListener('pointerenter', () => playTile(pic, item));
     link.addEventListener('pointerleave', quietTile);
     link.addEventListener('click', () => { opened = pic; });
     const copyBtn = el('button', { type: 'button', className: 'tile-copy', title: 'Copy prompt' }, icon('copy'));
     copyBtn.setAttribute('aria-label', `Copy the prompt for ${item.title}`);
     copyBtn.addEventListener('click', () => source(item).then((s) => copy(s.prompt, 'prompt'), failed));
-    return el('li', { className: showCategory ? 'tile has-kind' : 'tile' }, link, copyBtn);
+    return el('li', { className: under ? 'tile has-kind' : 'tile' }, link, copyBtn);
   }
 
   // A row that scrolls sideways: by finger, trackpad, keyboard, or the arrows that show under a mouse
-  function row(title, list, { all, showCategory } = {}) {
+  function row(title, list, { all, showCategory, note } = {}) {
     const track = el('ul', { className: 'track' }, ...list.map((i) => tile(i, showCategory)));
     const back = el('button', { type: 'button', className: 'arrow back', tabIndex: -1 }, icon('left')), on = el('button', { type: 'button', className: 'arrow on', tabIndex: -1 }, icon('right'));
     for (const b of [back, on]) b.setAttribute('aria-hidden', 'true');
@@ -120,11 +124,20 @@
     back.addEventListener('click', () => move(-1)); on.addEventListener('click', () => move(1));
     track.addEventListener('scroll', ends, { passive: true }); new ResizeObserver(ends).observe(track);
     const head = el('div', { className: 'row-head' }, el('h2', { textContent: title }));
-    if (all) { const a = el('a', { href: '#' + all, textContent: `See all ${inCat(all).length}` }); a.setAttribute('aria-label', `See all ${inCat(all).length}: ${title}`); head.append(a); }
+    if (all) { const n = all === 'experiments' ? tests.length : inCat(all).length, a = el('a', { href: '#' + all, textContent: `See all ${n}` }); a.setAttribute('aria-label', `See all ${n}: ${title}`); head.append(a); }
+    if (note) head.append(el('p', { textContent: note }));
     return el('section', { className: 'row' }, head, el('div', { className: 'row-view' }, back, track, on));
   }
-  // Newest first; the illustrated ones already come in their own order
-  const ordered = (cat) => (cat === 'illustrated-heroes' ? inCat(cat) : inCat(cat).reverse());
+  // Newest first; the illustrated ones already come in their own order. Experiments stand at the end.
+  const ordered = (cat) => { const list = cat === 'illustrated-heroes' ? inCat(cat) : inCat(cat).reverse(); return [...list.filter((i) => !i.experiment), ...list.filter((i) => i.experiment)]; };
+  const ready = (cat) => ordered(cat).filter((i) => !i.experiment);
+
+  // "What is your website for?" One press shows everything that suits that kind of business.
+  function chooser(now) {
+    const list = el('ul', { className: 'trades' }, ...trades.map((t) => { const a = el('a', { href: '#for/' + t.id, textContent: t.name }); if (t.id === now) a.setAttribute('aria-current', 'page'); return el('li', {}, a); }));
+    return el('nav', { className: 'chooser' }, el('h2', { id: 'chooser', textContent: now ? 'Or another kind' : 'What is your website for?' }), list);
+  }
+  const EXPERIMENTS = 'Experiments', PLAY = 'Fun to play with and to learn from. They need the right brand.';
 
   function renderHome(catId = '') {
     const q = els.find.value.trim(), key = catId + '|' + q;
@@ -135,16 +148,21 @@
     if (els.board.hidden) restNow(); else showNow(true);
     if (key === homeKey) return; // the rows stay where they were scrolled to
     homeKey = key;
-    const cat = library.categories.find((c) => c.id === catId);
+    const cat = library.categories.find((c) => c.id === catId), trade = trades.find((t) => 'for/' + t.id === catId);
     if (q) {
-      const hits = items.filter((i) => q.toLowerCase().split(/\s+/).every((w) => [i.title, i.style, i.summary, i.brand, i.category].join(' ').toLowerCase().includes(w)));
+      const names = (i) => trades.filter((t) => (i.trades || []).includes(t.id)).map((t) => t.name), hits = items.filter((i) => { const text = [i.title, i.style, i.summary, i.brand, i.category, i.goodFor, ...names(i)].join(' ').toLowerCase(); return q.toLowerCase().split(/\s+/).every((w) => text.includes(w) || (w.length > 3 && text.includes(w.replace(/s$/, '')))); });
       els.wall.replaceChildren(
         el('h1', { className: 'page-title', textContent: hits.length ? `${hits.length} ${hits.length === 1 ? 'section' : 'sections'} for “${q}”` : `Nothing matches “${q}”` }),
-        hits.length ? el('ul', { className: 'grid' }, ...hits.map((i) => tile(i, true))) : el('p', { className: 'empty', textContent: 'Try a thing, such as coffee, map or slider.' }));
+        hits.length ? el('ul', { className: 'grid' }, ...hits.map((i) => tile(i, true))) : el('p', { className: 'empty', textContent: 'Try a business or a thing, such as hotel, coffee or map.' }), chooser());
+    } else if (trade) {
+      const fits = (c) => ready(c.id).filter((i) => (i.trades || []).includes(trade.id));
+      els.wall.replaceChildren(el('h1', { className: 'page-title', textContent: trade.name }), ...library.categories.filter((c) => fits(c).length).map((c) => row(c.title, fits(c))), chooser(trade.id));
+    } else if (catId === 'experiments') {
+      els.wall.replaceChildren(el('h1', { className: 'page-title', textContent: EXPERIMENTS }), el('p', { className: 'page-note', textContent: PLAY }), el('ul', { className: 'grid' }, ...tests.map((i) => tile(i, true))));
     } else if (cat) {
       els.wall.replaceChildren(el('h1', { className: 'page-title', textContent: cat.title }), ...(cat.note ? [el('p', { className: 'page-note', textContent: cat.note })] : []), el('ul', { className: 'grid' }, ...ordered(cat.id).map((i) => tile(i, false))));
     } else {
-      els.wall.replaceChildren(...(picks.length ? [row('Start with these', [...picks.slice(1), picks[0]], { showCategory: true })] : []), ...library.categories.map((c) => row(c.title, ordered(c.id), { all: c.id })));
+      els.wall.replaceChildren(...(trades.length ? [chooser()] : []), ...(picks.length ? [row('Start with these', [...picks.slice(1), picks[0]])] : []), ...library.categories.map((c) => row(c.title, ready(c.id), { all: c.id })), ...(tests.length ? [row(EXPERIMENTS, tests, { all: 'experiments', showCategory: true, note: PLAY })] : []));
     }
   }
 
@@ -186,7 +204,7 @@
     document.title = 'Sections library';
     if (current) blank();
     current = null;
-    const cat = library.categories.some((c) => c.id === hash) ? hash : '', same = cat === els.home.dataset.cat;
+    const cat = library.categories.some((c) => c.id === hash) || hash === 'experiments' || trades.some((t) => 'for/' + t.id === hash) ? hash : '', same = cat === els.home.dataset.cat;
     els.home.dataset.cat = cat;
     renderHome(cat);
     scrollTo(0, was === 'detail' && same ? homeScroll : 0);
@@ -199,6 +217,7 @@
     els.title.textContent = item.title;
     els.summary.textContent = item.summary || '';
     const uses = (item.dependencies || []).map((d) => d.replace(/^Google Fonts: /, '')), fonts = (item.dependencies || []).some((d) => d.startsWith('Google Fonts'));
+    els.good.textContent = [item.goodFor ? `Good for ${item.goodFor.includes(' and ') ? item.goodFor : item.goodFor.replace(/, ([^,]+)$/, ' and $1')}.` : '', item.experiment ? 'An experiment: it needs the right brand.' : ''].join(' ').trim();
     els.facts.textContent = [`${item.category}. ${item.style || ''}`.trim().replace(/\.?$/, '.'), uses.length ? `Uses ${uses.join(', ')}${fonts ? ' from Google Fonts' : ''}.`.replace(/, Unsplash photos from Google Fonts/, ' from Google Fonts, and Unsplash photos') : '', item.note || ''].filter(Boolean).join(' ');
     els.themeWrap.hidden = item.themes === false;
     for (const a of els.menu.children) { if (a.dataset.cat === item.cat) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }

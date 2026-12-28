@@ -8,11 +8,11 @@
   live: 'Friday 14 May 2027, 6 to 9 in the evening · an answer is circled from the start, so the reply for the evening can always be sent',
   doc: {
     what: 'Build a call to action for Room Nine, a fictional gallery holding an opening night. It is a reply card: the visitor circles Yes, No or Maybe, and the card asks only what that answer needs. Saying no is as easy and as friendly as saying yes.',
-    comp: 'One wide card almost fills a powder blue field. A single rule divides it: the left part is the invitation, with the question as the headline and the date, time and place at the bottom; the right part is the reply, with three answers in giant type on one line, then the follow-up question, then the button. On phones the card fills the screen edge to edge and the two parts stack.',
+    comp: 'One wide card almost fills a powder blue field. A single rule divides it: the left part is the invitation, with the question as the headline and the date, time and place at the bottom; the right part is the reply, set as one close group in the middle of its height: three answers in giant type on one line, then the follow-up question, then the button. On phones the card fills the screen edge to edge and the two parts stack.',
     art: 'Powder blue field, soft white card, midnight ink, and one pen red used only for the ring. Yeseva One for the question and the answers, Commissioner for everything small. The ring is a loose ellipse that overshoots its own start, as if drawn by hand. Square card corners, one flat shadow, no gold and no script lettering.',
     inter: 'Choosing an answer draws the ring around it in 420ms. "Yes" asks for a name and how many people are coming, with a stepper from one to four. "Maybe" asks for an email and promises one reminder. "No" asks for nothing, says how long the show runs, and still offers a button. The button always repeats the answer. Sending checks the one field that is needed.',
     acc: 'The three answers are radio buttons in a fieldset named "Your answer", so arrow keys move between them. The hidden follow-up fields are really hidden, not only out of sight. The stepper announces its value. Errors are linked to their field and take focus. Under reduced motion the ring appears complete. The ring is decoration; the choice is also held by the radio.',
-    content: 'Headline: "Will you come?" Event: "Small Paintings, Big Rooms", Friday 14 May 2027, 6 to 9 in the evening, 9 Tanner Lane. Buttons: "Put me on the list for 2", "Remind me on Monday", "Send my regrets". The gallery and the event are samples.',
+    content: 'Headline: "Will you come?" Event: "Small Paintings, Big Rooms", Friday 14 May 2027, 6 to 9 in the evening, 9 Tanner Lane. Buttons: "Put me on the list for 2", "Remind me on Monday", "Send my regrets". The gallery and the event are samples. All of it is in the HTML: type over the question, the event and the three answers, and change what each answer says in its `data-button`, `data-hint`, `data-missing` and `data-thanks`. It works for a wedding, a school evening, a tasting or a launch.',
     accept: ['Only the fields for the chosen answer are visible and reachable.', 'The button text matches the answer and the number of guests.', 'The stepper cannot go below one or above four.', '"No" can be sent without typing anything.', 'The ring never covers the word it surrounds.'] } }
 === css
 :root {
@@ -35,10 +35,10 @@
 .rv-show { font: 400 1.75rem/1.15 var(--rv-face); }
 .rv-facts { margin-top: 12px; font-size: 1.125rem; line-height: 1.45; }
 
-.rv-reply { display: flex; flex-direction: column; justify-content: space-between; gap: 28px; padding: clamp(24px, 3.4vw, 56px); min-width: 0; }
+.rv-reply { display: flex; flex-direction: column; justify-content: center; gap: 44px; padding: clamp(24px, 3.4vw, 56px); min-width: 0; }
 .rv-answers { display: flex; justify-content: space-between; gap: 8px; }
 .rv-answers legend { padding-bottom: 20px; font-size: 1.125rem; }
-.rv-answers label { position: relative; display: grid; place-items: center; min-height: 112px; padding: 0 clamp(12px, 2vw, 32px); font: 400 clamp(2.5rem, 1.4rem + 2.9vw, 4.5rem)/1 var(--rv-face); letter-spacing: -0.02em; cursor: pointer; }
+.rv-answers label { position: relative; display: grid; place-items: center; min-height: 150px; padding: 0 clamp(12px, 2vw, 32px); font: 400 clamp(2.5rem, 0.9rem + 4.1vw, 5.25rem)/1 var(--rv-face); letter-spacing: -0.02em; cursor: pointer; }
 .rv-answers label:hover { color: var(--rv-soft); }
 .rv-answers input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .rv-answers label:has(:focus-visible) { outline: 3px solid var(--rv-focus); outline-offset: 0; }
@@ -54,7 +54,7 @@
   100% { clip-path: polygon(50% -20%, 50% -20%, -20% -20%, -20% 120%, 120% 120%, 120% -20%); }
 }
 
-.rv-ask { min-height: 116px; }
+.rv-ask { min-height: 90px; }
 .rv-pair { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px; }
 .rv-ask label, .rv-count > span { display: block; padding-bottom: 8px; font-weight: 600; }
 .rv-ask input { width: 100%; min-height: 56px; padding: 0 16px; border: 2px solid var(--rv-ink); border-radius: 0; background: var(--rv-card); color: inherit; font: 400 1.125rem/1 var(--rv-font); }
@@ -102,9 +102,9 @@
     <form class="rv-reply" novalidate data-form>
       <fieldset class="rv-answers" data-answers>
         <legend>Your answer. Circle one.</legend>
-        <label>Yes<input type="radio" name="rv-answer" value="yes" checked><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M58 9C30 3 4 20 3 49c-1 30 24 45 51 43 27-1 44-20 43-46C96 20 72 3 38 12"/></svg></label>
-        <label>No<input type="radio" name="rv-answer" value="no"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M60 7C34 1 2 16 3 50c1 28 22 44 50 43 26-1 45-19 44-45C96 22 74 6 42 10"/></svg></label>
-        <label>Maybe<input type="radio" name="rv-answer" value="maybe"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M56 6C28 4 3 18 2 48c-1 31 25 46 52 45 27-1 45-21 44-46C97 19 70 4 40 11"/></svg></label>
+        <label>Yes<input type="radio" name="rv-answer" value="yes" data-button="Put me on the list" data-hint="Your name goes on the door list." data-missing="Add your name so the door can find you." data-thanks="See you on Friday." checked><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M58 9C30 3 4 20 3 49c-1 30 24 45 51 43 27-1 44-20 43-46C96 20 72 3 38 12"/></svg></label>
+        <label>No<input type="radio" name="rv-answer" value="no" data-button="Send my regrets" data-hint="It helps us count the glasses." data-thanks="Thank you for telling us."><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M60 7C34 1 2 16 3 50c1 28 22 44 50 43 26-1 45-19 44-45C96 22 74 6 42 10"/></svg></label>
+        <label>Maybe<input type="radio" name="rv-answer" value="maybe" data-button="Remind me on Monday" data-hint="One email on the Monday before. That is all." data-missing="Add an email address, such as ana@mail.example." data-thanks="We will write on Monday 10 May."><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M56 6C28 4 3 18 2 48c-1 31 25 46 52 45 27-1 45-21 44-46C97 19 70 4 40 11"/></svg></label>
       </fieldset>
       <div class="rv-ask">
         <div class="rv-pair" data-for="yes">
@@ -136,16 +136,15 @@
 </section>
 === js
 const go = $('[data-primary]'), say = $('[data-say]'), many = $('[data-many]');
-const HINT = { yes: 'Your name goes on the door list.', no: 'It helps us count the glasses.', maybe: 'One email on the Monday before. That is all.' };
 let people = 1;
-const answer = () => $('[data-answers] :checked').value;
+const answer = () => $('[data-answers] :checked');
 
 function write() {
   const a = answer();
-  $$('[data-for]').forEach((x) => { x.hidden = x.dataset.for !== a; });
+  $$('[data-for]').forEach((x) => { x.hidden = x.dataset.for !== a.value; });
   many.textContent = people;
-  go.textContent = { yes: people > 1 ? `Put me on the list for ${people}` : 'Put me on the list', no: 'Send my regrets', maybe: 'Remind me on Monday' }[a];
-  say.textContent = HINT[a];
+  go.textContent = a.value === 'yes' && people > 1 ? `${a.dataset.button} for ${people}` : a.dataset.button;
+  say.textContent = a.dataset.hint;
   $$('[aria-invalid]').forEach((x) => x.removeAttribute('aria-invalid'));
 }
 $('[data-answers]').addEventListener('change', () => { root.dataset.ready = ''; write(); });
@@ -155,14 +154,15 @@ $$('[data-by]').forEach((b) => b.addEventListener('click', () => {
 }));
 $('[data-form]').addEventListener('submit', (e) => {
   e.preventDefault();
-  const a = answer(), field = { yes: $('#rv-name'), maybe: $('#rv-mail') }[a];
+  const a = answer(), field = $(`[data-for="${a.value}"] input`);
   if (field && (!field.value.trim() || !field.checkValidity())) {
     field.setAttribute('aria-invalid', 'true');
-    say.textContent = a === 'yes' ? 'Add your name so the door can find you.' : 'Add an email address, such as ana@mail.example.';
+    say.textContent = a.dataset.missing;
     field.focus();
     return;
   }
   if (field) field.removeAttribute('aria-invalid');
-  say.textContent = `${{ yes: 'See you on Friday.', no: 'Thank you for telling us.', maybe: 'We will write on Monday 10 May.' }[a]} Demo: nothing was sent.`;
+  // Send the reply from here.
+  say.textContent = `${a.dataset.thanks} Demo: nothing was sent.`;
 });
 write();

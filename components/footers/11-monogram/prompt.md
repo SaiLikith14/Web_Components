@@ -1,40 +1,38 @@
 # Monogram footer
 
-Build a centred footer for Maison Verrier, a fictional perfumer. An interlaced M and V monogram inside a fine ring draws itself in with brushed brass strokes once on load. Below it: the house name, one quiet line in a large serif, a "Book an appointment" action, then three boutiques (Paris, Geneva, Kyoto). Choosing a boutique fades its address, phone and sample hours in beneath. It should feel like the last page of a luxury catalogue: bottle green, sparing brass, lots of air.
+Build a centred footer for Maison Verrier, a fictional perfumer. Two interlaced initials inside a fine ring draw themselves in with brushed brass outlines once on load. Below: the house name, one quiet line, “Book an appointment”, then the boutiques; choosing one shows its address, phone and sample hours. It should feel like the last page of a luxury catalogue: bottle green, sparing brass, air around everything.
 
 ## Composition
 
-- One centred column, max 960px, padding `80px clamp(20px, 5vw, 64px) 40px`, all text centred.
-- Order: monogram (`clamp(120px, 16vw, 168px)` wide), house name, the line (max 22ch), appointment button, a brass hairline that fades out at both ends, "Our boutiques", the three city buttons in a row, the selected boutique's details, then the nav row and the legal line.
-- Desktop and tablet (760px and up): the city buttons sit in one row with 40px gaps. With no script, the three boutiques show as three equal columns.
-- Mobile: the same order; the city buttons wrap if they must, and each hours line sits on its own line.
+- One centred column, capped at 960px.
+- Order: monogram, house name, the line, the button, a brass hairline that fades at both ends, “Our boutiques”, the row of cities, the chosen boutique, then the links with the atelier’s email, and the legal line.
+- Without a script the boutiques stand side by side as equal columns.
+- Mobile: the same order; the cities wrap if they must.
 
 ## Art direction
 
-- Field `--mn-field` oklch(0.27 0.05 165), a deep bottle green; `--mn-field-low` oklch(0.235 0.045 165).
-- Brass `--mn-brass` oklch(0.8 0.09 84), with `--mn-brass-light` oklch(0.9 0.06 90) and `--mn-brass-dark` oklch(0.66 0.085 78). The monogram uses an SVG linear gradient (dark, light, mid, dark) set through stop classes, so it reads as brushed metal.
-- Text `--mn-ivory` oklch(0.95 0.018 92), muted `--mn-ivory-muted` oklch(0.82 0.022 110).
-- Cormorant Garamond: 400 for the line (32 to 52px, line-height 1.1), 500 for the city buttons (26 to 34px), 600 for the house name (28px). Jost 400 and 500 at 16px for everything else, 14px for legal.
-- Monogram strokes: 1px ring, 3px letters, 1.5px serifs, square caps. Borders are 1px brass. No shadows, no cream, no terracotta.
+- A deep bottle green field, ivory text, and brass only for the monogram, the button outline, the chosen city and hairlines.
+- The monogram is live type: an SVG `<text>` in Cormorant Garamond with one `<tspan>` for each letter, the second pulled over the first with `dx` and `dy`, outlined and not filled. A four-stop gradient (dark, light, mid, dark) makes the line read as brushed metal.
+- Cormorant Garamond for the name, the line and the cities; Jost for everything small. No shadows.
 
 ## Interaction
 
-- Load: each stroke uses `pathLength="100"` and animates `stroke-dashoffset` from 100 to 0 with `cubic-bezier(0.65, 0, 0.35, 1)`: ring over 2.8s, M from 300ms, V from 900ms, serifs from 1.7s. Pure CSS, runs once, ends drawn.
-- Boutiques: buttons with `aria-pressed` and a roving `tabindex`. Click, or Left, Right, Up, Down, Home and End. The chosen city turns brass and a 1px underline scales in over 500ms; hovering an unchosen city shows half the underline. The details for the chosen boutique fade in over 900ms (opacity and an 8px rise); the others are `hidden`.
-- Appointment button: a 14% brass tint spreads from the centre on hover, 26% on press.
+- Load: the ring and the letters draw in with `stroke-dashoffset`, once. Pure CSS, and it ends fully drawn.
+- The script makes the row of cities from the `<h3>` of each boutique. Click, or use the arrow keys, Home and End. The chosen city turns brass with a thin underline; its details fade in and rise 8px.
+- The button gains a soft brass tint on hover, stronger when pressed.
 
 ## Accessibility and fallbacks
 
-- One `<footer>`; nav in `<nav aria-label="Footer">`; boutiques in a labelled section with a `role="group"` picker. Each boutique keeps an `h3` that is visually hidden when the picker is active.
-- The details area is `aria-live="polite"`, so a new boutique is announced.
-- Focus rings: 2px light brass, offset, instant. Targets at least 44px tall; city buttons 56px.
-- Reduced motion: the monogram appears fully drawn, details appear without fading, underlines switch instantly.
-- No JS: the picker stays `hidden` and all three boutiques show with their headings; the monogram still draws (it is CSS only).
-- Contrast: ivory on the field is above 12:1, brass above 7:1, muted ivory above 7:1.
+- The monogram is `aria-hidden`; the house name is next to it in text. The boutiques are a labelled section; the picker is a `role="group"` of buttons with `aria-pressed`.
+- The details are `aria-live="polite"`, so a new boutique is announced.
+- Instant 2px focus rings; targets at least 44px tall.
+- Reduced motion: the monogram is drawn at once and details switch without a fade.
+- Without JavaScript all boutiques show with their headings.
 
 ## Content
 
-Brand, line, addresses, phone numbers and nav (Fragrances, The house, Care and refills, Instagram) are placeholders. Keep the "Sample hours" label until real hours are used.
+- Your own words: change the M and the V in the SVG to your initials. For one letter, delete the second `<tspan>`; for narrow letters, bring `dx` closer to zero. Then type over the name, the line, the button and the links, and copy one `.mn-shop` block for each address. One address alone shows without a picker. There is no photo.
+- Names, addresses and phone numbers are samples, and the hours are marked as sample hours.
 
 ## Dependencies
 
@@ -42,16 +40,16 @@ Google Fonts: Cormorant Garamond (400, 500, 600) and Jost (400, 500).
 
 ## Integrating into an existing codebase
 
-- Plain HTML: paste the `<footer class="mn">` markup, the CSS from `:root` down (skip `html, body` and `.demo-page`) and the script. The gradient id `mn-brass` must stay unique on the page.
-- React or Next.js: render boutiques from an array, keep the chosen id in state, put the fade class on the newly shown item via a `key` change, and render the picker only after mount so the server output keeps all three visible. Vue: the same with `v-for` and a `ref`.
-- Map `--mn-*` to your tokens (for example `--mn-field: var(--color-surface-inverse)`), keep the brass ramp to three values, and keep selectors under `.mn`.
+- Plain HTML: paste the footer, the CSS from `:root` down and the script; delete the sample page. The gradient id `mn-brass` must be unique on the page.
+- React or Next.js: render the boutiques from an array, keep the chosen one in state, and render the picker after mount so the server output keeps them all visible.
+- Vue: the same with `v-for` and a `ref`.
+- Keep the brass ramp to three values and every selector under `.mn`.
 
 ## Acceptance checks
 
-- [ ] The monogram draws once on load and never again on interaction.
-- [ ] At 390, 768 and 1440px the line and city buttons never overflow.
-- [ ] Clicking Kyoto fades in Kyoto's details and hides the others.
-- [ ] Arrow keys move between cities and only the chosen city is tabbable.
-- [ ] A screen reader announces the new boutique details.
-- [ ] Reduced motion shows the drawn monogram and switches details instantly.
-- [ ] With scripting off, all three boutiques and their headings are visible.
+- The monogram draws once on load and never again.
+- Other initials stay centred inside the ring.
+- Choosing Kyoto shows Kyoto’s details and hides the others.
+- Arrow keys move between cities and only the chosen one is a tab stop.
+- At 390, 768 and 1440px nothing overflows.
+- With JavaScript off, every address is visible.

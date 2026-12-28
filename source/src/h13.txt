@@ -1,36 +1,31 @@
 === meta
 { dir: 'hero-sections/13-shop-shelf', p: 'sh', title: 'Shop Shelf', brand: 'Ruled', style: 'Colour-matched photos', diff: 'medium', genre: 'playful',
-  summary: 'A shop hero whose whole page takes the colour of the product photo, with pack size, price and bag.',
+  summary: 'A shop hero that reads the colour from each product photo and paints the page with it.',
   interaction: 'Pick one of four products and the page takes its colour; choose a pack and add it to the bag.',
   fonts: ['Outfit:wght@400;500;600;700'],
   sig: 'the page is painted the same colour as the backdrop of the photo, so the product seems to sit in the room',
-  crit: 'P5 H5 E5 S5 R5 V5 · weakest: E, colour matching depends on the photo; the four fields are set by hand and the edges are allowed to show',
+  crit: 'P5 H5 E5 S5 R5 V5 · weakest: E, colour matching depends on the photo; it is read from the two edges, and a photo without one plain colour can name its own',
   live: 'Add to bag · every sample product is in stock, so the bag button always has something to add',
   doc: {
     what: 'Build a hero for Ruled, a fictional stationery shop with a very short shelf: four things. The chosen product stands in the middle of the screen in a tall photograph, and the page behind it takes the colour of its backdrop. The product can be bought right there.',
     comp: 'Three columns under a slim top row. The headline and sentence stand at the bottom left. The photo fills the middle column from the top edge of the screen to the bottom edge. The buying part stands at the bottom right: product name, one line about it, two pack sizes, the price and the bag button. The four products are a row of small square photos above it. On phones the photo comes after the headline as a square, then the shelf, then the buying part.',
-    art: 'The field changes with the product: soft blue for the notebook, orange for the scissors, warm white for the pencils and near-black for the paper. Text is near-black ink, or warm white on the dark field. Set everything in Outfit, 600 for the headline with tight spacing. The button uses the text colour of the field. No shadows, outlines or badges.',
-    inter: 'Choosing a product reveals its photo from the bottom up with `clip-path` over the last one, in just under half a second, while the field changes colour. The pack choice changes the price. The bag button adds the pack, counts items in the top row and says what was added.',
-    acc: 'Products and packs are native radio buttons with spoken names, so arrow keys work on both. The bag count and the message are status text. Every field and text pair reaches 4.5:1. Reduced motion swaps photo and colour at once. With scripting off, the first product is shown with its price, and all four photos can be seen on the shelf.',
-    content: 'Headline: "Four good things for a desk." Sentence: "We make very little, and keep it in stock." Button: "Add to bag". Four products with a sample price for one and for three. The price for three must be lower for each item, and worked out in the script.',
-    accept: ['The field matches the backdrop of each photo.', 'The price always equals the chosen pack.', 'The bag count goes up by one or three.', 'The headline, sentence and button are visible at 1280 by 800 without scrolling.', 'Fast switching ends on the right photo.', 'Every photographer is credited.'] } }
+    art: 'The field changes with the product: soft blue for the notebook, orange for the scissors, warm white for the pencils and near-black for the paper. The first three are read from the photos, and the last is named by hand because that photo has sixteen colours. Text is near-black ink or warm white, whichever reads better on the field. Set everything in Outfit, 600 for the headline with tight spacing. The button uses the text colour of the field. No shadows, outlines or badges.',
+    inter: 'Choosing a product reveals its photo from the bottom up with `clip-path` over the last one, in just under half a second, while the field changes colour. The colour is the middle value of the pixels along the left and right edge of the photo. When neither text colour would reach 4.5:1 on it, the field is moved a little lighter or darker until one does. The pack choice changes the price. The bag button adds the pack, counts items in the top row and says what was added.',
+    acc: 'Products and packs are native radio buttons with spoken names, so arrow keys work on both. The bag count and the message are status text. Every field and text pair reaches 4.5:1. Reduced motion swaps photo and colour at once. With scripting off, the first product is shown with its price on the sample blue, and all four photos can be seen on the shelf.',
+    content: 'Headline: "Four good things for a desk." Sentence: "We make very little, and keep it in stock." Button: "Add to bag". Four products with a sample price for one and for three. The price for three must be lower for each item, and worked out in the script. To use your own, type over the heading and the four entries in the HTML (name, one line, `data-price`) and swap the photos on the shelf: the large photo and the page colour follow by themselves. Photos with a plain backdrop look best. For any other photo, or one from a server that does not let the page read it, name a colour in `data-field`.',
+    accept: ['The field matches the backdrop of each photo, also after a photo is swapped.', 'Text on the field reaches 4.5:1 with any photo.', 'The price always equals the chosen pack.', 'The bag count goes up by one or three.', 'The headline, sentence and button are visible at 1280 by 800 without scrolling.', 'Fast switching ends on the right photo.', 'Every photographer is credited.'] } }
 === css
 :root {
   --sh-bg: oklch(71% 0.105 244);
   --sh-ink: oklch(17% 0.02 260);
   --sh-paper: oklch(97% 0.008 80);
-  --sh-blue: oklch(71% 0.105 244);
-  --sh-orange: oklch(74% 0.175 55);
-  --sh-white: oklch(90% 0.006 60);
   --sh-black: oklch(19% 0.015 290);
   --sh-focus: var(--sh-on);
   --sh-font: "Outfit", "Segoe UI", system-ui, sans-serif;
 }
 
 .sh { --sh-on: var(--sh-ink); --sh-off: var(--sh-paper); --sh-side: max(40px, calc((100% - 1480px) / 2)); position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, min(38%, 62svh)) minmax(0, 1fr); gap: 0 48px; padding: 0 var(--sh-side); color: var(--sh-on); font-size: 1.125rem; transition: background-color 0.45s ease-out, color 0.3s ease-out; }
-.sh[data-item="1"] { background: var(--sh-orange); }
-.sh[data-item="2"] { background: var(--sh-white); }
-.sh[data-item="3"] { background: var(--sh-black); --sh-on: var(--sh-paper); --sh-off: var(--sh-ink); }
+.sh[data-dark] { --sh-on: var(--sh-paper); --sh-off: var(--sh-ink); }
 .sh-top { position: absolute; inset: 20px var(--sh-side) auto; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 24px; pointer-events: none; }
 .sh-brand { color: inherit; font-size: 1.625rem; font-weight: 700; letter-spacing: -0.045em; text-decoration: none; pointer-events: auto; }
 .sh-bag { display: flex; align-items: center; gap: 8px; min-height: 48px; color: inherit; font-weight: 500; text-underline-offset: 4px; pointer-events: auto; }
@@ -51,6 +46,7 @@
 .sh-thing::after { content: ""; display: block; height: 4px; margin-top: 8px; border-radius: 2px; background: var(--sh-on); transform: scaleX(0); }
 .sh-thing:has(input:checked)::after { transform: none; }
 .sh-thing input:focus-visible ~ img, .sh-pack input:focus-visible ~ span { outline: 3px solid var(--sh-on); outline-offset: 3px; }
+.sh-item[hidden] { display: none; }
 .sh-name { margin-top: 24px; font-size: 1.75rem; font-weight: 600; line-height: 1.1; letter-spacing: -0.035em; }
 .sh-about { margin-top: 8px; }
 .sh-packs { display: flex; gap: 20px; margin-top: 12px; }
@@ -88,7 +84,7 @@
   .sh-go:active { transform: none; }
 }
 === html
-<section class="sh" aria-labelledby="sh-title" data-item="0">
+<section class="sh" aria-labelledby="sh-title">
   <div class="sh-top">
     <a class="sh-brand" href="#">Ruled</a>
     <a class="sh-bag" href="#"><span data-bag>Bag (0)</span></a>
@@ -99,20 +95,24 @@
   </div>
   <div class="sh-photo" data-photo>{{img:h13-stationery:0:1200}}</div>
   <form class="sh-buy" data-form>
+    <!-- Your photos, in the order of the products below. The page takes its colour from the edges of the photo; data-field on the photo's input names one by hand. -->
     <div class="sh-shelf" role="radiogroup" aria-label="Products">
-      <label class="sh-thing"><input type="radio" name="sh-item" value="0" aria-label="Pocket notebook" checked>{{img:h13-stationery:0:200:data-thumb}}</label>
-      <label class="sh-thing"><input type="radio" name="sh-item" value="1" aria-label="Long scissors">{{img:h13-stationery:1:200:data-thumb}}</label>
-      <label class="sh-thing"><input type="radio" name="sh-item" value="2" aria-label="Eleven pencils">{{img:h13-stationery:2:200:data-thumb}}</label>
-      <label class="sh-thing"><input type="radio" name="sh-item" value="3" aria-label="Paper folders">{{img:h13-stationery:3:200:data-thumb}}</label>
+      <label class="sh-thing"><input type="radio" name="sh-item" value="0" aria-labelledby="sh-n0" checked>{{img:h13-stationery:0:200:data-thumb}}</label>
+      <label class="sh-thing"><input type="radio" name="sh-item" value="1" aria-labelledby="sh-n1">{{img:h13-stationery:1:200:data-thumb}}</label>
+      <label class="sh-thing"><input type="radio" name="sh-item" value="2" aria-labelledby="sh-n2">{{img:h13-stationery:2:200:data-thumb}}</label>
+      <label class="sh-thing"><input type="radio" name="sh-item" value="3" aria-labelledby="sh-n3" data-field="var(--sh-black)">{{img:h13-stationery:3:200:data-thumb}}</label>
     </div>
-    <h2 class="sh-name" data-name>Pocket notebook</h2>
-    <p class="sh-about" data-about>Plain pages, sewn so it lies flat.</p>
+    <!-- Your products. data-price is the price for one, in US dollars. -->
+    <div class="sh-item" data-price="14"><h2 class="sh-name" id="sh-n0">Pocket notebook</h2><p class="sh-about">Plain pages, sewn so it lies flat.</p></div>
+    <div class="sh-item" data-price="18" hidden><h2 class="sh-name" id="sh-n1">Long scissors</h2><p class="sh-about">Steel blades that cut card without a fight.</p></div>
+    <div class="sh-item" data-price="22" hidden><h2 class="sh-name" id="sh-n2">Eleven pencils</h2><p class="sh-about">Soft colour, and one that is nearly black.</p></div>
+    <div class="sh-item" data-price="26" hidden><h2 class="sh-name" id="sh-n3">Paper folders</h2><p class="sh-about">Sixteen colours, so nothing gets lost.</p></div>
     <div class="sh-packs" role="radiogroup" aria-label="Pack">
       <label class="sh-pack"><input type="radio" name="sh-pack" value="1" checked><span>One</span></label>
       <label class="sh-pack"><input type="radio" name="sh-pack" value="3"><span data-three>Three, 10% off</span></label>
     </div>
     <div class="sh-pay">
-      <p class="sh-price" data-price>$14.00</p>
+      <p class="sh-price" data-sum>$14.00</p>
       <button class="sh-go" type="submit" data-primary>Add to bag</button>
     </div>
     <p class="sh-told" role="status" data-told></p>
@@ -120,33 +120,69 @@
   </form>
 </section>
 === js
-// Edit these to change the shelf. Prices are for one, in US dollars.
-const THINGS = [
-  { name: 'Pocket notebook', about: 'Plain pages, sewn so it lies flat.', price: 14 },
-  { name: 'Long scissors', about: 'Steel blades that cut card without a fight.', price: 18 },
-  { name: 'Eleven pencils', about: 'Soft colour, and one that is nearly black.', price: 22 },
-  { name: 'Paper folders', about: 'Sixteen colours, so nothing gets lost.', price: 26 },
-];
 const OFF = 0.1; // For a pack of three
+const things = $$('.sh-item'), picks = $$('[name="sh-item"]');
 const photo = $('[data-photo]'), told = $('[data-told]');
 const thumbs = $$('[data-thumb]');
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 let bag = 0;
 
+// The page colour. A small copy of the photo is read, so the photo on the page needs no special attributes.
+const SIDE = 40, pen = Object.assign(document.createElement('canvas'), { width: SIDE, height: SIDE }).getContext('2d', { willReadFrequently: true });
+const fields = [];
+function rgb(colour) {
+  pen.clearRect(0, 0, 1, 1);
+  pen.fillStyle = colour;
+  pen.fillRect(0, 0, 1, 1);
+  return [...pen.getImageData(0, 0, 1, 1).data].slice(0, 3);
+}
+const light = (c) => c.map((v) => (v / 255 <= 0.04045 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4)).reduce((n, v, i) => n + v * [0.2126, 0.7152, 0.0722][i], 0.05);
+const contrast = (a, b) => Math.max(light(a), light(b)) / Math.min(light(a), light(b));
+const token = (name) => getComputedStyle(root).getPropertyValue(name).trim();
+const ink = rgb(token('--sh-ink')), paper = rgb(token('--sh-paper'));
+function settle(c) {
+  const dark = contrast(c, paper) > contrast(c, ink), text = dark ? paper : ink, away = dark ? 0 : 255;
+  while (contrast(c, text) < 4.6) c = c.map((v) => Math.round(v + (away - v) * 0.04 + Math.sign(away - v) * 0.5));
+  return { dark, css: `rgb(${c})` };
+}
+function edges(src) {
+  return new Promise((done) => {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => {
+      try {
+        pen.drawImage(img, 0, 0, SIDE, SIDE);
+        const data = pen.getImageData(0, 0, SIDE, SIDE).data, px = [];
+        for (let y = 0; y < SIDE; y++) for (const x of [0, 1, SIDE - 2, SIDE - 1]) px.push((y * SIDE + x) * 4);
+        done([0, 1, 2].map((k) => px.map((p) => data[p + k]).sort((a, b) => a - b)[px.length / 2]));
+      } catch { done(null); }
+    };
+    img.onerror = () => done(null);
+    img.src = src;
+  });
+}
+async function paint(i) {
+  const named = picks[i].dataset.field;
+  fields[i] ??= named ? settle(rgb(named.startsWith('var(') ? token(named.slice(4, -1)) : named)) : edges(thumbs[i].src).then((c) => settle(c || rgb(token('--sh-bg'))));
+  const { css, dark } = await fields[i];
+  if (item() !== i) return;
+  root.style.backgroundColor = css;
+  root.toggleAttribute('data-dark', dark);
+}
+
 const item = () => Number($('[name="sh-item"]:checked').value);
 const pack = () => Number($('[name="sh-pack"]:checked').value);
 function price() {
-  const n = pack(), sum = THINGS[item()].price * n * (n > 1 ? 1 - OFF : 1);
-  $('[data-price]').textContent = `$${sum.toFixed(2)}`;
+  const n = pack(), sum = things[item()].dataset.price * n * (n > 1 ? 1 - OFF : 1);
+  $('[data-sum]').textContent = `$${sum.toFixed(2)}`;
   told.textContent = '';
 }
 const big = (i) => { const img = thumbs[i].cloneNode(); img.src = img.src.replace('w=200', 'w=1200'); img.removeAttribute('data-thumb'); return img; };
 
-$$('[name="sh-item"]').forEach((r) => r.addEventListener('change', () => {
+picks.forEach((r) => r.addEventListener('change', () => {
   const i = item(), next = big(i), old = [...photo.children];
-  root.dataset.item = i;
-  $('[data-name]').textContent = THINGS[i].name;
-  $('[data-about]').textContent = THINGS[i].about;
+  things.forEach((x, n) => { x.hidden = n !== i; });
+  paint(i);
   photo.append(next);
   const clear = () => old.forEach((img) => img.remove());
   if (still.matches) clear();
@@ -158,7 +194,10 @@ $('[data-form]').addEventListener('submit', (e) => {
   e.preventDefault();
   bag += pack();
   $('[data-bag]').textContent = `Bag (${bag})`;
-  told.textContent = `Added: ${THINGS[item()].name.toLowerCase()}, ${pack() > 1 ? 'pack of three' : 'one'}.`;
+  told.textContent = `Added: ${things[item()].querySelector('h2').textContent.toLowerCase()}, ${pack() > 1 ? 'pack of three' : 'one'}.`;
 });
 $('[data-three]').textContent = `Three, ${OFF * 100}% off`;
 price();
+if (photo.firstElementChild.src !== big(0).src) photo.replaceChildren(big(0));
+paint(item());
+

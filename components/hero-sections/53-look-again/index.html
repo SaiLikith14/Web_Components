@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Look Again hero for Many Sides</title>
-<meta name="description" content="A flower photo turns between mirrors into endless silk patterns, and the good ones can be kept.">
+<meta name="description" content="Any photo becomes a printed silk between mirrors. Turn it, change the flower, and keep the patterns you like.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
@@ -48,7 +48,7 @@ body { background: var(--kal-bg); color: var(--kal-ink); font-family: var(--kal-
 .kal canvas:active { cursor: grabbing; }
 .kal[data-live] canvas { opacity: 1; }
 .kal-ribbon { position: absolute; left: 0; right: 0; bottom: 84px; padding: 16px 40px 20px; background: var(--kal-bg); }
-.kal-ribbon h1 { font: 400 min(9.15cqi, 20svh)/1 var(--kal-big); letter-spacing: -0.04em; white-space: nowrap; margin-left: -0.03em; }
+.kal-ribbon h1 { font: 400 min(9.15cqi, 17svh)/1.02 var(--kal-big); letter-spacing: -0.04em; margin-left: -0.03em; }
 .kal-row { display: flex; align-items: center; gap: 28px; margin-top: 28px; }
 .kal-row > p { width: 17em; font-size: 1.0625rem; font-weight: 500; line-height: 1.35; }
 .kal-go { flex: none; min-height: 54px; padding: 0 28px; border: 0; border-radius: 2px; background: var(--kal-ink); color: var(--kal-bg); font: 700 1.0625rem/1.2 var(--kal-font); cursor: pointer; }
@@ -72,7 +72,7 @@ body { background: var(--kal-bg); color: var(--kal-ink); font-family: var(--kal-
   .kal { min-height: 720px; }
   .kal-brand { padding: 12px 20px; }
   .kal-ribbon { bottom: 48px; padding: 16px 20px; }
-  .kal-ribbon h1 { font-size: min(18.5cqi, 11svh); line-height: 0.94; white-space: normal; }
+  .kal-ribbon h1 { font-size: min(17cqi, 10.5svh); line-height: 0.98; }
   .kal-row { flex-wrap: wrap; gap: 16px 12px; margin-top: 12px; }
   .kal-row > p { width: 100%; }
   .kal-go { flex: 1 1 100%; }
@@ -88,7 +88,7 @@ body { background: var(--kal-bg); color: var(--kal-ink); font-family: var(--kal-
 <body>
 <main>
   <section class="kal" aria-labelledby="kal-title" data-flower="0">
-    <div class="kal-photo"><img src="https://images.unsplash.com/photo-1603507312504-21146474977e?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Purple irises in a tall ceramic vase against a glowing peach wall" style="object-position:50% 45%" crossorigin="anonymous" fetchpriority="high"><img src="https://images.unsplash.com/photo-1728302941201-1d5ae1afb59b?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Bunch of red and yellow tulips lit against black" style="object-position:50% 40%" crossorigin="anonymous"><img src="https://images.unsplash.com/photo-1524602997322-c1900e093d3d?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Pale yellow dahlia head on a near-black background" style="object-position:50% 48%" crossorigin="anonymous"></div>
+    <div class="kal-photo"><img src="https://images.unsplash.com/photo-1603507312504-21146474977e?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Purple irises in a tall ceramic vase against a glowing peach wall" style="object-position:50% 45%" crossorigin="anonymous" fetchpriority="high" data-look="0.5 0.34 0.36"><img src="https://images.unsplash.com/photo-1728302941201-1d5ae1afb59b?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Bunch of red and yellow tulips lit against black" style="object-position:50% 40%" crossorigin="anonymous" data-look="0.5 0.4 0.4"><img src="https://images.unsplash.com/photo-1524602997322-c1900e093d3d?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Pale yellow dahlia head on a near-black background" style="object-position:50% 48%" crossorigin="anonymous" data-look="0.5 0.48 0.3"></div>
     <canvas aria-hidden="true"></canvas>
     <p class="kal-brand">Many Sides</p>
     <div class="kal-kept" aria-live="polite"></div>
@@ -110,7 +110,34 @@ body { background: var(--kal-bg); color: var(--kal-ink); font-family: var(--kal-
   const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
   root.dataset.js = '';
 
-  const canvas = $('canvas'), photos = $$('.kal-photo img'), kept = $('.kal-kept'), radios = $$('.kal-set input'), still = matchMedia('(prefers-reduced-motion: reduce)');
+  const canvas = $('canvas'), title = $('h1'), photos = $$('.kal-photo img'), kept = $('.kal-kept'), radios = $$('.kal-set input'), still = matchMedia('(prefers-reduced-motion: reduce)');
+
+  // Any headline works. Type plain text in the heading: it is split into even lines and only shrinks when it has to.
+  // To choose the lines yourself, wrap each one in a <span>. room() returns the space the words may use, in pixels.
+  const typed = new WeakMap();
+  function fitHeadline(h, { lines = 3, room }) {
+    if (!typed.has(h)) typed.set(h, { words: h.textContent.trim().split(/\s+/), own: [...h.querySelectorAll(':scope > span')].map((s) => s.textContent.trim().replace(/\s+/g, ' ')).filter(Boolean) });
+    h.style.fontSize = '';
+    const { words, own } = typed.get(h), css = getComputedStyle(h), cap = parseFloat(css.fontSize), high = (parseFloat(css.lineHeight) || cap * 1.1) / cap, { width, height } = room();
+    const pen = fitHeadline.pen ??= document.createElement('canvas').getContext('2d');
+    pen.font = `${css.fontStyle} ${css.fontWeight} ${cap}px ${css.fontFamily}`; pen.letterSpacing = css.letterSpacing === 'normal' ? '0px' : css.letterSpacing;
+    const long = (t) => pen.measureText(css.textTransform === 'uppercase' ? t.toUpperCase() : t).width, size = (set) => Math.min(cap, (cap * width) / Math.max(...set.map(long)), height / (set.length * high));
+    // The most even way to break the words into n lines
+    const split = (from, n) => {
+      if (n === 1) return [words.slice(from).join(' ')];
+      let best = null, least = Infinity;
+      for (let i = from + 1; i <= words.length - n + 1; i++) { const set = [words.slice(from, i).join(' '), ...split(i, n - 1)], w = Math.max(...set.map(long)); if (w < least) { least = w; best = set; } }
+      return best;
+    };
+    const ways = Array.from({ length: Math.min(lines, words.length) }, (_, i) => split(0, i + 1)), top = Math.max(...ways.map(size));
+    const set = own.length > 1 && size(own) >= top * 0.8 ? own : ways.find((w) => size(w) >= top * 0.94), px = Math.floor(size(set) * 10) / 10;
+    h.removeAttribute('aria-label');
+    h.replaceChildren(...set.flatMap((t, i) => { const s = document.createElement('span'); s.style.display = 'block'; s.style.whiteSpace = 'nowrap'; s.textContent = t; return i ? [' ', s] : [s]; }));
+    h.style.fontSize = `${px}px`;
+    return { lines: set, px };
+  }
+  const fitTitle = () => { const slim = root.clientWidth < 768 || root.clientWidth < Math.min(1024, root.clientHeight); fitHeadline(title, { lines: slim ? 4 : 2, room: () => ({ width: title.parentElement.clientWidth - (slim ? 40 : 80), height: root.clientHeight * (slim ? 0.3 : 0.27) }) }); };
+  document.fonts.ready.then(() => { fitTitle(); new ResizeObserver(fitTitle).observe(root); });
 
   // One shader over the whole canvas. Numbers and lists become uniforms by their length.
   function sheet(canvas, body, alpha = false, keep = false) {
@@ -153,7 +180,7 @@ body { background: var(--kal-bg); color: var(--kal-ink); font-family: var(--kal-
       vec3 n = normalize(vec3(-g * 0.15, 1.0)); float lit = 0.70 + 0.42 * dot(n, normalize(vec3(-0.5, 0.62, 0.60))); vec3 h = normalize(vec3(-0.42, 0.50, 1.0)); float along = dot(n, normalize(vec3(0.8, 0.55, 0.0))), sheen = pow(max(1.0 - along * along * 3.0, 0.0), 3.0) * pow(max(dot(n, h), 0.0), 14.0);
       float weave = 0.975 + 0.025 * sin(gl_FragCoord.x * 1.7 + gl_FragCoord.y * 0.6); c = c * mix(lit, 1.0, uFlat) * weave + (c * 0.45 + 0.055) * sheen * (1.0 - uFlat); o = vec4(clamp(c, 0.0, 1.0), 1.0);
     }`;
-  const PLACE = [{ mid: [0.50, 0.66], zoom: 0.36 }, { mid: [0.50, 0.60], zoom: 0.40 }, { mid: [0.50, 0.52], zoom: 0.30 }];
+  const PLACE = photos.map((p) => { const [x, y, zoom] = (p.dataset.look || '0.5 0.5 0.35').split(' ').map(Number); return { mid: [x, 1 - y], zoom }; });
   const ready = (p) => (p.complete && p.naturalWidth ? Promise.resolve() : new Promise((ok, no) => { p.onload = ok; p.onerror = () => no(new Error('no photo')); }));
   function start() {
     const s = sheet(canvas, SILK); let flower = 0, look = [0.4, 0, 0, 0.36], goal = null, spin = [0, 0], held = null, W = 0, H = 0, shown = -1;
@@ -171,12 +198,12 @@ body { background: var(--kal-bg); color: var(--kal-ink); font-family: var(--kal-
     $('[data-turn]').addEventListener('click', () => { goal = [look[0] + 0.9, look[1], look[2] + 0.045, look[3]]; m.wake(); });
     $('[data-keep]').addEventListener('click', () => { // a small square of the flat print, drawn once more without folds
       const at = [...(goal || look)], i = flower; s.set({ uLook: at, uTile: 1.6, uFlat: 1 }); s.draw(); const c = document.createElement('canvas'), d = Math.min(canvas.width, canvas.height); c.width = c.height = 144; c.getContext('2d').drawImage(canvas, (canvas.width - d) / 2, (canvas.height - d) / 2, d, d, 0, 0, 144, 144);
-      const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', `Bring back this ${['iris', 'tulip', 'dahlia'][i]} pattern`); b.style.backgroundImage = `url(${c.toDataURL('image/jpeg', 0.85)})`; b.addEventListener('click', () => pick(i, at)); kept.prepend(b); while (kept.children.length > (W < 768 ? 3 : 5)) kept.lastChild.remove(); m.wake();
+      const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', `Bring back this ${radios[i].getAttribute('aria-label')} pattern`); b.style.backgroundImage = `url(${c.toDataURL('image/jpeg', 0.85)})`; b.addEventListener('click', () => pick(i, at)); kept.prepend(b); while (kept.children.length > (W < 768 ? 3 : 5)) kept.lastChild.remove(); m.wake();
     });
     canvas.addEventListener('pointerdown', (e) => { if (e.button) return; canvas.setPointerCapture(e.pointerId); held = [e.clientX, e.clientY, performance.now()]; goal = null; spin = [0, 0]; });
     canvas.addEventListener('pointermove', (e) => { if (!held) return; const t = performance.now(), dt = Math.max(0.008, (t - held[2]) / 1000), a = ((e.clientX - held[0]) / H) * 1.5, b = (-(e.clientY - held[1]) / H) * 0.3; look[0] += a; look[2] += b; spin = [spin[0] * 0.6 + (a / dt) * 0.4, spin[1] * 0.6 + (b / dt) * 0.4]; held = [e.clientX, e.clientY, t]; m.wake(); });
     for (const t of ['pointerup', 'pointercancel']) canvas.addEventListener(t, () => { if (!held) return; if (performance.now() - held[2] > 60 || still.matches) spin = [0, 0]; held = null; m.wake(); });
-    look = [-0.6, 0, 0, 0.14]; goal = [0.55, 0, 0, PLACE[0].zoom]; if (still.matches) { look = goal; goal = null; } m.wake();
+    look = [0, 0, 0, PLACE[0].zoom * 0.72]; goal = [0.55, 0, 0, PLACE[0].zoom]; if (still.matches) { look = goal; goal = null; } m.wake();
   }
   ready(photos[0]).then(start).catch((e) => console.info('Shown as a still picture:', e.message));
 

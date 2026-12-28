@@ -39,7 +39,8 @@ body { background: var(--ti-bg); color: var(--ti-ink); font-family: var(--ti-fon
 .ti { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
 .ti-side { display: flex; flex-direction: column; justify-content: space-between; gap: 28px; padding: 48px 0 32px; min-width: 0; }
 .ti-side > :not(.ti-ruler) { margin-inline: max(40px, calc((100vi - 1560px) / 2)) 40px; }
-.ti-title { max-width: 11ch; font-size: clamp(2.75rem, 1.2rem + 5vw, 5.75rem); font-weight: 500; line-height: 0.98; letter-spacing: -0.04em; overflow-wrap: break-word; }
+.ti-hint { margin-bottom: -16px; font-weight: 500; }
+.ti-title { max-width: 12ch; font-size: clamp(2.75rem, 1.2rem + 5vw, 5.75rem); font-weight: 500; line-height: 0.98; letter-spacing: -0.04em; overflow-wrap: break-word; }
 .ti-title span { white-space: nowrap; }
 .ti-line { margin-top: 20px; font-size: 1.25rem; }
 .ti-days { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -79,8 +80,8 @@ body { background: var(--ti-bg); color: var(--ti-ink); font-family: var(--ti-fon
 
 @media (max-width: 899px) {
   .ti { grid-template-columns: minmax(0, 1fr); --ti-step: 18px; }
-  .ti-photo { order: -1; min-height: 220px; }
-  .ti-side { gap: 24px; padding: 28px 0 24px; }
+  .ti-photo { order: -1; min-height: 148px; }
+  .ti-side { gap: 20px; padding: 24px 0; }
   .ti-side > :not(.ti-ruler) { margin-inline: 20px; }
   .ti-title { font-size: clamp(2.5rem, 12.5vw, 4.5rem); }
   .ti-line { margin-top: 12px; font-size: 1.125rem; }
@@ -103,16 +104,17 @@ body { background: var(--ti-bg); color: var(--ti-ink); font-family: var(--ti-fon
         <p class="ti-line">Fern calls you, so there is nothing to wait on hold for.</p>
       </div>
       <fieldset class="ti-days" data-days aria-label="Day of the call"></fieldset>
-      <div class="ti-ruler" data-ruler>
+      <p class="ti-hint" id="ti-hint">Drag the ruler until the needle is on your time.</p>
+      <div class="ti-ruler" data-ruler data-from="8" data-to="18">
         <div class="ti-strip" data-strip aria-hidden="true"></div>
         <span class="ti-needle" aria-hidden="true"></span>
-        <input class="ti-range" type="range" min="0" max="40" value="10" aria-label="Time of the call" data-range>
+        <input class="ti-range" type="range" min="0" max="40" value="10" aria-label="Time of the call" aria-describedby="ti-hint" data-range>
       </div>
       <form class="ti-form" novalidate data-form>
         <label for="ti-phone">Your phone number</label>
         <input id="ti-phone" type="tel" autocomplete="tel" aria-describedby="ti-say" data-phone>
         <button class="ti-go" type="submit" data-primary>Ask Fern to call at <span data-time>10.30</span></button>
-        <p class="ti-say" id="ti-say" role="status" data-say>Drag the day until the needle sits on your time.</p>
+        <p class="ti-say" id="ti-say" role="status" data-say>One call, about your garden and nothing else.</p>
       </form>
     </div>
     <figure class="ti-photo">
@@ -127,8 +129,10 @@ body { background: var(--ti-bg); color: var(--ti-ink); font-family: var(--ti-fon
   const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
   root.dataset.js = '';
 
-  const START = 8; // The ruler begins at 8am and moves in quarter hours.
   const range = $('[data-range]'), ruler = $('[data-ruler]'), strip = $('[data-strip]'), phone = $('[data-phone]'), say = $('[data-say]');
+  // The ruler moves in quarter hours between the two hours written in the HTML.
+  const START = Number(ruler.dataset.from), LAST = (ruler.dataset.to - START) * 4;
+  range.max = LAST;
   const clock = (i) => {
     const m = START * 60 + i * 15, h = Math.floor(m / 60);
     return `${h > 12 ? h - 12 : h}.${String(m % 60).padStart(2, '0')}`;
@@ -145,15 +149,16 @@ body { background: var(--ti-bg); color: var(--ti-ink); font-family: var(--ti-fon
     const name = x.replace('on ', '');
     return `<label><input type="radio" name="ti-day" value="${x}"${i ? '' : ' checked'}>${name[0].toUpperCase() + name.slice(1)}</label>`;
   }).join('');
-  strip.innerHTML = Array.from({ length: 41 }, (_, i) => `<span class="ti-tick">${i % 4 ? '' : `<b>${clock(i).split('.')[0]}${i < 16 ? 'am' : 'pm'}</b>`}</span>`).join('');
+  strip.innerHTML = Array.from({ length: LAST + 1 }, (_, i) => `<span class="ti-tick">${i % 4 ? '' : `<b>${clock(i).split('.')[0]}${START + i / 4 < 12 ? 'am' : 'pm'}</b>`}</span>`).join('');
 
   const step = () => strip.firstChild.offsetWidth;
   const place = (x) => { strip.style.transform = `translateX(${x}px)`; };
+  const day = () => $('[name="ti-day"]:checked').value;
   function write() {
     const i = Number(range.value);
     range.setAttribute('aria-valuetext', `${clock(i)} ${part(i)}`);
     $$('[data-time]').forEach((t) => { t.textContent = clock(i); });
-    $('[data-day]').textContent = $('[name="ti-day"]:checked').value;
+    $$('[data-day]').forEach((t) => { t.textContent = day(); });
   }
   const settle = () => { write(); place(-range.value * step()); };
 
@@ -167,7 +172,7 @@ body { background: var(--ti-bg); color: var(--ti-ink); font-family: var(--ti-fon
   });
   ruler.addEventListener('pointermove', (e) => {
     if (!from) return;
-    const at = Math.max(0, Math.min(40, from.v - (e.clientX - from.x) / step()));
+    const at = Math.max(0, Math.min(LAST, from.v - (e.clientX - from.x) / step()));
     range.value = Math.round(at);
     write();
     place(-at * step());
@@ -185,7 +190,7 @@ body { background: var(--ti-bg); color: var(--ti-ink); font-family: var(--ti-fon
     phone.toggleAttribute('aria-invalid', !ok);
     if (!ok) phone.setAttribute('aria-invalid', 'true');
     say.toggleAttribute('data-bad', !ok);
-    say.textContent = ok ? `Fern will call ${$('[data-day]').textContent} at ${clock(range.value)}. Demo: nothing was sent.` : 'Add a phone number so Fern can reach you.';
+    say.textContent = ok ? `Fern will call ${day()} at ${clock(range.value)}. Demo: nothing was sent.` : 'Add a phone number so Fern can reach you.';
     if (!ok) phone.focus();
   });
   settle();

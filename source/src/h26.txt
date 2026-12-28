@@ -7,12 +7,12 @@
   crit: 'P5 H5 E5 S5 R4 V5 · weakest: R, the panes are narrow on a phone, so there are three instead of five',
   doc: {
     what: 'Build a hero for Half Light, a fictional maker of patterned window glass. One bright photo of tulips stands behind five tall panes, and each pane is a different glass. The visitor sees the product at work before reading about it.',
-    comp: 'Two parts. On the left, a flat blue panel holds the name, a tall headline, the sentence and the button. On the right, from top to bottom of the screen, five equal panes with thin gaps show the photo. A row of glass names sits under the text. On phones the glass is on top with three panes, and the words lie under it.',
+    comp: 'Two parts. On the left, a flat blue panel holds the name, a tall headline, the sentence and the button. On the right, from top to bottom of the screen, five equal panes with thin gaps show the photo. A row of glass names sits under the text. A long headline gets smaller before it can push the button or the glass names off the screen. On phones the glass is on top with three panes, and the words lie under it.',
     art: 'The photo brings the colour: pink, violet, yellow and leaf green on white. The panel is one deep, clean blue with white type. Gupter, a narrow serif, echoes the tall panes. Ysabeau for the rest.',
     inter: 'Each glass bends the photo in its own way: fine ribs, wide ribs, hammered dimples, small squares, and frost. Moving over a pane clears it, starting at the pointer and spreading up and down. Leaving lets the pattern grow back. Choosing a name gives all five panes the same glass.',
     acc: 'The photo has a real text description and stays in the page under the drawing. The glass names are radio buttons. The drawing stops when nothing changes. With reduced motion the panes clear at once. Without WebGL the plain photo is shown.',
-    content: 'Headline: "See a little less." Sentence: "Patterned glass for doors and windows that lets in light and keeps out looks." Button: "Order a sample". Glass: Mixed, Fine rib, Wide rib, Hammered, Squares, Frost. Say that it is a sample shop.',
-    accept: ['The five patterns are clearly different.', 'The colours of the tulips can be recognised through every glass.', 'A pane clears from the pointer outwards.', 'Nothing is drawn while nothing changes.', 'The headline, sentence and button are visible at 1280 by 800.'] } }
+    content: 'To use your own words, type plain text over the heading in the HTML: the script splits it into even lines and shrinks it only when it has to, and hand-made lines can be kept by wrapping each one in a span. The photo is an ordinary img: any bright picture works behind the glass; keep crossorigin="anonymous" when it comes from another domain. Sample headline: "See a little less." Sentence: "Patterned glass for doors and windows that lets in light and keeps out looks." Button: "Order a sample". Glass: Mixed, Fine rib, Wide rib, Hammered, Squares, Frost. Say that it is a sample shop.',
+    accept: ['With a headline of seven words, the button and the glass names are still on the screen.', 'The five patterns are clearly different.', 'The colours of the tulips can be recognised through every glass.', 'A pane clears from the pointer outwards.', 'Nothing is drawn while nothing changes.', 'The headline, sentence and button are visible at 1280 by 800.'] } }
 === css
 :root {
   --cg-panel: oklch(35% 0.145 264);
@@ -28,7 +28,6 @@
 .cg-side { container-type: inline-size; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; min-width: 0; padding: 20px 40px 28px max(32px, calc((100vi - 1760px) / 2)); }
 .cg-brand { padding-block: 8px; font: 700 1.625rem/1.2 var(--cg-serif); }
 .cg-word { margin-bottom: 24px; font: 500 min(29cqi, 23svh)/0.84 var(--cg-serif); letter-spacing: -0.045em; }
-.cg-word span { display: block; white-space: nowrap; }
 .cg-say { max-width: 22em; margin-bottom: 24px; font-size: 1.375rem; font-weight: 500; line-height: 1.25; }
 .cg button { min-height: 56px; padding: 0 28px; border: 2px solid var(--cg-white); background: var(--cg-white); color: var(--cg-panel); font: 700 1.1875rem/1 var(--cg-font); cursor: pointer; }
 .cg button:hover { background: transparent; color: var(--cg-white); }
@@ -57,7 +56,6 @@
   .cg-view { grid-row: 1; }
   .cg-side { padding: 12px 20px 20px; gap: 16px; }
   .cg-word { font-size: min(21cqi, 13svh); margin-block: 0 12px; }
-  .cg-word br { display: none; }
   .cg-say { margin-bottom: 16px; font-size: 1.25rem; }
   .cg button { width: 100%; }
   .cg-kinds { gap: 0 16px; }
@@ -67,7 +65,7 @@
   <div class="cg-side">
     <p class="cg-brand">Half Light</p>
     <div>
-      <h1 class="cg-word" id="cg-word"><span>See a</span><span>little less.</span></h1>
+      <h1 class="cg-word" id="cg-word"><span>See a</span> <span>little less.</span></h1>
       <p class="cg-say">Patterned glass for doors and windows that lets in light and keeps out looks.</p>
       <button type="button" data-primary>Order a sample</button>
     </div>
@@ -95,6 +93,16 @@
 const view = $('.cg-view'), canvas = $('canvas'), img = $('.cg-view img'), note = $('.cg-note');
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 $('[data-primary]').addEventListener('click', () => { note.textContent = 'This is a demo, so no glass is on its way.'; });
+
+{{kit:headline}}
+
+// The headline may only use the height that the button and the glass choices leave free
+const side = $('.cg-side'), word = $('.cg-word'), narrow = matchMedia('(max-width: 767px), (max-width: 1023px) and (orientation: portrait)');
+const fit = () => fitHeadline(word, { lines: narrow.matches ? 5 : 4, room: () => {
+  const mid = word.parentElement, css = getComputedStyle(side), rest = side.firstElementChild.offsetHeight + side.lastElementChild.offsetHeight + mid.offsetHeight - word.offsetHeight;
+  return { width: mid.clientWidth, height: narrow.matches ? innerHeight * 0.34 : root.clientHeight - parseFloat(css.paddingTop) - parseFloat(css.paddingBottom) - parseFloat(css.rowGap) * 2 - rest - 8 };
+} });
+document.fonts.load('500 100px Gupter', word.textContent).catch(() => {}).then(() => document.fonts.ready).then(() => { fit(); let wide = 0, high = 0; new ResizeObserver(() => { if (innerWidth === wide && innerHeight === high) return; wide = innerWidth; high = innerHeight; fit(); }).observe(root); });
 
 const GLASS = `#version 300 es
 precision highp float;

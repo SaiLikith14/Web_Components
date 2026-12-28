@@ -9,10 +9,10 @@
   doc: {
     what: 'Build a call to action for Tallyho, a fictional firm of accountants for very small businesses. Instead of claiming that everyone needs them, the section asks three plain questions and gives a verdict. If the answer is no, it says so and offers a free checklist.',
     comp: 'Two halves that meet in the middle of the page with no gap. The left half is dark and holds the headline and the three questions, each on its own row with Yes and No at the right end. The right half is light and holds the verdict in type as large as the headline, one sentence of reasoning, and the button at the bottom. On phones the verdict follows the questions.',
-    art: 'Deep teal and pale apricot, each used as the ink on the other. Vollkorn at 700 for the headline and the verdict, 500 for the questions. Rules between the questions are thin and full width. Yes and No are underlined words, not coloured buttons, and the chosen one is a solid block. No ticks, no scores, no progress bar.',
+    art: 'Deep teal and pale apricot, each used as the ink on the other. Vollkorn at 700 for the headline and the verdict, 500 for the questions. Rules between the questions are thin and full width. Yes and No are large outlined blocks at the end of each question, and the chosen one is solid. No ticks, no scores, no progress bar.',
     inter: 'Each question takes Yes or No. While any is unanswered, the verdict counts them down: "Two to go." With three answers, no yes gives "No. Keep your money.", one gives "Maybe. Let us talk once.", and two or three give "Yes. You do." The sentence underneath names the answers that decided it. The button changes with the verdict. Any answer can be changed at any time.',
     acc: 'Each question is a fieldset with its text as the legend, and the answers are radio buttons, so arrow keys work. The verdict is a polite live region and reads as one sentence. Focus rings are visible on both halves. The text is above 7:1 in both directions. Nothing animates. With scripting off, the questions remain and the button says "Talk to Tallyho".',
-    content: 'Headline: "Do you need an accountant?" Questions: "Do you pay anyone besides yourself?", "Do you sell to other countries?", "Did your last tax return ruin a weekend?" Buttons: "Get the free checklist", "Book one free call", "Start with Tallyho".',
+    content: 'Headline: "Do you need an accountant?" Questions: "Do you pay anyone besides yourself?", "Do you sell to other countries?", "Did your last tax return ruin a weekend?" Buttons: "Get the free checklist", "Book one free call", "Start with Tallyho". Everything is in the HTML: type over the headline and the questions (a longer headline takes up to three lines and shrinks to fit), put the reason a "yes" adds in `data-why`, and write each verdict in its `<template>`. `data-yes` says from how many yes answers a verdict counts, and `{why}` stands for the reasons. Two to four questions fit. It suits a lawyer, a clinic, a repair shop or an insurer.',
     accept: ['All eight sets of answers give the right verdict.', 'The reasoning names exactly the questions answered yes.', 'The button matches the verdict.', 'Changing an answer updates everything at once.', 'The headline and the button are visible at 1280 by 800.'] } }
 === css
 :root {
@@ -26,15 +26,14 @@
 }
 
 .tq { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); font-size: 1.125rem; }
-.tq-ask { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; padding: 44px 48px 24px max(44px, calc((100vi - 1560px) / 2)); }
+.tq-ask { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding: 44px 48px 28px max(44px, calc((100vi - 1560px) / 2)); }
 .tq-title, .tq-verdict { font-size: clamp(3rem, 0.5rem + 5.9vw, 7rem); font-weight: 700; line-height: 0.96; letter-spacing: -0.04em; overflow-wrap: break-word; }
-.tq-title { max-width: 9ch; }
-.tq-row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 24px; padding: 12px 0; border-top: 2px solid var(--tq-line); }
-.tq-row legend { float: left; padding: 8px 0; font-size: clamp(1.25rem, 1rem + 0.7vw, 1.625rem); font-weight: 500; line-height: 1.2; text-wrap: balance; }
-.tq-pick { display: flex; gap: 4px; }
-.tq-pick label { position: relative; display: grid; place-items: center; min-width: 68px; min-height: 52px; font-size: 1.375rem; font-weight: 500; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; cursor: pointer; }
+.tq-row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 24px; padding: 20px 0; border-top: 2px solid var(--tq-line); }
+.tq-row legend { float: left; padding: 8px 0; font-size: clamp(1.25rem, 1rem + 0.9vw, 1.875rem); font-weight: 500; line-height: 1.2; text-wrap: balance; }
+.tq-pick { display: flex; gap: 8px; }
+.tq-pick label { position: relative; display: grid; place-items: center; min-width: 96px; min-height: 72px; border: 2px solid var(--tq-ink); font-size: 1.625rem; font-weight: 700; cursor: pointer; }
 .tq-pick label:hover { background: var(--tq-over); }
-.tq-pick label:has(:checked) { background: var(--tq-ink); color: var(--tq-bg); text-decoration: none; }
+.tq-pick label:has(:checked) { background: var(--tq-ink); color: var(--tq-bg); }
 .tq-pick label:has(:focus-visible) { outline: 3px solid var(--tq-focus); outline-offset: 3px; }
 .tq-pick input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 
@@ -53,9 +52,10 @@
   .tq-why { margin-top: 16px; font-size: 1.25rem; }
 }
 @media (max-width: 479px) {
-  .tq-row { gap: 8px; }
+  .tq-row { gap: 12px; padding: 16px 0; }
   .tq-row legend { font-size: 1.1875rem; }
-  .tq-pick label { min-width: 52px; font-size: 1.25rem; }
+  .tq-pick { gap: 4px; }
+  .tq-pick label { min-width: 60px; min-height: 60px; font-size: 1.375rem; }
   .tq-go { min-height: 64px; font-size: 1.25rem; }
 }
 === html
@@ -87,35 +87,33 @@
       <p class="tq-done" role="status" data-done>A fictional firm, for this demo.</p>
     </div>
   </div>
+  <!-- The verdicts. data-yes: from how many "yes" answers it counts. In each: verdict, reason, button. -->
+  <template data-yes="0"><p>No. Keep your money.</p><p>A small, simple business can do its own books. Our checklist shows what to save and when to send it.</p><p>Get the free checklist</p></template>
+  <template data-yes="1"><p>Maybe. Let us talk once.</p><p>Because {why}, one call could save you a mistake. After that you may be fine alone.</p><p>Book one free call</p></template>
+  <template data-yes="2"><p>Yes. You do.</p><p>Because {why}. That is exactly the work we take off people.</p><p>Start with Tallyho</p></template>
 </section>
 === js
-const go = $('[data-primary]'), done = $('[data-done]'), rows = $$('.tq-row');
+{{kit:headline}}
+// Your headline takes three lines at most, so the questions stay on the first screen.
+const title = $('.tq-title');
+const fit = () => { const css = getComputedStyle(title.parentElement); fitHeadline(title, { lines: 3, room: () => ({ width: title.parentElement.clientWidth - parseFloat(css.paddingLeft) - parseFloat(css.paddingRight), height: 1e4 }) }); };
+fit();
+if (document.fonts) document.fonts.ready.then(fit);
+addEventListener('resize', fit);
+
+const go = $('[data-primary]'), done = $('[data-done]'), rows = $$('.tq-row'), sample = done.textContent;
+const parts = [$('[data-verdict]'), $('[data-reason]'), go], first = parts.map((p) => p.textContent);
+const COUNT = ['', 'One', 'Two', 'Three', 'Four', 'Five'];
 const list = (a) => (a.length > 1 ? `${a.slice(0, -1).join(', ')} and ${a.at(-1)}` : a[0]);
 
 function judge() {
   const picked = rows.map((r) => r.querySelector(':checked')?.value), left = picked.filter((x) => !x).length;
   const why = rows.filter((_, i) => picked[i] === 'yes').map((r) => r.dataset.why);
-  let verdict, reason, button = 'Talk to Tallyho';
-  if (left) {
-    verdict = ['', 'One to go.', 'Two to go.', 'We can tell you.'][left];
-    reason = 'Answer three questions and we will tell you honestly, even if the answer is no.';
-  } else if (!why.length) {
-    verdict = 'No. Keep your money.';
-    reason = 'A small, simple business can do its own books. Our checklist shows what to save and when to send it.';
-    button = 'Get the free checklist';
-  } else if (why.length === 1) {
-    verdict = 'Maybe. Let us talk once.';
-    reason = `Because ${why[0]}, one call could save you a mistake. After that you may be fine alone.`;
-    button = 'Book one free call';
-  } else {
-    verdict = 'Yes. You do.';
-    reason = `Because ${list(why)}. That is exactly the work we take off people.`;
-    button = 'Start with Tallyho';
-  }
-  $('[data-verdict]').textContent = verdict;
-  $('[data-reason]').textContent = reason;
-  go.textContent = button;
-  done.textContent = 'A fictional firm, for this demo.';
+  let text = [...first];
+  if (left && left < rows.length) text[0] = `${COUNT[left] || left} to go.`;
+  if (!left) text = [...$$('template').findLast((t) => Number(t.dataset.yes) <= why.length).content.children].map((p) => p.textContent.replace('{why}', () => list(why)));
+  parts.forEach((p, i) => { p.textContent = text[i]; });
+  done.textContent = sample;
 }
 $('[data-questions]').addEventListener('change', judge);
 go.addEventListener('click', () => { done.textContent = 'Thank you. This is a demo, so nothing was sent.'; });

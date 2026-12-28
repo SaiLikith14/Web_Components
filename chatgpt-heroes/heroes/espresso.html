@@ -6,22 +6,50 @@
   src: url('../assets/dm.woff2');
   font-weight: 100 1000;
 }
+:root {
+  /* Typefaces */
+  --font-text: DM, Arial, sans-serif;
+  --font-display: Georgia, serif;
+  /* Page colours. A number is the lightness, a number after "a" is how solid it is. */
+  --page: #8f0006;
+  --ink: #fff0d8;
+  --red-44: #9c0709;
+  --focus: #1b8db6;
+  --red-51: #c30207;
+  --red-35: #730003;
+  --white-a40: #fff6;
+  --white-a13: #fff2;
+  --black: #000;
+  --white: #fff;
+  --coal-17-a37: #2008005e;
+  --brown-22: #350b00;
+  --cream-91: #ffdd7a;
+  --cream-96: #fff1d2;
+  --brown-30: #442411;
+  --brown-20-a26: #31000043;
+  --brown-30-a31: #44241150;
+  --red-43: #97050c;
+  --cream-98: #fff6df;
+  --cream-97: #fff3d8;
+  --brown-34: #602104;
+  --brown-15-a61: #2000009c;
+  /* Colours of the drawing */
+  --cream-96-a67: #ffefceaa;
+}
 * {
   box-sizing: border-box;
 }
 body {
   margin: 0;
-  background: #8f0006;
-  color: #fff0d8;
+  background: var(--page);
+  color: var(--ink);
   font:
-    500 16px DM,
-    Arial,
-    sans-serif;
+    500 16px var(--font-text);
 }
 button,
 input {
   color: inherit;
-  accent-color: #9c0709;
+  accent-color: var(--red-44);
   font: inherit;
 }
 button {
@@ -30,9 +58,10 @@ button {
   cursor: pointer;
   padding: 0;
 }
+a:focus-visible,
 button:focus-visible,
 input:focus-visible {
-  outline: 3px solid #1b8db6;
+  outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
 main {
@@ -43,7 +72,7 @@ main {
   isolation: isolate;
   position: relative;
   overflow: hidden;
-  background: radial-gradient(ellipse at 49% 42%, #c30207, #730003);
+  background: radial-gradient(ellipse at 49% 42%, var(--red-51), var(--red-35));
 }
 header,
 footer {
@@ -64,22 +93,45 @@ footer {
   font-size: 14px;
 }
 .brand {
-  font: bold italic clamp(22px, 2.45vw, 44px)/1 Georgia;
+  font: bold italic clamp(22px, 2.45vw, 44px)/1 var(--font-display);
   letter-spacing: -0.07em;
 }
 header button {
-  border: 1px solid #fff6;
+  min-height: 44px;
+  border: 1px solid var(--white-a40);
   border-radius: 40px;
   padding: 10px 18px;
   font-size: 14px;
 }
 header button:hover {
-  background: #fff2;
+  background: var(--white-a13);
 }
 .intro {
   margin-left: 13%;
   z-index: 1;
   pointer-events: none;
+}
+.shop {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  min-height: 50px;
+  margin-top: 24px;
+  padding: 0 24px;
+  border-radius: 5px;
+  background: var(--cream-96);
+  color: var(--red-43);
+  font-weight: 720;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.16s ease-out;
+}
+.shop:hover {
+  background: var(--white);
+}
+.shop:active,
+#brew:active {
+  transform: scale(0.97);
 }
 .intro p {
   font-size: clamp(15px, 1.24vw, 23px);
@@ -92,13 +144,15 @@ header button:hover {
 h1 {
   margin: 0;
   font:
-    1000 min(8.65vw, 17vh)/0.85 DM,
-    Arial,
-    sans-serif;
+    1000 min(7.5vw, 16vh)/0.85 var(--font-text);
   letter-spacing: -0.084em;
   transform: scaleX(0.77);
   transform-origin: left center;
-  width: max-content;
+  width: calc(19vw / 0.77);
+}
+h1:not(:has(br)) {
+  line-height: 0.95;
+  letter-spacing: -0.06em;
 }
 .basket {
   position: relative;
@@ -113,7 +167,7 @@ h1 {
 .basket img {
   width: 100%;
   display: block;
-  mask-image: linear-gradient(90deg, transparent, #000 21%, #000 78%, transparent);
+  mask-image: linear-gradient(90deg, transparent, var(--black) 21%, var(--black) 78%, transparent);
 }
 .clock {
   position: absolute;
@@ -127,8 +181,8 @@ h1 {
   justify-content: center;
   flex-direction: column;
   border-radius: 50%;
-  background: #2008005e;
-  text-shadow: 1px 2px 12px #350b00;
+  background: var(--coal-17-a37);
+  text-shadow: 1px 2px 12px var(--brown-22);
 }
 .clock svg {
   position: absolute;
@@ -138,7 +192,7 @@ h1 {
   transform: rotate(-90deg);
 }
 #needle {
-  stroke: #ffdd7a;
+  stroke: var(--cream-91);
   stroke-dasharray: 0 100;
 }
 #seconds {
@@ -153,19 +207,19 @@ h1 {
 }
 .panel {
   position: relative;
-  background: #fff1d2;
-  color: #442411;
+  background: var(--cream-96);
+  color: var(--brown-30);
   border-radius: 6px;
   padding: clamp(20px, 2.2vw, 42px);
   margin: 0 13% 0 0;
-  box-shadow: 0 14px 34px #31000043;
+  box-shadow: 0 14px 34px var(--brown-20-a26);
   transform: rotate(1.5deg);
 }
 .panel h2 {
-  font: 700 italic clamp(28px, 2.7vw, 45px) Georgia;
+  font: 700 italic clamp(28px, 2.7vw, 45px) var(--font-display);
   letter-spacing: -0.065em;
   margin: 0 0 2vh;
-  color: #8f0006;
+  color: var(--page);
 }
 .row,
 .meter,
@@ -178,7 +232,7 @@ h1 {
 .row,
 .meter {
   padding: 12px 0;
-  border-top: 1px dashed #44241150;
+  border-top: 1px dashed var(--brown-30-a31);
 }
 .row input {
   width: 100%;
@@ -200,15 +254,18 @@ strong {
   line-height: 1.35;
 }
 #brew {
-  padding: 15px 9px;
-  background: #97050c;
-  color: #fff6df;
+  padding: 13px 9px;
+  min-height: 48px;
+  border: 2px solid var(--red-43);
+  color: var(--red-43);
+  transition: transform 0.16s ease-out;
   font-weight: 720;
   width: 100%;
   border-radius: 5px;
 }
 #brew:hover {
-  background: #6a0108;
+  color: var(--cream-98);
+  background: var(--red-43);
 }
 .settings {
   margin-top: 14px;
@@ -216,22 +273,27 @@ strong {
   flex-wrap: wrap;
 }
 .settings label {
+  min-height: 44px;
+  margin-block: -12px;
   display: flex;
   align-items: center;
   gap: 5px;
 }
 .settings button {
+  min-height: 44px;
+  margin-block: -12px;
+  padding: 0 6px;
   text-decoration: underline;
   text-underline-offset: 4px;
 }
 .ticks {
   height: 14px;
   width: 11%;
-  background: repeating-linear-gradient(90deg, #fff0d8 0 2px, transparent 2px 6px);
+  background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 6px);
 }
 dialog {
-  background: #fff3d8;
-  color: #602104;
+  background: var(--cream-97);
+  color: var(--brown-34);
   width: min(430px, 93vw);
   border: none;
   border-radius: 8px;
@@ -244,7 +306,7 @@ dialog h2 {
   margin-top: 0;
 }
 dialog::backdrop {
-  background: #2000009c;
+  background: var(--brown-15-a61);
 }
 dialog button {
   padding: 9px 16px;
@@ -277,7 +339,7 @@ dialog button {
     display: flex;
     flex-direction: column;
     min-height: 100svh;
-    padding: 72px 5% 18px;
+    padding: 66px 5% 14px;
   }
   header {
     top: 20px;
@@ -285,7 +347,7 @@ dialog button {
     right: 5%;
   }
   .intro {
-    margin: 18px auto 0;
+    margin: 12px auto 0;
     text-align: center;
     width: 100%;
   }
@@ -298,14 +360,18 @@ dialog button {
   h1 br {
     display: none;
   }
+  .shop {
+    min-height: 46px;
+    margin-top: 14px;
+  }
   .intro p {
     font-size: 14px;
-    margin: 14px auto 0;
+    margin: 10px auto 0;
     max-width: 29em;
   }
   .basket {
     width: min(108%, 500px);
-    aspect-ratio: 1.45;
+    aspect-ratio: 1.62;
     margin: 0 auto;
     transform: none;
   }
@@ -314,7 +380,7 @@ dialog button {
     top: 50%;
     transform: translateY(-42%);
     width: 100%;
-    mask-image: linear-gradient(transparent 14%, #000 24%, #000 60%, transparent 74%);
+    mask-image: linear-gradient(transparent 14%, var(--black) 24%, var(--black) 60%, transparent 74%);
   }
   #seconds {
     font-size: clamp(47px, 13vw, 72px);
@@ -356,23 +422,39 @@ dialog button {
     gap: 7px;
   }
 }
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
 </style></head><body><main>
-<header><div class="brand">Caffè Tempo</div><button id="guide">Brew guide +</button></header>
-<div class="intro"><h1>Double <br>shot.</h1><p>One house roast. A few seconds between bright, sweet and bold.</p></div>
+<header><div class="brand">Caffè Tempo</div><button id="guide">Brew guide</button></header>
+<div class="intro"><h1>Double <br>shot.</h1><p>One house roast. A few seconds between bright, sweet and bold.</p>
+<!-- Main link: put the address of the coffee in your shop in href -->
+<a class="shop" data-primary href="#shop">Shop this roast</a></div>
 <div class="basket"><div class="inner"><img src="../assets/espresso.webp" alt="Freshly ground coffee in a steel portafilter"><div class="clock">
 <svg viewBox="0 0 100 100" fill="none" aria-hidden="true">
-<circle cx="50" cy="50" r="47" stroke="#ffefceaa" stroke-width="2.5" pathLength="100" stroke-dasharray=".2 1.8"/>
+<circle cx="50" cy="50" r="47" stroke="var(--cream-96-a67)" stroke-width="2.5" pathLength="100" stroke-dasharray=".2 1.8"/>
 <circle id="needle" cx="50" cy="50" r="47" stroke-width="3" pathLength="100"/>
 </svg>
 <output id="seconds" aria-label="Elapsed seconds" aria-live="off">00.0</output><small>seconds</small></div></div></div>
 <section class="panel"><h2>House recipe</h2>
-<div class="row"><label for="dose">Dose</label><input id="dose" type="range" min="14" max="22" value="18"><strong id="grams"></strong></div>
-<div class="meter"><span>Target yield</span><strong id="yield"></strong></div>
-<div class="meter"><span>Target time</span><strong>25–30 sec</strong></div>
-<p id="taste" role="status">Try a quick practice shot. Stop when the timer reaches the target.</p>
+<div class="row"><label for="dose">Dose</label><input id="dose" type="range" min="14" max="22" value="18"><strong id="grams">18 g</strong></div>
+<div class="meter"><span>Target yield</span><strong id="yield">36 g</strong></div>
+<div class="meter"><span>Target time</span><!-- The timer judges a shot by these two numbers --><strong id="target">25–30 sec</strong></div>
+<p id="taste" role="status"
+data-real="Start with the pump. Stop at your target yield."
+data-running="Practice running at 5× speed."
+data-running-real="Timer running at normal speed."
+data-quick="Quick pull. If it tastes sour, try a finer grind."
+data-good="On target. Look for cocoa sweetness and a round finish."
+data-long="Long pull. If it tastes bitter, try a coarser grind.">Try a quick practice shot at 5× speed. Stop at the target time.</p>
 <button id="brew">Start practice</button>
 <div class="settings"><label><input type="checkbox" id="real">Real-time timer</label><button id="reset">Reset</button></div></section>
-<footer><div class="ticks"></div><span>Espresso blend № 03</span></footer>
+<footer><div class="ticks"></div><span>Espresso blend No. 03</span></footer>
 </main>
 <dialog><form method="dialog"><h2>Pull a double</h2><p>Choose your coffee dose. Our starting recipe uses twice that weight of espresso in the cup.</p><p>Practice runs five times faster than real time. For a real shot, switch on the real-time timer, start it with your machine and stop it at your target yield.</p><p>Use taste as your guide. Timing alone can’t measure extraction.</p><button>Got it</button></form></dialog>
 <script>
@@ -380,6 +462,9 @@ const $ = (s) => document.querySelector(s),
   real = $('#real'),
   dose = $('#dose'),
   brew = $('#brew')
+const say = $('#taste').dataset,
+  practice = $('#taste').textContent,
+  [low, high] = $('#target').textContent.match(/\d+/g).map(Number)
 let started = null,
   frame
 function recipe() {
@@ -395,9 +480,7 @@ function ready() {
   started = null
   real.disabled = dose.disabled = false
   brew.textContent = real.checked ? 'Start timer' : 'Start practice'
-  $('#taste').textContent = real.checked
-    ? 'Start with the pump. Stop at your target yield.'
-    : 'Try a quick practice shot at 5× speed. Stop at the target time.'
+  $('#taste').textContent = real.checked ? say.real : practice
   show(0)
 }
 function elapsed() {
@@ -410,12 +493,7 @@ function finish() {
   show(t)
   real.disabled = dose.disabled = false
   brew.textContent = 'Try again'
-  $('#taste').textContent =
-    t < 25
-      ? 'Quick pull. If it tastes sour, try a finer grind.'
-      : t <= 30
-        ? 'On target. Look for cocoa sweetness and a round finish.'
-        : 'Long pull. If it tastes bitter, try a coarser grind.'
+  $('#taste').textContent = t < low ? say.quick : t <= high ? say.good : say.long
 }
 function tick() {
   const t = elapsed()
@@ -434,9 +512,7 @@ brew.onclick = () => {
   started = performance.now()
   dose.disabled = real.disabled = true
   brew.textContent = 'Stop shot'
-  $('#taste').textContent = real.checked
-    ? 'Timer running at normal speed.'
-    : 'Practice running at 5× speed.'
+  $('#taste').textContent = real.checked ? say.runningReal : say.running
   tick()
 }
 $('#reset').onclick = ready
@@ -448,4 +524,23 @@ dose.oninput = () => {
 $('#guide').onclick = () => $('dialog').showModal()
 recipe()
 ready()
+// Type any words over the headline: they wrap, and get smaller only when they need more room.
+// lines is how many lines of the full size it may take up
+function fitHeadline(h, lines, width = () => h.parentElement.clientWidth) {
+  const words = document.createRange()
+  const fit = () => {
+    h.style.fontSize = ''
+    const style = getComputedStyle(h),
+      tall = parseFloat(style.lineHeight) * lines + 2
+    for (let size = parseFloat(style.fontSize); size > 26; h.style.fontSize = (size *= 0.96) + 'px') {
+      words.selectNodeContents(h)
+      if (words.getBoundingClientRect().width <= width() + 2 && h.offsetHeight <= tall) break
+    }
+  }
+  document.fonts.ready.then(fit)
+  addEventListener('resize', fit)
+  fit()
+  return fit
+}
+fitHeadline($('h1'), innerWidth > 900 ? 2.6 : 1.7, () => innerWidth * (innerWidth > 900 ? 0.195 : 0.9))
 </script></body></html>

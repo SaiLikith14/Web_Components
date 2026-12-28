@@ -7,12 +7,12 @@
   crit: 'P5 H5 E5 S5 R5 V5 · weakest: H, a busy wall fights with type, so the headline stands on plain tiles',
   doc: {
     what: 'Build a hero for Azenha Tileworks, a fictional tile factory. The whole screen is a wall of square glazed tiles. Every tile carries the same drawing, and each can be turned by a quarter, so the wall makes endless patterns. A field of plain tiles in the middle left carries the words.',
-    comp: 'A strict grid of square tiles from edge to edge. A block of plain cream tiles, exactly on the grid, holds the headline, the sentence and the button. Pattern choices stand in the last row of that block. On phones the block takes the lower part of the screen and the wall the upper.',
+    comp: 'A strict grid of square tiles from edge to edge. A block of plain cream tiles, exactly on the grid, holds the headline, the sentence and the button. The headline gets smaller when it needs four lines, so nothing leaves the block. Pattern choices stand in the last row of that block. On phones the block takes the lower part of the screen and the wall the upper.',
     art: 'Glaze colours of an old kitchen: bottle green, terracotta, ochre and cream, with pale grout. Each tile has a soft bevel and a small shine, and the glaze differs a little from tile to tile. Rakkas for the headline, Tajawal for the rest.',
     inter: 'A tile turns by a quarter when the pointer passes over it, lifting off the wall for a moment. A press sends a round wave through the wall, turning each tile as it passes. Three patterns can be chosen, and the wall changes tile by tile. "Shuffle" gives each tile a random turn.',
     acc: 'The headline is a real h1 on a solid block. The patterns are radio buttons and "Shuffle" is a button. The wall is drawn only while something turns. With reduced motion tiles change at once. Without scripting the plain block stands on green.',
-    content: 'Headline: "Turn one, change all of it." Sentence: "Tiles pressed, glazed and fired by hand, twenty to a box." Button: "Order a box, $60". Patterns: Vine, Fan, Kite. Say that price and shop are samples.',
-    accept: ['Choosing a pattern lays the tiles in order, so the drawings join up.', 'The text block lies exactly on the grid.', 'The wave starts at the pressed tile and is round.', 'Nothing is drawn while nothing turns.', 'The headline, sentence and button are visible at 1280 by 800.'] } }
+    content: 'To use your own words, type plain text over the heading in the HTML: the script splits it into even lines and shrinks it only when it has to, and hand-made lines can be kept by wrapping each one in a span. For your own pattern, take the <img class="qt-own"> line out of its comment and put in a square picture of one tile, cloth or print: every tile on the wall then shows it, and the pattern choice goes away. Sample headline: "Turn one, change all of it." Sentence: "Tiles pressed, glazed and fired by hand, twenty to a box." Button: "Order a box, $60". Patterns: Vine, Fan, Kite. Say that price and shop are samples.',
+    accept: ['With a headline of seven words, everything still fits inside the block.', 'Choosing a pattern lays the tiles in order, so the drawings join up.', 'The text block lies exactly on the grid.', 'The wave starts at the pressed tile and is round.', 'Nothing is drawn while nothing turns.', 'The headline, sentence and button are visible at 1280 by 800.'] } }
 === css
 :root {
   --qt-green: oklch(38% 0.075 160);
@@ -32,7 +32,6 @@
 .qt-block :is(a, button, label, input) { pointer-events: auto; }
 .qt-brand { font: 400 1.625rem/1.2 var(--qt-old); }
 .qt-word { margin-block: auto 16px; color: var(--qt-clay); font: 400 min(18.6cqi, 15.4svh)/0.94 var(--qt-old); letter-spacing: -0.01em; }
-.qt-word span { display: block; white-space: nowrap; }
 .qt-say { max-width: 22em; margin-bottom: 16px; font-size: 1.375rem; font-weight: 500; line-height: 1.25; }
 .qt-acts { display: flex; align-items: center; gap: 24px; margin-bottom: auto; }
 .qt button { min-height: 44px; padding: 4px 0 0; border: 0; background: none; color: inherit; font: 700 1.125rem/1 var(--qt-font); text-decoration: underline; text-underline-offset: 5px; cursor: pointer; }
@@ -48,7 +47,7 @@
 .qt label:hover span { border-color: var(--qt-ochre); }
 .qt label input:checked + span { border-color: var(--qt-clay); }
 .qt label input:focus-visible + span { outline: 3px solid var(--qt-focus); outline-offset: 3px; }
-.qt:not([data-js]) :is(fieldset, [data-shuffle]) { display: none; }
+.qt:not([data-js]) :is(fieldset, [data-shuffle]), .qt[data-own] fieldset, .qt-own { display: none; }
 .qt-note { font-size: 1rem; }
 
 @media (max-width: 767px), (max-width: 1023px) and (orientation: portrait) {
@@ -62,9 +61,12 @@
 === html
 <section class="qt" aria-labelledby="qt-word">
   <canvas aria-hidden="true"></canvas>
+  <!-- Your own tile: take the next line out of this comment and put in a square picture of one tile, cloth or print. It covers the whole wall, and the pattern choice goes away.
+  <img class="qt-own" src="your-tile.jpg" alt="">
+  -->
   <div class="qt-block">
     <p class="qt-brand">Azenha Tileworks</p>
-    <h1 class="qt-word" id="qt-word" aria-label="Turn one, change all of it."><span>Turn one,</span><span>change</span><span>all of it.</span></h1>
+    <h1 class="qt-word" id="qt-word"><span>Turn one,</span> <span>change</span> <span>all of it.</span></h1>
     <p class="qt-say">Tiles pressed, glazed and fired by hand, twenty to a box.</p>
     <div class="qt-acts"><button class="qt-go" type="button" data-primary>Order a box, $60</button><button type="button" data-shuffle>Shuffle the wall</button></div>
     <fieldset><legend>Pattern</legend>
@@ -79,6 +81,12 @@
 const canvas = $('canvas'), block = $('.qt-block'), ctx = canvas.getContext('2d'), note = $('.qt-note'), still = matchMedia('(prefers-reduced-motion: reduce)');
 const tone = Object.fromEntries(['green', 'clay', 'ochre', 'cream', 'grout', 'shade'].map((t) => [t, getComputedStyle(root).getPropertyValue(`--qt-${t}`).trim()]));
 $('[data-primary]').addEventListener('click', () => { note.textContent = 'Boxed up. This is a demo, so nothing is sent.'; });
+
+{{kit:headline}}
+
+const word = $('.qt-word'), own = $('.qt-own'), narrow = matchMedia('(max-width: 767px), (max-width: 1023px) and (orientation: portrait)');
+// The headline takes the height that the other words in the block leave free
+const fit = () => fitHeadline(word, { lines: narrow.matches ? 5 : 4, room: () => { const css = getComputedStyle(block), others = [...block.children].reduce((h, c) => h + (c === word ? 0 : c.offsetHeight), 0); return { width: block.clientWidth - parseFloat(css.paddingLeft) * 2, height: narrow.matches ? innerHeight * 0.36 : block.clientHeight - others - 92 }; } });
 
 // Three drawings, and the turns that make four tiles join into one figure
 const DRAW = [
@@ -102,12 +110,12 @@ const ORDER = [[0, 1, 1, 0], [3, 0, 2, 1], [2, 3, 1, 0]], neat = (t, kind) => OR
 let W = 0, H = 0, k = 1, S = 80, cols = 0, rows = 0, ox = 0, oy = 0, tiles = [], art = [], raf = 0, last = 0, under = -1, area = [0, 0, 0, 0], big = null;
 
 function size() {
-  W = root.clientWidth; const slim = matchMedia('(max-width: 767px), (max-width: 1023px) and (orientation: portrait)').matches; k = Math.min(devicePixelRatio || 1, 2);
+  W = root.clientWidth; const slim = narrow.matches; k = Math.min(devicePixelRatio || 1, 2);
   cols = slim ? Math.round(W / 66) : Math.max(12, Math.round(W / 92)); S = W / cols; const b = root.style;
-  if (slim) { const up = Math.ceil((innerHeight * 0.36) / S); b.setProperty('--mt', `${up * S}px`); H = root.clientHeight; oy = 0; area = [0, up, cols, 999]; }
-  else { H = root.clientHeight; const all = Math.ceil(H / S), wide = Math.min(cols - 4, Math.max(6, Math.round(Math.min(700, W * 0.52) / S))), high = Math.max(5, Math.min(Math.floor((H - 60) / S), Math.round(620 / S))), top = Math.max(0, Math.floor((all - high) / 2)); oy = Math.round((H - all * S) / 2); b.setProperty('--x', `${S}px`); b.setProperty('--y', `${oy + top * S}px`); b.setProperty('--bw', `${wide * S}px`); b.setProperty('--bh', `${high * S}px`); area = [1, top, 1 + wide, top + high]; }
+  if (slim) { const up = Math.ceil((innerHeight * 0.36) / S); b.setProperty('--mt', `${up * S}px`); fit(); H = root.clientHeight; oy = 0; area = [0, up, cols, 999]; }
+  else { H = root.clientHeight; const all = Math.ceil(H / S), wide = Math.min(cols - 4, Math.max(6, Math.round(Math.min(700, W * 0.52) / S))), high = Math.max(5, Math.min(Math.floor((H - 60) / S), Math.round(620 / S))), top = Math.max(0, Math.floor((all - high) / 2)); oy = Math.round((H - all * S) / 2); b.setProperty('--x', `${S}px`); b.setProperty('--y', `${oy + top * S}px`); b.setProperty('--bw', `${wide * S}px`); b.setProperty('--bh', `${high * S}px`); fit(); area = [1, top, 1 + wide, top + high]; }
   rows = Math.ceil((H - oy) / S); canvas.width = W * k; canvas.height = H * k; const d = Math.ceil(S * k);
-  art = DRAW.map((f) => { const c = new OffscreenCanvas(d, d).getContext('2d'); f(c, d); return c.canvas; });
+  art = DRAW.map((f) => { const c = new OffscreenCanvas(d, d).getContext('2d'), w = own?.naturalWidth, h = own?.naturalHeight, m = Math.min(w, h); if (w) c.drawImage(own, (w - m) / 2, (h - m) / 2, m, m, 0, 0, d, d); else f(c, d); return c.canvas; });
   const g = new OffscreenCanvas(d, d).getContext('2d'); let l = g.createLinearGradient(0, 0, d, d); l.addColorStop(0, 'white'); l.addColorStop(0.35, 'transparent'); g.globalAlpha = 0.26; g.fillStyle = l; g.fillRect(0, 0, d, d); // shine
   g.globalAlpha = 0.5; g.lineWidth = d * 0.05; g.strokeStyle = 'white'; g.beginPath(); g.moveTo(0, d); g.lineTo(0, 0); g.lineTo(d, 0); g.stroke(); g.globalAlpha = 0.35; g.strokeStyle = tone.shade; g.beginPath(); g.moveTo(d, 0); g.lineTo(d, d); g.lineTo(0, d); g.stroke(); big = g.canvas;
   const old = tiles; tiles = Array.from({ length: cols * rows }, (_, i) => { const x = i % cols, y = (i / cols) | 0; const q = neat({ x, y }, 0); return old[i] ? { ...old[i], x, y } : { x, y, to: q, at: q, kind: 0, next: 0, wait: 0, v: 0, tint: Math.random() }; });
@@ -138,5 +146,6 @@ canvas.addEventListener('pointerleave', () => { under = -1; });
 canvas.addEventListener('click', (e) => { const t = tiles[find(e)]; if (t) wave(t.x, t.y); });
 $('[data-shuffle]').addEventListener('click', () => wave(area[2], area[1], () => 1 + Math.floor(Math.random() * 3)));
 $$('.qt fieldset input').forEach((r) => r.addEventListener('change', () => { const kind = Number(r.value); for (const t of tiles) t.next = kind; wave(cols - 1, 0, (t) => ((neat(t, kind) - t.to) % 4 + 4) % 4 || 4); }));
-size(); new ResizeObserver(() => { if (root.clientWidth !== W || root.clientHeight !== H) size(); }).observe(root);
+if (own) { root.dataset.own = ''; own.addEventListener('load', size); }
+size(); document.fonts.load('400 100px Rakkas', word.textContent).catch(() => {}).then(() => document.fonts.ready).then(size); new ResizeObserver(() => { if (root.clientWidth !== W || root.clientHeight !== H) size(); }).observe(root);
 if (!still.matches) setTimeout(() => wave(cols - 3, 2), 700);

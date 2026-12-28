@@ -4,43 +4,23 @@ Build a hero for Eleven Stools, a fictional noodle bar. The visitor stands outsi
 
 ## Composition
 
-The window fills the whole screen. The headline is written across it in one line, a little above the middle. A solid booking slip hangs in the bottom right corner, about 380 pixels wide, and holds every word that must be read easily. On phones the window takes the top two thirds of the screen, the headline breaks into two lines, and the slip follows underneath at full width.
+The window fills the whole screen. The headline is written across it, a little above the middle: a short one in one line, a longer one in two or three lines that move up, clear of the slip. A solid booking slip hangs in the bottom right corner, about 380 pixels wide, and holds every word that must be read easily. On phones the window takes the top two thirds of the screen, the headline breaks into two to three lines, and the slip follows underneath at full width.
 
 ## Art direction
 
 The photograph brings the colour: lanterns, a blue curtain, dark wood. The fog is a pale blue grey. The slip is flat persimmon with near-black text and square corners. Playpen Sans Bold for the finger writing, as it has even strokes and round ends. Zen Kaku Gothic New for the slip, at 500, 700 and 900.
 
-## Exact values
-
-Match these values. They were measured from the finished component.
-
-**Colours**
-
-- `#afc1c9` fog (fills)
-- `#081019` night (fills)
-- `#f66b2d` slip (fills)
-- `#e15716` slip deep (fills)
-- `#1a0b06` ink (text, hover, fills)
-- `#f9f4ec` on (text, fills, hover)
-- `#1a0b06` focus (focus ring)
-
-**Type and sizes**
-
-- Largest words ("Eleven stools, one broth, and the rain stays out") at 1440px wide: Zen Kaku Gothic New, 22px, weight 700, line height 1.25, letter spacing -0.02em. At 390px wide: 22px.
-- Body text: Zen Kaku Gothic New, 22px, weight 700, line height 1.25, letter spacing -0.02em, in `#1a0b06`.
-- Main button "Save 2 stools at 20:00": 56px tall, corners 0px, side padding 6px, 18px at weight 900, `#1a0b06` on `#f9f4ec`. Full width on phones.
-
 ## Interaction
 
-Moving the pointer over the glass wipes a wide, soft-edged streak and the sharp photo shows through. Water gathers at the bottom edge and runs down in stops and starts. The fog returns over about ten seconds, but never over the headline. Rain drops sit on the outside and show the bar upside down, as real drops do; some slide and leave a trail. On the slip, choosing stools and a time rewrites the button.
+Moving the pointer over the glass wipes a wide, soft-edged streak and the sharp photo shows through. Water gathers at the bottom edge and runs down in stops and starts. The fog returns over about ten seconds, but never over the headline. Rain drops sit on the outside and show the bar upside down, as real drops do; some slide and leave a trail. No drop sits on or close to a letter, so the headline stays clear. On the slip, choosing stools and a time rewrites the button.
 
 ## Accessibility and fallbacks
 
-The headline is a real h1 kept in the page, and the canvas is hidden from screen readers. "Wipe the glass" does the same as the pointer. "Stop the rain" stops all movement that goes on by itself. Reduced motion starts with the rain stopped, and wiping still works. Text that must be read is on the solid slip, never on the glass. Without WebGL the photo is blurred with CSS and the headline is dark on pale fog.
+The headline is a real h1 kept in the page, and the canvas is hidden from screen readers. "Wipe the glass" does the same as the pointer. "Stop the rain" stops all movement that goes on by itself. Reduced motion starts with the rain stopped, and wiping still works. Text that must be read is on the solid slip, never on the glass. Without WebGL the photo is blurred with CSS and the headline is dark on pale fog, still split and sized to fit.
 
 ## Content
 
-Headline: "Soup’s on." Sentence: "Eleven stools, one broth, and the rain stays outside." Stools: 1 to 4. Times: 18:30, 20:00, 21:30. Button: "Save 2 stools at 20:00". Say that it is a sample bar and credit the photographer.
+To use your own words, type plain text over the heading in the HTML: the script splits it into even lines and shrinks it only when it has to, and hand-made lines can be kept by wrapping each one in a span. The photo behind the glass is an ordinary img: swap it for any place with warm lights, and keep crossorigin="anonymous" when it comes from another domain. Sample headline: "Soup’s on." Sentence: "Eleven stools, one broth, and the rain stays outside." Stools: 1 to 4. Times: 18:30, 20:00, 21:30. Button: "Save 2 stools at 20:00". Say that it is a sample bar and credit the photographer.
 
 ## Dependencies
 
@@ -52,6 +32,7 @@ Use the project's own component structure, fonts, spacing and colour tokens wher
 
 ## Acceptance checks
 
+- Any headline typed in the h1 is split into lines and sized to fit above the booking slip.
 - The photo is sharp inside the letters and blurred everywhere else.
 - Wiped streaks fill with fog again, and the headline does not.
 - Drops show an upside-down view of the photo.

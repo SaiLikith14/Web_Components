@@ -6,17 +6,49 @@
   src: url('../assets/dm.woff2');
   font-weight: 100 1000;
 }
+:root {
+  /* Typefaces */
+  --font-text: DM, Arial, sans-serif;
+  --font-display: Georgia, 'Times New Roman', serif;
+  /* Page colours. A number is the lightness, a number after "a" is how solid it is. */
+  --page: #fcf9e7;
+  --ink: #333915;
+  --focus: #973861;
+  --yellow-49: #636344;
+  --yellow-33-a19: #343a1830;
+  --yellow-55: #747355;
+  --white-a53: #fff8;
+  --brown-41-a16: #74341329;
+  --brown-39-a11: #6238171c;
+  --white-a60: #fff9;
+  --white-a40: #fff6;
+  --yellow-33-a25: #343a1840;
+  --cream-92: #e5eac3;
+  --yellow-48: #606145;
+  --yellow-34: #343b1b;
+  --cream-100: #fffef4;
+  --green-48: #566534;
+  --yellow-87: #e5d57c;
+  --cream-99-a68: #fffce2ad;
+  --brown-49-a11: #7959231c;
+  --cream-99-a87: #fffde5df;
+  /* Colours of the drawing */
+  --yellow-86: #ccdc60;
+  --red-82: #fbaca4;
+  --gold-73: #cf9b60;
+  --cream-90: #dcea78;
+  --red-85: #fcbbb6;
+  --gold-71: #cd9351;
+}
 * {
   box-sizing: border-box;
 }
 body {
-  background: #fcf9e7;
-  color: #333915;
+  background: var(--page);
+  color: var(--ink);
   margin: 0;
   font:
-    500 15px DM,
-    Arial,
-    sans-serif;
+    500 15px var(--font-text);
 }
 button {
   font: inherit;
@@ -25,8 +57,9 @@ button {
   background: none;
   border: 0;
 }
+a:focus-visible,
 button:focus-visible {
-  outline: 3px solid #973861;
+  outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
 main {
@@ -46,7 +79,6 @@ header,
 .choice,
 .wordmark,
 .result,
-.serial,
 .number {
   display: flex;
   align-items: center;
@@ -57,14 +89,17 @@ header {
 }
 .wordmark {
   font:
-    normal clamp(26px, 2.6vw, 50px)/1 Georgia,
-    serif;
+    normal clamp(26px, 2.6vw, 50px)/1 var(--font-display);
   letter-spacing: -0.06em;
   gap: 9px;
 }
 .wordmark svg {
   width: 1em;
   height: 1em;
+}
+.tools {
+  display: flex;
+  gap: 18px;
 }
 #clear {
   font-weight: 500;
@@ -75,18 +110,17 @@ header {
 }
 h1 {
   font:
-    400 clamp(56px, min(7vw, 12vh), 140px)/0.93 Georgia,
-    'Times New Roman',
-    serif;
+    400 clamp(56px, min(7vw, 12vh), 140px)/0.93 var(--font-display);
   margin: 0;
   letter-spacing: -0.072em;
+  text-wrap: balance;
 }
 p {
   line-height: 1.55;
   margin: 16px 0 0;
   max-width: 35em;
   font-weight: 430;
-  color: #636344;
+  color: var(--yellow-49);
 }
 ol {
   list-style: none;
@@ -94,20 +128,20 @@ ol {
   margin: 0;
 }
 .choice {
-  border-top: 1px solid #343a1830;
+  border-top: 1px solid var(--yellow-33-a19);
   padding: 1.45vh 0;
   gap: 14px;
 }
 .choice:last-child {
-  border-bottom: 1px solid #343a1830;
+  border-bottom: 1px solid var(--yellow-33-a19);
 }
 .choice strong {
-  font: 400 clamp(19px, 1.8vw, 36px) Georgia;
+  font: 400 clamp(19px, 1.8vw, 36px) var(--font-display);
   letter-spacing: -0.035em;
 }
 .choice small {
   font-size: 13px;
-  color: #747355;
+  color: var(--yellow-55);
   font-weight: 440;
 }
 .choice .name {
@@ -123,28 +157,34 @@ ol {
   width: clamp(27px, 2.65vw, 60px);
   aspect-ratio: 1;
   box-shadow:
-    inset 1px 1px 5px #fff8,
-    inset -3px -5px 15px #74341329,
-    1px 4px 6px #6238171c;
+    inset 1px 1px 5px var(--white-a53),
+    inset -3px -5px 15px var(--brown-41-a16),
+    1px 4px 6px var(--brown-39-a11);
   border-radius: 50% 50% 51% 49% / 62% 62% 38% 38%;
   background:
-    radial-gradient(circle at 32% 46%, #fff9 0 7%, transparent 14%),
-    radial-gradient(circle at 65% 78%, #fff6, transparent 27%), var(--hue);
+    radial-gradient(circle at 32% 46%, var(--white-a60) 0 7%, transparent 14%),
+    radial-gradient(circle at 65% 78%, var(--white-a40), transparent 27%), var(--hue);
 }
 .number {
   gap: 4px;
 }
 .number button {
-  font: 400 22px DM;
+  position: relative;
+  font: 400 22px var(--font-text);
   display: grid;
   place-items: center;
   border-radius: 50%;
-  border: 1px solid #343a1840;
+  border: 1px solid var(--yellow-33-a25);
   width: 38px;
   height: 38px;
 }
+.number button::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+}
 .number button:enabled:hover {
-  background: #e5eac3;
+  background: var(--cream-92);
 }
 .number button:disabled {
   opacity: 0.32;
@@ -162,31 +202,45 @@ ol {
 }
 .result small {
   font-size: 13px;
-  color: #606145;
+  color: var(--yellow-48);
 }
 #match {
   display: block;
-  font: 400 clamp(21px, 2.1vw, 45px) Georgia;
+  font: 400 clamp(21px, 2.1vw, 45px) var(--font-display);
   letter-spacing: -0.045em;
   padding-top: 4px;
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em;
 }
 #save {
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  padding: 12px 0;
+}
+#shop {
+  text-decoration: none;
+  transition: transform 0.16s ease-out;
   padding: 16px 23px;
   display: flex;
   border-radius: 40px;
   align-items: center;
   gap: 12px;
-  background: #343b1b;
-  color: #fffef4;
+  background: var(--yellow-34);
+  color: var(--cream-100);
   white-space: nowrap;
 }
-#save:hover {
-  background: #566534;
+#shop:hover {
+  background: var(--green-48);
+}
+#shop:active {
+  transform: scale(0.97);
 }
 .photo {
   position: relative;
   isolation: isolate;
-  background: #e5d57c;
+  background: var(--yellow-87);
   overflow: hidden;
 }
 .photo > img {
@@ -197,15 +251,6 @@ ol {
   object-fit: cover;
   z-index: -1;
 }
-.serial {
-  position: absolute;
-  left: 7%;
-  right: 7%;
-  top: 6%;
-  font: italic 18px Georgia;
-  color: #362a14;
-  mix-blend-mode: multiply;
-}
 #composition {
   position: absolute;
   right: 6%;
@@ -213,10 +258,10 @@ ol {
   width: clamp(116px, 11vw, 240px);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: #fffce2ad;
+  background: var(--cream-99-a68);
   backdrop-filter: blur(14px);
-  border: 1px solid #fff9;
-  box-shadow: 0 5px 28px #7959231c;
+  border: 1px solid var(--white-a60);
+  box-shadow: 0 5px 28px var(--brown-49-a11);
 }
 #composition circle {
   mix-blend-mode: multiply;
@@ -235,8 +280,8 @@ ol {
   .result {
     gap: 6px;
   }
-  #save {
-    padding: 14px 15px;
+  #shop {
+    padding: 14px 18px;
   }
   .photo img {
     object-position: 50%;
@@ -254,9 +299,6 @@ ol {
   .photo img {
     object-position: 50% 49%;
   }
-  .serial {
-    display: none;
-  }
   #composition {
     width: 88px;
     bottom: 12px;
@@ -269,11 +311,20 @@ ol {
     right: 4%;
     z-index: 2;
   }
+  .tools {
+    gap: 6px;
+  }
   .wordmark,
+  #save,
   #clear {
-    background: #fffde5df;
+    background: var(--cream-99-a87);
     border-radius: 30px;
     padding: 8px 12px;
+    min-height: 44px;
+  }
+  #save,
+  #clear {
+    font-size: 13px;
   }
   .wordmark {
     font-size: 22px;
@@ -305,9 +356,6 @@ ol {
   .number {
     gap: 1px;
   }
-  #save {
-    font-size: 14px;
-  }
   #match {
     font-size: 22px;
   }
@@ -330,57 +378,81 @@ ol {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
     transition: none !important;
+  }
+}
+.tools button {
+  white-space: nowrap;
+}
+@media (max-width: 370px) {
+  .tools {
+    gap: 4px;
+  }
+  .wordmark,
+  #save,
+  #clear {
+    padding: 8px 9px;
+  }
+  #save,
+  #clear {
+    font-size: 12px;
   }
 }
 </style></head><body>
 <main>
 <div class="left">
-<header><div class="wordmark"><svg viewBox="-20 -20 40 40" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><ellipse id="petal" cy="-9" rx="5" ry="10"/><use href="#petal" transform="rotate(45)"/><use href="#petal" transform="rotate(90)"/><use href="#petal" transform="rotate(135)"/><use href="#petal" transform="rotate(180)"/><use href="#petal" transform="rotate(225)"/><use href="#petal" transform="rotate(270)"/><use href="#petal" transform="rotate(315)"/></svg>Florée</div><button id="clear">Reset blend</button></header>
+<header><div class="wordmark"><svg viewBox="-20 -20 40 40" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><ellipse id="petal" cy="-9" rx="5" ry="10"/><use href="#petal" transform="rotate(45)"/><use href="#petal" transform="rotate(90)"/><use href="#petal" transform="rotate(135)"/><use href="#petal" transform="rotate(180)"/><use href="#petal" transform="rotate(225)"/><use href="#petal" transform="rotate(270)"/><use href="#petal" transform="rotate(315)"/></svg>Florée</div><div class="tools"><button id="save">Save blend</button><button id="clear">Reset blend</button></div></header>
 <div><h1>Compose <br>your scent.</h1><p>Add a drop at a time. We’ll match your blend to a fragrance in our collection.</p></div>
-<ol aria-label="Fragrance notes"></ol>
-<div class="result"><div role="status"><small>Your closest match</small><strong id="match"></strong></div><button id="save">Save scent card <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 20 20"><path d="M10 1v13m-5-5 5 5 5-5M2 13v5h16v-5"/></svg></button></div>
+<!-- The three notes: name, family and how many drops at the start -->
+<ol aria-label="Fragrance notes">
+ <li class="choice" data-drops="3"><span class="swatch" style="--hue:var(--cream-90)"></span><div class="name"><strong>Bergamot</strong><small>Citrus</small></div></li>
+ <li class="choice" data-drops="5"><span class="swatch" style="--hue:var(--red-85)"></span><div class="name"><strong>Orchid</strong><small>Floral</small></div></li>
+ <li class="choice" data-drops="2"><span class="swatch" style="--hue:var(--gold-71)"></span><div class="name"><strong>Sandalwood</strong><small>Woody</small></div></li>
+</ol>
+<!-- What you sell: the name, how much of each note it has (in the order of the list above, together 100) and its page -->
+<ul id="collection" hidden>
+ <li data-notes="68 21 11" data-href="#soleil-vert">Soleil Vert</li>
+ <li data-notes="20 65 15" data-href="#fleur-de-soie">Fleur de Soie</li>
+ <li data-notes="30 50 20" data-href="#matin-rose">Matin Rose</li>
+ <li data-notes="10 21 69" data-href="#bois-ambre">Bois Ambré</li>
+ <li data-notes="50 5 45" data-href="#jardin-sec">Jardin Sec</li>
+ <li data-notes="6 48 46" data-href="#velours">Velours</li>
+ <li data-notes="33 34 33" data-href="#equilibre">Équilibre</li>
+</ul>
+<div class="result"><div role="status"><small>Your closest match</small><a id="match" href="#shop"></a></div><!-- Main link: every perfume above has its own address in data-href -->
+<a id="shop" data-primary href="#shop">Shop this scent</a></div>
 </div>
 <div class="photo"><img src="../assets/scent.webp" alt="Faceted perfume bottle surrounded by bergamot, orchid and sandalwood">
-<div class="serial"><span>Les Essences</span><span>Nº <span id="serial">03</span></span></div>
-<svg id="composition" viewBox="0 0 130 130" aria-label="Relative balance of fragrance notes" role="img"><circle cx="65" cy="48" r="24" fill="#ccdc60"/><circle cx="50" cy="76" r="25" fill="#fbaca4"/><circle cx="80" cy="76" r="23" fill="#cf9b60"/></svg></div>
+<svg id="composition" viewBox="0 0 130 130" aria-label="Relative balance of fragrance notes" role="img"><circle cx="65" cy="48" r="24" fill="var(--yellow-86)"/><circle cx="50" cy="76" r="25" fill="var(--red-82)"/><circle cx="80" cy="76" r="23" fill="var(--gold-73)"/></svg></div>
 </main>
 <script>
 const $ = (s) => document.querySelector(s)
-const notes = [
-  ['Bergamot', 'Citrus', '#dcea78'],
-  ['Orchid', 'Floral', '#fcbbb6'],
-  ['Sandalwood', 'Woody', '#cd9351'],
-]
-const collection = [
-  ['Soleil Vert', 0.68, 0.21, 0.11],
-  ['Fleur de Soie', 0.2, 0.65, 0.15],
-  ['Matin Rose', 0.3, 0.5, 0.2],
-  ['Bois Ambré', 0.1, 0.21, 0.69],
-  ['Jardin Sec', 0.5, 0.05, 0.45],
-  ['Velours', 0.06, 0.48, 0.46],
-  ['Équilibre', 0.33, 0.34, 0.33],
-]
-let mix = [3, 5, 2],
+const items = [...document.querySelectorAll('.choice')],
+  notes = items.map((li) => li.querySelector('strong').textContent),
+  start = items.map((li) => +li.dataset.drops),
+  collection = [...document.querySelectorAll('#collection li')].map((li) => ({
+    name: li.textContent.trim(),
+    href: li.dataset.href,
+    weights: li.dataset.notes.split(' ').map((n) => n / 100),
+  }))
+let mix = [...start],
   card
-const rows = notes.map(([name, family, color], i) => {
-  const li = document.createElement('li')
-  li.className = 'choice'
-  li.innerHTML =
-    '<span class="swatch" style="--hue:' +
-    color +
-    '"></span><div class="name"><strong>' +
-    name +
-    '</strong><small>' +
-    family +
-    '</small></div><div class="number"><button aria-label="Remove ' +
-    name +
-    '">−</button><output aria-label="' +
-    name +
-    ' drops"></output><button aria-label="Add ' +
-    name +
-    '">+</button></div>'
+const rows = items.map((li, i) => {
+  const name = notes[i]
+  li.insertAdjacentHTML(
+    'beforeend',
+    '<div class="number"><button aria-label="Remove ' +
+      name +
+      '">−</button><output aria-label="' +
+      name +
+      ' drops"></output><button aria-label="Add ' +
+      name +
+      '">+</button></div>',
+  )
   const [minus, plus] = li.querySelectorAll('button')
   minus.onclick = () => {
     mix[i]--
@@ -390,7 +462,6 @@ const rows = notes.map(([name, family, color], i) => {
     mix[i]++
     update()
   }
-  $('ol').append(li)
   return { minus, plus, count: li.querySelector('output') }
 })
 function update() {
@@ -402,20 +473,21 @@ function update() {
     plus.disabled = mix[i] === 12
     document.querySelectorAll('#composition circle')[i].setAttribute('r', Math.sqrt(parts[i]) * 42)
   })
-  const scores = collection.map(([, ...weights]) => weights.reduce((s, v, i) => s + (v - parts[i]) ** 2, 0))
+  const scores = collection.map(({ weights }) => weights.reduce((s, v, i) => s + (v - parts[i]) ** 2, 0))
   const index = scores.indexOf(Math.min(...scores))
-  const name = collection[index][0]
-  $('#serial').textContent = String(index + 1).padStart(2, '0')
+  const { name, href } = collection[index]
   $('#match').textContent = name
+  $('#match').href = $('#shop').href = href
   card =
-    'Florée / ' +
+    $('.wordmark').textContent.trim() +
+    ': ' +
     name +
     '\nYour scent profile\n\n' +
-    notes.map(([n], i) => n + ' — ' + mix[i] + ' of ' + total + ' parts').join('\n') +
+    notes.map((n, i) => n + ': ' + mix[i] + ' of ' + total + ' parts').join('\n') +
     '\n\nA fragrance preference profile for your next visit.'
 }
 $('#clear').onclick = () => {
-  mix = [3, 5, 2]
+  mix = [...start]
   update()
 }
 $('#save').onclick = () => {
@@ -426,4 +498,23 @@ $('#save').onclick = () => {
   setTimeout(() => URL.revokeObjectURL(a.href), 5000)
 }
 update()
+// Type any words over the headline: they wrap, and get smaller only when they need more room.
+// lines is how many lines of the full size it may take up
+function fitHeadline(h, lines, width = () => h.parentElement.clientWidth) {
+  const words = document.createRange()
+  const fit = () => {
+    h.style.fontSize = ''
+    const style = getComputedStyle(h),
+      tall = parseFloat(style.lineHeight) * lines + 2
+    for (let size = parseFloat(style.fontSize); size > 26; h.style.fontSize = (size *= 0.96) + 'px') {
+      words.selectNodeContents(h)
+      if (words.getBoundingClientRect().width <= width() + 2 && h.offsetHeight <= tall) break
+    }
+  }
+  document.fonts.ready.then(fit)
+  addEventListener('resize', fit)
+  fit()
+  return fit
+}
+fitHeadline($('h1'), 2.1)
 </script></body></html>

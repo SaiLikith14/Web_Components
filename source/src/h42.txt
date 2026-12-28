@@ -1,6 +1,6 @@
 === meta
 { dir: 'hero-sections/42-slow-dawn', p: 'dwn', title: 'Slow Dawn', brand: 'First Light', style: 'A sunrise computed from air and light', diff: 'advanced', genre: 'atmospheric', touch: 1,
-  summary: 'Drag the sun over the edge of the world, and the whole sky changes the way real air does.',
+  summary: 'A lamp stands in the dark below a real sunrise. Move the slider and the sky changes like real air.',
   interaction: 'Drag the sky or move the slider to choose how far the morning has come.',
   live: 'Order the lamp · the lamp can always be ordered, so nothing here is ever switched off',
   fonts: ['Fahkwang:wght@300;500'],
@@ -8,12 +8,12 @@
   crit: 'P5 H5 E5 S5 R5 V4 · weakest: V, a sunrise is familiar, so the words stand in the black land and leave the air empty',
   doc: {
     what: 'Build a hero for First Light, a fictional lamp that wakes people with a slow sunrise. The picture is a real sky: for every pixel the script adds up the light that the air scatters on its way from the sun. Moving the sun by a hair changes every colour on the screen, as it does outside.',
-    comp: 'The sky takes the upper two thirds and stays empty except for the brand. The land is a black band along the bottom, with two hazy ridges behind it. In the black stands the headline, in one line over the full width, and under it one row: the sentence and the button at the left, the time and its slider at the right.',
+    comp: 'The sky takes the upper two thirds and stays empty except for the brand. The land is a black band along the bottom, with two hazy ridges behind it. In the black stands the headline, in one line or two, and under it one row: the button and the sentence at the left, the time and its slider at the right. A portrait photo of the lamp fills the right end of the black band; its own background is dark, so the lamp seems to stand on the land. On phones the photo stands beside the sentence and the button.',
     art: 'No fixed palette. Before sunrise a deep blue with stars and a thin orange seam, then copper, rose and pale gold, then clear morning blue. High streaks of cloud catch the sun before the land does. Fahkwang, thin and wide open, in warm white on black.',
     inter: 'On load the sun comes up slowly to its first best moment. The slider or a sideways drag on the sky moves the morning by minutes. The sun follows with a soft delay, so it feels heavy. The time and a short line about the light follow along.',
     acc: 'The headline is a real h1 on solid dark land. The slider has a name and speaks the time and the light. With reduced motion the sky jumps to the chosen minute. Without WebGL or scripting a still dawn gradient takes its place. Nothing is drawn while the sun stands still.',
-    content: 'Headline: "Morning, at your own pace." Sentence: "A lamp that takes forty minutes to get to the point." Button: "Order the lamp, $140". Times from 5:20 to 7:00. Say that times and price are samples.',
-    accept: ['The colours come from scattering, not from a list of gradients.', 'The headline stands on black at every minute.', 'Stars fade out before the sun appears.', 'Dragging the sky and moving the slider do the same thing.', 'The headline, the sentence and the button are visible at 1280 by 800.'] } }
+    content: 'Headline: "Morning, at your own pace." Sentence: "A lamp that takes forty minutes to get to the point." Button: "Order the lamp, $140". Times from 5:20 to 7:00. Say that times and price are samples and credit the photographer. To make it yours, type plain text in the h1 and swap the photo; a product, a room or a cup on a dark ground fits best.',
+    accept: ['The colours come from scattering, not from a list of gradients.', 'The headline stands on black at every minute.', 'Any headline typed in the h1 is split into at most two lines on wide screens and stays in the black.', 'Stars fade out before the sun appears.', 'Dragging the sky and moving the slider do the same thing.', 'The headline, the photo, the sentence and the button are visible at 1280 by 800.'] } }
 === css
 :root {
   --dwn-bg: oklch(13% 0.012 50);
@@ -32,11 +32,14 @@
 .dwn:not([data-live]) .dwn-time { visibility: hidden; } /* a control that has nothing to move */
 .dwn canvas:active { cursor: grabbing; }
 .dwn-brand { position: absolute; left: 40px; top: 28px; font-size: 1.125rem; font-weight: 500; text-shadow: 0 0 12px oklch(from var(--dwn-bg) l c h / 0.6); pointer-events: none; }
-.dwn-land { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 40px 36px; }
-.dwn-land h1 { font: 300 min(7.55cqi, 17svh)/1 var(--dwn-font); letter-spacing: -0.045em; white-space: nowrap; margin-left: -0.05em; }
-.dwn-row { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 48px; align-items: end; margin-top: 28px; }
+.dwn-land { position: absolute; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: minmax(0, 1fr) 216px; column-gap: 40px; padding: 0 40px 32px; }
+.dwn-land h1 { align-self: end; font: 300 min(6.1cqi, 13svh)/1.04 var(--dwn-font); letter-spacing: -0.045em; margin-left: -0.05em; }
+.dwn-land > img { grid-column: 2; grid-row: 1 / 4; width: 100%; height: 0; min-height: 100%; object-fit: cover; border-radius: 4px; }
+.dwn-row { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 40px; align-items: end; margin-top: 28px; }
 .dwn-row > div:first-child { display: flex; align-items: center; gap: 28px; }
-.dwn-row p { max-width: 24em; font-size: 1.0625rem; line-height: 1.4; }
+.dwn-row p { max-width: 19em; font-size: 1.0625rem; line-height: 1.4; }
+.dwn-note { margin-top: 8px; font-size: 0.875rem; line-height: 1.5; color: var(--dwn-soft); }
+.dwn-note a { color: inherit; }
 .dwn-go { flex: none; min-height: 52px; padding: 0 28px; border: 0; border-radius: 26px; background: var(--dwn-ink); color: var(--dwn-bg); font: 500 1rem/1.2 var(--dwn-font); cursor: pointer; }
 .dwn-time { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 16px; align-items: baseline; }
 .dwn-time b { font-size: 1.75rem; font-weight: 300; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; line-height: 1; }
@@ -51,10 +54,15 @@
 @media (max-width: 767px), (max-width: 1023px) and (orientation: portrait) {
   .dwn { background: linear-gradient(var(--dwn-night), var(--dwn-rose) 38%, var(--dwn-gold) 48%, var(--dwn-bg) 48.2%); }
   .dwn-brand { left: 20px; top: 20px; }
-  .dwn-land { padding: 0 20px 24px; }
-  .dwn-land h1 { font-size: min(15.4cqi, 11svh); line-height: 0.98; white-space: normal; }
-  .dwn-row { grid-template-columns: minmax(0, 1fr); gap: 20px; margin-top: 16px; }
-  .dwn-row > div:first-child { flex-direction: column; align-items: start; gap: 16px; }
+  .dwn-land { grid-template-columns: 116px minmax(0, 1fr); column-gap: 20px; padding: 0 20px 16px; }
+  .dwn-land h1 { grid-column: 1 / -1; font-size: min(14cqi, 9.5svh); line-height: 1; }
+  .dwn-land > img { grid-column: 1; grid-row: 2; margin-top: 16px; height: 112px; min-height: 0; }
+  .dwn-row { display: contents; }
+  .dwn-row > div:first-child { display: contents; }
+  .dwn-row p { grid-column: 2; grid-row: 2; align-self: center; margin-top: 16px; font-size: 1.125rem; }
+  .dwn-go { grid-column: 1 / -1; grid-row: 3; margin-top: 16px; }
+  .dwn-time { grid-column: 1 / -1; margin-top: 16px; }
+  .dwn-note { grid-column: 1 / -1; margin-top: 0; }
 }
 === html
 <section class="dwn" aria-labelledby="dwn-title">
@@ -62,17 +70,23 @@
   <p class="dwn-brand">First Light</p>
   <div class="dwn-land">
     <h1 id="dwn-title">Morning, at your own pace.</h1>
+    {{img:h42-lamp:0:700:}}
     <div class="dwn-row">
-      <div><button class="dwn-go" type="button" data-primary>Order the lamp, $140</button><p>A lamp that takes forty minutes to get to the point. Sample price and times.</p></div>
+      <div><button class="dwn-go" type="button" data-primary>Order the lamp, $140</button><p>A lamp that takes forty minutes to get to the point.</p></div>
       <div class="dwn-time"><b>5:56</b> <span role="status">The clouds know already</span><input type="range" min="0" max="100" value="36" aria-label="How far the morning has come"></div>
     </div>
+    <p class="dwn-note">Sample price and times. Photo {{by:h42-lamp:0}}, {{unsplash}}.</p>
   </div>
 </section>
 === js
-const canvas = $('canvas'), slider = $('input'), clock = $('.dwn-time b'), says = $('.dwn-time span'), still = matchMedia('(prefers-reduced-motion: reduce)');
+const canvas = $('canvas'), title = $('h1'), slider = $('input'), clock = $('.dwn-time b'), says = $('.dwn-time span'), still = matchMedia('(prefers-reduced-motion: reduce)');
 const LIGHT = [[0, 'Still night'], [14, 'A seam of orange'], [28, 'The clouds know already'], [34, 'The sun looks over the edge'], [52, 'Everything is gold'], [70, 'Soft morning'], [88, 'Day. Coffee is allowed']];
 function tell() { const v = Number(slider.value), m = 320 + v; clock.textContent = `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`; const line = LIGHT.filter(([from]) => v >= from).pop()[1]; if (says.textContent !== line) says.textContent = line; slider.setAttribute('aria-valuetext', `${clock.textContent}, ${line}`); }
 tell();
+
+{{kit:headline}}
+const fitTitle = () => fitHeadline(title, { lines: root.clientWidth < 1024 ? 4 : 2, room: () => ({ width: title.parentElement.clientWidth - (root.clientWidth < 768 || root.clientWidth < root.clientHeight ? 40 : 336), height: root.clientHeight * 0.3 }) });
+document.fonts.ready.then(() => { fitTitle(); new ResizeObserver(fitTitle).observe(root); });
 
 {{kit:sheet}}
 {{kit:motor}}
@@ -113,7 +127,7 @@ const SKY = `
 function start() {
   const s = sheet(canvas, SKY), goal = () => { const v = Number(slider.value) / 100; return (-9 + 31 * v ** 1.18) * Math.PI / 180; }; let sun = -9 * Math.PI / 180, speed = 0;
   const m = motor(canvas, {
-    sharp: 1.25, size(W, H, k) { s.size(W, H, k); const box = root.getBoundingClientRect(), top = $('.dwn-land').getBoundingClientRect().top - box.top; s.set({ uEdge: 1 - (top - 44) / H, uSlim: W < 768 ? 1 : 0 }); },
+    sharp: 1.25, size(W, H, k) { fitTitle(); s.size(W, H, k); const box = root.getBoundingClientRect(), top = $('.dwn-land').getBoundingClientRect().top - box.top; s.set({ uEdge: 1 - (top - 44) / H, uSlim: W < 768 ? 1 : 0 }); },
     step(dt) { if (still.matches) { sun = goal(); return false; } speed += ((goal() - sun) * 5.5 - speed * 4.4) * dt; sun += speed * dt; if (Math.abs(goal() - sun) < 2e-5 && Math.abs(speed) < 6e-5) { sun = goal(); speed = 0; return false; } return true; },
     draw() { s.set({ uSun: sun }); s.draw(); },
   });

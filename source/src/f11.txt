@@ -7,18 +7,19 @@
   crit: 'P5 H5 E5 S5 R4 V5 · weakest: R, a pointer effect fails on touch; the glass has its own handle to drag and three buttons do the same job',
   doc: {
     what: 'Build a feature section for Ninefold, a fictional knitwear maker. Its features are details you can only see up close, so the section gives visitors a magnifier. They pass it over a photo of three jumpers, and the text explains the knit under the glass. It should feel like standing at the counter with the maker.',
-    comp: 'Two columns. The left one, a third of the width, is a solid panel with the headline at the top, the name and explanation of the current jumper in the middle, and three buttons at the bottom. The right two thirds are the photo, edge to edge. On phones the photo comes after the headline in a square frame.',
-    art: 'Very dark brown panel with warm ivory text, taken from the darkest wool. Wittgenstein, a sharp serif, at 500 for the headline and 400 for text. The glass is a circle of 280px with a 6px ivory rim and nothing else: no handle, no shine, no shadow.',
-    inter: 'With a mouse the glass follows the pointer over the photo. By touch it is dragged by the glass itself, so the page can still scroll. With the keyboard, arrow keys move it in steps of 24px. The photo inside the glass is the same photo at 2.6 times the size, kept in line with the one behind it. Crossing from one jumper to another changes the text.',
-    acc: 'The glass is a button with a label that explains the arrow keys. The three buttons move it to each jumper, so nothing depends on dragging. The explanation is a polite live region and only changes when the jumper changes. Reduced motion places the glass at once. With scripting off, the photo and all text are shown without the glass.',
-    content: 'Headline: "Look closer. We did." Three jumpers with a name, a stitch and one sentence each. The brand is fictional. The borders between the jumpers are given as fractions of the photo and must be set again for a new photo.',
-    accept: ['The picture in the glass always lines up with the photo behind it.', 'The text matches the jumper under the middle of the glass.', 'The glass never leaves the photo.', 'The page scrolls normally when a finger starts outside the glass.', 'Resizing the window keeps the glass in the right place.'] } }
+    comp: 'Two columns. The left one, a third of the width, is a solid panel with the headline at the top, the name, the explanation, the price and a shop button of the current jumper in the middle, and three buttons at the bottom. The right two thirds are the photo, edge to edge. On phones the photo comes after the headline in a square frame.',
+    art: 'Very dark brown panel with warm ivory text, taken from the darkest wool. Wittgenstein, a sharp serif, at 500 for the headline and 400 for text. The glass is a circle of 280px with a 6px ivory rim and nothing else: no handle, no shine, no shadow. The shop button is solid ivory with dark text and names the jumper you are on.',
+    inter: 'With a mouse the glass follows the pointer over the photo. By touch it is dragged by the glass itself, so the page can still scroll. With the keyboard, arrow keys move it in steps of 24px. The photo inside the glass is the same photo at 2.6 times the size, kept in line with the one behind it. Crossing from one jumper to another changes the text, the price and the shop button together.',
+    acc: 'The glass is a button with a label that explains the arrow keys. The three buttons move it to each jumper, so nothing depends on dragging. The explanation is a polite live region and only changes when the jumper changes. Reduced motion places the glass at once. With scripting off, the photo and all three jumpers, with their prices and buttons, are shown without the glass.',
+    content: 'Headline: "Look closer. We did." Three jumpers with a name, a stitch and one sentence each. Each has a price and a button, "Shop the mustard" and so on. The brand and the prices are samples. To make it yours, change the src of both img elements to your own photo, and type over the articles in the HTML. On each article, data-to says where that item ends across the photo and data-at where its button puts the glass, as fractions of the photo. One item is enough: then give it data-to="1" and the row of buttons hides itself.',
+    accept: ['The picture in the glass always lines up with the photo behind it.', 'The text matches the jumper under the middle of the glass.', 'The glass never leaves the photo.', 'The page scrolls normally when a finger starts outside the glass.', 'Resizing the window keeps the glass in the right place.', 'The price and the button always belong to the jumper under the glass.'] } }
 === css
 :root {
   --mg-bg: oklch(23% 0.03 50);
   --mg-ink: oklch(94% 0.025 85);
   --mg-line: oklch(45% 0.04 55);
   --mg-over: oklch(31% 0.035 50);
+  --mg-white: oklch(99% 0.01 85);
   --mg-focus: var(--mg-ink);
   --mg-font: "Wittgenstein", Georgia, serif;
 }
@@ -26,7 +27,16 @@
 .mg { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); font-size: 1.125rem; }
 .mg-text { display: grid; grid-template-rows: auto 1fr auto; gap: 32px; padding: 48px 40px 36px max(40px, calc((100vi - 1720px) / 2)); }
 .mg-title { font-size: clamp(2.75rem, 0.8rem + 3.6vw, 5rem); font-weight: 500; line-height: 0.98; letter-spacing: -0.04em; overflow-wrap: break-word; }
-.mg-say { align-self: end; min-height: 11em; }
+.mg-say { display: grid; align-self: end; }
+.mg[data-js] .mg-item { grid-area: 1 / 1; }
+.mg-item:not([data-on]) { visibility: hidden; }
+.mg:not([data-js]) .mg-item { visibility: visible; padding-bottom: 24px; }
+.mg-item { display: flex; flex-direction: column; }
+.mg-buy { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: auto; padding-top: 24px; }
+.mg-say .mg-price { margin: 0; font-size: 1.75rem; font-weight: 500; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.mg-shop { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 28px; background: var(--mg-ink); color: var(--mg-bg); font-weight: 500; text-decoration: none; white-space: nowrap; }
+.mg-shop:hover { background: var(--mg-white); }
+.mg-shop:active { translate: 0 1px; }
 .mg-say h3 { font-size: 1.75rem; font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; }
 .mg-say p { margin-top: 12px; line-height: 1.5; }
 .mg-go { display: flex; flex-direction: column; }
@@ -53,37 +63,48 @@
   .mg-glass { --d: 200px; }
   .mg-go { order: 3; padding: 0 20px; }
   .mg-go button:first-child { border-top: 0; }
-  .mg-say { order: 4; min-height: 11em; padding: 12px 20px 28px; }
+  .mg-say { order: 4; padding: 12px 20px 28px; }
 }
 === html
 <section class="mg" aria-labelledby="mg-title">
   <div class="mg-text">
     <h2 class="mg-title" id="mg-title">Look closer. We did.</h2>
-    <div class="mg-say" aria-live="polite" aria-atomic="true">
-      <h3 data-name>Ivory, half fisherman rib</h3>
-      <p data-text>Every second stitch is knitted into the row below. It takes twice the wool and traps twice the air, so one layer is enough.</p>
+    <!-- data-to: where this item ends across the photo, 0 to 1. data-at: where its button puts the glass. -->
+    <div class="mg-say" aria-live="polite">
+      <article class="mg-item" data-to="0.4" data-at="0.2 0.62">
+        <h3>Mustard, wide rib</h3>
+        <p>Two stitches forward, two back, on thick needles. The ribs pull in when you wash it, so the shape comes back each time.</p>
+        <div class="mg-buy"><p class="mg-price">$160</p><a class="mg-shop" href="#">Shop the mustard</a></div>
+      </article>
+      <article class="mg-item" data-to="0.69" data-at="0.53 0.34" data-on>
+        <h3>Ivory, half fisherman rib</h3>
+        <p>Every second stitch is knitted into the row below. It takes twice the wool and traps twice the air, so one layer is enough.</p>
+        <div class="mg-buy"><p class="mg-price">$190</p><a class="mg-shop" href="#" data-primary>Shop the ivory</a></div>
+      </article>
+      <article class="mg-item" data-to="1" data-at="0.82 0.62">
+        <h3>Acorn, cotton rib</h3>
+        <p>The same rib in heavy cotton for people who find wool itchy. It is linked by hand at the cuff, so there is no seam to rub.</p>
+        <div class="mg-buy"><p class="mg-price">$140</p><a class="mg-shop" href="#">Shop the acorn</a></div>
+      </article>
     </div>
     <div class="mg-go" role="group" aria-label="Move the glass to">
-      <button type="button" data-to="0" aria-pressed="false">Mustard</button>
-      <button type="button" data-to="1" aria-pressed="true">Ivory</button>
-      <button type="button" data-to="2" aria-pressed="false">Acorn</button>
+      <button type="button" aria-pressed="false">Mustard</button>
+      <button type="button" aria-pressed="true">Ivory</button>
+      <button type="button" aria-pressed="false">Acorn</button>
     </div>
   </div>
   <div class="mg-view" data-view>
     {{img:f11-knit:0:2000}}
     <button class="mg-glass" type="button" aria-label="Magnifier. Move it with the arrow keys." data-glass>{{img:f11-knit:0:3600:aria-hidden="true"}}</button>
-    <p class="mg-by">{{credit:f11-knit}}</p>
+    <p class="mg-by">Sample prices. {{credit:f11-knit}}</p>
   </div>
 </section>
 === js
-// to: where each jumper ends across the photo, 0 to 1. at: where its button puts the glass.
-const KNITS = [
-  { to: 0.4, at: [0.2, 0.62], name: 'Mustard, wide rib', text: 'Two stitches forward, two back, on thick needles. The ribs pull in when you wash it, so the shape comes back each time.' },
-  { to: 0.69, at: [0.53, 0.34], name: 'Ivory, half fisherman rib', text: 'Every second stitch is knitted into the row below. It takes twice the wool and traps twice the air, so one layer is enough.' },
-  { to: Infinity, at: [0.82, 0.62], name: 'Acorn, cotton rib', text: 'The same rib in heavy cotton for people who find wool itchy. It is linked by hand at the cuff, so there is no seam to rub.' },
-];
+const items = $$('.mg-item'), buttons = $$('.mg-go button');
+const KNITS = items.map((el, i) => ({ to: i === items.length - 1 ? Infinity : Number(el.dataset.to), at: el.dataset.at.split(' ').map(Number) }));
 const ZOOM = 2.6, view = $('[data-view]'), glass = $('[data-glass]'), photo = view.querySelector('img');
-let x = 0, y = 0, on = 1, size = [0, 0], held = false;
+const FIRST = Math.max(0, items.findIndex((el) => el.hasAttribute('data-on')));
+let x = 0, y = 0, on = -1, size = [0, 0], held = false;
 
 // Which part of the photo, 0 to 1, is at this point of the frame? The photo is cropped like object-fit: cover.
 function across(px) {
@@ -98,9 +119,8 @@ function place(nx, ny) {
   const at = across(x), now = KNITS.findIndex((k) => at <= k.to);
   if (now === on) return;
   on = now;
-  $('[data-name]').textContent = KNITS[on].name;
-  $('[data-text]').textContent = KNITS[on].text;
-  $$('[data-to]').forEach((b, i) => b.setAttribute('aria-pressed', i === on));
+  items.forEach((el, i) => el.toggleAttribute('data-on', i === on));
+  buttons.forEach((b, i) => b.setAttribute('aria-pressed', i === on));
 }
 function jump(i) {
   const ratio = photo.naturalWidth / photo.naturalHeight || 1.5, wide = Math.max(size[0], size[1] * ratio);
@@ -112,7 +132,7 @@ function measure() {
   view.style.setProperty('--w', size[0]);
   view.style.setProperty('--h', size[1]);
   view.style.setProperty('--zoom', ZOOM);
-  if (was[0]) place((x / was[0]) * size[0], (y / was[1]) * size[1]); else jump(1);
+  if (was[0]) place((x / was[0]) * size[0], (y / was[1]) * size[1]); else jump(FIRST);
 }
 const follow = (e) => { const r = view.getBoundingClientRect(); place(e.clientX - r.left, e.clientY - r.top); };
 view.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' || held) follow(e); });
@@ -124,6 +144,7 @@ glass.addEventListener('keydown', (e) => {
   e.preventDefault();
   place(x + step[0], y + step[1]);
 });
-$$('[data-to]').forEach((b, i) => b.addEventListener('click', () => jump(i)));
+buttons.forEach((b, i) => b.addEventListener('click', () => jump(i)));
+$('.mg-go').hidden = items.length < 2;
 measure();
 new ResizeObserver(measure).observe(view);

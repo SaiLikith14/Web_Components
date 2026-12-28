@@ -1,46 +1,26 @@
 # Follow the Order
 
-Build a feature section for Proof, a fictional ordering app for small bakeries. Instead of listing features, it follows one order through four stages and shows, at each one, what the baker sees and what the customer is sent. Visitors understand the whole product in four presses.
+Build a feature section for Proof, a fictional bakery that takes orders ahead. It explains how ordering works by following one order through four stages, and shows, at each one, what happens in the bakery and what the customer hears. Visitors understand the whole service in four presses and can order at any moment.
 
 ## Composition
 
-Three bands. The top one holds the headline on the left and the button on the right. The middle one has the four stages as very large words in four equal columns, with the order slip under the current one. The bottom one is two halves in different colours: the baker on the left, the customer on the right. On phones the stages are a list of four lines, and the two halves stack.
+Three bands. The top one holds the headline on the left and the main button on the right. The middle one has the four stages as very large words in four equal columns, with the order slip under the current one. The slip carries the order and the button for the next step. The bottom one is two halves in different colours: the bakery on the left, the customer on the right. On phones the stages stand two by two, the slip fills the width, the halves stack, and the main button comes right after the headline.
 
 ## Art direction
 
-Butter yellow field, deep ink blue type and slip, and a tomato red half for the customer. Sen at 800 for the headline and stages, 600 for the messages, which are set large. Stages still to come are quieter. No icons, ticks, progress line or phone frame.
-
-## Exact values
-
-Match these values. They were measured from the finished component.
-
-**Colours**
-
-- `#f8dd78` bg (page background, fills, text)
-- `#122864` ink (text, fills)
-- `#4a6297` dim (text)
-- `#244084` over (hover)
-- `#f3654c` red (fills)
-- `#081431` dark (text)
-- `#122864` focus (focus ring)
-
-**Type and sizes**
-
-- Largest words ("Paid") at 1440px wide: Sen, 85.3px, weight 800, line height 1.1, letter spacing -0.07em. At 390px wide: 44.9px.
-- Body text: Sen, 17px, weight 400, line height 1.45, letter spacing 0, in `#f8dd78`.
-- Main button "Put it in the oven": 60px tall, corners 30px, side padding 28px, 19px at weight 600, `#f8dd78` on `#122864`. Full width on phones.
+Butter yellow field, deep ink blue type and slip, and a tomato red half for the customer. Sen at 800 for the headline and stages, 600 for the messages, which are set large. Stages that are not current are quieter. The main button is a solid blue pill; the button on the slip is only an outline. No icons, ticks, progress line or phone frame.
 
 ## Interaction
 
-The button is named after what comes next: "Put it in the oven", "Pack it", "Hand it over", "Start again". Each press moves the slip one column in 500ms and changes both messages. Pressing a stage jumps straight there.
+The button on the slip is named after what comes next: "Put it in the oven", "Pack it", "Hand it over", "Start again". Each press moves the slip one column in 500ms and changes both messages. Pressing a stage jumps straight there.
 
 ## Accessibility and fallbacks
 
-Stages are buttons in an ordered list, and the current one has aria-current="step". The two messages are a polite live region, read after the stage. Reduced motion places the slip at once. With scripting off, the first stage is shown with its two messages.
+Stages are buttons in an ordered list, and the current one has aria-current="step". The two messages are a polite live region, read after the stage. Focus stays on the slip button while it travels. Reduced motion places the slip at once. With scripting off, all four stages are shown with both of their messages.
 
 ## Content
 
-Headline: "Follow one loaf." Stages: "Paid", "Baking", "Packed", "Gone". The order: "2 sourdough, 1 rye", for Saturday at 9:30, for a fictional customer. Each stage has a line for the baker and a line for the customer.
+Headline: "Follow one order." Stages: "Paid", "Baking", "Packed", "Gone". The order: "2 sourdough, 1 rye", for Saturday at 9:30, for a fictional customer. Button: "Order for Saturday". To make it yours, type over the headline, the slip and the stages in the HTML. Each stage is one li with its word, the message from your side, the message to the customer, and the name of the next step in data-next. Three to five stages work. It suits a repair shop, a courier, a laundry, a print shop, a clinic or a course. There is no photo to replace.
 
 ## Dependencies
 
@@ -53,7 +33,8 @@ Use the project's own component structure, fonts, spacing and colour tokens wher
 ## Acceptance checks
 
 - The slip is exactly under the current stage at every width.
-- The button always names the next real action.
+- The slip button always names the next real step.
 - Both messages change together.
 - After the last stage the order can start again.
 - The stage words never wrap or touch.
+- The main button looks stronger than the button on the slip.

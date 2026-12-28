@@ -1,6 +1,6 @@
 # Loud Type
 
-Build a type-only hero for Bellow, a fictional studio for names, logos and packaging. The headline is the picture: four words on three lines that fill the screen from edge to edge at every size, and react when the visitor moves over them.
+Build a type-only hero for Bellow, a fictional studio for names, logos and packaging. The headline is the picture: any few words, broken into lines by the script, fill the screen from edge to edge at every size, and react when the visitor moves over them.
 
 ## Composition
 
@@ -27,15 +27,15 @@ Match these values. They were measured from the finished component.
 
 ## Interaction
 
-Measure the width of each letter at five points on the width axis, then solve for the one width that makes a line fill its row. Under the pointer, nearby letters grow wider and the others give up the same space, so both edges never move. The Volume range changes the weight from thin to black and refits the lines at once. Ease the letters toward their goal, and stop the animation loop when they arrive.
+Read the plain text of the heading. Measure the width of each letter at five points on the width axis, try every way to break the words into lines, and keep the one that fills the space best without stretching letters. Then solve for the one width that makes each line fill its row. Accents and commas count in the height of a line, so they never touch the next one. Under the pointer, nearby letters grow wider and the others give up the same space, so both edges never move. The Volume range changes the weight from thin to black and refits the lines at once. Ease the letters toward their goal, and stop the animation loop when they arrive.
 
 ## Accessibility and fallbacks
 
-The real headline is an `h1` with a plain sentence as its label, and the single letters are hidden from screen readers. The range gives keyboards and touch screens the same control over the type. Reduced motion turns off the pointer effect. With scripting off, the headline is simply large text that wraps. Wait for the font to load before measuring it.
+The real headline is an `h1` with plain text in the HTML. The script gives it that sentence as its label and hides the single letters from screen readers. The range gives keyboards and touch screens the same control over the type. Reduced motion turns off the pointer effect. With scripting off, the headline is simply large text that wraps. Wait for the font to load before measuring it.
 
 ## Content
 
-Headline: "We make brands loud." Sentence: "Bellow is a small studio for names, logos and packaging." Button: "Start a project". Link: "See the work".
+Headline: "We make brands loud." Sentence: "Bellow is a small studio for names, logos and packaging." Button: "Start a project". Link: "See the work". To use your own words, type plain text over the heading in the HTML; two to eight words work best. The section has no photo.
 
 ## Dependencies
 
@@ -47,7 +47,8 @@ Use the project's own component structure, fonts, spacing and colour tokens wher
 
 ## Acceptance checks
 
-- All three lines touch both margins from 320px to 1920px.
+- Plain text typed over the heading fills the screen by itself, on a laptop and a phone.
+- All lines touch both margins from 320px to 1920px.
 - The edges stay still while letters swell.
 - The button is visible at 1280 by 800 without scrolling.
 - The lightest weight still fills each line.

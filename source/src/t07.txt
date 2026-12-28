@@ -1,19 +1,19 @@
 === meta
 { dir: 'cta-sections/07-countdown', p: 'cw', title: 'Countdown', brand: 'Low Sun', style: 'One giant number', diff: 'easy', genre: 'playful',
-  summary: 'A festival countdown with one giant number, four units to count in, and a real calendar file.',
-  interaction: 'Switch between days, hours, minutes and seconds, then save the date to a calendar.',
+  summary: 'One giant number counts down to your date, with a ticket button and a real calendar file beside it.',
+  interaction: 'Buy a ticket, save the date, or switch the count between days, hours, minutes and seconds.',
   fonts: ['League Gothic', 'League Spartan:wght@400;600;700'],
   sig: 'one number as large as the page allows, counting in the unit you choose',
   crit: 'P5 H5 E5 S5 R5 V4 · weakest: S, countdowns are common; a single honest number at this size is not',
-  live: 'Gates open at 2pm on 1 June · the date is always in the future, so the calendar button for the gates always works',
+  live: 'Gates open at 2pm on 1 June · the date is always in the future, so the ticket button and the calendar button for the gates always work',
   doc: {
-    what: 'Build a call to action for Low Sun, a fictional music festival. It counts to a real date with a single number that fills the space, in whichever unit the visitor likes. The action is to save the date in a calendar, which works for real.',
-    comp: 'The number is the section: it stands on the bottom edge, as wide or as tall as the space allows. Above it, one row holds the headline on the left and the four units on the right. The date, the place and the button share a row between the two. On phones the units wrap into a row of four and the number fills the width.',
+    what: 'Build a call to action for Low Sun, a fictional music festival. It counts to a real date with a single number that fills the space, in whichever unit the visitor likes. The main action is to get tickets. A quieter second one saves the date in a calendar, which works for real.',
+    comp: 'The number is the section: it stands on the bottom edge, as wide or as tall as the space allows. Above it, one row holds the headline on the left and the four units on the right. The date, the place, "Get tickets" and "Save the date" share a row between the two. The sentence that says what is counted stands right above the number. On phones the units wrap into a row of four and the number fills the width.',
     art: 'Rose-red field with a very dark plum ink, and nothing else. League Gothic for the number, sized by its number of digits so that "160" and "13,824,000" both use all the space there is. League Spartan at 700 for the rest. No boxes around digits, no flipping cards, no sunset.',
-    inter: 'The number is worked out from the clock, so it is always right. Choosing hours, minutes or seconds changes the unit in the headline too: "Low Sun is 3,840 hours away." The seconds tick. Changing units slides the new number up from below in 380ms. "Put it in my calendar" builds an .ics file in the browser with the date, the place and a reminder, and downloads it.',
-    acc: 'The headline holds the full sentence for screen readers and is not live, so nobody hears every second. The units are radio buttons. The big number is hidden from screen readers because the headline already says it. Reduced motion removes the slide. With scripting off, the section shows the date and a plain sentence.',
-    content: 'Headline: "Low Sun is 160 days away." Facts: "1 to 3 June, Harbour Field. Gates open at 2pm." Button: "Put it in my calendar". The festival always takes place on the next 1 June, so the demo never runs out. Never claim that tickets are about to sell out.',
-    accept: ['The number matches the clock in all four units.', 'It is as large as the space allows at every length and never overflows.', 'The calendar file opens with the right date and place.', 'The date moves to the next year after the festival has begun.', 'No copy hurries the visitor.'] } }
+    inter: 'The number is worked out from the clock, so it is always right. Choosing hours, minutes or seconds changes the sentence above the number too: "3,840 hours until the gates open." The seconds tick. Changing units slides the new number up from below in 380ms. "Save the date" builds an .ics file in the browser with the date, the place and a reminder, and downloads it.',
+    acc: 'The sentence above the number holds the full count for screen readers and is not live, so nobody hears every second. The units are radio buttons. The big number is hidden from screen readers because the sentence already says it. Reduced motion removes the slide. With scripting off, the section shows the date and a plain sentence.',
+    content: 'Headline: "Three days by the harbour." Facts: "Gates open on Tuesday 1 June at 2pm, Harbour Field." Buttons: "Get tickets", "Save the date". Type over the headline freely; the script never touches it. Your date goes in one place, the `datetime` of the `<time>` tag, with `data-hours` for how long it lasts, `data-name` for the calendar title and `data-until` for the end of the sentence. The page writes the date in words from it. `data-yearly` moves a past date to the next year; delete it for a single event, and the count stops with "It has started." Use it for a sale, a wedding, a course or a launch. The festival is a sample. Never claim that tickets are about to sell out.',
+    accept: ['Changing the one `datetime` changes the number, the words and the calendar file.', 'The number matches the clock in all four units.', 'It is as large as the space allows at every length and never overflows.', 'The calendar file opens with the right date and place.', 'The date moves to the next year after the festival has begun.', 'No copy hurries the visitor.'] } }
 === css
 :root {
   --cw-bg: oklch(68% 0.2 12);
@@ -25,7 +25,7 @@
   --cw-tall: "League Gothic", Impact, sans-serif;
 }
 
-.cw { display: grid; grid-template-rows: auto auto 1fr; gap: 20px; padding: 36px max(32px, calc((100% - 1620px) / 2)) 0; }
+.cw { display: grid; grid-template-rows: auto auto auto 1fr; gap: 20px; padding: 36px max(32px, calc((100% - 1620px) / 2)) 0; }
 .cw-top, .cw-mid { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 40px; }
 .cw-title { font-size: clamp(1.75rem, 1.1rem + 2.1vw, 3.25rem); font-weight: 700; line-height: 1; letter-spacing: -0.045em; overflow-wrap: break-word; font-variant-numeric: tabular-nums; }
 .cw-units { display: flex; gap: 4px 24px; }
@@ -34,16 +34,19 @@
 .cw-units input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .cw-units label:has(:focus-visible) { outline: 3px solid var(--cw-focus); outline-offset: 6px; }
 .cw-facts { font-size: 1.25rem; line-height: 1.3; }
-.cw-act { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
+.cw-left { margin-bottom: -4px; font-size: 1.25rem; font-weight: 600; line-height: 1.2; text-align: center; font-variant-numeric: tabular-nums; }
+.cw-act { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .cw-go { min-height: 60px; padding: 4px 28px 0; border: 0; border-radius: 30px; background: var(--cw-ink); color: var(--cw-pale); font: 700 1.25rem/1 var(--cw-font); letter-spacing: -0.02em; white-space: nowrap; cursor: pointer; }
 .cw-go:hover { background: var(--cw-lift); }
+.cw-go[data-save] { background: none; color: var(--cw-ink); box-shadow: inset 0 0 0 3px var(--cw-ink); }
+.cw-go[data-save]:hover { background: var(--cw-pale); }
 .cw-go:active { transform: translateY(1px); }
 
 .cw-stage { display: grid; place-items: end center; min-height: 0; overflow: clip; container-type: size; }
 .cw-num { font: 400 calc(var(--size, 40) * 1px)/0.74 var(--cw-tall); letter-spacing: -0.02em; white-space: nowrap; font-variant-numeric: tabular-nums; transform-origin: 50% 100%; }
 /* Commas hang below the digits, so numbers that have them stand a little higher. */
 .cw-num[data-comma] { padding-bottom: 0.15em; }
-.cw-num[data-in] { animation: cw-up 380ms cubic-bezier(0.2, 0.9, 0.3, 1); }
+.cw-num[data-in] { animation: cw-up 380ms cubic-bezier(0.23, 1, 0.32, 1); }
 @keyframes cw-up { from { transform: translateY(60%); } to { transform: none; } }
 
 @media (max-width: 799px) {
@@ -63,7 +66,7 @@
 === html
 <section class="cw" aria-labelledby="cw-title">
   <div class="cw-top">
-    <h2 class="cw-title" id="cw-title" data-title>Low Sun starts on 1 June.</h2>
+    <h2 class="cw-title" id="cw-title">Three days by the harbour.</h2>
     <fieldset class="cw-units" aria-label="Count in" data-units>
       <label><input type="radio" name="cw-unit" value="days" checked>Days</label>
       <label><input type="radio" name="cw-unit" value="hours">Hours</label>
@@ -72,21 +75,24 @@
     </fieldset>
   </div>
   <div class="cw-mid">
-    <p class="cw-facts">1 to 3 June, Harbour Field.<br>Gates open at 2pm on 1 June. Sample festival.</p>
+    <!-- Your date goes in datetime. The page writes it in words and counts to it. -->
+    <p class="cw-facts">Gates open on <time datetime="2027-06-01T14:00" data-hours="57" data-name="Low Sun" data-until="until the gates open" data-yearly>1 June at 2pm</time>.<br><span data-place>Harbour Field</span>. Sample festival.</p>
     <div class="cw-act">
       <p role="status" data-say></p>
-      <button class="cw-go" type="button" data-primary>Put it in my calendar</button>
+      <button class="cw-go" type="button" data-save>Save the date</button>
+      <button class="cw-go" type="button" data-primary>Get tickets</button>
     </div>
   </div>
+  <p class="cw-left" data-left></p>
   <div class="cw-stage" data-stage aria-hidden="true"><p class="cw-num" data-num></p></div>
 </section>
 === js
 const SIZE = { days: 864e5, hours: 36e5, minutes: 6e4, seconds: 1e3 };
-const num = $('[data-num]'), stage = $('[data-stage]');
-// The next 1 June at 2pm, so the demo never runs out.
-const now = new Date();
-let gates = new Date(now.getFullYear(), 5, 1, 14);
-if (gates <= now) gates = new Date(now.getFullYear() + 1, 5, 1, 14);
+const num = $('[data-num]'), stage = $('[data-stage]'), when = $('time'), gates = new Date(when.dateTime);
+// A yearly event moves on to its next date, so the count never runs out.
+if ('yearly' in when.dataset) while (gates <= Date.now()) gates.setFullYear(gates.getFullYear() + 1);
+const hour = gates.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }).replace(':00', '').replace(' ', '').toLowerCase();
+when.textContent = `${gates.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })} at ${hour}`;
 
 let digits = 0;
 function fit() {
@@ -100,10 +106,10 @@ function fit() {
   num.style.setProperty('--size', Math.min((stage.clientWidth / w) * 99, stage.clientHeight / (real.includes(',') ? 0.9 : 0.75)));
 }
 function tick() {
-  const unit = $('input:checked').value, n = Math.ceil((gates - Date.now()) / SIZE[unit]);
+  const unit = $('input:checked').value, n = Math.max(0, Math.ceil((gates - Date.now()) / SIZE[unit]));
   num.textContent = n.toLocaleString('en-US');
   num.toggleAttribute('data-comma', n > 999);
-  $('[data-title]').textContent = `Low Sun is ${num.textContent} ${n === 1 ? unit.slice(0, -1) : unit} away.`;
+  $('[data-left]').textContent = n ? `${num.textContent} ${n === 1 ? unit.slice(0, -1) : unit} ${when.dataset.until}` : 'It has started.';
   if (num.textContent.length !== digits) { digits = num.textContent.length; fit(); }
 }
 $('[data-units]').addEventListener('change', () => {
@@ -112,17 +118,19 @@ $('[data-units]').addEventListener('change', () => {
   void num.offsetWidth; // Restart the slide
   num.dataset.in = '';
 });
-$('[data-primary]').addEventListener('click', () => {
-  const y = gates.getFullYear();
-  const file = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Low Sun//Demo//EN', 'BEGIN:VEVENT', `UID:low-sun-${y}@lowsun.example`, `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g, '')}`,
-    `DTSTART:${y}0601T140000`, `DTEND:${y}0603T230000`, 'SUMMARY:Low Sun', 'LOCATION:Harbour Field', 'DESCRIPTION:Gates open at 2pm. Sample festival.',
-    'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Low Sun is a week away', 'TRIGGER:-P7D', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+// Open your own ticket page here.
+$('[data-primary]').addEventListener('click', () => { $('[data-say]').textContent = 'A demo, so no tickets.'; });
+$('[data-save]').addEventListener('click', () => {
+  const name = when.dataset.name, stamp = (d) => d.toISOString().replace(/[-:]|\.\d+/g, ''), end = new Date(gates.getTime() + when.dataset.hours * 36e5);
+  const file = ['BEGIN:VCALENDAR', 'VERSION:2.0', `PRODID:-//${name}//EN`, 'BEGIN:VEVENT', `UID:${stamp(gates)}-${name.replace(/\W+/g, '-')}`, `DTSTAMP:${stamp(new Date())}`,
+    `DTSTART:${stamp(gates)}`, `DTEND:${stamp(end)}`, `SUMMARY:${name}`, `LOCATION:${$('[data-place]').textContent}`,
+    'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${name} is a week away`, 'TRIGGER:-P7D', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([file], { type: 'text/calendar' }));
-  a.download = 'low-sun.ics';
+  a.download = `${name.toLowerCase().replace(/\W+/g, '-')}.ics`;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-  $('[data-say]').textContent = 'Saved. Open the file to add it.';
+  $('[data-say]').textContent = 'Saved. Open the file.';
 });
 tick();
 setInterval(tick, 1000);

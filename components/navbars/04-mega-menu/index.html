@@ -28,6 +28,7 @@
   --mm-font-text: "Mulish", "Helvetica Neue", Arial, sans-serif;
 }
 
+html { scroll-padding-top: 88px; }
 html, body { margin: 0; overflow-x: clip; }
 body {
   display: flex;
@@ -40,8 +41,10 @@ body {
 }
 
 /* Header */
+/* The white row stays at the top while you scroll; the green band, --mm-band high, slides away above it. */
 .mm {
-  position: relative;
+  position: sticky;
+  top: calc(-1 * var(--mm-band, 44px));
   z-index: 30;
   color: var(--mm-ink);
   font-family: var(--mm-font-text);
@@ -420,7 +423,8 @@ body {
   }
   .mm-trigger:hover::after,
   .mm-dept[open] > .mm-trigger::after { transform: scaleX(1); }
-  .mm-dept.is-current > .mm-trigger::after { transform: scaleX(1); background: var(--mm-oak); }
+  .mm-dept.is-current > .mm-trigger { font-weight: 700; }
+  .mm-dept.is-current > .mm-trigger::after { height: 3px; transform: scaleX(1); background: var(--mm-oak); }
   .mm-dept.is-current[open] > .mm-trigger::after { background: var(--mm-ink); }
   .mm-chev { transform: none; transition: transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1); }
   .mm-dept[open] .mm-chev { transform: rotate(180deg); }
@@ -434,7 +438,15 @@ body {
     border-top: 1px solid var(--mm-rule);
     border-bottom: 1px solid var(--mm-rule);
     box-shadow: 0 24px 32px -24px var(--mm-shadow);
+    max-height: calc(100dvh - 72px);
+    overflow-y: auto;
   }
+  /* More or longer departments than one row can hold: they take a row of their own. */
+  .mm[data-two-rows] .mm-nav { grid-column: 1 / -1; grid-row: 2; border-top: 1px solid var(--mm-rule); }
+  .mm[data-two-rows] .mm-depts { justify-content: flex-start; margin-left: -12px; }
+  .mm[data-two-rows] .mm-actions { grid-column: 3; }
+  .mm[data-two-rows] .mm-trigger { min-height: 52px; }
+  .mm[data-two-rows] .mm-panel { max-height: calc(100dvh - 125px); }
   .mm[data-js] .mm-dept[open] > .mm-panel { animation: mm-in 240ms cubic-bezier(0.2, 0.8, 0.2, 1); }
   .mm[data-js][data-switching] .mm-dept[open] > .mm-panel { animation: none; }
   .mm-panel-in {
@@ -868,6 +880,19 @@ body {
   const triggers = Array.from(root.querySelectorAll('.mm-trigger'));
   const desk = window.matchMedia('(min-width: 1024px)');
   const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  // Room for the departments, and the height of the green band that scrolls away.
+  const band = root.querySelector('.mm-utility');
+  const row = root.querySelector('.mm-main-in');
+  const list = root.querySelector('.mm-depts');
+  const fit = () => {
+    root.style.setProperty('--mm-band', (band ? band.offsetHeight : 0) + 'px');
+    root.removeAttribute('data-two-rows');
+    if (desk.matches) root.toggleAttribute('data-two-rows', list.scrollWidth > nav.clientWidth + 1 || row.scrollWidth > row.clientWidth + 1);
+  };
+  fit();
+  window.addEventListener('resize', fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 
   const summaryOf = (d) => d.querySelector('summary');
   let openDept = null;

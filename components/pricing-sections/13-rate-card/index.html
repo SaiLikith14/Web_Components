@@ -47,8 +47,8 @@ main { flex: 1; }
   line-height: 1.5;
 }
 .rc *, .rc *::before, .rc *::after { box-sizing: border-box; }
-.rc :where(h2, h3, p, ul, dl, dd) { margin: 0; }
-.rc :where(ul) { padding: 0; list-style: none; }
+.rc :where(h2, h3, p, dl, dd) { margin: 0; }
+.rc :where(ul) { margin: 0; padding: 0; list-style: none; }
 .rc :where(a) { color: inherit; }
 .rc :focus-visible { outline: 2px solid var(--rc-blue); outline-offset: 3px; }
 
@@ -139,7 +139,7 @@ main { flex: 1; }
   font-variant-numeric: lining-nums;
 }
 .rc-what { display: grid; gap: 8px; align-content: start; }
-.rc-pkg h3 { font-family: var(--rc-font-display); font-weight: 500; font-size: 1.625rem; line-height: 1.15; text-wrap: balance; }
+.rc-pkg h3 { font-family: var(--rc-font-display); font-weight: 500; font-size: 1.625rem; line-height: 1.15; text-wrap: balance; overflow-wrap: break-word; }
 .rc-desc { color: var(--rc-ink-soft); }
 .rc-why { color: var(--rc-blue-2); font-size: 0.9375rem; font-weight: 500; }
 .rc-when, .rc-cost, .rc-inc { grid-column: 2; min-width: 0; }
@@ -166,11 +166,11 @@ main { flex: 1; }
 .rc[data-compare] .rc-ticks { display: flex; }
 
 /* Price, deposit, action */
-.rc-cost { display: grid; gap: 4px; align-content: start; }
+.rc-cost { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; align-content: start; }
 .rc-price {
   font-family: var(--rc-font-display);
   font-weight: 500;
-  font-size: 2.25rem;
+  font-size: 2.75rem;
   line-height: 1.05;
   font-variant-numeric: lining-nums tabular-nums;
 }
@@ -180,11 +180,11 @@ main { flex: 1; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
-  padding: 0 16px;
+  min-height: 48px;
+  padding: 0 32px;
   border: 1px solid var(--rc-blue);
   border-radius: 2px;
-  font: 500 0.9375rem/1.2 var(--rc-font-text);
+  font: 500 1rem/1.2 var(--rc-font-text);
   text-decoration: none;
   white-space: nowrap;
   color: var(--rc-blue);
@@ -193,7 +193,8 @@ main { flex: 1; }
 .rc-btn:hover { background: var(--rc-blue-wash); }
 .rc-btn-primary { background: var(--rc-blue); color: var(--rc-on-blue); }
 .rc-btn-primary:hover { background: var(--rc-blue-2); border-color: var(--rc-blue-2); }
-.rc-btn:active { transform: translateY(1px); }
+.rc-btn { transition: transform 140ms ease; }
+.rc-btn:active { transform: scale(0.97); }
 
 /* What's included */
 .rc-inc summary {
@@ -237,7 +238,7 @@ main { flex: 1; }
 }
 
 @media (min-width: 768px) {
-  .rc { padding: 48px 24px 64px; }
+  .rc { padding: 32px 24px 48px; }
   .rc-sheet { padding: 32px 40px 40px; }
   .rc-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: end; }
   .rc-pkg { grid-template-columns: 48px minmax(0, 1.2fr) minmax(0, 1fr); }
@@ -260,7 +261,7 @@ main { flex: 1; }
   }
   .rc-heads span:first-child { grid-column: 2; }
   .rc-heads span:last-child { text-align: right; }
-  .rc-pkg { grid-template-columns: 56px minmax(0, 1.25fr) minmax(0, 1.35fr) minmax(0, 0.9fr); column-gap: 32px; padding: 32px 0 24px; }
+  .rc-pkg { grid-template-columns: 56px minmax(0, 1.25fr) minmax(0, 1.35fr) minmax(0, 0.9fr); column-gap: 32px; row-gap: 4px; padding: 24px 0 16px; }
   .rc-what { grid-column: 2; }
   .rc-when { grid-column: 3; grid-row: 1; padding-top: 8px; }
   .rc-cost { grid-column: 4; grid-row: 1; }
@@ -269,7 +270,7 @@ main { flex: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .rc-bar, .rc-knob, .rc-inc summary::before { transition: none; }
+  .rc-bar, .rc-knob, .rc-btn, .rc-inc summary::before { transition: none; }
   .rc-btn:active { transform: none; }
 }
 </style>
@@ -303,12 +304,13 @@ main { flex: 1; }
       <span>Price</span>
     </div>
 
+    <!-- Type each price and its weeks once. The bars, and the deposit split from the percent at the foot, are worked out from them. -->
     <div class="rc-pkgs">
-      <article class="rc-pkg" data-rc-pkg="starter" aria-labelledby="rc-p-starter">
+      <article class="rc-pkg" aria-labelledby="rc-p-starter">
         <p class="rc-num" aria-hidden="true">1</p>
         <div class="rc-what">
           <h3 id="rc-p-starter">Starter identity</h3>
-          <p class="rc-desc">A wordmark, colours and type for a new venture finding its feet.</p>
+          <p class="rc-desc">A logo, colours and type for a new venture finding its feet.</p>
         </div>
         <div class="rc-when">
           <p class="rc-dur"><strong data-rc-weeks>3 weeks</strong><span data-rc-of></span></p>
@@ -317,14 +319,14 @@ main { flex: 1; }
         </div>
         <div class="rc-cost">
           <p class="rc-price" data-rc-price>$4,800</p>
-          <p class="rc-dep" data-rc-dep>$1,920 deposit, $2,880 on handover</p>
-          <p class="rc-act"><a class="rc-btn" href="mailto:studio@noorhaddad.example?subject=Enquiry%3A%20Starter%20identity">Enquire about this package</a></p>
+          <p class="rc-dep"><span data-rc-dep>$1,920</span> to book, <span data-rc-rest>$2,880</span> at the end</p>
+          <p class="rc-act"><a class="rc-btn" href="mailto:studio@noorhaddad.example?subject=Enquiry%3A%20Starter%20identity">Enquire<span class="rc-sr"> about Starter identity</span></a></p>
         </div>
         <details class="rc-inc">
           <summary>What’s included</summary>
           <ul>
             <li>One kickoff call and a short brief</li>
-            <li>Two wordmark routes, one refined</li>
+            <li>Two logo ideas, one finished</li>
             <li>Colour and type pairing</li>
             <li>A one-page usage sheet</li>
             <li>Files for print and screen</li>
@@ -333,7 +335,7 @@ main { flex: 1; }
         </details>
       </article>
 
-      <article class="rc-pkg" data-rc-pkg="full" aria-labelledby="rc-p-full">
+      <article class="rc-pkg" aria-labelledby="rc-p-full">
         <p class="rc-num" aria-hidden="true">2</p>
         <div class="rc-what">
           <h3 id="rc-p-full">Full identity</h3>
@@ -347,15 +349,15 @@ main { flex: 1; }
         </div>
         <div class="rc-cost">
           <p class="rc-price" data-rc-price>$12,500</p>
-          <p class="rc-dep" data-rc-dep>$5,000 deposit, $7,500 on handover</p>
-          <p class="rc-act"><a class="rc-btn rc-btn-primary" href="mailto:studio@noorhaddad.example?subject=Enquiry%3A%20Full%20identity">Enquire about this package</a></p>
+          <p class="rc-dep"><span data-rc-dep>$5,000</span> to book, <span data-rc-rest>$7,500</span> at the end</p>
+          <p class="rc-act"><a class="rc-btn rc-btn-primary" href="mailto:studio@noorhaddad.example?subject=Enquiry%3A%20Full%20identity">Enquire<span class="rc-sr"> about Full identity</span></a></p>
         </div>
         <details class="rc-inc">
           <summary>What’s included</summary>
           <ul>
-            <li>Research and a positioning workshop</li>
-            <li>Logo suite and monogram</li>
-            <li>Colour, type and grid system</li>
+            <li>Research and a half-day workshop</li>
+            <li>A full set of logos</li>
+            <li>Colours, type and layout rules</li>
             <li>Stationery and social templates</li>
             <li>A 24-page brand guide</li>
             <li>Two rounds of changes</li>
@@ -363,7 +365,7 @@ main { flex: 1; }
         </details>
       </article>
 
-      <article class="rc-pkg" data-rc-pkg="web" aria-labelledby="rc-p-web">
+      <article class="rc-pkg" aria-labelledby="rc-p-web">
         <p class="rc-num" aria-hidden="true">3</p>
         <div class="rc-what">
           <h3 id="rc-p-web">Identity plus website</h3>
@@ -376,16 +378,16 @@ main { flex: 1; }
         </div>
         <div class="rc-cost">
           <p class="rc-price" data-rc-price>$21,000</p>
-          <p class="rc-dep" data-rc-dep>$8,400 deposit, $12,600 on handover</p>
-          <p class="rc-act"><a class="rc-btn" href="mailto:studio@noorhaddad.example?subject=Enquiry%3A%20Identity%20plus%20website">Enquire about this package</a></p>
+          <p class="rc-dep"><span data-rc-dep>$8,400</span> to book, <span data-rc-rest>$12,600</span> at the end</p>
+          <p class="rc-act"><a class="rc-btn" href="mailto:studio@noorhaddad.example?subject=Enquiry%3A%20Identity%20plus%20website">Enquire<span class="rc-sr"> about Identity plus website</span></a></p>
         </div>
         <details class="rc-inc">
           <summary>What’s included</summary>
           <ul>
             <li>Everything in Full identity</li>
-            <li>Site map and wireframes</li>
+            <li>A plan of every page</li>
             <li>Design for up to eight pages</li>
-            <li>Build on a simple editable CMS</li>
+            <li>A site you can edit yourself</li>
             <li>Launch checks and a handover call</li>
             <li>Thirty days of fixes after launch</li>
           </ul>
@@ -394,8 +396,8 @@ main { flex: 1; }
     </div>
 
     <dl class="rc-terms">
-      <div><dt>Day rate</dt><dd data-rc-day>$750 a day for smaller jobs and changes after handover.</dd></div>
-      <div><dt>Deposit</dt><dd data-rc-depnote>40% to book a start date, the rest on handover.</dd></div>
+      <div><dt>Day rate</dt><dd>$750 a day for smaller jobs and changes after handover.</dd></div>
+      <div><dt>Deposit</dt><dd data-rc-depnote>40% to book a start date, the rest at the end.</dd></div>
       <div><dt>Availability</dt><dd>Sample: next start dates from March 2027.</dd></div>
     </dl>
 
@@ -410,57 +412,37 @@ main { flex: 1; }
   if (!root) return;
   root.setAttribute('data-js', '');
 
-  // Sample data in US dollars.
-  const PACKAGES = {
-    starter: { name: 'Starter identity', price: 4800, weeks: 3 },
-    full: { name: 'Full identity', price: 12500, weeks: 7 },
-    web: { name: 'Identity plus website', price: 21000, weeks: 12 },
-  };
-  const DEPOSIT = 0.4;
-  const DAY_RATE = 750;
+  // Names, prices, weeks and the deposit percent are read from the page, so there is nothing to change down here.
   const TICK_STEPS = 4;
-
-  const cents = (n) => Math.round(n * 100) / 100;
-  const split = (price) => {
-    const deposit = cents(price * DEPOSIT);
-    return { deposit, balance: cents(price - deposit) };
-  };
-  const maxWeeks = () => Math.max(...Object.values(PACKAGES).map((p) => p.weeks));
-  const scaleFor = (weeks, max) => weeks / max;
+  const amount = (el) => Number(el.textContent.replace(/[^\d.]/g, ''));
+  const [, before, after] = root.querySelector('[data-rc-price]').textContent.trim().match(/^([^\d]*)[\d.,]+(.*)$/);
+  const money = (n) => before + n.toLocaleString('en-US', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 }) + after;
+  const share = parseFloat(root.querySelector('[data-rc-depnote]').textContent) / 100;
+  const packages = [...root.querySelectorAll('.rc-pkg')].map((el) => ({
+    el,
+    name: el.querySelector('h3').textContent.trim(),
+    price: amount(el.querySelector('[data-rc-price]')),
+    label: el.querySelector('[data-rc-weeks]').textContent.trim(),
+    weeks: amount(el.querySelector('[data-rc-weeks]')),
+  }));
+  const max = Math.max(...packages.map((p) => p.weeks));
   const ticks = (max, steps) => {
     const out = [];
     for (let i = 0; i <= steps; i += 1) out.push(Math.round((max * i) / steps));
     return out;
   };
 
-  const fmt = {};
-  const money = (n) => {
-    const whole = Math.abs(n - Math.round(n)) < 0.005;
-    const key = whole ? 'w' : 'c';
-    if (!fmt[key]) {
-      fmt[key] = new Intl.NumberFormat('en-US', {
-        style: 'currency', currency: 'USD',
-        minimumFractionDigits: whole ? 0 : 2, maximumFractionDigits: whole ? 0 : 2,
-      });
-    }
-    return fmt[key].format(whole ? Math.round(n) : n);
-  };
-  const weeksLabel = (n) => n + (n === 1 ? ' week' : ' weeks');
-
-  const max = maxWeeks();
   const tickText = ticks(max, TICK_STEPS);
 
-  // Fill every figure and bar from the data.
-  Object.keys(PACKAGES).forEach((id) => {
-    const p = PACKAGES[id];
-    const el = root.querySelector('[data-rc-pkg="' + id + '"]');
-    const s = split(p.price);
-    el.querySelector('[data-rc-price]').textContent = money(p.price);
-    el.querySelector('[data-rc-dep]').textContent = money(s.deposit) + ' deposit, ' + money(s.balance) + ' on handover';
-    el.querySelector('[data-rc-weeks]').textContent = weeksLabel(p.weeks);
+  packages.forEach((p) => {
+    const { el } = p;
+    const deposit = Math.round(p.price * share * 100) / 100;
+    el.querySelector('[data-rc-dep]').textContent = money(deposit);
+    el.querySelector('[data-rc-rest]').textContent = money(Math.round((p.price - deposit) * 100) / 100);
+    el.querySelector('.rc-btn .rc-sr').textContent = ' about ' + p.name;
     const bar = el.querySelector('[data-rc-bar]');
     bar.style.setProperty('--rc-weeks', String(p.weeks));
-    bar.style.setProperty('--rc-scale', String(scaleFor(p.weeks, max)));
+    bar.style.setProperty('--rc-scale', String(p.weeks / max));
     bar.textContent = '';
     for (let i = 0; i < p.weeks; i += 1) bar.append(document.createElement('span'));
     const tickRow = el.querySelector('[data-rc-ticks]');
@@ -471,9 +453,6 @@ main { flex: 1; }
       tickRow.append(span);
     });
   });
-  root.querySelector('[data-rc-day]').textContent = money(DAY_RATE) + ' a day for smaller jobs and changes after handover.';
-  root.querySelector('[data-rc-depnote]').textContent = Math.round(DEPOSIT * 100) + '% to book a start date, the rest on handover.';
-
   const live = root.querySelector('[data-rc-live]');
   let liveTimer = 0;
   const announce = (text) => {
@@ -490,7 +469,7 @@ main { flex: 1; }
     root.toggleAttribute('data-compare', on);
     note.textContent = on ? 'All bars share one ' + max + '-week scale.' : 'Each bar shows its own weeks.';
     root.querySelectorAll('[data-rc-of]').forEach((el) => { el.textContent = on ? 'of ' + max : ''; });
-    const parts = Object.values(PACKAGES).map((p) => p.name + ' ' + weeksLabel(p.weeks));
+    const parts = packages.map((p) => p.name + ' ' + p.label);
     announce(on
       ? 'Timelines on a shared ' + max + '-week scale: ' + parts.join(', ') + '.'
       : 'Each timeline shown at its own length.');

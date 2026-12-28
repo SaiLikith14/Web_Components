@@ -5,8 +5,9 @@ Build the navigation for Ivy Park, a fictional illustrator, as a loose, airy bar
 ## Composition
 
 - Root: `<header class="su">` with a skip link and a bar (`.su-bar`) holding the identity block (name link with doodle, then the sub-line), a Menu button, and `<nav aria-label="Main" id="su-sheet">` with five links.
-- 1024px and up: flex, space-between, capped at 1280px, padding 40px 48px 32px. Name 32px; links 19px, 48px apart.
-- 768px to 1023px: the same row, 32px padding, 18px links 32px apart.
+- The bar stays at the top while you scroll: `position: sticky` with a small negative `top`, so the air above the name slides away and the page fades out softly under the bar.
+- 1024px and up: flex, space-between, capped at 1280px, 48px side padding. Name 32px; links 19px, up to 48px apart, closer in a narrower window. Too many for one row wrap to a second.
+- 768px to 1023px: the same row, 18px links 32px apart.
 - Below 768px: the name block and Menu share the row. The nav becomes a sheet that drops under the bar, inset 12px each side: 28px links stacked, each with its scribble drawn.
 - Each link is `position: relative` and holds its label, its scribble SVG (absolute, `calc(100% + 8px)` wide, 12px tall, 4px above the bottom edge) and, on the current page, a ring SVG (`calc(100% + 32px)` wide) around the word.
 - Sample page: a paint shop front page with photographs, on the same 1280px container as the bar.
@@ -37,7 +38,7 @@ Build the navigation for Ivy Park, a fictional illustrator, as a loose, airy bar
 
 ## Content
 
-Name, location and link labels are placeholders. Replace the scribbles with your own drawings; keep `pathLength="1"`.
+Name, location and link labels are placeholders. To make it yours, type over the names, add or delete an `<li>`, and move `aria-current="page"` together with the ring drawing beside it. Every scribble stretches to its word, so any of the five fits any name; to use your own drawings, keep `pathLength="1"`.
 
 ## Dependencies
 
@@ -53,6 +54,7 @@ Google Fonts: DM Sans (optical size 9 to 40, weight 400 to 700). No libraries.
 
 - [ ] Hover and keyboard focus draw a different scribble under each link.
 - [ ] The current page is circled and the ring draws once on load.
+- [ ] Scrolled down, the name and the links are still at the top.
 - [ ] At 390px Menu opens a sheet where every link shows its scribble.
 - [ ] Esc, a tap outside and choosing a link close the sheet; Esc returns focus to Menu.
 - [ ] Reduced motion shows scribbles without drawing.

@@ -8,12 +8,12 @@
   crit: 'P5 H5 E5 S5 R5 V4 · weakest: V, planes and clouds are expected, so the climb itself is the picture',
   doc: {
     what: 'Build a hero for Upper Air, a fictional small airline. The screen is the view from the nose of a plane. At the bottom of the altitude slider it is inside dull, dark cloud. Raising it lifts the view through the layer until the plane skims over a white sea of cloud under a deep blue sky.',
-    comp: 'The headline runs in one thin line across the top of the sky. The clouds fill everything under the middle. Along the bottom runs a white strip like a boarding pass, cut in three fields: the sentence, the altitude with its slider, and the button.',
+    comp: 'The headline runs in one thin line across the top of the sky, or in two when the words need it. The clouds fill everything under the middle. Along the bottom runs a white strip like a boarding pass, cut in three fields: the sentence, the altitude with its slider, and the button.',
     art: 'High noon light. The sky goes from a dense cobalt at the top to pale haze at the horizon; the clouds are white where the sun meets them and soft blue grey in their folds. K2D, very thin and very large for the headline. The strip is white with cobalt ink.',
     inter: 'On load the plane climbs out of the grey in about four seconds. The slider holds any height in between. Moving the pointer sideways banks the horizon by a few degrees and keeps the clouds rolling by; without input the flight glides to a stop.',
     acc: 'The headline is a real h1 in white on a sky and a murk that are both kept dark enough. The slider speaks feet and what is outside. With reduced motion the view changes at once and nothing drifts. Without WebGL or scripting a still sky over a white bank remains.',
-    content: 'Headline: "Above the weather." Sentence: "Forty seats, two windows each, one very good coffee." Button: "Find a seat". Altitude from 4,000 to 38,000 feet. Say that the airline is a sample.',
-    accept: ['Clouds have depth: near ones cover far ones and shade themselves.', 'Low down the picture is dull and dark; high up it is bright.', 'The headline can be read at every altitude.', 'The clouds come to rest a few seconds after the last touch.', 'The headline, the sentence and the button are visible at 1280 by 800.'] } }
+    content: 'Headline: "Above the weather." Sentence: "Forty seats, two windows each, one very good coffee." Button: "Find a seat". Altitude from 4,000 to 38,000 feet. Say that the airline is a sample. To use your own words, type them in the h1 as plain text: they are split into lines and fitted.',
+    accept: ['Clouds have depth: near ones cover far ones and shade themselves.', 'Low down the picture is dull and dark; high up it is bright.', 'Any headline typed in the h1 fits above the clouds and can be read at every altitude.', 'The clouds come to rest a few seconds after the last touch.', 'The headline, the sentence and the button are visible at 1280 by 800.'] } }
 === css
 :root {
   --uaw-bg: oklch(98% 0.008 240);
@@ -32,7 +32,7 @@
 .uaw:not([data-live]) .uaw-high { visibility: hidden; } /* a control that has nothing to move */
 .uaw-top { position: absolute; left: 40px; right: 40px; top: 24px; color: var(--uaw-bg); pointer-events: none; }
 .uaw-top p { font-size: 1.125rem; font-weight: 600; }
-.uaw-top h1 { margin: 20px 0 0 -0.05em; font: 200 min(11.7cqi, 25svh)/0.95 var(--uaw-font); letter-spacing: -0.055em; white-space: nowrap; }
+.uaw-top h1 { margin: 20px 0 0 -0.05em; font: 200 min(11.7cqi, 25svh)/0.95 var(--uaw-font); letter-spacing: -0.055em; }
 .uaw-pass { position: absolute; left: 24px; right: 24px; bottom: 24px; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.3fr) auto; align-items: center; border-radius: 10px; background: var(--uaw-bg); }
 .uaw-pass > * { padding: 20px 28px; min-height: 104px; display: grid; align-content: center; }
 .uaw-pass > * + * { border-left: 2px dashed var(--uaw-line); }
@@ -50,7 +50,7 @@
 @media (max-width: 767px), (max-width: 1023px) and (orientation: portrait) {
   .uaw { min-height: 740px; }
   .uaw-top { left: 20px; right: 20px; top: 20px; }
-  .uaw-top h1 { font-size: min(20.5cqi, 15svh); line-height: 0.88; white-space: normal; }
+  .uaw-top h1 { font-size: min(20.5cqi, 15svh); line-height: 0.92; }
   .uaw-pass { left: 12px; right: 12px; bottom: 12px; grid-template-columns: minmax(0, 1fr); }
   .uaw-pass > * { min-height: 0; padding: 16px 20px; }
   .uaw-pass > * + * { border-left: 0; border-top: 2px dashed var(--uaw-line); }
@@ -70,6 +70,10 @@
 const canvas = $('canvas'), slider = $('input'), feet = $('.uaw-high b'), says = $('.uaw-high span'), still = matchMedia('(prefers-reduced-motion: reduce)');
 const tell = () => { const v = Number(slider.value); feet.textContent = `${((4 + Math.round(v * 0.34)) * 1000).toLocaleString('en-US')} ft`; says.textContent = v < 22 ? 'Rain, as announced' : v < 52 ? 'Grey in every window' : v < 78 ? 'It is getting brighter' : 'Sun, and nothing else'; slider.setAttribute('aria-valuetext', `${feet.textContent}. ${says.textContent}`); };
 tell();
+
+{{kit:headline}}
+const title = $('h1'), slim = matchMedia('(max-width: 767px), (max-width: 1023px) and (orientation: portrait)'), fitTitle = () => fitHeadline(title, { lines: slim.matches ? 4 : 2, room: () => ({ width: title.parentElement.clientWidth, height: root.clientHeight * (slim.matches ? 0.40 : 0.32) }) });
+document.fonts.ready.then(() => { fitTitle(); new ResizeObserver(fitTitle).observe(root); });
 
 {{kit:sheet}}
 {{kit:motor}}

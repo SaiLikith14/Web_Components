@@ -4,27 +4,11 @@ Build a feature section for Common Kiln, a fictional shared pottery studio. Four
 
 ## Composition
 
-Two columns. The left one, five parts of twelve, holds the headline at the top and the four lines at the bottom. The right one, seven parts, is a photo that runs to the top, right and bottom edges with no rounding. On phones the order is headline, photo in a 4:3 frame, then the lines.
+Two columns. The left one, five parts of twelve, holds the headline at the top, then the four lines and one solid button at the bottom. The right one, seven parts, is a photo that runs to the top, right and bottom edges with no rounding. On phones the order is headline, photo in a 4:3 frame, then the lines.
 
 ## Art direction
 
-A flat celadon glaze green as the field, with a very dark green for all text and rules. Hedvig Letters Serif for the headline and the four lines, Hedvig Letters Sans for the sentences. Rules are 1px, full width. The open and closed sign is a plus that loses its upright. No boxes, shadows or icons.
-
-## Exact values
-
-Match these values. They were measured from the finished component.
-
-**Colours**
-
-- `#a5d3c0` bg (page background, fills)
-- `#072820` ink (text, fills)
-- `#639182` line (lines)
-- `#072820` focus (focus ring)
-
-**Type and sizes**
-
-- Largest words ("A whole studio, shared.") at 1440px wide: Hedvig Letters Serif, 79px, weight 400, line height 0.98, letter spacing -0.03em. At 390px wide: 54.6px.
-- Body text: Hedvig Letters Sans, 17px, weight 400, line height 1.45, letter spacing 0, in `#072820`.
+A flat celadon glaze green as the field, with a very dark green for all text and rules. Hedvig Letters Serif for the headline and the four lines, Hedvig Letters Sans for the sentences. Rules are 1px, full width. The open and closed sign is a plus that loses its upright. The button is the only solid shape: dark green with celadon text and square corners. No other boxes, shadows or icons.
 
 ## Interaction
 
@@ -36,7 +20,7 @@ The lines are native details elements sharing one name, so the browser closes th
 
 ## Content
 
-Headline: "A whole studio, shared." Lines: "A wheel of your own", "Glazes we have tested", "Help when it cracks", "A shelf with your name". One sentence or two for each. Link: "Book a visit". The studio is fictional.
+Headline: "A whole studio, shared." Lines: "A wheel of your own", "Glazes we have tested", "Help when it cracks", "A shelf with your name". One sentence or two for each. Button: "Book a visit". The studio is fictional. To make it yours, type over the heading, the four lines and the button in the HTML, and give each img in the stage your own src and alt. The first photo belongs to the first line, and so on. A gym, a clinic, a hotel or any other service can use it as it is.
 
 ## Dependencies
 
@@ -53,3 +37,4 @@ Use the project's own component structure, fonts, spacing and colour tokens wher
 - With scripting off, every line still opens.
 - Nothing jumps sideways when a line opens.
 - On a phone the photo sits between the headline and the lines.
+- The button is the only solid shape in the text column and can be seen without scrolling on a laptop.

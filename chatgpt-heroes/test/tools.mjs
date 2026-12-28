@@ -73,10 +73,8 @@ try{
    await frame.locator('button').click()
    assert.equal(await frame.locator('h1').textContent(),'Good evening.')
    await el('#close').click()
-   const starter=await save('#starter')
-   assert.match(starter,/Sunset/)
    await el('#restart').click()
-   assert.equal(await text('#percent'),'0% ready')
+   assert.match(await text('#suggest'),/orbit init/)
   }else if(id==='receipt'){
    assert.equal(await text('#total'),'$28.49')
    await el('.printRow').nth(1).click()

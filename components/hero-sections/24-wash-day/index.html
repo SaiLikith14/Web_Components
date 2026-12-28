@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wash Day hero for Saltgrass Linen</title>
-<meta name="description" content="The headline is printed on a bed sheet on a washing line. It takes the wind, and you can pull it.">
+<meta name="description" content="The headline is printed on a sheet on a washing line. It takes the wind, and you can pull it.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rozha+One&amp;family=Ysabeau+Office:wght@500;700&amp;display=swap" rel="stylesheet">
 <style>
 /* Hallmark · hero · custom · component scope · signature: a headline you can grab by the corner */
-/* Hallmark · pre-emit critique: P5 H5 E5 S5 R4 V5 · weakest: R, the headline has to survive folds, so it must stay short and heavy */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R4 V5 · weakest: R, the headline has to survive folds, so it needs a heavy face and room to the hem */
 :root {
   --wd-field: oklch(37% 0.085 157);
   --wd-sheet: oklch(91% 0.045 8);
@@ -44,8 +44,6 @@ body { background: var(--wd-bg); color: var(--wd-ink); font-family: var(--wd-fon
 .wd-pegs { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
 .wd-pegs i { position: absolute; top: -20px; width: 12px; height: 46px; margin-left: -6px; border-radius: 3px 3px 5px 5px; background: linear-gradient(90deg, var(--wd-peg) 0 45%, var(--wd-peg-dark) 45% 55%, var(--wd-peg) 55%); }
 .wd-word { position: absolute; inset: 0; display: grid; place-content: center; background: var(--wd-sheet); color: var(--wd-field); font: 400 min(17.2cqw, 42cqh)/0.92 var(--wd-print); letter-spacing: -0.015em; text-align: center; }
-.wd-word span { display: block; white-space: nowrap; }
-.wd-word i { font-style: normal; }
 .wd[data-live] .wd-word { opacity: 0; }
 .wd canvas { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; touch-action: pan-y; }
 .wd-foot { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; }
@@ -71,7 +69,6 @@ body { background: var(--wd-bg); color: var(--wd-ink); font-family: var(--wd-fon
   .wd { height: auto; min-height: 100svh; padding: 12px 20px 24px; }
   .wd-line { flex: none; height: 55svh; margin: 28px 0 32px; }
   .wd-word { font-size: min(27cqw, 30cqh); line-height: 0.95; }
-  .wd-word i { display: block; }
   .wd-foot { display: grid; gap: 16px; }
   .wd-say { font-size: 1.375rem; }
   .wd-act { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: end; }
@@ -86,7 +83,7 @@ body { background: var(--wd-bg); color: var(--wd-ink); font-family: var(--wd-fon
     <div class="wd-top"><p class="wd-brand">Saltgrass Linen</p><a href="#">How we wash</a></div>
     <div class="wd-line">
       <svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 Q50 28 100 0"/></svg>
-      <h1 class="wd-word" id="wd-word" aria-label="Dried by the wind."><span><i>Dried</i> <i>by the</i></span><span>wind.</span></h1>
+      <h1 class="wd-word" id="wd-word">Dried by the wind.</h1>
       <canvas aria-hidden="true"></canvas>
       <div class="wd-pegs" aria-hidden="true"></div>
     </div>
@@ -110,6 +107,35 @@ body { background: var(--wd-bg); color: var(--wd-ink); font-family: var(--wd-fon
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const WIND = ['Still', 'Light', 'Fresh', 'Strong'];
   $('[data-primary]').addEventListener('click', () => { note.textContent = 'This is a demo, so the shop door is painted on.'; });
+
+  // Any headline works. Type plain text in the heading: it is split into even lines and only shrinks when it has to.
+  // To choose the lines yourself, wrap each one in a <span>. room() returns the space the words may use, in pixels.
+  const typed = new WeakMap();
+  function fitHeadline(h, { lines = 3, room }) {
+    if (!typed.has(h)) typed.set(h, { words: h.textContent.trim().split(/\s+/), own: [...h.querySelectorAll(':scope > span')].map((s) => s.textContent.trim().replace(/\s+/g, ' ')).filter(Boolean) });
+    h.style.fontSize = '';
+    const { words, own } = typed.get(h), css = getComputedStyle(h), cap = parseFloat(css.fontSize), high = (parseFloat(css.lineHeight) || cap * 1.1) / cap, { width, height } = room();
+    const pen = fitHeadline.pen ??= document.createElement('canvas').getContext('2d');
+    pen.font = `${css.fontStyle} ${css.fontWeight} ${cap}px ${css.fontFamily}`; pen.letterSpacing = css.letterSpacing === 'normal' ? '0px' : css.letterSpacing;
+    const long = (t) => pen.measureText(css.textTransform === 'uppercase' ? t.toUpperCase() : t).width, size = (set) => Math.min(cap, (cap * width) / Math.max(...set.map(long)), height / (set.length * high));
+    // The most even way to break the words into n lines
+    const split = (from, n) => {
+      if (n === 1) return [words.slice(from).join(' ')];
+      let best = null, least = Infinity;
+      for (let i = from + 1; i <= words.length - n + 1; i++) { const set = [words.slice(from, i).join(' '), ...split(i, n - 1)], w = Math.max(...set.map(long)); if (w < least) { least = w; best = set; } }
+      return best;
+    };
+    const ways = Array.from({ length: Math.min(lines, words.length) }, (_, i) => split(0, i + 1)), top = Math.max(...ways.map(size));
+    const set = own.length > 1 && size(own) >= top * 0.8 ? own : ways.find((w) => size(w) >= top * 0.94), px = Math.floor(size(set) * 10) / 10;
+    h.removeAttribute('aria-label');
+    h.replaceChildren(...set.flatMap((t, i) => { const s = document.createElement('span'); s.style.display = 'block'; s.style.whiteSpace = 'nowrap'; s.textContent = t; return i ? [' ', s] : [s]; }));
+    h.style.fontSize = `${px}px`;
+    return { lines: set, px };
+  }
+
+  const ready = document.fonts.load('400 100px "Rozha One"', word.textContent).catch(() => {}).then(() => document.fonts.ready);
+  // The print stays well inside the hem, so no fold or gust can take a letter off the sheet
+  const fit = () => fitHeadline(word, { lines: line.clientWidth < 700 ? 5 : 3, room: () => ({ width: line.clientWidth * 0.84, height: line.clientHeight * 0.7 }) });
 
   const NX = 64, NY = 34, N = (NX + 1) * (NY + 1), DEEP = 1500;
   const pos = new Float32Array(N * 3), was = new Float32Array(N * 3), out = new Float32Array(N * 8), pinned = new Int8Array(N);
@@ -151,7 +177,7 @@ body { background: var(--wd-bg); color: var(--wd-ink); font-family: var(--wd-fon
     const sag = (u) => 4 * u * (1 - u) * Math.min(26, W * 0.02);
 
     function size() {
-      W = line.clientWidth; H = line.clientHeight;
+      W = line.clientWidth; H = line.clientHeight; fit();
       const k = Math.min(devicePixelRatio || 1, 2);
       canvas.style.inset = `${-PAD}px`; canvas.style.width = `${W + PAD * 2}px`; canvas.style.height = `${H + PAD * 2}px`;
       canvas.width = (W + PAD * 2) * k; canvas.height = (H + PAD * 2) * k; gl.viewport(0, 0, canvas.width, canvas.height);
@@ -256,9 +282,13 @@ body { background: var(--wd-bg); color: var(--wd-ink); font-family: var(--wd-fon
     $('.wd-shake').addEventListener('click', () => { if (still.matches) { note.textContent = 'It would ripple, but your device asks for less motion.'; return; } gust = 5; note.textContent = 'Shaken. Not a crease left.'; wake(); });
     new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) wake(); }).observe(line);
     canvas.addEventListener('webglcontextlost', () => { delete root.dataset.live; });
-    document.fonts.load('400 100px "Rozha One"', 'Dried by the wind.').catch(() => {}).then(() => document.fonts.ready).then(() => { root.dataset.live = ''; label(); size(); new ResizeObserver(() => { if (line.clientWidth !== W || line.clientHeight !== H) size(); }).observe(line); });
+    ready.then(() => { root.dataset.live = ''; label(); size(); new ResizeObserver(() => { if (line.clientWidth !== W || line.clientHeight !== H) size(); }).observe(line); });
+    return true;
   }
-  try { start(); } catch (e) { console.warn(e.message); }
+  let drawn = false;
+  try { drawn = start(); } catch (e) { console.warn(e.message); }
+  // Without WebGL the headline still has to fit
+  if (!drawn) ready.then(() => { fit(); new ResizeObserver(() => fit()).observe(line); });
 })();
 </script>
 </body>

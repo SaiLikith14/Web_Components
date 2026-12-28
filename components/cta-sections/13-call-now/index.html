@@ -42,18 +42,20 @@ body { background: var(--cn-bg); color: var(--cn-ink); font-family: var(--cn-fon
 .cn-copy:hover { text-decoration-thickness: 5px; }
 .cn-copy:active { transform: translateY(1px); }
 
-.cn-num { align-self: center; justify-self: center; padding: 0 0.04em; color: inherit; font-size: min(31vw, 33rem); font-weight: 800; line-height: 0.82; letter-spacing: -0.045em; word-spacing: -0.24em; text-decoration: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cn-num { align-self: center; justify-self: center; padding: 0 0.04em; color: inherit; font-size: 19vw; font-weight: 800; line-height: 0.82; letter-spacing: -0.045em; word-spacing: -0.2em; text-align: center; text-decoration: none; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cn-num span { display: block; }
 .cn-num:hover { color: var(--cn-lift); }
 .cn-num:active { transform: translateY(2px); }
 .cn-num:focus-visible { outline-width: 5px; outline-offset: -4px; }
 
-.cn-wait { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: 24px 56px; padding: 28px var(--side) 24px; background: var(--cn-ink); color: var(--cn-hot); }
+.cn-wait { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); align-items: start; gap: 24px 56px; padding: 28px var(--side) 24px; background: var(--cn-ink); color: var(--cn-hot); }
 .cn-kinds legend { padding-bottom: 8px; font-weight: 700; }
 .cn-kinds label { position: relative; display: flex; align-items: center; min-height: 44px; padding: 0 12px; margin-inline: -12px; font-weight: 700; cursor: pointer; }
 .cn-kinds label:hover { background: var(--cn-lift); }
 .cn-kinds label:has(:checked) { background: var(--cn-hot); color: var(--cn-ink); }
 .cn-kinds label:has(:focus-visible) { outline: 3px solid var(--cn-hot); outline-offset: 3px; }
 .cn-kinds input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.cn-all { display: grid; gap: 32px; }
 .cn-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 40px; list-style: none; counter-reset: step; }
 .cn-steps li { max-width: 24ch; font-size: 1.625rem; font-weight: 500; line-height: 1.2; counter-increment: step; }
 .cn-steps li::before { content: counter(step); display: block; padding-bottom: 8px; font-size: 3.25rem; font-weight: 800; line-height: 0.9; }
@@ -61,7 +63,7 @@ body { background: var(--cn-bg); color: var(--cn-ink); font-family: var(--cn-fon
 
 @media (max-width: 899px) {
   .cn { --side: 20px; font-size: 1.375rem; }
-  .cn-num { padding-block: 24px; }
+  .cn-num { padding-block: 0.1em; }
   .cn-wait { grid-template-columns: minmax(0, 1fr); }
   .cn-kinds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
   .cn-kinds legend { grid-column: 1 / -1; }
@@ -84,20 +86,39 @@ body { background: var(--cn-bg); color: var(--cn-ink); font-family: var(--cn-fon
         <button class="cn-copy" type="button" data-copy>Copy the number</button>
       </div>
     </div>
-    <a class="cn-num" href="tel:5550142" aria-label="Call 555 0142" data-primary>555 0142</a>
+    <!-- Your number. The size follows its length. -->
+    <a class="cn-num" href="tel:5035550142" aria-label="Call 503 555 0142" data-primary>503 555 0142</a>
     <div class="cn-wait">
       <fieldset class="cn-kinds" data-kinds>
         <legend>While you wait for us</legend>
-        <label><input type="radio" name="cn-kind" value="pipe" checked>A pipe burst</label>
-        <label><input type="radio" name="cn-kind" value="drain">A drain is blocked</label>
-        <label><input type="radio" name="cn-kind" value="cold">No hot water</label>
-        <label><input type="radio" name="cn-kind" value="gas">I smell gas</label>
+        <label><input type="radio" name="cn-kind" checked>A pipe burst</label>
+        <label><input type="radio" name="cn-kind">A drain is blocked</label>
+        <label><input type="radio" name="cn-kind">No hot water</label>
+        <label><input type="radio" name="cn-kind">I smell gas</label>
       </fieldset>
-      <ol class="cn-steps" aria-live="polite" data-steps>
-        <li>Shut the main water valve. It is often under the kitchen sink.</li>
-        <li>Open every cold tap to empty the pipes.</li>
-        <li>Keep away from wet sockets and switches.</li>
-      </ol>
+      <!-- One list for each problem above, in the same order. -->
+      <div class="cn-all" aria-live="polite" data-steps>
+        <ol class="cn-steps" aria-label="A pipe burst">
+          <li>Shut the main water valve. It is often under the kitchen sink.</li>
+          <li>Open every cold tap to empty the pipes.</li>
+          <li>Keep away from wet sockets and switches.</li>
+        </ol>
+        <ol class="cn-steps" aria-label="A drain is blocked">
+          <li>Stop running water and do not flush again.</li>
+          <li>Put towels down and move what you can lift.</li>
+          <li>Leave drain chemicals alone. They burn whoever opens the pipe.</li>
+        </ol>
+        <ol class="cn-steps" aria-label="No hot water">
+          <li>Check that the power and the fuel are on.</li>
+          <li>Look for an error code and write it down.</li>
+          <li>If the boiler leaks, switch it off and wait.</li>
+        </ol>
+        <ol class="cn-steps" aria-label="I smell gas">
+          <li>Do not call us first. Get everyone outside now.</li>
+          <li>Touch no switches, and light nothing.</li>
+          <li>From outside, call your gas emergency line.</li>
+        </ol>
+      </div>
       <p class="cn-note">Sample company and number. General advice, not a repair guide.</p>
     </div>
   </section>
@@ -108,25 +129,42 @@ body { background: var(--cn-bg); color: var(--cn-ink); font-family: var(--cn-fon
   const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
   root.dataset.js = '';
 
-  const STEPS = {
-    pipe: ['Shut the main water valve. It is often under the kitchen sink.', 'Open every cold tap to empty the pipes.', 'Keep away from wet sockets and switches.'],
-    drain: ['Stop running water and do not flush again.', 'Put towels down and move what you can lift.', 'Leave drain chemicals alone. They burn whoever opens the pipe.'],
-    cold: ['Check that the power and the fuel are on.', 'Look for an error code and write it down.', 'If the boiler leaks, switch it off and wait.'],
-    gas: ['Do not call us first. Get everyone outside now.', 'Touch no switches, and light nothing.', 'From outside, call your gas emergency line.'],
-  };
-  $('[data-kinds]').addEventListener('change', (e) => {
-    $('[data-steps]').innerHTML = STEPS[e.target.value].map((s) => `<li>${s}</li>`).join('');
-  });
+  const num = $('.cn-num'), number = num.textContent.trim().replace(/\s+/g, ' '), kinds = $$('[data-kinds] input'), sets = $$('.cn-steps');
+  num.href = `tel:${number.replace(/[^\d+]/g, '')}`;
+
+  const show = () => sets.forEach((s, i) => { s.hidden = i !== kinds.findIndex((k) => k.checked); });
+  $('[data-kinds]').addEventListener('change', show);
+  show();
   $('[data-copy]').addEventListener('click', async () => {
     const say = $('[data-say]');
     try {
-      await navigator.clipboard.writeText('555 0142');
-      say.textContent = 'Copied 555 0142.';
+      await navigator.clipboard.writeText(number);
+      say.textContent = `Copied ${number}.`;
     } catch {
-      getSelection().selectAllChildren($('.cn-num'));
+      getSelection().selectAllChildren(num);
       say.textContent = 'The number is selected. Copy it from there.';
     }
   });
+
+  // The number is measured, so any length fills the width. It breaks only at a space, and only when that makes it larger.
+  function fit() {
+    const parts = number.split(' '), phone = root.clientWidth < 900, wide = root.clientWidth - (phone ? 32 : 72);
+    const high = phone ? 300 : Math.max(220, Math.min(innerHeight, 860) - $('.cn-top').offsetHeight - $('.cn-wait').offsetHeight - 24);
+    let best = { px: 0 };
+    for (let cut = parts.length; cut > 0; cut--) {
+      const lines = [parts.slice(0, cut), parts.slice(cut)].filter((l) => l.length).map((l) => l.join(' '));
+      num.replaceChildren(...lines.map((t) => Object.assign(document.createElement('span'), { textContent: t })));
+      num.style.fontSize = '100px';
+      const px = Math.min((wide / num.offsetWidth) * 100, high / (lines.length * 0.82));
+      if (px > best.px * (best.lines?.length === lines.length ? 1.01 : 1.25)) best = { px, lines: [...num.children] };
+    }
+    num.replaceChildren(...best.lines.flatMap((l, i) => (i ? [' ', l] : [l])));
+    num.style.fontSize = `${best.px}px`;
+    num.setAttribute('aria-label', `Call ${number}`);
+  }
+  let last = 0;
+  new ResizeObserver(() => { if (root.clientWidth !== last) { last = root.clientWidth; fit(); } }).observe(root);
+  document.fonts.load('800 100px "Alumni Sans"').then(fit);
 })();
 </script>
 </body>

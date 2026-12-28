@@ -1,58 +1,55 @@
 # Two Studios footer
 
-Build a footer for Okan & Reyes, a fictional design agency with studios in Mexico City and Rotterdam. One side is an abstract SVG map drawn only with strokes (a tilted street grid with a roundabout, a river bend with a bridge and harbour blocks); the other holds two large studio tabs with the selected studio's live local time, address and email. Switching tabs hops an ultramarine pin along a dashed route between the cities. Confident and editorial: one colour, big grotesk type.
+Build a footer for Okan & Reyes, a fictional design agency with studios in Mexico City and Rotterdam. A large photograph of the chosen city sits beside its tab, its live local time, address, email and directions. Changing tab wipes the other city’s photograph in from the left. Confident and editorial: one ultramarine, big grotesk type.
 
 ## Composition
 
-- Container capped at 1280px and centred, padding `48px clamp(20px, 5vw, 64px) 32px`, with a 2px ink rule along the top of the footer.
-- Head: the "Okan & Reyes" wordmark (`clamp(48px, 10vw, 136px)`) and a one-line lede below it.
-- 900px and up: columns `minmax(0, 7fr) minmax(0, 5fr)`, gap 56px. Left: the map in a tinted panel (viewBox 640 by 400). Right: two equal tabs on a 2px rule, then the panel: very large local time, weekday line, address, email.
-- Base row: nav left, legal right, above a 1px rule.
-- Under 900px: one column in source order: wordmark, lede, map, tabs, panel, nav, legal. Tabs stay side by side, at least 64px tall.
+- Container capped at 1280px and centred, with a 2px ink rule along the top of the footer.
+- Head: the very large name, one sentence under it, and the solid “Start a project” button on the right.
+- From 900px two columns, 7 to 5. Left: the photograph at 3 to 2. Right: the tabs on a 2px rule, then the very large local time, the weekday, address, email and “Get directions”.
+- Base row above a hairline: links left, legal line with the photo credits right.
+- Under 900px: one column in the order head, tabs, photograph, details, links, legal.
 
 ## Art direction
 
-- `--two-paper` oklch(0.955 0.006 265), a light cool grey; `--two-panel` oklch(0.925 0.014 265) for the map ground; `--two-ink` oklch(0.38 0.2 266), ultramarine, for text, strokes and the pin; `--two-ink-soft` oklch(0.46 0.1 266) for secondary text; `--two-on-ink` for any text on ink.
-- Familjen Grotesk only: 700 for the wordmark (tracking -0.035em), 600 for tabs (22 to 32px) and the email (20px), 500 for the time (56 to 88px, tabular figures), 400 at 16px for text, 14px for legal.
-- Map strokes: 1px streets, 2px river banks, 3px avenue and bridge. Inactive city at 35% opacity. Route dashed `4 8` at half opacity.
-- The selected tab gets a 6px ink bar scaling in from the left. Nav underlines are 1px backgrounds, 2px on hover.
+- Cool light grey paper and one ultramarine for text, rules and the button; a softer tone of it for secondary text.
+- Familjen Grotesk only: 700 for the name, 600 for tabs and email, 500 for the time with tabular figures.
+- Photographs keep their own colours; they are the only other colour on the page.
 
 ## Interaction
 
-- Tabs follow the WAI-ARIA tabs pattern with automatic activation: click, or arrow keys (Left, Right, Up, Down), Home and End, with roving `tabindex`.
-- On change: the panel swaps (`hidden` on the other), the map's `data-at` updates, the active city brightens over 500ms, the pin translates over 900ms `cubic-bezier(0.65, 0, 0.35, 1)` while an inner group plays a 64px hop on the same curve. The tab bar scales in over 300ms.
-- Clocks use `Intl.DateTimeFormat` with `America/Mexico_City` and `Europe/Amsterdam` (Rotterdam's zone), aligned to the next minute and then refreshed every minute. The weekday line reads "Tuesday, local time", so the day difference shows.
-- Hover: tabs darken, underlines thicken. Active: tabs nudge 1px.
+- The script makes one tab for each place from its `<h2>`. Tabs follow the ARIA pattern: click, arrow keys, Home and End, with one tab stop.
+- On change the panel swaps and its photograph is wiped in with `clip-path` over 700ms while it settles from 106%. The bar under the tab scales in.
+- Clocks use `Intl.DateTimeFormat` with the zone in each `data-zone`, set on the minute. The weekday shows, so a day’s difference is clear.
+- A long name shrinks until its longest word fits.
 
 ## Accessibility and fallbacks
 
-- One `<footer>`, nav in `<nav aria-label="Footer">`, tabs in `role="tablist"` with `aria-controls` and panels labelled by their tab. Panels keep a visually hidden `h2`.
-- Focus rings are 2px solid ultramarine, offset, instant. All targets are at least 44px tall.
-- The map is `role="img"` with a short label; city names inside it are decorative.
-- Reduced motion: the pin jumps, no hop, no fades.
-- No JS: the tab row stays `hidden`, both studio panels show with their headings and static labels, the pin rests on Mexico City.
-- Contrast: ultramarine on cool grey is well above 7:1; soft ink is above 5:1.
+- `role="tablist"` with `aria-controls`; each panel is labelled by its tab. Links sit in a labelled `<nav>`. Photographs have real alternative text.
+- Instant 2px focus rings; targets at least 44px tall.
+- Reduced motion: photographs swap without the wipe.
+- Without JavaScript there are no tabs; every place shows one under the other with its heading, photograph, address and email.
 
 ## Content
 
-Studio names, addresses, emails (`.example` domains), lede and nav labels (Work, Services, Journal, Careers, Instagram, LinkedIn) are placeholders. The map is abstract on purpose; redraw the paths for other cities and update the two pin coordinates in CSS.
+- Your own words and photos: one `<section class="two-panel">` for each place. Change its `<h2>`, `data-zone`, address, email and the `src` and `alt` of its `<img>`. With three sections there are three tabs; with one there are none.
+- Names, addresses and emails are samples. Photographs by Tania Orozco and Ruben Hanssen on Unsplash, credited in the legal line; change the credits with the pictures.
 
 ## Dependencies
 
-Google Fonts: Familjen Grotesk (400 to 700).
+Google Fonts: Familjen Grotesk (400 to 700). Two Unsplash photographs, loaded by link.
 
 ## Integrating into an existing codebase
 
-- Plain HTML: paste the `<footer class="two">` markup, the CSS from `:root` down (skip `html, body` and `.demo-page`) and the script.
-- React or Next.js: hold the selected city in state, render tabs and panels from an array of `{ id, name, zone, address, email, pin }`, run the clock in `useEffect` with cleanup and render times after mount. Vue: the same with `v-for` and `onMounted`.
-- Map `--two-*` onto your own tokens; keep one ink colour for text, strokes and pin. Keep selectors under `.two`.
+- Plain HTML: paste the footer, the CSS from `:root` down and the script; delete the sample page.
+- React or Next.js: hold the chosen place in state, render from an array of `{ id, name, zone, address, email, photo }`, run the clock in `useEffect` with cleanup and show times after mount.
+- Vue: the same with `v-for` and `onMounted`.
+- Keep one ink for text, rules and the button. Keep selectors under `.two`.
 
 ## Acceptance checks
 
-- [ ] At 390, 768 and 1440px nothing overflows and the tabs never wrap.
-- [ ] Clicking Rotterdam hops the pin, brightens the river and shows Rotterdam's time and email.
-- [ ] Arrow keys, Home and End move between tabs and focus follows.
-- [ ] Only one tab is in the tab order at a time.
-- [ ] Clocks match the real local times and change on the minute.
-- [ ] With reduced motion the pin moves without hopping.
-- [ ] With scripting off, both studios are readable and no tab row shows.
+- At 390, 768 and 1440px nothing overflows and the tabs stay on one line.
+- Choosing Rotterdam wipes in its photograph and shows its time, address and email.
+- Arrow keys, Home and End move between tabs and focus follows.
+- Adding a third section adds a third tab with no script change.
+- With JavaScript off both studios are readable.

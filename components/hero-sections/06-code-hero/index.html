@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Code Hero hero for Pigeon</title>
-<meta name="description" content="A developer hero where you edit a real request in place and the reply beside it changes.">
+<meta name="description" content="Change a value inside a real code request and the prices beside it follow, in plain words or as code.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700;800&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
@@ -37,13 +37,13 @@ body { background: var(--ch-bg); color: var(--ch-ink); font-family: var(--ch-fon
 .ch [hidden] { display: none; }
 .ch :focus-visible { outline: 3px solid var(--ch-focus); outline-offset: 3px; }
 
-.ch { --ch-side: max(40px, calc((100% - 1320px) / 2)); display: grid; grid-template-rows: auto minmax(0, 1fr) auto; padding-top: 24px; }
+.ch { --ch-side: max(40px, calc((100% - 1320px) / 2)); display: grid; grid-template-rows: auto auto minmax(0, 1fr); padding-top: 24px; }
 .ch-top { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-inline: var(--ch-side); }
 .ch-brand { color: inherit; font-size: 1.375rem; font-weight: 800; letter-spacing: -0.045em; text-decoration: none; }
 .ch-link { padding-block: 12px; color: inherit; font-weight: 500; text-underline-offset: 4px; }
 .ch-link:hover { text-decoration-thickness: 2px; }
 
-.ch-say { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 32px 64px; align-items: end; align-self: end; padding: 32px var(--ch-side) 40px; }
+.ch-say { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 32px 64px; align-items: end; padding: clamp(20px, 4svh, 56px) var(--ch-side) 40px; }
 .ch-title { max-width: 9.5em; font-size: clamp(3rem, 0.8rem + 7.4vw, 7.5rem); font-weight: 800; line-height: 0.88; letter-spacing: -0.065em; overflow-wrap: break-word; text-wrap: balance; }
 .ch-lede { color: var(--ch-soft); font-size: 1.25rem; font-weight: 500; line-height: 1.35; }
 .ch-go { display: inline-grid; place-items: center; min-height: 56px; margin-top: 20px; padding: 0 28px; border-radius: 6px; background: var(--ch-ink); color: var(--ch-white); font-size: 1.125rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
@@ -51,7 +51,7 @@ body { background: var(--ch-bg); color: var(--ch-ink); font-family: var(--ch-fon
 .ch-go:active { transform: translateY(1px); }
 
 .ch-code { --ch-focus: var(--ch-pink); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding-inline: var(--ch-side); background: var(--ch-black); color: var(--ch-white); }
-.ch-half { min-width: 0; padding-block: 20px 28px; }
+.ch-half { display: flex; flex-direction: column; min-width: 0; padding-block: 20px 32px; }
 .ch-half + .ch-half { padding-left: 40px; border-left: 1px solid var(--ch-rule); }
 .ch-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; margin-bottom: 12px; color: var(--ch-dim); }
 .ch-langs { display: flex; gap: 20px; }
@@ -61,17 +61,28 @@ body { background: var(--ch-bg); color: var(--ch-ink); font-family: var(--ch-fon
 .ch-lang input:hover + span { color: var(--ch-white); }
 .ch-lang input:checked + span { color: var(--ch-white); box-shadow: inset 0 -2px 0 var(--ch-pink); }
 .ch-lang input:focus-visible + span { outline: 3px solid var(--ch-pink); outline-offset: 3px; }
-.ch pre { min-height: 13.8em; overflow-x: auto; font: 400 1rem/1.72 var(--ch-mono); font-variant-ligatures: none; tab-size: 2; }
+.ch pre { flex: 1; overflow-x: auto; font: 400 clamp(1rem, 0.4rem + 0.9vw, 1.375rem)/1.8 var(--ch-mono); font-variant-ligatures: none; tab-size: 2; }
+.ch pre[data-lang="curl"] { font-size: clamp(1rem, 0.2rem + 1.4vw, 1.75rem); }
 .ch pre i { color: var(--ch-pink); font-style: normal; }
-.ch pre :is(select, input) { height: 28px; margin: 0; padding: 0 4px; border: 0; border-radius: 4px; background: var(--ch-pink); color: var(--ch-black); font: 500 1rem/1 var(--ch-mono); cursor: pointer; }
-.ch pre input { width: 5.4em; cursor: text; }
-.ch-note { color: var(--ch-dim); font-size: 0.9375rem; }
+.ch-ask :is(select, input) { height: 1.75em; margin: 0 4px; padding: 0 4px; border: 0; border-radius: 4px; background: var(--ch-pink); color: var(--ch-black); font: 500 1em/1 var(--ch-mono); cursor: pointer; }
+.ch-ask input { width: 5.4em; cursor: text; }
+.ch-plain { flex: 1; font-size: clamp(1.75rem, 0.6rem + 2.2vw, 3rem); font-weight: 500; line-height: 1.7; letter-spacing: -0.03em; }
+.ch-plain :is(select, input) { height: 1.45em; padding: 0 12px; border-radius: 8px; font-family: var(--ch-font); font-weight: 700; }
+.ch-plain select { max-width: 100%; }
+.ch-rates { flex: 1; display: grid; align-content: space-between; list-style: none; }
+.ch-rates li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.7fr) auto; gap: 24px; align-items: baseline; padding-block: 12px; border-top: 1px solid var(--ch-rule); font-size: 1.25rem; }
+.ch-rates li:first-child { border-top: 0; }
+.ch-rates b { font-size: 1.625rem; font-weight: 700; letter-spacing: -0.03em; }
+.ch-rates span { color: var(--ch-dim); }
+.ch-rates strong { font-size: clamp(2.5rem, 1.4rem + 2.6vw, 4rem); font-weight: 800; line-height: 1; letter-spacing: -0.055em; font-variant-numeric: tabular-nums; }
+.ch-bad { flex: 1; font-size: 1.625rem; font-weight: 500; line-height: 1.3; }
+.ch-note { margin-top: 12px; color: var(--ch-dim); font-size: 0.9375rem; }
 .ch-hear { position: absolute; top: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.ch:not([data-js]) .ch-langs { display: none; }
+.ch:not([data-js]) :is(.ch-langs, .ch-plain) { display: none; }
 
 @media (max-height: 859px) and (min-width: 900px) {
   .ch-title { font-size: clamp(3rem, 0.8rem + 6.2vw, 6.5rem); }
-  .ch pre { font-size: 0.9375rem; line-height: 1.65; }
+  .ch pre { line-height: 1.7; }
 }
 @media (max-width: 899px) {
   .ch { --ch-side: 20px; padding-top: 12px; }
@@ -81,10 +92,13 @@ body { background: var(--ch-bg); color: var(--ch-ink); font-family: var(--ch-fon
   .ch-code { grid-template-columns: minmax(0, 1fr); }
   .ch-half { padding-block: 12px 20px; }
   .ch-half + .ch-half { padding: 8px 0 24px; border: 0; border-top: 1px solid var(--ch-rule); }
+  .ch-plain :is(select, input) { height: 52px; }
 }
 @media (max-width: 479px) {
-  .ch pre { font-size: 0.8125rem; }
+  .ch pre, .ch pre[data-lang] { font-size: 0.8125rem; }
+  .ch-langs { gap: 16px; font-size: 0.9375rem; }
   .ch pre :is(select, input) { height: 44px; margin-block: 2px; font-size: 1rem; }
+  .ch-rates li { grid-template-columns: minmax(0, 1fr) auto auto; gap: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ch-go:active { transform: none; }
@@ -108,28 +122,41 @@ body { background: var(--ch-bg); color: var(--ch-ink); font-family: var(--ch-fon
     <div class="ch-code">
       <div class="ch-half">
         <div class="ch-bar">
-          <div class="ch-langs" role="radiogroup" aria-label="Language">
+          <div class="ch-langs" role="radiogroup" aria-label="Show the request as">
+            <label class="ch-lang"><input type="radio" name="ch-lang" value="plain"><span>Plain form</span></label>
             <label class="ch-lang"><input type="radio" name="ch-lang" value="curl" checked><span>cURL</span></label>
             <label class="ch-lang"><input type="radio" name="ch-lang" value="js"><span>JavaScript</span></label>
             <label class="ch-lang"><input type="radio" name="ch-lang" value="py"><span>Python</span></label>
           </div>
         </div>
-        <pre tabindex="0" aria-label="Request" data-request>curl api.pigeon.example/v1/rates \
+        <!-- The plain form holds the two real controls. In a code view they move into the code. -->
+        <p class="ch-ask ch-plain" data-plain hidden>Send <span data-slot="grams"><input type="number" min="1" max="20000" step="100" value="1200" aria-label="Weight in grams" data-grams></span> grams to <span data-slot="to"><select aria-label="Country" data-to>
+          <option value="JP" data-base="7.6" data-per="0.5" data-days="24 7 2">Japan</option>
+          <option value="GB" data-base="6.2" data-per="0.4" data-days="14 5 2">United Kingdom</option>
+          <option value="BR" data-base="8.4" data-per="0.55" data-days="21 8 3">Brazil</option>
+          <option value="US" data-base="4.1" data-per="0.3" data-days="6 3 1">United States</option>
+        </select></span></p>
+        <pre class="ch-ask" tabindex="0" aria-label="Request" data-lang="curl" data-request>curl api.pigeon.example/v1/rates \
     -u $PIGEON_KEY: \
     -d <i>to</i>=JP \
     -d <i>grams</i>=1200</pre>
       </div>
       <div class="ch-half">
-        <div class="ch-bar"><p data-code>200 OK</p><p class="ch-note">Sample rates</p></div>
-        <pre tabindex="0" aria-label="Reply" data-reply>{
-    <i>"to"</i>: "JP",
-    <i>"grams"</i>: 1200,
-    <i>"rates"</i>: {
-      <i>"sea"</i>: { <i>"days"</i>: 24, <i>"usd"</i>: 13.60 },
-      <i>"air"</i>: { <i>"days"</i>: 7, <i>"usd"</i>: 21.76 },
-      <i>"express"</i>: { <i>"days"</i>: 2, <i>"usd"</i>: 38.08 }
-    }
-  }</pre>
+        <div class="ch-bar">
+          <p data-code>200 OK</p>
+          <div class="ch-langs" role="radiogroup" aria-label="Show the reply as">
+            <label class="ch-lang"><input type="radio" name="ch-view" value="prices" checked><span>Prices</span></label>
+            <label class="ch-lang"><input type="radio" name="ch-view" value="code"><span>As code</span></label>
+          </div>
+        </div>
+        <ul class="ch-rates" aria-label="Prices" data-rates>
+          <li data-times="1"><b>Sea</b><span>24 days</span><strong>$13.60</strong></li>
+          <li data-times="1.6"><b>Air</b><span>7 days</span><strong>$21.76</strong></li>
+          <li data-times="2.8"><b>Express</b><span>2 days</span><strong>$38.08</strong></li>
+        </ul>
+        <p class="ch-bad" data-bad hidden>That weight does not work. Use 1 to 20,000 grams.</p>
+        <pre tabindex="0" aria-label="Reply" data-reply hidden></pre>
+        <p class="ch-note">Sample rates in US dollars.</p>
       </div>
     </div>
     <p class="ch-hear" role="status" data-hear></p>
@@ -141,52 +168,57 @@ body { background: var(--ch-bg); color: var(--ch-ink); font-family: var(--ch-fon
   const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
   root.dataset.js = '';
 
-  // Edit these to change the sample. `base` and `per` (per 100 g) are in US dollars.
-  const PLACES = {
-    JP: { name: 'Japan', base: 7.6, per: 0.5, days: [24, 7, 2] },
-    GB: { name: 'United Kingdom', base: 6.2, per: 0.4, days: [14, 5, 2] },
-    BR: { name: 'Brazil', base: 8.4, per: 0.55, days: [21, 8, 3] },
-    US: { name: 'United States', base: 4.1, per: 0.3, days: [6, 3, 1] },
-  };
-  const WAYS = [['sea', 1], ['air', 1.6], ['express', 2.8]];
+  // The rates stand in the page: `data-base` and `data-per` (per 100 g) are in US dollars, `data-days` follows the services.
   // `{to}` and `{grams}` are where the live controls go.
   const CODE = {
     curl: 'curl api.pigeon.example/v1/rates \\\n  -u $PIGEON_KEY: \\\n  -d <i>to</i>={to} \\\n  -d <i>grams</i>={grams}',
     js: 'const rates = await pigeon.rates({\n  <i>to</i>: {to},\n  <i>grams</i>: {grams},\n});\n\nconsole.log(rates);',
     py: 'rates = pigeon.rates(\n  <i>to</i>={to},\n  <i>grams</i>={grams},\n)\n\nprint(rates)',
   };
-  const request = $('[data-request]'), reply = $('[data-reply]'), hear = $('[data-hear]');
+  const request = $('[data-request]'), plain = $('[data-plain]'), reply = $('[data-reply]'), list = $('[data-rates]'), bad = $('[data-bad]'), hear = $('[data-hear]');
+  const to = $('[data-to]'), grams = $('[data-grams]');
+  const names = [...to.options].map((o) => o.textContent);
   let timer;
 
-  const to = document.createElement('select');
-  to.setAttribute('aria-label', 'Country');
-  Object.keys(PLACES).forEach((k) => to.append(new Option(`"${k}"`, k)));
-  const grams = Object.assign(document.createElement('input'), { type: 'number', min: 1, max: 20000, step: 100, value: 1200 });
-  grams.setAttribute('aria-label', 'Weight in grams');
-
   function write(lang) {
-    request.innerHTML = CODE[lang].replace(/\{(to|grams)\}/g, '<b data-slot="$1"></b>');
-    request.querySelector('[data-slot="to"]').replaceWith(to);
-    request.querySelector('[data-slot="grams"]').replaceWith(grams);
+    const code = lang !== 'plain';
+    plain.hidden = code;
+    request.hidden = !code;
+    request.dataset.lang = lang;
+    if (code) request.innerHTML = CODE[lang].replace(/\{(to|grams)\}/g, '<span data-slot="$1"></span>');
+    const home = code ? request : plain;
+    home.querySelector('[data-slot="to"]').append(to);
+    home.querySelector('[data-slot="grams"]').append(grams);
+    [...to.options].forEach((o, i) => { o.textContent = code ? `"${o.value}"` : names[i]; });
+  }
+  function view() {
+    const code = $('[name="ch-view"]:checked').value === 'code', good = !('off' in list.dataset);
+    reply.hidden = !code;
+    list.hidden = code || !good;
+    bad.hidden = code || good;
   }
   function answer() {
-    const g = Number(grams.value), place = PLACES[to.value];
+    const g = Number(grams.value), at = to.selectedOptions[0].dataset, days = at.days.split(' ');
     const good = Number.isInteger(g) && g >= 1 && g <= 20000;
-    let spoken = 'Error 422. Weight must be 1 to 20,000 grams.';
+    let spoken = bad.textContent;
     if (good) {
-      const rates = WAYS.map(([by, times], i) => ({ by, days: place.days[i], usd: ((place.base + (g / 100) * place.per) * times).toFixed(2) }));
+      const rates = [...list.children].map((li, i) => ({ li, by: li.querySelector('b').textContent.toLowerCase(), days: days[i], usd: ((Number(at.base) + (g / 100) * Number(at.per)) * Number(li.dataset.times)).toFixed(2) }));
+      rates.forEach((r) => { r.li.querySelector('span').textContent = `${r.days} ${r.days === '1' ? 'day' : 'days'}`; r.li.querySelector('strong').textContent = `$${r.usd}`; });
       const rows = rates.map((r) => `    <i>"${r.by}"</i>: { <i>"days"</i>: ${r.days}, <i>"usd"</i>: ${r.usd} }`).join(',\n');
       reply.innerHTML = `{\n  <i>"to"</i>: "${to.value}",\n  <i>"grams"</i>: ${g},\n  <i>"rates"</i>: {\n${rows}\n  }\n}`;
-      spoken = `${place.name}, ${g} grams: ` + rates.map((r) => `${r.by} $${r.usd}`).join(', ');
+      spoken = `${names[to.selectedIndex]}, ${g} grams: ` + rates.map((r) => `${r.by} $${r.usd}`).join(', ');
     } else {
       reply.innerHTML = '{\n  <i>"error"</i>: "bad_weight",\n  <i>"message"</i>: "Send 1 to 20000 grams."\n}';
     }
     $('[data-code]').textContent = good ? '200 OK' : '422 Not accepted';
+    if (good) delete list.dataset.off; else list.dataset.off = '';
+    view();
     clearTimeout(timer);
     timer = setTimeout(() => { hear.textContent = spoken; }, 500);
   }
 
   $$('[name="ch-lang"]').forEach((r) => r.addEventListener('change', () => write(r.value)));
+  $$('[name="ch-view"]').forEach((r) => r.addEventListener('change', view));
   to.addEventListener('change', answer);
   grams.addEventListener('input', answer);
   write($('[name="ch-lang"]:checked').value);

@@ -4,19 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>View As features for Cabinet</title>
-<meta name="description" content="Choose who is reading and the same quote blacks out the lines that person may not see.">
+<meta name="description" content="Choose a membership of an old library. The page blacks out what it does not include, and the button follows.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:wght@400;500;700&amp;display=swap" rel="stylesheet">
 <style>
-/* Hallmark · features · custom · component scope · signature: privacy shown as thick black bars on a real document */
-/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V4 · weakest: V, a page of text is quiet; the bars change its look completely with each reader */
+/* Hallmark · features · custom · component scope · signature: what you do not get is struck out in thick black bars on one paper sheet */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V4 · weakest: V, a page of text is quiet; the bars change its look completely with each membership */
 :root {
   --va-bg: oklch(73% 0.165 148);
   --va-ink: oklch(17% 0.03 150);
   --va-paper: oklch(99% 0.004 150);
   --va-line: oklch(84% 0.012 150);
   --va-rule: oklch(57% 0.13 149);
+  --va-over: oklch(31% 0.05 150);
   --va-focus: var(--va-ink);
   --va-font: "STIX Two Text", Georgia, serif;
 }
@@ -35,19 +36,25 @@ body { background: var(--va-bg); color: var(--va-ink); font-family: var(--va-fon
 .va button:disabled { cursor: default; translate: none; }
 
 .va { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; padding-inline: max(48px, calc((100vi - 1560px) / 2)); font-size: 1.1875rem; }
-.va-side { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; padding-block: 48px 36px; }
-.va-title { max-width: 8ch; font-size: clamp(3rem, 0.8rem + 4.7vw, 6.25rem); font-weight: 500; line-height: 1.02; letter-spacing: -0.045em; overflow-wrap: break-word; }
-.va-who { position: relative; display: flex; align-items: center; min-height: 56px; border-top: 1px solid var(--va-rule); font-size: 1.5rem; cursor: pointer; }
+.va-side { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding-block: 44px 36px; }
+.va-title { max-width: 9ch; font-size: clamp(3rem, 0.8rem + 4.3vw, 6rem); font-weight: 500; line-height: 0.98; letter-spacing: -0.045em; overflow-wrap: break-word; }
+.va-who { position: relative; display: flex; align-items: baseline; justify-content: space-between; gap: 16px; min-height: 54px; padding-top: 12px; border-top: 1px solid var(--va-rule); font-size: 1.5rem; line-height: 1.2; cursor: pointer; }
+.va-who b { font-size: 1.1875rem; font-weight: 400; white-space: nowrap; }
 .va-who input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.va-who:hover { text-decoration: underline; text-underline-offset: 6px; }
-.va-who:has(:checked) { font-weight: 700; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 8px; }
+.va-who:hover span { text-decoration: underline; text-underline-offset: 6px; }
+.va-who:has(:checked) :is(span, b) { font-weight: 700; }
+.va-who:has(:checked) span { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 8px; }
 .va-who:has(:focus-visible) { outline: 3px solid var(--va-focus); outline-offset: 3px; }
 .va-told { min-height: 2.9em; margin-top: 12px; }
+.va-go { display: flex; align-items: center; justify-content: center; min-height: 60px; margin-top: 16px; padding: 0 32px; background: var(--va-ink); color: var(--va-paper); font-size: 1.375rem; font-weight: 500; text-decoration: none; white-space: nowrap; }
+.va-go:hover { background: var(--va-over); }
+.va-go:active { translate: 0 1px; }
 
 .va-sheet { align-self: end; padding: 40px 48px; margin-top: 48px; background: var(--va-paper); }
 .va-sheet h3 { font-size: clamp(1.75rem, 1.2rem + 1.4vw, 2.5rem); font-weight: 500; line-height: 1.1; letter-spacing: -0.03em; }
 .va-sheet dl { margin-top: 24px; }
-.va-sheet dl > div { display: grid; grid-template-columns: minmax(0, 9em) minmax(0, 1fr); align-items: center; gap: 16px; min-height: 56px; border-top: 1px solid var(--va-line); }
+.va-sheet dl > div { display: grid; grid-template-columns: minmax(0, 10em) minmax(0, 1fr); align-items: center; gap: 16px; min-height: 56px; border-top: 1px solid var(--va-line); }
+.va-sheet dt { font-weight: 700; }
 .va-sheet dd { justify-self: start; }
 .va-val { position: relative; display: inline-block; padding: 2px 4px; margin-left: -4px; }
 .va-val::after { content: ""; position: absolute; inset: 0; background: var(--va-ink); transform: scaleX(0); transform-origin: left; transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
@@ -55,16 +62,16 @@ body { background: var(--va-bg); color: var(--va-ink); font-family: var(--va-fon
 .va-val[data-off]::after { transform: none; }
 .va-note { padding-top: 16px; border-top: 1px solid var(--va-line); font-size: 1rem; }
 .va-quiet { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.va:not([data-js]) :is(.va-readers, .va-told) { display: none; }
+.va:not([data-js]) .va-told { display: none; }
+.va:not([data-js]) .va-val::after { content: " (from membership " attr(data-from) ")"; position: static; background: none; transform: none; }
 
 @media (max-width: 899px) {
-  .va { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-inline: 16px; }
+  .va { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-inline: 16px; }
   .va-side { gap: 24px; padding: 32px 4px 0; }
   .va-title { font-size: clamp(3rem, 15vw, 5.5rem); }
-  .va-readers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; }
-  .va-who { font-size: 1.125rem; }
+  .va-who { font-size: 1.375rem; }
   .va-sheet { margin-top: 0; padding: 24px 20px; }
-  .va-sheet dl > div { grid-template-columns: minmax(0, 6.2em) minmax(0, 1fr); gap: 12px; min-height: 52px; padding-block: 4px; font-size: 1.0625rem; line-height: 1.3; }
+  .va-sheet dl > div { grid-template-columns: minmax(0, 7em) minmax(0, 1fr); gap: 12px; min-height: 52px; padding-block: 4px; font-size: 1.0625rem; line-height: 1.3; }
 }
 @media (prefers-reduced-motion: reduce) { .va-val::after { transition: none; } }
 </style>
@@ -73,31 +80,33 @@ body { background: var(--va-bg); color: var(--va-ink); font-family: var(--va-fon
 <main>
   <section class="va" aria-labelledby="va-title">
     <div class="va-side">
-      <h2 class="va-title" id="va-title">Same page. Different eyes.</h2>
+      <h2 class="va-title" id="va-title">Same house. Different keys.</h2>
       <div>
-        <div class="va-readers" role="radiogroup" aria-label="Who is reading">
-          <label class="va-who"><input type="radio" name="va-who" value="you" checked>You</label>
-          <label class="va-who"><input type="radio" name="va-who" value="client">Your client</label>
-          <label class="va-who"><input type="radio" name="va-who" value="money">Your accountant</label>
-          <label class="va-who"><input type="radio" name="va-who" value="link">Anyone with the link</label>
+        <div class="va-readers" role="radiogroup" aria-label="Membership">
+          <label class="va-who"><input type="radio" name="va-who" data-say="Enough for a quiet afternoon." data-go="Buy a day ticket"><span>Day visitor</span><b>$9 a day</b></label>
+          <label class="va-who"><input type="radio" name="va-who" data-say="Take the books home and come back for the talks." data-go="Join as a friend"><span>Friend</span><b>$48 a year</b></label>
+          <label class="va-who"><input type="radio" name="va-who" checked data-say="Come late, stay late and bring someone." data-go="Join as a member"><span>Member</span><b>$160 a year</b></label>
+          <label class="va-who"><input type="radio" name="va-who" data-say="Every door, and a chair at the long table." data-go="Become a patron"><span>Patron</span><b>$900 a year</b></label>
         </div>
-        <p class="va-told" role="status" data-told>You see all nine details. Choose another reader.</p>
+        <p class="va-told" role="status" data-told></p>
+        <a class="va-go" href="#" data-primary data-go-link>Join Cabinet</a>
       </div>
     </div>
     <div class="va-sheet">
-      <h3>Kitchen for 12 Elm Street</h3>
+      <h3>What your key opens</h3>
+      <!-- data-from: the first membership that includes this line, counted from the top. -->
       <dl>
-        <div><dt>Drawn by</dt><dd><span class="va-val" data-see="client money link">Alder Joinery</span></dd></div>
-        <div><dt>Worktop</dt><dd><span class="va-val" data-see="client link">Oiled ash, 40 mm</span></dd></div>
-        <div><dt>Doors</dt><dd><span class="va-val" data-see="client link">Eleven, painted sage</span></dd></div>
-        <div><dt>Client</dt><dd><span class="va-val" data-see="client money">Priya and Tom Nair</span></dd></div>
-        <div><dt>Price</dt><dd><span class="va-val" data-see="client money">$18,400</span></dd></div>
-        <div><dt>Our cost</dt><dd><span class="va-val" data-see="money">$12,150</span></dd></div>
-        <div><dt>First payment</dt><dd><span class="va-val" data-see="client money">$6,000, paid in March</span></dd></div>
-        <div><dt>Door code</dt><dd><span class="va-val" data-see="client">4471, side gate</span></dd></div>
-        <div><dt>Note to self</dt><dd><span class="va-val" data-see="">The dog bites. Bring biscuits.</span></dd></div>
+        <div><dt>Reading room</dt><dd><span class="va-val" data-from="1">Any day until six</span></dd></div>
+        <div><dt>Garden</dt><dd><span class="va-val" data-from="1">Whenever the gate is open</span></dd></div>
+        <div><dt>Books to take home</dt><dd><span class="va-val" data-from="2">Four at a time, for a month</span></dd></div>
+        <div><dt>Sunday talks</dt><dd><span class="va-val" data-from="2">A seat kept until you arrive</span></dd></div>
+        <div><dt>Late hours</dt><dd><span class="va-val" data-from="3">Your card opens the door until eleven</span></dd></div>
+        <div><dt>A desk of your own</dt><dd><span class="va-val" data-from="3">Booked one day ahead</span></dd></div>
+        <div><dt>Guests</dt><dd><span class="va-val" data-from="3">Bring one whenever you like</span></dd></div>
+        <div><dt>Map room</dt><dd><span class="va-val" data-from="4">With white gloves and a guide</span></dd></div>
+        <div><dt>Winter dinner</dt><dd><span class="va-val" data-from="4">One long table between the shelves</span></dd></div>
       </dl>
-      <p class="va-note">A sample quote. No real people or prices.</p>
+      <p class="va-note">A black line is not in this membership. Sample prices.</p>
     </div>
   </section>
 </main>
@@ -107,32 +116,28 @@ body { background: var(--va-bg); color: var(--va-ink); font-family: var(--va-fon
   const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
   root.dataset.js = '';
 
-  const values = $$('.va-val').map((el) => ({ el, text: el.textContent, see: ['you', ...el.dataset.see.split(' ')] }));
-  const COUNT = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
-  const LINES = {
-    you: (n) => `You see all ${n} details. Choose another reader.`,
-    client: (n) => `Your client sees ${n} of nine. Not what it costs you, and not the note about the dog.`,
-    money: (n) => `Your accountant sees ${n} of nine: the names and the money, nothing about doors.`,
-    link: (n) => `A stranger with the link sees ${n} of nine. Enough to admire the kitchen.`,
-  };
-  $('.va-readers').addEventListener('change', (e) => {
-    const who = e.target.value;
-    let seen = 0;
-    for (const { el, text, see } of values) {
-      const ok = see.includes(who);
-      seen += ok;
+  const levels = $$('.va-who input'), values = $$('.va-val').map((el) => ({ el, text: el.textContent, from: Number(el.dataset.from) }));
+
+  function show() {
+    const level = levels.findIndex((i) => i.checked) + 1, { say, go } = levels[level - 1].dataset;
+    let open = 0;
+    for (const { el, text, from } of values) {
+      const ok = level >= from;
+      open += ok;
       el.toggleAttribute('data-off', !ok);
-      const words = document.createElement('span');
-      words.textContent = text;
       if (ok) { el.replaceChildren(text); continue; }
+      const words = document.createElement('span'), quiet = document.createElement('span');
+      words.textContent = text;
       words.setAttribute('aria-hidden', 'true');
-      const quiet = document.createElement('span');
       quiet.className = 'va-quiet';
-      quiet.textContent = 'hidden';
+      quiet.textContent = 'not included';
       el.replaceChildren(words, quiet);
     }
-    $('[data-told]').textContent = LINES[who](COUNT[seen]);
-  });
+    $('[data-told]').textContent = `Opens ${open === values.length ? `all ${open} lines` : `${open} of ${values.length} lines`}. ${say}`;
+    $('[data-go-link]').textContent = go;
+  }
+  $('.va-readers').addEventListener('change', show);
+  show();
 })();
 </script>
 </body>

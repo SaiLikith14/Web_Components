@@ -1,133 +1,145 @@
 === meta
 { dir: 'cta-sections/16-zoom-through', p: 'zt', title: 'Zoom Through', brand: 'Northbound', style: 'Scroll through a letter', diff: 'advanced', genre: 'atmospheric',
-  summary: 'A night train section where scrolling flies you through a letter into the northern lights.',
-  interaction: 'Scroll. The word grows until its letter becomes a window, and the ticket button appears.',
+  summary: 'Your photo seen through a giant word, with the offer and button below. Scrolling flies through a letter into it.',
+  interaction: 'Scroll. The word grows until one letter becomes a window and the photo fills the view. The offer never moves.',
   fonts: ['Bowlby One', 'Golos Text:wght@400;500;600'], min: '100svh',
-  sig: 'the word NORTH is a window you travel through',
-  crit: 'P5 H5 E5 S5 R4 V5 · weakest: R, it needs scroll distance to work; people who prefer less motion get the arrival at once',
+  sig: 'any word is a window you travel through',
+  crit: 'P5 H5 E5 S5 R5 V5 · weakest: H, a giant word competes with the offer; the offer has its own calm band and never leaves the screen',
   live: 'The night train to Tromso leaves every evening at 9.10 · the train runs every evening, so the button for a berth is always ready',
   doc: {
-    what: 'Build a call to action for Northbound, a fictional night train. The section starts as a pale page with one giant word, and the word is cut out like a window onto a photograph. Scrolling flies the visitor through a letter until the photograph fills the screen and the offer appears.',
-    comp: 'The section is 260 percent of the screen tall, with a stage inside that sticks to the screen. At the start the word crosses the full width with one quiet line under it. At the end the photograph covers the stage, with the headline at the top left in the sky, one sentence, and the button. There is nothing else at either end.',
-    art: 'Pale ice for the opening page and the real colours of the photograph for the rest: green light, blue snow, small orange windows. Bowlby One for the word and the headline, because its thick stems make a good window. Golos Text for the sentence and the button. The button is ice with night ink. A soft night shade lies behind the words only. No train drawing.',
-    inter: 'The word is a black text on a pale layer that uses `mix-blend-mode: screen`, so the black shows the photograph through it. Scroll progress scales the word from 1 to about 60 around the middle of a thick stem, measured from the real font, with an eased curve so the speed feels even. In the last fifth the pale layer is gone and the offer rises in. Scrolling back reverses all of it.',
-    acc: 'The headline and the button are in the page from the start and come first for a screen reader; the giant word is hidden from it. When the button takes keyboard focus, the page scrolls to the end so it can be seen. People who ask for less motion, and pages without scripting, get only the finished scene at one screen tall. The shade keeps the words above 4.5:1 where they cross the green light.',
-    content: 'Word: "NORTH". Headline: "Sleep. Wake up north." Line: "The night train to Tromso leaves every evening at 9.10." Button: "Find a berth". One real photo of northern lights over a fishing village, credited. The train is a sample.',
-    accept: ['The zoom passes through a letter and never through a gap.', 'Scrolling is never taken over or slowed.', 'The button can be reached by keyboard and is visible when it has focus.', 'With reduced motion the section is one screen tall.', 'Nothing flickers at the moment the pale layer leaves.'] } }
+    what: 'Build a call to action for Northbound, a fictional night train. A giant word is cut out of a pale page like a window onto a photograph. The headline, one sentence and the button sit in a band under it from the first moment. Scrolling flies the visitor through a letter until the photograph fills everything above the band.',
+    comp: 'The section is 220 percent of the screen tall, with a stage inside that sticks to the screen. The stage has two parts. The upper part holds the photograph with the pale sheet and the word over it. The lower part is a pale band across the full width: headline and sentence on the left, button on the right. The band is there at the start, during the flight and at the end. On phones the button goes under the sentence, and the word stands on its side when that makes it much larger.',
+    art: 'Pale ice for the sheet and the band, so they read as one page at the start, and the real colours of the photograph inside the word. Bowlby One for the word and the headline, because its thick stems make a good window. Golos Text for the sentence and the button. The button is night blue with ice text. No shade lies on the photograph, because no words lie on it.',
+    inter: 'The word is black text on a pale layer that uses `mix-blend-mode: screen`, so the black shows the photograph through it. The script fits any word or two to the space, draws it once on a hidden canvas and finds the thickest solid spot near its middle. Scroll progress scales the word around that spot until the spot is larger than the view, with an eased curve so the speed feels even. Then the sheet is hidden. Scrolling back reverses all of it.',
+    acc: 'The headline and the button are always visible and never move, so nobody has to scroll to act. The giant word is decoration and hidden from screen readers. People who ask for less motion, and pages without scripting, get the word as a still window on a section one screen tall. Text lies on the plain band, so its contrast does not depend on the photograph.',
+    content: 'Word: "NORTH". Headline: "Sleep. Wake up north." Line: "The night train to Tromso leaves every evening at 9.10." Button: "Find a berth". One real photo of northern lights over a fishing village, credited. The train is a sample. To use it for your own business, type one or two short words in `.zt-word`, change the headline, sentence and button in the HTML, and swap the `<img>`. Any large photo works: a dining room, a beach, a workshop.',
+    accept: ['The headline, sentence and button are visible before any scrolling and stay in place to the end.', 'Any word of 3 to 10 letters, or two words, fits the space and the flight passes through a letter.', 'Another photograph works with no other change.', 'Scrolling is never taken over or slowed.', 'With reduced motion the section is one screen tall.', 'Nothing flickers at the moment the pale layer leaves.'] } }
 === css
 :root {
-  --zt-bg: oklch(95% 0.018 200);
+  --zt-bg: oklch(98.6% 0.006 200);
   --zt-ink: oklch(20% 0.045 235);
-  --zt-mist: oklch(98.6% 0.006 200);
   --zt-key: oklch(6% 0.012 235);
-  --zt-lift: oklch(87% 0.06 175);
-  --zt-night: oklch(24% 0.05 220);
-  --zt-focus: var(--zt-bg);
+  --zt-lift: oklch(36% 0.075 220);
+  --zt-night: oklch(34% 0.05 220);
+  --zt-focus: var(--zt-ink);
   --zt-font: "Golos Text", "Segoe UI", sans-serif;
   --zt-loud: "Bowlby One", Impact, sans-serif;
 }
 
-.zt { position: relative; background: var(--zt-night); color: var(--zt-bg); }
-.zt[data-js] { height: 260svh; }
-.zt-stage { position: sticky; top: 0; height: 100svh; min-height: 480px; overflow: clip; isolation: isolate; }
-.zt-stage > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
-.zt-end { position: absolute; inset: 0; isolation: isolate; display: flex; flex-direction: column; align-items: flex-start; padding: clamp(28px, 4vw, 64px) max(40px, calc((100% - 1560px) / 2)); }
-.zt-end::before { content: ""; position: absolute; inset: -32px 0 0; z-index: -1; background: radial-gradient(ellipse 80% 90% at 0 0, var(--zt-ink) 40%, transparent); opacity: 0.8; pointer-events: none; }
-.zt-title { max-width: 11ch; font: 400 clamp(2.75rem, 1rem + 5.4vw, 6.75rem)/0.98 var(--zt-loud); letter-spacing: -0.03em; overflow-wrap: break-word; }
-.zt-line { max-width: 30ch; margin-top: 20px; font-size: clamp(1.125rem, 1rem + 0.5vw, 1.5rem); font-weight: 500; line-height: 1.35; }
-.zt-act { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 28px; }
-.zt-go { min-height: 64px; padding: 0 36px; border: 0; border-radius: 32px; background: var(--zt-bg); color: var(--zt-ink); font: 600 1.25rem/1 var(--zt-font); white-space: nowrap; cursor: pointer; }
+.zt { position: relative; }
+.zt-stage { position: sticky; top: 0; display: grid; grid-template-rows: minmax(220px, 1fr) auto; min-height: 100svh; }
+.zt-view { position: relative; min-height: 0; overflow: clip; isolation: isolate; background: var(--zt-night); }
+.zt-view > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+/* The pale sheet: black letters on it let the photo through. */
+.zt-sheet { position: absolute; inset: 0; background: var(--zt-bg); color: var(--zt-key); mix-blend-mode: screen; pointer-events: none; }
+.zt-sheet[data-gone] { visibility: hidden; }
+.zt-word { position: absolute; left: 50%; top: 50%; font: 400 22vw/0.84 var(--zt-loud); letter-spacing: -0.01em; text-align: center; white-space: nowrap; transform: translate(-50%, -50%); will-change: transform; }
+.zt-word span { display: block; }
+.zt-hint { position: absolute; inset: auto 0 12px; display: none; font-weight: 500; text-align: center; }
+.zt-hint[data-gone] { visibility: hidden; }
+
+.zt-offer { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 20px 56px; padding: 24px max(40px, calc((100% - 1560px) / 2)) 28px; background: var(--zt-bg); }
+.zt-title { max-width: 24ch; font: 400 clamp(2rem, 0.9rem + 3.1vw, 4.25rem)/1.02 var(--zt-loud); letter-spacing: -0.03em; overflow-wrap: break-word; }
+.zt-line { max-width: 52ch; margin-top: 12px; font-size: clamp(1.125rem, 1rem + 0.35vw, 1.375rem); font-weight: 500; line-height: 1.35; }
+.zt-act { display: grid; justify-items: end; gap: 8px; }
+.zt-go { min-height: 72px; padding: 0 44px; border: 0; border-radius: 36px; background: var(--zt-ink); color: var(--zt-bg); font: 600 1.375rem/1 var(--zt-font); white-space: nowrap; cursor: pointer; }
 .zt-go:hover { background: var(--zt-lift); }
 .zt-go:active { transform: translateY(1px); }
-.zt-say { font-weight: 500; }
-.zt-credit { position: absolute; right: 0; bottom: 0; padding: 0 16px; background: var(--zt-ink); font-size: 0.875rem; }
-.zt-credit a { display: inline-block; padding-block: 8px; color: inherit; }
+.zt-say { font-size: 0.875rem; text-align: right; }
+.zt-say a { display: inline-block; padding-block: 8px; color: inherit; }
 
-.zt-sheet { position: absolute; inset: 0; display: none; place-items: center; background: var(--zt-mist); color: var(--zt-key); mix-blend-mode: screen; pointer-events: none; }
-.zt[data-js] .zt-sheet { display: grid; }
-.zt[data-js] .zt-sheet[data-gone] { visibility: hidden; }
-.zt-word { font: 400 23.5vw/0.8 var(--zt-loud); letter-spacing: -0.01em; white-space: nowrap; will-change: transform; }
-.zt-hint { position: absolute; inset: auto 0 32px; display: none; color: var(--zt-ink); font-size: 1.25rem; font-weight: 500; text-align: center; }
-.zt[data-js] .zt-hint { display: block; }
-.zt-hint[data-gone] { visibility: hidden; }
-.zt[data-moves] :is(.zt-end, .zt-credit) { transition: opacity 320ms ease-out, transform 480ms cubic-bezier(0.2, 0.8, 0.3, 1); }
 @media (prefers-reduced-motion: no-preference) {
-  .zt[data-js]:not([data-there]) .zt-end { opacity: 0; transform: translateY(32px); }
-  .zt[data-js]:not([data-there]) .zt-credit { opacity: 0; }
+  .zt[data-js] { height: 220svh; }
+  .zt[data-js] .zt-hint { display: block; }
 }
-
 @media (max-width: 799px) {
-  .zt-end { padding: 32px 20px; }
-  .zt-end::before { background: linear-gradient(var(--zt-ink) 34%, transparent 60%); }
-  .zt-title { font-size: clamp(2.75rem, 13vw, 5rem); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .zt[data-js] { height: 100svh; min-height: 480px; }
-  .zt[data-js] .zt-sheet, .zt[data-js] .zt-hint { display: none; }
-  .zt[data-moves] :is(.zt-end, .zt-credit) { transition: none; }
+  .zt-offer { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 16px 20px 12px; }
+  .zt-line { margin-top: 8px; }
+  .zt-act { justify-items: stretch; gap: 0; }
+  .zt-go { min-height: 60px; font-size: 1.25rem; }
+  .zt-say { text-align: left; }
 }
 === html
 <section class="zt" aria-labelledby="zt-title">
   <div class="zt-stage" data-stage>
-    {{img:t16-north:0:2000}}
-    <div class="zt-end" data-end>
-      <h2 class="zt-title" id="zt-title">Sleep. Wake up north.</h2>
-      <p class="zt-line">The night train to Tromso leaves every evening at 9.10.</p>
+    <div class="zt-view" data-view>
+      {{img:t16-north:0:2000}}
+      <!-- The window. One or two short words of your own. -->
+      <p class="zt-sheet" aria-hidden="true" data-sheet><span class="zt-word" data-word>NORTH</span></p>
+      <p class="zt-hint" aria-hidden="true" data-hint>Scroll to fly in</p>
+    </div>
+    <div class="zt-offer">
+      <div>
+        <h2 class="zt-title" id="zt-title">Sleep. Wake up north.</h2>
+        <p class="zt-line">The night train to Tromso leaves every evening at 9.10.</p>
+      </div>
       <div class="zt-act">
         <button class="zt-go" type="button" data-primary>Find a berth</button>
-        <p class="zt-say" role="status" data-say></p>
+        <p class="zt-say" role="status" data-say>Sample train. Photo by {{by:t16-north:0}} on {{unsplash}}</p>
       </div>
     </div>
-    <p class="zt-credit">Photo by {{by:t16-north:0}} on {{unsplash}}</p>
-    <div class="zt-sheet" aria-hidden="true" data-sheet><span class="zt-word" data-word>NORTH</span></div>
-    <p class="zt-hint" aria-hidden="true" data-hint>Keep scrolling. It is a long way.</p>
   </div>
 </section>
 === js
-const FAR = 60; // How large the word grows
-const word = $('[data-word]'), sheet = $('[data-sheet]'), hint = $('[data-hint]');
+const view = $('[data-view]'), word = $('[data-word]'), sheet = $('[data-sheet]'), hint = $('[data-hint]'), stage = $('[data-stage]');
 const still = matchMedia('(prefers-reduced-motion: reduce)');
-let queued = false, hole = { x: 0, y: 0 };
+const typed = word.textContent.trim().split(/\s+/), EM = 200;
+let queued = false, spot = { x: 0, y: 0 }, mid = 0, far = 1, turned = false;
 
-// Find the middle of the thick stem of the T by drawing the word once and reading its pixels.
-function measure() {
-  const size = 200, style = getComputedStyle(word), c = document.createElement('canvas');
-  c.width = 1200; c.height = 300;
-  const pen = c.getContext('2d', { willReadFrequently: true });
-  pen.font = `${size}px ${style.fontFamily}`;
-  pen.letterSpacing = `${size * -0.01}px`;
-  pen.fillText('NORTH', 0, 230);
-  const total = pen.measureText('NORTH').width, from = Math.floor(pen.measureText('NOR').width), to = Math.ceil(pen.measureText('NORT').width);
-  const cap = pen.measureText('H').actualBoundingBoxAscent, row = pen.getImageData(0, Math.round(230 - cap * 0.35), 1200, 1).data;
-  let a = 0, b = 0;
-  for (let x = from; x < to; x++) if (row[x * 4 + 3] > 200) { a ||= x; b = x; }
-  const box = word.offsetWidth;
-  // The hole is kept as a distance from the centre of the word.
-  hole = { x: a ? ((a + b) / 2 / total - 0.5) * box : 0, y: 0 };
-  word.style.transformOrigin = `calc(50% + ${hole.x}px) 50%`;
+// Fit the word to the view, then find the thickest solid spot in it: that is where the flight goes through.
+function fit() {
+  const css = getComputedStyle(word), pen = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+  const set = () => { pen.font = `${EM}px ${css.fontFamily}`; pen.letterSpacing = `${EM * -0.01}px`; pen.fillStyle = css.color; };
+  set();
+  const W = view.clientWidth, H = view.clientHeight, LINE = 0.84 * EM, side = W < 800 ? 20 : 40;
+  const plan = (lines) => {
+    const m = lines.map((t) => pen.measureText(t)), wide = Math.max(...m.map((x) => x.width));
+    const base = (LINE - m[0].fontBoundingBoxAscent - m[0].fontBoundingBoxDescent) / 2 + m[0].fontBoundingBoxAscent;
+    const top = base - m[0].actualBoundingBoxAscent, low = base + LINE * (lines.length - 1) + m.at(-1).actualBoundingBoxDescent;
+    const size = (w, h) => Math.min((w - side * 2) / wide, (h - 96) / (low - top)) * EM;
+    return { lines, m, base, mid: (top + low - LINE * lines.length) / 2, flat: size(W, H), up: size(H - 56, W + 56) };
+  };
+  const plans = [plan([typed.join(' ')]), ...(typed.length > 1 ? [plan(typed)] : [])];
+  const flat = plans.reduce((a, b) => (b.flat > a.flat * 1.1 ? b : a)), up = plans.reduce((a, b) => (b.up > a.up * 1.1 ? b : a));
+  // On a tall screen the word may stand on its side, if that makes it much larger.
+  turned = H > W && up.up > flat.flat * 1.25;
+  const use = turned ? up : flat, px = turned ? use.up : use.flat, k = px / EM;
+  word.replaceChildren(...use.lines.map((t) => Object.assign(document.createElement('span'), { textContent: t })));
+  word.style.fontSize = `${px}px`;
+  mid = use.mid * k;
+
+  let best = { score: 0, r: 1, x: 0, y: 0 };
+  use.lines.forEach((t, n) => {
+    const w = Math.ceil(use.m[n].width) + 4, h = EM * 1.5, on = EM * 1.1;
+    pen.canvas.width = w; pen.canvas.height = h; set(); pen.fillText(t, 2, on);
+    const ink = pen.getImageData(0, 0, w, h).data, d = new Uint16Array(w * h);
+    // How far each solid pixel is from the nearest edge, in two passes
+    for (let y = 1; y < h; y++) for (let x = 1; x < w - 1; x++) { const i = y * w + x; if (ink[i * 4 + 3] > 200) d[i] = 1 + Math.min(d[i - 1], d[i - w], d[i - w - 1], d[i - w + 1]); }
+    for (let y = h - 2; y > 0; y--) for (let x = w - 2; x > 0; x--) {
+      const i = y * w + x; if (!d[i]) continue;
+      d[i] = Math.min(d[i], 1 + Math.min(d[i + 1], d[i + w], d[i + w + 1], d[i + w - 1]));
+      const score = d[i] * (1 - 0.5 * Math.abs(x / w - 0.5));
+      if (score > best.score) best = { score, r: d[i], x: x - w / 2, y: y - on + use.base + LINE * n - (LINE * use.lines.length) / 2 };
+    }
+  });
+  spot = { x: best.x * k, y: best.y * k };
+  far = (Math.max(W, H) / 2 / (best.r * k)) * 1.25;
+  draw();
 }
 function draw() {
   queued = false;
-  if (still.matches) return;
-  const room = root.offsetHeight - innerHeight, p = Math.max(0, Math.min(1, -root.getBoundingClientRect().top / room));
-  const zoom = Math.min(1, p / 0.78), size = Math.pow(FAR, zoom * zoom * (1.6 - 0.6 * zoom));
-  // While it grows, the stem also moves to the middle of the screen.
-  word.style.transform = `translateX(${-hole.x * Math.min(1, zoom * 1.4)}px) scale(${size})`;
+  const room = root.offsetHeight - stage.offsetHeight, p = still.matches || room < 1 ? 0 : Math.max(0, Math.min(1, -root.getBoundingClientRect().top / room));
+  const zoom = Math.min(1, p / 0.9), size = Math.pow(far, zoom * zoom * (1.6 - 0.6 * zoom)), go = 1 - Math.min(1, zoom * 1.4);
+  // The spot starts where it stands in the word and moves to the middle of the view.
+  const x = spot.x * (go - size), y = spot.y * (go - size) - mid * go, at = turned ? [y, -x] : [x, y];
+  word.style.transform = `translate(-50%, -50%) translate(${at[0].toFixed(2)}px, ${at[1].toFixed(2)}px)${turned ? ' rotate(-90deg)' : ''} scale(${size})`;
   sheet.toggleAttribute('data-gone', zoom >= 1);
   hint.toggleAttribute('data-gone', p > 0.04);
-  root.toggleAttribute('data-there', p > 0.76);
 }
 const ask = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
-const fresh = () => { measure(); draw(); };
 addEventListener('scroll', ask, { passive: true });
-addEventListener('resize', fresh);
-still.addEventListener('change', fresh);
-document.fonts.load('100px "Bowlby One"').then(fresh, fresh);
-
-$('[data-end]').addEventListener('focusin', () => {
-  if (!still.matches && !root.hasAttribute('data-there')) scrollTo({ top: scrollY + root.getBoundingClientRect().bottom - innerHeight });
-});
+new ResizeObserver(fit).observe(view);
+still.addEventListener('change', fit);
+document.fonts.load('100px "Bowlby One"', typed.join('')).then(fit, fit);
+// Send people to your own booking page here.
 $('[data-primary]').addEventListener('click', () => { $('[data-say]').textContent = 'This is a demo, so no train is waiting.'; });
-fresh();
-// The first state is set without a fade, so the offer never flashes while the page loads.
-requestAnimationFrame(() => requestAnimationFrame(() => root.setAttribute('data-moves', '')));

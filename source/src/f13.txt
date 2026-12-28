@@ -1,125 +1,140 @@
 === meta
-{ dir: 'feature-sections/13-window-keys', p: 'wk', title: 'Window Keys', brand: 'Tack', style: 'Giant keys that move real panels', diff: 'medium', genre: 'modern-minimal',
-  summary: 'Four giant keys. Press one, or the same key on your keyboard, and three windows rearrange.',
-  interaction: 'Keys 1 to 4 change the arrangement. Click a window to choose it and use the arrows to move it.',
+{ dir: 'feature-sections/13-window-keys', p: 'wk', title: 'Window Keys', brand: 'Tack', style: 'Giant keys that move photo panels', diff: 'medium', genre: 'modern-minimal',
+  summary: 'Four rooms of a shared workshop on four giant keys. Press one, or its number on your keyboard.',
+  interaction: 'Press a key, the same number on your keyboard, or a photo. That room grows and the others make space.',
   fonts: ['Sometype Mono:wght@400;500;700'],
   sig: 'keys drawn as big as windows, that work from the real keyboard',
-  crit: 'P5 H4 E5 S5 R5 V5 · weakest: H, panels and keys could fight; the panels are grey and only the chosen one is orange',
+  crit: 'P5 H5 E5 S5 R5 V5 · weakest: E, one large and three small photos is a known grid; the keys make moving through it feel like an instrument',
   doc: {
-    what: 'Build a feature section for Tack, a fictional window manager for people who work on one small screen. Its four features are four keys. Pressing a key rearranges three working panels, exactly as the app would. It should feel fast, exact and a little like an instrument.',
-    comp: 'Three bands, full width. The top one holds the headline on the left and one sentence on the right. The middle one is the desk: three panels in one of four arrangements. The bottom one is a row of four giant keys, each with its number and its name. On phones the desk is 440px high and the keys form two rows of two.',
-    art: 'Light warm grey field, darker grey panels, near-black type and one strong orange for the chosen panel. Sometype Mono for everything, 700 for the headline and the key numbers. Keys are plain near-black rectangles; a pressed one is orange. Panels have a name and a few lines of text, and no window buttons or bars.',
-    inter: 'Key 1 puts the panels side by side, 2 makes the chosen one large with the others beside it, 3 stacks them, and 4 shows only the chosen one. Clicking a panel chooses it. Arrow left and right swap the chosen panel with its neighbour. Panels glide to their new places in 220ms.',
-    acc: 'Keys and panels are buttons with a pressed state. The keyboard shortcuts only work while the focus is inside the section, so they never take keys from the rest of the page. The arrangement is announced in words. Reduced motion moves the panels at once. With scripting off, the first arrangement and all explanations show.',
-    content: 'Headline: "One key. Everything in its place." Keys: "Side by side", "One big", "Stacked", "Only this". Three sample panels: notes, mail and a timer. The app is fictional.',
-    accept: ['The number keys work after clicking anywhere in the section.', 'The number keys do nothing while the focus is elsewhere.', 'The chosen panel stays chosen when the arrangement changes.', 'With "Only this", the others are hidden from screen readers too.', 'No panel text is cut in half in any arrangement.'] } }
+    what: 'Build a feature section for Tack, a fictional shared house with rooms to work, make, rest and eat. Its four rooms are four keys. Pressing a key opens that room: its photo grows and the others move aside. It should feel fast, exact and a little like an instrument, and show the whole place in four presses.',
+    comp: 'Three bands, full width. The top one holds the headline and one short instruction on the left and the main button on the right. The middle one is the desk: the open room as a large photo with its name and one sentence on it, and the others stacked in a narrow column beside it. The bottom one is a row of giant keys, each with its number and its name. On phones the open room is on top, the others are a row under it, and the keys form two rows of two, followed by the button.',
+    art: 'Light warm grey field, near-black type and one strong orange for the open room: its key and the block behind its words. Sometype Mono for everything, 700 for the headline and the key numbers. Keys are plain near-black rectangles with rounded corners. The photos have square corners and no frames. No window buttons, bars or icons.',
+    inter: 'Pressing a key, its number on the keyboard, or a photo opens that room. Panels glide and grow to their new places in 220ms. Arrow left and right open the room before or after. The keys are built from the rooms in the HTML, so names and numbers always match.',
+    acc: 'Keys are buttons with a pressed state. The keyboard shortcuts only work while the focus is inside the section, so they never take keys from the rest of the page. The open room is announced in words. Reduced motion moves the panels at once. With scripting off, all rooms are shown in a grid with their sentences, without keys.',
+    content: 'Headline: "Four rooms. One key." Rooms: "Work", "Make", "Rest", "Eat", each with a photo and one sentence. Button: "Book a trial day". The house is fictional. To make it yours, type over the words in the HTML and give each article your own img, name and sentence. Three to five articles work, and each gets its key by itself. A hotel, a gym, a school, a clinic or a studio with a few services can use it.',
+    accept: ['The number keys work after clicking anywhere in the section.', 'The number keys do nothing while the focus is elsewhere.', 'The name on a key is the name on its photo, written once.', 'The words have a solid ground, so any photo works.', 'Removing or adding a room keeps the desk full.', 'The main button is in view without scrolling at 1280 by 800.'] } }
 === css
 :root {
   --wk-bg: oklch(90% 0.006 80);
   --wk-ink: oklch(17% 0.005 80);
-  --wk-pane: oklch(82% 0.007 80);
+  --wk-pane: oklch(78% 0.007 80);
   --wk-hot: oklch(71% 0.19 45);
   --wk-over: oklch(32% 0.006 80);
   --wk-focus: var(--wk-ink);
   --wk-font: "Sometype Mono", ui-monospace, "Consolas", monospace;
 }
 
-.wk { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(260px, 1fr) auto; gap: 24px; padding: 32px max(24px, calc((100vi - 1720px) / 2)) 24px; font-size: 1rem; }
-.wk-top { display: flex; align-items: end; justify-content: space-between; gap: 16px 48px; }
-.wk-title { flex: none; max-width: none; font-size: clamp(2.25rem, 0.8rem + 3vw, 4.25rem); font-weight: 700; line-height: 0.98; letter-spacing: -0.065em; overflow-wrap: break-word; }
-.wk-title span { display: block; }
-.wk-top p { max-width: 32em; line-height: 1.5; }
+.wk { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(340px, 1fr) auto auto; gap: 20px 8px; padding: 32px max(24px, calc((100vi - 1720px) / 2)) 12px; font-size: 1rem; }
+.wk-top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 20px 48px; }
+.wk-lead { flex: 1 1 520px; min-width: 0; }
+.wk-title { font-size: clamp(2.5rem, 0.8rem + 3.6vw, 5rem); font-weight: 700; line-height: 0.98; letter-spacing: -0.065em; overflow-wrap: break-word; }
+.wk-lead p { margin-top: 12px; }
+.wk-go { display: inline-flex; align-items: center; justify-content: center; min-height: 60px; padding: 0 32px; border-radius: 12px; background: var(--wk-ink); color: var(--wk-bg); font-size: 1.1875rem; font-weight: 700; letter-spacing: -0.03em; text-decoration: none; white-space: nowrap; }
+.wk-go:hover { background: var(--wk-over); }
+.wk-go:active { translate: 0 1px; }
 
-.wk-desk { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: repeat(6, minmax(0, 1fr)); gap: 8px; min-height: 0; contain: size; }
-.wk-pane { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; min-width: 0; min-height: 0; padding: 16px 20px; overflow: hidden; border: 0; background: var(--wk-pane); color: inherit; font: 400 1rem/1.45 var(--wk-font); text-align: left; cursor: pointer; }
-.wk-pane b { flex: none; font-size: 1.25rem; font-weight: 700; letter-spacing: -0.04em; }
-.wk-pane span { display: block; }
-.wk-pane:hover b { text-decoration: underline; text-underline-offset: 4px; }
-.wk-pane[aria-pressed="true"] { background: var(--wk-hot); }
-.wk-pane:focus-visible { outline-offset: -6px; }
-.wk .wk-pane:active { translate: none; }
-/* Slots: --s is the place of a panel, 1 to 3 */
-[data-plan="1"] .wk-pane { grid-row: 1 / -1; grid-column: calc(var(--s) * 2 - 1) / span 2; }
-[data-plan="2"] .wk-pane { grid-row: calc(var(--r) * 3 - 2) / span 3; grid-column: 5 / span 2; }
-[data-plan="2"] .wk-pane[aria-pressed="true"] { grid-row: 1 / -1; grid-column: 1 / span 4; }
-[data-plan="3"] .wk-pane { grid-row: calc(var(--s) * 2 - 1) / span 2; grid-column: 1 / -1; }
-[data-plan="3"] .wk-pane { gap: 0; padding-block: 12px; }
-[data-plan="4"] .wk-pane { display: none; }
-[data-plan="4"] .wk-pane[aria-pressed="true"] { display: flex; grid-area: 1 / 1 / -1 / -1; }
+.wk-desk { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; min-height: 0; }
+.wk-pane { position: relative; min-width: 0; min-height: 280px; overflow: clip; background: var(--wk-pane); }
+.wk-pane img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.wk-words { position: absolute; left: 0; bottom: 0; max-width: min(30em, 92%); padding: 20px 24px; background: var(--wk-hot); }
+.wk-words h3 { font-size: 1.75rem; font-weight: 700; line-height: 1.1; letter-spacing: -0.05em; }
+.wk-words p { margin-top: 8px; line-height: 1.45; }
+/* One open room on the left, the others share the column on the right */
+.wk[data-js] .wk-desk { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); grid-auto-rows: minmax(0, 1fr); }
+.wk[data-js] .wk-pane { grid-column: 2; min-height: 0; cursor: pointer; }
+.wk[data-js] .wk-pane[data-on] { grid-column: 1; grid-row: 1 / span var(--rest, 3); cursor: default; }
+.wk[data-js] .wk-pane:not([data-on]) .wk-words { padding: 8px 16px; background: var(--wk-ink); color: var(--wk-bg); }
+.wk[data-js] .wk-pane:not([data-on]) h3 { font-size: 1.125rem; font-weight: 500; letter-spacing: -0.03em; }
+.wk[data-js] .wk-pane:not([data-on]) p { display: none; }
+.wk-pane:not([data-on]):hover h3 { text-decoration: underline; text-underline-offset: 4px; }
 
-.wk-keys { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-.wk-key { display: flex; align-items: flex-end; justify-content: space-between; min-height: clamp(110px, 19vh, 168px); padding: 16px 20px; border: 0; border-radius: 12px; background: var(--wk-ink); color: var(--wk-bg); font: 500 1.0625rem/1.2 var(--wk-font); text-align: left; cursor: pointer; }
+.wk-keys { display: grid; grid-template-columns: repeat(var(--keys, 4), minmax(0, 1fr)); gap: 8px; }
+.wk-key { display: flex; align-items: flex-end; justify-content: space-between; min-height: clamp(104px, 17vh, 152px); padding: 16px 20px; border: 0; border-radius: 12px; background: var(--wk-ink); color: var(--wk-bg); font: 500 1.25rem/1.2 var(--wk-font); letter-spacing: -0.03em; text-align: left; cursor: pointer; }
 .wk-key kbd { align-self: flex-start; font: 700 clamp(3.5rem, 1.6rem + 3.4vw, 5.5rem)/0.8 var(--wk-font); letter-spacing: -0.06em; }
 .wk-key:hover { background: var(--wk-over); }
 .wk-key[aria-pressed="true"] { background: var(--wk-hot); color: var(--wk-ink); }
+.wk-by { margin-top: -8px; font-size: 0.8125rem; }
+.wk-by a { color: inherit; }
 .wk-quiet { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.wk:not([data-js]) :is(.wk-keys, .wk-lead p) { display: none; }
 
-@media (max-width: 1099px) { .wk-top { flex-direction: column; align-items: flex-start; } .wk-title { flex: 0 1 auto; } }
 @media (max-width: 799px) {
-  .wk { grid-template-rows: auto auto auto; gap: 20px; padding: 32px 16px 16px; }
-  .wk-title { font-size: clamp(2.25rem, 10.4vw, 4rem); }
-  .wk-desk { height: 440px; }
-  .wk-pane { padding: 12px; font-size: 0.875rem; }
-  .wk-pane b { font-size: 1rem; }
-  .wk-keys { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .wk-key { min-height: 96px; padding: 12px 16px; font-size: 0.9375rem; }
+  .wk { grid-template-rows: auto; gap: 16px; padding: 32px 16px 16px; }
+  .wk-top { display: contents; }
+  .wk-lead { order: 1; }
+  .wk-title { font-size: clamp(2.5rem, 12vw, 4.5rem); }
+  .wk-desk { order: 2; }
+  .wk-keys { order: 3; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wk-go { order: 4; }
+  .wk-by { order: 5; margin: 0; }
+  .wk[data-js] .wk-desk { grid-template-columns: repeat(var(--rest, 3), minmax(0, 1fr)); grid-template-rows: 340px 104px; }
+  .wk[data-js] .wk-pane { grid-column: auto; grid-row: 2; }
+  .wk[data-js] .wk-pane[data-on] { grid-column: 1 / -1; grid-row: 1; }
+  .wk[data-js] .wk-pane:not([data-on]) .wk-words { max-width: 100%; padding: 4px 12px; }
+  .wk[data-js] .wk-pane:not([data-on]) h3 { hyphens: auto; overflow-wrap: anywhere; }
+  .wk-words { padding: 16px; }
+  .wk-key { min-height: 88px; padding: 12px 16px; font-size: 1.0625rem; }
+  .wk-key kbd { font-size: 3rem; }
 }
+@media (hover: none) { .wk-lead span { display: none; } }
 === html
 <section class="wk" aria-labelledby="wk-title">
   <div class="wk-top">
-    <h2 class="wk-title" id="wk-title"><span>One key.</span> <span>Everything in its place.</span></h2>
-    <p>Press 1 to 4 on your keyboard, or on the keys below. Click a window to choose it, then move it with the left and right arrows.</p>
+    <div class="wk-lead">
+      <h2 class="wk-title" id="wk-title">Four rooms. One key.</h2>
+      <p>Press a key to open a room<span>, here or on your keyboard</span>.</p>
+    </div>
+    <a class="wk-go" href="#" data-primary>Book a trial day</a>
   </div>
-  <div class="wk-desk" data-plan="1" data-desk>
-    <button class="wk-pane" type="button" aria-pressed="true" style="--s:1;--r:1"><b>Notes</b><span>Tack, version two</span><span>Remember where windows were.</span><span>Ask before moving a video.</span></button>
-    <button class="wk-pane" type="button" aria-pressed="false" style="--s:2;--r:1"><b>Mail</b><span>Hana: Can it be Friday?</span><span>Milo: Signed, thank you.</span><span>Library: Your book is ready.</span></button>
-    <button class="wk-pane" type="button" aria-pressed="false" style="--s:3;--r:2"><b>Timer</b><span>18 minutes left</span><span>Then a short walk.</span></button>
+  <!-- One article for each room. Its key is made from its name. -->
+  <div class="wk-desk" data-desk>
+    <article class="wk-pane" data-on>{{img:f13-rooms:0:1800}}<div class="wk-words"><h3>Work</h3><p>Wide desks, good lamps, and a rule about phone calls that people keep.</p></div></article>
+    <article class="wk-pane">{{img:f13-rooms:1:1800}}<div class="wk-words"><h3>Make</h3><p>Every tool on the wall is yours to use. Put it back where its shadow is.</p></div></article>
+    <article class="wk-pane">{{img:f13-rooms:2:1800}}<div class="wk-words"><h3>Rest</h3><p>A sofa by the window. Nobody will ask what you are working on.</p></div></article>
+    <article class="wk-pane">{{img:f13-rooms:3:1800}}<div class="wk-words"><h3>Eat</h3><p>Coffee from eight, soup at noon, and bread that was flour this morning.</p></div></article>
   </div>
-  <div class="wk-keys" role="group" aria-label="Arrangements">
-    <button class="wk-key" type="button" data-key="1" aria-pressed="true"><span>Side by side</span><kbd>1</kbd></button>
-    <button class="wk-key" type="button" data-key="2" aria-pressed="false"><span>One big</span><kbd>2</kbd></button>
-    <button class="wk-key" type="button" data-key="3" aria-pressed="false"><span>Stacked</span><kbd>3</kbd></button>
-    <button class="wk-key" type="button" data-key="4" aria-pressed="false"><span>Only this</span><kbd>4</kbd></button>
-  </div>
+  <div class="wk-keys" role="group" aria-label="Rooms" data-keys></div>
+  <p class="wk-by">A sample house. {{credit:f13-rooms}}</p>
   <p class="wk-quiet" role="status" data-told></p>
 </section>
 === js
-const desk = $('[data-desk]'), panes = $$('.wk-pane'), keys = $$('.wk-key'), calm = matchMedia('(prefers-reduced-motion: reduce)');
-const slot = (p) => Number(p.style.getPropertyValue('--s')), chosen = () => panes.find((p) => p.getAttribute('aria-pressed') === 'true');
-const name = (p) => p.querySelector('b').textContent;
+const desk = $('[data-desk]'), panes = $$('.wk-pane'), row = $('[data-keys]'), calm = matchMedia('(prefers-reduced-motion: reduce)');
+const name = (p) => p.querySelector('h3').textContent.trim();
+let on = Math.max(0, panes.findIndex((p) => p.hasAttribute('data-on')));
 root.tabIndex = -1; // a click anywhere in the section turns its keys on
 root.style.outline = 'none';
+desk.style.setProperty('--rest', Math.max(1, panes.length - 1));
+row.style.setProperty('--keys', panes.length);
 
-// Run a change, then slide every panel from where it was to where it is.
-function glide(change, words) {
-  const was = new Map(panes.map((p) => [p, p.getBoundingClientRect()]));
-  change();
-  const rest = panes.filter((p) => p !== chosen()).sort((a, b) => slot(a) - slot(b));
-  rest.forEach((p, i) => p.style.setProperty('--r', i + 1));
-  $('[data-told]').textContent = words();
+const keys = panes.map((p, i) => {
+  const key = document.createElement('button'), word = document.createElement('span'), number = document.createElement('kbd');
+  Object.assign(key, { className: 'wk-key', type: 'button' });
+  word.textContent = name(p);
+  number.textContent = i + 1;
+  key.append(word, number);
+  key.addEventListener('click', () => open(i));
+  p.addEventListener('click', () => open(i));
+  row.append(key);
+  return key;
+});
+// Every panel slides and grows from where it was to where it is.
+function open(i) {
+  const was = panes.map((p) => p.getBoundingClientRect()), same = i === on;
+  on = i;
+  panes.forEach((p, n) => p.toggleAttribute('data-on', n === on));
+  keys.forEach((k, n) => k.setAttribute('aria-pressed', n === on));
+  if (same) return;
+  $('[data-told]').textContent = `${name(panes[on])} is open.`;
   if (calm.matches) return;
-  for (const p of panes) {
-    const a = was.get(p), b = p.getBoundingClientRect();
-    if (!b.width) continue;
-    p.animate(a.width ? { transform: [`translate(${a.left - b.left}px, ${a.top - b.top}px)`, 'none'] } : { opacity: [0, 1] }, { duration: 220, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
-  }
+  panes.forEach((p, n) => {
+    const a = was[n], b = p.getBoundingClientRect();
+    p.animate({ transformOrigin: ['0 0', '0 0'], transform: [`translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${a.width / b.width}, ${a.height / b.height})`, 'none'] }, { duration: 220, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
+  });
 }
-function plan(k) {
-  glide(() => {
-    desk.dataset.plan = k;
-    keys.forEach((b) => b.setAttribute('aria-pressed', b.dataset.key === k));
-  }, () => `${keys[k - 1].querySelector('span').textContent}. ${name(chosen())} is chosen.`);
-}
-const choose = (p) => glide(() => panes.forEach((x) => x.setAttribute('aria-pressed', x === p)), () => `${name(p)} is chosen.`);
-function shift(step) {
-  const p = chosen(), other = panes.find((x) => slot(x) === slot(p) + step);
-  if (!other) return;
-  glide(() => { const s = slot(p); p.style.setProperty('--s', slot(other)); other.style.setProperty('--s', s); }, () => `${name(p)} is in place ${slot(p)}.`);
-}
-keys.forEach((b) => b.addEventListener('click', () => plan(b.dataset.key)));
-panes.forEach((p) => p.addEventListener('click', () => choose(p)));
 root.addEventListener('keydown', (e) => {
   if (e.ctrlKey || e.metaKey || e.altKey) return;
-  if (/^[1-4]$/.test(e.key)) plan(e.key);
-  else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); shift(e.key === 'ArrowLeft' ? -1 : 1); }
+  const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+  if (step) { e.preventDefault(); open((on + step + panes.length) % panes.length); }
+  else if (/^[1-9]$/.test(e.key) && panes[e.key - 1]) open(e.key - 1);
 });
+open(on);

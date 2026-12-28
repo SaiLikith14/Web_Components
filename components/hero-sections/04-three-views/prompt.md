@@ -1,10 +1,10 @@
 # Three Views
 
-Build a hero for Slatework, a fictional planning tool. A week of work is nine solid blocks in space. The width says who does a job, the height says which project, and the depth says which days. Looking straight at one side gives a clean chart, and turning the block gives the next chart. It is one set of data, not three drawings.
+Build a hero for Slatework, a fictional planning tool. It opens as a large, plain chart of the week: a row for each person, a column for each day. That chart is one side of a solid block. Its other sides are the same plan by project, and who does what. It is one set of data, not three drawings, and it suits any plan of people, things and days: shifts, classes, rooms or repairs.
 
 ## Composition
 
-The first half of the headline stands large at the top left, the second half at the bottom right, and the block floats between them. The view switch, one sentence and the button stand at the bottom left. On phones the headline and button come first, then the block and the switch.
+The headline runs across the top at full width. Under it, a narrow column on the left holds the sentence, the button and the view switch, and the chart fills the rest of the screen. On phones they stack in the same order, with the chart as wide as the screen.
 
 ## Art direction
 
@@ -25,21 +25,21 @@ Match these values. They were measured from the finished component.
 
 **Type and sizes**
 
-- Largest words ("One plan,") at 1440px wide: Unbounded, 116.6px, weight 800, line height 0.95, letter spacing -0.065em. At 390px wide: 44.5px.
+- Largest words ("One plan, three sides.") at 1440px wide: Unbounded, 113.1px, weight 800, line height 1, letter spacing -0.065em. At 390px wide: 45.2px.
 - Body text: Unbounded, 18px, weight 500, line height 1.35, letter spacing -0.02em, in `#2f0d3c`.
 - Main button "Plan your week": 56px tall, corners 0px, side padding 24px, 17px at weight 700, `#f8f2dc` on `#2f0d3c`. Full width on phones.
 
 ## Interaction
 
-Drag to turn the block in any direction, with momentum. Close to a straight view it clicks into place and the labels appear. The switch does the same turn, and the blocks part a little on the way. Press a block to finish that job: it turns pale on every side, and the number of jobs left goes down.
+The page opens on the chart by person, after one short turn that shows it is solid. Drag to turn the block in any direction, with momentum. Close to a straight view it clicks into place and the names and days appear. The switch does the same turn, and the blocks part a little on the way. Press a block to finish that job: it turns pale on every side, and the number of jobs left goes down.
 
 ## Accessibility and fallbacks
 
-The headline is a real h1. The views are radio buttons, and each block is a button that says its job, person and days and whether it is finished. With reduced motion the view changes at once. Without scripting the block stands still at an angle.
+The headline is a real h1. The views are radio buttons, and each block is a button that says its job, person, project and days, and whether it is finished. With reduced motion the view changes at once. Without scripting the jobs stand as a list of coloured blocks.
 
 ## Content
 
-Headline: "One plan, three sides." Sentence: "Who, what and when are the same plan." Button: "Plan your week". People: Ines, Omar, Kit. Projects: Website, Shop, Party. Nine jobs of one or two days. Say that it is a sample plan.
+Headline: "One plan, three sides." Sentence: "See the week by person, by project or by job." Button: "Plan your week". People: Ines, Omar, Kit. Projects: Site, Shop, Party. Nine jobs of one or two days, and a line that says they are samples. To put in your own words, type over the heading: plain text is split into lines and fitted. Each job is one button in the HTML with its name and "person, project, days"; the script reads people, projects and rows from there, and the names of the days from the block. Keep to three people and three projects, and give a project one job a day, or one block hides another. No photo is needed.
 
 ## Dependencies
 
@@ -51,8 +51,9 @@ Use the project's own component structure, fonts, spacing and colour tokens wher
 
 ## Acceptance checks
 
+- The page rests on a flat, readable chart with names on the left and days on top.
 - Each of the three straight views is a full rectangle without holes.
-- No two jobs hide each other in a straight view.
 - A finished job is finished in all views.
 - Text on the blocks is never mirrored or upside down in a straight view.
+- The headline never covers a name, a day or a block.
 - The headline, sentence and button are visible at 1280 by 800.

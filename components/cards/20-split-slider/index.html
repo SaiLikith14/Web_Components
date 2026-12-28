@@ -42,7 +42,8 @@ body { background: var(--sl-bg); color: var(--sl-ink); font-family: var(--sl-fon
 .sl :focus-visible { outline: 3px solid var(--sl-focus); outline-offset: 3px; }
 
 .sl { position: relative; font-weight: 500; overflow: clip; }
-.sl-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.sl-top { position: absolute; top: 32px; right: 40px; left: calc(50% + 40px); z-index: 2; display: flex; align-items: start; justify-content: space-between; gap: 16px 24px; color: var(--fore); }
+.sl-title { max-width: 11em; font-size: clamp(1.75rem, 1.2rem + 0.9vw, 2.25rem); font-weight: 600; line-height: 1.08; letter-spacing: -0.035em; overflow-wrap: anywhere; }
 .sl-look { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 100svh; }
 .sl-photo { min-width: 0; overflow: hidden; }
 .sl-photo img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; user-select: none; }
@@ -50,6 +51,14 @@ body { background: var(--sl-bg); color: var(--sl-ink); font-family: var(--sl-fon
 .sl-text h3 { font-size: min(15.5cqw, 7.5rem); font-weight: 800; line-height: 0.88; letter-spacing: -0.055em; }
 .sl-text p { max-width: 24em; margin-top: 20px; font-size: 1.1875rem; line-height: 1.4; }
 .sl-buy { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 28px; }
+.sl-text h3 a { text-decoration: none; }
+.sl-text h3 a:hover { text-decoration: underline; text-decoration-thickness: 0.05em; text-underline-offset: 0.08em; }
+.sl-bag { display: flex; align-items: center; gap: 8px; }
+.sl-bag button { display: grid; place-items: center; width: 56px; height: 56px; padding: 0; border: 2px solid var(--fore); background: transparent; color: inherit; cursor: pointer; }
+.sl-bag button:hover { background: var(--fore); color: var(--back); }
+.sl-bag svg { width: 22px; height: 22px; }
+.sl-bag span { min-width: 1.6em; font-size: 1.25rem; font-weight: 700; text-align: center; }
+.sl-text a.sl-add { display: grid; place-items: center; color: var(--back); text-decoration: none; }
 .sl-buy b { font-size: 1.75rem; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
 .sl-add { min-height: 56px; padding: 0 32px; border: 0; border-radius: 0; background: var(--fore); color: var(--back); font: 700 1.0625rem/1 var(--sl-font); white-space: nowrap; cursor: pointer; }
 .sl-add:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
@@ -64,14 +73,15 @@ body { background: var(--sl-bg); color: var(--sl-ink); font-family: var(--sl-fon
 .sl [data-tone="night"] { --back: var(--sl-night); --fore: var(--sl-night-ink); }
 .sl [data-tone="pink"] { --back: var(--sl-pink); --fore: var(--sl-pink-ink); }
 
-.sl-nav { position: absolute; top: 32px; right: 40px; z-index: 2; display: flex; align-items: center; gap: 8px; color: var(--fore); }
+.sl-nav { display: flex; flex: none; align-items: center; gap: 8px; }
 .sl-nav span { margin-right: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .sl-arrow { display: grid; place-items: center; width: 56px; height: 56px; padding: 0; border: 2px solid currentColor; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; }
 .sl-arrow svg { width: 24px; height: 24px; }
 .sl-arrow:hover { background: var(--fore); color: var(--back); }
 .sl-arrow:active { transform: scale(0.95); }
 .sl-arrow:focus-visible { outline-color: var(--fore); }
-.sl:not([data-js]) .sl-nav { display: none; }
+.sl:not([data-js]) :is(.sl-nav, .sl-bag, button) { display: none; }
+.sl:not([data-js]) .sl-top { position: static; padding: 40px; background: var(--back); }
 
 .sl[data-js] { height: 100svh; min-height: 600px; touch-action: pan-y; }
 .sl[data-js]:focus-visible { outline-offset: -6px; }
@@ -81,15 +91,20 @@ body { background: var(--sl-bg); color: var(--sl-ink); font-family: var(--sl-fon
 
 @media (max-width: 767px) {
   .sl-look { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
-  .sl-text { min-height: 320px; padding: 24px 16px 20px; }
+  .sl-text { min-height: 296px; padding: 20px 16px; }
   .sl-text p { margin-top: 12px; font-size: 1.0625rem; }
   .sl-buy { margin-top: 16px; }
   .sl-text small { margin-top: 16px; }
-  .sl-nav { top: auto; right: 16px; bottom: 336px; gap: 8px; padding: 8px; background: var(--back); }
-  .sl-nav span { margin: 0 8px; }
+  .sl-top, .sl:not([data-js]) .sl-top { position: relative; inset: auto; align-items: center; padding: 16px; background: var(--back); }
+  .sl-nav span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .sl-arrow { width: 48px; height: 48px; }
   .sl-arrow svg { transform: rotate(-90deg); }
-  .sl[data-js] { min-height: 640px; }
+  .sl[data-js] { display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr); min-height: 680px; }
+  .sl[data-js] .sl-look { position: relative; grid-area: 2 / 1; }
+  .sl-buy { gap: 8px 16px; }
+  .sl-bag { gap: 4px; }
+  .sl-bag button { width: 48px; height: 52px; }
+  .sl-add { min-height: 52px; padding: 0 20px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .sl-arrow:active, .sl-add:active { transform: none; }
@@ -99,17 +114,20 @@ body { background: var(--sl-bg); color: var(--sl-ink); font-family: var(--sl-fon
 <body>
 <main>
   <section class="sl" aria-labelledby="sl-title" tabindex="-1" data-slider>
-    <h2 class="sl-name" id="sl-title">Five looks for one cold week</h2>
-    <article class="sl-look" data-tone="red"><div class="sl-photo"><img src="https://images.unsplash.com/photo-1724709972210-4beb408de580?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Model in a tan trench coat against a rust-red backdrop" style="object-position:50% 30%"></div><div class="sl-text"><h3>Long Trench</h3><p>Heavy cotton with a belt and very deep pockets. Sizes 34 to 46.</p><div class="sl-buy"><b>$340</b><button class="sl-add" type="button">Add to bag</button></div><small>Sample item. Photo by <a href="https://unsplash.com/@gabrieldizzi?utm_source=component_library&amp;utm_medium=referral">Gabriel Dizzi</a> on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a></small></div></article>
-    <article class="sl-look" data-tone="teal"><div class="sl-photo"><img src="https://images.unsplash.com/photo-1629511565591-a1d494ad6c58?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Woman in a blue suit seated on white paper against a teal backdrop" style="object-position:45% 35%"></div><div class="sl-text"><h3>Loose Suit</h3><p>Soft wool, wide shoulders and room to sit down. Sizes 34 to 50.</p><div class="sl-buy"><b>$420</b><button class="sl-add" type="button">Add to bag</button></div><small>Sample item. Photo by <a href="https://unsplash.com/@aplab?utm_source=component_library&amp;utm_medium=referral">Anni Peng</a> on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a></small></div></article>
-    <article class="sl-look" data-tone="gold"><div class="sl-photo"><img src="https://images.unsplash.com/photo-1774516971744-0e38e4dcbe3c?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Woman in a red dress against an ochre wall" style="object-position:50% 35%"></div><div class="sl-text"><h3>Red Dress</h3><p>Pressed cotton with a full skirt. It has pockets. Sizes 34 to 46.</p><div class="sl-buy"><b>$180</b><button class="sl-add" type="button">Add to bag</button></div><small>Sample item. Photo by <a href="https://unsplash.com/@bluext?utm_source=component_library&amp;utm_medium=referral">blue sky</a> on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a></small></div></article>
-    <article class="sl-look" data-tone="night"><div class="sl-photo"><img src="https://images.unsplash.com/photo-1667066408357-6022fdbb629e?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Model in a yellow cable-knit sweater against a deep navy backdrop" style="object-position:50% 35%"></div><div class="sl-text"><h3>Cable Knit</h3><p>Thick wool in a yellow you can find in the dark. Sizes S to XL.</p><div class="sl-buy"><b>$150</b><button class="sl-add" type="button">Add to bag</button></div><small>Sample item. Photo by <a href="https://unsplash.com/@litvinov?utm_source=component_library&amp;utm_medium=referral">Egor Litvinov</a> on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a></small></div></article>
-    <article class="sl-look" data-tone="pink"><div class="sl-photo"><img src="https://images.unsplash.com/photo-1539125530496-3ca408f9c2d9?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Man in a denim shirt in profile against a pink wall" style="object-position:50% 30%"></div><div class="sl-text"><h3>Work Shirt</h3><p>Washed denim that is already on your side. Sizes S to XXL.</p><div class="sl-buy"><b>$95</b><button class="sl-add" type="button">Add to bag</button></div><small>Sample item. Photo by <a href="https://unsplash.com/@lpcruz?utm_source=component_library&amp;utm_medium=referral">Laurence Cruz</a> on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a></small></div></article>
-    <div class="sl-nav" data-tone="red" data-nav>
-      <span role="status" data-count>1 of 5</span>
-      <button class="sl-arrow" type="button" aria-label="Previous look" data-step="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
-      <button class="sl-arrow" type="button" aria-label="Next look" data-step="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14m6-6-6 6-6-6"/></svg></button>
+    <div class="sl-top" data-tone="red" data-top>
+      <h2 class="sl-title" id="sl-title">Five looks for one cold week</h2>
+      <div class="sl-nav">
+        <span role="status" data-count>1 of 5</span>
+        <button class="sl-arrow" type="button" aria-label="Previous look" data-step="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
+        <button class="sl-arrow" type="button" aria-label="Next look" data-step="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14m6-6-6 6-6-6"/></svg></button>
+      </div>
     </div>
+    <article class="sl-look" data-tone="red"><div class="sl-photo"><img src="https://images.unsplash.com/photo-1724709972210-4beb408de580?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Model in a tan trench coat against a rust-red backdrop" style="object-position:50% 30%"></div><div class="sl-text"><h3><a href="#long-trench">Long Trench</a></h3><p>Heavy cotton with a belt and very deep pockets. Sizes 34 to 46.</p><div class="sl-buy"><b>$340</b><button class="sl-add" type="button">Add to bag</button></div><small>Sample item. Photo by <a href="https://unsplash.com/@gabrieldizzi?utm_source=component_library&amp;utm_medium=referral">Gabriel Dizzi</a> on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a></small></div></article>
+    <article class="sl-look" data-tone="teal"><div class="sl-photo"><img src="https://images.unsplash.com/photo-1629511565591-a1d494ad6c58?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Woman in a blue suit seated on white paper against a teal backdrop" style="object-position:45% 35%"></div><div class="sl-text"><h3><a href="#loose-suit">Loose Suit</a></h3><p>Soft wool, wide shoulders and room to sit down. Sizes 34 to 50.</p><div class="sl-buy"><b>$420</b><button class="sl-add" type="button">Add to bag</button></div><small>Sample item. Photo by <a href="https://unsplash.com/@aplab?utm_source=component_library&amp;utm_medium=referral">Anni Peng</a> on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a></small></div></article>
+    <article class="sl-look" data-tone="gold"><div class="sl-photo"><img src="https://images.unsplash.com/photo-1774516971744-0e38e4dcbe3c?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Woman in a red dress against an ochre wall" style="object-position:50% 35%"></div><div class="sl-text"><h3><a href="#red-dress">Red Dress</a></h3><p>Pressed cotton with a full skirt. It has pockets. Sizes 34 to 46.</p><div class="sl-buy"><b>$180</b><button class="sl-add" type="button">Add to bag</button></div><small>Sample item. Photo by <a href="https://unsplash.com/@bluext?utm_source=component_library&amp;utm_medium=referral">blue sky</a> on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a></small></div></article>
+    <article class="sl-look" data-tone="night"><div class="sl-photo"><img src="https://images.unsplash.com/photo-1667066408357-6022fdbb629e?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Model in a yellow cable-knit sweater against a deep navy backdrop" style="object-position:50% 35%"></div><div class="sl-text"><h3><a href="#cable-knit">Cable Knit</a></h3><p>Thick wool in a yellow you can find in the dark. Sizes S to XL.</p><div class="sl-buy"><b>$150</b><button class="sl-add" type="button">Add to bag</button></div><small>Sample item. Photo by <a href="https://unsplash.com/@litvinov?utm_source=component_library&amp;utm_medium=referral">Egor Litvinov</a> on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a></small></div></article>
+    <article class="sl-look" data-tone="pink"><div class="sl-photo"><img src="https://images.unsplash.com/photo-1539125530496-3ca408f9c2d9?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Man in a denim shirt in profile against a pink wall" style="object-position:50% 30%"></div><div class="sl-text"><h3><a href="#work-shirt">Work Shirt</a></h3><p>Washed denim that is already on your side. Sizes S to XXL.</p><div class="sl-buy"><b>$95</b><button class="sl-add" type="button">Add to bag</button></div><small>Sample item. Photo by <a href="https://unsplash.com/@lpcruz?utm_source=component_library&amp;utm_medium=referral">Laurence Cruz</a> on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a></small></div></article>
+    <template data-counter><div class="sl-bag"><button type="button" aria-label="One less" data-by="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/></svg></button><span role="status"></span><button type="button" aria-label="One more" data-by="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button><a class="sl-add" href="#bag">Go to bag</a></div></template>
   </section>
 </main>
 <script>
@@ -118,7 +136,7 @@ body { background: var(--sl-bg); color: var(--sl-ink); font-family: var(--sl-fon
   const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
   root.dataset.js = '';
 
-  const looks = $$('.sl-look'), photos = $$('.sl-photo'), texts = $$('.sl-text'), nav = $('[data-nav]');
+  const looks = $$('.sl-look'), photos = $$('.sl-photo'), texts = $$('.sl-text'), bar = $('[data-top]');
   const still = matchMedia('(prefers-reduced-motion: reduce)'), narrow = matchMedia('(max-width: 767px)');
   const COUNT = looks.length;
   let pos = 0, goal = 0, frame = 0, then = 0, drag = null, said = 0;
@@ -133,10 +151,10 @@ body { background: var(--sl-bg); color: var(--sl-ink); font-family: var(--sl-fon
       texts[i].style.transform = `translate${axis}(${d * -100}%)`;
     });
     const near = Math.max(0, Math.min(COUNT - 1, Math.round(pos)));
-    nav.dataset.tone = looks[near].dataset.tone;
+    bar.dataset.tone = looks[near].dataset.tone;
   }
   function glide(now) {
-    pos += (goal - pos) * (1 - Math.exp(-Math.min(64, now - then) / 130)); // The same speed at any frame rate
+    pos += (goal - pos) * (1 - Math.exp(-Math.max(0, Math.min(64, now - then)) / 130)); // The same speed at any frame rate
     then = now;
     const done = Math.abs(goal - pos) < 0.0008;
     if (done) pos = goal;
@@ -156,11 +174,15 @@ body { background: var(--sl-bg); color: var(--sl-ink); font-family: var(--sl-fon
     e.preventDefault();
     go(goal + by);
   });
-  $$('.sl-add').forEach((b) => b.addEventListener('click', () => {
-    const more = Number(b.dataset.bag || 0) + 1;
-    b.dataset.bag = more;
-    b.textContent = `${more} in your bag`;
-  }));
+  texts.forEach((text) => {
+    const add = text.querySelector('.sl-add'), bag = $('[data-counter]').content.firstElementChild.cloneNode(true);
+    let many = 0;
+    const put = (n) => { many = n; bag.hidden = !many; add.hidden = many > 0; bag.querySelector('span').textContent = many; };
+    add.after(bag);
+    put(0);
+    add.addEventListener('click', () => { put(1); bag.querySelector('[data-by="1"]').focus({ preventScroll: true }); });
+    bag.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => { put(many + Number(b.dataset.by)); if (!many) add.focus({ preventScroll: true }); }));
+  });
 
   root.addEventListener('pointerdown', (e) => {
     if (e.button || e.target.closest('a, button')) return;

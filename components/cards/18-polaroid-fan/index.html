@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Polaroid Fan cards for Long Weekend</title>
-<meta name="description" content="Seven instant photos held like a hand of cards, each with a handwritten line on its white edge.">
+<meta name="description" content="Seven instant photos fanned like a hand of cards. The chosen one lies in front, with its line in full.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
@@ -38,24 +38,29 @@ body { background: var(--pn-bg); color: var(--pn-ink); font-family: var(--pn-fon
 
 .pn { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; justify-items: center; padding: 36px 32px 20px; overflow: clip; }
 .pn-title { font-size: clamp(2.25rem, 1.2rem + 3.2vw, 4rem); font-weight: 700; line-height: 0.98; letter-spacing: -0.055em; text-align: center; overflow-wrap: break-word; }
+.pn-lede { margin-top: 12px; font-size: 1.25rem; line-height: 1.35; text-align: center; }
 .pn-fan { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; width: 100%; margin-block: 32px; list-style: none; }
 .pn-photo { display: block; width: var(--w, 220px); padding: 12px 12px 0; border: 0; background: var(--pn-paper); color: var(--pn-ink); box-shadow: 0 8px 24px var(--pn-shadow); text-align: center; cursor: pointer; }
 .pn-photo img { display: block; width: 100%; aspect-ratio: 1; background: var(--pn-wait); object-fit: cover; }
-.pn-photo span { display: block; padding: 8px 0 12px; font: 400 clamp(1.25rem, calc(var(--w, 220px) * 0.135), 2.25rem)/1 var(--pn-hand); white-space: nowrap; }
+.pn-photo span { display: block; padding: 8px 0 12px; font: 400 clamp(1rem, calc(var(--w, 220px) * 0.135), 2.25rem)/1 var(--pn-hand); overflow-wrap: break-word; }
 .pn-fan li:nth-child(odd) { rotate: -2deg; }
 .pn-fan li:nth-child(even) { rotate: 2deg; }
 .pn-photo:active { filter: brightness(0.96); }
 
-.pn[data-js] .pn-fan { --w: clamp(150px, min(21vw, 35svh), 300px); position: relative; display: block; align-self: center; height: calc(var(--w) * 1.66); margin-block: 8px 20px; }
+.pn[data-js] .pn-fan { --w: clamp(140px, min(21vw, 32svh), 300px); position: relative; display: block; align-self: center; height: calc(var(--w) * 1.66); margin-block: 8px 12px; }
 .pn[data-js] .pn-fan li { --turn: calc(var(--i) * var(--step, 9.5deg)); position: absolute; left: calc(50% - var(--w) / 2); top: calc(var(--w) * 0.12); z-index: var(--z, 0); rotate: none; transform: rotate(var(--turn)); transform-origin: 50% var(--far, 340%); transition: transform 0.5s cubic-bezier(0.3, 1.25, 0.5, 1); }
 .pn[data-js] .pn-fan li:hover:not([data-on]) { transform: rotate(var(--turn)) translateY(-14px); }
-.pn[data-js] .pn-fan li[data-on] { z-index: 20; transform: rotate(0deg) translateY(calc(var(--w) * 0.6)) scale(1.2); }
+.pn[data-js] .pn-fan li[data-on] { z-index: 20; transform: rotate(0deg) translateY(calc(var(--w) * 1.04)) scale(1.25); }
 .pn[data-js] .pn-fan[data-pile] li { transform: rotate(calc(var(--i) * 0.5deg)) rotate(var(--messy)); }
 
-.pn-foot { display: grid; justify-items: center; gap: 16px; }
-.pn-all { min-width: 212px; min-height: 52px; padding: 0 28px; border: 0; border-radius: 26px; background: var(--pn-ink); color: var(--pn-paper); font: 600 1.0625rem/1 var(--pn-font); white-space: nowrap; cursor: pointer; }
-.pn-all:hover { background: var(--pn-paper); color: var(--pn-ink); }
-.pn-all:active { transform: scale(0.98); }
+.pn-foot { display: grid; justify-items: center; gap: 12px; width: 100%; }
+.pn-do { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 12px; }
+.pn-do > * { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 28px; border: 2px solid var(--pn-ink); border-radius: 28px; font: 600 1.0625rem/1 var(--pn-font); text-decoration: none; white-space: nowrap; cursor: pointer; }
+.pn-go { background: var(--pn-ink); color: var(--pn-paper); }
+.pn-go:hover { background: var(--pn-paper); color: var(--pn-ink); }
+.pn-do .pn-all { min-width: 11.5em; border-color: transparent; background: transparent; color: var(--pn-ink); text-decoration: underline; text-underline-offset: 5px; }
+.pn-do .pn-all:hover { text-decoration-thickness: 2px; }
+.pn-do > *:active { transform: scale(0.98); }
 .pn:not([data-js]) .pn-all { display: none; }
 .pn-credit { color: var(--pn-soft); font-size: 0.875rem; text-align: center; }
 .pn-credit a { color: inherit; text-underline-offset: 3px; }
@@ -63,19 +68,20 @@ body { background: var(--pn-bg); color: var(--pn-ink); font-family: var(--pn-fon
 
 @media (max-width: 767px) {
   .pn { padding: 32px 16px 20px; }
-  .pn[data-js] .pn-fan { --step: 9deg; --far: 210%; --w: clamp(120px, 37vw, 210px); height: calc(var(--w) * 2); }
-  .pn[data-js] .pn-fan li[data-on] { transform: rotate(0deg) translateY(calc(var(--w) * 0.6)) scale(1.5); }
+  .pn[data-js] .pn-fan { --step: 7.5deg; --far: 210%; --w: clamp(100px, 32vw, 210px); height: calc(var(--w) * 2.45); }
+  .pn[data-js] .pn-fan li[data-on] { transform: rotate(0deg) translateY(calc(var(--w) * 1.86)) scale(1.7); }
+  .pn-lede { font-size: 1.125rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .pn[data-js] .pn-fan li { transition: none; }
-  .pn-all:active { transform: none; }
+  .pn-do > *:active { transform: none; }
 }
 </style>
 </head>
 <body>
 <main>
   <section class="pn" aria-labelledby="pn-title">
-    <h2 class="pn-title" id="pn-title">We only went for the weekend</h2>
+    <div><h2 class="pn-title" id="pn-title">We only went for the weekend</h2><p class="pn-lede">Two nights by the sea, from $190 each.</p></div>
     <ul class="pn-fan" data-fan>
       <li><button class="pn-photo" type="button"><img src="https://images.unsplash.com/photo-1623055849431-0ce1674c6a55?w=640&amp;q=80&amp;auto=format&amp;fit=crop" alt="Blue flip-flops on the stone edge of a bright blue swimming pool, seen from above" style="object-position:50% 80%"><span>friday, shoes off</span></button></li>
       <li><button class="pn-photo" type="button"><img src="https://images.unsplash.com/photo-1526565311-3355ff9ab57d?w=640&amp;q=80&amp;auto=format&amp;fit=crop" alt="Two green and white striped beach umbrellas against a deep blue sky" style="object-position:50% 55%"><span>found the shade</span></button></li>
@@ -86,8 +92,8 @@ body { background: var(--pn-bg); color: var(--pn-ink); font-family: var(--pn-fon
       <li><button class="pn-photo" type="button"><img src="https://images.unsplash.com/photo-1552674510-62c267e73ada?w=640&amp;q=80&amp;auto=format&amp;fit=crop" alt="Clear turquoise waves washing onto pale sand, seen from above"><span>monday. already?</span></button></li>
     </ul>
     <div class="pn-foot">
-      <button class="pn-all" type="button" data-all>Gather them up</button>
-      <p class="pn-credit">Photos on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a> by <a href="https://unsplash.com/@hdbernd?utm_source=component_library&amp;utm_medium=referral">Bernd Dittrich</a>, <a href="https://unsplash.com/@seakei?utm_source=component_library&amp;utm_medium=referral">CK Yeo</a>, <a href="https://unsplash.com/@shamblenstudios?utm_source=component_library&amp;utm_medium=referral">Shamblen Studios</a>, <a href="https://unsplash.com/@claudiopiazzi?utm_source=component_library&amp;utm_medium=referral">Claudio Piazzi</a>, <a href="https://unsplash.com/@osilost?utm_source=component_library&amp;utm_medium=referral">Osman Yunus Bekcan</a>, <a href="https://unsplash.com/@pineapple?utm_source=component_library&amp;utm_medium=referral">Pineapple Supply Co.</a> and <a href="https://unsplash.com/@ariiph?utm_source=component_library&amp;utm_medium=referral">Arif Rasheed</a>.</p>
+      <div class="pn-do"><a class="pn-go" href="#plan" data-primary>Plan your weekend</a><button class="pn-all" type="button" data-all>Gather them up</button></div>
+      <p class="pn-credit">Sample trip and price. Photos on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a> by <a href="https://unsplash.com/@hdbernd?utm_source=component_library&amp;utm_medium=referral">Bernd Dittrich</a>, <a href="https://unsplash.com/@seakei?utm_source=component_library&amp;utm_medium=referral">CK Yeo</a>, <a href="https://unsplash.com/@shamblenstudios?utm_source=component_library&amp;utm_medium=referral">Shamblen Studios</a>, <a href="https://unsplash.com/@claudiopiazzi?utm_source=component_library&amp;utm_medium=referral">Claudio Piazzi</a>, <a href="https://unsplash.com/@osilost?utm_source=component_library&amp;utm_medium=referral">Osman Yunus Bekcan</a>, <a href="https://unsplash.com/@pineapple?utm_source=component_library&amp;utm_medium=referral">Pineapple Supply Co.</a> and <a href="https://unsplash.com/@ariiph?utm_source=component_library&amp;utm_medium=referral">Arif Rasheed</a>.</p>
     </div>
   </section>
 </main>
@@ -132,7 +138,7 @@ body { background: var(--pn-bg); color: var(--pn-ink); font-family: var(--pn-fon
     buttons[to].focus();
     pull(to);
   });
-  pull(-1);
+  pull(Math.floor(middle)); // One photo lies in front from the start
 
   // Photos that drop on a shaky connection get two more tries.
   const again = (img) => {

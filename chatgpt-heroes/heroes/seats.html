@@ -15,6 +15,67 @@
   box-sizing: border-box;
 }
 :root {
+  /* Typefaces */
+  --font-text: DM, Arial, sans-serif;
+  --font-display: Georgia, serif;
+  /* Page colours. A number is the lightness, a number after "a" is how solid it is. */
+  --page: #24040e;
+  --red-37: #711b26;
+  --pink-27: #480c1a;
+  --pink-18: #24030f;
+  --gold-77-a44: #d6ac6370;
+  --sand-89: #f5d5bc;
+  --red-59: #d24743;
+  --cream-94: #ffeabd;
+  --gold-87: #f9cf73;
+  --white: #fff;
+  --cream-92: #ffdcc2;
+  --gold-77-a69: #d6ac63b0;
+  --gold-77-a38: #d6ac6360;
+  --pink-16-a32: #21010b52;
+  --gold-63: #ad8148;
+  --ink-17: #1b0810;
+  --gold-77-a60: #d6ac6399;
+  --cream-96: #fff0cd;
+  --gold-82: #e5bd76;
+  --cream-92-2: #ffdead;
+  --gold-79: #d9b56e;
+  --cream-93: #ffe4bc;
+  --pink-13-a72: #170008b8;
+  /* Colours of the drawing */
+  --cream-95: #ffedbe;
+  --brown-25: #450000;
+  --brown-20: #2f050c;
+  --brown-30: #570813;
+  --orange-68: #cc8753;
+  --cream-96-2: #fff5b3;
+  --gold-78: #d7b073;
+  --brown-31: #531c1d;
+  --cream-92-3: #ffdf9a;
+  --brown-29: #530612;
+  --red-63: #ed3c38;
+  --red-43: #950c1c;
+  --brown-28: #520215;
+  --red-47: #a71b1c;
+  --violet-17: #0f0929;
+  --pink-39: #59375d;
+  --red-71: #f47952;
+  --cream-96-3: #fff2ae;
+  --pink-18-2: #260210;
+  --gold-85: #f6c57a;
+  --brown-48: #8c4825;
+  --cream-91: #ffdf89;
+  --gold-81: #f0b665;
+  --pink-17: #23030d;
+  --gold-85-2: #ffc277;
+  --pink-28: #34203b;
+  --violet-19: #180c2b;
+  --cream-91-a18: #fddd882e;
+  --orange-59: #b56536;
+  --gold-78-2: #e4ad64;
+  --gold-87-2: #f7ce80;
+  --orange-63: #b77a37;
+  --cream-92-4: #ffdea4;
   --gold: #e4bf7b;
   --ivory: #fff0cc;
   --wine: #310610;
@@ -22,16 +83,14 @@
 }
 body {
   margin: 0;
-  background: #24040e;
+  background: var(--page);
   color: var(--ivory);
   font:
-    16px DM,
-    Arial,
-    sans-serif;
+    16px var(--font-text);
 }
 main {
   min-height: max(590px, 100svh);
-  background: radial-gradient(ellipse at 27% 47%, #711b26 0%, #480c1a 41%, #24030f 85%);
+  background: radial-gradient(ellipse at 27% 47%, var(--red-37) 0%, var(--pink-27) 41%, var(--pink-18) 85%);
   display: grid;
   grid-template-columns: 59% 35%;
   grid-template-rows: auto 1fr;
@@ -60,12 +119,11 @@ header:after {
   content: '';
   flex: 1;
   height: 4px;
-  border-block: 1px solid #d6ac6370;
+  border-block: 1px solid var(--gold-77-a44);
 }
 .logo {
   font:
-    clamp(18px, 1.95vw, 34px) Georgia,
-    serif;
+    clamp(18px, 1.95vw, 34px) var(--font-display);
   letter-spacing: 0.1em;
   gap: 15px;
   color: var(--gold);
@@ -80,15 +138,15 @@ header:after {
 }
 h1 {
   font:
-    clamp(46px, min(6.5vw, 10vh), 112px)/1 Georgia,
-    serif;
+    clamp(46px, min(6.5vw, 10vh), 112px)/1 var(--font-display);
   margin: 0.38em 0 0.18em;
   letter-spacing: -0.056em;
+  text-wrap: balance;
 }
 p {
   margin: 0;
   line-height: 1.4;
-  color: #f5d5bc;
+  color: var(--sand-89);
   font-size: clamp(15px, 1.27vw, 20px);
 }
 #map {
@@ -101,23 +159,23 @@ p {
 #map .seat {
   cursor: pointer;
   outline: none;
-  color: #d24743;
+  color: var(--red-59);
 }
 #map .seat:hover,
 #map .seat:focus-visible {
-  color: #ffeabd;
+  color: var(--cream-94);
 }
 #map .seat.chosen {
-  color: #f9cf73;
+  color: var(--gold-87);
 }
 #map .seat:focus-visible .box {
-  stroke: #fff;
+  stroke: var(--white);
   stroke-width: 2;
 }
 .legend {
   gap: 25px;
   font-size: 13px;
-  color: #ffdcc2;
+  color: var(--cream-92);
 }
 .legend span {
   gap: 7px;
@@ -127,27 +185,40 @@ p {
   width: 13px;
   height: 11px;
   border-radius: 4px 4px 1px 1px;
-  background: #d24743;
+  background: var(--red-59);
 }
-.legend span + span:before {
-  background: #f9cf73;
+.legend span:nth-child(2):before {
+  background: var(--gold-87);
+}
+.legend span:nth-child(3):before {
+  background: none;
+  border: 1.5px solid var(--gold-77-a69);
+}
+#map .seat.taken {
+  color: var(--pink-27);
+  cursor: default;
+}
+.taken use {
+  opacity: 0.75;
+}
+.blocks {
+  display: none;
 }
 .ticket {
   align-self: center;
   position: relative;
   padding: clamp(18px, 2vw, 35px);
-  border: 1px solid #d6ac63b0;
-  outline: 1px solid #d6ac6360;
+  border: 1px solid var(--gold-77-a69);
+  outline: 1px solid var(--gold-77-a38);
   outline-offset: 5px;
-  background: #21010b52;
+  background: var(--pink-16-a32);
   border-radius: 95px 95px 4px 4px;
   margin-top: 22px;
 }
 .heading {
   gap: 11px;
   font:
-    clamp(18px, 1.8vw, 30px) Georgia,
-    serif;
+    clamp(18px, 1.8vw, 30px) var(--font-display);
   color: var(--gold);
   margin: 4px 0 18px;
 }
@@ -155,14 +226,13 @@ p {
 .heading:after {
   content: '✦';
   font:
-    16px Georgia,
-    serif;
+    16px var(--font-display);
 }
 .view {
   display: block;
   width: 100%;
-  border: 1px solid #ad8148;
-  background: #1b0810;
+  border: 1px solid var(--gold-63);
+  background: var(--ink-17);
 }
 .ticket p {
   font-size: 14px;
@@ -190,19 +260,19 @@ button {
 select {
   display: block;
   width: 100%;
-  border-bottom: 1px solid #d6ac6399;
+  border-bottom: 1px solid var(--gold-77-a60);
   padding: 6px 0 8px;
-  color: #fff0cd;
+  color: var(--cream-96);
   font:
-    24px Georgia,
-    serif;
+    24px var(--font-display);
 }
 option {
   background: var(--wine);
 }
+a:focus-visible,
 button:focus-visible,
 select:focus-visible {
-  outline: 3px solid #fff;
+  outline: 3px solid var(--white);
   outline-offset: 4px;
 }
 .summary {
@@ -212,13 +282,16 @@ select:focus-visible {
 }
 .summary strong {
   font:
-    24px Georgia,
-    serif;
+    24px var(--font-display);
   color: var(--gold);
 }
 .cta {
+  min-height: 48px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.16s ease-out;
   width: 100%;
-  background: linear-gradient(110deg, #e5bd76, #ffdead, #d9b56e);
+  background: linear-gradient(110deg, var(--gold-82), var(--cream-92-2), var(--gold-79));
   color: var(--wine);
   padding: 14px 5px;
   border-radius: 2px;
@@ -226,7 +299,20 @@ select:focus-visible {
   gap: 10px;
 }
 .cta:hover {
-  background: #ffe4bc;
+  background: var(--cream-93);
+}
+.cta:active {
+  transform: scale(0.97);
+}
+#preview {
+  display: block;
+  margin: 8px auto -8px;
+  min-height: 44px;
+  padding: 0 12px;
+  font-size: 14px;
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 dialog {
   border: 1px solid var(--gold);
@@ -236,12 +322,11 @@ dialog {
   color: var(--ivory);
 }
 dialog::backdrop {
-  background: #170008b8;
+  background: var(--pink-13-a72);
 }
 dialog h2 {
   font:
-    30px Georgia,
-    serif;
+    30px var(--font-display);
   margin: 0 0 16px;
 }
 dialog p {
@@ -284,7 +369,26 @@ dialog p {
   }
   #map {
     margin: 8px auto;
-    max-height: 39vh;
+    max-height: none;
+    overflow: hidden;
+  }
+  .blocks {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin: 2px 0 10px;
+  }
+  .blocks button {
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid var(--gold-77-a69);
+    border-radius: 2px;
+    font-size: 14px;
+    color: var(--cream-92);
+  }
+  .blocks button[aria-pressed='true'] {
+    background: var(--gold);
+    color: var(--wine);
   }
   .legend {
     font-size: 12px;
@@ -311,7 +415,7 @@ dialog p {
   }
   .ticket p {
     grid-area: 2/2/3/3;
-    font-size: 12px;
+    font-size: 13px;
     text-align: left;
     margin: 0;
   }
@@ -338,10 +442,22 @@ dialog p {
     font-size: 21px;
     margin-top: 3px;
   }
+  #preview {
+    grid-column: 1/-1;
+    margin: 2px auto -10px;
+  }
   .ticket .cta {
     grid-column: 1/-1;
     font-size: 15px;
     padding: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }
 </style>
@@ -358,54 +474,58 @@ dialog p {
  <div class="house">
   <h1>Take your seat.</h1>
   <p>Choose a seat to see the view from your row.</p>
-  <svg id="map" viewBox="0 0 610 346" role="group" aria-label="Stalls seating. Arrow keys move the selection.">
+  <!-- Your prices, front row first, how much less the side seats cost, the seats that are taken and the seat shown first -->
+  <svg id="map" viewBox="0 0 610 346" role="group" aria-label="Stalls seating. Arrow keys move the selection."
+    data-prices="98 105 105 91 84 72 62" data-side="14" data-first="D14"
+    data-taken="A1 A2 A9 A10 B4 B5 B6 B12 C2 C8 C9 C10 C11 D5 D6 D13 E7 E8 E9 F1 F2 F12 F13 G6 G7">
     <defs>
-      <linearGradient id="sheen" x2="0" y2="1"><stop stop-color="#ffedbe" stop-opacity=".36"/><stop offset=".55" stop-opacity="0"/><stop offset="1" stop-color="#450000" stop-opacity=".42"/></linearGradient>
+      <linearGradient id="sheen" x2="0" y2="1"><stop stop-color="var(--cream-95)" stop-opacity=".36"/><stop offset=".55" stop-opacity="0"/><stop offset="1" stop-color="var(--brown-25)" stop-opacity=".42"/></linearGradient>
       <g id="velvet">
-        <path d="M-12-8Q-12-14 0-14T12-8V9H-12Z" fill="currentColor" stroke="#2f050c" stroke-width="2"/>
+        <path d="M-12-8Q-12-14 0-14T12-8V9H-12Z" fill="currentColor" stroke="var(--brown-20)" stroke-width="2"/>
         <rect x="-11" y="-13" width="22" height="20" rx="6" fill="url(#sheen)"/>
-        <rect x="-10" y="2" width="20" height="9" rx="3" fill="currentColor" stroke="#570813" stroke-width="1.5"/>
-        <path d="M-13-3V9M13-3V9" stroke="#cc8753" stroke-width="2.5" stroke-linecap="round"/>
-        <path d="M-9 5H9" stroke="#fff5b3" stroke-opacity=".32"/>
+        <rect x="-10" y="2" width="20" height="9" rx="3" fill="currentColor" stroke="var(--brown-30)" stroke-width="1.5"/>
+        <path d="M-13-3V9M13-3V9" stroke="var(--orange-68)" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M-9 5H9" stroke="var(--cream-96-2)" stroke-opacity=".32"/>
       </g>
     </defs>
-    <g fill="none" stroke="#d7b073">
-     <path d="M117 18Q305 83 493 18L487 43Q305 114 123 43Z" fill="#531c1d"/>
+    <g fill="none" stroke="var(--gold-78)">
+     <path d="M117 18Q305 83 493 18L487 43Q305 114 123 43Z" fill="var(--brown-31)"/>
      <path d="M120 50Q305 122 490 50"/>
     </g>
-    <text x="305" y="70" text-anchor="middle" font-family="Georgia, serif" letter-spacing="7" fill="#ffdf9a" font-size="15">STAGE</text>
+    <text x="305" y="70" text-anchor="middle" font-family="var(--font-display)" letter-spacing="7" fill="var(--cream-92-3)" font-size="15">STAGE</text>
     <g id="seats"></g>
   </svg>
-  <div class="legend"><span>Available</span><span>Your seat</span></div>
+  <div class="blocks" role="group" aria-label="Part of the house"><button aria-pressed="false">Left</button><button aria-pressed="false">Middle</button><button aria-pressed="false">Right</button></div>
+  <div class="legend"><span>Free</span><span>Your seat</span><span>Taken</span></div>
  </div>
  <section class="ticket">
   <div class="heading">View from <output id="seatName"></output></div>
   <svg class="view" viewBox="0 0 360 190" role="img" aria-label="Illustrated stage view for the selected seat">
    <defs>
-    <linearGradient id="velour"><stop stop-color="#530612"/><stop offset=".2" stop-color="#ed3c38"/><stop offset=".55" stop-color="#950c1c"/><stop offset=".84" stop-color="#520215"/><stop offset="1" stop-color="#a71b1c"/></linearGradient>
-    <linearGradient id="lights" x2="0" y2="1"><stop stop-color="#0f0929"/><stop offset=".75" stop-color="#59375d"/><stop offset="1" stop-color="#f47952"/></linearGradient>
+    <linearGradient id="velour"><stop stop-color="var(--brown-29)"/><stop offset=".2" stop-color="var(--red-63)"/><stop offset=".55" stop-color="var(--red-43)"/><stop offset=".84" stop-color="var(--brown-28)"/><stop offset="1" stop-color="var(--red-47)"/></linearGradient>
+    <linearGradient id="lights" x2="0" y2="1"><stop stop-color="var(--violet-17)"/><stop offset=".75" stop-color="var(--pink-39)"/><stop offset="1" stop-color="var(--red-71)"/></linearGradient>
     <pattern id="pleats" width="12" height="120" patternUnits="userSpaceOnUse"><rect width="12" height="120" fill="url(#velour)"/></pattern>
-    <pattern id="bulbs" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.8" fill="#fff2ae"/></pattern>
-    <pattern id="chairs" width="30" height="28" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="28" height="28" rx="9" fill="url(#velour)" stroke="#260210" stroke-width="3"/></pattern>
+    <pattern id="bulbs" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.8" fill="var(--cream-96-3)"/></pattern>
+    <pattern id="chairs" width="30" height="28" patternUnits="userSpaceOnUse"><rect x="1" y="1" width="28" height="28" rx="9" fill="url(#velour)" stroke="var(--pink-18-2)" stroke-width="3"/></pattern>
     <g id="wing">
       <path d="M-153 -68H-48Q-117 -35 -132 16L-106 66H-153Z" fill="url(#pleats)"/>
-      <path d="M-155 27L-128 14L-127 20L-155 35Z" fill="#f6c57a"/>
-      <path d="M-182 -63H-159V72H-182Z" fill="#8c4825" stroke="#ffdf89" stroke-width="3"/>
-      <path d="M-175 -50V58M-167 -50V58" stroke="#f0b665" stroke-width="3"/>
+      <path d="M-155 27L-128 14L-127 20L-155 35Z" fill="var(--gold-85)"/>
+      <path d="M-182 -63H-159V72H-182Z" fill="var(--brown-48)" stroke="var(--cream-91)" stroke-width="3"/>
+      <path d="M-175 -50V58M-167 -50V58" stroke="var(--gold-81)" stroke-width="3"/>
     </g>
    </defs>
-   <rect width="360" height="190" fill="#23030d"/>
+   <rect width="360" height="190" fill="var(--pink-17)"/>
    <g id="scene">
      <rect x="-154" y="-68" width="308" height="132" fill="url(#lights)"/>
-     <circle cx="22" cy="4" r="38" fill="#ffc277"/>
-     <path d="M-141 66V0L-86 -27L-56 -4L-29 16L-12 13L21 31L74 -16L117 7L143 -26V66Z" fill="#34203b"/>
-     <path d="M-141 -3L-80 37L-31 24L12 52L94 1L149 -5V62H-141Z" fill="#180c2b"/>
-     <path d="M-85 -60L-60 61H14L-74 -60ZM84 -60L59 61H10L76 -60Z" fill="#fddd882e"/>
-     <path d="M-165 56H165L196 75H-195Z" fill="#b56536"/>
-     <path d="M-165 57H165" stroke="#e4ad64" stroke-width="3"/>
+     <circle cx="22" cy="4" r="38" fill="var(--gold-85-2)"/>
+     <path d="M-141 66V0L-86 -27L-56 -4L-29 16L-12 13L21 31L74 -16L117 7L143 -26V66Z" fill="var(--pink-28)"/>
+     <path d="M-141 -3L-80 37L-31 24L12 52L94 1L149 -5V62H-141Z" fill="var(--violet-19)"/>
+     <path d="M-85 -60L-60 61H14L-74 -60ZM84 -60L59 61H10L76 -60Z" fill="var(--cream-91-a18)"/>
+     <path d="M-165 56H165L196 75H-195Z" fill="var(--orange-59)"/>
+     <path d="M-165 57H165" stroke="var(--gold-78-2)" stroke-width="3"/>
      <use href="#wing"/><use href="#wing" transform="scale(-1,1)"/>
-     <path d="M-159 -71Q-111 -6 -58 -59Q-1 -9 58 -59Q109 -6 159 -71V-90H-159Z" fill="url(#pleats)" stroke="#f7ce80" stroke-width="3"/>
-     <rect x="-190" y="-83" width="380" height="14" fill="#b77a37" stroke="#ffdea4" stroke-width="2"/>
+     <path d="M-159 -71Q-111 -6 -58 -59Q-1 -9 58 -59Q109 -6 159 -71V-90H-159Z" fill="url(#pleats)" stroke="var(--gold-87-2)" stroke-width="3"/>
+     <rect x="-190" y="-83" width="380" height="14" fill="var(--orange-63)" stroke="var(--cream-92-4)" stroke-width="2"/>
      <rect x="-190" y="-82" width="380" height="11" fill="url(#bulbs)"/>
    </g>
    <path d="M0 0V190H21Q8 85 54 0ZM360 0V190H339Q352 85 306 0Z" fill="url(#pleats)"/>
@@ -417,12 +537,14 @@ dialog p {
    <label>Seat<select id="number"></select></label>
   </div>
   <div class="summary"><span>One ticket</span><strong id="price"></strong></div>
-  <button class="cta" id="preview">Preview ticket</button>
+  <!-- Main link: put the address of your ticket shop in data-shop. The chosen seat is added to it -->
+  <a class="cta" id="buy" data-primary href="#buy" data-shop="#buy?seat=">Buy ticket</a>
+  <button id="preview">Preview ticket</button>
  </section>
  <dialog aria-labelledby="detail">
-  <h2 id="detail">The Aurelia</h2>
+  <h2 id="detail">Your ticket</h2>
   <strong id="details"></strong>
-  <p>This preview shows a sample price and an illustrated view. No seat has been reserved.</p>
+  <p>This is a sample price and a drawn view. No seat has been reserved.</p>
   <button id="close" class="cta">Back to seating</button>
  </dialog>
 </main>
@@ -432,6 +554,10 @@ const $ = (s) => document.querySelector(s),
   holder = $('#seats'),
   row = $('#row'),
   seat = $('#number')
+const map = $('#map'),
+  prices = map.dataset.prices.split(' ').map(Number),
+  taken = new Set(map.dataset.taken.split(' ')),
+  isTaken = (r, n) => taken.has(rows[r] + (n + 1))
 const list = [],
   ns = 'http://www.w3.org/2000/svg'
 let active
@@ -447,11 +573,12 @@ for (let r = 0; r < rows.length; r++) {
       el = document.createElementNS(ns, 'g')
     el.setAttribute('transform', 'translate(' + x + ' ' + y + ')rotate(' + -bend * 19 + ')')
     el.setAttribute('role', 'button')
-    el.setAttribute('aria-label', 'Row ' + rows[r] + ' seat ' + (n + 1))
-    el.setAttribute('class', 'seat')
+    el.setAttribute('aria-label', 'Row ' + rows[r] + ' seat ' + (n + 1) + (isTaken(r, n) ? ', taken' : ''))
+    if (isTaken(r, n)) el.setAttribute('aria-disabled', 'true')
+    el.setAttribute('class', 'seat' + (isTaken(r, n) ? ' taken' : ''))
     el.innerHTML =
       '<rect class="box" x="-15" y="-16" width="30" height="32" rx="4" fill="transparent"/><use href="#velvet"/>'
-    el.onclick = () => select(r, n)
+    el.onclick = () => isTaken(r, n) || select(r, n)
     el.onkeydown = (e) => {
       const keys = {
         ArrowUp: [-1, 0],
@@ -464,17 +591,36 @@ for (let r = 0; r < rows.length; r++) {
       if (!(e.key in keys)) return
       e.preventDefault()
       const [a, b] = keys[e.key]
-      select(Math.max(0, Math.min(6, r + a)), Math.max(0, Math.min(13, n + b)))
+      // Steps over the seats that are taken
+      let u = r + a,
+        v = n + b
+      while (rows[u] && v >= 0 && v < 14 && isTaken(u, v)) (u += a), (v += b)
+      if (rows[u] && v >= 0 && v < 14) select(u, v)
       list[active].focus()
     }
     holder.append(el)
     list.push(el)
   }
 }
+// The free seat nearest to the one asked for
+function nearest(r, n) {
+  for (let d = 0; d < 14; d++)
+    for (const v of [n - d, n + d]) if (v >= 0 && v < 14 && !isTaken(r, v)) return v
+}
+// Phones show a third of the house at a time, so the seats are big enough to tap
+const small = matchMedia('(max-width: 735px), (max-aspect-ratio: 9/10)'),
+  blocks = [...document.querySelectorAll('.blocks button')]
+function show(part) {
+  blocks.forEach((el, i) => el.setAttribute('aria-pressed', i === part))
+  map.setAttribute('viewBox', small.matches ? [-5, 165, 335][part] + ' 48 280 298' : '0 0 610 346')
+}
+blocks.forEach((el, i) => (el.onclick = () => show(i)))
 function select(r, n) {
   active = r * 14 + n
   row.value = r
   seat.value = n
+  for (const option of seat.options) option.disabled = isTaken(r, +option.value)
+  show(n < 4 ? 0 : n > 9 ? 2 : 1)
   list.forEach((el, i) => {
     el.setAttribute('tabindex', i === active ? 0 : -1)
     el.classList.toggle('chosen', i === active)
@@ -498,18 +644,39 @@ function select(r, n) {
       ')',
   )
   $('#rows').setAttribute('y', 170 - r * 4)
-  const price = [98, 105, 105, 91, 84, 72, 62][r] - (zone === 'center' ? 0 : 14)
+  const price = prices[r] - (zone === 'center' ? 0 : +map.dataset.side)
   $('#price').textContent = '$' + price
   $('#note').textContent =
     (r < 2 ? 'Close to the stage' : r < 5 ? 'Midway back' : 'A wider view') +
     (zone === 'center' ? ', looking straight ahead.' : ', angled from the ' + zone + ' aisle.')
   $('#seatName').value = rows[r] + (n + 1)
-  $('#details').textContent = 'Row ' + rows[r] + ' • Seat ' + (n + 1) + ' • $' + price
+  $('#details').textContent = 'Row ' + rows[r] + ', Seat ' + (n + 1) + ', $' + price
+  $('#buy').href = $('#buy').dataset.shop + rows[r] + (n + 1)
 }
-row.onchange = seat.onchange = () => select(+row.value, +seat.value)
+row.onchange = seat.onchange = () => select(+row.value, nearest(+row.value, +seat.value))
+small.onchange = () => select(Math.floor(active / 14), active % 14)
 $('#preview').onclick = () => $('dialog').showModal()
 $('#close').onclick = () => $('dialog').close()
-select(3, 13)
+select(rows.indexOf(map.dataset.first[0]), map.dataset.first.slice(1) - 1)
+// Type any words over the headline: they wrap, and get smaller only when they need more room.
+// lines is how many lines of the full size it may take up
+function fitHeadline(h, lines, width = () => h.parentElement.clientWidth) {
+  const words = document.createRange()
+  const fit = () => {
+    h.style.fontSize = ''
+    const style = getComputedStyle(h),
+      tall = parseFloat(style.lineHeight) * lines + 2
+    for (let size = parseFloat(style.fontSize); size > 26; h.style.fontSize = (size *= 0.96) + 'px') {
+      words.selectNodeContents(h)
+      if (words.getBoundingClientRect().width <= width() + 2 && h.offsetHeight <= tall) break
+    }
+  }
+  document.fonts.ready.then(fit)
+  addEventListener('resize', fit)
+  fit()
+  return fit
+}
+fitHeadline($('h1'), small.matches ? 2 : 1.2)
 </script>
 </body>
 </html>

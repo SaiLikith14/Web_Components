@@ -1,18 +1,18 @@
 === meta
 { dir: 'feature-sections/20-offline-switch', p: 'of', title: 'Offline Switch', brand: 'Treebook', style: 'One switch that proves one promise', diff: 'medium', genre: 'modern-minimal',
-  summary: 'Turn the signal off, keep adding trees, turn it on and watch every record send itself.',
-  interaction: 'Flip the giant signal switch and add records. They wait on the phone and send in order later.',
+  summary: 'Turn the giant sign to closed and the colour drains away, but requests keep coming and wait their turn.',
+  interaction: 'Flip the switch and send sample requests. They wait while the team is closed and are answered in order later.',
   fonts: ['Signika:wght@400;500;700'],
-  sig: 'the colour drains out of the section when the signal goes',
-  crit: 'P5 H5 E5 S5 R5 V4 · weakest: V, a plain list of records; the switch is the size of a hand and the whole field changes with it',
+  sig: 'the colour drains out of the photo and the whole section when the sign is turned',
+  crit: 'P5 H5 E5 S5 R5 V5 · weakest: E, a list of requests is plain; the photo and the field losing their colour make the switch felt',
   doc: {
-    what: 'Build a feature section for Treebook, a fictional app for people who survey trees in the woods. It has one feature worth showing: it works without a signal. Visitors turn the signal off themselves, keep working, turn it back on, and see that nothing was lost.',
-    comp: 'Two columns. The left one, half the width, holds the headline, a giant switch and one sentence about what is happening. The right one holds the list of records on the same field, with a button to add a tree above it. On phones the switch comes right after the headline, then the button and the list.',
-    art: 'With a signal the field is a fresh apple green; without one it is a flat pale grey. Type is near-black throughout. Signika, a sign-lettering face, at 700 for the headline. The switch is 240px wide with a black knob. Records are plain lines with a rule between them. No cloud icons, spinners or badges.',
-    inter: 'Records added with a signal are sent at once. Without one they are kept and marked "Not sent yet". When the signal comes back they are sent one after another, 450ms apart, and the sentence counts them. The signal can be lost again halfway, and the rest wait. The list holds the latest seven.',
-    acc: 'The switch is a native checkbox with the switch role and a visible label. The state of each record is written in words, never only a colour. The sentence is a polite live region and gives a total, not every record. Reduced motion changes the colour at once. With scripting off, a finished list is shown.',
-    content: 'Headline: "No signal? Keep counting." Eight sample trees with a species, a girth and a place in the wood, added in turn. The sentence is worked out from the list.',
-    accept: ['No record is ever lost, whatever order the buttons are pressed in.', 'Records are sent in the order they were added.', 'The number waiting always equals the lines marked as waiting.', 'Turning the signal off while sending stops the sending.', 'The state is clear in black and white.'] } }
+    what: 'Build a feature section for Treebook, a fictional team of tree surgeons. It has one promise worth showing: people can book at any hour, even when nobody is there. Visitors turn the sign to closed themselves, send a few sample requests, open again, and see each one answered. The main button books a real visit.',
+    comp: 'Two halves. The left one holds the headline, a giant switch, one sentence about what is happening and the main button. The right one is a photo of the team at work, edge to edge, with the list of requests on a solid panel over its lower part, and a small button to send a sample. On phones the order is headline, main button, switch, sentence, photo, list.',
+    art: 'Open, the field is a fresh apple green and the photo is in full colour. Closed, the field is a flat pale grey and the photo is grey and darker. Type is near-black throughout. Signika, a sign-lettering face, at 700 for the headline. The switch is 240px wide with a black knob. Requests are plain lines with a rule between them. The main button is solid; the sample button is an outline. No cloud icons, spinners or badges.',
+    inter: 'Requests sent while open are booked at once. While closed they are kept and marked "We answer at eight". When the sign is turned back they are answered one after another, 450ms apart, and the sentence counts them. It can be closed again halfway, and the rest wait. The list shows the latest four.',
+    acc: 'The switch is a native checkbox with the switch role and a visible label. The state of each request is written in words, never only a colour. The sentence is a polite live region and gives a total, not every request. Reduced motion changes the colour at once. With scripting off, the photo, the main button and the sample list are shown.',
+    content: 'Headline: "Closed? You can still book." Eight sample requests with a tree and a wish. Button: "Book a visit". To make it yours, change the img and type over the words in the HTML. The words of the switch, the sentence for each moment and the two marks beside a request are attributes there, so nothing is left in the script. Every li with data-later is one more sample for the small button. It works for any promise with an on and an off: a shop, a clinic, a studio or a school that takes bookings at night, or an app that works without a signal.',
+    accept: ['No request is ever lost, whatever order the buttons are pressed in.', 'Requests are answered in the order they came.', 'The number waiting always equals the lines marked as waiting.', 'Closing again while requests are being answered stops the answers.', 'The state is clear in black and white.', 'The main button is in view without scrolling at 1280 by 800.'] } }
 === css
 :root {
   --of-bg: oklch(81% 0.185 132);
@@ -24,106 +24,147 @@
   --of-font: "Signika", "Segoe UI", system-ui, sans-serif;
 }
 
-.of { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px; padding: 44px max(48px, calc((100vi - 1560px) / 2)) 36px; font-size: 1.1875rem; transition: background-color 0.35s ease-out; }
-.of[data-lost] { background: var(--of-off); }
-.of-left { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; }
-.of-title { max-width: 8ch; font-size: clamp(3.25rem, 0.6rem + 5.7vw, 7.5rem); font-weight: 700; line-height: 0.9; letter-spacing: -0.05em; overflow-wrap: break-word; }
-.of-switch { display: flex; align-items: center; gap: 28px; width: fit-content; font-size: clamp(1.5rem, 1.1rem + 1vw, 2.125rem); font-weight: 500; letter-spacing: -0.02em; cursor: pointer; }
+.of { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); font-size: 1.1875rem; }
+.of, .of-panel { transition: background-color 0.35s ease-out; }
+.of[data-closed], .of[data-closed] .of-panel { background: var(--of-off); }
+.of-left { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding: 44px 48px 40px max(48px, calc((100vi - 1560px) / 2)); }
+.of-title { max-width: 9ch; font-size: clamp(3.25rem, 0.6rem + 5.3vw, 7rem); font-weight: 700; line-height: 0.9; letter-spacing: -0.05em; overflow-wrap: break-word; }
+.of-switch { display: flex; align-items: center; gap: 28px; width: fit-content; font-size: clamp(1.75rem, 1.2rem + 1.4vw, 2.75rem); font-weight: 700; letter-spacing: -0.03em; cursor: pointer; }
 .of-switch input { position: relative; flex: none; width: 240px; height: 120px; margin: 0; border: 6px solid var(--of-ink); border-radius: 60px; appearance: none; cursor: pointer; }
 .of-switch input::after { content: ""; position: absolute; left: 8px; top: 8px; width: 92px; height: 92px; border-radius: 50%; background: var(--of-ink); transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
 .of-switch input:checked::after { transform: translateX(120px); }
-.of-say { min-height: 2.9em; margin-top: 24px; max-width: 26em; }
+.of-say { min-height: 2.9em; margin-top: 20px; max-width: 24em; }
+.of-go, .of-add { display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; font: 500 1.375rem/1 var(--of-font); text-decoration: none; white-space: nowrap; cursor: pointer; }
+.of-go { min-height: 64px; margin-top: 12px; padding: 0 40px; background: var(--of-ink); color: var(--of-off); }
+.of-go:hover { background: var(--of-over); }
+.of-go:active { translate: 0 1px; }
 
-.of-right { display: flex; flex-direction: column; }
-.of-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-bottom: 20px; }
-.of-head h3 { font-size: 1.75rem; font-weight: 700; letter-spacing: -0.03em; }
-.of-add { min-height: 56px; padding: 0 28px; border: 0; border-radius: 8px; background: var(--of-ink); color: var(--of-off); font: 500 1.1875rem/1 var(--of-font); white-space: nowrap; cursor: pointer; }
-.of-add:hover { background: var(--of-over); }
-.of-list { min-height: calc(7 * 76px); list-style: none; }
-.of-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 16px; height: 76px; border-top: 2px solid var(--of-line); line-height: 1.25; }
-.of-list b { display: block; font-size: 1.375rem; font-weight: 700; letter-spacing: -0.02em; }
+.of-right { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: 640px; overflow: clip; background: var(--of-ink); }
+.of-right > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+/* Two covers over the photo, one takes the colour and one takes the light */
+.of-right::before, .of-right::after { content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity 0.35s ease-out; }
+.of-right::before { z-index: 1; background: var(--of-off); mix-blend-mode: saturation; }
+.of-right::after { z-index: 1; background: var(--of-ink); }
+.of[data-closed] .of-right::before { opacity: 1; }
+.of[data-closed] .of-right::after { opacity: 0.42; }
+.of-panel { position: relative; z-index: 2; margin-left: 48px; padding: 20px max(40px, calc((100vi - 1560px) / 2)) 12px 32px; background: var(--of-bg); }
+.of-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-bottom: 12px; }
+.of-head h3 { font-size: 1.625rem; font-weight: 700; letter-spacing: -0.03em; }
+.of-add { min-height: 48px; padding: 0 20px; border: 2px solid var(--of-ink); background: transparent; color: var(--of-ink); font-size: 1.0625rem; }
+.of-add:hover { background: var(--of-ink); color: var(--of-off); }
+.of-list { list-style: none; }
+.of[data-js] .of-list { min-height: calc(4 * 68px); }
+.of-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 16px; min-height: 68px; padding: 8px 0; border-top: 2px solid var(--of-line); line-height: 1.25; }
+.of-list b { display: block; font-size: 1.3125rem; font-weight: 700; letter-spacing: -0.02em; }
 .of-list small { font-size: 1.0625rem; text-align: right; }
 .of-list li[data-wait] small { padding: 4px 12px; background: var(--of-ink); color: var(--of-off); }
-.of:not([data-js]) :is(.of-switch, .of-add) { display: none; }
+.of[data-js] .of-list li:nth-child(n + 5) { display: none; }
+.of-by { padding-top: 8px; border-top: 2px solid var(--of-line); font-size: 0.8125rem; }
+.of-by a { color: inherit; }
+.of:not([data-js]) :is(.of-switch, .of-say, .of-add) { display: none; }
 
 @media (max-width: 899px) {
-  .of { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 32px 20px 20px; font-size: 1.125rem; }
-  .of-left { gap: 28px; }
-  .of-title { font-size: clamp(3.25rem, 16vw, 6rem); }
-  .of-switch { gap: 20px; }
+  .of { grid-template-columns: minmax(0, 1fr); font-size: 1.125rem; }
+  .of-left { gap: 24px; padding: 32px 20px 24px; }
+  .of-title { max-width: none; font-size: clamp(3.25rem, 16vw, 6rem); }
+  .of-play { display: contents; }
+  .of-go { order: 1; margin: 0; }
+  .of-switch { order: 2; gap: 20px; }
+  .of-say { order: 3; margin: -8px 0 0; }
   .of-switch input { width: 168px; height: 88px; border-width: 5px; }
   .of-switch input::after { left: 7px; top: 7px; width: 64px; height: 64px; }
   .of-switch input:checked::after { transform: translateX(80px); }
-  .of-say { margin-top: 16px; }
-  .of-list { min-height: calc(5 * 72px); }
-  .of-list li { height: 72px; gap: 8px; }
-  .of-list li:nth-child(n + 6) { display: none; }
+  .of-right { min-height: 0; padding-top: 72vw; }
+  .of-right > img { height: calc(72vw + 40px); }
+  .of-panel { margin-left: 0; padding: 20px 20px 12px; }
   .of-list b { font-size: 1.1875rem; }
   .of-list small { font-size: 0.9375rem; }
 }
-@media (prefers-reduced-motion: reduce) { .of, .of-switch input::after { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .of, .of-panel, .of-right::before, .of-right::after, .of-switch input::after { transition: none; } }
 === html
 <section class="of" aria-labelledby="of-title">
   <div class="of-left">
-    <h2 class="of-title" id="of-title">No signal? Keep counting.</h2>
-    <div>
-      <label class="of-switch"><input type="checkbox" role="switch" checked data-signal><span>Signal</span></label>
-      <p class="of-say" role="status" data-say>Every tree is sent as you add it. Now turn the signal off.</p>
+    <h2 class="of-title" id="of-title">Closed? You can still book.</h2>
+    <div class="of-play">
+      <label class="of-switch"><input type="checkbox" role="switch" checked data-switch><span data-word data-on="Open" data-off="Closed">Open</span></label>
+      <!-- One sentence for each moment. {n} becomes the number of requests. -->
+      <p class="of-say" role="status" data-say
+        data-open="We are here and answer at once. Now turn the sign to closed."
+        data-closed="We are up a tree or asleep. Send a sample request anyway."
+        data-waiting="{n} waiting for the morning. Turn the sign back to open."
+        data-back="Good morning. Answering {n}."
+        data-done="Done. {n} answered, in the order they came."></p>
+      <a class="of-go" href="#" data-primary>Book a visit</a>
     </div>
   </div>
   <div class="of-right">
-    <div class="of-head"><h3>Hollow Wood, sample survey</h3><button class="of-add" type="button" data-add>Add a tree</button></div>
-    <ul class="of-list" data-list>
-      <li><span><b>Beech</b>310 cm, by the gate</span><small>Sent</small></li>
-      <li><span><b>Silver birch</b>94 cm, north path</span><small>Sent</small></li>
-      <li><span><b>Holly</b>41 cm, old wall</span><small>Sent</small></li>
-    </ul>
+    {{img:f20-tree:0:1600}}
+    <div class="of-panel">
+      <div class="of-head"><h3>Sample requests</h3><button class="of-add" type="button" data-add>Send a sample</button></div>
+      <!-- data-later: shown when the button above is pressed. -->
+      <ul class="of-list" data-list data-yes="Booked" data-wait-word="We answer at eight">
+        <li><span><b>Beech by the gate</b>Leans a little more every winter</span></li>
+        <li><span><b>Two birches</b>Let some light into the kitchen</span></li>
+        <li><span><b>Old oak</b>Dead branch over the path</span></li>
+        <li><span><b>Hazel hedge</b>Cut it back before spring</span></li>
+        <li data-later><span><b>Ash</b>Is it ill, or only late?</span></li>
+        <li data-later><span><b>Yew</b>Shape it like last year</span></li>
+        <li data-later><span><b>Wild cherry</b>Roots under the patio</span></li>
+        <li data-later><span><b>Apple trees</b>Three of them, never pruned</span></li>
+      </ul>
+      <p class="of-by">{{credit:f20-tree}}</p>
+    </div>
   </div>
 </section>
 === js
-const TREES = [['Oak', '402 cm, the clearing'], ['Hazel', '38 cm, stream bank'], ['Ash', '187 cm, second bend'], ['Yew', '265 cm, chapel side'], ['Rowan', '66 cm, top of the hill'], ['Wild cherry', '121 cm, south edge'], ['Hornbeam', '204 cm, deer fence'], ['Field maple', '143 cm, car park']];
-const list = $('[data-list]'), signal = $('[data-signal]'), say = $('[data-say]');
-const waiting = () => [...list.children].filter((x) => x.hasAttribute('data-wait')); // newest first
-const trees = (n) => `${n} tree${n === 1 ? '' : 's'}`;
-let next = 0, timer = 0, sent = 0;
+const list = $('[data-list]'), sign = $('[data-switch]'), say = $('[data-say]'), word = $('[data-word]'), calm = matchMedia('(prefers-reduced-motion: reduce)');
+const { yes, waitWord } = list.dataset;
+const later = [...list.children].filter((li) => li.hasAttribute('data-later')); // more samples, in the order they are written
+const waiting = () => [...list.children].filter((li) => li.hasAttribute('data-wait')); // newest first
+let next = 0, timer = 0, answered = 0;
 
+const tell = (key, n = 0) => { say.textContent = say.dataset[key].replace('{n}', n); };
 function sentence() {
   const n = waiting().length;
-  if (!signal.checked) say.textContent = n ? `${trees(n)} safe on this phone, waiting for a signal.` : 'You are deep in the wood. Add a few trees.';
-  else if (n) say.textContent = `The signal is back. Sending ${trees(n)}.`;
-  else say.textContent = sent ? `Done. ${trees(sent)} sent, in the order you found them.` : 'Every tree is sent as you add it. Now turn the signal off.';
+  if (!sign.checked) tell(n ? 'waiting' : 'closed', n);
+  else if (n) tell('back', n);
+  else tell(answered ? 'done' : 'open', answered);
 }
 function mark(li, wait) {
   li.toggleAttribute('data-wait', wait);
-  li.lastElementChild.textContent = wait ? 'Not sent yet' : 'Sent';
+  li.querySelector('small').textContent = wait ? waitWord : yes;
 }
-// Sends the oldest waiting record, then the next one.
-function send() {
+// Answers the request that has waited longest, then the next one.
+function answer() {
   clearTimeout(timer);
   const all = waiting();
-  if (!signal.checked || !all.length) return;
+  if (!sign.checked || !all.length) return;
   timer = setTimeout(() => {
     mark(all.at(-1), false);
-    sent += 1;
-    if (waiting().length) send(); else { sentence(); sent = 0; }
+    answered += 1;
+    if (waiting().length) answer(); else { sentence(); answered = 0; }
   }, 450);
 }
+[...list.children].forEach((li) => { li.append(document.createElement('small')); mark(li, false); });
+later.forEach((li) => { li.removeAttribute('data-later'); li.remove(); });
+
 $('[data-add]').addEventListener('click', () => {
-  const [name, where] = TREES[next++ % TREES.length], li = document.createElement('li'), text = document.createElement('span'), b = document.createElement('b');
-  b.textContent = name;
-  text.append(b, where);
-  li.append(text, document.createElement('small'));
-  mark(li, !signal.checked || waiting().length > 0); // never jump the queue
+  if (!later.length) return;
+  const li = later[next++ % later.length].cloneNode(true);
+  mark(li, !sign.checked || waiting().length > 0); // never jump the queue
   list.prepend(li);
-  // Keep the list short, but only ever drop records that were sent.
-  const old = [...list.children].slice(7).findLast((x) => !x.hasAttribute('data-wait'));
+  if (!calm.matches) li.animate({ opacity: [0, 1], transform: ['translateY(-12px)', 'none'] }, { duration: 200, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
+  // Keep the list short, but only ever drop requests that were answered.
+  const old = [...list.children].slice(4).findLast((x) => !x.hasAttribute('data-wait'));
   if (old) old.remove();
   sentence();
-  send();
+  answer();
 });
-signal.addEventListener('change', () => {
-  root.toggleAttribute('data-lost', !signal.checked);
-  sent = 0;
+sign.addEventListener('change', () => {
+  root.toggleAttribute('data-closed', !sign.checked);
+  word.textContent = sign.checked ? word.dataset.on : word.dataset.off;
+  answered = 0;
   sentence();
-  send();
+  answer();
 });
+sentence();

@@ -4,27 +4,11 @@ Build a feature section for Wayside, a fictional camper van rental. Four things 
 
 ## Composition
 
-Two halves. The left half has four blocks of text, each as tall as the screen; the first one also holds the headline. The right half holds four photos, each as tall as the screen and pinned to the top as you scroll. A row of four links is pinned over the bottom of the photos. This section is taller than the screen on purpose. On phones each photo sits above its own text in a 4:5 frame, and the links are left out.
+Two halves. The left half has four blocks of text, each as tall as the screen; the first one also holds the headline. The right half holds four photos, each as tall as the screen and pinned to the top as you scroll. One bar is pinned over the bottom of the photos: four links to the parts, and a solid booking button at its end. This section is taller than the screen on purpose. On phones each photo sits above its own text in a 5:4 frame, and the same bar is pinned to the bottom of the screen, edge to edge.
 
 ## Art direction
 
-Deep forest green with buttery yellow text. Caprasimo, a soft and heavy serif from the age of the van, for the headline and the four words, and Asap for the sentences. Photos have no frames, corners or captions. The links are a solid yellow strip with green text.
-
-## Exact values
-
-Match these values. They were measured from the finished component.
-
-**Colours**
-
-- `#11331f` bg (page background, fills, text)
-- `#f7e18f` ink (text, fills, focus ring)
-- `#fef6d0` over (hover)
-- `#f7e18f` focus (focus ring)
-
-**Type and sizes**
-
-- Largest words ("One key. Four rooms.") at 1440px wide: Caprasimo, 81.6px, weight 400, line height 0.98, letter spacing -0.025em. At 390px wide: 58.5px.
-- Body text: Asap, 24.6px, weight 400, line height 1.36, letter spacing 0, in `#f7e18f`.
+Deep forest green with buttery yellow text. Caprasimo, a soft and heavy serif from the age of the van, for the headline and the four words, and Asap for the sentences. Photos have no frames, corners or captions. The links are a solid yellow strip with green text, and the booking button beside them is brick red, a colour used nowhere else.
 
 ## Interaction
 
@@ -36,7 +20,7 @@ The reading order is photo, then its text, for each part. The links are real anc
 
 ## Content
 
-Headline: "One key. Four rooms." Parts: "Drive", "Cook", "Brew", "Sleep", each with two short sentences about the van. The company is fictional and the photos show different vans, so replace them with photos of the real one.
+Headline: "One key. Four rooms." Parts: "Drive", "Cook", "Brew", "Sleep", each with two short sentences about the van. The company is fictional and the photos show different vans, so replace them with photos of the real one. Button: "Book a van". To make it yours, type over the heading, the four words and their sentences, name the links in the bar the same way, and give each img your own src and alt. A hotel, a tour, a venue or a course can tell its own day this way.
 
 ## Dependencies
 
@@ -53,3 +37,4 @@ Use the project's own component structure, fonts, spacing and colour tokens wher
 - Pressing a link lands with its text in view.
 - The section works with scripting off.
 - On a phone every photo is next to its own text.
+- The booking button is in view from the first screen to the last, on a laptop and on a phone.

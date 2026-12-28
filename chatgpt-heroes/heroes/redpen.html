@@ -15,16 +15,51 @@
   box-sizing: border-box;
 }
 :root {
+  /* Typefaces */
+  --font-text: DM, Arial, sans-serif;
+  /* Page colours. A number is the lightness, a number after "a" is how solid it is. */
+  --focus: #873b6f;
+  --white: #fff;
+  --red-44: #99182f;
+  --pink-36-a15: #6c143925;
+  --pink-39-a11: #7c18381b;
+  --pink-40-a9: #79224316;
+  --cream-97: #f9f5e8;
+  --pink-86: #f0c2c9;
+  --red-69-a35: #ad949359;
+  --red-54-a56: #c8224090;
+  --pink-92: #ffd8db;
+  --red-46: #a3132d;
+  --pink-31-a33: #44263355;
+  --pink-32-a32: #51222952;
+  --pink-78: #d9a7b4;
+  --pink-43: #664350;
+  --pink-61: #aa6e80;
+  --pink-95: #ffe9ed;
+  --pink-50: #835164;
+  /* Colours of the drawing */
+  --pink-61-2: #8a8181;
+  --red-91: #e8dfd9;
+  --red-53: #c32239;
+  --red-70: #f86772;
+  --red-42: #8e1729;
+  --orange-81: #e4b786;
+  --red-50: #b61630;
+  --red-75: #e8928c;
+  --orange-64: #98877c;
+  --cream-98: #fff8e2;
+  --orange-70: #bf976e;
+  --brown-43: #67493a;
+  --brown-49: #845436;
+  --cream-92: #ffe2a1;
   font:
-    500 16px/1.25 DM,
-    Arial,
-    sans-serif;
+    500 16px/1.25 var(--font-text);
   --paper: #fffdf6;
   --red: #c51d36;
   --pink: #f6d4db;
   --ink: #3c222c;
-  --serif: Georgia, 'Times New Roman', serif;
-  --hand: 'Segoe Print', 'Bradley Hand', cursive;
+  --font-display: Georgia, 'Times New Roman', serif;
+  --font-hand: 'Segoe Print', 'Bradley Hand', cursive;
   color: var(--ink);
   background: var(--pink);
 }
@@ -70,7 +105,7 @@ header {
   padding: clamp(18px, 3.4svh, 52px) 5vw;
 }
 .brand {
-  font: italic 700 clamp(22px, 2.35vw, 44px)/1 var(--serif);
+  font: italic 700 clamp(22px, 2.35vw, 44px)/1 var(--font-display);
   color: var(--red);
   letter-spacing: -0.055em;
   gap: 0.26em;
@@ -81,9 +116,7 @@ header {
 }
 button {
   font:
-    650 clamp(14px, 1.18vw, 19px)/1.2 DM,
-    Arial,
-    sans-serif;
+    650 clamp(14px, 1.18vw, 19px)/1.2 var(--font-text);
   color: inherit;
   gap: 0.52em;
   border: none;
@@ -96,9 +129,10 @@ button {
 button:hover {
   color: var(--red);
 }
+a:focus-visible,
 button:focus-visible,
 .edit:focus-visible {
-  outline: 3px solid #873b6f;
+  outline: 3px solid var(--focus);
   outline-offset: 4px;
 }
 button:disabled {
@@ -109,16 +143,40 @@ button svg {
   width: 1.25em;
   height: 1.25em;
 }
-#copy,
-.accept {
+#send {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1.5em;
+  border-radius: 99px;
   background: var(--red);
-  color: white;
-  padding: 0.88em 1.4em;
+  color: var(--white);
+  font-size: clamp(14px, 1.18vw, 19px);
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.16s ease-out;
+}
+#send:hover {
+  background: var(--red-44);
+}
+#send:active,
+.choices button:active {
+  transform: scale(0.97);
+}
+#restart,
+#undo,
+#copy {
+  min-height: 44px;
+}
+.accept {
+  border: 1.5px solid var(--red-46);
+  color: var(--red-46);
   border-radius: 99px;
 }
-#copy:hover,
 .accept:hover {
-  background: #99182f;
+  background: var(--pink-95);
 }
 main {
   margin: auto;
@@ -126,13 +184,17 @@ main {
   padding: 0 2vw clamp(40px, 8svh, 90px);
 }
 h1 {
-  font: 400 clamp(65px, min(8.5vw, 13svh), 152px)/1 var(--serif);
+  font: 400 clamp(65px, min(8.5vw, 13svh), 152px)/1 var(--font-display);
   letter-spacing: -0.075em;
   text-align: center;
+  text-wrap: balance;
   position: relative;
   margin: 0 0 clamp(34px, 6vh, 84px);
 }
-h1 svg {
+h1::after {
+  content: '';
+  background: var(--red);
+  mask: url("data:image/svg+xml,%3Csvg viewBox='0 0 260 35' xmlns='http://www.w3.org/2000/svg' fill='none'%3E%3Cpath d='M4 18Q134 -2 252 13C155 9 79 17 25 27Q134 14 219 24' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
   position: absolute;
   width: 3em;
   height: 0.39em;
@@ -148,23 +210,23 @@ h1 svg {
   position: relative;
   width: 54%;
   max-width: 770px;
-  font-family: var(--serif);
+  font-family: var(--font-display);
   transform: rotate(-2deg);
 }
 .manuscript::before,
 .paper {
   background: var(--paper);
   box-shadow:
-    0 2px 3px #6c143925,
-    0 10px 22px #7c18381b,
-    2px 23px 50px #79224316;
+    0 2px 3px var(--pink-36-a15),
+    0 10px 22px var(--pink-39-a11),
+    2px 23px 50px var(--pink-40-a9);
 }
 .manuscript::before {
   content: '';
   position: absolute;
   inset: 4px 3px -6px;
   transform: rotate(3.6deg);
-  background: #f9f5e8;
+  background: var(--cream-97);
 }
 .paper {
   padding: clamp(26px, 4svh, 60px) 4vw;
@@ -177,18 +239,16 @@ h1 svg {
   left: 7%;
   top: 0;
   height: 100%;
-  border-left: 1px solid #f0c2c9;
+  border-left: 1px solid var(--pink-86);
 }
 .topline {
   justify-content: space-between;
   gap: 12px;
   font:
-    500 clamp(11px, 0.98vw, 16px) DM,
-    Arial,
-    sans-serif;
-  color: #846a73;
+    500 clamp(12px, 0.98vw, 16px) var(--font-text);
+  color: var(--pink-50);
   margin-bottom: clamp(17px, 2.6vh, 32px);
-  border-bottom: 1px solid #ad949359;
+  border-bottom: 1px solid var(--red-69-a35);
   padding-bottom: 12px;
 }
 h2 {
@@ -208,12 +268,12 @@ h2 {
 .mark {
   display: inline;
   position: relative;
-  text-decoration: underline wavy #c8224090 0.06em;
+  text-decoration: underline wavy var(--red-54-a56) 0.06em;
   text-underline-offset: 0.2em;
 }
 .mark.current {
-  background: #ffd8db;
-  color: #a3132d;
+  background: var(--pink-92);
+  color: var(--red-46);
   text-decoration: line-through;
   text-decoration-thickness: 0.09em;
 }
@@ -222,15 +282,15 @@ h2 {
   position: absolute;
   inset: -0.15em -0.26em -0.19em;
   transform: rotate(-4deg);
-  border: 2px solid #c51d36;
+  border: 2px solid var(--red);
   border-radius: 54% 45% 60% 42%;
   pointer-events: none;
 }
 .sheetEnd {
   margin-top: clamp(15px, 2vh, 33px);
   text-align: center;
-  color: #917780;
-  font: italic clamp(14px, 1.3vw, 22px) var(--serif);
+  color: var(--pink-50);
+  font: italic clamp(14px, 1.3vw, 22px) var(--font-display);
 }
 .clip {
   position: absolute;
@@ -239,7 +299,7 @@ h2 {
   width: 6%;
   height: 22%;
   transform: rotate(8deg);
-  filter: drop-shadow(1px 1px 1px #44263355);
+  filter: drop-shadow(1px 1px 1px var(--pink-31-a33));
 }
 .pencil {
   position: absolute;
@@ -247,7 +307,7 @@ h2 {
   bottom: -10%;
   width: 55%;
   transform: rotate(11deg);
-  filter: drop-shadow(2px 5px 4px #51222952);
+  filter: drop-shadow(2px 5px 4px var(--pink-32-a32));
   pointer-events: none;
 }
 .editor {
@@ -269,7 +329,7 @@ h2 {
   flex: 1;
   height: 5px;
   border-radius: 4px;
-  background: #d9a7b4;
+  background: var(--pink-78);
 }
 .segments i.filled {
   background: var(--red);
@@ -289,7 +349,7 @@ h2 {
   cursor: grabbing;
 }
 .original {
-  font: 400 clamp(24px, 2.35vw, 43px)/1.15 var(--serif);
+  font: 400 clamp(24px, 2.35vw, 43px)/1.15 var(--font-display);
   letter-spacing: -0.04em;
   text-decoration: line-through var(--red) 0.055em;
 }
@@ -299,7 +359,7 @@ h2 {
   position: relative;
   gap: 7px;
   color: var(--red);
-  font: 700 clamp(27px, 3vw, 53px)/1.4 var(--hand);
+  font: 700 clamp(27px, 3vw, 53px)/1.4 var(--font-hand);
   letter-spacing: -0.055em;
   transform: rotate(-4deg);
   margin: 0.04em 0 0.3em;
@@ -311,7 +371,7 @@ h2 {
 }
 .note {
   font-size: clamp(15px, 1.35vw, 22px);
-  color: #664350;
+  color: var(--pink-43);
   line-height: 1.42;
   letter-spacing: -0.02em;
   max-width: 32ch;
@@ -323,22 +383,25 @@ h2 {
   font-size: clamp(14px, 1.17vw, 19px);
   padding: 0.95em 1.14em;
   min-height: 44px;
+  transition: transform 0.16s ease-out;
 }
 .keep {
   border-radius: 99px;
-  border: 1px solid #aa6e80;
+  border: 1px solid var(--pink-61);
 }
 .keep:hover {
-  background: #ffe9ed;
+  background: var(--pink-95);
 }
 .bottom {
-  gap: 16px;
+  flex-wrap: wrap;
+  gap: 2px 16px;
   justify-content: space-between;
   margin-top: clamp(20px, 3svh, 44px);
 }
 .hint {
-  color: #835164;
-  font-size: clamp(12px, 1vw, 16px);
+  flex-basis: 100%;
+  color: var(--pink-43);
+  font-size: clamp(13px, 1vw, 16px);
 }
 .finished .original {
   text-decoration: none;
@@ -395,12 +458,6 @@ textarea {
   .choices button {
     padding-inline: 0.97em;
   }
-  .hint {
-    font-size: 11px;
-  }
-  .bottom {
-    gap: 8px;
-  }
   .manuscript {
     width: 55%;
   }
@@ -413,12 +470,18 @@ textarea {
   .brand {
     font-size: 22px;
   }
-  #copy {
-    padding: 0.8em 1em;
+  .brand {
+    white-space: nowrap;
+  }
+  #send {
+    padding: 0 1em;
     font-size: 13px;
   }
   #restart span {
     display: none;
+  }
+  #restart {
+    min-width: 44px;
   }
   #restart svg {
     width: 21px;
@@ -444,7 +507,7 @@ textarea {
     padding: 19px 6% 15px 10%;
   }
   .topline {
-    font-size: 11px;
+    font-size: 12px;
     padding-bottom: 6px;
     margin-bottom: 9px;
   }
@@ -502,9 +565,6 @@ textarea {
   .bottom {
     margin-top: 14px;
   }
-  .hint {
-    font-size: 12px;
-  }
 }
 @media (max-width: 380px) {
   h1 {
@@ -515,13 +575,6 @@ textarea {
   }
   .choices button {
     font-size: 13px;
-  }
-  #copy {
-    padding: 0.75em 0.8em;
-    font-size: 12px;
-  }
-  .hint {
-    font-size: 11px;
   }
   .original {
     font-size: 19px;
@@ -534,8 +587,16 @@ textarea {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
     transition: none !important;
+  }
+}
+@media (max-width: 340px) {
+  .brand svg {
+    display: none;
   }
 }
 </style>
@@ -544,31 +605,33 @@ textarea {
 <header>
  <div class="brand"><svg viewBox="0 0 44 38" aria-hidden="true" stroke="currentColor" stroke-width="3.1" fill="none"><path d="M4 33q16-8 22-5t13-3M5 26l3-8L29 2l6 7-22 15zM8 18l5 6M24 6l6 7M5 26l3-4 3 2z" stroke-linejoin="round"/></svg>Red Pencil</div>
  <button id="restart" aria-label="Start over"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" fill="none"><path d="M3 3v7h7M3 10a9 9 0 1 1 1 7"/></svg><span>Start over</span></button>
- <button id="copy"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 16H3V3h12v1"/></svg><span role="status">Copy draft</span></button>
+ <!-- Main link: put the address of your contact or sign up page in href -->
+ <a id="send" data-primary href="#contact">Send me your text</a>
 </header>
 <main>
- <h1>Keep your voice.<svg viewBox="0 0 260 35" fill="none" aria-hidden="true"><path d="M4 18Q134 -2 252 13C155 9 79 17 25 27Q134 14 219 24" stroke="#c51d36" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></h1>
+ <h1>Keep your voice.</h1>
  <div class="review">
   <article class="manuscript">
    <div class="paper">
     <div class="topline"><span>Travel journal</span><span id="count"></span></div>
     <h2>The last ferry</h2>
-    <p id="story"></p>
+    <!-- Your sample text. Each marked part has the better words in data-new and the reason in data-why -->
+    <p id="story">We reached the pier <span class="mark" data-new="just as" data-why="A shorter opening gets us to the ferry sooner.">at the exact moment</span> the last ferry was pulling away. The captain saw us and <span class="mark" data-new="steered" data-why="The ferry is already in view. One verb carries the movement.">turned the ferry</span> back to the dock. We were the only passengers. Halfway across, he cut the engine so we could hear the whales <span class="mark" data-new="singing" data-why="Name the sound so the reader can hear it too.">making noises</span> in the dark.</p>
     <div class="sheetEnd">1</div>
    </div>
-   <svg class="clip" viewBox="0 0 30 100" fill="none" aria-hidden="true"><path d="M8 20v56a8 8 0 0 0 16 0V17a10 10 0 0 0-20 0v53" stroke="#8a8181" stroke-width="3.4" stroke-linecap="round"/><path d="M7 20v56a8 8 0 0 0 16 0V17a10 10 0 0 0-20 0v53" stroke="#e8dfd9" stroke-width="1"/></svg>
+   <svg class="clip" viewBox="0 0 30 100" fill="none" aria-hidden="true"><path d="M8 20v56a8 8 0 0 0 16 0V17a10 10 0 0 0-20 0v53" stroke="var(--pink-61-2)" stroke-width="3.4" stroke-linecap="round"/><path d="M7 20v56a8 8 0 0 0 16 0V17a10 10 0 0 0-20 0v53" stroke="var(--red-91)" stroke-width="1"/></svg>
    <svg class="pencil" viewBox="0 0 395 24" aria-hidden="true">
-    <path d="M0 12 40 1h344q10 0 10 11t-10 11H40Z" fill="#c32239"/>
-    <path d="M40 1h323v6H40Z" fill="#f86772"/><path d="M40 16h323v7H40Z" fill="#8e1729"/>
-    <path d="M0 12 42 1l-3 6 4 5-4 5 3 6Z" fill="#e4b786"/><path d="M0 12 13 8.5v7Z" fill="#b61630"/>
-    <path d="M376 1h9q10 0 10 11t-10 11h-9Z" fill="#e8928c"/>
-    <defs><linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#98877c"/><stop offset=".28" stop-color="#fff8e2"/><stop offset=".7" stop-color="#bf976e"/><stop offset="1" stop-color="#67493a"/></linearGradient></defs>
-    <rect x="349" width="27" height="24" fill="url(#metal)"/><path d="M354 1v22m4-22v22m12-22v22" stroke="#845436" opacity=".45"/>
-    <text x="248" y="15" font-family="Georgia,serif" font-size="8" letter-spacing="1" fill="#ffe2a1">RED PENCIL  ✧  2B</text>
+    <path d="M0 12 40 1h344q10 0 10 11t-10 11H40Z" fill="var(--red-53)"/>
+    <path d="M40 1h323v6H40Z" fill="var(--red-70)"/><path d="M40 16h323v7H40Z" fill="var(--red-42)"/>
+    <path d="M0 12 42 1l-3 6 4 5-4 5 3 6Z" fill="var(--orange-81)"/><path d="M0 12 13 8.5v7Z" fill="var(--red-50)"/>
+    <path d="M376 1h9q10 0 10 11t-10 11h-9Z" fill="var(--red-75)"/>
+    <defs><linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="var(--orange-64)"/><stop offset=".28" stop-color="var(--cream-98)"/><stop offset=".7" stop-color="var(--orange-70)"/><stop offset="1" stop-color="var(--brown-43)"/></linearGradient></defs>
+    <rect x="349" width="27" height="24" fill="url(#metal)"/><path d="M354 1v22m4-22v22m12-22v22" stroke="var(--brown-49)" opacity=".45"/>
+    <text x="248" y="15" font-family="var(--font-display)" font-size="8" letter-spacing="1" fill="var(--cream-92)">RED PENCIL  ✧  2B</text>
    </svg>
   </article>
   <section class="editor" aria-label="Review suggestions">
-   <div class="counter"><span id="progress"></span><span class="segments" aria-hidden="true"><i></i><i></i><i></i></span></div>
+   <div class="counter"><span id="progress"></span><span class="segments" aria-hidden="true"></span></div>
    <div class="edit" aria-live="polite">
     <div class="original"></div>
     <div class="replacement"><svg viewBox="0 0 44 35" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3Q8 29 39 24m-11-9 12 9-11 8"/></svg><span></span></div>
@@ -580,6 +643,7 @@ textarea {
    </div>
    <div class="bottom">
     <button id="undo"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" fill="none" aria-hidden="true"><path d="M9 3 3 9l6 6M3 9h11a6 6 0 0 1 0 12h-4"/></svg>Undo</button>
+    <button id="copy"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 16H3V3h12v1"/></svg><span role="status">Copy draft</span></button>
     <span class="hint">Swipe left to keep, right to accept.</span>
    </div>
   </section>
@@ -588,17 +652,9 @@ textarea {
 <dialog><b>Copy your draft</b><textarea aria-label="Draft" readonly></textarea><button id="done">Done</button></dialog>
 <script>
 const $ = (s) => document.querySelector(s)
-const phrases = [
-  'We reached the pier ',
-  ' the last ferry was pulling away. The captain saw us and ',
-  ' back to the dock. We were the only passengers. Halfway across, he cut the engine so we could hear the whales ',
-  ' in the dark.',
-]
-const edits = [
-  ['at the exact moment', 'just as', 'A shorter opening gets us to the ferry sooner.'],
-  ['turned the ferry', 'steered', 'The ferry is already in view. One verb carries the movement.'],
-  ['making noises', 'singing', 'Name the sound so the reader can hear it too.'],
-]
+const marks = [...document.querySelectorAll('.mark')],
+  edits = marks.map((mark) => [mark.textContent, mark.dataset.new, mark.dataset.why])
+$('.segments').append(...marks.map(() => document.createElement('i')))
 const history = [],
   edit = $('.edit')
 let copyTimer
@@ -607,30 +663,26 @@ function render() {
     done = n === edits.length
   clearTimeout(copyTimer)
   $('#copy span').textContent = 'Copy draft'
-  $('#story').replaceChildren()
-  for (let i = 0; i < edits.length; i++) {
-    const mark = document.createElement('span')
+  marks.forEach((mark, i) => {
     mark.textContent = edits[i][history[i] ? 1 : 0]
-    if (i >= n) mark.className = i === n ? 'mark current' : 'mark'
-    $('#story').append(phrases[i], mark)
-  }
-  $('#story').append(phrases.at(-1))
-  $('#count').textContent = $('#story').textContent.split(/\s+/).length + ' words'
+    mark.className = i < n ? '' : i === n ? 'mark current' : 'mark'
+  })
+  $('#count').textContent = $('#story').textContent.trim().split(/\s+/).length + ' words'
   $('.editor').classList.toggle('finished', done)
   $('#undo').disabled = n === 0
-  $('#progress').textContent = done ? 'Draft reviewed' : 'Suggestion ' + (n + 1) + ' of 3'
+  $('#progress').textContent = done ? 'Draft reviewed' : 'Suggestion ' + (n + 1) + ' of ' + edits.length
   document.querySelectorAll('.segments i').forEach((s, i) => s.classList.toggle('filled', i < n))
   $('.original').textContent = done ? 'Your draft is ready.' : edits[n][0]
   $('.replacement span').textContent = done ? '' : edits[n][1]
   $('.note').textContent = done
-    ? history.filter(Boolean).length + ' of 3 edits accepted. Copy the draft or undo your last decision.'
+    ? history.filter(Boolean).length + ' of ' + edits.length + ' edits accepted. Copy the draft or undo your last decision.'
     : edits[n][2]
 }
 function decide(value) {
-  if (history.length >= 3) return
+  if (history.length >= edits.length) return
   history.push(value)
   render()
-  if (history.length === 3) $('#undo').focus({ preventScroll: true })
+  if (history.length === edits.length) $('#undo').focus({ preventScroll: true })
 }
 $('.keep').onclick = () => decide(false)
 $('.accept').onclick = () => decide(true)
@@ -644,7 +696,7 @@ $('#restart').onclick = () => {
 }
 let start = null
 edit.onpointerdown = (e) => {
-  if (history.length >= 3 || e.button !== 0) return
+  if (history.length >= edits.length || e.button !== 0) return
   edit.setPointerCapture(e.pointerId)
   start = e.clientX
 }
@@ -678,6 +730,25 @@ $('#copy').onclick = async () => {
 }
 $('#done').onclick = () => $('dialog').close()
 render()
+// Type any words over the headline: they wrap, and get smaller only when they need more room.
+// lines is how many lines of the full size it may take up
+function fitHeadline(h, lines, width = () => h.parentElement.clientWidth) {
+  const words = document.createRange()
+  const fit = () => {
+    h.style.fontSize = ''
+    const style = getComputedStyle(h),
+      tall = parseFloat(style.lineHeight) * lines + 2
+    for (let size = parseFloat(style.fontSize); size > 26; h.style.fontSize = (size *= 0.96) + 'px') {
+      words.selectNodeContents(h)
+      if (words.getBoundingClientRect().width <= width() + 2 && h.offsetHeight <= tall) break
+    }
+  }
+  document.fonts.ready.then(fit)
+  addEventListener('resize', fit)
+  fit()
+  return fit
+}
+fitHeadline($('h1'), innerWidth > 740 ? 1.2 : 2)
 </script>
 </body>
 </html>

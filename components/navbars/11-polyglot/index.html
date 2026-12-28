@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Polyglot navbar for Kettle &amp; Co</title>
-<meta name="description" content="A tea merchant's header with a language switcher that re-labels every link, note and button live in English, Spanish, German and Japanese.">
+<meta name="description" content="A tea merchant's header with a language menu that links to the same page in English, Spanish, German and Japanese.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* Hallmark · navbar · custom · component scope · nav: two-band shop header, a tea-tin label wordmark straddling the language band and the link row, bag on the right · footer: none · signature: the wordmark is a brass-ruled tin label that hangs across both bands, and every word on it changes language live */
+/* Hallmark · navbar · custom · component scope · nav: two-band shop header, a tea-tin label wordmark straddling the language band and the link row, bag on the right · footer: none · signature: the wordmark is a brass-ruled tin label that hangs across both bands, and the language menu names each language in itself and leads to that page */
 /* Hallmark · pre-emit critique: P4 H4 E5 S5 R4 V4 · weakest: R, German and Spanish labels run a third longer than English, so the link row uses tight 12px cells and the links move into the sheet below 960px rather than wrapping */
 :root {
   --pg-leaf: oklch(37% 0.075 150);
@@ -125,21 +125,22 @@ body {
 .pg-band button:focus-visible { outline-color: var(--pg-on-leaf); outline-offset: -2px; }
 .pg-ship { text-wrap: pretty; }
 
-.pg-lang-links { display: flex; flex-wrap: wrap; }
-.pg-lang-links a {
+/* Languages: plain links to the translated pages. With the script they fold into one button. */
+.pg-lang { position: relative; }
+.pg-lang-btn { display: none; }
+.pg-lang-list { display: flex; flex-wrap: wrap; }
+.pg-lang-list a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
   padding: 0 8px;
-  color: var(--pg-on-leaf);
   white-space: nowrap;
 }
-.pg-lang-links a:hover { text-decoration: underline; text-underline-offset: 0.3em; }
-.pg-lang-links a[aria-current] { font-weight: 700; text-decoration: underline; text-decoration-color: var(--pg-brass-light); text-underline-offset: 0.3em; }
-.pg[data-js] .pg-lang-links { display: none; }
+.pg-lang-list a:hover { text-decoration: underline; text-underline-offset: 0.3em; }
+.pg-lang-list a[aria-current] { font-weight: 700; text-decoration: underline; text-decoration-color: var(--pg-brass-light); text-underline-offset: 0.3em; }
 
-.pg-lang { display: none; position: relative; }
-.pg-lang-btn {
+.pg[data-js] .pg-lang { display: none; }
+.pg[data-js] .pg-lang-btn {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -158,7 +159,7 @@ body {
 .pg-lang-btn .pg-chev { width: 12px; height: 12px; transition: transform 200ms ease-out; }
 .pg[data-lang-open] .pg-lang-btn .pg-chev { transform: rotate(180deg); }
 
-.pg-lang-list {
+.pg[data-js] .pg-lang-list {
   display: none;
   position: absolute;
   top: calc(100% + 4px);
@@ -173,21 +174,20 @@ body {
   font-size: 0.9375rem;
 }
 .pg[data-lang-open] .pg-lang-list { display: block; animation: pg-pop 180ms cubic-bezier(0.2, 0.8, 0.2, 1); }
-.pg-lang-list [role="option"] {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  min-height: 44px;
-  padding: 0 12px;
-  cursor: pointer;
-  white-space: nowrap;
+.pg[data-js] .pg-lang-list a { display: flex; justify-content: space-between; gap: 16px; padding: 0 12px; }
+.pg[data-js] .pg-lang-list a:is(:hover, :focus-visible) { background: var(--pg-paper-2); text-decoration: none; }
+.pg-band .pg-lang-list a:focus-visible { outline-color: var(--pg-on-leaf); }
+.pg[data-js] .pg-lang-list a:focus-visible { outline-color: var(--pg-ink); }
+.pg[data-js] .pg-lang-list a[aria-current] { text-decoration: none; }
+/* The tick beside the language you are reading */
+.pg[data-js] .pg-lang-list a[aria-current]::after,
+.pg-sheet-lang a[aria-current]::after {
+  content: "";
+  width: 14px;
+  height: 12px;
+  background: var(--pg-leaf);
+  clip-path: polygon(0 55%, 14% 40%, 38% 68%, 86% 4%, 100% 18%, 39% 98%);
 }
-.pg-lang-list [role="option"].is-active { background: var(--pg-paper-2); box-shadow: inset 2px 0 0 var(--pg-leaf); }
-.pg-lang-list [role="option"][aria-selected="true"] { font-weight: 700; }
-.pg-tick { width: 16px; height: 16px; color: var(--pg-leaf); visibility: hidden; }
-[aria-selected="true"] > .pg-tick,
-[aria-pressed="true"] > .pg-tick { visibility: visible; }
 @keyframes pg-pop {
   from { opacity: 0; transform: translateY(-4px); }
   to { opacity: 1; transform: none; }
@@ -243,7 +243,7 @@ body {
   font-weight: 700;
   text-decoration: underline;
   text-decoration-color: var(--pg-brass);
-  text-decoration-thickness: 2px;
+  text-decoration-thickness: 3px;
   text-underline-offset: 0.35em;
 }
 .pg-sheet-head, .pg-sheet-lang, .pg-menu-btn, .pg-scrim { display: none; }
@@ -355,7 +355,7 @@ body {
   .pg[data-js] .pg-sheet-lang { display: grid; gap: 8px; }
   .pg-sheet-lang-label { font-size: 0.875rem; font-weight: 500; color: var(--pg-ink-soft); }
   .pg-sheet-lang-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-  .pg-sheet-lang button {
+  .pg-sheet-lang a {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -363,15 +363,15 @@ body {
     min-height: 48px;
     padding: 0 12px;
     border: 1px solid var(--pg-rule);
-    background: var(--pg-paper);
-    color: var(--pg-ink);
-    font: inherit;
     font-size: 0.9375rem;
     white-space: nowrap;
-    cursor: pointer;
   }
-  .pg-sheet-lang button:hover { border-color: var(--pg-ink-soft); }
-  .pg-sheet-lang button[aria-pressed="true"] { border-color: var(--pg-leaf); box-shadow: inset 0 0 0 1px var(--pg-leaf); font-weight: 700; }
+  .pg-sheet-lang a:hover { border-color: var(--pg-ink-soft); }
+  .pg-sheet-lang a[aria-current] { border-color: var(--pg-leaf); box-shadow: inset 0 0 0 1px var(--pg-leaf); font-weight: 700; }
+}
+
+@media (min-width: 960px) and (max-width: 1159px) {
+  .pg-links a { padding: 0 8px; }
 }
 
 @media (min-width: 640px) {
@@ -386,7 +386,6 @@ body {
   .pg[data-js] .pg-lang { display: block; }
   .pg-main { flex-wrap: nowrap; justify-content: space-between; min-height: 72px; }
   .pg-nav { flex: 1 1 auto; order: 0; margin-left: -12px; }
-  .pg-links { flex-wrap: nowrap; }
   .pg-tag { margin-bottom: -20px; padding: 16px 28px; }
   .pg-word { font-size: 1.375rem; }
   .pg-tag svg { width: 28px; height: 28px; }
@@ -404,6 +403,7 @@ body {
 .demo-page { width: 100%; box-sizing: border-box; }
 .demo-page *, .demo-page *::after { box-sizing: border-box; }
 .demo-page:focus { outline: none; }
+.demo-page:lang(ja) { font-family: var(--pg-font-jp); }
 .demo-page :where(h1, h2, p, ul, figure, table) { margin: 0; padding: 0; list-style: none; min-width: 0; }
 .demo-page :where(h1, h2) { overflow-wrap: break-word; text-wrap: balance; }
 .demo-page :where(img) { display: block; width: 100%; object-fit: cover; }
@@ -428,7 +428,7 @@ body {
 </style>
 </head>
 <body>
-<header class="pg" lang="en">
+<header class="pg">
   <a class="pg-skip" href="#main" data-i18n="skip">Skip to main content</a>
 
   <div class="pg-wrap">
@@ -441,25 +441,19 @@ body {
     <div class="pg-band">
       <p class="pg-ship" data-i18n="ship">Tea ships from our Rotterdam warehouse within two working days</p>
 
-      <ul class="pg-lang-links" aria-label="Language">
-        <li><a href="?lang=en" hreflang="en" lang="en" aria-current="true">English</a></li>
-        <li><a href="?lang=es" hreflang="es" lang="es">Español</a></li>
-        <li><a href="?lang=de" hreflang="de" lang="de">Deutsch</a></li>
-        <li><a href="?lang=ja" hreflang="ja" lang="ja">日本語</a></li>
-      </ul>
-
+      <!-- One link for each language, to the same page in that language. Mark the one you are on with aria-current="true". -->
       <div class="pg-lang">
-        <span class="pg-sr" id="pg-lang-label" data-i18n="language">Language</span>
-        <button class="pg-lang-btn" id="pg-lang-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="pg-lang-list" aria-labelledby="pg-lang-label pg-lang-btn">
+        <button class="pg-lang-btn" type="button" aria-expanded="false" aria-controls="pg-lang-list">
           <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.25"/><path d="M1.75 8h12.5M8 1.75c1.8 1.7 2.7 3.8 2.7 6.25S9.8 12.55 8 14.25C6.2 12.55 5.3 10.45 5.3 8S6.2 3.45 8 1.75Z" fill="none" stroke="currentColor" stroke-width="1.25"/></svg>
-          <span class="pg-lang-name">English</span>
+          <span class="pg-sr" data-i18n="language">Language</span>
+          <span class="pg-lang-name"></span>
           <svg class="pg-chev" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 4.5 6 7.5l3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
-        <ul class="pg-lang-list" id="pg-lang-list" role="listbox" tabindex="-1" aria-labelledby="pg-lang-label">
-          <li role="option" id="pg-opt-en" data-lang="en" lang="en" aria-selected="true">English<svg class="pg-tick" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3 8.5 3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></li>
-          <li role="option" id="pg-opt-es" data-lang="es" lang="es" aria-selected="false">Español<svg class="pg-tick" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3 8.5 3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></li>
-          <li role="option" id="pg-opt-de" data-lang="de" lang="de" aria-selected="false">Deutsch<svg class="pg-tick" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3 8.5 3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></li>
-          <li role="option" id="pg-opt-ja" data-lang="ja" lang="ja" aria-selected="false">日本語<svg class="pg-tick" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3 8.5 3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></li>
+        <ul class="pg-lang-list" id="pg-lang-list">
+          <li><a href="https://kettle.example/en/teas" hreflang="en" lang="en" aria-current="true">English</a></li>
+          <li><a href="https://kettle.example/es/teas" hreflang="es" lang="es">Español</a></li>
+          <li><a href="https://kettle.example/de/teas" hreflang="de" lang="de">Deutsch</a></li>
+          <li><a href="https://kettle.example/ja/teas" hreflang="ja" lang="ja">日本語</a></li>
         </ul>
       </div>
     </div>
@@ -482,12 +476,7 @@ body {
         </ul>
         <div class="pg-sheet-lang" role="group" aria-labelledby="pg-sheet-lang-label">
           <p class="pg-sheet-lang-label" id="pg-sheet-lang-label" data-i18n="language">Language</p>
-          <div class="pg-sheet-lang-grid">
-            <button type="button" data-lang="en" lang="en" aria-pressed="true">English<svg class="pg-tick" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3 8.5 3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-            <button type="button" data-lang="es" lang="es" aria-pressed="false">Español<svg class="pg-tick" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3 8.5 3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-            <button type="button" data-lang="de" lang="de" aria-pressed="false">Deutsch<svg class="pg-tick" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3 8.5 3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-            <button type="button" data-lang="ja" lang="ja" aria-pressed="false">日本語<svg class="pg-tick" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3 8.5 3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          </div>
+          <div class="pg-sheet-lang-grid"></div>
         </div>
       </nav>
 
@@ -504,7 +493,6 @@ body {
     </div>
   </div>
 
-  <p class="pg-sr" role="status" aria-live="polite"></p>
   <div class="pg-scrim" aria-hidden="true"></div>
 </header>
 
@@ -512,15 +500,39 @@ body {
 <main class="demo-page" id="main" tabindex="-1">
   <img src="https://images.unsplash.com/photo-1593335663758-4da70281a917?w=2000&amp;q=80&amp;auto=format&amp;fit=crop" alt="Diagonal rows of dense green tea bushes covering a plantation hillside" class="demo-garden">
   <div class="demo-in">
-    <h1>Tea from gardens we have walked</h1>
-    <p>Small lots, bought from the growers and packed the week they land.</p>
+    <h1 data-i18n="title">Tea from gardens we have walked</h1>
+    <p data-i18n="lead">Small lots, bought from the growers and packed the week they land.</p>
     <ul class="demo-teas">
-      <li><img src="https://images.unsplash.com/photo-1636895109157-689d0ed6f14b?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Tea poured from a glass pot into a small white cup" style="object-position: 58% 60%"><h2>Morning Terrace</h2><p>Black tea, bright and malty, €9 for 100 g</p></li>
-      <li><img src="https://images.unsplash.com/photo-1433891248364-3ce993ff0e92?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Close up of loose dried black tea leaves filling the frame"><h2>First Rain</h2><p>Green tea, soft and grassy, €12 for 100 g</p></li>
+      <li><img src="https://images.unsplash.com/photo-1636895109157-689d0ed6f14b?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Tea poured from a glass pot into a small white cup" style="object-position: 58% 60%"><h2>Morning Terrace</h2><p data-i18n="black">Black tea, bright and malty, €9 for 100 g</p></li>
+      <li><img src="https://images.unsplash.com/photo-1433891248364-3ce993ff0e92?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Close up of loose dried black tea leaves filling the frame"><h2>First Rain</h2><p data-i18n="green">Green tea, soft and grassy, €12 for 100 g</p></li>
     </ul>
-  <p class="demo-credit">Sample teas and prices. This page stays in English; the header changes language. Photos on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a> by <a href="https://unsplash.com/@coileain?utm_source=component_library&amp;utm_medium=referral">Colin Roe</a>, <a href="https://unsplash.com/@gniggli?utm_source=component_library&amp;utm_medium=referral">Georg Niggli</a> and <a href="https://unsplash.com/@og?utm_source=component_library&amp;utm_medium=referral">Oleg Guijinsky</a>.</p>
+  <p class="demo-credit">Sample teas and prices. Photos on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a> by <a href="https://unsplash.com/@coileain?utm_source=component_library&amp;utm_medium=referral">Colin Roe</a>, <a href="https://unsplash.com/@gniggli?utm_source=component_library&amp;utm_medium=referral">Georg Niggli</a> and <a href="https://unsplash.com/@og?utm_source=component_library&amp;utm_medium=referral">Oleg Guijinsky</a>.</p>
   </div>
 </main>
+<script>
+// Part of the sample page. The translated pages do not exist here, so choosing a language swaps the words on this one.
+// Delete it with the sample: then each language link opens its own page.
+(() => {
+  const words = {
+    es: { skip: 'Saltar al contenido', tagline: 'Comerciantes de té', ship: 'El té sale de nuestro almacén de Róterdam en dos días laborables', language: 'Idioma', teas: 'Tés', teaware: 'Teteras y tazas', gifts: 'Regalos', gardens: 'Nuestros jardines', journal: 'Diario', bag: 'Cesta', items: 'artículos', menu: 'Menú', close: 'Cerrar', title: 'Té de jardines que hemos recorrido', lead: 'Lotes pequeños, comprados a los productores y envasados la semana en que llegan.', black: 'Té negro, vivo y malteado, 9 € por 100 g', green: 'Té verde, suave y herbáceo, 12 € por 100 g' },
+    de: { skip: 'Zum Inhalt springen', tagline: 'Teehändler', ship: 'Tee verlässt unser Lager in Rotterdam innerhalb von zwei Werktagen', language: 'Sprache', teas: 'Tees', teaware: 'Teegeschirr', gifts: 'Geschenke', gardens: 'Unsere Gärten', journal: 'Journal', bag: 'Korb', items: 'Artikel', menu: 'Menü', close: 'Schließen', title: 'Tee aus Gärten, die wir kennen', lead: 'Kleine Mengen, direkt bei den Pflanzern gekauft und in der Ankunftswoche verpackt.', black: 'Schwarztee, lebhaft und malzig, 9 € für 100 g', green: 'Grüntee, weich und grasig, 12 € für 100 g' },
+    ja: { skip: '本文へスキップ', tagline: '茶商', ship: 'ロッテルダムの倉庫から2営業日以内に発送します', language: '言語', teas: 'お茶', teaware: '茶器', gifts: 'ギフト', gardens: '私たちの茶園', journal: '読みもの', bag: 'カート', items: '点', menu: 'メニュー', close: '閉じる', title: '歩いて訪ねた茶園のお茶', lead: '生産者から少量ずつ買い付け、届いた週に詰めています。', black: '紅茶、明るく麦芽の香り、100 g 9 €', green: '緑茶、やわらかく青い香り、100 g 12 €' }
+  };
+  const spots = Array.from(document.querySelectorAll('[data-i18n]'), (el) => [el, el.textContent]);
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest('.pg a[hreflang]');
+    if (!link) return;
+    event.preventDefault();
+    const code = link.hreflang;
+    spots.forEach(([el, english]) => { el.textContent = (words[code] || {})[el.dataset.i18n] || english; });
+    document.documentElement.lang = code;
+    document.querySelectorAll('.pg a[hreflang]').forEach((a) => { if (a.hreflang === code) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    const name = document.querySelector('.pg-lang-name');
+    name.textContent = link.textContent;
+    name.lang = code;
+  });
+})();
+</script>
 <!-- sample page: end -->
 
 <script>
@@ -529,21 +541,11 @@ body {
   if (!root) return;
   root.setAttribute('data-js', '');
 
-  const DICT = {
-    en: { name: 'English', skip: 'Skip to main content', tagline: 'Tea merchants', ship: 'Tea ships from our Rotterdam warehouse within two working days', language: 'Language', teas: 'Teas', teaware: 'Teaware', gifts: 'Gifts', gardens: 'Our gardens', journal: 'Journal', bag: 'Bag', items: 'items', menu: 'Menu', close: 'Close', changed: 'Language changed to English' },
-    es: { name: 'Español', skip: 'Saltar al contenido', tagline: 'Comerciantes de té', ship: 'El té sale de nuestro almacén de Róterdam en dos días laborables', language: 'Idioma', teas: 'Tés', teaware: 'Teteras y tazas', gifts: 'Regalos', gardens: 'Nuestros jardines', journal: 'Diario', bag: 'Cesta', items: 'artículos', menu: 'Menú', close: 'Cerrar', changed: 'Idioma cambiado a español' },
-    de: { name: 'Deutsch', skip: 'Zum Inhalt springen', tagline: 'Teehändler', ship: 'Tee verlässt unser Lager in Rotterdam innerhalb von zwei Werktagen', language: 'Sprache', teas: 'Tees', teaware: 'Teegeschirr', gifts: 'Geschenke', gardens: 'Unsere Gärten', journal: 'Journal', bag: 'Korb', items: 'Artikel', menu: 'Menü', close: 'Schließen', changed: 'Sprache auf Deutsch umgestellt' },
-    ja: { name: '日本語', skip: '本文へスキップ', tagline: '茶商', ship: 'ロッテルダムの倉庫から2営業日以内に発送します', language: '言語', teas: 'お茶', teaware: '茶器', gifts: 'ギフト', gardens: '私たちの茶園', journal: '読みもの', bag: 'カート', items: '点', menu: 'メニュー', close: '閉じる', changed: '言語を日本語に変更しました' }
-  };
-  const KEY = 'kettle-co-lang';
-
-  const status = root.querySelector('[role="status"]');
   const langBtn = root.querySelector('.pg-lang-btn');
   const langName = root.querySelector('.pg-lang-name');
   const langWrap = root.querySelector('.pg-lang');
-  const listbox = root.querySelector('.pg-lang-list');
-  const options = Array.from(listbox.querySelectorAll('[role="option"]'));
-  const sheetLangs = Array.from(root.querySelectorAll('.pg-sheet-lang button'));
+  const langList = root.querySelector('.pg-lang-list');
+  const langLinks = Array.from(langList.querySelectorAll('a'));
   const nav = root.querySelector('.pg-nav');
   const menuBtn = root.querySelector('.pg-menu-btn');
   const closeBtn = root.querySelector('.pg-close');
@@ -551,100 +553,38 @@ body {
   const desk = window.matchMedia('(min-width: 960px)');
   const still = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  let current = 'en';
-  const setLang = (code, announce) => {
-    const d = DICT[code];
-    if (!d) return;
-    current = code;
-    root.setAttribute('lang', code);
-    root.querySelectorAll('[data-i18n]').forEach((el) => {
-      const text = d[el.getAttribute('data-i18n')];
-      if (typeof text === 'string') el.textContent = text;
-    });
-    langName.textContent = d.name;
-    langName.setAttribute('lang', code);
-    options.forEach((o) => o.setAttribute('aria-selected', String(o.dataset.lang === code)));
-    sheetLangs.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === code)));
-    try { window.localStorage.setItem(KEY, code); } catch (err) { /* storage unavailable */ }
-    if (announce) {
-      status.textContent = '';
-      window.setTimeout(() => { status.textContent = d.changed; }, 60);
-    }
-  };
-  try {
-    const saved = window.localStorage.getItem(KEY);
-    if (saved && DICT[saved]) setLang(saved, false);
-  } catch (err) { /* storage unavailable */ }
+  // The button shows the language of this page; the phone sheet gets the same links.
+  const here = langLinks.find((a) => a.hasAttribute('aria-current')) || langLinks[0];
+  langName.textContent = here.textContent;
+  langName.lang = here.lang;
+  root.querySelector('.pg-sheet-lang-grid').append(...langLinks.map((a) => a.cloneNode(true)));
 
-  // Language listbox (960px and up).
-  let lbOpen = false;
-  let active = 0;
-  const setActive = (i) => {
-    active = (i + options.length) % options.length;
-    options.forEach((o, j) => o.classList.toggle('is-active', j === active));
-    listbox.setAttribute('aria-activedescendant', options[active].id);
+  // Language menu (960px and up).
+  let langOpen = false;
+  const setLangMenu = (open, returnFocus) => {
+    if (open === langOpen) return;
+    langOpen = open;
+    root.toggleAttribute('data-lang-open', open);
+    langBtn.setAttribute('aria-expanded', String(open));
+    if (!open && returnFocus) langBtn.focus();
   };
-  const openList = (from) => {
-    lbOpen = true;
-    root.setAttribute('data-lang-open', '');
-    langBtn.setAttribute('aria-expanded', 'true');
-    const sel = Math.max(0, options.findIndex((o) => o.dataset.lang === current));
-    setActive(from === 'last' ? options.length - 1 : sel);
-    listbox.focus();
-  };
-  const closeList = (focusButton) => {
-    if (!lbOpen) return;
-    lbOpen = false;
-    root.removeAttribute('data-lang-open');
-    langBtn.setAttribute('aria-expanded', 'false');
-    listbox.removeAttribute('aria-activedescendant');
-    if (focusButton) langBtn.focus();
-  };
-  const choose = (i) => {
-    const code = options[i].dataset.lang;
-    if (code !== current) setLang(code, true);
-    closeList(true);
-  };
-
-  langBtn.addEventListener('click', () => { if (lbOpen) closeList(true); else openList(); });
-  langBtn.addEventListener('keydown', (event) => {
-    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-      event.preventDefault();
-      openList(event.key === 'ArrowUp' ? 'last' : null);
-    }
+  langBtn.addEventListener('click', () => setLangMenu(!langOpen, false));
+  langWrap.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && langOpen) { event.preventDefault(); setLangMenu(false, true); return; }
+    if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+    event.preventDefault();
+    setLangMenu(true);
+    const at = langLinks.indexOf(document.activeElement);
+    const step = event.key === 'ArrowDown' ? 1 : -1;
+    langLinks[at === -1 ? (step > 0 ? 0 : langLinks.length - 1) : (at + step + langLinks.length) % langLinks.length].focus();
   });
-  listbox.addEventListener('keydown', (event) => {
-    switch (event.key) {
-      case 'ArrowDown': event.preventDefault(); setActive(active + 1); break;
-      case 'ArrowUp': event.preventDefault(); setActive(active - 1); break;
-      case 'Home': event.preventDefault(); setActive(0); break;
-      case 'End': event.preventDefault(); setActive(options.length - 1); break;
-      case 'Enter':
-      case ' ': event.preventDefault(); choose(active); break;
-      case 'Escape': event.preventDefault(); event.stopPropagation(); closeList(true); break;
-      case 'Tab': closeList(false); break;
-      default: {
-        const ch = event.key.length === 1 ? event.key.toLowerCase() : '';
-        if (!ch) break;
-        const hit = options.findIndex((o, j) => j !== active && o.textContent.trim().toLowerCase().startsWith(ch));
-        if (hit !== -1) setActive(hit);
-      }
-    }
+  langWrap.addEventListener('focusout', (event) => {
+    if (event.relatedTarget && !langWrap.contains(event.relatedTarget)) setLangMenu(false, false);
   });
-  options.forEach((o, i) => {
-    o.addEventListener('pointermove', () => { if (active !== i) setActive(i); });
-    o.addEventListener('click', () => choose(i));
-  });
-  listbox.addEventListener('focusout', (event) => {
-    if (!langWrap.contains(event.relatedTarget)) closeList(false);
-  });
+  langList.addEventListener('click', (event) => { if (event.target.closest('a')) setLangMenu(false, true); });
   document.addEventListener('pointerdown', (event) => {
-    if (lbOpen && !langWrap.contains(event.target)) closeList(false);
+    if (!langWrap.contains(event.target)) setLangMenu(false, false);
   });
-
-  sheetLangs.forEach((b) => b.addEventListener('click', () => {
-    if (b.dataset.lang !== current) setLang(b.dataset.lang, true);
-  }));
 
   // Menu sheet (under 960px).
   let menuOpen = false;
@@ -697,7 +637,7 @@ body {
     }
   });
   const onBreakpoint = () => {
-    closeList(false);
+    setLangMenu(false, false);
     if (menuOpen) setMenu(false, false);
     root.removeAttribute('data-menu-shown');
   };

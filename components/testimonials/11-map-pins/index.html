@@ -4,26 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Map Pins testimonials for Waypoint</title>
-<meta name="description" content="A testimonial section for a field-team scheduling app: an abstract map with six town pins, each opening a sample quote from the crew that works there.">
+<meta name="description" content="A testimonial section for a field-team scheduling app: a coastline seen from above with six town pins, each opening a sample quote from the crew that works there.">
+<link rel="preconnect" href="https://images.unsplash.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* Hallmark · testimonials · custom · component scope · signature: an invented coastline with six numbered pins, where choosing a town drops its crew's words into the panel beside the map */
-/* Hallmark · pre-emit critique: P4 H4 E5 S4 R4 V5 · weakest: S, pins are small on phones; a numbered town list under the quote is the full-size control, and pins mirror it */
-/* Hallmark · waive 26b · not a form control, no aria-disabled anywhere · every Waypoint town stays selectable at all times, so neither the pins nor the town buttons have a disabled look to style */
+/* Hallmark · testimonials · custom · component scope · signature: a real coastline seen from above with six numbered pins, where choosing a town drops its crew's words into the panel beside the map */
+/* Hallmark · pre-emit critique: P4 H4 E5 S4 R4 V5 · weakest: S, pins are small on phones; a town list under the quote is the full-size control, and pins mirror it */
 :root {
   --mp-paper: oklch(98.4% 0.006 85);
-  --mp-land: oklch(96.5% 0.016 88);
-  --mp-sea: oklch(63% 0.085 228);
-  --mp-sea-line: oklch(71% 0.07 228);
-  --mp-contour: oklch(86% 0.025 88);
   --mp-ink: oklch(24% 0.035 245);
   --mp-muted: oklch(43% 0.03 245);
   --mp-rule: oklch(88% 0.015 240);
   --mp-hover: oklch(94% 0.02 228);
   --mp-coral: oklch(68% 0.16 30);
   --mp-coral-soft: oklch(91% 0.05 30);
+  --mp-shadow: oklch(24% 0.035 245 / 0.35);
   --mp-font: "Rubik", "Segoe UI", system-ui, sans-serif;
 }
 
@@ -39,7 +36,7 @@ body {
 }
 
 .mp {
-  padding: 64px 24px 96px;
+  padding: 40px 24px 56px;
   background: var(--mp-paper);
   color: var(--mp-ink);
   font-family: var(--mp-font);
@@ -49,84 +46,115 @@ body {
 .mp *, .mp *::before, .mp *::after { box-sizing: border-box; }
 .mp :where(h2, h3, p, ol, figure, blockquote) { margin: 0; }
 .mp :where(h2, h3) { text-wrap: balance; }
-.mp :where(ol) { padding: 0; list-style: none; }
+.mp :where(ol) { margin: 0; padding: 0; list-style: none; }
 .mp :focus-visible { outline: 3px solid var(--mp-ink); outline-offset: 2px; }
 
 .mp-wrap { max-width: 1200px; margin-inline: auto; }
-.mp-head { max-width: 720px; container-type: inline-size; }
+.mp-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 48px; align-items: end; }
+.mp-words { max-width: 760px; container-type: inline-size; }
 .mp-title {
-  font-size: min(clamp(2rem, 1.4rem + 2.2vw, 3.25rem), 12cqi);
+  font-size: min(clamp(2.25rem, 1.4rem + 2.6vw, 3.5rem), 12cqi);
   font-weight: 600;
-  line-height: 1.06;
+  line-height: 1.02;
   letter-spacing: -0.02em;
   overflow-wrap: break-word;
   min-width: 0;
 }
-.mp-lede { margin-top: 16px; max-width: 46ch; color: var(--mp-muted); font-size: 1.0625rem; }
+.mp-lede { margin-top: 12px; max-width: 52ch; color: var(--mp-muted); font-size: 1.0625rem; }
+.mp-go {
+  display: inline-flex;
+  align-items: center;
+  min-height: 56px;
+  padding: 0 28px;
+  border-radius: 14px;
+  background: var(--mp-coral);
+  color: var(--mp-ink);
+  font-weight: 600;
+  font-size: 1.0625rem;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 140ms ease;
+}
+.mp-go:hover { background: var(--mp-ink); color: var(--mp-paper); }
+.mp-go:active { transform: scale(0.97); }
 
 .mp-body {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   grid-template-areas: "map quotes" "map towns";
   grid-template-rows: 1fr auto;
-  gap: 32px 48px;
-  margin-top: 40px;
-  align-items: start;
+  gap: 24px 48px;
+  margin-top: 28px;
 }
 
-/* Map */
+/* Map: any picture seen from above. Each pin takes its place from --x and --y on its quote */
 .mp-map {
   grid-area: map;
-  margin: 0;
+  position: relative;
+  min-height: 520px;
   overflow: hidden;
-  border: 1px solid var(--mp-ink);
   border-radius: 20px;
-  background: var(--mp-sea);
+  background: var(--mp-rule);
 }
-.mp-map svg { display: block; width: 100%; height: auto; }
-.mp-sea-grid { fill: none; stroke: var(--mp-sea-line); stroke-width: 1; stroke-dasharray: 2 6; }
-.mp-landmass { fill: var(--mp-land); stroke: var(--mp-ink); stroke-width: 1.5; stroke-linejoin: round; }
-.mp-contour { fill: none; stroke: var(--mp-contour); stroke-width: 1.25; stroke-dasharray: 5 5; }
-.mp-water { fill: var(--mp-sea); stroke: var(--mp-ink); stroke-width: 1.25; }
-.mp-river { fill: none; stroke: var(--mp-sea); stroke-width: 3; stroke-linecap: round; }
-.mp-compass { fill: none; stroke: var(--mp-ink); stroke-width: 1.5; }
-.mp-compass-n { fill: var(--mp-ink); font: 600 14px var(--mp-font); }
-.mp-compass-head { fill: var(--mp-ink); }
-
-.mp-pin { cursor: pointer; }
-.mp:not([data-js]) .mp-pin { cursor: default; }
-.mp-hit { fill: currentColor; opacity: 0; }
-.mp-body-g {
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
+.mp-map img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.mp-pin {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+.mp-drop {
+  position: absolute;
+  bottom: 9px;
+  left: -20px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50% 50% 50% 0;
+  background: var(--mp-paper);
+  box-shadow: 0 2px 8px var(--mp-shadow);
+  color: var(--mp-ink);
+  font-weight: 600;
+  transform: rotate(-45deg);
+  transform-origin: 50% calc(100% + 9px);
   transition: transform 240ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-.mp-head-shape { fill: var(--mp-paper); stroke: var(--mp-ink); stroke-width: 1.5; }
-.mp-pin-num { fill: var(--mp-ink); font: 600 13px var(--mp-font); text-anchor: middle; }
-.mp-pin:hover .mp-head-shape { fill: var(--mp-coral-soft); }
-.mp-pin.is-active .mp-head-shape { fill: var(--mp-coral); }
-.mp-pin.is-active .mp-body-g { transform: scale(1.25); }
+.mp-drop b { font-weight: 600; transform: rotate(45deg); }
+.mp-label {
+  position: absolute;
+  bottom: 15px;
+  left: 28px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--mp-paper);
+  box-shadow: 0 2px 8px var(--mp-shadow);
+  font-weight: 500;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.mp-pin:hover .mp-drop { background: var(--mp-coral-soft); }
+.mp-pin.is-active { z-index: 1; }
+.mp-pin.is-active .mp-drop { background: var(--mp-coral); transform: rotate(-45deg) scale(1.3); }
+.mp-pin.is-active .mp-label { left: 36px; background: var(--mp-ink); color: var(--mp-paper); }
 .mp-ring {
-  fill: none;
-  stroke: var(--mp-coral);
-  stroke-width: 2;
+  position: absolute;
+  left: -12px;
+  top: -12px;
+  width: 24px;
+  height: 24px;
+  border: 3px solid var(--mp-coral);
+  border-radius: 50%;
   opacity: 0;
-  transform-box: fill-box;
-  transform-origin: center;
 }
 .mp-pin.is-pulsing .mp-ring { animation: mp-pulse 900ms cubic-bezier(0.2, 0.7, 0.2, 1) 1; }
-.mp-label {
-  fill: var(--mp-ink);
-  font: 500 15px var(--mp-font);
-  paint-order: stroke;
-  stroke: var(--mp-land);
-  stroke-width: 5px;
-  stroke-linejoin: round;
-}
 
 /* Quote panel */
-.mp-quotes { grid-area: quotes; display: grid; gap: 32px; min-width: 0; }
-.mp-quote { display: grid; gap: 20px; padding-top: 20px; border-top: 2px solid var(--mp-ink); }
+.mp-quotes { grid-area: quotes; display: grid; align-content: start; gap: 32px; min-width: 0; }
+.mp-quote { display: grid; gap: 16px; }
 .mp[data-js] .mp-quote { display: none; }
 .mp[data-js] .mp-quote.is-active { display: grid; }
 .mp-quote.is-entering { animation: mp-slide 340ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
@@ -146,9 +174,10 @@ body {
 }
 .mp-quote figure { display: grid; gap: 20px; }
 .mp-quote blockquote p {
-  font-size: clamp(1.25rem, 1.05rem + 0.7vw, 1.625rem);
+  font-size: clamp(1.375rem, 1.05rem + 0.9vw, 1.75rem);
   font-weight: 400;
-  line-height: 1.4;
+  line-height: 1.32;
+  overflow-wrap: break-word;
   text-wrap: pretty;
 }
 .mp-quote figcaption { display: flex; align-items: center; gap: 12px; }
@@ -156,14 +185,17 @@ body {
   flex: none;
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: 56px;
+  height: 56px;
+  overflow: hidden;
   border-radius: 50%;
   background: var(--mp-ink);
   color: var(--mp-paper);
-  font-size: 0.875rem;
+  font-size: 1.0625rem;
   font-weight: 500;
 }
+/* A customer photo goes where the initials are and is cropped to the circle */
+.mp-mono img { width: 100%; height: 100%; object-fit: cover; }
 .mp-who { display: grid; }
 .mp-name { font-weight: 500; }
 .mp-role { color: var(--mp-muted); font-size: 0.9375rem; }
@@ -191,11 +223,11 @@ body {
 }
 .mp-tab .mp-num { width: 28px; height: 28px; background: var(--mp-paper); border: 1.5px solid var(--mp-ink); font-size: 0.8125rem; }
 .mp-tab:hover { background: var(--mp-hover); }
-.mp-tab:active { transform: translateY(1px); }
+.mp-tab:active { transform: scale(0.97); }
 .mp-tab[aria-selected="true"] { border-color: var(--mp-ink); background: var(--mp-ink); color: var(--mp-paper); }
 .mp-tab[aria-selected="true"] .mp-num { background: var(--mp-coral); border-color: var(--mp-coral); color: var(--mp-ink); }
 
-.mp-sample { margin-top: 32px; color: var(--mp-muted); font-size: 0.875rem; }
+.mp-sample { margin-top: 20px; color: var(--mp-muted); font-size: 0.875rem; }
 
 @keyframes mp-pulse {
   0% { opacity: 0.8; transform: scale(0.6); }
@@ -204,6 +236,7 @@ body {
 @keyframes mp-slide { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
 
 @media (max-width: 899px) {
+  .mp-map { min-height: 0; aspect-ratio: 4 / 3; }
   .mp-body {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "map" "quotes" "towns";
@@ -211,16 +244,15 @@ body {
   }
 }
 @media (max-width: 599px) {
-  .mp { padding: 48px 16px 64px; }
-  .mp-body { margin-top: 32px; gap: 24px; }
+  .mp { padding: 40px 16px 48px; }
+  .mp-head { grid-template-columns: minmax(0, 1fr); justify-items: start; }
   .mp-map { border-radius: 14px; }
-  .mp[data-js] .mp-pin:not(.is-active) .mp-label { opacity: 0; }
-  .mp-label { font-size: 22px; stroke-width: 6px; }
-  .mp-pin-num { font-size: 15px; }
+  .mp-pin:not(.is-active) .mp-label { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mp-body-g { transition: none; }
+  .mp-drop, .mp-go { transition: none; }
+  .mp-go:active { transform: none; }
   .mp-pin.is-pulsing .mp-ring { animation: none; }
   .mp-quote.is-entering { animation: none; }
   .mp-tab:active { transform: none; }
@@ -232,123 +264,58 @@ body {
   <section class="mp" aria-labelledby="mp-title">
     <div class="mp-wrap">
       <div class="mp-head">
+        <div class="mp-words">
         <h2 class="mp-title" id="mp-title">Notes from the field, pinned where they were written</h2>
         <p class="mp-lede">Pick a town on the map to hear from the crew that schedules its days with Waypoint.</p>
+        </div>
+        <a class="mp-go" href="#start">Try it with your crew</a>
       </div>
 
       <div class="mp-body">
-        <figure class="mp-map">
-          <svg viewBox="0 0 640 440" aria-hidden="true" focusable="false" data-mp-map>
-            <g class="mp-sea-grid">
-              <path d="M80 0v440M160 0v440M240 0v440M320 0v440M400 0v440M480 0v440M560 0v440M0 80h640M0 160h640M0 240h640M0 320h640M0 400h640"/>
-            </g>
-            <path class="mp-landmass" d="M96 72C150 40 236 52 290 78c40 18 62-8 112-14 68-8 138 24 164 76 22 44-6 74 10 112 18 44-10 100-70 116-56 16-86-12-134 4-56 18-110 32-158 8-46-22-38-62-78-80-44-20-76-50-70-100 4-40-16-90 30-128z"/>
-            <path class="mp-landmass" d="M470 404c18-12 48-10 60 4 10 12-6 24-30 24-22 0-40-16-30-28z"/>
-            <path class="mp-landmass" d="M34 332c10-10 30-8 36 4 6 12-8 20-22 18-14-2-22-12-14-22z"/>
-            <path class="mp-contour" d="M140 110c50-24 110-20 150 4 40 22 90-12 150-6 50 6 90 40 96 80M118 210c10 40 50 60 90 80 60 30 130 20 200 2 50-12 90-20 110-56"/>
-            <path class="mp-river" d="M330 248c-6 30-30 46-24 80 4 22-10 40-20 58"/>
-            <path class="mp-water" d="M304 222c20-14 52-10 60 8 6 16-14 28-36 26-22-2-38-18-24-34z"/>
-            <g transform="translate(596 52)">
-              <circle class="mp-compass" r="18"/>
-              <path class="mp-compass-head" d="M0-14 5 2H-5z"/>
-              <text class="mp-compass-n" x="0" y="-24" text-anchor="middle">N</text>
-            </g>
+        <!-- The map is one picture: change src to a map or a photo from above that you may use. The script adds the pins. -->
+        <div class="mp-map" data-mp-map>
+          <img src="https://images.unsplash.com/photo-1631305043868-c812602eddce?auto=format&fit=crop&q=75&w=1400" srcset="https://images.unsplash.com/photo-1631305043868-c812602eddce?auto=format&fit=crop&q=75&w=800 800w, https://images.unsplash.com/photo-1631305043868-c812602eddce?auto=format&fit=crop&q=75&w=1400 1400w, https://images.unsplash.com/photo-1631305043868-c812602eddce?auto=format&fit=crop&q=75&w=2000 2000w" sizes="(max-width: 899px) 100vw, 700px" width="1400" height="1050" alt="Fields and woods meeting a green sea, seen from above">
+        </div>
 
-            <g class="mp-pin is-active" transform="translate(128 124)" data-mp-pin>
-              <circle class="mp-ring" r="12"/>
-              <g class="mp-body-g">
-                <circle class="mp-hit" cx="0" cy="-22" r="24"/>
-                <path class="mp-head-shape" d="M0 0C-3-8-14-14-14-26a14 14 0 1 1 28 0C14-14 3-8 0 0z"/>
-                <text class="mp-pin-num" x="0" y="-21">1</text>
-              </g>
-              <text class="mp-label" x="20" y="-18">Merrow Bay</text>
-            </g>
-            <g class="mp-pin" transform="translate(252 160)" data-mp-pin>
-              <circle class="mp-ring" r="12"/>
-              <g class="mp-body-g">
-                <circle class="mp-hit" cx="0" cy="-22" r="24"/>
-                <path class="mp-head-shape" d="M0 0C-3-8-14-14-14-26a14 14 0 1 1 28 0C14-14 3-8 0 0z"/>
-                <text class="mp-pin-num" x="0" y="-21">2</text>
-              </g>
-              <text class="mp-label" x="20" y="-18">Tarnfield</text>
-            </g>
-            <g class="mp-pin" transform="translate(436 120)" data-mp-pin>
-              <circle class="mp-ring" r="12"/>
-              <g class="mp-body-g">
-                <circle class="mp-hit" cx="0" cy="-22" r="24"/>
-                <path class="mp-head-shape" d="M0 0C-3-8-14-14-14-26a14 14 0 1 1 28 0C14-14 3-8 0 0z"/>
-                <text class="mp-pin-num" x="0" y="-21">3</text>
-              </g>
-              <text class="mp-label" x="20" y="-18">Corvey Ford</text>
-            </g>
-            <g class="mp-pin" transform="translate(516 236)" data-mp-pin>
-              <circle class="mp-ring" r="12"/>
-              <g class="mp-body-g">
-                <circle class="mp-hit" cx="0" cy="-22" r="24"/>
-                <path class="mp-head-shape" d="M0 0C-3-8-14-14-14-26a14 14 0 1 1 28 0C14-14 3-8 0 0z"/>
-                <text class="mp-pin-num" x="0" y="-21">4</text>
-              </g>
-              <text class="mp-label" x="-20" y="-18" text-anchor="end">Ellisport</text>
-            </g>
-            <g class="mp-pin" transform="translate(196 304)" data-mp-pin>
-              <circle class="mp-ring" r="12"/>
-              <g class="mp-body-g">
-                <circle class="mp-hit" cx="0" cy="-22" r="24"/>
-                <path class="mp-head-shape" d="M0 0C-3-8-14-14-14-26a14 14 0 1 1 28 0C14-14 3-8 0 0z"/>
-                <text class="mp-pin-num" x="0" y="-21">5</text>
-              </g>
-              <text class="mp-label" x="20" y="-18">Dunmarrow</text>
-            </g>
-            <g class="mp-pin" transform="translate(420 344)" data-mp-pin>
-              <circle class="mp-ring" r="12"/>
-              <g class="mp-body-g">
-                <circle class="mp-hit" cx="0" cy="-22" r="24"/>
-                <path class="mp-head-shape" d="M0 0C-3-8-14-14-14-26a14 14 0 1 1 28 0C14-14 3-8 0 0z"/>
-                <text class="mp-pin-num" x="0" y="-21">6</text>
-              </g>
-              <text class="mp-label" x="20" y="-18">Pellingham</text>
-            </g>
-          </svg>
-        </figure>
-
+        <!-- One block per customer. --x and --y say how far across and down the picture the pin stands. -->
         <div class="mp-quotes">
-          <div class="mp-quote is-active" id="mp-panel-1" data-mp-panel>
-            <h3 class="mp-town"><span class="mp-num" aria-hidden="true">1</span>Merrow Bay</h3>
+          <div class="mp-quote" id="mp-panel-1" data-mp-panel style="--x: 47%; --y: 27%">
+            <h3 class="mp-town">Merrow Bay</h3>
             <figure>
               <blockquote><p>The van used to leave the yard with a printout that was wrong by ten past eight. Now if a job cancels, the next closest one slides onto my screen.</p></blockquote>
               <figcaption><span class="mp-mono" aria-hidden="true">DF</span><span class="mp-who"><span class="mp-name">Declan Furey</span><span class="mp-role">Gas engineer, Furey and Hale Heating</span></span></figcaption>
             </figure>
           </div>
-          <div class="mp-quote" id="mp-panel-2" data-mp-panel>
-            <h3 class="mp-town"><span class="mp-num" aria-hidden="true">2</span>Tarnfield</h3>
+          <div class="mp-quote" id="mp-panel-2" data-mp-panel style="--x: 13%; --y: 24%">
+            <h3 class="mp-town">Tarnfield</h3>
             <figure>
               <blockquote><p>Carers swap visits between themselves now and I just approve it. Mrs Abbott still sees the same three faces every week, which is all she really cares about.</p></blockquote>
               <figcaption><span class="mp-mono" aria-hidden="true">NI</span><span class="mp-who"><span class="mp-name">Ngozi Ilori</span><span class="mp-role">Rota coordinator, Tarnfield Home Support</span></span></figcaption>
             </figure>
           </div>
-          <div class="mp-quote" id="mp-panel-3" data-mp-panel>
-            <h3 class="mp-town"><span class="mp-num" aria-hidden="true">3</span>Corvey Ford</h3>
+          <div class="mp-quote" id="mp-panel-3" data-mp-panel style="--x: 25%; --y: 52%">
+            <h3 class="mp-town">Corvey Ford</h3>
             <figure>
               <blockquote><p>We work in woods with no signal. The day plan downloads before we leave the depot and syncs back the moment we hit the main road.</p></blockquote>
               <figcaption><span class="mp-mono" aria-hidden="true">WA</span><span class="mp-who"><span class="mp-name">Will Ashcombe</span><span class="mp-role">Crew lead, Corvey Tree Care</span></span></figcaption>
             </figure>
           </div>
-          <div class="mp-quote" id="mp-panel-4" data-mp-panel>
-            <h3 class="mp-town"><span class="mp-num" aria-hidden="true">4</span>Ellisport</h3>
+          <div class="mp-quote" id="mp-panel-4" data-mp-panel style="--x: 62%; --y: 66%">
+            <h3 class="mp-town">Ellisport</h3>
             <figure>
               <blockquote><p>A lift stops, someone’s stuck inside. The map shows who’s nearest and what parts are in their van. That second bit changed everything.</p></blockquote>
               <figcaption><span class="mp-mono" aria-hidden="true">SH</span><span class="mp-who"><span class="mp-name">Sunniva Holt</span><span class="mp-role">Dispatch, Ellisport Lift Care</span></span></figcaption>
             </figure>
           </div>
-          <div class="mp-quote" id="mp-panel-5" data-mp-panel>
-            <h3 class="mp-town"><span class="mp-num" aria-hidden="true">5</span>Dunmarrow</h3>
+          <div class="mp-quote" id="mp-panel-5" data-mp-panel style="--x: 11%; --y: 80%">
+            <h3 class="mp-town">Dunmarrow</h3>
             <figure>
               <blockquote><p>Farm calls meant ringing round to find who was free. Now the farmer books the slot and the right vet is already pulling out of the car park.</p></blockquote>
               <figcaption><span class="mp-mono" aria-hidden="true">CR</span><span class="mp-who"><span class="mp-name">Callum Reyes-Bright</span><span class="mp-role">Practice manager, Dunmarrow Large Animal Vets</span></span></figcaption>
             </figure>
           </div>
-          <div class="mp-quote" id="mp-panel-6" data-mp-panel>
-            <h3 class="mp-town"><span class="mp-num" aria-hidden="true">6</span>Pellingham</h3>
+          <div class="mp-quote" id="mp-panel-6" data-mp-panel style="--x: 38%; --y: 90%">
+            <h3 class="mp-town">Pellingham</h3>
             <figure>
               <blockquote><p>Scaffold, electrician, roofer, all on one line. When the weather turned in May I moved a whole week before lunch, and nobody drove to an empty site.</p></blockquote>
               <figcaption><span class="mp-mono" aria-hidden="true">AB</span><span class="mp-who"><span class="mp-name">Aiyana Brookes</span><span class="mp-role">Install planner, Pellingham Solar Co-op</span></span></figcaption>
@@ -358,18 +325,11 @@ body {
 
         <div class="mp-towns">
           <p class="mp-towns-title" id="mp-towns-title">Towns on the map</p>
-          <ol class="mp-list" role="tablist" aria-labelledby="mp-towns-title" data-mp-list>
-            <li role="presentation"><button class="mp-tab" type="button" role="tab" id="mp-tab-1" aria-controls="mp-panel-1" aria-selected="true" data-mp-tab><span class="mp-num" aria-hidden="true">1</span>Merrow Bay</button></li>
-            <li role="presentation"><button class="mp-tab" type="button" role="tab" id="mp-tab-2" aria-controls="mp-panel-2" aria-selected="false" tabindex="-1" data-mp-tab><span class="mp-num" aria-hidden="true">2</span>Tarnfield</button></li>
-            <li role="presentation"><button class="mp-tab" type="button" role="tab" id="mp-tab-3" aria-controls="mp-panel-3" aria-selected="false" tabindex="-1" data-mp-tab><span class="mp-num" aria-hidden="true">3</span>Corvey Ford</button></li>
-            <li role="presentation"><button class="mp-tab" type="button" role="tab" id="mp-tab-4" aria-controls="mp-panel-4" aria-selected="false" tabindex="-1" data-mp-tab><span class="mp-num" aria-hidden="true">4</span>Ellisport</button></li>
-            <li role="presentation"><button class="mp-tab" type="button" role="tab" id="mp-tab-5" aria-controls="mp-panel-5" aria-selected="false" tabindex="-1" data-mp-tab><span class="mp-num" aria-hidden="true">5</span>Dunmarrow</button></li>
-            <li role="presentation"><button class="mp-tab" type="button" role="tab" id="mp-tab-6" aria-controls="mp-panel-6" aria-selected="false" tabindex="-1" data-mp-tab><span class="mp-num" aria-hidden="true">6</span>Pellingham</button></li>
-          </ol>
+          <ol class="mp-list" role="tablist" aria-labelledby="mp-towns-title" data-mp-list></ol>
         </div>
       </div>
 
-      <p class="mp-sample">Sample quotes for a fictional brand.</p>
+      <p class="mp-sample">Sample quotes for a fictional brand. Photo by <a href="https://unsplash.com/@craig_bradford?utm_source=component_library&amp;utm_medium=referral">Craig Bradford</a> on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a>.</p>
     </div>
   </section>
 </main>
@@ -378,16 +338,53 @@ body {
 (() => {
   const root = document.querySelector('.mp');
   if (!root) return;
-  const tabs = Array.from(root.querySelectorAll('[data-mp-tab]'));
-  const panels = Array.from(root.querySelectorAll('[data-mp-panel]'));
-  const pins = Array.from(root.querySelectorAll('[data-mp-pin]'));
+  const panels = [...root.querySelectorAll('[data-mp-panel]')];
   const list = root.querySelector('[data-mp-list]');
-  if (!tabs.length || tabs.length !== panels.length || pins.length !== tabs.length) return;
-
+  const map = root.querySelector('[data-mp-map]');
+  if (!panels.length || !list || !map) return;
   root.setAttribute('data-js', '');
+
+  const make = (tag, cls, text) => {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (text) el.textContent = text;
+    return el;
+  };
+
+  // The pins, the numbers and the town buttons all come from the quotes
+  const tabs = [];
+  const pins = [];
   panels.forEach((panel, i) => {
+    const n = String(i + 1);
+    const head = panel.querySelector('.mp-town');
+    const town = head.textContent.trim();
+    const num = make('span', 'mp-num', n);
+    num.setAttribute('aria-hidden', 'true');
+    head.prepend(num);
+
+    const tab = make('button', 'mp-tab');
+    tab.type = 'button';
+    tab.id = 'mp-tab-' + n;
+    tab.setAttribute('role', 'tab');
+    tab.setAttribute('aria-controls', panel.id);
+    tab.append(num.cloneNode(true), town);
+    const li = make('li');
+    li.setAttribute('role', 'presentation');
+    li.append(tab);
+    list.append(li);
+    tabs.push(tab);
+
+    const pin = make('span', 'mp-pin');
+    pin.setAttribute('aria-hidden', 'true');
+    ['--x', '--y'].forEach((v) => pin.style.setProperty(v, panel.style.getPropertyValue(v)));
+    const drop = make('span', 'mp-drop');
+    drop.append(make('b', '', n));
+    pin.append(make('span', 'mp-ring'), drop, make('span', 'mp-label', town));
+    map.append(pin);
+    pins.push(pin);
+
     panel.setAttribute('role', 'tabpanel');
-    panel.setAttribute('aria-labelledby', tabs[i].id);
+    panel.setAttribute('aria-labelledby', tab.id);
   });
 
   let current = 0;

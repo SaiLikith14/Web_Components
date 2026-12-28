@@ -1,32 +1,14 @@
 # Torch
 
-Build a call to action for Deepwell Caves, a fictional show cave that offers a tour by torchlight. The section does what the tour does: it is dark, and the visitor finds the cave with a circle of light that follows the pointer.
+Build a call to action for Deepwell Caves, a fictional show cave that offers a tour by torchlight. The section does what the tour does: the cave lies in dim light, and the visitor brings out its colour with a circle of light that follows the pointer.
 
 ## Composition
 
-One photograph covers the section. A dimmed copy lies at the back, and a bright copy shows through a soft round window on top. The headline is large at the bottom left with one sentence under it. The button and the light switch share the row below. The text always sits above the light, on the darkest part. On phones the same layout is used and the light starts in the upper half.
+One photograph covers the section. A dimmed copy at about a third of its strength lies at the back, so the picture is clear before anyone moves, and a bright copy shows through a soft round window on top. The headline is large at the bottom left with one sentence under it. The button and the light switch share the row below. The text always sits above the light, on the darkest part. On phones the same layout is used and the light starts in the upper half.
 
 ## Art direction
 
 Near-black with a warm brown in it, and pale limestone text. The photograph brings the gold. Faculty Glyphic for the headline, because its flared strokes look cut in stone, and Schibsted Grotesk for the rest. The edge of the light is soft. The button is the colour of the lit rock. No bats, no lantern picture, no added glow or dust.
-
-## Exact values
-
-Match these values. They were measured from the finished component.
-
-**Colours**
-
-- `#110905` bg (page background, fills, text)
-- `#f4ead9` ink (text)
-- `#f0be6d` gold (fills, hover)
-- `#fad99d` lift (hover)
-- `#f4ead9` focus (focus ring)
-
-**Type and sizes**
-
-- Largest words ("Bring your own light.") at 1440px wide: Faculty Glyphic, 116.8px, weight 400, line height 1.04, letter spacing -0.035em. At 390px wide: 58.5px.
-- Body text: Schibsted Grotesk, 20px, weight 400, line height 1.4, letter spacing 0, in `#f4ead9`.
-- Main button "Join the torch tour": 60px tall, corners 6px, side padding 28px, 19px at weight 600, `#110905` on `#f0be6d`. Full width on phones.
 
 ## Interaction
 
@@ -38,7 +20,7 @@ The light switch gives everyone the full photograph without a pointer. It is a t
 
 ## Content
 
-Headline: "Bring your own light." Line: "We hand you a torch and switch off the lights. It takes an hour." Button: "Join the torch tour". One real photograph of golden stalactites, credited. The caves are a sample.
+Headline: "Bring your own light." Line: "We hand you a torch and switch off the lights. It takes an hour." Button: "Join the torch tour". One real photograph of golden stalactites, credited. The caves are a sample. To make it yours, type over the words and swap the one `<img>`; the script copies it into the light. It suits anything worth revealing: a night menu, a room before it opens, a car under a cover, a museum piece, a spa by candlelight. If your photo is very dark, raise `--tl-dim`.
 
 ## Dependencies
 
@@ -50,6 +32,7 @@ Use the project's own component structure, fonts, spacing and colour tokens wher
 
 ## Acceptance checks
 
+- The subject of the photograph is recognisable before the light touches it.
 - The light follows the pointer to every edge of the section.
 - Text stays readable with the light behind it and with all lights on.
 - The switch works by keyboard and says what it will do.

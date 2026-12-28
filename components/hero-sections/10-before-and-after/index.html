@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Before and After hero for Plainly</title>
-<meta name="description" content="A wordy email on green and its short version on white share the screen, split by a divide you drag.">
+<meta name="description" content="A wordy email on green, its short version on white. Drag the divide and the message gets shorter and larger.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700&amp;display=swap" rel="stylesheet">
 <style>
-/* Hallmark · hero · custom · component scope · signature: the type on each side grows as its side opens, so the short version is always the easier read */
+/* Hallmark · hero · custom · component scope · signature: the more room the short version gets, the fewer words it needs, so they grow until they fill the screen */
 /* Hallmark · pre-emit critique: P5 H5 E5 S5 R4 V5 · weakest: R, a side-by-side divide has no room on a phone; there the two versions stack and the handle leaves */
-/* Hallmark · waive 26b · Another example · there is always a next example and the divide can always move, so nothing here is ever switched off */
+/* Hallmark · waive 26b · Shortest · one of the three lengths is always chosen and the divide can always move, so nothing here is ever switched off */
 :root {
   --ba-bg: oklch(99.5% 0.004 125);
   --ba-ink: oklch(22% 0.04 140);
@@ -44,14 +44,16 @@ body { background: var(--ba-bg); color: var(--ba-ink); font-family: var(--ba-fon
 .ba-long { margin-left: var(--ba-side); padding-right: 64px; }
 .ba-short { margin-right: var(--ba-side); padding-left: 64px; }
 .ba-count { color: var(--ba-soft); font-size: 1rem; font-weight: 500; }
-.ba-text { margin-top: 8px; font-size: clamp(1rem, 3.5cqi, 1.75rem); line-height: 1.38; letter-spacing: -0.01em; }
-.ba-short .ba-text { font-size: clamp(1.25rem, 7.4cqi, 3.5rem); font-weight: 500; line-height: 1.14; letter-spacing: -0.035em; }
+.ba-text { margin-top: 8px; font-size: clamp(1rem, 4.4cqi, 2rem); line-height: 1.38; letter-spacing: -0.015em; overflow-wrap: break-word; }
+.ba-short .ba-text { font-size: clamp(1.5rem, 8.6cqi, 4rem); font-weight: 500; line-height: 1.12; letter-spacing: -0.04em; }
+.ba-short .ba-text[data-cut="Light trim"] { font-size: clamp(1.25rem, 6.4cqi, 2.75rem); line-height: 1.24; letter-spacing: -0.025em; }
+.ba-short .ba-text[data-cut="Shortest"] { font-size: clamp(2.25rem, 13cqi, 8rem); font-weight: 700; line-height: 0.98; letter-spacing: -0.055em; }
 
 .ba-grip { position: absolute; left: var(--at); top: clamp(24px, 5svh, 56px); display: grid; place-items: center; width: 72px; height: 72px; margin-left: -36px; border-radius: 50%; background: var(--ba-ink); color: var(--ba-bg); cursor: ew-resize; touch-action: none; }
 .ba-grip svg { width: 32px; height: 32px; }
 .ba-grip:hover { background: var(--ba-soft); }
 .ba[data-drag] { cursor: ew-resize; user-select: none; }
-.ba:not([data-js]) :is(.ba-grip, .ba-more) { display: none; }
+.ba:not([data-js]) :is(.ba-grip, .ba-cuts) { display: none; }
 
 .ba-foot { display: flex; align-items: center; justify-content: space-between; gap: 24px 48px; padding: 24px var(--ba-side) 32px; }
 .ba-act { display: flex; align-items: center; gap: 24px; }
@@ -59,8 +61,13 @@ body { background: var(--ba-bg); color: var(--ba-ink); font-family: var(--ba-fon
 .ba-go:hover { background: var(--ba-soft); }
 .ba-go:active { transform: scale(0.98); }
 .ba-lede { max-width: 15em; font-size: 1.125rem; line-height: 1.3; }
-.ba-more { min-height: 48px; padding: 0; border: 0; background: transparent; color: inherit; font: 500 1.0625rem/1 var(--ba-font); text-decoration: underline; text-underline-offset: 5px; white-space: nowrap; cursor: pointer; }
-.ba-more:hover { text-decoration-thickness: 2px; }
+.ba-cuts { display: flex; gap: 20px; }
+.ba-cut { position: relative; }
+.ba-cut input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.ba-cut span { display: grid; align-items: center; min-height: 48px; font-size: 1.0625rem; font-weight: 500; white-space: nowrap; }
+.ba-cut input:hover + span { box-shadow: inset 0 -1px 0 var(--ba-ink); }
+.ba-cut input:checked + span { box-shadow: inset 0 -3px 0 var(--ba-ink); }
+.ba-cut input:focus-visible + span { outline: 3px solid var(--ba-focus); outline-offset: 3px; }
 
 @media (max-width: 859px) {
   .ba { display: flex; flex-direction: column; background: var(--ba-green); --ba-side: 20px; }
@@ -73,7 +80,8 @@ body { background: var(--ba-bg); color: var(--ba-ink); font-family: var(--ba-fon
   .ba-long { margin: 0 20px; padding: 0 0 32px; }
   .ba-short { margin: 0; padding: 28px 20px 8px; background: var(--ba-bg); align-self: stretch; }
   .ba-grip { display: none; }
-  .ba-more { order: 2; min-height: 56px; padding: 0 20px 12px; background: var(--ba-bg); text-align: left; }
+  .ba-short { flex: 1; min-height: 208px; }
+  .ba-cuts { order: 2; padding: 0 20px 16px; background: var(--ba-bg); }
 }
 @media (prefers-reduced-motion: reduce) {
   .ba-go:active { transform: none; }
@@ -90,12 +98,15 @@ body { background: var(--ba-bg); color: var(--ba-ink); font-family: var(--ba-fon
     <h1 class="ba-title" id="ba-title">Say it in fewer words.</h1>
     <div class="ba-pair" data-pair>
       <div class="ba-half ba-long">
-        <p class="ba-count" data-count>Draft, 50 words</p>
-        <p class="ba-text" data-long>Hi Priya, I just wanted to reach out and let you know that, unfortunately, due to circumstances at the warehouse that were outside of our control, your order of 40 chairs will not be arriving on Tuesday as was previously planned, and is instead now expected to be with you on Friday.</p>
+        <p class="ba-count"><span>Draft</span><span data-count></span></p>
+        <p class="ba-text" data-long>Hi Priya, I just wanted to reach out and let you know that, unfortunately, due to circumstances at the warehouse that were outside of our control, your order of 40 chairs will not be arriving on Tuesday as was previously planned, and is instead now expected to be with you on Friday. Please accept our sincere apologies for any inconvenience this may cause.</p>
       </div>
       <div class="ba-half ba-short">
-        <p class="ba-count" data-count>Plainly, 14 words</p>
-        <p class="ba-text" data-short>Hi Priya, your 40 chairs will arrive on Friday, not Tuesday. The warehouse is late.</p>
+        <p class="ba-count" role="status"><span>Plainly</span><span data-count></span></p>
+        <!-- Three lengths of the same message. The name of each is its button. -->
+        <p class="ba-text" data-cut="Light trim" hidden>Hi Priya, I am sorry, but there has been a problem at the warehouse. Your order of 40 chairs will not arrive on Tuesday as planned. We now expect it on Friday.</p>
+        <p class="ba-text" data-cut="Short">Hi Priya, your 40 chairs will arrive on Friday, not Tuesday. The warehouse is late.</p>
+        <p class="ba-text" data-cut="Shortest" hidden>Your 40 chairs come Friday, not Tuesday.</p>
       </div>
       <div class="ba-grip" role="slider" tabindex="0" aria-label="Divide between draft and short version" aria-valuemin="28" aria-valuemax="72" aria-valuenow="54" data-grip><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg></div>
     </div>
@@ -104,7 +115,7 @@ body { background: var(--ba-bg); color: var(--ba-ink); font-family: var(--ba-fon
         <a class="ba-go" href="#" data-primary>Shorten an email</a>
         <p class="ba-lede">Paste a long email and get back the one you meant.</p>
       </div>
-      <button class="ba-more" type="button" data-more>Another example</button>
+      <div class="ba-cuts" role="radiogroup" aria-label="How short?" data-cuts></div>
     </div>
   </section>
 </main>
@@ -114,33 +125,44 @@ body { background: var(--ba-bg); color: var(--ba-ink); font-family: var(--ba-fon
   const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
   root.dataset.js = '';
 
-  // Sample pairs. The short version keeps every fact of the draft.
-  const PAIRS = [
-    [$('[data-long]').textContent, $('[data-short]').textContent],
-    ['Hello all, following on from our earlier conversation, I am writing to inform you that a decision has been taken to move the planning meeting, which had originally been scheduled for 10 on Monday, to the later time of 2 on the same day, and that it will now be taking place in the Oak room.', 'Monday’s planning meeting is now at 2, not 10, in the Oak room.'],
-    ['Dear Sam, thank you so much for getting in touch with us about this. With regard to your question about pricing, I can confirm that the current cost is $18 for each person every month, and that should you decide to pay for the full year in advance you would then receive two months at no cost.', 'Hi Sam, it costs $18 per person a month. Pay yearly and two months are free.'],
-  ];
-  const grip = $('[data-grip]'), pair = $('[data-pair]');
-  const counts = $$('[data-count]');
+  const grip = $('[data-grip]'), pair = $('[data-pair]'), counts = $$('[data-count]');
+  const cuts = $$('[data-cut]'), still = matchMedia('(prefers-reduced-motion: reduce)');
   const words = (s) => s.trim().split(/\s+/).length;
-  let at = 54, example = 0, drag = null;
+  const HOME = [68, 54, 34]; // where the divide stands for each length
+  let at = 54, drag = null, frame = 0;
 
+  const picks = cuts.map((cut, i) => {
+    const tag = document.createElement('label'), input = Object.assign(document.createElement('input'), { type: 'radio', name: 'ba-cut' });
+    tag.className = 'ba-cut';
+    input.addEventListener('change', () => slide(HOME[i]));
+    tag.append(input, Object.assign(document.createElement('span'), { textContent: cut.dataset.cut }));
+    $('[data-cuts]').append(tag);
+    return input;
+  });
   function move(to) {
     at = Math.min(72, Math.max(28, to));
+    const now = at > 62 ? 0 : at < 45 ? 2 : 1, n = words(cuts[now].textContent);
     root.style.setProperty('--at', `${at}%`);
+    if (cuts[now].hidden || !counts[1].textContent) {
+      cuts.forEach((c, i) => { c.hidden = i !== now; });
+      counts[1].textContent = `, ${n} words`;
+    }
+    picks[now].checked = true;
     grip.setAttribute('aria-valuenow', Math.round(at));
-    grip.setAttribute('aria-valuetext', `Draft ${Math.round(at)}%`);
+    grip.setAttribute('aria-valuetext', `${cuts[now].dataset.cut}, ${n} words`);
   }
-  function show() {
-    const [long, short] = PAIRS[example];
-    $('[data-long]').textContent = long;
-    $('[data-short]').textContent = short;
-    counts[0].textContent = `Draft, ${words(long)} words`;
-    counts[1].textContent = `Plainly, ${words(short)} words`;
+  // A press on a length takes the divide to its place
+  function slide(to) {
+    cancelAnimationFrame(frame);
+    if (still.matches || getComputedStyle(grip).display === 'none') { move(to); return; }
+    const from = at, start = performance.now();
+    const step = (now) => { const t = Math.min(1, (now - start) / 260); move(from + (to - from) * (1 - (1 - t) ** 3)); if (t < 1) frame = requestAnimationFrame(step); };
+    frame = requestAnimationFrame(step);
   }
 
   grip.addEventListener('pointerdown', (e) => {
     if (e.button) return;
+    cancelAnimationFrame(frame);
     const box = pair.getBoundingClientRect();
     drag = { id: e.pointerId, box, off: e.clientX - (box.left + box.width * at / 100) };
     grip.setPointerCapture(e.pointerId);
@@ -158,8 +180,7 @@ body { background: var(--ba-bg); color: var(--ba-ink); font-family: var(--ba-fon
     e.preventDefault();
     move(to);
   });
-  $('[data-more]').addEventListener('click', () => { example = (example + 1) % PAIRS.length; show(); });
-  show();
+  counts[0].textContent = `, ${words($('[data-long]').textContent)} words`;
   move(at);
 })();
 </script>

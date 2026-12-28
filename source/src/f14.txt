@@ -1,18 +1,18 @@
 === meta
 { dir: 'feature-sections/14-follow-the-order', p: 'fo', title: 'Follow the Order', brand: 'Proof', style: 'One order, four stages, two views', diff: 'easy', genre: 'playful',
-  summary: 'Move one bread order from paid to collected and see what the baker and the customer each get.',
-  interaction: 'Press the button to move the order on, or press any stage to jump to it.',
+  summary: 'Move one bread order from paid to collected and see what the bakery does and what the customer hears.',
+  interaction: 'Press the button on the slip to move the order on, or press any stage to jump to it.',
   fonts: ['Sen:wght@400;600;800'],
   sig: 'one paper slip that travels under four giant words',
   crit: 'P5 H5 E4 S5 R5 V4 · weakest: E, a four-step flow is common; showing both sides of the counter at once is what makes it Proof',
   doc: {
-    what: 'Build a feature section for Proof, a fictional ordering app for small bakeries. Instead of listing features, it follows one order through four stages and shows, at each one, what the baker sees and what the customer is sent. Visitors understand the whole product in four presses.',
-    comp: 'Three bands. The top one holds the headline on the left and the button on the right. The middle one has the four stages as very large words in four equal columns, with the order slip under the current one. The bottom one is two halves in different colours: the baker on the left, the customer on the right. On phones the stages are a list of four lines, and the two halves stack.',
-    art: 'Butter yellow field, deep ink blue type and slip, and a tomato red half for the customer. Sen at 800 for the headline and stages, 600 for the messages, which are set large. Stages still to come are quieter. No icons, ticks, progress line or phone frame.',
-    inter: 'The button is named after what comes next: "Put it in the oven", "Pack it", "Hand it over", "Start again". Each press moves the slip one column in 500ms and changes both messages. Pressing a stage jumps straight there.',
-    acc: 'Stages are buttons in an ordered list, and the current one has aria-current="step". The two messages are a polite live region, read after the stage. Reduced motion places the slip at once. With scripting off, the first stage is shown with its two messages.',
-    content: 'Headline: "Follow one loaf." Stages: "Paid", "Baking", "Packed", "Gone". The order: "2 sourdough, 1 rye", for Saturday at 9:30, for a fictional customer. Each stage has a line for the baker and a line for the customer.',
-    accept: ['The slip is exactly under the current stage at every width.', 'The button always names the next real action.', 'Both messages change together.', 'After the last stage the order can start again.', 'The stage words never wrap or touch.'] } }
+    what: 'Build a feature section for Proof, a fictional bakery that takes orders ahead. It explains how ordering works by following one order through four stages, and shows, at each one, what happens in the bakery and what the customer hears. Visitors understand the whole service in four presses and can order at any moment.',
+    comp: 'Three bands. The top one holds the headline on the left and the main button on the right. The middle one has the four stages as very large words in four equal columns, with the order slip under the current one. The slip carries the order and the button for the next step. The bottom one is two halves in different colours: the bakery on the left, the customer on the right. On phones the stages stand two by two, the slip fills the width, the halves stack, and the main button comes right after the headline.',
+    art: 'Butter yellow field, deep ink blue type and slip, and a tomato red half for the customer. Sen at 800 for the headline and stages, 600 for the messages, which are set large. Stages that are not current are quieter. The main button is a solid blue pill; the button on the slip is only an outline. No icons, ticks, progress line or phone frame.',
+    inter: 'The button on the slip is named after what comes next: "Put it in the oven", "Pack it", "Hand it over", "Start again". Each press moves the slip one column in 500ms and changes both messages. Pressing a stage jumps straight there.',
+    acc: 'Stages are buttons in an ordered list, and the current one has aria-current="step". The two messages are a polite live region, read after the stage. Focus stays on the slip button while it travels. Reduced motion places the slip at once. With scripting off, all four stages are shown with both of their messages.',
+    content: 'Headline: "Follow one order." Stages: "Paid", "Baking", "Packed", "Gone". The order: "2 sourdough, 1 rye", for Saturday at 9:30, for a fictional customer. Button: "Order for Saturday". To make it yours, type over the headline, the slip and the stages in the HTML. Each stage is one li with its word, the message from your side, the message to the customer, and the name of the next step in data-next. Three to five stages work. It suits a repair shop, a courier, a laundry, a print shop, a clinic or a course. There is no photo to replace.',
+    accept: ['The slip is exactly under the current stage at every width.', 'The slip button always names the next real step.', 'Both messages change together.', 'After the last stage the order can start again.', 'The stage words never wrap or touch.', 'The main button looks stronger than the button on the slip.'] } }
 === css
 :root {
   --fo-bg: oklch(90% 0.125 95);
@@ -27,35 +27,40 @@
 
 .fo { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; --pad: max(40px, calc((100vi - 1640px) / 2)); }
 .fo-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 16px 40px; padding: 36px var(--pad) 0; }
-.fo-title { font-size: clamp(2.25rem, 1rem + 2.6vw, 3.75rem); font-weight: 800; line-height: 1; letter-spacing: -0.05em; }
-.fo-next { min-width: 232px; min-height: 60px; padding: 0 28px; border: 0; border-radius: 30px; background: var(--fo-ink); color: var(--fo-bg); font: 600 1.1875rem/1 var(--fo-font); white-space: nowrap; cursor: pointer; }
-.fo-next:hover { background: var(--fo-over); }
+.fo-title { flex: 1 1 520px; min-width: 0; font-size: clamp(2.25rem, 1rem + 3vw, 4.25rem); font-weight: 800; line-height: 1; letter-spacing: -0.05em; overflow-wrap: break-word; }
+.fo-go { display: inline-flex; align-items: center; justify-content: center; min-height: 64px; padding: 0 36px; border-radius: 32px; background: var(--fo-ink); color: var(--fo-bg); font-size: 1.25rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.fo-go:hover { background: var(--fo-over); }
+.fo-go:active { translate: 0 1px; }
 
 .fo-road { display: grid; align-content: center; gap: 24px; padding: 24px var(--pad) 32px; }
-.fo-stages { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); list-style: none; }
-.fo-stage { min-height: 1.2em; padding: 0; border: 0; background: transparent; color: var(--fo-dim); font: 800 clamp(3rem, 0.2rem + 5.7vw, 7rem)/1.1 var(--fo-font); letter-spacing: -0.07em; white-space: nowrap; cursor: pointer; }
+.fo-stages { display: grid; grid-template-columns: repeat(var(--steps, 4), minmax(0, 1fr)); list-style: none; }
+.fo-stage { min-height: 1.2em; padding: 0; border: 0; background: transparent; color: var(--fo-dim); font: 800 calc(clamp(3rem, 0.2rem + 5.7vw, 7rem) * var(--fit, 1))/1.1 var(--fo-font); letter-spacing: -0.07em; white-space: nowrap; cursor: pointer; }
 .fo-stage:hover { text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 8px; }
 .fo-stage[aria-current] { color: var(--fo-ink); }
-.fo-lane { transform: translateX(calc(var(--at, 0) * 25%)); transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
-.fo-slip { width: calc(25% - 24px); padding: 20px; background: var(--fo-ink); color: var(--fo-bg); }
+.fo-stages p { max-width: 22em; padding: 12px 24px 0 0; }
+.fo[data-js] .fo-stages p { display: none; }
+.fo-lane { transform: translateX(calc(var(--at, 0) * 100% / var(--steps, 4))); transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+.fo-slip { width: calc(100% / var(--steps, 4) - 24px); padding: 20px; background: var(--fo-ink); color: var(--fo-bg); --fo-focus: var(--fo-bg); }
 .fo-slip b { display: block; font-size: clamp(1.25rem, 0.9rem + 0.8vw, 1.625rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.03em; }
 .fo-slip span { display: block; margin-top: 4px; }
+.fo-next { width: 100%; min-height: 48px; margin-top: 16px; padding: 0 12px; border: 2px solid var(--fo-bg); border-radius: 24px; background: transparent; color: var(--fo-bg); font: 600 1.0625rem/1 var(--fo-font); letter-spacing: -0.02em; white-space: nowrap; cursor: pointer; }
+.fo-next:hover { background: var(--fo-bg); color: var(--fo-ink); }
 
 .fo-both { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.fo-side { min-height: 236px; padding: 28px 40px 32px var(--pad); background: var(--fo-ink); color: var(--fo-bg); }
+.fo-side { min-height: 220px; padding: 28px 40px 32px var(--pad); background: var(--fo-ink); color: var(--fo-bg); }
 .fo-side + .fo-side { padding: 28px var(--pad) 32px 40px; background: var(--fo-red); color: var(--fo-dark); }
 .fo-side h3 { font-size: 1.0625rem; font-weight: 600; }
 .fo-side p { max-width: 24em; margin-top: 16px; font-size: clamp(1.375rem, 0.9rem + 1.3vw, 2.125rem); font-weight: 600; line-height: 1.2; letter-spacing: -0.03em; }
-.fo:not([data-js]) .fo-next { display: none; }
+.fo:not([data-js]) :is(.fo-next, .fo-both) { display: none; }
 
 @media (max-width: 799px) {
   .fo { --pad: 20px; }
   .fo-top { padding-top: 32px; }
-  .fo-title { width: 100%; font-size: clamp(2.5rem, 11.5vw, 4.5rem); }
-  .fo-next { order: 3; width: 100%; }
-  .fo-road { gap: 16px; padding-block: 16px 24px; }
+  .fo-title { flex-basis: 100%; font-size: clamp(2.5rem, 12.5vw, 4.75rem); }
+  .fo-go { width: 100%; min-height: 60px; }
+  .fo-road { gap: 16px; padding-block: 24px; }
   .fo-stages { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .fo-stage { min-height: 56px; font-size: clamp(2.25rem, 11vw, 4.5rem); }
+  .fo-stage { min-height: 56px; font-size: calc(clamp(2.25rem, 11vw, 4.5rem) * var(--fit, 1)); }
   .fo-lane { transform: none; }
   .fo-slip { width: 100%; }
   .fo-side, .fo-side + .fo-side { min-height: 168px; padding: 20px; }
@@ -65,40 +70,47 @@
 === html
 <section class="fo" aria-labelledby="fo-title">
   <div class="fo-top">
-    <h2 class="fo-title" id="fo-title">Follow one loaf.</h2>
-    <button class="fo-next" type="button" data-next>Put it in the oven</button>
+    <h2 class="fo-title" id="fo-title">Follow one order.</h2>
+    <a class="fo-go" href="#" data-primary>Order for Saturday</a>
   </div>
   <div class="fo-road">
+    <!-- One li for each stage: its word, what happens on your side, what the customer hears. data-next: the button that leads to the next stage. -->
     <ol class="fo-stages">
-      <li><button class="fo-stage" type="button" aria-current="step">Paid</button></li>
-      <li><button class="fo-stage" type="button">Baking</button></li>
-      <li><button class="fo-stage" type="button">Packed</button></li>
-      <li><button class="fo-stage" type="button">Gone</button></li>
+      <li data-next="Put it in the oven"><button class="fo-stage" type="button" aria-current="step">Paid</button><p>Added to Saturday’s dough, and the flour is weighed out for it.</p><p>Thank you, Ines. Your bread is ordered. You can still change it until Friday at noon.</p></li>
+      <li data-next="Pack it"><button class="fo-stage" type="button">Baking</button><p>Oven two, second tray. The rye comes out ten minutes after the sourdough.</p><p>Your bread is in the oven. Nothing to do yet, but it already smells good here.</p></li>
+      <li data-next="Hand it over"><button class="fo-stage" type="button">Packed</button><p>Shelf B, brown bag, two loaves and a rye. The name is printed on the label.</p><p>Packed and still warm. Come any time before noon and say your name.</p></li>
+      <li data-next="Start again"><button class="fo-stage" type="button">Gone</button><p>Done. The order is in today’s takings and off the list.</p><p>Enjoy it, Ines. Want the same next Saturday? Reply yes and it is done.</p></li>
     </ol>
-    <div class="fo-lane" data-lane><p class="fo-slip"><b>2 sourdough, 1 rye</b><span>Ines Moura, Saturday 9:30</span><span>Sample order</span></p></div>
+    <div class="fo-lane" data-lane><div class="fo-slip"><p><b>2 sourdough, 1 rye</b><span>Ines Moura, Saturday 9:30</span><span>Sample order</span></p><button class="fo-next" type="button" data-next-button></button></div></div>
   </div>
   <div class="fo-both" aria-live="polite">
-    <div class="fo-side"><h3>On the bakery screen</h3><p data-baker>Added to Saturday’s dough. You now need 14 kilos of flour, not 13.</p></div>
-    <div class="fo-side"><h3>On the customer’s phone</h3><p data-guest>Thank you, Ines. Your bread is ordered. You can still change it until Friday at noon.</p></div>
+    <div class="fo-side"><h3>In the bakery</h3><p data-ours></p></div>
+    <div class="fo-side"><h3>On the customer’s phone</h3><p data-theirs></p></div>
   </div>
 </section>
 === js
-// One row for each stage: what the baker sees, what the customer gets, and the name of the next step.
-const STAGES = [
-  ['Added to Saturday’s dough. You now need 14 kilos of flour, not 13.', 'Thank you, Ines. Your bread is ordered. You can still change it until Friday at noon.', 'Put it in the oven'],
-  ['Oven two, second tray. The rye comes out ten minutes after the sourdough.', 'Your bread is in the oven. Nothing to do yet, but it already smells good here.', 'Pack it'],
-  ['Shelf B, brown bag, two loaves and a rye. The name is printed on the label.', 'Packed and still warm. Come any time before noon and say your name.', 'Hand it over'],
-  ['Done. The order is in today’s takings and off your list.', 'Enjoy it, Ines. Want the same next Saturday? Reply yes and it is done.', 'Start again'],
-];
-const stages = $$('.fo-stage');
+const stages = $$('.fo-stages li'), list = $('.fo-stages'), next = $('[data-next-button]');
 let at = 0;
+root.style.setProperty('--steps', stages.length);
+
 function go(i) {
-  at = i % STAGES.length;
-  stages.forEach((s, n) => (n === at ? s.setAttribute('aria-current', 'step') : s.removeAttribute('aria-current')));
+  at = i % stages.length;
+  const [ours, theirs] = stages[at].querySelectorAll('p');
+  stages.forEach((s, n) => { const word = s.firstElementChild; if (n === at) word.setAttribute('aria-current', 'step'); else word.removeAttribute('aria-current'); });
   $('[data-lane]').style.setProperty('--at', at);
-  $('[data-baker]').textContent = STAGES[at][0];
-  $('[data-guest]').textContent = STAGES[at][1];
-  $('[data-next]').textContent = STAGES[at][2];
+  $('[data-ours]').textContent = ours.textContent;
+  $('[data-theirs]').textContent = theirs.textContent;
+  next.textContent = stages[at].dataset.next;
 }
-$('[data-next]').addEventListener('click', () => go(at + 1));
-stages.forEach((s, i) => s.addEventListener('click', () => go(i)));
+// Longer words make all the stages smaller together, so none of them touch.
+function fit() {
+  list.style.setProperty('--fit', 1);
+  const room = stages[0].clientWidth - 16, need = Math.max(...stages.map((s) => s.firstElementChild.scrollWidth));
+  if (need > room) list.style.setProperty('--fit', (room / need).toFixed(3));
+}
+next.addEventListener('click', () => go(at + 1));
+stages.forEach((s, i) => s.firstElementChild.addEventListener('click', () => go(i)));
+go(0);
+fit();
+document.fonts.ready.then(fit);
+addEventListener('resize', fit);

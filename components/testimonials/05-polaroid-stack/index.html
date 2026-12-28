@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;600;800&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Karla:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 /* Hallmark · testimonials · custom · component scope · signature: a pile of instant photos on a slate desk, each a real place with a marker-pen caption, that you flick off the top with a finger */
 /* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V5 · weakest: E, a drag-only idea hides the rest of the pile; the side panel names the top card and adds previous, next and numbered buttons with arrow keys */
@@ -21,7 +21,7 @@
   --ps-line: oklch(46% 0.02 250);
   --ps-shadow: oklch(12% 0.02 250 / 0.55);
   --ps-sun: oklch(87% 0.15 88);
-  --ps-font-hand: "Permanent Marker", "Segoe Print", "Bradley Hand", cursive;
+  --ps-font-hand: "Caveat Brush", "Segoe Print", "Bradley Hand", cursive;
   --ps-font-ui: "Karla", "Segoe UI", system-ui, sans-serif;
 }
 
@@ -37,7 +37,7 @@ body {
 }
 
 .ps {
-  padding: 80px 24px 96px;
+  padding: 40px 24px 48px;
   background: var(--ps-desk);
   color: var(--ps-text);
   font-family: var(--ps-font-ui);
@@ -56,20 +56,37 @@ body {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
   align-items: end;
-  gap: 16px 48px;
-  margin-bottom: 48px;
-  container-type: inline-size;
+  gap: 20px 48px;
+  margin-bottom: 20px;
 }
+.ps-words { container-type: inline-size; }
+.ps-go {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 56px;
+  padding: 0 28px;
+  border-radius: 999px;
+  background: var(--ps-sun);
+  color: var(--ps-ink);
+  font-weight: 800;
+  font-size: 1.125rem;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 140ms ease;
+}
+.ps-go:hover { background: var(--ps-text); }
+.ps-go:active { transform: scale(0.97); }
 .ps-title {
-  max-width: 14ch;
-  font-size: clamp(2rem, 1.4rem + 2vw, 3.25rem);
+  max-width: 20ch;
+  font-size: min(clamp(2.25rem, 1.4rem + 2.8vw, 3.75rem), 14cqi);
   font-weight: 800;
   line-height: 1.04;
   letter-spacing: -0.02em;
   overflow-wrap: break-word;
   min-width: 0;
 }
-.ps-sample { max-width: 38ch; color: var(--ps-muted); font-size: 0.9375rem; }
+.ps-sample { margin-top: 24px; color: var(--ps-muted); font-size: 0.9375rem; }
 
 /* Stage */
 .ps-carousel {
@@ -90,24 +107,26 @@ body {
 /* One instant photo */
 .ps-card {
   --ps-tilt: 0deg;
-  width: min(320px, 100%);
-  padding: 12px 12px 0;
+  width: min(460px, 100%);
+  padding: 14px 14px 0;
   background: var(--ps-frame);
   color: var(--ps-ink);
   border-radius: 3px;
   box-shadow: 0 1px 2px var(--ps-shadow), 0 16px 28px -12px var(--ps-shadow);
   transform: rotate(var(--ps-tilt));
 }
-.ps-photo { aspect-ratio: 1; background: var(--ps-line); }
+.ps-photo { aspect-ratio: 7 / 5; background: var(--ps-line); }
 .ps-photo img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
-.ps-caption { padding: 16px 4px 12px; }
+.ps-caption { padding: 16px 6px 12px; }
 .ps-caption p {
   font-family: var(--ps-font-hand);
-  font-size: 1.0625rem;
-  line-height: 1.38;
+  font-size: 1.8125rem;
+  line-height: 1.12;
   text-wrap: pretty;
+  overflow-wrap: break-word;
 }
-.ps-who { display: block; padding: 0 4px 16px; color: var(--ps-ink); font-size: 0.875rem; }
+.ps-trip { display: block; }
+.ps-who { display: block; padding: 0 6px 16px; color: var(--ps-ink); font-size: 0.875rem; }
 .ps-who b { font-weight: 800; }
 
 /* Side panel, only with scripting */
@@ -115,7 +134,7 @@ body {
 .ps:not([data-js]) .ps-panel { display: none; }
 .ps-count { color: var(--ps-muted); font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
 .ps-person { display: grid; gap: 4px; padding-bottom: 24px; border-bottom: 1px solid var(--ps-line); }
-.ps-pname { font-family: var(--ps-font-hand); font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.5rem); line-height: 1.1; overflow-wrap: break-word; }
+.ps-pname { font-family: var(--ps-font-hand); font-size: clamp(2.25rem, 1.6rem + 1.8vw, 3.25rem); line-height: 1; overflow-wrap: break-word; }
 .ps-prole { font-size: 1.0625rem; font-weight: 600; }
 .ps-ptrip { color: var(--ps-muted); font-size: 0.9375rem; }
 .ps-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
@@ -150,8 +169,8 @@ body {
   cursor: pointer;
 }
 .ps-btn svg { width: 18px; height: 18px; }
-.ps-btn:hover { background: var(--ps-sun); border-color: var(--ps-sun); color: var(--ps-ink); }
-.ps-btn:active { transform: translateY(1px); }
+.ps-btn:hover { background: var(--ps-text); color: var(--ps-ink); }
+.ps-btn:active { transform: scale(0.97); }
 .ps-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 .ps-sample a { color: inherit; }
 
@@ -165,14 +184,14 @@ body {
   display: grid;
   justify-items: center;
   align-items: start;
-  padding: 16px 40px 48px 0;
+  padding: 16px 40px 40px 0;
   touch-action: pan-y;
 }
 .ps[data-js] .ps-card {
   --ps-depth: 0;
   --ps-fling: -1;
   grid-area: 1 / 1;
-  width: min(320px, 100% - 24px);
+  width: min(460px, 100% - 24px);
   user-select: none;
   -webkit-user-select: none;
   transform: translate(calc(var(--ps-depth) * 10px), calc(var(--ps-depth) * 7px)) rotate(var(--ps-tilt));
@@ -192,19 +211,20 @@ body {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
 }
-.ps[data-js] .ps-caption { padding-bottom: 28px; }
+.ps[data-js] .ps-caption { padding-bottom: 24px; }
 
 @media (max-width: 879px) {
   .ps-head, .ps-carousel { grid-template-columns: minmax(0, 1fr); }
-  .ps-head { margin-bottom: 32px; }
-  .ps-carousel { gap: 32px; }
+  .ps-head { margin-bottom: 28px; }
+  .ps-carousel { gap: 24px; }
   .ps[data-js] .ps-stack { padding: 8px 40px 40px 0; }
 }
 @media (max-width: 559px) {
-  .ps { padding: 56px 16px 64px; }
-  .ps-card { width: min(300px, 100%); }
-  .ps[data-js] .ps-card { width: min(300px, 100% - 16px); }
-  .ps-caption p { font-size: 1rem; }
+  .ps { padding: 40px 16px 48px; }
+  .ps[data-js] .ps-stack { padding: 8px 24px 32px 0; }
+  .ps[data-js] .ps-card { width: calc(100% - 8px); }
+  .ps-photo { aspect-ratio: 1; }
+  .ps-caption p { font-size: 1.625rem; }
   .ps-nav { justify-content: space-between; }
   .ps-nums { order: -1; flex-basis: 100%; justify-content: center; }
   .ps-btn { padding: 0 16px; }
@@ -213,7 +233,8 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .ps[data-js] .ps-card, .ps[data-js] .ps-card.is-flung { transition: opacity 240ms ease; }
   .ps[data-js] .ps-card.is-flung { transform: translate(calc(var(--ps-depth) * 10px), calc(var(--ps-depth) * 7px)) rotate(var(--ps-tilt)); }
-  .ps-btn:active { transform: none; }
+  .ps-go { transition: none; }
+  .ps-go:active, .ps-btn:active { transform: none; }
 }
 </style>
 </head>
@@ -222,62 +243,57 @@ body {
   <section class="ps" aria-labelledby="ps-title">
     <div class="ps-wrap">
       <header class="ps-head">
-        <h2 class="ps-title" id="ps-title">Snapshots from trips we helped plan</h2>
-        <p class="ps-sample">Sample quotes for a fictional brand. Photos on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a> by <a href="https://unsplash.com/@visualsbyroyalz?utm_source=component_library&amp;utm_medium=referral">Anastase Maragos</a>, <a href="https://unsplash.com/@ibooo?utm_source=component_library&amp;utm_medium=referral">Ibrahim Ahmed</a>, <a href="https://unsplash.com/@graberel?utm_source=component_library&amp;utm_medium=referral">Gabriel H.</a>, <a href="https://unsplash.com/@intricateexplorer?utm_source=component_library&amp;utm_medium=referral">Intricate Explorer</a> and <a href="https://unsplash.com/@miloslopusina?utm_source=component_library&amp;utm_medium=referral">Milos Lopusina</a>.</p>
+        <div class="ps-words"><h2 class="ps-title" id="ps-title">Snapshots from trips we helped plan</h2></div>
+        <a class="ps-go" href="#plan">Plan my trip</a>
       </header>
 
       <div class="ps-carousel" role="region" aria-roledescription="carousel" aria-label="Traveller snapshots">
+        <!-- One <figure> per customer: their photo, their words, their name. The numbers and the names beside the pile follow by themselves. -->
         <div class="ps-stack" data-ps-stack>
-          <figure class="ps-card" style="--ps-tilt: -3deg" role="group" aria-roledescription="slide" aria-label="1 of 5" data-ps-trip="Five days around the Saronic islands">
-            <div class="ps-photo"><img src="https://images.unsplash.com/photo-1782179284262-ee6d12e2163f?w=640&amp;q=80&amp;auto=format&amp;fit=crop" alt="White rowing boat on clear green harbour water below white and blue houses" style="object-position: 50% 28%" draggable="false"></div>
+          <figure class="ps-card" style="--ps-tilt: -3deg">
+            <div class="ps-photo"><img src="https://images.unsplash.com/photo-1782179284262-ee6d12e2163f?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="White rowing boat on clear green harbour water below white and blue houses" style="object-position: 50% 28%" draggable="false"></div>
             <blockquote class="ps-caption"><p>It put the ferry times beside our checkout. We caught the 9:40 to Hydra, coffee in hand.</p></blockquote>
-            <figcaption class="ps-who"><b class="ps-name">Lena Marsh</b>, <span class="ps-role">Nurse, Brightwater Clinic</span></figcaption>
+            <figcaption class="ps-who"><b class="ps-name">Lena Marsh</b>, <span class="ps-role">Nurse, Brightwater Clinic</span><span class="ps-trip">Five days around the Saronic islands</span></figcaption>
           </figure>
 
-          <figure class="ps-card" style="--ps-tilt: 2.5deg" role="group" aria-roledescription="slide" aria-label="2 of 5" data-ps-trip="A wet weekend in the hills">
-            <div class="ps-photo"><img src="https://images.unsplash.com/photo-1690271803762-00127096c7ba?w=640&amp;q=80&amp;auto=format&amp;fit=crop" alt="Wooden village houses on a green meadow below a misty forest hill" style="object-position: 50% 80%" draggable="false"></div>
+          <figure class="ps-card" style="--ps-tilt: 2.5deg">
+            <div class="ps-photo"><img src="https://images.unsplash.com/photo-1690271803762-00127096c7ba?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="Wooden village houses on a green meadow below a misty forest hill" style="object-position: 50% 80%" draggable="false"></div>
             <blockquote class="ps-caption"><p>Rain wiped out our hike. Before we dried off, it had found us a museum and a noodle bar.</p></blockquote>
-            <figcaption class="ps-who"><b class="ps-name">Kofi Mensah</b>, <span class="ps-role">Teacher, Hillside Primary</span></figcaption>
+            <figcaption class="ps-who"><b class="ps-name">Kofi Mensah</b>, <span class="ps-role">Teacher, Hillside Primary</span><span class="ps-trip">A wet weekend in the hills</span></figcaption>
           </figure>
 
-          <figure class="ps-card" style="--ps-tilt: -1.5deg" role="group" aria-roledescription="slide" aria-label="3 of 5" data-ps-trip="Six friends, one long train weekend">
-            <div class="ps-photo"><img src="https://images.unsplash.com/photo-1788352961142-44cc5a4c37f9?w=640&amp;q=80&amp;auto=format&amp;fit=crop" alt="White church bell tower above terracotta roofs under a pink dusk sky" style="object-position: 50% 100%" draggable="false"></div>
+          <figure class="ps-card" style="--ps-tilt: -1.5deg">
+            <div class="ps-photo"><img src="https://images.unsplash.com/photo-1788352961142-44cc5a4c37f9?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="White church bell tower above terracotta roofs under a pink dusk sky" style="object-position: 50% 100%" draggable="false"></div>
             <blockquote class="ps-caption"><p>Six friends, three budgets, one plan. Nobody argued about the train times.</p></blockquote>
-            <figcaption class="ps-who"><b class="ps-name">Rosa Delgado</b>, <span class="ps-role">Architect, Finch and Delgado</span></figcaption>
+            <figcaption class="ps-who"><b class="ps-name">Rosa Delgado</b>, <span class="ps-role">Architect, Finch and Delgado</span><span class="ps-trip">Six friends, one long train weekend</span></figcaption>
           </figure>
 
-          <figure class="ps-card" style="--ps-tilt: 3.5deg" role="group" aria-roledescription="slide" aria-label="4 of 5" data-ps-trip="A slow week by a mountain lake">
-            <div class="ps-photo"><img src="https://images.unsplash.com/photo-1602557089158-f91c696af5fd?w=640&amp;q=80&amp;auto=format&amp;fit=crop" alt="Mountains and autumn slopes mirrored in a completely still lake" style="object-position: 30% 50%" draggable="false"></div>
+          <figure class="ps-card" style="--ps-tilt: 3.5deg">
+            <div class="ps-photo"><img src="https://images.unsplash.com/photo-1602557089158-f91c696af5fd?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="Mountains and autumn slopes mirrored in a completely still lake" style="object-position: 30% 50%" draggable="false"></div>
             <blockquote class="ps-caption"><p>I ticked ‘slow mornings’ and it moved every booking past ten.</p></blockquote>
-            <figcaption class="ps-who"><b class="ps-name">Hamish Okoro</b>, <span class="ps-role">Sound engineer, Tidewater Studios</span></figcaption>
+            <figcaption class="ps-who"><b class="ps-name">Hamish Okoro</b>, <span class="ps-role">Sound engineer, Tidewater Studios</span><span class="ps-trip">A slow week by a mountain lake</span></figcaption>
           </figure>
 
-          <figure class="ps-card" style="--ps-tilt: -4deg" role="group" aria-roledescription="slide" aria-label="5 of 5" data-ps-trip="Four easy days in Porto">
-            <div class="ps-photo"><img src="https://images.unsplash.com/photo-1761163126549-5e7c32a2c01c?w=640&amp;q=80&amp;auto=format&amp;fit=crop" alt="Colourful riverside houses in Porto with two wooden boats on the river" style="object-position: 40% 50%" draggable="false"></div>
+          <figure class="ps-card" style="--ps-tilt: -4deg">
+            <div class="ps-photo"><img src="https://images.unsplash.com/photo-1761163126549-5e7c32a2c01c?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="Colourful riverside houses in Porto with two wooden boats on the river" style="object-position: 40% 50%" draggable="false"></div>
             <blockquote class="ps-caption"><p>Dad walks with a cane. It found us the flat way round to the river.</p></blockquote>
-            <figcaption class="ps-who"><b class="ps-name">Mei Tanaka</b>, <span class="ps-role">Product designer, Fernway Labs</span></figcaption>
+            <figcaption class="ps-who"><b class="ps-name">Mei Tanaka</b>, <span class="ps-role">Product designer, Fernway Labs</span><span class="ps-trip">Four easy days in Porto</span></figcaption>
           </figure>
         </div>
 
         <div class="ps-panel">
-          <p class="ps-count" aria-hidden="true">Photo <span data-ps-count>1</span> of 5</p>
+          <p class="ps-count" aria-hidden="true" data-ps-count></p>
           <div class="ps-person" aria-hidden="true">
-            <p class="ps-pname" data-ps-pname>Lena Marsh</p>
-            <p class="ps-prole" data-ps-prole>Nurse, Brightwater Clinic</p>
-            <p class="ps-ptrip" data-ps-ptrip>Five days around the Saronic islands</p>
+            <p class="ps-pname" data-ps-pname></p>
+            <p class="ps-prole" data-ps-prole></p>
+            <p class="ps-ptrip" data-ps-ptrip></p>
           </div>
           <div class="ps-nav">
             <button class="ps-btn" type="button" data-ps-prev>
               <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M16 10H4m5-5-5 5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               <span>Previous</span>
             </button>
-            <div class="ps-nums" role="group" aria-label="Choose a photo">
-              <button class="ps-num" type="button" aria-label="Photo 1">1</button>
-              <button class="ps-num" type="button" aria-label="Photo 2">2</button>
-              <button class="ps-num" type="button" aria-label="Photo 3">3</button>
-              <button class="ps-num" type="button" aria-label="Photo 4">4</button>
-              <button class="ps-num" type="button" aria-label="Photo 5">5</button>
-            </div>
+            <div class="ps-nums" role="group" aria-label="Choose a photo" data-ps-nums></div>
             <button class="ps-btn" type="button" data-ps-next>
               <span>Next</span>
               <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10h12m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -286,6 +302,7 @@ body {
           <p class="ps-sr" aria-live="polite" data-ps-live></p>
         </div>
       </div>
+      <p class="ps-sample">Sample quotes for a fictional brand. Photos on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a> by <a href="https://unsplash.com/@visualsbyroyalz?utm_source=component_library&amp;utm_medium=referral">Anastase Maragos</a>, <a href="https://unsplash.com/@ibooo?utm_source=component_library&amp;utm_medium=referral">Ibrahim Ahmed</a>, <a href="https://unsplash.com/@graberel?utm_source=component_library&amp;utm_medium=referral">Gabriel H.</a>, <a href="https://unsplash.com/@intricateexplorer?utm_source=component_library&amp;utm_medium=referral">Intricate Explorer</a> and <a href="https://unsplash.com/@miloslopusina?utm_source=component_library&amp;utm_medium=referral">Milos Lopusina</a>.</p>
     </div>
   </section>
 </main>
@@ -297,7 +314,6 @@ body {
   const region = root.querySelector('.ps-carousel');
   const stack = root.querySelector('[data-ps-stack]');
   const cards = Array.from(root.querySelectorAll('.ps-card'));
-  const nums = Array.from(root.querySelectorAll('.ps-num'));
   const live = root.querySelector('[data-ps-live]');
   const view = {
     count: root.querySelector('[data-ps-count]'),
@@ -311,6 +327,18 @@ body {
   const FLING_MS = 320;
   const SETTLE_MS = 440;
   let order = cards.map((_, i) => i);
+  const nums = cards.map((card, i) => {
+    card.setAttribute('role', 'group');
+    card.setAttribute('aria-roledescription', 'slide');
+    card.setAttribute('aria-label', (i + 1) + ' of ' + cards.length);
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'ps-num';
+    btn.textContent = String(i + 1);
+    btn.setAttribute('aria-label', 'Photo ' + (i + 1));
+    root.querySelector('[data-ps-nums]').append(btn);
+    return btn;
+  });
   let busy = false;
   let drag = null;
 
@@ -340,10 +368,10 @@ body {
       if (i === top) btn.setAttribute('aria-current', 'true');
       else btn.removeAttribute('aria-current');
     });
-    view.count.textContent = String(top + 1);
+    view.count.textContent = 'Photo ' + (top + 1) + ' of ' + cards.length;
     view.name.textContent = textOf(card, '.ps-name');
     view.role.textContent = textOf(card, '.ps-role');
-    view.trip.textContent = card.dataset.psTrip || '';
+    view.trip.textContent = textOf(card, '.ps-trip');
   };
 
   const announce = () => {

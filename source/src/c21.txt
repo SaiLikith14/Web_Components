@@ -1,23 +1,24 @@
 === meta
 { dir: 'cards/21-peel-the-pad', p: 'pt', title: 'Peel the Pad', brand: 'Slow Roads', style: 'Pages that really curl', diff: 'advanced', genre: 'editorial',
-  summary: 'Ten photos of Morocco on one thick pad. Take a corner and peel the page off, with real paper curl.',
+  summary: 'Ten travel stories on one thick pad of photos. Peel a page off like real paper, or read its story.',
   interaction: 'Pull a corner or edge of the photo to peel it off, or use the arrows.',
   fonts: ['Aboreto', 'Alata'],
   sig: 'a page that curls exactly where the finger pulls it',
   crit: 'P5 H5 E5 S5 R5 V5 · weakest: P, page turning is an old idea, so the paper itself has to be right',
-  live: 'Next photo · both arrows always lead to another photo, so nothing is ever switched off',
+  live: 'Read the story · every page has a story and both arrows always lead to another page, so nothing is ever switched off',
   doc: {
-    what: 'Build a photo carousel for Slow Roads, a fictional travel magazine. Ten photos of Morocco lie on top of each other like a thick pad of prints. The top one is peeled off by hand and shows the next.',
-    comp: 'The pad stands upright on the right and is almost as high as the screen. On the left are the headline, the name of the place, the count and two arrows. The curled page flies out over the text for a moment. On phones the pad is on top and the text is below.',
+    what: 'Build a photo carousel for Slow Roads, a fictional travel magazine. Ten photos of Morocco lie on top of each other like a thick pad of prints. The top one is peeled off by hand and shows the next, and every page has a story to read.',
+    comp: 'The pad stands upright on the right and is almost as high as the screen. On the left are the headline, the name of the place, one line about its story, the link to read it, two quieter arrows and the count. The curled page flies out over the text for a moment. On phones the pad is on top and the text is below.',
     art: 'A dusty pink wall and deep blue type, the two colours of the towns in the photos. The photos have no frame. The back of a page is plain warm paper with a faint shadow of the picture. Aboreto for the headline, Alata for the rest.',
-    inter: 'One corner is always slightly lifted. Dragging from anywhere on the photo bends the paper around a roll that follows the pointer, in the direction of the pull. Letting go past a third of the way sends the page off to the left. Before that it falls back. The left arrow brings the last page back.',
-    acc: 'The arrows are buttons and the name of the place is announced. Only the photo on top is read out. Reduced motion swaps the photos without the curl. Without WebGL the same happens. Without scripting the photos form a row that scrolls.',
-    content: 'Headline: "Morocco, one page at a time." Ten real places with short names. Credit every photographer. Say that it is a sample magazine.',
-    accept: ['The paper bends around the pull at any angle.', 'The next photo lies in the shadow of the roll.', 'A short pull falls back, a long pull turns the page.', 'The first page follows the last.', 'Nothing is drawn while no page moves.'] } }
+    inter: 'One corner is always slightly lifted. Dragging from anywhere on the photo bends the paper around a roll that follows the pointer, in the direction of the pull. Letting go past a third of the way sends the page off to the left. Before that it falls back. The left arrow brings the last page back. Name, line and link change as soon as a page starts to turn.',
+    acc: 'The arrows are buttons and the name of the place is announced. Only the photo on top is read out. Reduced motion swaps the photos without the curl. Without WebGL the same happens. Without scripting the pages form a row that scrolls, each with its name and link.',
+    content: 'Headline: "Morocco, one page at a time." It is plain text and wraps by itself. Every page is one list item with a photo, a name, one line and a link; change those and the script reads the rest from there. Any upright photo works, so the pad can also hold weddings, houses or dishes. Credit every photographer. Say that the stories are samples.',
+    accept: ['The paper bends around the pull at any angle.', 'The next photo lies in the shadow of the roll.', 'A short pull falls back, a long pull turns the page.', 'The first page follows the last.', 'The link always leads to the story of the page on top.', 'Nothing is drawn while no page moves.'] } }
 === css
 :root {
   --pt-bg: oklch(83% 0.06 35);
   --pt-ink: oklch(32% 0.13 268);
+  --pt-deep: oklch(24% 0.11 268);
   --pt-sheet: oklch(96% 0.015 75);
   --pt-shade: oklch(28% 0.06 30 / 0.45);
   --pt-focus: var(--pt-ink);
@@ -27,63 +28,77 @@
 
 .pt { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 48px; height: 100svh; min-height: 620px; padding: 5svh max(40px, calc((100vi - 1560px) / 2)); overflow: clip; }
 .pt-text { container-type: inline-size; display: flex; flex-direction: column; min-width: 0; }
-.pt-text h2 { font: 400 min(15.5cqi, 13svh)/0.98 var(--pt-tall); letter-spacing: -0.035em; }
-.pt-now { margin-top: auto; }
+.pt-text h2 { font: 400 min(15.5cqi, 12svh)/0.98 var(--pt-tall); letter-spacing: -0.035em; overflow-wrap: break-word; }
+.pt-now { margin-top: auto; padding-top: 24px; }
 .pt-now b { display: block; font-size: 2rem; font-weight: 400; line-height: 1.15; }
-.pt-turn { display: flex; gap: 12px; margin-block: 20px 24px; }
-.pt-turn button { display: grid; place-items: center; width: 72px; height: 72px; padding: 0; border: 2px solid var(--pt-ink); border-radius: 50%; background: transparent; color: var(--pt-ink); cursor: pointer; }
+.pt-now p span { display: block; margin-top: 4px; }
+.pt-do { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-block: 20px 24px; }
+.pt-read { display: inline-flex; align-items: center; justify-content: center; min-height: 60px; padding: 0 32px; border-radius: 30px; background: var(--pt-ink); color: var(--pt-sheet); font-size: 1.125rem; text-decoration: none; white-space: nowrap; }
+.pt-read:hover { background: var(--pt-deep); }
+.pt-read:active { translate: 0 1px; }
+.pt-turn { display: flex; align-items: center; gap: 8px; }
+.pt-turn span { margin-left: 8px; white-space: nowrap; }
+.pt-turn button { display: grid; place-items: center; width: 56px; height: 56px; padding: 0; border: 2px solid var(--pt-ink); border-radius: 50%; background: transparent; color: var(--pt-ink); cursor: pointer; }
 .pt-turn button:hover { background: var(--pt-ink); color: var(--pt-bg); }
 .pt-turn button:active { translate: 0 1px; }
-.pt-turn svg { width: 28px; }
+.pt-turn svg { width: 24px; }
 .pt-by { max-width: 42em; font-size: 0.875rem; }
 .pt-by a { color: inherit; white-space: nowrap; }
 .pt-pad { position: relative; height: 90svh; min-height: 560px; aspect-ratio: 4 / 5; max-width: 54vi; box-shadow: 0 6px 0 -3px var(--pt-sheet), 0 10px 0 -5px var(--pt-sheet), 0 34px 40px -18px var(--pt-shade); cursor: grab; touch-action: pan-y; }
 .pt-pad:active { cursor: grabbing; }
+.pt-set { height: 100%; list-style: none; }
 .pt-pad img { display: block; width: 100%; height: 100%; object-fit: cover; user-select: none; }
 .pt[data-js] .pt-pad img { position: absolute; inset: 0; visibility: hidden; }
 .pt[data-js] .pt-pad img[data-top] { visibility: visible; }
 .pt canvas { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; pointer-events: none; }
-.pt:not([data-js]) .pt-pad { display: flex; gap: 12px; overflow-x: auto; }
-.pt:not([data-js]) .pt-pad img { flex: none; }
-.pt:not([data-js]) .pt-turn { display: none; }
+.pt[data-js] .pt-set :is(b, span, a) { display: none; }
+.pt:not([data-js]) .pt-pad { box-shadow: none; }
+.pt:not([data-js]) .pt-set { display: flex; gap: 20px; overflow-x: auto; }
+.pt:not([data-js]) .pt-set li { flex: none; display: flex; flex-direction: column; width: 88%; }
+.pt:not([data-js]) .pt-pad img { flex: 1; min-height: 0; margin-bottom: 8px; }
+.pt-set a { color: inherit; }
+.pt:not([data-js]) :is(.pt-do, .pt-now p[role]) { display: none; }
 
 @media (max-width: 767px), (max-width: 1023px) and (orientation: portrait) {
   .pt { grid-template-columns: minmax(0, 1fr); gap: 24px; height: auto; min-height: 100svh; padding: 20px 20px 24px; }
   .pt-pad { order: -1; width: 100%; height: auto; min-height: 0; max-width: none; max-height: 58svh; }
   .pt-text h2 { font-size: min(12.5cqi, 4.5rem); }
-  .pt-now { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; margin-top: 16px; }
-  .pt-now b { font-size: 1.375rem; }
-  .pt-turn { margin-block: 0 12px; }
-  .pt-turn button { width: 56px; height: 56px; }
-  .pt-by { grid-column: 1 / -1; }
+  .pt-now { margin-top: 16px; padding-top: 0; }
+  .pt-now b { font-size: 1.5rem; }
+  .pt-do { flex-wrap: nowrap; justify-content: space-between; gap: 12px; margin-block: 16px; }
+  .pt-read { flex: 1; min-height: 56px; padding: 0 16px; font-size: 1.0625rem; }
+  .pt-turn span { display: none; }
 }
 === html
 <section class="pt" aria-labelledby="pt-title">
   <div class="pt-text">
     <h2 id="pt-title">Morocco, one page at a time.</h2>
-    <div class="pt-now"><p role="status"><b data-place>Blue steps, Chefchaouen</b><span data-count>1 of 10</span></p>
-      <div class="pt-turn"><button type="button" aria-label="Previous photo">{{arrow:left}}</button><button type="button" aria-label="Next photo">{{arrow:right}}</button></div>
-      <p class="pt-by">Sample magazine. {{credit:c21-morocco}}</p></div>
+    <div class="pt-now"><p role="status"><b data-place></b><span data-line></span></p>
+      <div class="pt-do"><a class="pt-read" href="#" data-primary></a><div class="pt-turn"><button type="button" aria-label="Previous photo">{{arrow:left}}</button><button type="button" aria-label="Next photo">{{arrow:right}}</button><span data-count></span></div></div>
+      <p class="pt-by">Sample stories. {{credit:c21-morocco}}</p></div>
   </div>
   <div class="pt-pad">
-    {{img:c21-morocco:0:1100:data-name="Blue steps, Chefchaouen" crossorigin="anonymous" draggable="false"}}
-    {{img:c21-morocco:1:1100:data-name="Clay walls, Ait Benhaddou" crossorigin="anonymous" draggable="false"}}
-    {{img:c21-morocco:2:1100:data-name="The lane to the top" crossorigin="anonymous" draggable="false" loading="lazy"}}
-    {{img:c21-morocco:3:1100:data-name="Lunch is ready" crossorigin="anonymous" draggable="false" loading="lazy"}}
-    {{img:c21-morocco:4:1100:data-name="Through the pink gate" crossorigin="anonymous" draggable="false" loading="lazy"}}
-    {{img:c21-morocco:5:1100:data-name="Vines and shade, Rabat" crossorigin="anonymous" draggable="false" loading="lazy"}}
-    {{img:c21-morocco:6:1100:data-name="Nobody else, Merzouga" crossorigin="anonymous" draggable="false" loading="lazy"}}
-    {{img:c21-morocco:7:1100:data-name="Pink street, late morning" crossorigin="anonymous" draggable="false" loading="lazy"}}
-    {{img:c21-morocco:8:1100:data-name="The lamp shop" crossorigin="anonymous" draggable="false" loading="lazy"}}
-    {{img:c21-morocco:9:1100:data-name="Evening, no hurry" crossorigin="anonymous" draggable="false" loading="lazy"}}
+    <ul class="pt-set">
+      <li>{{img:c21-morocco:0:1100:crossorigin="anonymous" draggable="false"}}<b>Blue steps, Chefchaouen</b><span>Where the paint comes from</span><a href="#blue-steps-chefchaouen">Read the story</a></li>
+      <li>{{img:c21-morocco:1:1100:crossorigin="anonymous" draggable="false"}}<b>Clay walls, Ait Benhaddou</b><span>A town made of its own ground</span><a href="#clay-walls-ait-benhaddou">Read the story</a></li>
+      <li>{{img:c21-morocco:2:1100:crossorigin="anonymous" draggable="false" loading="lazy"}}<b>The lane to the top</b><span>Forty minutes, mostly stairs</span><a href="#the-lane-to-the-top">Read the story</a></li>
+      <li>{{img:c21-morocco:3:1100:crossorigin="anonymous" draggable="false" loading="lazy"}}<b>Lunch is ready</b><span>What to order when you cannot read the menu</span><a href="#lunch-is-ready">Read the story</a></li>
+      <li>{{img:c21-morocco:4:1100:crossorigin="anonymous" draggable="false" loading="lazy"}}<b>Through the pink gate</b><span>One street, four doors</span><a href="#through-the-pink-gate">Read the story</a></li>
+      <li>{{img:c21-morocco:5:1100:crossorigin="anonymous" draggable="false" loading="lazy"}}<b>Vines and shade, Rabat</b><span>A quiet afternoon in the capital</span><a href="#vines-and-shade-rabat">Read the story</a></li>
+      <li>{{img:c21-morocco:6:1100:crossorigin="anonymous" draggable="false" loading="lazy"}}<b>Nobody else, Merzouga</b><span>A night at the edge of the dunes</span><a href="#nobody-else-merzouga">Read the story</a></li>
+      <li>{{img:c21-morocco:7:1100:crossorigin="anonymous" draggable="false" loading="lazy"}}<b>Pink street, late morning</b><span>Before the shops open</span><a href="#pink-street-late-morning">Read the story</a></li>
+      <li>{{img:c21-morocco:8:1100:crossorigin="anonymous" draggable="false" loading="lazy"}}<b>The lamp shop</b><span>Two hours and one lamp</span><a href="#the-lamp-shop">Read the story</a></li>
+      <li>{{img:c21-morocco:9:1100:crossorigin="anonymous" draggable="false" loading="lazy"}}<b>Evening, no hurry</b><span>The last page, and the best light</span><a href="#evening-no-hurry">Read the story</a></li>
+    </ul>
   </div>
   <canvas aria-hidden="true"></canvas>
 </section>
 === js
-const pad = $('.pt-pad'), photos = $$('.pt-pad img'), canvas = $('canvas'), place = $('[data-place]'), count = $('[data-count]');
+const pad = $('.pt-pad'), pages = $$('.pt-set li'), photos = pages.map((p) => p.querySelector('img')), read = $('.pt-read'), canvas = $('canvas'), place = $('[data-place]'), count = $('[data-count]');
 const still = matchMedia('(prefers-reduced-motion: reduce)'), N = photos.length, wrap = (i) => ((i % N) + N) % N;
 let page = 0, draw = null, fly = null;
-function show(i) { page = wrap(i); photos.forEach((p, n) => { p.toggleAttribute('data-top', n === page); }); photos[wrap(page + 1)].loading = 'eager'; place.textContent = photos[page].dataset.name; count.textContent = `${page + 1} of ${N}`; }
+function show(i) { page = wrap(i); photos.forEach((p, n) => { p.toggleAttribute('data-top', n === page); }); photos[wrap(page + 1)].loading = 'eager'; tell(page); }
+function tell(i) { i = wrap(i); const p = pages[i], link = p.querySelector('a'), name = p.querySelector('b').textContent; if (place.textContent === name) return; place.textContent = name; $('[data-line]').textContent = p.querySelector('span').textContent; count.textContent = `${i + 1} of ${N}`; read.textContent = link.textContent; read.href = link.getAttribute('href'); }
 show(0);
 const [back, next] = $$('.pt-turn button');
 next.addEventListener('click', () => (fly ? fly(1) : show(page + 1))); back.addEventListener('click', () => (fly ? fly(-1) : show(page - 1)));
@@ -135,13 +150,13 @@ function start() {
     use(0, page, 'uFitA'); use(1, page + 1, 'uFitB'); gl.uniform2f(u('uSize'), canvas.width, canvas.height); gl.uniform4f(u('uPage'), left * k, up * k, w * k, h * k); gl.uniform2f(u('uGrab'), grab[0] * k, grab[1] * k); gl.uniform2f(u('uPull'), pull[0] * k, pull[1] * k); gl.uniform1f(u('uRound'), w * 0.085 * k); gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
   function frame(now) {
-    raf = 0; const dt = Math.min(0.04, (now - last) / 1000), f = 1 - Math.exp(-dt * speed); last = now; let busy = !!drag;
+    raf = 0; const dt = Math.max(0.001, Math.min(0.04, (now - last) / 1000)), f = 1 - Math.exp(-dt * speed); last = now; let busy = !!drag;
     if (goal) { pull = pull.map((v, i) => v + (goal[i] - v) * f); if (Math.hypot(goal[0] - pull[0], goal[1] - pull[1]) > (done ? w * 0.12 : 0.4)) busy = true; else { pull = goal; if (done) { const d = done; done = null; d(); busy = true; } } }
     paint(); if (busy) raf = requestAnimationFrame(frame);
   }
   const wake = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } };
   const far = () => [-(left * 2 + w * 1.7), grab[1] - h * 0.12];
-  function off() { goal = far(); speed = 4.2; home = false; done = () => { show(page + 1); ready(page + 1); corner(); pull = [w - 1, h - 1]; }; wake(); }
+  function off() { tell(page + 1); goal = far(); speed = 4.2; home = false; done = () => { show(page + 1); ready(page + 1); corner(); pull = [w - 1, h - 1]; }; wake(); }
   fly = (d) => {
     if (drag) return; if (done) { const f = done; done = null; f(); }
     if (d > 0) { if (home) grab = [w, h * 0.8]; if (!ready(page + 1)) { show(page + 1); return; } off(); }

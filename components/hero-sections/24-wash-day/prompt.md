@@ -4,30 +4,11 @@ Build a hero for Saltgrass Linen, a fictional maker of bed linen. A large sheet 
 
 ## Composition
 
-The rope crosses the screen near the top, and the sheet hangs from six pegs, almost as wide as the page and a little over half its height. Under it, the sentence and the button sit on the left, and the wind control sits on the right. On phones the sheet takes the top half and the headline breaks into three lines.
+The rope crosses the screen near the top, and the sheet hangs from six pegs, almost as wide as the page and a little over half its height. Under it, the sentence and the button sit on the left, and the wind control sits on the right. On phones the sheet takes the top half and the headline breaks into three to five lines. The print always keeps clear of the hem, at any length.
 
 ## Art direction
 
 Two colours only: deep green and pale pink. The page is green, the sheet is pink, and the print on the sheet is the same green, so the letters look like holes. Folds are made by light alone. Rozha One for the print, because its thick strokes survive a fold. Ysabeau Office for the rest.
-
-## Exact values
-
-Match these values. They were measured from the finished component.
-
-**Colours**
-
-- `#064d2d` field (fills, text, hover)
-- `#fdd6db` sheet (text, fills, lines)
-- `#d3c2a0` rope (drawing)
-- `#d79e5f` peg (fills)
-- `#986438` peg dark (fills)
-- `#fdd6db` focus (focus ring)
-
-**Type and sizes**
-
-- Largest words ("Bed linen washed soft in sea air, never in a mac") at 1440px wide: Ysabeau Office, 24px, weight 500, line height 1.2, letter spacing 0. At 390px wide: 22px.
-- Body text: Ysabeau Office, 24px, weight 500, line height 1.2, letter spacing 0, in `#fdd6db`.
-- Main button "Shop the sheets": 56px tall, corners 4px, side padding 28px, 19px at weight 700, `#064d2d` on `#fdd6db`.
 
 ## Interaction
 
@@ -39,7 +20,7 @@ The headline is a real h1 and the canvas is hidden from screen readers. The wind
 
 ## Content
 
-Headline: "Dried by the wind." Sentence: "Bed linen washed soft in sea air, never in a machine." Button: "Shop the sheets". Wind: Still, Light, Fresh, Strong. Say that it is a sample shop.
+To use your own words, type plain text over the heading in the HTML: the script splits it into even lines and shrinks it only when it has to, and hand-made lines can be kept by wrapping each one in a span. The sheet can be any cloth you sell: change its colour and the print colour with the --wd-sheet and --wd-field tokens. Sample headline: "Dried by the wind." Sentence: "Bed linen washed soft in sea air, never in a machine." Button: "Shop the sheets". Wind: Still, Light, Fresh, Strong. Say that it is a sample shop.
 
 ## Dependencies
 
@@ -51,6 +32,7 @@ Use the project's own component structure, fonts, spacing and colour tokens wher
 
 ## Acceptance checks
 
+- Every word of a seven-word headline is printed inside the sheet, on a laptop and a phone.
 - The headline can be read in light wind.
 - The cloth never tears, stretches like rubber or flies through the pegs.
 - Letting go of a corner swings it back with weight.

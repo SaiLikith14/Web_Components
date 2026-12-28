@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ostinato footer: Keyboard Keys</title>
-<meta name="description" content="A footer for a community music school where the links are piano keys: pages on the ivories, socials on the black keys, with an optional note per key.">
+<meta name="description" content="A footer for a music school where the links are piano keys: pages on the white keys, social links on the black ones. On phones the piano turns on its side.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* Hallmark · footer · custom · component scope · signature: one octave of piano keys as the site map, ivories for pages and black keys for socials, each pressing down and, with sound on, playing its note */
-/* Hallmark · pre-emit critique: P5 H4 E5 S5 R4 V4 · weakest: H, the black key labels crowded at tablet, so they run sideways up the key like tape on a practice piano */
+/* Hallmark · pre-emit critique: P5 H4 E5 S5 R4 V4 · weakest: H, twelve labels crowded on narrow screens, so there the whole piano turns on its side and every name reads as a line */
 :root {
   --kk-plum: oklch(0.26 0.07 332);
   --kk-plum-deep: oklch(0.19 0.055 332);
@@ -87,11 +87,10 @@ body {
   color: var(--kk-text-soft);
 }
 .kk__addr p { margin: 0; }
-.kk__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
+.kk__addr a { display: inline-flex; align-items: center; min-height: 44px; margin-right: 20px; color: var(--kk-text); text-decoration-thickness: 1px; text-underline-offset: 4px; white-space: nowrap; }
+.kk__addr a:hover { text-decoration-thickness: 2px; }
+.kk__addr a:active { color: var(--kk-text-soft); }
+.kk__addr a:focus-visible { outline: 2px solid var(--kk-ivory); outline-offset: 2px; border-radius: 2px; }
 .kk__btn {
   display: inline-flex;
   align-items: center;
@@ -106,13 +105,15 @@ body {
   white-space: nowrap;
   text-decoration: none;
   cursor: pointer;
-  transition: transform 120ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 .kk__btn--primary { background: var(--kk-ivory); color: var(--kk-ink); }
-.kk__btn--toggle { background: transparent; color: var(--kk-text); }
+/* The sound is a toy, so its switch stays quiet beside the real button */
+.kk__btn--toggle { min-height: 44px; padding: 0 16px; border-width: 1px; border-color: var(--kk-felt); background: transparent; color: var(--kk-text); font-size: 0.9375rem; font-weight: 500; }
+.kk__btn--toggle[hidden] { display: none; }
 .kk__btn--toggle[aria-pressed="true"] { background: var(--kk-felt); border-color: var(--kk-felt); }
-.kk__btn:hover { transform: translateY(-2px); }
-.kk__btn:active { transform: translateY(1px); }
+@media (hover: hover) and (pointer: fine) { .kk__btn:hover { transform: translateY(-2px); } }
+.kk__btn:active { transform: scale(0.97); }
 .kk__btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
 .kk__btn:focus-visible {
   outline: 3px solid var(--kk-ivory);
@@ -123,14 +124,22 @@ body {
 .kk__btn[aria-pressed="true"] .kk__wave { display: inline; }
 .kk__btn[aria-pressed="true"] .kk__mute { display: none; }
 
-/* The keyboard */
+/* The keyboard. --kk-n is the number of white keys; --kk-at says after which white key a black one sits. */
 .kk__keyboard {
+  --kk-n: 7;
+  --kk-black: min(46%, 280px);
   position: relative;
-  height: 280px;
   padding: 12px 8px 8px;
   border-radius: 12px;
   background: var(--kk-plum-deep);
 }
+.kk__keyboard:has(.kk__whites li:nth-child(3):last-child) { --kk-n: 3; }
+.kk__keyboard:has(.kk__whites li:nth-child(4):last-child) { --kk-n: 4; }
+.kk__keyboard:has(.kk__whites li:nth-child(5):last-child) { --kk-n: 5; }
+.kk__keyboard:has(.kk__whites li:nth-child(6):last-child) { --kk-n: 6; }
+.kk__keyboard:has(.kk__whites li:nth-child(8):last-child) { --kk-n: 8; }
+.kk__keyboard:has(.kk__whites li:nth-child(9):last-child) { --kk-n: 9; }
+.kk__keyboard:has(.kk__whites li:nth-child(10):last-child) { --kk-n: 10; }
 .kk__felt {
   position: absolute;
   left: 8px;
@@ -141,81 +150,71 @@ body {
   background: var(--kk-felt);
 }
 .kk__keyboard ul { list-style: none; margin: 0; padding: 0; }
-.kk__whites,
-.kk__whites ul { height: 100%; }
-.kk__whites ul {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 4px;
-}
-.kk__blacks {
-  position: absolute;
-  left: 8px;
-  right: 8px;
-  top: 12px;
-  height: 55%;
-  pointer-events: none;
-}
+.kk__whites ul { display: grid; grid-auto-rows: 1fr; gap: 4px; }
+.kk__blacks { position: absolute; inset: 12px 8px 8px; pointer-events: none; }
 .kk__blacks ul { position: relative; height: 100%; }
 
-.kk__slot { position: relative; height: 100%; }
-.kk__slot::before {
-  content: "";
-  position: absolute;
-  inset: 8px 0 0;
-  border-radius: 0 0 8px 8px;
-}
+/* Narrow screens: the piano lies on its side, so every key is a full line of text */
+.kk__slot { position: relative; display: grid; }
+.kk__slot::before { content: ""; position: absolute; inset: 0 0 0 12px; border-radius: 0 8px 8px 0; }
+.kk__slot--white { min-height: 64px; }
 .kk__slot--white::before { background: var(--kk-ivory-lip); }
 .kk__slot--black {
   position: absolute;
-  top: 0;
-  width: calc((100% - 24px) / 7 * 0.6);
-  left: calc(var(--kk-at) * ((100% - 24px) / 7 + 4px) - 2px - (100% - 24px) / 7 * 0.3);
+  left: 0;
+  top: calc(var(--kk-at) * (100% + 4px) / var(--kk-n) - 24px);
+  width: var(--kk-black);
+  height: 44px;
   pointer-events: auto;
 }
-.kk__slot--black::before { background: var(--kk-ebony-lip); border-radius: 0 0 6px 6px; }
+.kk__slot--black::before { background: var(--kk-ebony-lip); border-radius: 0 6px 6px 0; }
 .kk__blacks li:nth-child(1) { --kk-at: 1; }
 .kk__blacks li:nth-child(2) { --kk-at: 2; }
 .kk__blacks li:nth-child(3) { --kk-at: 4; }
 .kk__blacks li:nth-child(4) { --kk-at: 5; }
 .kk__blacks li:nth-child(5) { --kk-at: 6; }
+.kk__blacks li:nth-child(6) { --kk-at: 3; }
+.kk__blacks li:nth-child(7) { --kk-at: 7; }
+/* Fewer white keys: the last black key moves into the free gap */
+.kk__keyboard:has(.kk__whites li:nth-child(6):last-child) .kk__blacks li:nth-child(5),
+.kk__keyboard:has(.kk__whites li:nth-child(5):last-child) .kk__blacks li:nth-child(4),
+.kk__keyboard:has(.kk__whites li:nth-child(4):last-child) .kk__blacks li:nth-child(3) { --kk-at: 3; }
 
 .kk__key {
   position: relative;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: flex-end;
-  gap: 8px;
-  height: calc(100% - 8px);
-  padding: 0 4px 16px;
+  gap: 12px;
+  width: calc(100% - 8px);
+  padding: 8px 16px;
   text-decoration: none;
   outline: none;
   -webkit-tap-highlight-color: transparent;
   transition: transform 90ms cubic-bezier(0.3, 0.7, 0.4, 1);
 }
 .kk__key--white {
+  padding-left: calc(var(--kk-black) + 16px);
   background: var(--kk-ivory);
   color: var(--kk-ink);
-  border-radius: 0 0 8px 8px;
+  border-radius: 0 8px 8px 0;
 }
 .kk__key--black {
-  background: linear-gradient(var(--kk-ebony-top), var(--kk-ebony) 30%);
+  background: linear-gradient(90deg, var(--kk-ebony-top), var(--kk-ebony) 30%);
   color: var(--kk-text);
-  border-radius: 0 0 6px 6px;
-  padding-bottom: 12px;
+  border-radius: 0 6px 6px 0;
 }
 .kk__label {
-  font-size: 0.875rem;
+  min-width: 0;
+  font-size: 1.0625rem;
   font-weight: 500;
-  line-height: 1;
-  white-space: nowrap;
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
 }
-.kk__key--black .kk__label { font-size: 0.8125rem; }
+.kk__key--black .kk__label { font-size: 0.9375rem; line-height: 1.1; }
 .kk__hint {
   display: none;
+  order: 2;
+  margin-left: auto;
   font-family: var(--kk-font);
   font-size: 0.8125rem;
   font-weight: 600;
@@ -223,15 +222,16 @@ body {
   color: var(--kk-ink-soft);
 }
 .kk__key--black .kk__hint { color: var(--kk-text-soft); }
-.kk.is-sound .kk__hint { display: block; }
+@media (hover: hover) { .kk.is-sound .kk__hint { display: block; } }
 
 /* Pressed: the face drops onto its lip */
+.kk__key { --kk-drop: translateX(6px); }
 .kk__key:focus-visible,
 .kk__key:active,
-.kk__key.is-down { transform: translateY(6px); }
+.kk__key.is-down { transform: var(--kk-drop); }
 /* Hover presses only where hover is real, so a tapped key does not stay down on touch screens */
 @media (hover: hover) {
-  .kk__key:hover { transform: translateY(6px); }
+  .kk__key:hover { transform: var(--kk-drop); }
 }
 .kk__key--white:focus-visible {
   outline: 3px solid var(--kk-plum);
@@ -243,39 +243,58 @@ body {
 }
 
 .kk__base {
-  margin-top: 24px;
+  margin-top: 16px;
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
+  align-items: center;
   gap: 8px 24px;
   font-size: 0.9375rem;
   color: var(--kk-text-soft);
 }
 .kk__base p { margin: 0; }
+.kk__btn--toggle { margin-left: auto; }
+.kk__btn--primary { justify-self: start; }
 
-@media (min-width: 768px) {
-  .kk { padding: 64px 32px 32px; }
-  .kk__top {
-    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto;
-    gap: 32px;
-    margin-bottom: 40px;
-  }
-  .kk__actions { flex-direction: column; align-items: stretch; }
-  .kk__keyboard { height: 280px; padding: 16px 8px 8px; }
-  .kk__felt { top: 6px; }
-  .kk__blacks { top: 16px; height: 60%; }
-  .kk__label { font-size: 0.9375rem; }
-  .kk__key--white .kk__label { writing-mode: horizontal-tb; transform: none; }
-  .kk__key { padding-bottom: 20px; }
+@media (min-width: 640px) {
+  .kk { padding: 56px 32px 24px; }
+  .kk__top { grid-template-columns: minmax(0, 1fr) auto; gap: 24px 40px; margin-bottom: 32px; }
+  .kk__top > :first-child { grid-column: 1 / -1; }
 }
 
-@media (min-width: 1100px) {
-  .kk { padding: 80px 48px 32px; }
+/* Wide screens: the piano stands the usual way round */
+@media (min-width: 1000px) {
+  .kk { padding: 56px 48px 24px; }
   .kk__top { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto; }
-  .kk__actions { flex-direction: row; }
-  .kk__keyboard { height: 300px; }
-  .kk__label { font-size: 1.0625rem; }
-  .kk__key--black .kk__label { font-size: 0.875rem; writing-mode: horizontal-tb; transform: none; }
+  .kk__top > :first-child { grid-column: auto; }
+  .kk__keyboard { height: 300px; padding: 16px 8px 8px; }
+  .kk__felt { top: 6px; }
+  .kk__whites, .kk__whites ul { height: 100%; }
+  .kk__whites ul { grid-auto-rows: auto; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  .kk__blacks { inset: 16px 8px auto; height: 60%; }
+  .kk__slot { height: 100%; }
+  .kk__slot::before { inset: 8px 0 0; border-radius: 0 0 8px 8px; }
+  .kk__slot--black {
+    --kk-w: calc((100% + 4px) / var(--kk-n));
+    top: 0;
+    left: calc(var(--kk-at) * var(--kk-w) - 2px - var(--kk-w) * 0.32);
+    width: calc(var(--kk-w) * 0.64);
+    height: 100%;
+  }
+  .kk__slot--black::before { border-radius: 0 0 6px 6px; }
+  .kk__key {
+    --kk-drop: translateY(6px);
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 8px;
+    width: 100%;
+    height: calc(100% - 8px);
+    padding: 0 4px 20px;
+    border-radius: 0 0 8px 8px;
+    text-align: center;
+  }
+  .kk__key--black { padding: 0 4px 16px; border-radius: 0 0 6px 6px; background: linear-gradient(var(--kk-ebony-top), var(--kk-ebony) 30%); }
+  .kk__key--black .kk__label { font-size: 0.875rem; }
+  .kk__hint { order: 0; margin-left: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -296,6 +315,11 @@ body {
   .kk__key--black:active,
   .kk__key--black.is-down { background: var(--kk-ebony-press); }
 }
+
+/* Forced colours: flat keys need their edges */
+@media (forced-colors: active) {
+  .kk__key { border: 1px solid; }
+}
 </style>
 </head>
 <body>
@@ -315,43 +339,44 @@ body {
       <address class="kk__addr">
         <p>The Old Chapel, 14 Quarry Road</p>
         <p>Bristol BS5 6QT</p>
+        <a href="tel:+441175550184">+44 117 555 0184</a>
+        <a href="mailto:hello@ostinato.example">hello@ostinato.example</a>
       </address>
-      <div class="kk__actions">
-        <a class="kk__btn kk__btn--primary" href="#trial">Book a trial lesson</a>
-        <button class="kk__btn kk__btn--toggle" type="button" aria-pressed="false" data-kk-sound>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path class="kk__mute" d="M17 9l5 6M22 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="kk__wave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          Sound on
-        </button>
-      </div>
+      <a class="kk__btn kk__btn--primary" href="#trial">Book a trial lesson</a>
     </div>
 
+    <!-- 3 to 10 white keys, and always fewer black ones than white. To add a key, copy a line. The script gives each key its note. -->
     <div class="kk__keyboard">
       <span class="kk__felt" aria-hidden="true"></span>
       <nav class="kk__whites" aria-label="Ostinato">
         <ul>
-          <li class="kk__slot kk__slot--white"><a class="kk__key kk__key--white" href="#lessons" data-kk-note="261.63" data-kk-key="a"><kbd class="kk__hint" aria-hidden="true">A</kbd><span class="kk__label">Lessons</span></a></li>
-          <li class="kk__slot kk__slot--white"><a class="kk__key kk__key--white" href="#teachers" data-kk-note="293.66" data-kk-key="s"><kbd class="kk__hint" aria-hidden="true">S</kbd><span class="kk__label">Teachers</span></a></li>
-          <li class="kk__slot kk__slot--white"><a class="kk__key kk__key--white" href="#timetable" data-kk-note="329.63" data-kk-key="d"><kbd class="kk__hint" aria-hidden="true">D</kbd><span class="kk__label">Timetable</span></a></li>
-          <li class="kk__slot kk__slot--white"><a class="kk__key kk__key--white" href="#fees" data-kk-note="349.23" data-kk-key="f"><kbd class="kk__hint" aria-hidden="true">F</kbd><span class="kk__label">Fees</span></a></li>
-          <li class="kk__slot kk__slot--white"><a class="kk__key kk__key--white" href="#concerts" data-kk-note="392.00" data-kk-key="g"><kbd class="kk__hint" aria-hidden="true">G</kbd><span class="kk__label">Concerts</span></a></li>
-          <li class="kk__slot kk__slot--white"><a class="kk__key kk__key--white" href="#visit" data-kk-note="440.00" data-kk-key="h"><kbd class="kk__hint" aria-hidden="true">H</kbd><span class="kk__label">Visit</span></a></li>
-          <li class="kk__slot kk__slot--white"><a class="kk__key kk__key--white" href="#contact" data-kk-note="493.88" data-kk-key="j"><kbd class="kk__hint" aria-hidden="true">J</kbd><span class="kk__label">Contact</span></a></li>
+          <li class="kk__slot kk__slot--white"><a class="kk__key kk__key--white" href="#lessons"><span class="kk__label">Lessons</span></a></li>
+          <li class="kk__slot kk__slot--white"><a class="kk__key kk__key--white" href="#teachers"><span class="kk__label">Teachers</span></a></li>
+          <li class="kk__slot kk__slot--white"><a class="kk__key kk__key--white" href="#timetable"><span class="kk__label">Timetable</span></a></li>
+          <li class="kk__slot kk__slot--white"><a class="kk__key kk__key--white" href="#fees"><span class="kk__label">Fees</span></a></li>
+          <li class="kk__slot kk__slot--white"><a class="kk__key kk__key--white" href="#concerts"><span class="kk__label">Concerts</span></a></li>
+          <li class="kk__slot kk__slot--white"><a class="kk__key kk__key--white" href="#visit"><span class="kk__label">Visit</span></a></li>
+          <li class="kk__slot kk__slot--white"><a class="kk__key kk__key--white" href="#contact"><span class="kk__label">Contact</span></a></li>
         </ul>
       </nav>
       <nav class="kk__blacks" aria-label="Social">
         <ul>
-          <li class="kk__slot kk__slot--black"><a class="kk__key kk__key--black" href="#instagram" data-kk-note="277.18" data-kk-key="w"><kbd class="kk__hint" aria-hidden="true">W</kbd><span class="kk__label">Instagram</span></a></li>
-          <li class="kk__slot kk__slot--black"><a class="kk__key kk__key--black" href="#youtube" data-kk-note="311.13" data-kk-key="e"><kbd class="kk__hint" aria-hidden="true">E</kbd><span class="kk__label">YouTube</span></a></li>
-          <li class="kk__slot kk__slot--black"><a class="kk__key kk__key--black" href="#soundcloud" data-kk-note="369.99" data-kk-key="t"><kbd class="kk__hint" aria-hidden="true">T</kbd><span class="kk__label">SoundCloud</span></a></li>
-          <li class="kk__slot kk__slot--black"><a class="kk__key kk__key--black" href="#facebook" data-kk-note="415.30" data-kk-key="y"><kbd class="kk__hint" aria-hidden="true">Y</kbd><span class="kk__label">Facebook</span></a></li>
-          <li class="kk__slot kk__slot--black"><a class="kk__key kk__key--black" href="#bandcamp" data-kk-note="466.16" data-kk-key="u"><kbd class="kk__hint" aria-hidden="true">U</kbd><span class="kk__label">Bandcamp</span></a></li>
+          <li class="kk__slot kk__slot--black"><a class="kk__key kk__key--black" href="#instagram"><span class="kk__label">Instagram</span></a></li>
+          <li class="kk__slot kk__slot--black"><a class="kk__key kk__key--black" href="#youtube"><span class="kk__label">YouTube</span></a></li>
+          <li class="kk__slot kk__slot--black"><a class="kk__key kk__key--black" href="#soundcloud"><span class="kk__label">SoundCloud</span></a></li>
+          <li class="kk__slot kk__slot--black"><a class="kk__key kk__key--black" href="#facebook"><span class="kk__label">Facebook</span></a></li>
+          <li class="kk__slot kk__slot--black"><a class="kk__key kk__key--black" href="#bandcamp"><span class="kk__label">Bandcamp</span></a></li>
         </ul>
       </nav>
     </div>
 
     <div class="kk__base">
       <p>&copy; 2026 Ostinato Music School</p>
-      <p class="kk__status" aria-live="polite" data-kk-status>Sound stays off until you turn it on.</p>
+      <p class="kk__status" aria-live="polite" data-kk-status></p>
+      <button class="kk__btn kk__btn--toggle" type="button" aria-pressed="false" data-kk-sound hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path class="kk__mute" d="M17 9l5 6M22 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="kk__wave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Piano sound
+      </button>
     </div>
   </div>
 </footer>
@@ -360,7 +385,8 @@ body {
 (function () {
   var root = document.querySelector('.kk');
   if (!root) return;
-  var keys = Array.prototype.slice.call(root.querySelectorAll('[data-kk-note]'));
+  root.setAttribute('data-js', '');
+  var keys = Array.prototype.slice.call(root.querySelectorAll('.kk__key'));
   var toggle = root.querySelector('[data-kk-sound]');
   var status = root.querySelector('[data-kk-status]');
   var byLetter = {};
@@ -368,14 +394,31 @@ body {
   var soundOn = false;
   var fromShortcut = false;
 
-  keys.forEach(function (key) { byLetter[key.getAttribute('data-kk-key')] = key; });
+  // Every key takes its note and its computer key from where it sits on the piano, so keys can be added or removed.
+  var STEPS = [0, 2, 4, 5, 7, 9, 11, 12, 14, 16];
+  function tune(key, step, letter) {
+    if (step === undefined || !letter) return;
+    key.kkNote = 261.63 * Math.pow(2, step / 12);
+    byLetter[letter] = key;
+    var hint = document.createElement('kbd');
+    hint.className = 'kk__hint';
+    hint.setAttribute('aria-hidden', 'true');
+    hint.textContent = letter.toUpperCase();
+    key.insertBefore(hint, key.firstChild);
+  }
+  root.querySelectorAll('.kk__whites .kk__key').forEach(function (key, i) { tune(key, STEPS[i], 'asdfghjkl;'.charAt(i)); });
+  root.querySelectorAll('.kk__blacks .kk__key').forEach(function (key) {
+    var after = Number(getComputedStyle(key.parentNode).getPropertyValue('--kk-at'));
+    tune(key, STEPS[after - 1] + 1, 'wertyuiop'.charAt(after - 1));
+  });
+  toggle.hidden = false;
 
   function play(key) {
-    if (!soundOn || !ctx) return;
+    if (!soundOn || !ctx || !key.kkNote) return;
     var stamp = Date.now();
     if (stamp - Number(key.getAttribute('data-kk-last') || 0) < 140) return;
     key.setAttribute('data-kk-last', String(stamp));
-    var freq = parseFloat(key.getAttribute('data-kk-note'));
+    var freq = key.kkNote;
     var now = ctx.currentTime;
     var amp = ctx.createGain();
     amp.gain.setValueAtTime(0.0001, now);
@@ -422,8 +465,8 @@ body {
     toggle.setAttribute('aria-pressed', String(soundOn));
     root.classList.toggle('is-sound', soundOn);
     status.textContent = soundOn
-      ? 'Sound on. Keys A to J, and W, E, T, Y, U, play the notes.'
-      : 'Sound off.';
+      ? 'Sound is on. Move over the keys to play.'
+      : 'Sound is off.';
   });
 
   keys.forEach(function (key) {

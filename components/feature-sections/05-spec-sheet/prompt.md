@@ -4,33 +4,15 @@ Build a feature section for the Ledge One, a fictional one-person tent. The feat
 
 ## Composition
 
-Two bands. The top one is a photo that fills the width and the remaining height, with the headline in the sky at the left and the unit switch at the right. The bottom one is a solid band with five equal columns, each a label above a giant number. On phones the numbers become full-width rows with the label on the left and the number on the right.
+Two bands. The top one is a photo that fills the width and the remaining height, with the headline in the sky at the left, and one solid button and the smaller unit switch at the right. The bottom one is a solid band with five equal columns, each a label above a giant number. On phones the numbers become full-width rows with the label on the left and the number on the right.
 
 ## Art direction
 
-The band is the deep red-brown of the ground in the photo, and the numbers are the yellow of the tent. Saira Extra Condensed at 800 for the numbers and the headline, Saira for the small text. Units sit beside the number at a third of its size. Thin vertical lines divide the columns.
-
-## Exact values
-
-Match these values. They were measured from the finished component.
-
-**Colours**
-
-- `#411811` bg (page background, fills, text)
-- `#fac629` ink (text)
-- `#7d4235` line (lines)
-- `#faf8f5` white (text, lines, fills)
-- `#001d48` shade (fills)
-- `#fac629` focus (focus ring)
-
-**Type and sizes**
-
-- Largest words ("1.24kg") at 1440px wide: Saira Extra Condensed, 148.5px, weight 800, line height 0.98, letter spacing -0.025em. At 390px wide: 70.2px.
-- Body text: Saira, 14px, weight 400, line height 1.45, letter spacing 0, in `#fac629`.
+The band is the deep red-brown of the ground in the photo, and the numbers are the yellow of the tent. Saira Extra Condensed at 800 for the numbers and the headline, Saira for the small text. Units sit beside the number at a third of its size. Thin vertical lines divide the columns. The button is solid yellow with red-brown text, the switch is only an outline, so the button wins.
 
 ## Interaction
 
-The switch has two choices, metric and US. On change, each number slides up and out while the converted one slides in from below, 60ms after the one before it. Conversions are worked out from one set of metric figures.
+The switch has two choices, metric and US. On change, each number slides up and out while the converted one slides in from below, 60ms after the one before it. The script reads the figures and units that are typed in the HTML and converts kg, g, cm, m and km. Anything else, such as minutes, stays as it is. When no figure can be converted the switch hides itself. Figures that need more room make the whole row smaller together.
 
 ## Accessibility and fallbacks
 
@@ -38,7 +20,7 @@ The switch is a pair of radio buttons, so arrow keys work. Each number is real t
 
 ## Content
 
-Headline: "Small enough to forget. Big enough to sit up in." Figures: weight, packed length, height inside, floor length, time to pitch. All are sample figures and are labelled so. Replace them with measured ones.
+Headline: "Small enough to forget. Big enough to sit up in." Figures: weight, packed length, height inside, floor length, time to pitch. All are sample figures and are labelled so. Button: "See the tent". To make it yours, change the img, the headline and the button, and type your own labels, figures and units in the list: four to six of them, for a bike, a car, a flat or a machine.
 
 ## Dependencies
 
@@ -55,3 +37,5 @@ Use the project's own component structure, fonts, spacing and colour tokens wher
 - The numbers do not move sideways when the unit changes.
 - The headline is readable over the sky.
 - With scripting off, five finished figures show.
+- The button is the brightest thing in the photo band.
+- A list without weights or lengths shows no unit switch.

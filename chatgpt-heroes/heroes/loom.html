@@ -14,15 +14,46 @@
   box-sizing: border-box;
 }
 :root {
+  /* Typefaces */
+  --font-text: DM, Arial, sans-serif;
+  /* Page colours. A number is the lightness, a number after "a" is how solid it is. */
+  --focus: #218ff4;
+  --white: #fff;
+  --red-86: #d3cfc7;
+  --red-100: #fffdf5;
+  --sand-82: #c9c4ba;
+  --red-87: #d6d3cb;
+  /* Colours of the drawing */
+  --red-82: #c8c2b9;
+  --sand-73: #b8a47f;
+  --cream-94: #f9eacc;
+  --gold-85: #e1caa1;
+  --cream-91: #f3dcb9;
+  --sand-90: #eedaba;
+  --sand-80: #cfb995;
+  --cream-92: #f4e3c7;
+  --violet-26: #291744;
+  --coal-29: #37261b;
+  --sand-80-2: #d7b799;
+  --orange-87: #ffc6a1;
+  --pink-30: #3e2331;
+  --pink-35: #45324a;
+  --white-a38: #ffffff60;
+  --cream-99: #fffbe9;
+  --gold-75: #c2aa84;
+  --gold-89: #ead8ad;
+  --gold-68: #b0956a;
+  --gold-74: #c4a46f;
+  --red-63: #eb4828;
+  --teal-49: #197057;
+  --brown-52: #6e6762;
   --base: #faf7ef;
   --ink: #211b24;
   --accent: #5c32d5;
 }
 body {
   font:
-    500 clamp(14px, 1.23vw, 22px)/1.4 DM,
-    Arial,
-    sans-serif;
+    500 clamp(14px, 1.23vw, 22px)/1.4 var(--font-text);
   color: var(--ink);
   background: var(--base);
   margin: 0;
@@ -41,10 +72,11 @@ button {
   align-items: center;
   justify-content: center;
 }
+a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 svg:focus-visible {
-  outline: 3px solid #218ff4;
+  outline: 3px solid var(--focus);
   outline-offset: 4px;
 }
 svg {
@@ -81,21 +113,47 @@ header {
 }
 .brand sup {
   font:
-    600 0.35em/1 DM,
-    sans-serif;
+    600 0.35em/1 var(--font-text);
   align-self: flex-start;
   margin-top: 0.4em;
 }
+.acts {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+}
+#save,
+#order {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: transform 0.16s ease-out;
+}
+#save:active,
+#order:active {
+  transform: scale(0.97);
+}
 #save {
+  border: 1.5px solid var(--sand-82);
+}
+#save:hover {
+  background: var(--white);
+}
+#order {
   background: var(--ink);
-  color: white;
-  padding: 0.91em 1.32em;
+  color: var(--white);
+}
+#save,
+#order {
+  padding: 0.7em 1.32em;
   gap: 0.62em;
   border-radius: 3em;
   font-weight: 650;
   letter-spacing: -0.02em;
 }
-#save:hover {
+#order:hover {
   background: var(--accent);
 }
 #save svg {
@@ -113,6 +171,7 @@ h1 {
   line-height: 0.945;
   letter-spacing: -0.09em;
   margin: 0 0 0.38em;
+  text-wrap: balance;
 }
 p {
   width: 17em;
@@ -131,8 +190,8 @@ p {
 .seeds button {
   width: 3.38em;
   height: 3.38em;
-  border: 1.5px solid #d3cfc7;
-  background: #fffdf5;
+  border: 1.5px solid var(--red-86);
+  background: var(--red-100);
   border-radius: 0.75em;
 }
 .seeds svg {
@@ -207,16 +266,18 @@ p {
   gap: 0.85em;
 }
 .count button,
+#undo,
 #reset {
   width: 2.5em;
   height: 2.5em;
   background: transparent;
-  border: 1.5px solid #c9c4ba;
+  border: 1.5px solid var(--sand-82);
   border-radius: 100%;
 }
 .count button:hover,
+#undo:hover,
 #reset:hover {
-  background: #fff;
+  background: var(--white);
 }
 .count output {
   font-weight: 670;
@@ -225,20 +286,31 @@ p {
   text-align: center;
 }
 .count svg,
+#undo svg,
 #reset svg {
   width: 1.16em;
 }
-.count button:disabled {
+.count button:disabled,
+#undo:disabled {
   opacity: 0.4;
   cursor: auto;
 }
+#undo,
 #reset {
   border: 0;
+}
+.toolbar button {
+  position: relative;
+}
+.toolbar button::after {
+  content: '';
+  position: absolute;
+  inset: -4px -3px;
 }
 .bar {
   height: 1.5em;
   width: 1px;
-  background: #d6d3cb;
+  background: var(--red-87);
 }
 .mockups {
   width: 105%;
@@ -277,7 +349,11 @@ p {
     font-size: 1.7em;
   }
   #save {
-    font-size: 0.92em;
+    width: 44px;
+    padding: 0;
+  }
+  #save span {
+    display: none;
   }
   .copy {
     display: contents;
@@ -325,8 +401,20 @@ p {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
     transition: none !important;
+  }
+}
+@media (max-width: 350px) {
+  .acts {
+    gap: 6px;
+  }
+  #order {
+    padding-inline: 12px;
+    font-size: 12.5px;
   }
 }
 </style>
@@ -335,7 +423,11 @@ p {
 <main>
 <header>
  <div class="brand"><svg viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><ellipse cx="21" cy="21" rx="7" ry="19"/><ellipse cx="21" cy="21" rx="7" ry="19" transform="rotate(60 21 21)"/><ellipse cx="21" cy="21" rx="7" ry="19" transform="rotate(120 21 21)"/></svg>Spindle<sup>®</sup></div>
- <button id="save"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M4 14v6h16v-6"/></svg>Export SVG</button>
+ <div class="acts">
+ <button id="save" aria-label="Export SVG"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M4 14v6h16v-6"/></svg><span>Export SVG</span></button>
+ <!-- Main link: put the address of your order or contact page in href -->
+ <a id="order" data-primary href="#order">Order this bag</a>
+ </div>
 </header>
 <section class="copy">
  <h1>Make <br>your <br>mark.</h1>
@@ -346,7 +438,7 @@ p {
 <section class="sheet" aria-label="Logo drawing studio">
  <svg id="draw" viewBox="-250 -250 500 500" aria-label="Draw a stroke to repeat it around the center. Use the preset shapes and repeat controls for keyboard input.">
   <defs><path id="markLine"/></defs>
-  <g id="guides" fill="none" stroke="#c8c2b9" stroke-width=".8"></g>
+  <g id="guides" fill="none" stroke="var(--red-82)" stroke-width=".8"></g>
   <g id="mark"></g>
   <circle r="2.5" fill="currentColor" id="center"/>
  </svg>
@@ -355,42 +447,47 @@ p {
   <output aria-live="polite"></output>
   <button id="plus" aria-label="More repeats"><svg viewBox="0 0 20 20"><path d="M3 10h14M10 3v14" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div>
   <span class="bar"></span>
-  <button id="reset" title="Reset mark" aria-label="Reset mark"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8a7.4 7.4 0 1 1 .5 5M3 2v6h6"/></svg></button>
+  <button id="undo" title="Undo" aria-label="Undo" disabled><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 3 3 7l4 4M3 7h8a5 5 0 0 1 0 10H7"/></svg></button>
+  <button id="reset" title="Start again" aria-label="Start again"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l12 12M16 4 4 16"/></svg></button>
  </div>
 </section>
 <svg class="mockups" viewBox="0 0 340 620" aria-label="Your mark on a business card, app icon and tote bag">
 <defs>
- <linearGradient id="cloth" x2="1" y2=".4"><stop stop-color="#b8a47f"/><stop offset=".065" stop-color="#f9eacc"/><stop offset=".16" stop-color="#e1caa1"/><stop offset=".32" stop-color="#f3dcb9"/><stop offset=".75" stop-color="#eedaba"/><stop offset=".94" stop-color="#cfb995"/><stop offset="1" stop-color="#f4e3c7"/></linearGradient>
- <linearGradient id="shine" x2=".4" y2="1"><stop stop-color="#fff" stop-opacity=".33"/><stop offset=".56" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#291744" stop-opacity=".24"/></linearGradient>
- <filter id="drop" x="-50%" y="-50%" width="210%" height="230%"><feDropShadow dx="5" dy="10" stdDeviation="9" flood-color="#37261b" flood-opacity=".27"/></filter>
+ <linearGradient id="cloth" x2="1" y2=".4"><stop stop-color="var(--sand-73)"/><stop offset=".065" stop-color="var(--cream-94)"/><stop offset=".16" stop-color="var(--gold-85)"/><stop offset=".32" stop-color="var(--cream-91)"/><stop offset=".75" stop-color="var(--sand-90)"/><stop offset=".94" stop-color="var(--sand-80)"/><stop offset="1" stop-color="var(--cream-92)"/></linearGradient>
+ <linearGradient id="shine" x2=".4" y2="1"><stop stop-color="var(--white)" stop-opacity=".33"/><stop offset=".56" stop-color="var(--white)" stop-opacity="0"/><stop offset="1" stop-color="var(--violet-26)" stop-opacity=".24"/></linearGradient>
+ <filter id="drop" x="-50%" y="-50%" width="210%" height="230%"><feDropShadow dx="5" dy="10" stdDeviation="9" flood-color="var(--coal-29)" flood-opacity=".27"/></filter>
  <filter id="fiber"><feTurbulence type="fractalNoise" baseFrequency=".77" numOctaves="3"/></filter>
 </defs>
 <g id="card" transform="translate(47 47) rotate(-12)" filter="url(#drop)">
- <rect y="10" width="240" height="135" rx="2" fill="#d7b799"/>
- <rect width="240" height="135" rx="2" fill="#ffc6a1"/>
+ <rect y="10" width="240" height="135" rx="2" fill="var(--sand-80-2)"/>
+ <rect width="240" height="135" rx="2" fill="var(--orange-87)"/>
  <rect width="240" height="135" fill="url(#shine)"/>
  <use href="#mark" style="color:var(--accent)" transform="translate(120 66) scale(.214)"/>
- <g fill="#3e2331" font-family="DM,Arial" font-weight="700" font-size="9"><text x="12" y="122">Spindle®</text><text x="228" y="122" text-anchor="end">Studio</text></g>
+ <g fill="var(--pink-30)" font-family="var(--font-text)" font-weight="700" font-size="9"><text x="12" y="122" id="cardName"></text><text x="228" y="122" text-anchor="end">Studio</text></g>
 </g>
 <g id="icon" transform="translate(100 181) rotate(12)" filter="url(#drop)">
- <rect y="6" width="138" height="138" rx="35" fill="#45324a"/>
+ <rect y="6" width="138" height="138" rx="35" fill="var(--pink-35)"/>
  <rect width="138" height="138" rx="35" style="fill:var(--accent)"/>
- <rect width="138" height="138" rx="35" fill="url(#shine)" stroke="#ffffff60" stroke-width="3"/>
- <use href="#mark" color="#fffbe9" transform="translate(69 69) scale(.25)"/>
+ <rect width="138" height="138" rx="35" fill="url(#shine)" stroke="var(--white-a38)" stroke-width="3"/>
+ <use href="#mark" color="var(--cream-99)" transform="translate(69 69) scale(.25)"/>
 </g>
 <g id="bag" transform="translate(62 438) rotate(-8)" filter="url(#drop)">
- <path d="M64 22C44-101 140-98 136 24" fill="none" stroke="#c2aa84" stroke-width="11"/>
- <path d="M57 22C39-100 132-97 128 25" fill="none" stroke="#ead8ad" stroke-width="12"/>
+ <path d="M64 22C44-101 140-98 136 24" fill="none" stroke="var(--gold-75)" stroke-width="11"/>
+ <path d="M57 22C39-100 132-97 128 25" fill="none" stroke="var(--gold-89)" stroke-width="12"/>
  <path d="M0 0Q91 7 186 0L180 116 187 153 172 183Q94 175 15 186L4 167 8 121Z" fill="url(#cloth)"/>
- <path d="M3 9Q84 16 182 9M11 166L41 153 24 159 34 53M170 61Q148 149 175 174M147 174L100 163" fill="none" stroke="#b0956a" stroke-width="2" opacity=".47"/>
+ <path d="M3 9Q84 16 182 9M11 166L41 153 24 159 34 53M170 61Q148 149 175 174M147 174L100 163" fill="none" stroke="var(--gold-68)" stroke-width="2" opacity=".47"/>
  <path d="M50 21C26-119 133-107 125 19" fill="none" stroke="url(#cloth)" stroke-width="13"/>
- <path d="M44 4l12 16M56 4 44 20m74-15 14 14m0-14-14 14" fill="none" stroke="#c4a46f" stroke-dasharray="1 1"/>
+ <path d="M44 4l12 16M56 4 44 20m74-15 14 14m0-14-14 14" fill="none" stroke="var(--gold-74)" stroke-dasharray="1 1"/>
  <use href="#mark" style="color:var(--accent)" transform="translate(93 93) scale(.25)"/>
  <rect width="160" height="150" x="13" y="16" filter="url(#fiber)" opacity=".14" style="mix-blend-mode:multiply"/>
 </g>
 </svg>
 </main>
 <script>
+// The drawing takes its colours from the :root tokens too
+const tokens = getComputedStyle(document.documentElement),
+  tones = {},
+  tone = (name) => (tones[name] ??= tokens.getPropertyValue(name).trim())
 const $ = (s) => document.querySelector(s)
 const each = (n, fn) => Array.from({ length: n }, (_, i) => fn(i)).join('')
 const shapes = [
@@ -400,16 +497,20 @@ const shapes = [
   ['Spike', 'M 0 -38 V -186 L 60 -84'],
 ]
 const inks = [
-  ['Violet', '#5c32d5'],
-  ['Tangerine', '#eb4828'],
-  ['Forest', '#197057'],
-  ['Ink', '#211b24'],
+  ['Violet', tone('--accent')],
+  ['Tangerine', tone('--red-63')],
+  ['Forest', tone('--teal-49')],
+  ['Ink', tone('--ink')],
 ]
 let chosen = 0,
   ink = 0,
   n = 8,
   path = shapes[0][1],
   drawing = null
+// Every change that loses a drawing can be taken back
+const past = []
+const keep = () => past.push({ n, ink, chosen, path })
+$('#cardName').textContent = $('.brand').textContent.trim()
 const stroke = (id, count) =>
   each(count, (i) => '<use href="#' + id + '" transform="rotate(' + (360 * i) / count + ')"/>')
 const guide = () =>
@@ -426,13 +527,14 @@ const guide = () =>
   each(
     120,
     (i) =>
-      '<path transform="rotate(' + 3 * i + ')" d="M0 -237v' + (i % 10 ? '3' : '8') + '" stroke="#6e6762"/>',
+      '<path transform="rotate(' + 3 * i + ')" d="M0 -237v' + (i % 10 ? '3' : '8') + '" stroke="var(--brown-52)"/>',
   )
 function render() {
   $('#markLine').setAttribute('d', path)
   $('#mark').innerHTML = stroke('markLine', n)
   $('#guides').innerHTML = guide()
   $('output').textContent = n + ' repeats'
+  $('#undo').disabled = !past.length
   $('#minus').disabled = n === 3
   $('#plus').disabled = n === 16
   document.documentElement.style.setProperty('--accent', inks[ink][1])
@@ -451,6 +553,7 @@ shapes.forEach(([name, d], i) => {
     stroke('seed' + i, 6) +
     '</svg>'
   b.onclick = () => {
+    keep()
     chosen = i
     path = d
     render()
@@ -475,13 +578,20 @@ $('#plus').onclick = () => {
   n++
   render()
 }
+$('#undo').onclick = () => {
+  ;({ n, ink, chosen, path } = past.pop())
+  render()
+}
 $('#reset').onclick = () => {
+  keep()
   n = 8
   ink = chosen = 0
   path = shapes[0][1]
   render()
 }
 const grid = $('#draw')
+// A tap changes nothing: the new stroke starts once the pointer has really moved
+let from = null
 function point(e) {
   const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(grid.getScreenCTM().inverse())
   const k = Math.max(1, Math.hypot(p.x, p.y) / 217)
@@ -491,14 +601,19 @@ grid.onpointerdown = (e) => {
   if (drawing !== null || e.button !== 0) return
   drawing = e.pointerId
   grid.setPointerCapture(drawing)
-  const [x, y] = point(e)
-  path = 'M' + x + ' ' + y + 'l.1 0'
-  chosen = -1
-  render()
+  from = point(e)
 }
 grid.onpointermove = (e) => {
   if (drawing !== e.pointerId) return
   const [x, y] = point(e)
+  if (from) {
+    if (Math.hypot(x - from[0], y - from[1]) < 12) return
+    keep()
+    path = 'M' + from[0] + ' ' + from[1] + 'l.1 0'
+    chosen = -1
+    from = null
+    render()
+  }
   const segment = 'L' + x + ' ' + y
   if (!path.endsWith(segment) && path.length < 20000) path += segment
   $('#markLine').setAttribute('d', path)
@@ -543,6 +658,25 @@ function layout() {
 narrow.addEventListener('change', layout)
 layout()
 render()
+// Type any words over the headline: they wrap, and get smaller only when they need more room.
+// lines is how many lines of the full size it may take up
+function fitHeadline(h, lines, width = () => h.parentElement.clientWidth) {
+  const words = document.createRange()
+  const fit = () => {
+    h.style.fontSize = ''
+    const style = getComputedStyle(h),
+      tall = parseFloat(style.lineHeight) * lines + 2
+    for (let size = parseFloat(style.fontSize); size > 26; h.style.fontSize = (size *= 0.96) + 'px') {
+      words.selectNodeContents(h)
+      if (words.getBoundingClientRect().width <= width() + 2 && h.offsetHeight <= tall) break
+    }
+  }
+  document.fonts.ready.then(fit)
+  addEventListener('resize', fit)
+  fit()
+  return fit
+}
+fitHeadline($('h1'), innerWidth > 800 ? 3.2 : 2, () => innerWidth * (innerWidth > 800 ? 0.25 : 0.9))
 </script>
 </body>
 </html>

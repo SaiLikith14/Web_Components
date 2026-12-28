@@ -1,6 +1,6 @@
 # Bottom Bar
 
-Build a docked call to action for Spoke, a fictional bike insurer. It is a slim bar at the bottom of the screen that opens upward into a small quote. It is polite: it never opens by itself, never blocks the page, and goes away when it is told to. A short headline beside a photograph stands in for the page behind it.
+Build a docked call to action for Spoke, a fictional bike insurer. It is a slim bar at the bottom of the screen that opens upward into a small quote. It is fixed to the screen, so it follows the visitor down the whole page. It is polite: it never opens by itself, never blocks the page, and goes away when it is told to. A short headline beside a photograph stands in for the page behind it.
 
 ## Composition
 
@@ -10,39 +10,17 @@ The bar is as wide as the page and 88px tall: the offer on the left in one line,
 
 Cobalt blue with white text for the bar, and one warm yellow for the main button. The page behind is warm peach with a photograph of a cyclist against a low sun. Mona Sans, 800 and wide for the price, 600 for controls. The top corners of the bar are rounded and nothing else is. No blurred glass, no pulsing, no bell, no badge.
 
-## Exact values
-
-Match these values. They were measured from the finished component.
-
-**Colours**
-
-- `#2d1912` bg (page background, fills, text)
-- `#fcfaf4` ink (text)
-- `#fecca7` sky (fills)
-- `#0040bb` blue (fills)
-- `#022c91` deep (hover)
-- `#cedffd` pale (text)
-- `#ffc82f` sun (fills)
-- `#ffe183` lift (hover)
-- `#fcfaf4` focus (focus ring)
-
-**Type and sizes**
-
-- Largest words ("Ride it like you own it.") at 1440px wide: Mona Sans, 103px, weight 800, line height 0.94, letter spacing -0.045em. At 390px wide: 66.3px.
-- Body text: Mona Sans, 14px, weight 400, line height 1.45, letter spacing 0, in `#2d1912`.
-- Main button "See my price": 60px tall, corners 30px, side padding 28px, 19px at weight 800, `#2d1912` on `#ffc82f`. Full width on phones.
-
 ## Interaction
 
 The button "See my price" opens the bar; the panel slides up in 360ms. The slider sets the value of the bike from $200 to $6,000, and the price follows: $2 a month plus 0.6 percent of the value, and half as much again with crash cover. The button repeats the price: "Cover it for $8 a month". Escape closes the panel. Putting the bar away leaves the tab, and the choice can be remembered by the page that uses it.
 
 ## Accessibility and fallbacks
 
-The bar is a labelled region, not a dialog, so the page stays usable. The opening button has `aria-expanded`, focus moves to the slider when it opens and back when it closes. The slider speaks its value in dollars. The closed panel is really hidden. The page gets space at its foot, so the bar never hides the last line. Reduced motion opens it without the slide.
+The bar is a labelled region, not a dialog, so the page stays usable. The opening button has `aria-expanded`, focus moves to the slider when it opens and back when it closes. The slider speaks its value in dollars. The closed panel is really hidden. The page gets space at its foot, so the bar never hides the last line: once the sample page is deleted, the section itself is an empty strip as tall as the bar. Reduced motion opens it without the slide.
 
 ## Content
 
-Page: "Ride it like you own it." Bar: "Bike stolen? Get it back or get it paid." with "Cover for theft and crashes, from $4 a month". Buttons: "See my price", "Cover it for $8 a month". Prices are samples and not an insurance offer.
+Page: "Ride it like you own it." Bar: "Bike stolen? Get it back or get it paid." with "Theft cover from $3 a month". Buttons: "See my price", "Cover it for $8 a month". The lowest price in the bar is worked out from the same rule as the slider, so the two always agree. Prices are samples and not an insurance offer. To use it, put the section last in your page, delete the marked sample page inside it, and type over the words. Change the rule in `cost()` for your own prices, or delete the panel and let the button lead to your own page. It suits a clinic, a software trial, a shop or a trade.
 
 ## Dependencies
 
@@ -54,7 +32,8 @@ Use the project's own component structure, fonts, spacing and colour tokens wher
 
 ## Acceptance checks
 
-- The price matches the rule for every value.
+- The bar stays at the foot of the screen while the page scrolls, and works with the sample page deleted.
+- The price matches the rule for every value, and the lowest price is the one in the bar.
 - Escape and the close button both return focus to where it was.
 - The bar can be put away and brought back.
 - Nothing opens by itself.

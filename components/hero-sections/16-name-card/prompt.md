@@ -1,6 +1,6 @@
 # Name Card
 
-Build a portfolio hero for Noa Winter, a fictional designer of objects and rooms. The page holds a name set as wide as the screen, one sentence, and an index of six projects. Moving through the index changes one large photograph.
+Build a portfolio hero for Noa Winter, a fictional designer of objects and rooms. The page holds a name set as wide as the screen, whatever its length, one sentence, and an index of six projects. Moving through the index changes one large photograph.
 
 ## Composition
 
@@ -8,7 +8,7 @@ The name runs along the bottom of the screen at full width. Above it, the photo 
 
 ## Art direction
 
-A cool light grey page and near-black text, and no other colour, so the photographs bring all of it. Set everything in Host Grotesk at weight 400. The name uses very tight spacing and a line height of 0.8. Photos have square corners. There are no lines between index rows and no numbers beside them.
+A cool light grey page and near-black text, and no other colour, so the photographs bring all of it. Set everything in Host Grotesk at weight 400. The name uses very tight spacing and a line height of 0.84. A short name fills one line; a long one breaks into two or three even lines and gets smaller, so it never leaves the screen. Photos have square corners. There are no lines between index rows and no numbers beside them.
 
 ## Exact values
 
@@ -24,7 +24,7 @@ Match these values. They were measured from the finished component.
 
 **Type and sizes**
 
-- Largest words ("Noa Winter") at 1440px wide: Host Grotesk, 306.2px, weight 400, line height 0.78, letter spacing -0.075em. At 390px wide: 77px.
+- Largest words ("Noa Winter") at 1440px wide: Host Grotesk, 299.9px, weight 400, line height 0.84, letter spacing -0.075em. At 390px wide: 77.9px.
 - Body text: Host Grotesk, 30px, weight 400, line height 1.18, letter spacing -0.03em, in `#0d1012`.
 - Main button "Write to me": 42px tall, corners 0px, side padding 0px, 18px at weight 500, `#0d1012`.
 
@@ -38,7 +38,7 @@ The index is a list of buttons with `aria-pressed`, and the caption is a status 
 
 ## Content
 
-Name: "Noa Winter". Sentence: "I design objects, rooms and now and then a building." Link: "Write to me". Six invented projects with a short title and a plain caption. Say that they are samples, and credit the photographers.
+Name: "Noa Winter". Sentence: "I design objects, rooms and now and then a building." Link: "Write to me". Six invented projects with a short title and a plain caption. Say that they are samples, and credit the photographers. To use your own, type plain text over the name, and give each project a photo in the photo list and a button in the index, in the same order; the caption is the text in its `data-about`. Any photo works, because it fills its frame.
 
 ## Dependencies
 

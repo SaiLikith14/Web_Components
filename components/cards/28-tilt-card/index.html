@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tilt and They Dance cards for Studio Barefoot</title>
-<meta name="description" content="Eight dancers inside one ribbed card, like the old wobble pictures. Tilt it and one pose turns into the next.">
+<meta name="description" content="Eight dance classes in one big card. Tilt it, one dancer turns into the next, and book the class.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
@@ -16,6 +16,7 @@
 :root {
   --ln-bg: oklch(66% 0.205 32);
   --ln-ink: oklch(18% 0.04 25);
+  --ln-deep: oklch(27% 0.07 25);
   --ln-shade: oklch(30% 0.12 28 / 0.55);
   --ln-focus: var(--ln-ink);
   --ln-poster: "Abril Fatface", Didot, "Bodoni MT", serif;
@@ -34,8 +35,11 @@ body { background: var(--ln-bg); color: var(--ln-ink); font-family: var(--ln-fon
 .ln :focus-visible { outline: 3px solid var(--ln-focus); outline-offset: 3px; }
 
 .ln { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 40px; height: 100svh; min-height: 620px; padding: 4svh max(32px, calc((100vi - 1680px) / 2)); font-size: 1.125rem; font-weight: 500; overflow: clip; }
-.ln h2 { container-type: inline-size; }
-.ln h2 span { display: block; font: 400 min(27cqi, 19svh)/0.92 var(--ln-poster); letter-spacing: -0.025em; }
+.ln-head { container-type: inline-size; }
+.ln h2 { font: 400 min(30cqi, 19svh)/0.94 var(--ln-poster); letter-spacing: -0.025em; overflow-wrap: break-word; }
+.ln h2 span { display: block; }
+.ln-set { height: 100%; list-style: none; }
+.ln-set, .ln-set li { border-radius: inherit; }
 .ln-stage { height: 92svh; min-height: 570px; aspect-ratio: 3 / 4; max-width: 50vi; perspective: 1400px; }
 .ln-card { position: relative; height: 100%; border-radius: 14px; box-shadow: 0 36px 50px -22px var(--ln-shade); touch-action: pan-y; cursor: grab; }
 .ln-card:active { cursor: grabbing; }
@@ -43,27 +47,37 @@ body { background: var(--ln-bg); color: var(--ln-ink); font-family: var(--ln-fon
 .ln[data-js] .ln-card img { position: absolute; inset: 0; visibility: hidden; }
 .ln[data-js] .ln-card img[data-on] { visibility: visible; }
 .ln-card canvas { position: absolute; inset: 0; }
-.ln:not([data-js]) .ln-card { display: flex; gap: 12px; overflow-x: auto; }
-.ln:not([data-js]) .ln-card img { flex: none; }
+.ln[data-js] .ln-set :is(b, span, a) { display: none; }
+.ln:not([data-js]) .ln-card { box-shadow: none; }
+.ln:not([data-js]) .ln-set { display: flex; gap: 20px; overflow-x: auto; }
+.ln:not([data-js]) .ln-set li { flex: none; display: flex; flex-direction: column; width: 90%; }
+.ln:not([data-js]) .ln-card img { flex: 1; min-height: 0; margin-bottom: 8px; }
+.ln-set a { color: inherit; }
 .ln-side { align-self: end; }
-.ln-side b { display: block; font: 400 2.5rem/1.05 var(--ln-poster); }
-.ln-turn { display: flex; gap: 8px; margin-block: 20px 24px; }
-.ln-turn button { display: grid; place-items: center; width: 64px; height: 64px; padding: 0; border: 0; border-radius: 50%; background: var(--ln-ink); color: var(--ln-bg); cursor: pointer; }
-.ln-turn button:hover { background: transparent; box-shadow: inset 0 0 0 2px var(--ln-ink); color: var(--ln-ink); }
+.ln-side b { display: block; margin-bottom: 8px; font: 400 2.5rem/1.05 var(--ln-poster); }
+.ln-book { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; margin-top: 20px; padding: 0 28px; border-radius: 28px; background: var(--ln-ink); color: var(--ln-bg); font-weight: 700; text-decoration: none; white-space: nowrap; }
+.ln-book:hover { background: var(--ln-deep); }
+.ln-book:active { translate: 0 1px; }
+.ln-turn { display: flex; align-items: center; gap: 8px; margin-block: 16px 24px; }
+.ln-turn span { margin-left: 8px; }
+.ln-turn button { display: grid; place-items: center; width: 56px; height: 56px; padding: 0; border: 2px solid var(--ln-ink); border-radius: 50%; background: transparent; color: var(--ln-ink); cursor: pointer; }
+.ln-turn button:hover { background: var(--ln-ink); color: var(--ln-bg); }
 .ln-turn button:active { translate: 0 1px; }
 .ln-turn svg { width: 28px; }
 .ln-by { font-size: 0.9375rem; line-height: 1.4; }
 .ln-by a { color: inherit; white-space: nowrap; }
-.ln:not([data-js]) .ln-turn { display: none; }
+.ln:not([data-js]) :is(.ln-turn, .ln-book, .ln-now) { display: none; }
 
 @media (max-width: 767px), (max-width: 1023px) and (orientation: portrait) {
   .ln { grid-template-columns: minmax(0, 1fr); gap: 16px; height: auto; min-height: 100svh; padding: 20px; }
-  .ln h2 span { display: inline; font-size: min(12.6cqi, 6rem); }
+  .ln h2 { font-size: min(12.6cqi, 6rem); }
   .ln-stage { justify-self: center; height: auto; min-height: 0; width: min(100%, 43svh); max-width: none; }
   .ln-side { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px 16px; }
-  .ln-side b { font-size: 1.75rem; }
-  .ln-turn { margin: 0; }
-  .ln-turn button { width: 56px; height: 56px; }
+  .ln-side b { margin-bottom: 4px; font-size: 1.75rem; }
+  .ln-turn { grid-column: 2; grid-row: 1; margin: 0; }
+  .ln-turn span { display: none; }
+  .ln-turn button { width: 52px; height: 52px; }
+  .ln-book { grid-column: 1 / -1; margin-top: 4px; }
   .ln-by { grid-column: 1 / -1; }
 }
 </style>
@@ -71,19 +85,21 @@ body { background: var(--ln-bg); color: var(--ln-ink); font-family: var(--ln-fon
 <body>
 <main>
   <section class="ln" aria-labelledby="ln-title">
-    <h2 id="ln-title"><span>Tilt it </span><span>and they </span><span>dance.</span></h2>
+    <div class="ln-head"><h2 id="ln-title"><span>Tilt it</span> <span>and they</span> <span>dance.</span></h2></div>
     <div class="ln-stage"><div class="ln-card">
-      <img src="https://images.unsplash.com/photo-1796849425739-314cc6548209?w=1100&amp;q=80&amp;auto=format&amp;fit=crop" alt="A dancer in a wide orange skirt kicks one leg straight up" data-name="Big skirt, Monday" crossorigin="anonymous" draggable="false">
-      <img src="https://images.unsplash.com/photo-1789752388201-d9abc7183ae2?w=1100&amp;q=80&amp;auto=format&amp;fit=crop" alt="A dancer in pale tulle bends back in pink light" data-name="Tulle, Tuesday" crossorigin="anonymous" draggable="false">
-      <img src="https://images.unsplash.com/photo-1759805079657-2c2e0b37fb0b?w=1100&amp;q=80&amp;auto=format&amp;fit=crop" alt="A dancer in a blue robe turns with wide sleeves" data-name="Blue robe, Wednesday" crossorigin="anonymous" loading="lazy" draggable="false">
-      <img src="https://images.unsplash.com/photo-1685287919486-76be62ed72a5?w=1100&amp;q=80&amp;auto=format&amp;fit=crop" alt="A barefoot dancer in a red and turquoise dress leans over" data-name="Long sleeves, Thursday" crossorigin="anonymous" loading="lazy" draggable="false">
-      <img src="https://images.unsplash.com/photo-1675806536873-b63cec6ce750?w=1100&amp;q=80&amp;auto=format&amp;fit=crop" alt="A ballet dancer in the middle of a leap" data-name="Leaps, Friday" crossorigin="anonymous" loading="lazy" draggable="false">
-      <img src="https://images.unsplash.com/photo-1690267286998-bae912638f40?w=1100&amp;q=80&amp;auto=format&amp;fit=crop" alt="A dancer in loose clothes bends back in a spotlight" data-name="Solo, Saturday" crossorigin="anonymous" loading="lazy" draggable="false">
-      <img src="https://images.unsplash.com/photo-1790342163187-9ab138d4d479?w=1100&amp;q=80&amp;auto=format&amp;fit=crop" alt="A dancer in a red dress turns outdoors on stone" data-name="Outside, Sunday" crossorigin="anonymous" loading="lazy" draggable="false">
-      <img src="https://images.unsplash.com/photo-1675806528444-75a88ed9c014?w=1100&amp;q=80&amp;auto=format&amp;fit=crop" alt="A ballet dancer stands on one toe with one leg high" data-name="Balance, every day" crossorigin="anonymous" loading="lazy" draggable="false">
+      <ul class="ln-set">
+        <li><img src="https://images.unsplash.com/photo-1796849425739-314cc6548209?w=1100&amp;q=80&amp;auto=format&amp;fit=crop" alt="A dancer in a wide orange skirt kicks one leg straight up" crossorigin="anonymous" draggable="false"><b>Big skirts</b><span>Mondays at 18:00, $18</span><a href="#big-skirts">Book this class</a></li>
+        <li><img src="https://images.unsplash.com/photo-1789752388201-d9abc7183ae2?w=1100&amp;q=80&amp;auto=format&amp;fit=crop" alt="A dancer in pale tulle bends back in pink light" crossorigin="anonymous" draggable="false"><b>Soft ballet</b><span>Tuesdays at 19:00, $18</span><a href="#soft-ballet">Book this class</a></li>
+        <li><img src="https://images.unsplash.com/photo-1759805079657-2c2e0b37fb0b?w=1100&amp;q=80&amp;auto=format&amp;fit=crop" alt="A dancer in a blue robe turns with wide sleeves" crossorigin="anonymous" loading="lazy" draggable="false"><b>Sleeves and turns</b><span>Wednesdays at 18:30, $20</span><a href="#sleeves-and-turns">Book this class</a></li>
+        <li><img src="https://images.unsplash.com/photo-1685287919486-76be62ed72a5?w=1100&amp;q=80&amp;auto=format&amp;fit=crop" alt="A barefoot dancer in a red and turquoise dress leans over" crossorigin="anonymous" loading="lazy" draggable="false"><b>Slow and low</b><span>Thursdays at 18:00, $18</span><a href="#slow-and-low">Book this class</a></li>
+        <li><img src="https://images.unsplash.com/photo-1675806536873-b63cec6ce750?w=1100&amp;q=80&amp;auto=format&amp;fit=crop" alt="A ballet dancer in the middle of a leap" crossorigin="anonymous" loading="lazy" draggable="false"><b>Leaps</b><span>Fridays at 17:30, $22</span><a href="#leaps">Book this class</a></li>
+        <li><img src="https://images.unsplash.com/photo-1690267286998-bae912638f40?w=1100&amp;q=80&amp;auto=format&amp;fit=crop" alt="A dancer in loose clothes bends back in a spotlight" crossorigin="anonymous" loading="lazy" draggable="false"><b>Your own solo</b><span>Saturdays at 11:00, $25</span><a href="#your-own-solo">Book this class</a></li>
+        <li><img src="https://images.unsplash.com/photo-1790342163187-9ab138d4d479?w=1100&amp;q=80&amp;auto=format&amp;fit=crop" alt="A dancer in a red dress turns outdoors on stone" crossorigin="anonymous" loading="lazy" draggable="false"><b>Outside</b><span>Sundays at 10:00, $12</span><a href="#outside">Book this class</a></li>
+        <li><img src="https://images.unsplash.com/photo-1675806528444-75a88ed9c014?w=1100&amp;q=80&amp;auto=format&amp;fit=crop" alt="A ballet dancer stands on one toe with one leg high" crossorigin="anonymous" loading="lazy" draggable="false"><b>Balance</b><span>Every day at 8:00, $10</span><a href="#balance">Book this class</a></li>
+      </ul>
       <canvas aria-hidden="true"></canvas>
     </div></div>
-    <div class="ln-side"><p role="status"><b data-dance>Big skirt, Monday</b><span data-count>1 of 8</span></p><div class="ln-turn"><button type="button" aria-label="Previous dancer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button><button type="button" aria-label="Next dancer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div><p class="ln-by">Sample school. Photos on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a> by <a href="https://unsplash.com/@aleksey97?utm_source=component_library&amp;utm_medium=referral">Ryan H</a>, <a href="https://unsplash.com/@nazinamari?utm_source=component_library&amp;utm_medium=referral">Marina Nazina</a>, <a href="https://unsplash.com/@jlicas?utm_source=component_library&amp;utm_medium=referral">John Licas</a>, <a href="https://unsplash.com/@dynamicwang?utm_source=component_library&amp;utm_medium=referral">Dynamic Wang</a>, <a href="https://unsplash.com/@itsleiladehaan?utm_source=component_library&amp;utm_medium=referral">Leila de Haan</a> and <a href="https://unsplash.com/@soujest?utm_source=component_library&amp;utm_medium=referral">Sou Jest</a>.</p></div>
+    <div class="ln-side"><p class="ln-now" role="status"><b data-dance></b><span data-facts></span></p><a class="ln-book" href="#" data-primary></a><div class="ln-turn"><button type="button" aria-label="Previous dancer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button><button type="button" aria-label="Next dancer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button><span data-count></span></div><p class="ln-by">Sample classes and prices. Photos on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a> by <a href="https://unsplash.com/@aleksey97?utm_source=component_library&amp;utm_medium=referral">Ryan H</a>, <a href="https://unsplash.com/@nazinamari?utm_source=component_library&amp;utm_medium=referral">Marina Nazina</a>, <a href="https://unsplash.com/@jlicas?utm_source=component_library&amp;utm_medium=referral">John Licas</a>, <a href="https://unsplash.com/@dynamicwang?utm_source=component_library&amp;utm_medium=referral">Dynamic Wang</a>, <a href="https://unsplash.com/@itsleiladehaan?utm_source=component_library&amp;utm_medium=referral">Leila de Haan</a> and <a href="https://unsplash.com/@soujest?utm_source=component_library&amp;utm_medium=referral">Sou Jest</a>.</p></div>
   </section>
 </main>
 <script>
@@ -92,22 +108,50 @@ body { background: var(--ln-bg); color: var(--ln-ink); font-family: var(--ln-fon
   const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
   root.dataset.js = '';
 
-  const card = $('.ln-card'), photos = $$('.ln-card img'), canvas = $('canvas'), still = matchMedia('(prefers-reduced-motion: reduce)');
+  // Any headline works. Type plain text in the heading: it is split into even lines and only shrinks when it has to.
+  // To choose the lines yourself, wrap each one in a <span>. room() returns the space the words may use, in pixels.
+  const typed = new WeakMap();
+  function fitHeadline(h, { lines = 3, room }) {
+    if (!typed.has(h)) typed.set(h, { words: h.textContent.trim().split(/\s+/), own: [...h.querySelectorAll(':scope > span')].map((s) => s.textContent.trim().replace(/\s+/g, ' ')).filter(Boolean) });
+    h.style.fontSize = '';
+    const { words, own } = typed.get(h), css = getComputedStyle(h), cap = parseFloat(css.fontSize), high = (parseFloat(css.lineHeight) || cap * 1.1) / cap, { width, height } = room();
+    const pen = fitHeadline.pen ??= document.createElement('canvas').getContext('2d');
+    pen.font = `${css.fontStyle} ${css.fontWeight} ${cap}px ${css.fontFamily}`; pen.letterSpacing = css.letterSpacing === 'normal' ? '0px' : css.letterSpacing;
+    const long = (t) => pen.measureText(css.textTransform === 'uppercase' ? t.toUpperCase() : t).width, size = (set) => Math.min(cap, (cap * width) / Math.max(...set.map(long)), height / (set.length * high));
+    // The most even way to break the words into n lines
+    const split = (from, n) => {
+      if (n === 1) return [words.slice(from).join(' ')];
+      let best = null, least = Infinity;
+      for (let i = from + 1; i <= words.length - n + 1; i++) { const set = [words.slice(from, i).join(' '), ...split(i, n - 1)], w = Math.max(...set.map(long)); if (w < least) { least = w; best = set; } }
+      return best;
+    };
+    const ways = Array.from({ length: Math.min(lines, words.length) }, (_, i) => split(0, i + 1)), top = Math.max(...ways.map(size));
+    const set = own.length > 1 && size(own) >= top * 0.8 ? own : ways.find((w) => size(w) >= top * 0.94), px = Math.floor(size(set) * 10) / 10;
+    h.removeAttribute('aria-label');
+    h.replaceChildren(...set.flatMap((t, i) => { const s = document.createElement('span'); s.style.display = 'block'; s.style.whiteSpace = 'nowrap'; s.textContent = t; return i ? [' ', s] : [s]; }));
+    h.style.fontSize = `${px}px`;
+    return { lines: set, px };
+  }
+  const title = $('.ln h2'), head = title.parentElement, side = $('.ln-side');
+  function fit() { const low = side.getBoundingClientRect().top > head.getBoundingClientRect().top + 200 && head.offsetWidth < root.clientWidth * 0.6, cap = (title.style.fontSize = '', parseFloat(getComputedStyle(title).fontSize)); fitHeadline(title, { lines: low ? 6 : 3, room: () => ({ width: head.clientWidth, height: low ? root.clientHeight * 0.86 : cap * 2.3 }) }); }
+  document.fonts.ready.then(fit); let wide = 0; new ResizeObserver(() => { if (root.clientWidth !== wide) { wide = root.clientWidth; fit(); } }).observe(root);
+
+  const card = $('.ln-card'), classes = $$('.ln-set li'), photos = classes.map((c) => c.querySelector('img')), book = $('.ln-book'), canvas = $('canvas'), still = matchMedia('(prefers-reduced-motion: reduce)');
   const N = photos.length, wrap = (i) => ((i % N) + N) % N; let shown = -1, step = null;
-  function show(n) { n = wrap(n); if (n === shown) return; shown = n; photos.forEach((p, i) => p.toggleAttribute('data-on', i === n)); photos[wrap(n + 1)].loading = photos[wrap(n - 1)].loading = 'eager'; $('[data-dance]').textContent = photos[n].dataset.name; $('[data-count]').textContent = `${n + 1} of ${N}`; }
+  function show(n) { n = wrap(n); if (n === shown) return; shown = n; photos.forEach((p, i) => p.toggleAttribute('data-on', i === n)); photos[wrap(n + 1)].loading = photos[wrap(n - 1)].loading = 'eager'; const c = classes[n], link = c.querySelector('a'); $('[data-dance]').textContent = c.querySelector('b').textContent; $('[data-facts]').textContent = c.querySelector('span').textContent; book.textContent = link.textContent; book.href = link.getAttribute('href'); $('[data-count]').textContent = `${n + 1} of ${N}`; }
   show(0); $$('.ln-turn button').forEach((b, i) => b.addEventListener('click', () => { const d = i ? 1 : -1; if (step) step(d); else show(shown + d); }));
 
   const RIBS = `#version 300 es
   precision highp float;
-  in vec2 uv; out vec4 o; uniform sampler2D uOne, uTwo; uniform vec4 uFitA, uFitB; uniform float uAt, uRibs, uTilt;
-  vec3 pick(float side, vec2 q, float slip) { q.x = clamp(0.5 + (q.x - 0.5) * 0.93 + slip * 0.05, 0.0, 1.0); return side < 0.5 ? texture(uOne, q * uFitA.xy + uFitA.zw).rgb : texture(uTwo, q * uFitB.xy + uFitB.zw).rgb; }
+  in vec2 uv; out vec4 o; uniform sampler2D uOne, uTwo; uniform vec4 uFitA, uFitB; uniform float uAt, uRibs, uTilt, uLive; // uLive is 0 while the card rests, so the photo is clean, and 1 while it moves
+  vec3 pick(float side, vec2 q, float slip) { q.x = clamp(0.5 + (q.x - 0.5) * 0.93 + slip * 0.05 * uLive, 0.0, 1.0); return side < 0.5 ? texture(uOne, q * uFitA.xy + uFitA.zw).rgb : texture(uTwo, q * uFitB.xy + uFitB.zw).rgb; }
   void main() {
     vec2 p = vec2(uv.x, 1.0 - uv.y); float n = p.x * uRibs, rib = floor(n), f = fract(n) * 2.0 - 1.0, mid = (rib + 0.5) / uRibs;
     // What a rib shows depends on the tilt, on its place on the card and on where the rib is hit
-    float see = uAt + (mid - 0.5) * 0.46 + f * 0.085, turn = smoothstep(0.43, 0.57, see); vec2 q = vec2(mix(p.x, mid, 0.55), p.y);
+    float see = uAt + (mid - 0.5) * 0.46 + f * 0.085, turn = smoothstep(0.43, 0.57, see); vec2 q = vec2(mix(p.x, mid, 0.55 * uLive), p.y);
     vec3 a = pick(0.0, q, see), b = pick(1.0, q, see - 1.0), c = mix(a, b, turn); float ghost = turn * (1.0 - turn) * 4.0; c += ghost * 0.10;
-    float curve = sqrt(max(0.0, 1.0 - f * f * 0.92)), busy = min(1.0, abs(uTilt) * 2.6); c *= mix(1.0, 0.80 + 0.26 * curve, 0.55 + 0.45 * busy);
-    float glint = pow(max(0.0, 1.0 - abs(f - clamp(uTilt * 1.5 + (mid - 0.5) * 0.9, -0.95, 0.95))), 7.0), sweep = exp(-pow((mid - 0.30 + p.y * 0.18 - uTilt * 1.6) * 3.4, 2.0)); c += glint * (0.05 + 0.34 * sweep * (0.35 + busy * 0.65));
+    float curve = sqrt(max(0.0, 1.0 - f * f * 0.92)), busy = min(1.0, abs(uTilt) * 2.6); c *= mix(1.0, 0.80 + 0.26 * curve, (0.55 + 0.45 * busy) * uLive);
+    float glint = pow(max(0.0, 1.0 - abs(f - clamp(uTilt * 1.5 + (mid - 0.5) * 0.9, -0.95, 0.95))), 7.0), sweep = exp(-pow((mid - 0.30 + p.y * 0.18 - uTilt * 1.6) * 3.4, 2.0)); c += uLive * glint * (0.05 + 0.34 * sweep * (0.35 + busy * 0.65));
     o = vec4(c, 1.0);
   }`;
   function start() {
@@ -116,7 +160,7 @@ body { background: var(--ln-bg); color: var(--ln-ink); font-family: var(--ln-fon
     const prog = gl.createProgram();
     for (const [type, src] of [[gl.VERTEX_SHADER, '#version 300 es\nout vec2 uv;\nvoid main() { uv = vec2(gl_VertexID % 2, gl_VertexID / 2) * 2.0; gl_Position = vec4(uv * 2.0 - 1.0, 0.0, 1.0); }'], [gl.FRAGMENT_SHADER, RIBS]]) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); gl.attachShader(prog, s); }
     gl.linkProgram(prog); gl.useProgram(prog); const spot = {}, u = (k) => (spot[k] ??= gl.getUniformLocation(prog, k)), made = new Map(); gl.uniform1i(u('uTwo'), 1);
-    let W = 1, H = 1, at = 0, goal = 0, speed = 0, lean = 0, hover = 0, tilt = 0, drag = null, raf = 0, last = 0;
+    let W = 1, H = 1, at = 0, goal = 0, speed = 0, lean = 0, hover = 0, tilt = 0, live = 0, drag = null, moved = 0, raf = 0, last = 0;
     const loaded = (i) => { const im = photos[wrap(i)]; im.loading = 'eager'; return im.complete && im.naturalWidth > 0; };
     function use(unit, i, fit) {
       const im = photos[wrap(i)]; gl.activeTexture(gl.TEXTURE0 + unit);
@@ -124,19 +168,19 @@ body { background: var(--ln-bg); color: var(--ln-ink); font-family: var(--ln-fon
       gl.bindTexture(gl.TEXTURE_2D, made.get(im)); const s = Math.max(W / im.naturalWidth, H / im.naturalHeight), fx = W / (im.naturalWidth * s), fy = H / (im.naturalHeight * s), [px, py] = getComputedStyle(im).objectPosition.split(' ').map((v) => parseFloat(v) / 100); gl.uniform4f(u(fit), fx, fy, (1 - fx) * px, (1 - fy) * py);
     }
     function draw() {
-      const p = at + lean * 0.34, one = Math.floor(p + 1e-5), ok = loaded(one) && loaded(one + 1); canvas.style.visibility = ok ? '' : 'hidden'; show(Math.round(at)); if (!ok) return;
-      use(0, one, 'uFitA'); use(1, one + 1, 'uFitB'); gl.uniform1f(u('uAt'), p - one); gl.uniform1f(u('uTilt'), tilt); gl.uniform1f(u('uRibs'), Math.round(W / 7)); gl.drawArrays(gl.TRIANGLES, 0, 3); card.style.transform = tilt ? `rotateY(${(tilt * -42).toFixed(2)}deg)` : '';
+      const p = at + lean * 0.34 * live, one = Math.floor(p + 1e-5), ok = loaded(one) && loaded(one + 1); canvas.style.visibility = ok ? '' : 'hidden'; show(Math.round(drag ? at : goal)); if (!ok) return;
+      use(0, one, 'uFitA'); use(1, one + 1, 'uFitB'); gl.uniform1f(u('uAt'), p - one); gl.uniform1f(u('uTilt'), tilt); gl.uniform1f(u('uLive'), live); gl.uniform1f(u('uRibs'), Math.round(W / 7)); gl.drawArrays(gl.TRIANGLES, 0, 3); card.style.transform = tilt ? `rotateY(${(tilt * -42).toFixed(2)}deg)` : '';
     }
     function frame(now) {
-      raf = 0; const dt = Math.min(0.034, (now - last) / 1000), was = at; last = now;
+      raf = 0; const dt = Math.max(0.001, Math.min(0.034, (now - last) / 1000)), was = at; last = now;
       if (drag) at += (goal - at) * (1 - Math.exp(-dt * 18)); else { speed += ((goal - at) * 17 - speed * 6.4) * dt; at += speed * dt; }
-      lean += ((drag ? 0 : hover) - lean) * (1 - Math.exp(-dt * 7)); const want = Math.max(-0.6, Math.min(0.6, ((at - was) / dt) * 0.16 + lean * 0.30 + (drag ? (goal - drag.from) * 0.35 : 0))); tilt += (want - tilt) * (1 - Math.exp(-dt * 9));
-      const busy = !!drag || Math.abs(goal - at) > 0.0006 || Math.abs(speed) > 0.004 || Math.abs(lean - hover) > 0.002 || Math.abs(want - tilt) > 0.001; if (!busy) { at = goal; speed = 0; lean = hover; tilt = lean * 0.30; } draw(); if (busy) raf = requestAnimationFrame(frame);
+      lean += ((drag ? 0 : hover) - lean) * (1 - Math.exp(-dt * 7)); const stir = Math.min(1, Math.abs(goal - at) * 6 + Math.abs(speed) * 2 + (drag && moved > 4 ? 1 : 0) + Math.abs(hover - lean) * 1.6); live += (stir - live) * (1 - Math.exp(-dt * (stir > live ? 14 : 5))); const want = Math.max(-0.6, Math.min(0.6, ((at - was) / dt) * 0.16 + lean * 0.30 + (drag ? (goal - drag.from) * 0.35 : 0))); tilt += (want - tilt) * (1 - Math.exp(-dt * 9));
+      const busy = !!drag || Math.abs(goal - at) > 0.0006 || Math.abs(speed) > 0.004 || Math.abs(lean - hover) > 0.002 || Math.abs(want - tilt) > 0.001 || live > 0.004; if (!busy) { at = goal; speed = live = 0; lean = hover; tilt = lean * 0.30; } draw(); if (busy) raf = requestAnimationFrame(frame);
     }
-    const wake = () => { if (still.matches) { at = goal = Math.round(goal); speed = lean = tilt = 0; draw(); return; } if (!raf) { last = performance.now() - 16; raf = requestAnimationFrame(frame); } };
+    const wake = () => { if (still.matches) { at = goal = Math.round(goal); speed = lean = tilt = live = 0; draw(); return; } if (!raf) { last = performance.now() - 16; raf = requestAnimationFrame(frame); } };
     step = (d) => { goal = Math.round(goal) + d; wake(); };
-    card.addEventListener('pointerdown', (e) => { if (e.button) return; drag = { x: e.clientX, t: e.timeStamp, v: 0, from: at }; goal = at; card.setPointerCapture(e.pointerId); });
-    card.addEventListener('pointermove', (e) => { if (still.matches && !drag) return; const b = card.parentElement.getBoundingClientRect(); if (!drag) { if (e.pointerType === 'mouse') { hover = Math.max(-1, Math.min(1, ((e.clientX - b.left) / b.width) * 2 - 1)); wake(); } return; } const d = -(e.clientX - drag.x) / (b.width * 0.55), dt = Math.max(0.008, (e.timeStamp - drag.t) / 1000); goal += d; drag.v = drag.v * 0.6 + (d / dt) * 0.4; drag.x = e.clientX; drag.t = e.timeStamp; if (!still.matches) wake(); });
+    card.addEventListener('pointerdown', (e) => { if (e.button) return; drag = { x: e.clientX, t: e.timeStamp, v: 0, from: at }; moved = 0; goal = at; card.setPointerCapture(e.pointerId); });
+    card.addEventListener('pointermove', (e) => { if (still.matches && !drag) return; const b = card.parentElement.getBoundingClientRect(); if (!drag) { if (e.pointerType === 'mouse') { hover = Math.max(-1, Math.min(1, ((e.clientX - b.left) / b.width) * 2 - 1)); wake(); } return; } const d = -(e.clientX - drag.x) / (b.width * 0.55), dt = Math.max(0.008, (e.timeStamp - drag.t) / 1000); goal += d; moved += Math.abs(e.clientX - drag.x); drag.v = drag.v * 0.6 + (d / dt) * 0.4; drag.x = e.clientX; drag.t = e.timeStamp; if (!still.matches) wake(); });
     for (const t of ['pointerup', 'pointercancel']) card.addEventListener(t, (e) => { if (!drag) return; speed = e.timeStamp - drag.t > 90 ? 0 : Math.max(-5, Math.min(5, drag.v)); goal = Math.round(goal + speed * 0.28); drag = null; wake(); });
     card.addEventListener('pointerleave', () => { hover = 0; wake(); }); card.addEventListener('dragstart', (e) => e.preventDefault());
     function size() { const k = Math.min(devicePixelRatio || 1, 2); W = card.clientWidth; H = card.clientHeight; canvas.width = W * k; canvas.height = H * k; gl.viewport(0, 0, canvas.width, canvas.height); draw(); }

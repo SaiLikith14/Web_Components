@@ -8,11 +8,11 @@
   live: 'Meet the chefs · every trade in the sample has people, so the button always leads somewhere',
   doc: {
     what: 'Build a hero for Rosterly, a fictional site for hiring skilled people at short notice. The headline reads "Hire a chef by Friday.", and the visitor decides which word goes in the middle. The choice changes the word, the photograph behind the whole screen, the people listed and the button.',
-    comp: 'A slim top row, then two columns that share the bottom edge. The headline takes the left side on three lines, with the changing word alone on the middle line. On the right, a white sheet 380px wide holds a short sentence, three people, each with a name, a skill and the first free day, and the main button. The five trades run along the bottom of the screen as one row of large text choices. On phones the trades come right after the headline, wrap onto two lines, and the people follow.',
+    comp: 'A slim top row, then two columns that share the bottom edge. The headline takes the left side on three lines, with the changing word alone on the middle line. On the right, a white sheet 380px wide holds a short sentence, three people, each with a name, a skill and the first free day, and the main button. The five trades run along the bottom of the screen as one row of large text choices. On phones the trades come right after the headline, the photo has the middle of the screen, and a low sheet with one person and the button closes it.',
     art: 'A dark, close photograph of someone at work fills the screen, one for each trade: a chef plating, a driver at the wheel, a florist, a welder in sparks, a pianist. Choose photos in the same low light so white words work on all of them, and show hands and work, not posed faces. A near-black wash runs in from the left and the bottom. Set everything in Gabarito, 600 for the headline with tight spacing. The chosen trade has a thick line above it. Credit every photographer on the page.',
-    inter: 'Choosing a trade slides the old word up and out and the new one in from below, inside a clipped line, in a third of a second. The new photograph fades in over half a second, and the rows and the button text are replaced. Nothing changes by itself. If choices come quickly, the last one wins.',
-    acc: 'The trades are native radio buttons, so arrow keys move through them. The headline is read as one plain sentence, and a status region repeats it after a change. White words keep 4.5:1 on all five photos. Reduced motion swaps the word and photo at once. With scripting off, the page shows the chef version and the list of trades is hidden.',
-    content: 'Headline: "Hire a chef by Friday." with chef, driver, florist, welder and pianist. Sentence: "Skilled people near you, free this week." Button: "Meet the chefs". Three invented people for each trade, first names only, and a sample label.',
+    inter: 'Choosing a trade slides the old word up and out and the new one in from below, inside a clipped line, in a third of a second. The new photograph fades in over half a second, and the rows and the button text are replaced. All of them come from the lists in the page. Nothing changes by itself. If choices come quickly, the last one wins.',
+    acc: 'The trades are native radio buttons, so arrow keys move through them. The headline is read as one plain sentence, and a status region repeats it after a change. White words keep 4.5:1 on all five photos. Reduced motion swaps the word and photo at once. With scripting off, the page shows the chef version and the list of trades is hidden. If the heading is replaced by plain text, the trades still change the photo, the people and the button.',
+    content: 'Headline: "Hire a chef by Friday." with chef, driver, florist, welder and pianist. Sentence: "Skilled people near you, free this week." Button: "Meet the chefs". Three invented people for each trade, first names only, and a sample label. To use your own, type over the heading: keep the span to have a changing word, or leave it out for a fixed headline. Each choice is one list in the HTML with its name, the words for the headline and its button, and one photo in the same order. Dishes, rooms, courses or countries work just as well as trades.',
     accept: ['The longest word fits on its line at 320px.', 'Going through all trades quickly ends on the right word, photo and people.', 'The button always names the chosen trade.', 'The headline, sentence and button are visible at 1280 by 800 without scrolling.', 'The page never scrolls sideways while the word moves.'] } }
 === css
 :root {
@@ -36,9 +36,8 @@
 .sw-link:hover { text-decoration-thickness: 2px; }
 
 .sw-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 380px); gap: 48px; align-items: end; padding-block: 24px 40px; }
-.sw-title { font-size: clamp(4rem, 1rem + 9.4vw, 10rem); font-weight: 600; line-height: 0.92; letter-spacing: -0.05em; }
-.sw-title > span { display: block; white-space: nowrap; }
-.sw-word { position: relative; margin-inline: -0.1em; padding: 0.06em 0.1em 0.2em; margin-block: -0.06em -0.2em; clip-path: inset(0 0 0.02em); }
+.sw-title { font-size: clamp(4rem, 1rem + 9.4vw, 10rem); font-weight: 600; line-height: 0.92; letter-spacing: -0.05em; overflow-wrap: break-word; }
+.sw-word { display: block; position: relative; white-space: nowrap; margin-inline: -0.1em; padding: 0.06em 0.1em 0.2em; margin-block: -0.06em -0.2em; clip-path: inset(0 0 0.02em); }
 .sw-word b { display: inline-block; font-weight: inherit; }
 .sw-word b[data-old] { position: absolute; left: 0.1em; top: 0.06em; }
 
@@ -67,15 +66,19 @@
 .sw-hear { position: absolute; top: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 @media (max-width: 999px) {
-  .sw { --sw-side: 20px; padding-top: 12px; padding-bottom: 20px; grid-template-rows: none; align-content: start; }
-  .sw-photos::after { background: linear-gradient(to bottom, oklch(from var(--sw-bg) l c h / 0.76), oklch(from var(--sw-bg) l c h / 0.68) 40%, oklch(from var(--sw-bg) l c h / 0.86)); }
+  .sw { --sw-side: 20px; padding-top: 12px; padding-bottom: 20px; display: flex; flex-direction: column; }
+  .sw-photos::after { background: linear-gradient(to bottom, oklch(from var(--sw-bg) l c h / 0.72), oklch(from var(--sw-bg) l c h / 0.6) 42%, oklch(from var(--sw-bg) l c h / 0) 56%, oklch(from var(--sw-bg) l c h / 0) 72%, oklch(from var(--sw-bg) l c h / 0.92) 88%); }
   .sw-body { display: contents; }
   .sw-top { order: 0; }
-  .sw-title { padding-top: 40px; font-size: clamp(3.25rem, 19vw, 10rem); order: 1; }
+  .sw-title { padding-top: 32px; font-size: clamp(3.25rem, 18vw, 10rem); order: 1; }
   .sw-foot { order: 2; display: contents; }
-  .sw-roles { order: 2; gap: 0 20px; margin-top: 24px; }
+  .sw-roles { order: 2; gap: 0 20px; margin: 20px 0 168px; }
   .sw-role span { min-height: 52px; font-size: 1.25rem; }
-  .sw-more { order: 3; margin-top: 16px; padding: 20px; }
+  /* One person and the button, at the foot of the screen, so the photo has the middle */
+  .sw-more { order: 3; width: 100%; max-width: 480px; margin-top: auto; padding: 16px 20px 20px; }
+  .sw-lede { font-size: 1.1875rem; }
+  .sw-people { margin-top: 12px; }
+  .sw-people li + li { display: none; }
   .sw-note { order: 4; padding-block: 16px 0; text-align: left; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -84,19 +87,46 @@
 }
 === html
 <section class="sw" aria-labelledby="sw-title">
-  <div class="sw-photos" data-photos>{{img:x11-trades:0:2200:data-on}}</div>
+  <!-- One photo for each trade, in the order of the lists below -->
+  <div class="sw-photos" data-photos>
+    {{img:x11-trades:0:2200:data-on}}
+    {{img:x11-trades:1:2200:aria-hidden="true" loading="lazy" fetchpriority="low"}}
+    {{img:x11-trades:2:2200:aria-hidden="true" loading="lazy" fetchpriority="low"}}
+    {{img:x11-trades:3:2200:aria-hidden="true" loading="lazy" fetchpriority="low"}}
+    {{img:x11-trades:4:2200:aria-hidden="true" loading="lazy" fetchpriority="low"}}
+  </div>
   <div class="sw-top">
     <a class="sw-brand" href="#">Rosterly</a>
     <a class="sw-link" href="#">Look for work</a>
   </div>
   <div class="sw-body">
-    <h1 class="sw-title" id="sw-title"><span>Hire a</span> <span class="sw-word" data-word><b>chef</b></span> <span>by Friday.</span></h1>
+    <h1 class="sw-title" id="sw-title">Hire <span class="sw-word" data-word><b>a chef</b></span> by Friday.</h1>
     <div class="sw-more">
       <p class="sw-lede">Skilled people near you, free this week.</p>
-      <ul class="sw-people" data-people>
+      <ul class="sw-people" data-role="Chef" data-says="a chef" data-go="Meet the chefs">
         <li><b>Odile</b><span>From Tuesday</span><span>Small plates and pastry</span></li>
         <li><b>Kwame</b><span>From Wednesday</span><span>Weddings of any size</span></li>
         <li><b>Rosa</b><span>From Thursday</span><span>Breakfast and brunch</span></li>
+      </ul>
+      <ul class="sw-people" data-role="Driver" data-says="a driver" data-go="Meet the drivers" hidden>
+        <li><b>Tomas</b><span>From Tuesday</span><span>Vans and early starts</span></li>
+        <li><b>Bea</b><span>From Tuesday</span><span>Chilled deliveries</span></li>
+        <li><b>Idris</b><span>From Thursday</span><span>Long distance</span></li>
+      </ul>
+      <ul class="sw-people" data-role="Florist" data-says="a florist" data-go="Meet the florists" hidden>
+        <li><b>Maeve</b><span>From Wednesday</span><span>Large installations</span></li>
+        <li><b>Jun</b><span>From Wednesday</span><span>Table flowers</span></li>
+        <li><b>Clara</b><span>From Friday</span><span>Funerals and churches</span></li>
+      </ul>
+      <ul class="sw-people" data-role="Welder" data-says="a welder" data-go="Meet the welders" hidden>
+        <li><b>Petra</b><span>From Tuesday</span><span>Gates and railings</span></li>
+        <li><b>Sol</b><span>From Wednesday</span><span>Repairs on site</span></li>
+        <li><b>Anders</b><span>From Thursday</span><span>Thin steel</span></li>
+      </ul>
+      <ul class="sw-people" data-role="Pianist" data-says="a pianist" data-go="Meet the pianists" hidden>
+        <li><b>Nadia</b><span>From Tuesday</span><span>Weddings and dinners</span></li>
+        <li><b>Luc</b><span>From Wednesday</span><span>Jazz standards</span></li>
+        <li><b>Efe</b><span>From Friday</span><span>Choirs and rehearsals</span></li>
       </ul>
       <a class="sw-go" href="#" data-primary>Meet the chefs</a>
     </div>
@@ -108,42 +138,22 @@
   <p class="sw-hear" role="status" data-hear></p>
 </section>
 === js
-// Edit these to change the trades. Each needs a photo in PHOTOS, in the same order.
-const ROLES = {
-  chef: [['Odile', 'Small plates and pastry', 'Tuesday'], ['Kwame', 'Weddings of any size', 'Wednesday'], ['Rosa', 'Breakfast and brunch', 'Thursday']],
-  driver: [['Tomas', 'Vans and early starts', 'Tuesday'], ['Bea', 'Chilled deliveries', 'Tuesday'], ['Idris', 'Long distance', 'Thursday']],
-  florist: [['Maeve', 'Large installations', 'Wednesday'], ['Jun', 'Table flowers', 'Wednesday'], ['Clara', 'Funerals and churches', 'Friday']],
-  welder: [['Petra', 'Gates and railings', 'Tuesday'], ['Sol', 'Repairs on site', 'Wednesday'], ['Anders', 'Thin steel', 'Thursday']],
-  pianist: [['Nadia', 'Weddings and dinners', 'Tuesday'], ['Luc', 'Jazz standards', 'Wednesday'], ['Efe', 'Choirs and rehearsals', 'Friday']],
-};
-// The first photo is already on the page. The others load once it has.
-const PHOTOS = [
-  `{{img:x11-trades:1:2200:aria-hidden="true"}}`,
-  `{{img:x11-trades:2:2200:aria-hidden="true"}}`,
-  `{{img:x11-trades:3:2200:aria-hidden="true"}}`,
-  `{{img:x11-trades:4:2200:aria-hidden="true"}}`,
-];
-const photos = $('[data-photos]');
-const load = () => { if (photos.children.length === 1) photos.insertAdjacentHTML('beforeend', PHOTOS.join('')); };
-if (document.readyState === 'complete') load(); else addEventListener('load', load, { once: true });
-const word = $('[data-word]'), people = $('[data-people]'), go = $('[data-primary]');
+// The trades come from the lists in the page: each has a name, the words for the headline and its button.
+const photos = [...$('[data-photos]').children], lists = $$('[data-role]'), title = $('.sw-title'), word = $('[data-word]'), go = $('[data-primary]');
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 const make = (tag, text) => Object.assign(document.createElement(tag), { textContent: text });
 
-function pick(role) {
-  const shown = Object.keys(ROLES).indexOf(role);
-  load();
-  [...photos.children].forEach((img, i) => { img.toggleAttribute('data-on', i === shown); img.setAttribute('aria-hidden', i !== shown); });
-  people.replaceChildren(...ROLES[role].map(([name, about, day]) => {
-    const li = document.createElement('li');
-    li.append(make('b', name), make('span', `From ${day}`), make('span', about));
-    return li;
-  }));
-  go.textContent = `Meet the ${role}s`;
-  $('[data-hear]').textContent = `Hire a ${role} by Friday.`;
+function pick(shown) {
+  const { says, go: label } = lists[shown].dataset;
+  photos.forEach((img, i) => { img.toggleAttribute('data-on', i === shown); img.setAttribute('aria-hidden', i !== shown); });
+  lists.forEach((ul, i) => { ul.hidden = i !== shown; });
+  go.textContent = label;
+  // A heading without a changing word stays as it is
+  if (!word) { $('[data-hear]').textContent = label; return; }
   word.querySelectorAll('[data-old]').forEach((b) => b.remove());
-  const old = word.querySelector('b'), next = make('b', role);
+  const old = word.querySelector('b'), next = make('b', says);
   word.append(next);
+  $('[data-hear]').textContent = [...title.childNodes].map((n) => (n === word ? says : n.textContent)).join('');
   if (still.matches) { old.remove(); return; }
   old.dataset.old = '';
   old.setAttribute('aria-hidden', 'true');
@@ -152,11 +162,11 @@ function pick(role) {
   next.animate([{ transform: 'translateY(120%)' }, { transform: 'none' }], ease);
 }
 
-$('[data-roles]').replaceChildren(...Object.keys(ROLES).map((role, i) => {
+$('[data-roles]').replaceChildren(...lists.map((ul, i) => {
   const tag = document.createElement('label'), input = document.createElement('input');
   tag.className = 'sw-role';
-  Object.assign(input, { type: 'radio', name: 'sw-role', value: role, checked: !i });
-  input.addEventListener('change', () => pick(role));
-  tag.append(input, make('span', role[0].toUpperCase() + role.slice(1)));
+  Object.assign(input, { type: 'radio', name: 'sw-role', checked: !i });
+  input.addEventListener('change', () => pick(i));
+  tag.append(input, make('span', ul.dataset.role));
   return tag;
 }));

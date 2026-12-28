@@ -4,16 +4,16 @@ Build the navigation for Orbit, a headphone maker, as a single black pill floati
 
 ## Composition
 
-- `<header class="il">` is sticky and 80px tall with a transparent background; the island is absolutely placed 12px from its top, centred, `width: min(720px, calc(100% - 24px))`. The header ignores pointer events so the page underneath stays clickable; the island's children opt back in.
+- `<header class="il">` is sticky and 80px tall with a transparent background; the island is absolutely placed 12px from its top, centred, `width: min(840px, calc(100% - 24px))`. The header ignores pointer events so the page underneath stays clickable; the island's children opt back in.
 - The island is the `<nav aria-label="Main">`. Inside: a black background layer, the bar, and the panels.
-- 768px and up: the bar is `fit-content` and centred: the "orbit" wordmark with a ring mark, Products (button), Listen (current), Support (button), Stores, and a round bag link. Each item is 44px tall inside 4px padding, so the pill is 52px. Section panels share one grid cell; links sit in two columns of large type, a hairline above the note.
-- Under 768px: the bar spans the island (wordmark left, bag and a round menu button right). Menu grows the island into one panel: Listen and Stores in 24px type, then the Products and Support sections under small headings. The script moves the plain links into the panel so tab order matches what you see.
+- 768px and up: the bar is `fit-content` and centred: the "orbit" wordmark with a ring mark, Products (button), Listen (current, on a raised capsule), Support (button), Stores, and a bag link with its word. Each item is 44px tall inside 4px padding, so the pill is 52px. Section panels share one grid cell; links sit in two columns of large type, a hairline above the note.
+- Under 768px: the bar spans the island (wordmark left, Bag and Menu right, both with their word beside the icon). Menu grows the island into one panel: Listen and Stores in 24px type, then the Products and Support sections under small headings. The script moves the plain links into the panel so tab order matches what you see.
 
 ## Art direction
 
 - Tokens with the `il` prefix: page oklch(95.5% 0.003 255), page blocks oklch(90.5% 0.004 255), pill oklch(15% 0.004 255), raised oklch(25% 0.006 255), rule oklch(31% 0.006 255), text oklch(98.5% 0.002 255), muted oklch(76% 0.008 255), focus blue oklch(72% 0.15 245).
 - Albert Sans 400 to 700. Wordmark 18px bold at -0.02em, bar links 15px medium, panel links 20px semibold, notes and product descriptors 14px muted.
-- The cool blue is the only colour: focus rings and panel-link hover. Hover in the bar is a raised grey capsule. No shadows; the black shape does the work.
+- The cool blue is the only colour: focus rings and panel-link hover. Hover and the current page in the bar are a raised grey capsule; the current page is also semibold. No shadows; the black shape does the work.
 
 ## Interaction
 
@@ -34,7 +34,7 @@ Build the navigation for Orbit, a headphone maker, as a single black pill floati
 
 ## Content
 
-Orbit, the product names and descriptors, the support links and both notes are placeholders.
+Orbit, the product names and descriptors, the support links and both notes are placeholders. To make it yours, type over the names, and move `aria-current="page"`. Only one menu? Delete the other button and its `<section>`. Plain links can be added or deleted freely.
 
 ## Dependencies
 

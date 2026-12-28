@@ -54,10 +54,15 @@ body { background: var(--dq-black); color: var(--dq-cream); font-family: var(--d
 .dq-back div { position: absolute; inset: 0; background: var(--dq-black); overflow: hidden; }
 .dq-back img { width: 100%; height: 100%; object-fit: cover; }
 
-.dq-title { grid-column: 1 / -1; font-size: 1.25rem; font-weight: 500; }
-.dq-dish { align-self: end; container-type: inline-size; min-width: 0; }
+.dq-title { grid-column: 1 / -1; font-size: clamp(1.75rem, 1.4rem + 0.8vw, 2.25rem); font-weight: 500; line-height: 1.1; letter-spacing: -0.02em; overflow-wrap: break-word; }
+.dq-left { align-self: end; min-width: 0; }
+.dq-dish { container-type: inline-size; min-width: 0; }
 .dq-dish h3 { max-width: 9em; font-family: var(--dq-display); font-size: min(clamp(3rem, 1rem + 6.6vw, 7.5rem), 17cqi); font-weight: 500; line-height: 0.96; letter-spacing: -0.035em; text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
-.dq-dish p { max-width: 36ch; margin-top: 20px; color: var(--dq-soft); font-size: 1.25rem; }
+.dq-dish p { max-width: 42ch; margin-top: 20px; color: var(--dq-soft); font-size: 1.25rem; }
+.dq-dish b { color: var(--dq-cream); font-weight: 500; white-space: nowrap; }
+.dq-book { display: inline-grid; place-items: center; min-height: 56px; margin-top: 24px; padding: 0 36px; border-radius: 28px; background: var(--dq-cream); color: var(--dq-black); font-weight: 500; text-decoration: none; white-space: nowrap; }
+.dq-book:hover { background: var(--dq-soft); }
+.dq-book:active { transform: scale(0.98); }
 
 .dq-side { align-self: end; display: grid; justify-items: end; gap: 24px; }
 .dq-queue { display: flex; gap: 16px; list-style: none; }
@@ -86,19 +91,21 @@ body { background: var(--dq-black); color: var(--dq-cream); font-family: var(--d
 .dq:not([data-js]) :is(.dq-dish, .dq-side) { display: none; }
 
 @media (max-width: 899px) {
-  .dq { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(180px, 1fr) auto auto; gap: 24px; padding: 24px 20px; }
+  .dq { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(168px, 1fr) auto auto; gap: 20px; padding: 20px; }
   .dq-back img { height: 60%; }
-  .dq-back::after { background: linear-gradient(to top, var(--dq-black) 41%, var(--dq-shade) 50%, var(--dq-half) 62%, var(--dq-clear) 80%); }
+  .dq-back::after { background: linear-gradient(to bottom, var(--dq-half), var(--dq-clear) 24%), linear-gradient(to top, var(--dq-black) 41%, var(--dq-shade) 50%, var(--dq-half) 62%, var(--dq-clear) 80%); }
   .dq-dish p { margin-top: 12px; font-size: 1.125rem; }
-  .dq-side { justify-items: stretch; min-width: 0; }
+  .dq-dish h3 { font-size: min(12vw, 4.5rem); }
+  .dq-book { min-height: 52px; margin-top: 16px; }
+  .dq-side { gap: 12px; justify-items: stretch; min-width: 0; }
   .dq-queue { gap: 8px; }
   .dq-queue li { flex: 1; min-width: 0; }
-  .dq-queue button { width: 100%; height: 140px; font-size: 0.9375rem; }
+  .dq-queue button { width: 100%; height: 112px; font-size: 0.9375rem; }
   .dq-queue span { inset: auto 8px 8px; }
   .dq-nav p { margin-right: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .dq-queue button:active, .dq-arrow:active { transform: none; }
+  .dq-queue button:active, .dq-arrow:active, .dq-book:active { transform: none; }
 }
 </style>
 </head>
@@ -108,14 +115,17 @@ body { background: var(--dq-black); color: var(--dq-cream); font-family: var(--d
     <div class="dq-back" data-back aria-hidden="true"></div>
     <h2 class="dq-title" id="dq-title">Tonight at Nightjar Kitchen</h2>
     <ol class="dq-menu" data-menu>
-      <li data-at="58% 62%"><img src="https://images.unsplash.com/photo-1780181612148-20a394ff0dff?w=1920&amp;q=80&amp;auto=format&amp;fit=crop" alt="Red fruit, sorbet and pastry on a dark stone plate"><h3>Red fruit and sorbet</h3><p>Berries, crisp pastry and a cold spoon of sorbet.</p></li>
-      <li data-at="50% 62%"><img src="https://images.unsplash.com/photo-1621494268492-d01b98eba7e4?w=1920&amp;q=80&amp;auto=format&amp;fit=crop" alt="A chef finishing a plate with a spoon"><h3>Golden carpaccio</h3><p>Sliced thin and finished at the pass by hand.</p></li>
-      <li data-at="50% 50%"><img src="https://images.unsplash.com/photo-1761315600943-d8a5bb0c499f?w=1920&amp;q=80&amp;auto=format&amp;fit=crop" alt="Grilled chicken, avocado and tomato in a deep blue bowl"><h3>Chicken and avocado</h3><p>Off the grill, with tomato, egg and green leaves.</p></li>
-      <li data-at="50% 58%"><img src="https://images.unsplash.com/photo-1593114630390-e35acaa7d7d6?w=1920&amp;q=80&amp;auto=format&amp;fit=crop" alt="Pasta in a dark glazed bowl beside a fork"><h3>Midnight pasta</h3><p>Butterfly pasta, red sauce and a little heat.</p></li>
-      <li data-at="50% 78%"><img src="https://images.unsplash.com/photo-1611280422374-fa3c1110c16e?w=1920&amp;q=80&amp;auto=format&amp;fit=crop" alt="Spaghetti with chilli and herbs on a wooden plate"><h3>Chilli spaghetti</h3><p>Garlic, herbs and as much chilli as you like.</p></li>
-      <li data-at="50% 55%"><img src="https://images.unsplash.com/photo-1780774450415-b6a93532fca0?w=1920&amp;q=80&amp;auto=format&amp;fit=crop" alt="Four strawberries on a black slate dish"><h3>Four strawberries</h3><p>Picked this week. Nothing else needed.</p></li>
+      <li data-at="58% 62%"><img src="https://images.unsplash.com/photo-1780181612148-20a394ff0dff?w=1920&amp;q=80&amp;auto=format&amp;fit=crop" alt="Red fruit, sorbet and pastry on a dark stone plate"><h3>Red fruit and sorbet</h3><p>Berries, crisp pastry and a cold spoon of sorbet. <b>$14</b></p></li>
+      <li data-at="50% 62%"><img src="https://images.unsplash.com/photo-1621494268492-d01b98eba7e4?w=1920&amp;q=80&amp;auto=format&amp;fit=crop" alt="A chef finishing a plate with a spoon"><h3>Golden carpaccio</h3><p>Sliced thin and finished at the pass by hand. <b>$18</b></p></li>
+      <li data-at="50% 50%"><img src="https://images.unsplash.com/photo-1761315600943-d8a5bb0c499f?w=1920&amp;q=80&amp;auto=format&amp;fit=crop" alt="Grilled chicken, avocado and tomato in a deep blue bowl"><h3>Chicken and avocado</h3><p>Off the grill, with tomato, egg and green leaves. <b>$22</b></p></li>
+      <li data-at="50% 58%"><img src="https://images.unsplash.com/photo-1593114630390-e35acaa7d7d6?w=1920&amp;q=80&amp;auto=format&amp;fit=crop" alt="Pasta in a dark glazed bowl beside a fork"><h3>Midnight pasta</h3><p>Butterfly pasta, red sauce and a little heat. <b>$19</b></p></li>
+      <li data-at="50% 78%"><img src="https://images.unsplash.com/photo-1611280422374-fa3c1110c16e?w=1920&amp;q=80&amp;auto=format&amp;fit=crop" alt="Spaghetti with chilli and herbs on a wooden plate"><h3>Chilli spaghetti</h3><p>Garlic, herbs and as much chilli as you like. <b>$17</b></p></li>
+      <li data-at="50% 55%"><img src="https://images.unsplash.com/photo-1780774450415-b6a93532fca0?w=1920&amp;q=80&amp;auto=format&amp;fit=crop" alt="Four strawberries on a black slate dish"><h3>Four strawberries</h3><p>Picked this week. Nothing else needed. <b>$9</b></p></li>
     </ol>
-    <div class="dq-dish" data-dish aria-live="polite" aria-atomic="true"><h3></h3><p></p></div>
+    <div class="dq-left">
+      <div class="dq-dish" data-dish aria-live="polite" aria-atomic="true"><h3></h3><p></p></div>
+      <a class="dq-book" href="#book">Book a table</a>
+    </div>
     <div class="dq-side">
       <ul class="dq-queue" data-queue aria-label="Next dishes"></ul>
       <div class="dq-nav">
@@ -124,7 +134,7 @@ body { background: var(--dq-black); color: var(--dq-cream); font-family: var(--d
         <button class="dq-arrow" type="button" data-next aria-label="Next dish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
       </div>
     </div>
-    <p class="dq-credit">Sample menu. Photos on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a> by <a href="https://unsplash.com/@sophielty?utm_source=component_library&amp;utm_medium=referral">Sophie Lee-Tin-Yien</a>, <a href="https://unsplash.com/@duanemendes?utm_source=component_library&amp;utm_medium=referral">Duane Mendes</a>, <a href="https://unsplash.com/@stinoco?utm_source=component_library&amp;utm_medium=referral">Ani Augustine</a>, <a href="https://unsplash.com/@hamideh_jafari?utm_source=component_library&amp;utm_medium=referral">Hamideh Jafari</a>, <a href="https://unsplash.com/@his_and?utm_source=component_library&amp;utm_medium=referral">Ikhsan Baihaqi</a> and <a href="https://unsplash.com/@basinati?utm_source=component_library&amp;utm_medium=referral">Le Tia</a>.</p>
+    <p class="dq-credit">Sample menu and prices. Photos on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a> by <a href="https://unsplash.com/@sophielty?utm_source=component_library&amp;utm_medium=referral">Sophie Lee-Tin-Yien</a>, <a href="https://unsplash.com/@duanemendes?utm_source=component_library&amp;utm_medium=referral">Duane Mendes</a>, <a href="https://unsplash.com/@stinoco?utm_source=component_library&amp;utm_medium=referral">Ani Augustine</a>, <a href="https://unsplash.com/@hamideh_jafari?utm_source=component_library&amp;utm_medium=referral">Hamideh Jafari</a>, <a href="https://unsplash.com/@his_and?utm_source=component_library&amp;utm_medium=referral">Ikhsan Baihaqi</a> and <a href="https://unsplash.com/@basinati?utm_source=component_library&amp;utm_medium=referral">Le Tia</a>.</p>
   </section>
 </main>
 <script>
@@ -137,7 +147,7 @@ body { background: var(--dq-black); color: var(--dq-cream); font-family: var(--d
 
   // The menu list in the page is the data. Edit it there.
   const dishes = [...root.querySelectorAll('[data-menu] li')].map((li) => ({
-    name: li.querySelector('h3').textContent, about: li.querySelector('p').textContent,
+    name: li.querySelector('h3').textContent, about: li.querySelector('p'),
     src: li.querySelector('img').src, at: li.dataset.at,
   }));
   const wrap = (i) => (i + dishes.length) % dishes.length;
@@ -151,7 +161,7 @@ body { background: var(--dq-black); color: var(--dq-cream); font-family: var(--d
   }
   function text() {
     dish.querySelector('h3').textContent = dishes[now].name;
-    dish.querySelector('p').textContent = dishes[now].about;
+    dish.querySelector('p').replaceChildren(...dishes[now].about.cloneNode(true).childNodes);
     $('[data-count]').textContent = `${now + 1} of ${dishes.length}`;
   }
   function fill() {

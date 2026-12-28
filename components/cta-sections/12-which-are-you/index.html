@@ -36,14 +36,18 @@ body { background: var(--wa-bg); color: var(--wa-ink); font-family: var(--wa-fon
 .wa :focus-visible { outline: 3px solid var(--wa-focus); outline-offset: 3px; }
 
 .wa { --side: max(40px, calc((100vi - 1560px) / 2)); display: flex; flex-direction: column; }
-.wa-title { padding: 28px var(--side); font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.25rem); font-weight: 500; line-height: 1.15; letter-spacing: -0.03em; }
+.wa-title { padding: 28px var(--side); font-size: clamp(1.625rem, 1.2rem + 1.1vw, 2.25rem); font-weight: 500; line-height: 1.15; letter-spacing: -0.03em; }
 .wa-row { display: flex; flex-direction: column; background: var(--c); color: var(--t, var(--wa-ink)); }
 .wa-row[data-open] { flex: 1; }
 .wa-row:nth-of-type(1) { --c: var(--wa-one); }
 .wa-row:nth-of-type(2) { --c: var(--wa-two); }
 .wa-row:nth-of-type(3) { --c: var(--wa-three); --t: var(--wa-pale); }
-.wa-head button { display: block; width: 100%; padding: 12px var(--side) 20px; border: 0; background: none; color: inherit; font: 700 clamp(3rem, 8.8vw, 8.5rem)/0.95 var(--wa-font); letter-spacing: -0.05em; word-spacing: 0.06em; text-align: left; white-space: nowrap; cursor: pointer; }
-.wa-row:not([data-open]) .wa-head button:hover { text-decoration: underline; text-decoration-thickness: 0.05em; text-underline-offset: 0.1em; text-decoration-skip-ink: none; }
+.wa-head button { display: flex; align-items: center; justify-content: space-between; gap: 8px 24px; width: 100%; padding: 12px var(--side) 20px; border: 0; background: none; color: inherit; font: 700 clamp(3rem, 8.8vw, 8.5rem)/0.95 var(--wa-font); letter-spacing: -0.05em; word-spacing: 0.06em; text-align: left; text-wrap: balance; cursor: pointer; }
+.wa-head button span { min-width: 0; }
+.wa-row:not([data-open]) .wa-head button:hover span:first-child { text-decoration: underline; text-decoration-thickness: 0.05em; text-underline-offset: 0.1em; text-decoration-skip-ink: none; }
+.wa-head .wa-peek { flex: none; display: flex; align-items: center; gap: 20px; font-size: 1.25rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; word-spacing: 0; white-space: nowrap; }
+.wa-peek svg { width: 40px; height: 40px; fill: none; stroke: currentColor; stroke-width: 3; }
+.wa-row[data-open] .wa-peek { display: none; }
 .wa-head button:active { transform: translateY(1px); }
 .wa-head button:focus-visible { outline: 4px solid currentColor; outline-offset: -8px; }
 .wa-row[data-open] .wa-head button { cursor: default; }
@@ -67,7 +71,9 @@ body { background: var(--wa-bg); color: var(--wa-ink); font-family: var(--wa-fon
 @media (max-width: 799px) {
   .wa { --side: 20px; }
   .wa-title { padding-block: 24px 20px; }
-  .wa-head button { padding-block: 12px 16px; font-size: clamp(2.25rem, 11.6vw, 6rem); }
+  .wa-head button { position: relative; flex-direction: column; align-items: flex-start; padding-block: 12px 16px; font-size: clamp(2.25rem, 11.6vw, 6rem); }
+  .wa-head .wa-peek { width: 100%; justify-content: space-between; font-size: 1.0625rem; }
+  .wa-peek svg { width: 28px; height: 28px; }
   .wa-in { grid-template-columns: minmax(0, 1fr); padding-bottom: 24px; }
 }
 @media (max-width: 479px) {
@@ -98,7 +104,7 @@ body { background: var(--wa-bg); color: var(--wa-ink); font-family: var(--wa-fon
       <div class="wa-in" id="wa-2">
         <div>
           <p class="wa-text">Everyone writes in the same place, so nobody asks where the file is.</p>
-          <p class="wa-price" aria-live="polite" data-price>$24 a month for 6 people</p>
+          <p class="wa-price" aria-live="polite" data-price data-each="4">$24 a month for 6 people</p>
         </div>
         <div class="wa-act">
           <label>People<input type="number" min="2" max="20" value="6" inputmode="numeric" data-people></label>
@@ -125,9 +131,14 @@ body { background: var(--wa-bg); color: var(--wa-ink); font-family: var(--wa-fon
   const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
   root.dataset.js = '';
 
-  const EACH = 4; // US dollars a person each month
+  const EACH = Number($('[data-price]').dataset.each); // US dollars a person each month
   const rows = $$('.wa-row'), heads = $$('.wa-head button'), people = $('[data-people]'), done = $('[data-done]');
 
+  // A closed row shows its own price and a plus sign.
+  heads.forEach((h, i) => {
+    h.innerHTML = `<span>${h.innerHTML}</span><span class="wa-peek"><span></span><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4v32M4 20h32"/></svg></span>`;
+    h.querySelector('.wa-peek span').textContent = rows[i].querySelector('.wa-price').textContent;
+  });
   function open(i) {
     rows.forEach((r, j) => {
       r.toggleAttribute('data-open', i === j);
@@ -146,7 +157,7 @@ body { background: var(--wa-bg); color: var(--wa-ink); font-family: var(--wa-fon
   });
   function price() {
     const n = Math.max(2, Math.min(20, Math.round(Number(people.value)) || 2));
-    $('[data-price]').textContent = `$${n * EACH} a month for ${n} people`;
+    $('[data-price]').textContent = heads[rows.indexOf($('[data-price]').closest('.wa-row'))].querySelector('.wa-peek span').textContent = `$${n * EACH} a month for ${n} people`;
     $('[data-team]').textContent = `Set up for ${n}`;
     return n;
   }

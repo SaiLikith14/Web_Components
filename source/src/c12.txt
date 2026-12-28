@@ -1,19 +1,19 @@
 === meta
 { dir: 'cards/12-masonry-wall', p: 'mw', title: 'Masonry Wall', brand: 'Elsewhere Prints', style: 'Filtered photo wall', diff: 'medium', genre: 'editorial',
   summary: 'A wall of fourteen landscape photos in mixed heights that closes its gaps when you filter it.',
-  interaction: 'Choose sea, desert, forest or city, and the remaining photos slide into their new places.',
+  interaction: 'Choose sea, desert, forest or city, watch the wall close, and press a photo to open its page.',
   fonts: ['Epilogue:wght@400;500;700'],
   sig: 'the filter words are the headline, so choosing one rewrites the sentence at the top',
   crit: 'P5 H5 E5 S5 R5 V4 · weakest: H, a photo wall has no single hero; the headline is set large enough to lead',
   live: 'Take me to · every filter always has photos in it, so none is ever switched off',
   doc: {
     what: 'Build a wall of photos for Elsewhere Prints, a fictional print shop. Fourteen landscapes in their own proportions fill the columns without gaps. A filter at the top keeps one kind of place, and the photos left over slide together to close the wall.',
-    comp: 'The headline is a sentence with the filter inside it: "Take me to", followed by five large words to choose from. The wall has four columns on wide screens, three on small laptops and two on phones, with gaps of 16px. Each photo has a caption line with the name of the place on the left. The credit for the photographer stands in the same line.',
+    comp: 'The headline is a sentence with the filter inside it: "Take me to", followed by five large words to choose from. The wall has four columns on wide screens, three on small laptops and two on phones, with gaps of 16px. Each photo is a link to its own page, and has a caption line with its name on the left. The credit for the photographer stands in the same line.',
     art: 'A pale blue-grey field with ink blue text. The chosen word is solid ink, and the others are a lighter ink that still reads well. Set everything in Epilogue, 500 for the headline with tight spacing. Photos have square corners and no borders. The photos bring all the other colour.',
-    inter: 'The wall is laid out with CSS columns. When the filter changes, note where every photo is, hide the ones that do not match, and move the rest from their old place to the new one with `transform` in just under half a second. Photos that come back fade in and grow slightly. The number of photos is announced.',
+    inter: 'The wall is laid out with CSS columns. When the filter changes, note where every photo is, hide the ones that do not match, and move the rest from their old place to the new one with `transform` in just under half a second. Photos that come back fade in and grow slightly. Pointing at a photo underlines its name. The number of photos is announced.',
     acc: 'The filter is a radio group, so the arrow keys work, and the words are its labels. Hidden photos leave the tab order and the reading order. Every photo has useful alt text. Reduced motion changes the wall at once. With scripting off, the whole wall is shown and the filter is hidden.',
-    content: 'Headline: "Take me to the sea, desert, forest or city." Fourteen photos in four groups with short, general captions, never a made-up location. Link every photographer beside their own photo.',
-    accept: ['No gaps are left in the columns after filtering.', 'Fast changes never leave a photo in the wrong place.', 'Captions stay with their photos during the move.', 'The filter fits in the headline at 320px.', 'Every photographer is credited.'] } }
+    content: 'Headline: "Take me to the sea, desert, forest or city." The words are plain labels in the HTML, and each has to match the `data-kind` of its photos. Fourteen photos in four groups with short, general captions, never a made-up location, and one link each. Photos of any shape work: write the shape in `--r`. The wall also suits kitchens, weddings or finished jobs. Link every photographer beside their own photo.',
+    accept: ['No gaps are left in the columns after filtering.', 'Fast changes never leave a photo in the wrong place.', 'Captions stay with their photos during the move.', 'Every photo opens its own page.', 'The filter fits in the headline at 320px.', 'Every photographer is credited.'] } }
 === css
 :root {
   --mw-bg: oklch(93% 0.012 235);
@@ -37,10 +37,14 @@
 
 .mw-wall { columns: 4; column-gap: 16px; margin-top: 40px; list-style: none; }
 .mw-wall[data-few] { columns: 3; }
-.mw-item { break-inside: avoid; padding-bottom: 24px; }
+.mw-item { position: relative; break-inside: avoid; padding-bottom: 24px; }
 .mw-item img { display: block; width: 100%; aspect-ratio: var(--r); background: var(--mw-wait); object-fit: cover; }
 .mw-item p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; margin-top: 8px; font-size: 0.9375rem; line-height: 1.4; }
-.mw-item b { font-weight: 500; }
+/* The link of the name also covers the photo above it. */
+.mw-item .mw-open { color: var(--mw-ink); font-weight: 500; }
+.mw-open::before { content: ""; position: absolute; inset: 0 0 auto; aspect-ratio: var(--r); }
+.mw-open:focus-visible { outline: none; }
+.mw-open:focus-visible::before { outline: 3px solid var(--mw-focus); outline-offset: 2px; }
 .mw-item a { color: var(--mw-soft); text-decoration: none; }
 .mw-item a:hover { color: var(--mw-ink); text-decoration: underline; text-underline-offset: 3px; }
 .mw-credit { margin-top: 8px; color: var(--mw-soft); font-size: 0.9375rem; }
@@ -66,20 +70,20 @@
     <label class="mw-word"><input type="radio" name="mw-kind" value="city"><span>the city</span></label>
   </div>
   <ul class="mw-wall" data-wall>
-    <li class="mw-item" data-kind="sea" style="--r:3/4">{{img:12-places:1:800}}<p><b>Two kinds of blue</b>{{by:12-places:1}}</p></li>
-    <li class="mw-item" data-kind="desert" style="--r:3/2">{{img:12-places:5:800}}<p><b>The ridge</b>{{by:12-places:5}}</p></li>
-    <li class="mw-item" data-kind="forest" style="--r:3/4">{{img:12-places:9:800}}<p><b>Bare trunks</b>{{by:12-places:9}}</p></li>
-    <li class="mw-item" data-kind="city" style="--r:3/2">{{img:12-places:11:800}}<p><b>Blue hour</b>{{by:12-places:11}}</p></li>
-    <li class="mw-item" data-kind="forest" style="--r:2/3">{{img:12-places:8:800}}<p><b>Morning, through trees</b>{{by:12-places:8}}</p></li>
-    <li class="mw-item" data-kind="sea" style="--r:4/5">{{img:12-places:3:800}}<p><b>Evening swell</b>{{by:12-places:3}}</p></li>
-    <li class="mw-item" data-kind="desert" style="--r:3/2">{{img:12-places:4:800}}<p><b>Clear sky</b>{{by:12-places:4}}</p></li>
-    <li class="mw-item" data-kind="sea" style="--r:2/3">{{img:12-places:0:800}}<p><b>White water</b>{{by:12-places:0}}</p></li>
-    <li class="mw-item" data-kind="city" style="--r:3/2">{{img:12-places:12:800}}<p><b>Towers, twice</b>{{by:12-places:12}}</p></li>
-    <li class="mw-item" data-kind="forest" style="--r:4/5">{{img:12-places:7:800}}<p><b>First light</b>{{by:12-places:7}}</p></li>
-    <li class="mw-item" data-kind="desert" style="--r:3/2">{{img:12-places:6:800}}<p><b>Peach sky</b>{{by:12-places:6}}</p></li>
-    <li class="mw-item" data-kind="sea" style="--r:3/4">{{img:12-places:2:800}}<p><b>One wave</b>{{by:12-places:2}}</p></li>
-    <li class="mw-item" data-kind="city" style="--r:3/2">{{img:12-places:13:800}}<p><b>Across the water</b>{{by:12-places:13}}</p></li>
-    <li class="mw-item" data-kind="forest" style="--r:3/4">{{img:12-places:10:800}}<p><b>Low fog</b>{{by:12-places:10}}</p></li>
+    <li class="mw-item" data-kind="sea" style="--r:3/4">{{img:12-places:1:800}}<p><a class="mw-open" href="#two-kinds-of-blue">Two kinds of blue</a>{{by:12-places:1}}</p></li>
+    <li class="mw-item" data-kind="desert" style="--r:3/2">{{img:12-places:5:800}}<p><a class="mw-open" href="#the-ridge">The ridge</a>{{by:12-places:5}}</p></li>
+    <li class="mw-item" data-kind="forest" style="--r:3/4">{{img:12-places:9:800}}<p><a class="mw-open" href="#bare-trunks">Bare trunks</a>{{by:12-places:9}}</p></li>
+    <li class="mw-item" data-kind="city" style="--r:3/2">{{img:12-places:11:800}}<p><a class="mw-open" href="#blue-hour">Blue hour</a>{{by:12-places:11}}</p></li>
+    <li class="mw-item" data-kind="forest" style="--r:2/3">{{img:12-places:8:800}}<p><a class="mw-open" href="#morning-through-trees">Morning, through trees</a>{{by:12-places:8}}</p></li>
+    <li class="mw-item" data-kind="sea" style="--r:4/5">{{img:12-places:3:800}}<p><a class="mw-open" href="#evening-swell">Evening swell</a>{{by:12-places:3}}</p></li>
+    <li class="mw-item" data-kind="desert" style="--r:3/2">{{img:12-places:4:800}}<p><a class="mw-open" href="#clear-sky">Clear sky</a>{{by:12-places:4}}</p></li>
+    <li class="mw-item" data-kind="sea" style="--r:2/3">{{img:12-places:0:800}}<p><a class="mw-open" href="#white-water">White water</a>{{by:12-places:0}}</p></li>
+    <li class="mw-item" data-kind="city" style="--r:3/2">{{img:12-places:12:800}}<p><a class="mw-open" href="#towers-twice">Towers, twice</a>{{by:12-places:12}}</p></li>
+    <li class="mw-item" data-kind="forest" style="--r:4/5">{{img:12-places:7:800}}<p><a class="mw-open" href="#first-light">First light</a>{{by:12-places:7}}</p></li>
+    <li class="mw-item" data-kind="desert" style="--r:3/2">{{img:12-places:6:800}}<p><a class="mw-open" href="#peach-sky">Peach sky</a>{{by:12-places:6}}</p></li>
+    <li class="mw-item" data-kind="sea" style="--r:3/4">{{img:12-places:2:800}}<p><a class="mw-open" href="#one-wave">One wave</a>{{by:12-places:2}}</p></li>
+    <li class="mw-item" data-kind="city" style="--r:3/2">{{img:12-places:13:800}}<p><a class="mw-open" href="#across-the-water">Across the water</a>{{by:12-places:13}}</p></li>
+    <li class="mw-item" data-kind="forest" style="--r:3/4">{{img:12-places:10:800}}<p><a class="mw-open" href="#low-fog">Low fog</a>{{by:12-places:10}}</p></li>
   </ul>
   <p class="mw-credit"><span role="status" data-count>14 photos</span>, all from {{unsplash}}.</p>
 </section>

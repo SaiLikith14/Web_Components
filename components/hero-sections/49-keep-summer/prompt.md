@@ -4,29 +4,11 @@ Build a hero for Cold Berry, a fictional company that freezes fruit within hours
 
 ## Composition
 
-The left half is thick, milky ice with the headline in two lines, the sentence and the button. Towards the right the ice gets thinner and a first hole shows the berries. The small button for new ice sits in the bottom right corner.
+The left half is thick, milky ice with the headline in two or three lines, the sentence and the button. Towards the right the ice gets thinner and a first hole shows the berries. The small button for new ice sits in the bottom right corner.
 
 ## Art direction
 
-Pale blue white ice and the deep reds, purples and blues of the berries, nothing else. The ink is a dark berry colour. Corben in bold for the headline, Kodchasan for the rest. The rim of the hole is wet and catches the light.
-
-## Exact values
-
-Match these values. They were measured from the finished component.
-
-**Colours**
-
-- `#d9ebf3` bg (page background, fills, text)
-- `#480332` ink (text, fills, hover)
-- `#b10043` berry (fills)
-- `#f6fbfd` snow (text, fills)
-- `#480332` focus (focus ring)
-
-**Type and sizes**
-
-- Largest words ("Keep summer") at 1440px wide: Corben, 129.6px, weight 700, line height 1, letter spacing -0.045em. At 390px wide: 66.3px.
-- Body text: Kodchasan, 20px, weight 500, line height 1.4, letter spacing 0, in `#480332`.
-- Main button "Fill my freezer": 58px tall, corners 20px, side padding 32px, 18px at weight 700, `#f6fbfd` on `#b10043`.
+Pale blue white ice and the deep reds, purples and blues of the berries, nothing else. The ink is a dark berry colour. Corben in bold for the headline, Kodchasan for the rest. Inside the hole the photo keeps its own colours, untouched. The rim of the hole is wet and catches the light.
 
 ## Interaction
 
@@ -38,7 +20,7 @@ The headline is a real h1 on ice that cannot melt away. Both buttons work from t
 
 ## Content
 
-Headline: "Keep summer for later." Sentence: "Picked at six, frozen by nine, and yours in February." Button: "Fill my freezer". Small buttons: "Melt a bit" and "Freeze it again". Name the photographer. Say that the shop is a sample.
+Headline: "Keep summer for later." Sentence: "Picked at six, frozen by nine, and yours in February." Button: "Fill my freezer". Small buttons: "Melt a bit" and "Freeze it again". Name the photographer. Say that the shop is a sample. To use your own words, type them in the h1 as plain text: they are split into lines and fitted. Swap the photo for any close, colourful picture of food or a product: the ice is made over whatever lies there.
 
 ## Dependencies
 
@@ -52,6 +34,7 @@ Use the project's own component structure, fonts, spacing and colour tokens wher
 
 - Ice bends the photo and does not only lighten it.
 - The edge of a hole is uneven and wet.
-- The words can be read after any amount of melting.
+- Any headline typed in the h1 fits, and the ice stays thick under it.
+- The melted hole shows the plain photo.
 - New frost grows in from the edges.
 - The headline, the sentence and the button are visible at 1280 by 800.

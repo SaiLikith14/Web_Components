@@ -1,6 +1,6 @@
 === meta
 { dir: 'hero-sections/08-price-estimator', p: 'pe', title: 'Price Estimator', brand: 'Fresh Lane', style: 'Sunlit and simple', diff: 'easy', genre: 'modern-minimal',
-  summary: 'The headline is the price: set the bedrooms, bathrooms and visits, and the number in it changes.',
+  summary: 'The price stands in the headline: set the bedrooms, bathrooms and visits, and the number changes.',
   interaction: 'Move two ranges or choose how often, and the price in the headline counts to its new value.',
   fonts: ['Bricolage Grotesque:opsz,wght@12..96,500;12..96,600;12..96,800'],
   sig: 'the headline itself is the quote, and it is always true for the home you described',
@@ -9,11 +9,11 @@
   waive: ['waive 38iii · Your home, clean for $112 · the price block is the live quote, not a stressed word'],
   doc: {
     what: 'Build a hero for Fresh Lane, a fictional home cleaning service, where the headline is the price. "Your home, clean for $112." stands over a photograph of a sunlit bedroom, and the number changes as the visitor describes their home. No quote form, no waiting for an email.',
-    comp: 'A photograph fills the screen behind three rows. A slim top row, then the headline on two lines at the left with one sentence under it, then a white bar that touches both sides and the bottom of the screen. The bar has four equal parts split by thin lines: bedrooms, bathrooms, how often, and the main button with the length of the visit above it. On phones the button follows the sentence, and the controls stack in the white bar below.',
+    comp: 'A photograph fills the screen behind three rows. A slim top row, then the headline on two lines at the left, ending in the price on a white block, with one sentence under it, then a white bar that touches both sides and the bottom of the screen. The bar has four equal parts split by thin lines: bedrooms, bathrooms, how often, and the main button with the length of the visit above it. On phones the button follows the sentence, and the controls stack in the white bar below.',
     art: 'One bright, quiet photograph of a real room with the light coming in, empty on the left where the words stand. A soft wash of the wall colour runs in from the left so the words stay readable. Warm near-black ink, white, and one deep green used for the price, the range handles and the button. Set everything in Bricolage Grotesque, 600 for the headline with tight spacing. No icons or shadows. Credit the photographer on the page.',
-    inter: 'The price is worked out from hours: a base, plus time for each room, multiplied by an hourly rate, less a stated amount off for regular visits. When a control moves, the number counts to its new value in a third of a second. The names of the values follow the numbers, such as "1 bedroom" and "2 bedrooms". The button sums up the choice and answers in the page.',
+    inter: 'The price is worked out from hours: a base, plus time for each room, multiplied by an hourly rate, less a stated amount off for regular visits. The words "in total" stand beside the price, and "a visit" when the visits are regular. When a control moves, the number counts to its new value in a third of a second. The names of the values follow the numbers, such as "1 bedroom" and "2 bedrooms". The button sums up the choice and answers in the page.',
     acc: 'Rooms are native ranges with visible labels and spoken values such as "2 bedrooms". How often is a group of native radio buttons. The new price is announced once, after a short pause. The price block keeps its width while counting, so words do not jump. Reduced motion changes the number at once. With scripting off, the headline shows a true sample price and the ranges are hidden.',
-    content: 'Headline: "Your home, clean for $112." Sentence: "Set the size of your home. The price above is the price you pay." Button: "Book this clean". Rate, hours and amounts off are samples, and the page says so.',
+    content: 'Headline: "Your home, clean for $112." Sentence: "Set the size of your home. The price above is the price you pay." Button: "Book this clean". Rate, hours and amounts off are samples, and the page says so. To use your own words, type over the heading: the price is its own element right after it, so it always follows your words on the same line or the next. The two ranges can count anything (rooms, windows, trees, hours); their names stand on them as `data-one` and `data-many`. Swap the photo for any wide photo that is calm on the left.',
     accept: ['The headline always equals the price from the stated rate and hours.', 'Three digit and two digit prices both fit at 320px.', 'Singular and plural names are correct.', 'Words over the photo keep 4.5:1 at every width.', 'The headline, sentence and button are visible at 1280 by 800 without scrolling.', 'Weekly is never more expensive for each visit than a single clean.'] } }
 === css
 :root {
@@ -38,8 +38,11 @@
 .pe-link:hover { text-decoration-thickness: 2px; }
 
 .pe-say { align-self: center; padding: 24px var(--pe-side); }
-.pe-title { font-size: clamp(3rem, 1rem + 6.4vw, 7.25rem); font-weight: 600; line-height: 1.02; letter-spacing: -0.05em; overflow-wrap: break-word; }
-.pe-title span { display: block; }
+/* The heading and the price run on as one line of text */
+.pe-head { max-width: 9.5em; font-size: clamp(3rem, 1rem + 6.4vw, 7.25rem); font-weight: 600; line-height: 1.02; letter-spacing: -0.05em; overflow-wrap: break-word; text-wrap: balance; }
+.pe-title { display: inline; font-size: inherit; font-weight: inherit; }
+.pe-cost { display: inline; white-space: nowrap; }
+.pe-each { margin-left: 0.3em; font-size: 0.4em; letter-spacing: -0.03em; }
 .pe-price { display: inline-block; min-width: 2.35em; padding: 0.02em 0.12em 0.06em; border-radius: 0.14em; background: var(--pe-white); color: var(--pe-green); font-style: normal; font-weight: 600; font-variant-numeric: tabular-nums; text-align: center; }
 .pe-lede { margin-top: 24px; font-size: 1.3125rem; font-weight: 500; }
 
@@ -81,7 +84,9 @@
 }
 @media (max-width: 599px) {
   .pe { --pe-side: 20px; padding-top: 12px; }
-  .pe-title { font-size: clamp(2.75rem, 14vw, 5.5rem); }
+  .pe-head { font-size: clamp(2.75rem, 14vw, 5.5rem); }
+  .pe-cost { display: block; margin-top: 0.12em; }
+  .pe-each { margin-left: 0.4em; font-size: 1.25rem; }
   .pe-room::after { background: oklch(from var(--pe-bg) l c h / 0.78); }
   .pe-lede { margin-top: 16px; font-size: 1.125rem; }
   .pe-bar { grid-template-columns: minmax(0, 1fr); }
@@ -101,13 +106,13 @@
     <a class="pe-link" href="#">What we clean</a>
   </div>
   <div class="pe-say">
-    <h1 class="pe-title" id="pe-title"><span>Your home,</span> <span>clean for <b class="pe-price" data-price>$112</b></span></h1>
+    <div class="pe-head"><h1 class="pe-title" id="pe-title">Your home,<br> clean for</h1> <p class="pe-cost"><b class="pe-price" data-price>$112</b><span class="pe-each" data-each data-once="in total" data-again="a visit">in total</span></p></div>
     <p class="pe-lede">Set the size of your home. The price above is the price you pay.</p>
   </div>
   <form data-form>
     <div class="pe-bar">
-      <div class="pe-cell"><label><output data-beds>2 bedrooms</output><input type="range" min="1" max="6" value="2" aria-label="Bedrooms" data-bed></label></div>
-      <div class="pe-cell"><label><output data-baths>1 bathroom</output><input type="range" min="1" max="4" value="1" aria-label="Bathrooms" data-bath></label></div>
+      <div class="pe-cell"><label><output data-beds>2 bedrooms</output><input type="range" min="1" max="6" value="2" aria-label="Bedrooms" data-one="bedroom" data-many="bedrooms" data-bed></label></div>
+      <div class="pe-cell"><label><output data-baths>1 bathroom</output><input type="range" min="1" max="4" value="1" aria-label="Bathrooms" data-one="bathroom" data-many="bathrooms" data-bath></label></div>
       <div class="pe-cell">
         <h2 id="pe-how">How often?</h2>
         <div class="pe-often" role="radiogroup" aria-labelledby="pe-how">
@@ -128,7 +133,7 @@ const RATE = 32, HOURS = { base: 1.5, bed: 0.5, bath: 1 };
 const OFTEN = { once: 0, monthly: 0.1, weekly: 0.2 };
 const bed = $('[data-bed]'), bath = $('[data-bath]'), out = $('[data-price]'), say = $('[data-say]');
 const still = matchMedia('(prefers-reduced-motion: reduce)');
-const many = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+const many = (n, input) => `${n} ${n === 1 ? input.dataset.one : input.dataset.many}`, each = $('[data-each]');
 let shown = 112, timer, frame;
 
 const state = () => {
@@ -149,7 +154,8 @@ function count(to) {
 }
 function update() {
   const s = state(), off = OFTEN[s.often] * 100;
-  const beds = many(s.beds, 'bedroom'), baths = many(s.baths, 'bathroom');
+  const beds = many(s.beds, bed), baths = many(s.baths, bath);
+  each.textContent = s.often === 'once' ? each.dataset.once : each.dataset.again;
   $('[data-beds]').textContent = beds;
   $('[data-baths]').textContent = baths;
   bed.setAttribute('aria-valuetext', beds);
@@ -158,7 +164,7 @@ function update() {
   count(s.price);
   clearTimeout(timer);
   say.textContent = '';
-  timer = setTimeout(() => { $('[data-hear]').textContent = `$${s.price}${s.often === 'once' ? '' : ' each visit'}`; }, 600);
+  timer = setTimeout(() => { $('[data-hear]').textContent = `$${s.price} ${each.textContent}`; }, 600);
 }
 
 $('[data-form]').addEventListener('input', update);
@@ -166,6 +172,6 @@ $('[data-form]').addEventListener('submit', (e) => {
   e.preventDefault();
   clearTimeout(timer);
   const s = state();
-  say.textContent = `${many(s.beds, 'bedroom')}, ${many(s.baths, 'bathroom')}, ${s.often}, $${s.price}. Demo: nothing was booked.`;
+  say.textContent = `${many(s.beds, bed)}, ${many(s.baths, bath)}, ${s.often}, $${s.price} ${each.textContent}. Demo: nothing was booked.`;
 });
 update();

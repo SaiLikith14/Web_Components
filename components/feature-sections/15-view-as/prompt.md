@@ -1,44 +1,26 @@
 # View As
 
-Build a feature section for Cabinet, a fictional app for sharing documents. Its feature is that every line can have its own readers. The section shows one kitchen quote and lets visitors choose who is reading; whatever that person may not see is blacked out on the spot.
+Build a feature section for Cabinet, a fictional private library with a garden. It has four memberships and one list of what they open. Visitors choose a membership and whatever it does not include is blacked out on the page. It replaces a table of ticks with one sheet of paper that everybody understands.
 
 ## Composition
 
-Two columns. The left one, five parts of twelve, holds the headline and, at the bottom, the four readers as large lines and one sentence about the chosen one. The right one, seven parts, holds the document as a white sheet that runs off the bottom edge of the section. On phones the readers come first, two by two, then the sheet.
+Two columns. The left one, five parts of twelve, holds the headline and, at the bottom, the four memberships as large lines with their prices, one sentence about the chosen one, and the main button. The right one, seven parts, holds the list as a white sheet that runs off the bottom edge of the section. On phones the memberships come first, then the sentence and the button, then the sheet.
 
 ## Art direction
 
-A saturated leaf green field, near-black type and a white sheet. STIX Two Text, a serif made for documents, 500 for the headline and 400 for the sheet. The bars are solid near-black, the height of the text. No shadows, lock icons, badges or avatars.
-
-## Exact values
-
-Match these values. They were measured from the finished component.
-
-**Colours**
-
-- `#50c369` bg (page background, fills)
-- `#061308` ink (text, fills)
-- `#fafdfa` paper (fills)
-- `#c5cdc6` line (lines)
-- `#338c4a` rule (lines)
-- `#061308` focus (focus ring)
-
-**Type and sizes**
-
-- Largest words ("Same page. Different eyes.") at 1440px wide: STIX Two Text, 80.5px, weight 500, line height 1.02, letter spacing -0.045em. At 390px wide: 58.5px.
-- Body text: STIX Two Text, 16px, weight 400, line height 1.45, letter spacing 0, in `#061308`.
+A saturated leaf green field, near-black type and a white sheet. STIX Two Text, a serif made for documents, 500 for the headline and 400 for the sheet. The names of the things on the list always stay readable; only the detail beside them is covered. The bars are solid near-black, the height of the text. The main button is solid near-black with white text. No shadows, ticks, badges or cards.
 
 ## Interaction
 
-Choosing a reader covers or uncovers each line in 250ms, the bar growing from the left. The sentence says how many of the nine details that reader can see, counted from the document. Default: you, who sees everything.
+Choosing a membership covers or uncovers each line in 250ms, the bar growing from the left. The sentence says how many of the lines it opens, counted from the sheet. The button changes its words with the choice. The section opens on Member, so some bars are already there.
 
 ## Accessibility and fallbacks
 
-The readers are radio buttons, so arrow keys work. A covered detail is hidden from screen readers and replaced by the word "hidden". The count is status text. Reduced motion covers the lines at once. With scripting off, the full document is shown. In a real product the hidden text must never be sent to the browser at all; this is a demonstration.
+The memberships are radio buttons with their price in the label, so arrow keys work. A covered detail is hidden from screen readers and replaced by the words "not included". The sentence is status text. Reduced motion covers the lines at once. With scripting off, the full sheet is shown, with the level each line starts at.
 
 ## Content
 
-Headline: "Same page. Different eyes." A sample quote for a kitchen with nine details, each marked with the readers who may see it. Readers: "You", "Your client", "Your accountant", "Anyone with the link".
+Headline: "Same house. Different keys." Memberships: "Day visitor", "Friend", "Member", "Patron", with sample prices. Nine lines, each with a name, a detail and the level it starts at. To make it yours, type over the words and prices in the HTML. On each detail, data-from is the number of the first membership that includes it: 1 for all of them, 4 for the last only. The sentence and the button words of a membership are on its input. A gym, a museum, a school, a club, a clinic or a small software company with a few plans can use it. There is no photo to replace. Do not use it to hide private data: the covered words are still in the page.
 
 ## Dependencies
 
@@ -50,8 +32,9 @@ Use the project's own component structure, fonts, spacing and colour tokens wher
 
 ## Acceptance checks
 
-- The count equals the number of uncovered details for all four readers.
-- Covered text cannot be read, selected or found by a screen reader.
-- The sheet does not change height when the reader changes.
-- Arrow keys move between readers.
-- The sheet stays readable at 320px.
+- The count equals the number of uncovered lines for all four memberships.
+- The name of every line stays readable, covered or not.
+- The button always names the chosen membership.
+- The sheet does not change height when the choice changes.
+- Arrow keys move between memberships.
+- The main button is in view without scrolling at 1280 by 800.

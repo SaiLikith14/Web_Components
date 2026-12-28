@@ -4,14 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Colophon footer for The Long Room, an independent print magazine</title>
-<meta name="description" content="A masthead-style colophon footer: editors, typefaces, paper and printer, with a live specimen of each typeface on hover, focus or tap.">
+<meta name="description" content="A magazine footer: the current cover beside a subscribe box, then the people, typefaces, paper and links in ruled columns.">
+<link rel="preconnect" href="https://images.unsplash.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Karla:wght@400;500;600&family=Space+Mono&display=swap" rel="stylesheet">
 <style>
-/* Hallmark · footer · custom · component scope · genre: editorial · posture: restrained · signature: the magazine's own colophon, where naming a typeface sets it large in the specimen panel */
-/* Hallmark · pre-emit critique: P4 H4 E4 S5 R5 V4 · weakest: H, a colophon is small type by nature; the specimen panel carries the scale with a 200px Aa so the block still has a focal point */
-/* Hallmark · waive 37 · four families, each named in the colophon it sets · the Long Room colophon lists four faces and the specimen must show each of them in its own letters */
+/* Hallmark · footer · custom · component scope · genre: editorial · posture: restrained · signature: the current cover beside a subscribe box, where pressing a typeface in the colophon sets the cover title in it */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R5 V4 · weakest: H, a colophon is small type by nature; the cover photo carries the scale and the one solid button carries the ask */
+/* Hallmark · waive 37 · four families, each named in the colophon it sets · the Long Room colophon lists four faces and the cover must show each of them in its own letters */
 :root {
   --co-page: oklch(98.5% 0.003 240);
   --co-paper: oklch(95.5% 0.007 240);
@@ -19,6 +20,11 @@
   --co-ink: oklch(21% 0.01 60);
   --co-ink-2: oklch(40% 0.01 60);
   --co-rule: oklch(76% 0.006 240);
+  --co-field: oklch(99.4% 0.002 240);
+  --co-error: oklch(46% 0.17 27);
+  --co-cover: oklch(38% 0.07 45);
+  --co-cover-ink: oklch(98% 0.01 80);
+  --co-cover-shade: oklch(20% 0.04 45 / 0.62);
   --co-font-text: "EB Garamond", ui-serif, Georgia, serif;
   --co-font-small: "Karla", ui-sans-serif, system-ui, sans-serif;
   --co-face-garamond: "EB Garamond", ui-serif, Georgia, serif;
@@ -51,7 +57,8 @@ body {
   border-top: 1px solid var(--co-rule);
 }
 .co ::selection { background: var(--co-ink); color: var(--co-paper); }
-.co-inner { max-width: 1360px; margin: 0 auto; padding: 64px 24px 32px; }
+.co [hidden] { display: none; }
+.co-inner { max-width: 1360px; margin: 0 auto; padding: 48px 24px 24px; }
 .co-mast {
   display: grid;
   gap: 8px 32px;
@@ -81,7 +88,7 @@ body {
   line-height: 1.3;
   color: var(--co-ink);
 }
-.co-dl { margin: 0; display: grid; gap: 8px; }
+.co-dl { margin: 0; display: grid; gap: 8px 24px; }
 .co-dl div { display: grid; gap: 0; }
 .co-dl dt { font-family: var(--co-font-small); font-size: 0.875rem; color: var(--co-ink-2); }
 .co-dl dd { margin: 0; }
@@ -106,52 +113,99 @@ body {
 .co-face[aria-pressed="true"] { background: var(--co-wash); }
 .co-face:focus-visible { outline: 2px solid var(--co-ink); outline-offset: -2px; transition: none; }
 .co-face:disabled { opacity: 0.5; cursor: not-allowed; }
-.co-face-name { font-size: 1.25rem; line-height: 1.2; white-space: nowrap; }
+.co-face-name { font-size: 1.25rem; line-height: 1.2; }
 .co-face-role { font-family: var(--co-font-small); font-size: 0.875rem; color: var(--co-ink-2); }
 .co-face[aria-pressed="true"] .co-face-name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
-.co [data-face="garamond"] .co-face-name, .co .co-spec[data-face="garamond"] .co-spec-type { font-family: var(--co-face-garamond); }
-.co [data-face="karla"] .co-face-name, .co .co-spec[data-face="karla"] .co-spec-type { font-family: var(--co-face-karla); }
-.co [data-face="dmserif"] .co-face-name, .co .co-spec[data-face="dmserif"] .co-spec-type { font-family: var(--co-face-dmserif); }
-.co [data-face="mono"] .co-face-name, .co .co-spec[data-face="mono"] .co-spec-type { font-family: var(--co-face-mono); }
+.co [data-face="garamond"] .co-face-name, .co .co-cover[data-face="garamond"] .co-cover-name { font-family: var(--co-face-garamond); }
+.co [data-face="karla"] .co-face-name, .co .co-cover[data-face="karla"] .co-cover-name { font-family: var(--co-face-karla); }
+.co [data-face="dmserif"] .co-face-name, .co .co-cover[data-face="dmserif"] .co-cover-name { font-family: var(--co-face-dmserif); }
+.co [data-face="mono"] .co-face-name, .co .co-cover[data-face="mono"] .co-cover-name { font-family: var(--co-face-mono); }
+.co-try { margin: -8px 0 8px; font-family: var(--co-font-small); font-size: 0.875rem; color: var(--co-ink-2); }
 
-/* Specimen panel */
-.co-spec { padding: 32px 0; border-bottom: 1px solid var(--co-rule); min-width: 0; }
-.co-spec-type { transition: opacity 240ms var(--co-ease); }
-.co-spec.is-swapping .co-spec-type { opacity: 0; transition-duration: 120ms; }
-.co-aa {
+/* The offer: this issue's cover beside the subscribe box */
+.co-offer { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; padding: 24px 0 32px; border-bottom: 1px solid var(--co-rule); min-width: 0; }
+.co-cover {
+  position: relative;
   margin: 0;
+  width: min(100%, 300px);
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--co-cover);
+  color: var(--co-cover-ink);
+}
+.co-cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.co-cover-name {
+  position: absolute;
+  inset: 0 0 auto;
+  margin: 0;
+  padding: 16px 16px 48px;
+  background: linear-gradient(var(--co-cover-shade), transparent);
+  font-size: 3rem;
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.015em;
+  transition: opacity 200ms var(--co-ease);
+}
+.co-cover-name:empty { display: none; }
+.co-cover.is-swapping .co-cover-name { opacity: 0; transition-duration: 100ms; }
+.co-sub { min-width: 0; }
+.co-sub h3 { margin: 0; font-weight: 500; font-size: clamp(2rem, 1.6rem + 1.2vw, 2.75rem); line-height: 1.05; letter-spacing: -0.01em; text-wrap: balance; overflow-wrap: break-word; }
+.co-sub > p { margin: 12px 0 0; color: var(--co-ink-2); }
+.co-form { margin: 20px 0 0; font-family: var(--co-font-small); }
+.co-form label { display: block; margin-bottom: 8px; font-size: 0.9375rem; font-weight: 600; }
+.co-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.co-input {
+  flex: 1 1 180px;
   min-width: 0;
-  overflow-wrap: break-word;
-  font-size: clamp(7rem, 5rem + 10vw, 13rem);
-  line-height: 1;
-  letter-spacing: -0.01em;
+  height: 48px;
+  padding: 0 12px;
+  border: 1px solid var(--co-ink-2);
+  border-radius: 0;
+  background: var(--co-field);
+  color: var(--co-ink);
+  font: inherit;
+  font-size: 1rem;
 }
-.co-pangram {
-  margin: 16px 0 0;
-  max-width: 22ch;
-  font-size: clamp(1.5rem, 1.2rem + 1vw, 2.125rem);
-  line-height: 1.2;
-  text-wrap: balance;
+.co-input::placeholder { color: var(--co-ink-2); opacity: 1; }
+.co-input[aria-invalid="true"] { border-color: var(--co-error); }
+.co-input:focus-visible, .co-send:focus-visible { outline: 2px solid var(--co-ink); outline-offset: 2px; }
+.co-send {
+  flex: 0 0 auto;
+  height: 48px;
+  padding: 0 24px;
+  border: 1px solid var(--co-ink);
+  border-radius: 0;
+  background: var(--co-ink);
+  color: var(--co-paper);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 160ms var(--co-ease), transform 160ms var(--co-ease);
 }
-.co-caption { margin: 20px 0 0; font-family: var(--co-font-small); font-size: 0.9375rem; color: var(--co-ink-2); }
+.co-send:hover { background: var(--co-ink-2); }
+.co-send:active { transform: scale(0.97); }
+.co-send:disabled { opacity: 0.5; cursor: not-allowed; }
+.co-msg { margin: 8px 0 0; min-height: 1.45em; font-size: 0.9375rem; color: var(--co-ink-2); }
+.co-msg.is-error { color: var(--co-error); }
+.co-contact address { font-style: normal; }
+.co-contact a { display: inline-flex; align-items: center; min-height: 44px; margin-right: 24px; }
 
 .co-links { list-style: none; margin: 0; padding: 0; display: grid; }
-.co-links a, .co-legal a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
+.co-links a, .co-legal a { display: inline-flex; align-items: center; min-height: 44px; }
+.co-links a, .co-legal a, .co-contact a {
   color: var(--co-ink);
   text-decoration: underline;
   text-decoration-color: var(--co-rule);
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
   transition: text-decoration-color 160ms var(--co-ease);
 }
-.co-links a:hover, .co-legal a:hover { text-decoration-color: currentColor; }
-.co-links a:active, .co-legal a:active { color: var(--co-ink-2); }
-.co-links a:focus-visible, .co-legal a:focus-visible { outline: 2px solid var(--co-ink); outline-offset: 2px; transition: none; }
-.co-note { margin: 4px 0 0; font-family: var(--co-font-small); font-size: 0.875rem; color: var(--co-ink-2); }
+.co-links a:hover, .co-legal a:hover, .co-contact a:hover { text-decoration-color: currentColor; }
+.co-links a:active, .co-legal a:active, .co-contact a:active { color: var(--co-ink-2); }
+.co-links a:focus-visible, .co-legal a:focus-visible, .co-contact a:focus-visible { outline: 2px solid var(--co-ink); outline-offset: 2px; transition: none; }
 
 .co-legal {
   display: flex;
@@ -164,23 +218,30 @@ body {
   color: var(--co-ink-2);
 }
 .co-legal p { margin: 0; }
-.co-legal a { font-family: var(--co-font-small); }
-
+@media (max-width: 639px) {
+  .co-dl, .co-links { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
+  .co-cover { width: 220px; }
+  .co-cover-name { font-size: 2.25rem; }
+}
 @media (min-width: 640px) {
-  .co-inner { padding: 80px 40px 32px; }
+  .co-inner { padding: 64px 40px 24px; }
+  .co-legal .co-credit { margin-left: auto; }
+  .co-offer { grid-template-columns: 260px minmax(0, 1fr); gap: 32px; align-items: end; }
+  .co-cover { width: 100%; }
   .co-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-areas: "editors faces" "spec spec" "print subs";
+    grid-template-areas: "offer offer" "subs contact" "editors faces" "print faces";
     column-gap: 40px;
   }
+  .co-offer { grid-area: offer; }
   .co-editors { grid-area: editors; }
   .co-typefaces { grid-area: faces; }
-  .co-spec { grid-area: spec; }
   .co-print { grid-area: print; }
   .co-subs { grid-area: subs; }
+  .co-contact { grid-area: contact; }
 }
 @media (min-width: 1024px) {
-  .co-inner { padding: 96px 48px 40px; }
+  .co-inner { padding: 64px 48px 24px; }
   .co-mast { grid-template-columns: minmax(0, 1fr) minmax(0, 22rem); align-items: end; }
   .co-mast-side { padding-bottom: 8px; }
   .co-grid {
@@ -189,23 +250,21 @@ body {
     column-gap: 0;
     border-bottom: 1px solid var(--co-rule);
   }
-  .co-block { border-bottom: 0; padding: 32px 32px 40px 0; }
-  .co-editors { grid-column: 1 / span 3; grid-row: 1; }
-  .co-typefaces { grid-column: 4 / span 3; grid-row: 1; padding-left: 32px; border-left: 1px solid var(--co-rule); }
-  .co-print { grid-column: 1 / span 3; grid-row: 2; border-top: 1px solid var(--co-rule); }
-  .co-subs { grid-column: 4 / span 3; grid-row: 2; padding-left: 32px; border-left: 1px solid var(--co-rule); border-top: 1px solid var(--co-rule); }
-  .co-spec {
-    grid-column: 7 / -1;
-    grid-row: 1 / span 2;
-    border-bottom: 0;
-    border-left: 1px solid var(--co-rule);
-    padding: 32px 0 40px 48px;
-  }
-  .co-legal { padding-top: 16px; }
+  .co-block { border-bottom: 0; padding: 24px 0 24px 32px; border-left: 1px solid var(--co-rule); }
+  .co-offer { grid-column: 1 / span 6; grid-row: 1; grid-template-columns: minmax(0, 11fr) minmax(0, 12fr); align-items: start; padding: 32px 32px 32px 0; border-bottom: 0; }
+  .co-editors { grid-column: 7 / span 3; grid-row: 1; padding-right: 24px; }
+  .co-typefaces { grid-column: 10 / span 3; grid-row: 1; }
+  .co-contact { grid-column: 1 / span 6; grid-row: 2; padding-left: 0; border-left: 0; border-top: 1px solid var(--co-rule); }
+  .co-print { grid-column: 7 / span 3; grid-row: 2; padding-right: 24px; border-top: 1px solid var(--co-rule); }
+  .co-subs { grid-column: 10 / span 3; grid-row: 2; border-top: 1px solid var(--co-rule); }
+}
+@media (min-width: 1024px) and (pointer: fine) {
+  .co-links a { min-height: 36px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .co-face, .co-spec-type, .co-links a, .co-legal a { transition: none; }
-  .co-spec.is-swapping .co-spec-type { opacity: 1; }
+  .co-face, .co-cover-name, .co-send, .co-links a, .co-legal a, .co-contact a { transition: none; }
+  .co-cover.is-swapping .co-cover-name { opacity: 1; }
+  .co-send:active { transform: none; }
 }
 </style>
 </head>
@@ -227,6 +286,45 @@ body {
     </div>
 
     <div class="co-grid">
+      <section class="co-offer" aria-labelledby="co-h-sub">
+        <figure class="co-cover" id="co-cover" data-face="garamond">
+          <!-- Your cover. If the picture already carries its title, delete the line under it. -->
+          <img src="https://images.unsplash.com/photo-1632429966927-12c46c16f130?w=720&amp;h=960&amp;q=80&amp;auto=format&amp;fit=crop" width="720" height="960" alt="Cover of the current issue: a chair in a tall window, with sun across the floor of an empty room">
+          <p class="co-cover-name" aria-hidden="true"></p>
+        </figure>
+        <div class="co-sub">
+          <h3 id="co-h-sub">Four issues a year, through your door</h3>
+          <p>Leave your email and we will send you the next posting date.</p>
+          <form class="co-form" method="post" action="#" novalidate>
+            <label for="co-email">Email address</label>
+            <div class="co-row">
+              <input class="co-input" id="co-email" name="email" type="email" autocomplete="email" placeholder="name@example.com" required aria-describedby="co-msg">
+              <button class="co-send" type="submit" data-primary>Subscribe</button>
+            </div>
+            <p class="co-msg" id="co-msg" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+
+      <section class="co-block co-subs" aria-labelledby="co-h-subs">
+        <h3 id="co-h-subs">Reading</h3>
+        <nav aria-label="Reading">
+          <ul class="co-links">
+            <li><a href="#back-issues">Back issues</a></li>
+            <li><a href="#stockists">Stockists</a></li>
+            <li><a href="#write-for-us">Write for us</a></li>
+            <li><a href="#instagram">Instagram</a></li>
+          </ul>
+        </nav>
+      </section>
+
+      <section class="co-block co-contact" aria-labelledby="co-h-contact">
+        <h3 id="co-h-contact">Write or call</h3>
+        <address>12 Canal Wharf, Leeds LS11 5PS<br>
+          <a href="mailto:letters@longroom.example">letters@longroom.example</a>
+          <a href="tel:+441135550126">+44 113 555 0126</a></address>
+      </section>
+
       <section class="co-block co-editors" aria-labelledby="co-h-editors">
         <h3 id="co-h-editors">Masthead</h3>
         <dl class="co-dl">
@@ -239,20 +337,13 @@ body {
 
       <section class="co-block co-typefaces" aria-labelledby="co-h-faces">
         <h3 id="co-h-faces">Typefaces</h3>
+        <p class="co-try" hidden>Press one to see it on the cover.</p>
         <ul class="co-faces">
-          <li><button class="co-face" type="button" data-face="garamond" aria-pressed="true" aria-controls="co-spec"><span class="co-face-name">EB Garamond</span><span class="co-face-role">Text and this colophon</span></button></li>
-          <li><button class="co-face" type="button" data-face="karla" aria-pressed="false" aria-controls="co-spec"><span class="co-face-name">Karla</span><span class="co-face-role">Captions and labels</span></button></li>
-          <li><button class="co-face" type="button" data-face="dmserif" aria-pressed="false" aria-controls="co-spec"><span class="co-face-name">DM Serif Display</span><span class="co-face-role">Headlines</span></button></li>
-          <li><button class="co-face" type="button" data-face="mono" aria-pressed="false" aria-controls="co-spec"><span class="co-face-name">Space Mono</span><span class="co-face-role">Listings and tables</span></button></li>
+          <li><button class="co-face" type="button" data-face="garamond" aria-pressed="true" aria-controls="co-cover"><span class="co-face-name">EB Garamond</span><span class="co-face-role">Text and this colophon</span></button></li>
+          <li><button class="co-face" type="button" data-face="karla" aria-pressed="false" aria-controls="co-cover"><span class="co-face-name">Karla</span><span class="co-face-role">Captions and labels</span></button></li>
+          <li><button class="co-face" type="button" data-face="dmserif" aria-pressed="false" aria-controls="co-cover"><span class="co-face-name">DM Serif Display</span><span class="co-face-role">Headlines</span></button></li>
+          <li><button class="co-face" type="button" data-face="mono" aria-pressed="false" aria-controls="co-cover"><span class="co-face-name">Space Mono</span><span class="co-face-role">Listings and tables</span></button></li>
         </ul>
-      </section>
-
-      <section class="co-spec" id="co-spec" data-face="garamond" aria-label="Type specimen">
-        <div class="co-spec-type">
-          <p class="co-aa" aria-hidden="true">Aa</p>
-          <p class="co-pangram">Sphinx of black quartz, judge my vow.</p>
-        </div>
-        <p class="co-caption" aria-live="polite"><span class="co-caption-text">EB Garamond, set for text and this colophon.</span></p>
       </section>
 
       <section class="co-block co-print" aria-labelledby="co-h-print">
@@ -263,19 +354,6 @@ body {
           <div><dt>Printer</dt><dd>Harrow &amp; Lind, Leeds</dd></div>
         </dl>
       </section>
-
-      <section class="co-block co-subs" aria-labelledby="co-h-subs">
-        <h3 id="co-h-subs">Reading</h3>
-        <nav aria-label="Subscriptions and back issues">
-          <ul class="co-links">
-            <li><a href="#subscribe">Subscribe</a></li>
-            <li><a href="#back-issues">Back issues</a></li>
-            <li><a href="#stockists">Stockists</a></li>
-            <li><a href="mailto:letters@longroom.example">Write to the editors</a></li>
-          </ul>
-        </nav>
-        <p class="co-note">Four issues a year, posted from Leeds.</p>
-      </section>
     </div>
 
     <div class="co-legal">
@@ -283,6 +361,7 @@ body {
       <nav aria-label="Legal">
         <a href="#privacy">Privacy</a>
       </nav>
+      <p class="co-credit">Cover photo by <a href="https://unsplash.com/@santesson89?utm_source=component_library&amp;utm_medium=referral">Andrea De Santis</a> on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a></p>
     </div>
   </div>
 </footer>
@@ -291,38 +370,58 @@ body {
 (() => {
   const root = document.querySelector('.co');
   if (!root) return;
-  const spec = root.querySelector('.co-spec');
-  const caption = root.querySelector('.co-caption-text');
-  const buttons = Array.from(root.querySelectorAll('.co-face'));
+  root.setAttribute('data-js', '');
+  const cover = root.querySelector('.co-cover');
+  const title = root.querySelector('.co-cover-name');
+  const name = root.querySelector('.co-name');
+  const faces = Array.from(root.querySelectorAll('.co-face'));
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const roles = {
-    garamond: 'EB Garamond, set for text and this colophon.',
-    karla: 'Karla, set for captions and labels.',
-    dmserif: 'DM Serif Display, set for headlines.',
-    mono: 'Space Mono, set for listings and tables.',
-  };
-  let current = 'garamond';
   let timer = 0;
 
-  const show = (face) => {
-    if (!roles[face] || face === current) return;
-    current = face;
-    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.face === face)));
-    caption.textContent = roles[face];
-    clearTimeout(timer);
-    if (reduce.matches) { spec.dataset.face = face; return; }
-    spec.classList.add('is-swapping');
-    timer = setTimeout(() => {
-      spec.dataset.face = face;
-      spec.classList.remove('is-swapping');
-    }, 120);
+  // A long name shrinks until its longest word fits.
+  const fit = (el) => {
+    el.style.fontSize = '';
+    Object.assign(el.style, { width: 'min-content', right: 'auto', overflowWrap: 'normal' });
+    const need = el.getBoundingClientRect().width;
+    el.style.width = el.style.right = el.style.overflowWrap = '';
+    const room = el.getBoundingClientRect().width;
+    if (need > room) el.style.fontSize = parseFloat(getComputedStyle(el).fontSize) * room / need * 0.96 + 'px';
   };
 
-  buttons.forEach((b) => {
-    b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') show(b.dataset.face); });
-    b.addEventListener('focus', () => show(b.dataset.face));
-    b.addEventListener('click', () => show(b.dataset.face));
+  // The cover title repeats the name at the top, set in the chosen typeface.
+  if (title) title.textContent = name.textContent;
+  const layout = () => { fit(name); if (title) fit(title); };
+  layout();
+  if (document.fonts) document.fonts.ready.then(layout);
+  window.addEventListener('resize', layout);
+
+  const show = (face) => {
+    if (!title || face === cover.dataset.face) return;
+    faces.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.face === face)));
+    clearTimeout(timer);
+    const set = () => { cover.dataset.face = face; fit(title); cover.classList.remove('is-swapping'); if (document.fonts) document.fonts.ready.then(() => fit(title)); };
+    if (reduce.matches) { set(); return; }
+    cover.classList.add('is-swapping');
+    timer = setTimeout(set, 100);
+  };
+  if (title && faces.length) root.querySelector('.co-try').hidden = false;
+  faces.forEach((b) => b.addEventListener('click', () => show(b.dataset.face)));
+
+  // Subscribe: checks the address, then says that this is a demo. Send it to your newsletter service here.
+  const form = root.querySelector('.co-form'), input = root.querySelector('.co-input'), msg = root.querySelector('.co-msg');
+  const say = (text, error) => {
+    msg.textContent = text;
+    msg.classList.toggle('is-error', error);
+    input.setAttribute('aria-invalid', String(error));
+  };
+  const good = () => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(input.value.trim());
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!good()) { say(input.value.trim() ? 'That address looks incomplete. Try name@example.com.' : 'Type your email address first.', true); input.focus(); return; }
+    say('Demo: nothing was sent.', false);
+    input.value = '';
   });
+  input.addEventListener('input', () => { if (msg.textContent && (!msg.classList.contains('is-error') || good())) say('', false); });
 })();
 </script>
 </body>

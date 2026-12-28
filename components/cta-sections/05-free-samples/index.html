@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free Samples call to action for Second Coat</title>
-<meta name="description" content="A paint shop offer: choose up to three colours from a full-width wall and have them posted.">
+<meta name="description" content="Choose up to three free samples from a full-width wall of colour, then give the address to post them to.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@400;600;800&amp;display=swap" rel="stylesheet">
@@ -18,6 +18,7 @@
   --fs-soft: oklch(42% 0.015 60);
   --fs-line: oklch(80% 0.015 80);
   --fs-pale: oklch(98.5% 0.008 85);
+  --fs-err: oklch(48% 0.18 28);
   --fs-focus: var(--fs-ink);
   --fs-font: "Wix Madefor Display", "Segoe UI", sans-serif;
   --fs-01: oklch(90% 0.045 20); --fs-02: oklch(91% 0.055 60); --fs-03: oklch(94% 0.07 98); --fs-04: oklch(91% 0.055 140); --fs-05: oklch(90% 0.045 190); --fs-06: oklch(89% 0.04 245); --fs-07: oklch(89% 0.04 320);
@@ -37,18 +38,23 @@ body { background: var(--fs-bg); color: var(--fs-ink); font-family: var(--fs-fon
 .fs [hidden] { display: none; }
 .fs :focus-visible { outline: 3px solid var(--fs-focus); outline-offset: 3px; }
 
-.fs { position: relative; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); }
+.fs { position: relative; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)) repeat(2, minmax(min-content, 1fr)); }
 .fs-wall { display: contents; }
 .fs-chip { position: relative; display: flex; align-items: end; padding: 12px 16px; border: 0; background: var(--c); color: var(--fs-ink); font: 600 1rem/1.15 var(--fs-font); text-align: left; cursor: pointer; }
 .fs-chip[data-dark] { color: var(--fs-pale); }
 .fs-chip:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .fs-chip:active { text-decoration: none; }
+/* A chip may hold a photo of the material instead of a colour. */
+.fs-chip img, .fs-slot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.fs-chip span { position: relative; }
+.fs-chip img ~ span { padding: 2px 8px; margin-left: -8px; background: var(--fs-bg); color: var(--fs-ink); }
 .fs-chip:focus-visible { z-index: 1; outline: 4px solid currentColor; outline-offset: -8px; }
 .fs-chip[aria-pressed="true"]::before { content: ""; position: absolute; left: 16px; top: 16px; width: 36px; height: 36px; background: currentColor; clip-path: polygon(8% 48%, 0 58%, 36% 92%, 100% 18%, 90% 9%, 35% 72%); animation: fs-tick 220ms cubic-bezier(0.2, 0.9, 0.3, 1.3); }
 @keyframes fs-tick { from { transform: scale(0.4); } to { transform: none; } }
 
 .fs-panel { grid-area: 3 / 1 / 5 / 4; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; padding: 28px 32px 24px max(32px, calc((100vi - 1720px) / 2)); background: var(--fs-bg); }
 .fs-title { font-size: clamp(2.25rem, 1rem + 3vw, 4rem); font-weight: 800; line-height: 0.98; letter-spacing: -0.055em; overflow-wrap: break-word; }
+.fs[data-asking] .fs-title { font-size: clamp(1.75rem, 0.75rem + 1.9vw, 3rem); }
 .fs-line { max-width: 40ch; margin-top: 12px; }
 .fs-slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .fs-slot { display: grid; align-content: end; min-height: 64px; padding: 8px 12px; border: 0; background: var(--c); color: var(--fs-ink); font: 600 0.9375rem/1.1 var(--fs-font); text-align: left; cursor: pointer; }
@@ -56,17 +62,27 @@ body { background: var(--fs-bg); color: var(--fs-ink); font-family: var(--fs-fon
 .fs-slot:hover { text-decoration: underline; }
 .fs-slot:active { transform: translateY(1px); }
 .fs-none { min-height: 64px; border: 2px dashed var(--fs-line); }
+.fs-low { display: grid; gap: 16px; }
+.fs-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; }
+.fs-fields label { font-size: 1rem; font-weight: 600; line-height: 1.3; }
+.fs-fields label:first-child { grid-column: 1 / -1; }
+.fs-fields input { display: block; width: 100%; min-height: 48px; margin-top: 4px; padding: 0 12px; border: 2px solid var(--fs-ink); border-radius: 0; background: var(--fs-pale); color: inherit; font: 400 1.0625rem/1 var(--fs-font); }
+.fs-fields input[aria-invalid] { border-color: var(--fs-err); }
 .fs-act { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
+.fs-back { min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: 600 1rem/1 var(--fs-font); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; white-space: nowrap; cursor: pointer; }
+.fs-back:hover { text-decoration-thickness: 3px; }
+.fs-back:active { transform: translateY(1px); }
 .fs-go { min-height: 56px; padding: 0 24px; border: 0; background: var(--fs-ink); color: var(--fs-bg); font: 800 1.125rem/1 var(--fs-font); white-space: nowrap; cursor: pointer; }
 .fs-go:hover { background: var(--fs-soft); }
 .fs-go:active { transform: translateY(1px); }
-.fs-say { flex: 1 1 180px; color: var(--fs-soft); font-size: 1rem; line-height: 1.3; }
+.fs-say { flex: 1 1 160px; color: var(--fs-soft); font-size: 1rem; line-height: 1.3; }
+.fs-say[data-bad] { color: var(--fs-err); font-weight: 600; }
 
 @media (max-width: 999px) {
   .fs { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: auto; grid-auto-rows: 116px; }
   .fs-panel { grid-area: 1 / 1 / 2 / 5; gap: 20px; padding: 32px 20px 24px; }
-  .fs-title { font-size: clamp(2.5rem, 12vw, 4.5rem); }
-  .fs-chip { padding: 8px; font-size: 0.9375rem; overflow-wrap: anywhere; }
+  .fs-title, .fs[data-asking] .fs-title { font-size: clamp(2.5rem, 12vw, 4.5rem); }
+  .fs-chip { padding: 8px; font-size: 0.9375rem; overflow-wrap: break-word; }
   .fs-chip:nth-last-child(-n + 2) { grid-column: span 2; }
   .fs-chip[aria-pressed="true"]::before { left: 12px; top: 12px; width: 28px; height: 28px; }
 }
@@ -84,13 +100,21 @@ body { background: var(--fs-bg); color: var(--fs-ink); font-family: var(--fs-fon
     <div class="fs-panel">
       <div>
         <h2 class="fs-title" id="fs-title">Try it on your wall first.</h2>
-        <p class="fs-line">Pick up to three colours and we post real painted cards, free. A screen never gets paint quite right.</p>
+        <p class="fs-line" data-line>Pick up to three colours and we post real painted cards, free. A screen never gets paint quite right.</p>
       </div>
-      <div class="fs-slots" data-slots role="group" aria-label="Your colours"></div>
-      <div class="fs-act">
-        <button class="fs-go" type="button" data-primary>Send my colours</button>
-        <p class="fs-say" role="status" data-say>Press any colour on the wall.</p>
-      </div>
+      <form class="fs-low" novalidate data-form>
+        <div class="fs-slots" data-slots role="group" aria-label="Your colours"></div>
+        <div class="fs-fields" data-fields>
+          <label>Your name<input type="text" autocomplete="name" aria-describedby="fs-say"></label>
+          <label>Street and number<input type="text" autocomplete="street-address" aria-describedby="fs-say"></label>
+          <label>Town and postcode<input type="text" autocomplete="postal-code" aria-describedby="fs-say"></label>
+        </div>
+        <div class="fs-act">
+          <button class="fs-go" type="submit" data-primary>Send my colours</button>
+          <button class="fs-back" type="button" data-back hidden>Change colours</button>
+          <p class="fs-say" id="fs-say" role="status" data-say>Press any colour on the wall.</p>
+        </div>
+      </form>
     </div>
     <div class="fs-wall" data-wall>
       <button class="fs-chip" type="button" style="--c:var(--fs-01)" aria-pressed="false">Blush, Barely</button>
@@ -124,23 +148,57 @@ body { background: var(--fs-bg); color: var(--fs-ink); font-family: var(--fs-fon
   const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
   root.dataset.js = '';
 
+  // Any headline works. Type plain text in the heading: it is split into even lines and only shrinks when it has to.
+  // To choose the lines yourself, wrap each one in a <span>. room() returns the space the words may use, in pixels.
+  const typed = new WeakMap();
+  function fitHeadline(h, { lines = 3, room }) {
+    if (!typed.has(h)) typed.set(h, { words: h.textContent.trim().split(/\s+/), own: [...h.querySelectorAll(':scope > span')].map((s) => s.textContent.trim().replace(/\s+/g, ' ')).filter(Boolean) });
+    h.style.fontSize = '';
+    const { words, own } = typed.get(h), css = getComputedStyle(h), cap = parseFloat(css.fontSize), high = (parseFloat(css.lineHeight) || cap * 1.1) / cap, { width, height } = room();
+    const pen = fitHeadline.pen ??= document.createElement('canvas').getContext('2d');
+    pen.font = `${css.fontStyle} ${css.fontWeight} ${cap}px ${css.fontFamily}`; pen.letterSpacing = css.letterSpacing === 'normal' ? '0px' : css.letterSpacing;
+    const long = (t) => pen.measureText(css.textTransform === 'uppercase' ? t.toUpperCase() : t).width, size = (set) => Math.min(cap, (cap * width) / Math.max(...set.map(long)), height / (set.length * high));
+    // The most even way to break the words into n lines
+    const split = (from, n) => {
+      if (n === 1) return [words.slice(from).join(' ')];
+      let best = null, least = Infinity;
+      for (let i = from + 1; i <= words.length - n + 1; i++) { const set = [words.slice(from, i).join(' '), ...split(i, n - 1)], w = Math.max(...set.map(long)); if (w < least) { least = w; best = set; } }
+      return best;
+    };
+    const ways = Array.from({ length: Math.min(lines, words.length) }, (_, i) => split(0, i + 1)), top = Math.max(...ways.map(size));
+    const set = own.length > 1 && size(own) >= top * 0.8 ? own : ways.find((w) => size(w) >= top * 0.94), px = Math.floor(size(set) * 10) / 10;
+    h.removeAttribute('aria-label');
+    h.replaceChildren(...set.flatMap((t, i) => { const s = document.createElement('span'); s.style.display = 'block'; s.style.whiteSpace = 'nowrap'; s.textContent = t; return i ? [' ', s] : [s]; }));
+    h.style.fontSize = `${px}px`;
+    return { lines: set, px };
+  }
+  // Your headline keeps the button in view: a longer one gets smaller instead of pushing it down.
+  const panel = $('.fs-panel'), title = $('.fs-title');
+  const fit = () => { const css = getComputedStyle(panel), wide = root.clientWidth > 999; fitHeadline(title, { lines: 4, room: () => ({ width: panel.clientWidth - parseFloat(css.paddingLeft) - parseFloat(css.paddingRight), height: wide ? Math.max(76, root.clientHeight * 0.134) : 1e4 }) }); };
   // Each chip carries its own colour token, so the wall is edited in the HTML and the tokens.
-  const chips = $$('.fs-chip'), wall = $('[data-wall]'), slots = $('[data-slots]'), go = $('[data-primary]'), say = $('[data-say]');
-  let picks = [];
+  const chips = $$('.fs-chip'), wall = $('[data-wall]'), slots = $('[data-slots]'), go = $('[data-primary]'), say = $('[data-say]'), fields = $('[data-fields]'), back = $('[data-back]'), hint = say.textContent;
+  let picks = [], asking = false;
+  const tell = (text, bad = false) => { say.textContent = text; say.toggleAttribute('data-bad', bad); };
+  chips.forEach((c) => { c.lastChild.replaceWith(Object.assign(document.createElement('span'), { textContent: c.lastChild.textContent.trim() })); });
 
   function show() {
     slots.innerHTML = [0, 1, 2].map((i) => {
       const c = picks[i];
-      return c ? `<button class="fs-slot" type="button" style="${c.getAttribute('style')}" aria-label="Take out ${c.textContent}"${c.matches('[data-dark]') ? ' data-dark' : ''}>${c.textContent}</button>` : '<span class="fs-none"></span>';
+      return c ? `<button class="fs-chip fs-slot" type="button" style="${c.getAttribute('style') || ''}" aria-label="Take out ${c.textContent.trim()}"${c.matches('[data-dark]') ? ' data-dark' : ''}>${c.innerHTML}</button>` : '<span class="fs-none"></span>';
     }).join('');
+    root.toggleAttribute('data-asking', asking);
+    fit();
+    slots.hidden = $('[data-line]').hidden = asking;
+    fields.hidden = back.hidden = !asking;
     chips.forEach((c) => c.setAttribute('aria-pressed', picks.includes(c)));
-    go.textContent = picks.length ? `Send my ${picks.length} ${picks.length > 1 ? 'colours' : 'colour'}` : 'Send my colours';
+    go.textContent = `${asking ? 'Post' : 'Send'} my ${picks.length || ''} ${picks.length === 1 ? 'colour' : 'colours'}`.replace(/\s+/g, ' ');
   }
   function toggle(chip) {
     if (picks.includes(chip)) picks = picks.filter((x) => x !== chip);
-    else if (picks.length === 3) { say.textContent = 'Three is the most we can post. Take one out first.'; return; }
+    else if (picks.length === 3) { tell('Three is the most we can post. Take one out first.'); return; }
     else picks.push(chip);
-    say.textContent = picks.length ? `${picks.at(-1).textContent} is on your list.` : 'Press any colour on the wall.';
+    if (!picks.length) asking = false;
+    tell(picks.length ? `${picks.at(-1).textContent.trim()} is on your list.` : hint);
     show();
   }
   wall.addEventListener('click', (e) => { const c = e.target.closest('.fs-chip'); if (c) toggle(c); });
@@ -150,10 +208,27 @@ body { background: var(--fs-bg); color: var(--fs-ink); font-family: var(--fs-fon
     toggle(chip);
     chip.focus({ preventScroll: true, focusVisible: false });
   });
-  go.addEventListener('click', () => {
-    say.textContent = picks.length ? 'Thank you. This is a demo, so nothing will arrive.' : 'Pick at least one colour from the wall first.';
+  back.addEventListener('click', () => { asking = false; tell(''); show(); go.focus({ focusVisible: false, preventScroll: true }); });
+  $('[data-form]').addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!picks.length) return tell('Pick at least one colour from the wall first.', true);
+    const inputs = [...fields.querySelectorAll('input')];
+    if (!asking) {
+      asking = true;
+      show();
+      tell('Where should we post them?');
+      inputs[0].focus({ preventScroll: true });
+      return;
+    }
+    const empty = inputs.find((x) => !x.value.trim());
+    inputs.forEach((x) => { if (x === empty) x.setAttribute('aria-invalid', 'true'); else x.removeAttribute('aria-invalid'); });
+    if (empty) { tell('Fill in this line so the post can find you.', true); empty.focus(); return; }
+    // Send the picks and the address to your shop from here.
+    tell('Thank you. This is a demo, so nothing will arrive.');
   });
   show();
+  if (document.fonts) document.fonts.ready.then(fit);
+  addEventListener('resize', fit);
 })();
 </script>
 </body>

@@ -2,18 +2,18 @@
 { dir: 'cta-sections/20-bottom-bar', p: 'bo', title: 'Bottom Bar', brand: 'Spoke', style: 'Docked bar that opens', diff: 'medium', genre: 'modern-minimal',
   summary: 'A bike insurance bar docked at the foot of the screen that opens upward into a one-line quote.',
   interaction: 'Open the bar, slide the value of your bike and see the price. It can be put away.',
-  fonts: ['Mona Sans:wght@400;600;800'],
+  fonts: ['Mona Sans:wght@400;600;800'], min: '100svh',
   sig: 'a bar that grows out of the bottom of the page instead of covering it',
   crit: 'P5 H5 E5 S4 R5 V5 · weakest: S, bottom bars are often a nuisance; this one stays small, tells the price and leaves when asked',
-  live: 'Cover for theft and crashes, from $4 a month · the bar always has a price for theft cover, so its button always has something to do',
+  live: 'Cover for theft from $3 a month · the bar always has a price for theft cover, so its button always has something to do',
   doc: {
-    what: 'Build a docked call to action for Spoke, a fictional bike insurer. It is a slim bar at the bottom of the screen that opens upward into a small quote. It is polite: it never opens by itself, never blocks the page, and goes away when it is told to. A short headline beside a photograph stands in for the page behind it.',
+    what: 'Build a docked call to action for Spoke, a fictional bike insurer. It is a slim bar at the bottom of the screen that opens upward into a small quote. It is fixed to the screen, so it follows the visitor down the whole page. It is polite: it never opens by itself, never blocks the page, and goes away when it is told to. A short headline beside a photograph stands in for the page behind it.',
     comp: 'The bar is as wide as the page and 88px tall: the offer on the left in one line, the button on the right and a small close button at the far end. Opened, it grows to about half the screen, with the price in giant type on the left and the slider, the choice of cover and the button on the right. Put away, only a small tab is left at the bottom right. On phones the bar has two lines and the open panel stacks.',
     art: 'Cobalt blue with white text for the bar, and one warm yellow for the main button. The page behind is warm peach with a photograph of a cyclist against a low sun. Mona Sans, 800 and wide for the price, 600 for controls. The top corners of the bar are rounded and nothing else is. No blurred glass, no pulsing, no bell, no badge.',
     inter: 'The button "See my price" opens the bar; the panel slides up in 360ms. The slider sets the value of the bike from $200 to $6,000, and the price follows: $2 a month plus 0.6 percent of the value, and half as much again with crash cover. The button repeats the price: "Cover it for $8 a month". Escape closes the panel. Putting the bar away leaves the tab, and the choice can be remembered by the page that uses it.',
-    acc: 'The bar is a labelled region, not a dialog, so the page stays usable. The opening button has `aria-expanded`, focus moves to the slider when it opens and back when it closes. The slider speaks its value in dollars. The closed panel is really hidden. The page gets space at its foot, so the bar never hides the last line. Reduced motion opens it without the slide.',
-    content: 'Page: "Ride it like you own it." Bar: "Bike stolen? Get it back or get it paid." with "Cover for theft and crashes, from $4 a month". Buttons: "See my price", "Cover it for $8 a month". Prices are samples and not an insurance offer.',
-    accept: ['The price matches the rule for every value.', 'Escape and the close button both return focus to where it was.', 'The bar can be put away and brought back.', 'Nothing opens by itself.', 'The headline of the page stays visible while the bar is closed.'] } }
+    acc: 'The bar is a labelled region, not a dialog, so the page stays usable. The opening button has `aria-expanded`, focus moves to the slider when it opens and back when it closes. The slider speaks its value in dollars. The closed panel is really hidden. The page gets space at its foot, so the bar never hides the last line: once the sample page is deleted, the section itself is an empty strip as tall as the bar. Reduced motion opens it without the slide.',
+    content: 'Page: "Ride it like you own it." Bar: "Bike stolen? Get it back or get it paid." with "Theft cover from $3 a month". Buttons: "See my price", "Cover it for $8 a month". The lowest price in the bar is worked out from the same rule as the slider, so the two always agree. Prices are samples and not an insurance offer. To use it, put the section last in your page, delete the marked sample page inside it, and type over the words. Change the rule in `cost()` for your own prices, or delete the panel and let the button lead to your own page. It suits a clinic, a software trial, a shop or a trade.',
+    accept: ['The bar stays at the foot of the screen while the page scrolls, and works with the sample page deleted.', 'The price matches the rule for every value, and the lowest price is the one in the bar.', 'Escape and the close button both return focus to where it was.', 'The bar can be put away and brought back.', 'Nothing opens by itself.', 'The headline of the page stays visible while the bar is closed.'] } }
 === css
 :root {
   --bo-bg: oklch(24% 0.035 40);
@@ -35,9 +35,11 @@
 .bo-credit { font-size: 0.875rem; }
 .bo-credit a { display: inline-block; padding-block: 8px; color: inherit; }
 
-.bo-dock { position: absolute; inset: auto 0 0; border-radius: 28px 28px 0 0; background: var(--bo-blue); }
+/* The bar is fixed to the screen. With the sample page gone, the section only keeps room for it at the foot of the page. */
+.bo:not(:has(.bo-page)) { min-height: 104px; background: none; }
+.bo-dock { position: fixed; inset: auto 0 0; z-index: 20; border-radius: 28px 28px 0 0; background: var(--bo-blue); }
 .bo-bar { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 12px 20px; min-height: 104px; padding: 20px max(40px, calc((100% - 1560px) / 2)); }
-.bo-head { font-size: clamp(1.375rem, 1rem + 1.1vw, 2rem); font-weight: 800; line-height: 1.12; letter-spacing: -0.025em; }
+.bo-head { font-size: clamp(1.625rem, 1.3rem + 0.8vw, 2rem); font-weight: 800; line-height: 1.12; letter-spacing: -0.025em; }
 .bo-sub { margin-top: 4px; color: var(--bo-pale); }
 .bo-go { min-height: 60px; padding: 0 28px; border: 0; border-radius: 30px; background: var(--bo-sun); color: var(--bo-bg); font: 800 1.1875rem/1 var(--bo-font); letter-spacing: -0.02em; white-space: nowrap; cursor: pointer; }
 .bo-go:hover { background: var(--bo-lift); }
@@ -61,10 +63,11 @@
 .bo-say { flex: 1 1 180px; color: var(--bo-pale); line-height: 1.35; }
 .bo[data-ready] .bo-dock[data-open], .bo[data-ready] .bo-dock:not([data-open]) .bo-bar { animation: bo-up 360ms cubic-bezier(0.2, 0.85, 0.25, 1); }
 @keyframes bo-up { from { transform: translateY(56px); } to { transform: none; } }
-.bo-tab { position: absolute; right: 24px; bottom: 0; min-height: 52px; padding: 0 24px; border: 0; border-radius: 20px 20px 0 0; background: var(--bo-blue); color: var(--bo-ink); font: 600 1.0625rem/1 var(--bo-font); white-space: nowrap; cursor: pointer; }
+.bo-tab { position: fixed; right: 24px; bottom: 0; z-index: 20; min-height: 52px; padding: 0 24px; border: 0; border-radius: 20px 20px 0 0; background: var(--bo-blue); color: var(--bo-ink); font: 600 1.0625rem/1 var(--bo-font); white-space: nowrap; cursor: pointer; }
 .bo-tab:hover { background: var(--bo-deep); }
 
 @media (max-width: 799px) {
+  .bo:not(:has(.bo-page)) { min-height: 200px; }
   .bo { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(560px, 1fr); }
   .bo-page { gap: 12px; padding: 28px 20px 12px; }
   .bo > img { height: calc(100% - 160px); }
@@ -85,16 +88,18 @@
 }
 === html
 <section class="bo" aria-labelledby="bo-title">
+  <!-- sample page: start. Delete the photo and the words below; the bar needs neither. -->
   {{img:t20-bike:0:2000}}
   <div class="bo-page">
     <p class="bo-title">Ride it like you own it.</p>
     <p class="bo-credit">Photo by {{by:t20-bike:0}} on {{unsplash}}</p>
   </div>
+  <!-- sample page: end -->
   <div class="bo-dock" role="region" aria-labelledby="bo-title" data-dock>
     <div class="bo-bar">
       <div>
         <h2 class="bo-head" id="bo-title">Bike stolen? Get it back or get it paid.</h2>
-        <p class="bo-sub">Cover for theft and crashes, from $4 a month. Sample prices.</p>
+        <p class="bo-sub">Theft cover from <span data-from>$3</span> a month. Sample prices.</p>
       </div>
       <button class="bo-go" type="button" aria-expanded="false" aria-controls="bo-panel" data-open-it data-primary>See my price</button>
       <button class="bo-x" type="button" aria-label="Put this away" data-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
@@ -121,10 +126,11 @@
 const dock = $('[data-dock]'), panel = $('[data-panel]'), opener = $('[data-open-it]'), closer = $('[data-close]'), tab = $('[data-tab]'), value = $('[data-value]');
 const money = (n) => `$${n.toLocaleString('en-US')}`;
 
+// Sample rule: $2 plus 0.6 percent of the value, and half as much again with crash cover.
+const cost = (worth, both) => Math.round((2 + worth * 0.006) * (both ? 1.5 : 1));
+
 function price() {
-  const both = $('[data-kinds] :checked').value === 'both', worth = Number(value.value);
-  // Sample rule: $2 plus 0.6 percent of the value, and half as much again with crash cover.
-  const month = Math.round((2 + worth * 0.006) * (both ? 1.5 : 1));
+  const both = $('[data-kinds] :checked').value === 'both', worth = Number(value.value), month = cost(worth, both);
   $('[data-price]').textContent = money(month);
   $('[data-kind]').textContent = `a month for ${both ? 'theft and crash' : 'theft'} cover`;
   $('[data-worth]').textContent = money(worth);
@@ -156,5 +162,6 @@ tab.addEventListener('click', () => {
 dock.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) open(false); });
 value.addEventListener('input', price);
 $('[data-kinds]').addEventListener('change', price);
+$('[data-from]').textContent = money(cost(Number(value.min), false));
 panel.addEventListener('submit', (e) => { e.preventDefault(); $('[data-say]').textContent = 'This is a demo, so your bike is not covered yet.'; });
 price();

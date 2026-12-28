@@ -4,30 +4,11 @@ Build a hero for Half Open, a fictional maker of wooden window blinds. The page 
 
 ## Composition
 
-The headline is painted on the wall at the left, very large, in three lines, so that light and shade run over it. The sentence and the button follow under it. At the bottom right stand a slider for the slats and three words for the hour. The patch of light leans over the middle and the right of the wall.
+The headline is painted on the wall at the left, very large, in up to three lines, so that light and shade run over it. It keeps to the left two thirds. The sentence and the button follow under it. At the bottom right stand a slider for the slats and three words for the hour. The patch of light leans over the middle and the right of the wall.
 
 ## Art direction
 
 Warm butter light on chalky plaster with fine trowel marks, and cool grey blue shade. In the evening the light turns copper and lies lower. Ink is a dark blue green that looks absorbed by the plaster. Viaoda Libre for the headline, Anek Latin for the rest.
-
-## Exact values
-
-Match these values. They were measured from the finished component.
-
-**Colours**
-
-- `#cec2af` bg (page background, fills, text)
-- `#fceabe` lit (fills)
-- `#90a1af` shade (fills, hover)
-- `#00272f` ink (text, fills, lines)
-- `#faf5e8` paper (text, fills, hover)
-- `#00272f` focus (focus ring)
-
-**Type and sizes**
-
-- Largest words ("Let the") at 1440px wide: Viaoda Libre, 204.5px, weight 400, line height 0.82, letter spacing -0.03em. At 390px wide: 89.7px.
-- Body text: Anek Latin, 20px, weight 400, line height 1.35, letter spacing 0, in `#00272f`.
-- Main button "Measure my window": 56px tall, corners 4px, side padding 28px, 17px at weight 600, `#faf5e8` on `#00272f`.
 
 ## Interaction
 
@@ -39,7 +20,7 @@ The headline is a real h1, and its contrast is kept in light and in shade. The s
 
 ## Content
 
-Headline: "Let the right light in." Sentence: "Wooden blinds, cut to your window to the millimetre." Button: "Measure my window". Hours: Morning, Noon, Evening. Say that the shop is a sample.
+Headline: "Let the right light in." Sentence: "Wooden blinds, cut to your window to the millimetre." Button: "Measure my window". Hours: Morning, Noon, Evening. Say that the shop is a sample. To use your own words, type them in the h1 as plain text: they are split into lines and fitted.
 
 ## Dependencies
 
@@ -53,6 +34,6 @@ Use the project's own component structure, fonts, spacing and colour tokens wher
 
 - Edges of the shadow are soft, and softer at the far end.
 - Shut slats leave only thin lines of light.
-- The headline can be read at every tilt and hour.
+- Any headline typed in the h1 stays clear of the slats control and can be read at every tilt and hour.
 - The leaves come to rest and the drawing stops.
 - The headline, the sentence and the button are visible at 1280 by 800.

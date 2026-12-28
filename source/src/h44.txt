@@ -8,12 +8,12 @@
   crit: 'P5 H5 E5 S5 R5 V5 · weakest: H, stripes over type can chop it, so even the shade stays bright enough to read',
   doc: {
     what: 'Build a hero for Half Open, a fictional maker of wooden window blinds. The page is a plaster wall in an empty room. Sun falls through a window that stays out of sight, through slats and the leaves of a tree outside, and paints a leaning patch of light on the wall. Tilting the slats opens and closes the stripes.',
-    comp: 'The headline is painted on the wall at the left, very large, in three lines, so that light and shade run over it. The sentence and the button follow under it. At the bottom right stand a slider for the slats and three words for the hour. The patch of light leans over the middle and the right of the wall.',
+    comp: 'The headline is painted on the wall at the left, very large, in up to three lines, so that light and shade run over it. It keeps to the left two thirds. The sentence and the button follow under it. At the bottom right stand a slider for the slats and three words for the hour. The patch of light leans over the middle and the right of the wall.',
     art: 'Warm butter light on chalky plaster with fine trowel marks, and cool grey blue shade. In the evening the light turns copper and lies lower. Ink is a dark blue green that looks absorbed by the plaster. Viaoda Libre for the headline, Anek Latin for the rest.',
     inter: 'On load the slats open from shut. Dragging up and down on the wall tilts them one to one, the slider does the same, and the hour swings the whole patch over the wall. Moving the pointer stirs the leaves, which calm down after a few seconds.',
     acc: 'The headline is a real h1, and its contrast is kept in light and in shade. The slider says how far the slats are open, and the hours are radio buttons. With reduced motion the light jumps to its place and the leaves stand still. Without WebGL or scripting the wall is a plain gradient of light and shade.',
-    content: 'Headline: "Let the right light in." Sentence: "Wooden blinds, cut to your window to the millimetre." Button: "Measure my window". Hours: Morning, Noon, Evening. Say that the shop is a sample.',
-    accept: ['Edges of the shadow are soft, and softer at the far end.', 'Shut slats leave only thin lines of light.', 'The headline can be read at every tilt and hour.', 'The leaves come to rest and the drawing stops.', 'The headline, the sentence and the button are visible at 1280 by 800.'] } }
+    content: 'Headline: "Let the right light in." Sentence: "Wooden blinds, cut to your window to the millimetre." Button: "Measure my window". Hours: Morning, Noon, Evening. Say that the shop is a sample. To use your own words, type them in the h1 as plain text: they are split into lines and fitted.',
+    accept: ['Edges of the shadow are soft, and softer at the far end.', 'Shut slats leave only thin lines of light.', 'Any headline typed in the h1 stays clear of the slats control and can be read at every tilt and hour.', 'The leaves come to rest and the drawing stops.', 'The headline, the sentence and the button are visible at 1280 by 800.'] } }
 === css
 :root {
   --blk-bg: oklch(82% 0.03 80);
@@ -30,10 +30,9 @@
 .blk canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; touch-action: pan-x; cursor: ns-resize; }
 .blk[data-live] canvas { opacity: 1; }
 .blk:not([data-live]) .blk-set { visibility: hidden; } /* a control that has nothing to move */
-.blk-wall { position: absolute; left: 40px; top: 24px; bottom: 36px; display: flex; flex-direction: column; align-items: start; pointer-events: none; mix-blend-mode: multiply; }
+.blk-wall { position: absolute; left: 40px; right: 34%; top: 24px; bottom: 36px; display: flex; flex-direction: column; align-items: start; pointer-events: none; mix-blend-mode: multiply; }
 .blk-brand { font-size: 1.125rem; font-weight: 600; }
-.blk-wall h1 { margin: auto 0 0 -0.03em; font: 400 min(14.2cqi, 27svh)/0.82 var(--blk-big); letter-spacing: -0.03em; }
-.blk-wall h1 span { display: block; white-space: nowrap; }
+.blk-wall h1 { margin: auto 0 0.09em -0.03em; font: 400 min(14.2cqi, 27svh)/0.92 var(--blk-big); letter-spacing: -0.03em; }
 .blk-say { margin-top: 28px; padding-bottom: 80px; max-width: 24em; font-size: 1.25rem; line-height: 1.35; }
 .blk-go { position: absolute; left: 40px; bottom: 36px; min-height: 56px; padding: 0 28px; border: 0; border-radius: 4px; background: var(--blk-ink); color: var(--blk-paper); font: 600 1.0625rem/1.2 var(--blk-font); cursor: pointer; }
 .blk-set { position: absolute; right: 40px; bottom: 36px; width: 340px; padding: 16px 20px 12px; border-radius: 4px; background: var(--blk-paper); }
@@ -65,7 +64,7 @@
   <canvas aria-hidden="true"></canvas>
   <div class="blk-wall">
     <p class="blk-brand">Half Open</p>
-    <h1 id="blk-title"><span>Let the</span> <span>right light</span> <span>in.</span></h1>
+    <h1 id="blk-title">Let the right light in.</h1>
     <p class="blk-say">Wooden blinds, cut to your window to the millimetre. A sample shop.</p>
   </div>
   <button class="blk-go" type="button" data-primary>Measure my window</button>
@@ -79,6 +78,10 @@
 const canvas = $('canvas'), slider = $('#blk-tilt'), out = $('output'), still = matchMedia('(prefers-reduced-motion: reduce)');
 const tell = () => { const v = Number(slider.value); out.textContent = v < 4 ? 'Shut' : v < 30 ? 'A crack open' : v < 55 ? 'Half open' : v < 80 ? 'Two thirds open' : v < 97 ? 'Nearly flat' : 'Flat open'; slider.setAttribute('aria-valuetext', out.textContent); };
 tell();
+
+{{kit:headline}}
+const title = $('h1'), slim = matchMedia('(max-width: 767px), (max-width: 1023px) and (orientation: portrait)'), fitTitle = () => fitHeadline(title, { lines: slim.matches ? 5 : 3, room: () => ({ width: title.parentElement.clientWidth, height: root.clientHeight * (slim.matches ? 0.46 : 0.62) }) });
+document.fonts.ready.then(() => { fitTitle(); new ResizeObserver(fitTitle).observe(root); });
 
 {{kit:sheet}}
 {{kit:motor}}

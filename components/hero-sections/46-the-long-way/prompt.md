@@ -4,31 +4,11 @@ Build a hero for Slow Line, a fictional company with sleeper trains. The page is
 
 ## Composition
 
-The window goes from edge to edge of the wall in the upper two thirds, with round corners and a brass rail under it. Under the window, on the plain wall, stands the headline at the left in one line, the sentence and the button at the right. The brass rail is the slider for the time.
+The window goes from edge to edge of the wall in the upper two thirds, with round corners and a brass rail under it. Under the window, on the plain wall, stands the headline at the left in one line or two, the sentence and the button in a column of fixed width at the right. The window gives up height when the headline needs a second line. The brass rail is the slider for the time.
 
 ## Art direction
 
 Wall in deep bottle green with a soft light from the window on it. Land in summer colours: wheat, rape, clover and dark woods, then copper evening, blue dusk, and at night only lamps in the villages and the moon on the river. Kaisei Decol for the headline, Trirong for the rest.
-
-## Exact values
-
-Match these values. They were measured from the finished component.
-
-**Colours**
-
-- `#193e2a` bg (page background, fills, text)
-- `#f2ebd2` ink (text, fills, hover)
-- `#0a281a` deep (lines, text)
-- `#dab060` brass (fills)
-- `#9ed0e5` sky (fills)
-- `#b6a643` field (fills)
-- `#dab060` focus (focus ring)
-
-**Type and sizes**
-
-- Largest words ("Take the long way.") at 1440px wide: Kaisei Decol, 116.9px, weight 500, line height 1, letter spacing -0.045em. At 390px wide: 65.9px.
-- Body text: Trirong, 18px, weight 400, line height 1.4, letter spacing 0, in `#f2ebd2`.
-- Main button "Pick a berth": 52px tall, corners 26px, side padding 28px, 17px at weight 600, `#0a281a` on `#dab060`.
 
 ## Interaction
 
@@ -40,7 +20,7 @@ The headline is a real h1 on the plain wall. The slider speaks the hour. With re
 
 ## Content
 
-Headline: "Take the long way." Sentence: "Fourteen hours, one bed, and nothing to do but look." Button: "Pick a berth". Times from 12:00 to 24:00. Say that the train is a sample.
+Headline: "Take the long way." Sentence: "Fourteen hours, one bed, and nothing to do but look." Button: "Pick a berth". Times from 12:00 to 24:00. Say that the train is a sample. To use your own words, type them in the h1 as plain text: they are split into lines and fitted.
 
 ## Dependencies
 
@@ -55,5 +35,6 @@ Use the project's own component structure, fonts, spacing and colour tokens wher
 - Near fields pass faster than far hills.
 - At night villages have lights and the land is dark, not black.
 - The train keeps rolling after a drag and comes to rest.
+- Any headline typed in the h1 fits the wall and leaves the button in its place.
 - The words never lie on the moving land.
 - The headline, the sentence and the button are visible at 1280 by 800.

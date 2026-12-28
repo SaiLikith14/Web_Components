@@ -4,29 +4,11 @@ Build a hero for Half Light, a fictional maker of patterned window glass. One br
 
 ## Composition
 
-Two parts. On the left, a flat blue panel holds the name, a tall headline, the sentence and the button. On the right, from top to bottom of the screen, five equal panes with thin gaps show the photo. A row of glass names sits under the text. On phones the glass is on top with three panes, and the words lie under it.
+Two parts. On the left, a flat blue panel holds the name, a tall headline, the sentence and the button. On the right, from top to bottom of the screen, five equal panes with thin gaps show the photo. A row of glass names sits under the text. A long headline gets smaller before it can push the button or the glass names off the screen. On phones the glass is on top with three panes, and the words lie under it.
 
 ## Art direction
 
 The photo brings the colour: pink, violet, yellow and leaf green on white. The panel is one deep, clean blue with white type. Gupter, a narrow serif, echoes the tall panes. Ysabeau for the rest.
-
-## Exact values
-
-Match these values. They were measured from the finished component.
-
-**Colours**
-
-- `#103184` panel (fills, text)
-- `#f5f9fc` white (text, lines, fills)
-- `#b3c5e5` soft (text, hover)
-- `#0a1d4c` gap (fills)
-- `#f5f9fc` focus (focus ring)
-
-**Type and sizes**
-
-- Largest words ("See a") at 1440px wide: Gupter, 171.2px, weight 500, line height 0.84, letter spacing -0.045em. At 390px wide: 73.5px.
-- Body text: Ysabeau, 22px, weight 500, line height 1.25, letter spacing 0, in `#f5f9fc`.
-- Main button "Order a sample": 56px tall, corners 0px, side padding 28px, 19px at weight 700, `#103184` on `#f5f9fc`. Full width on phones.
 
 ## Interaction
 
@@ -38,7 +20,7 @@ The photo has a real text description and stays in the page under the drawing. T
 
 ## Content
 
-Headline: "See a little less." Sentence: "Patterned glass for doors and windows that lets in light and keeps out looks." Button: "Order a sample". Glass: Mixed, Fine rib, Wide rib, Hammered, Squares, Frost. Say that it is a sample shop.
+To use your own words, type plain text over the heading in the HTML: the script splits it into even lines and shrinks it only when it has to, and hand-made lines can be kept by wrapping each one in a span. The photo is an ordinary img: any bright picture works behind the glass; keep crossorigin="anonymous" when it comes from another domain. Sample headline: "See a little less." Sentence: "Patterned glass for doors and windows that lets in light and keeps out looks." Button: "Order a sample". Glass: Mixed, Fine rib, Wide rib, Hammered, Squares, Frost. Say that it is a sample shop.
 
 ## Dependencies
 
@@ -50,6 +32,7 @@ Use the project's own component structure, fonts, spacing and colour tokens wher
 
 ## Acceptance checks
 
+- With a headline of seven words, the button and the glass names are still on the screen.
 - The five patterns are clearly different.
 - The colours of the tulips can be recognised through every glass.
 - A pane clears from the pointer outwards.

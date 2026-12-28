@@ -4,7 +4,7 @@ Build a homes carousel for Lowfield, a fictional estate agent. Large landscape p
 
 ## Composition
 
-A headline on the left and two round arrow buttons on the right, capped at 1280px. The track below runs the full width of the screen, but its first card lines up with the headline. Each card is up to 860px wide, or 78% of the section, with the photo at 54% of the screen height. Under it: the name and price on one line, then bedrooms, size and a link. A thin progress line and the photo credits close the section. On phones a card takes 86% of the width and the link drops to its own line.
+A headline on the left and two round arrow buttons on the right, capped at 1280px. The track below runs the full width of the screen, but its first card lines up with the headline. Each card is up to 860px wide, or 78% of the section, with the photo at 54% of the screen height. Under it: the name and price on one line, then bedrooms, size and a link. A thin progress line and the photo credits close the section. On phones a card takes 86% of the width, the link drops to its own line, and the arrow buttons are hidden because a swipe does the same.
 
 ## Art direction
 
@@ -38,7 +38,7 @@ The track is a labelled, focusable list. Left, right, Home and End keys move it.
 
 ## Content
 
-Headline: "Houses with good light". Five houses with a short name, bedrooms, size and a sample price. Say that listings and prices are samples, and credit every photographer with links to their Unsplash profile and to Unsplash.
+Headline: "Houses with good light". It is plain text and wraps by itself. Five houses with a short name, bedrooms, size, a sample price and a link to their own page. Each house is one list item, so change its photo and words there. Any wide photo works, for rooms, finished jobs or products too. Say that listings and prices are samples, and credit every photographer with links to their Unsplash profile and to Unsplash.
 
 ## Dependencies
 

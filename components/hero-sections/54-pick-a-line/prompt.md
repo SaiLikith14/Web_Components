@@ -4,45 +4,23 @@ Build a hero for Loose Chalk, a fictional climbing gym. The page is its wall: la
 
 ## Composition
 
-The left third of the wall is flat and empty and carries the headline in three short lines, the sentence and the button. The routes climb over the folded part at the right. At the bottom right four colour keys name the routes and their grades.
+The left two fifths of the wall are flat and empty and carry the headline in up to five short lines, the sentence and the button. The routes climb over the folded part at the right. At the bottom right a white panel lists the four routes, each with its hold, name and grade. On phones the words take the top two fifths, the routes climb below, and the panel is two by two.
 
 ## Art direction
 
 Pale lilac wall, black ink, holds in hot pink, yellow, blue and green like cheap toys. The key light is warm, the fill light is cool. Rammetto One for the headline, as thick as a hold, and K2D for the rest.
 
-## Exact values
-
-Match these values. They were measured from the finished component.
-
-**Colours**
-
-- `#cfc4e4` bg (page background, fills, text)
-- `#16111f` ink (text, fills, hover)
-- `#bcb0d6` fold (fills)
-- `#f9f7fd` paper (text, fills, hover)
-- `#fb1678` pink
-- `#f6ce00` yellow
-- `#2867e4` blue
-- `#08af51` green
-- `#16111f` focus (focus ring)
-
-**Type and sizes**
-
-- Largest words ("Pick") at 1440px wide: Rammetto One, 158.4px, weight 400, line height 0.98, letter spacing -0.035em. At 390px wide: 56.9px.
-- Body text: K2D, 19px, weight 500, line height 1.35, letter spacing 0, in `#16111f`.
-- Main button "Try it free on Tuesday": 58px tall, corners 10px, side padding 28px, 18px at weight 700, `#f9f7fd` on `#16111f`.
-
 ## Interaction
 
-Pressing a hold or a colour key lights the route hold by hold from the ground up, draws a black line through it and turns the other holds grey. Dragging sideways over the wall moves the lamp and all shadows swing with it.
+Pressing a hold or a route in the list lights the route hold by hold from the ground up, draws a black line through it and turns the other holds grey. Dragging sideways over the wall moves the lamp and all shadows swing with it.
 
 ## Accessibility and fallbacks
 
-The headline is a real h1. Routes are radio buttons with name, colour and grade. The name of the route is announced. With reduced motion a route is shown at once. Without WebGL or scripting the page shows the words on a lilac wall of flat folds.
+The headline is a real h1. Routes are radio buttons whose labels show the name and the grade. With reduced motion a route is shown at once. Without WebGL or scripting the page shows the words on a lilac wall of flat folds.
 
 ## Content
 
-Headline: "Pick a line." Sentence: "Forty routes, soft floors, and somebody who holds the rope." Button: "Try it free on Tuesday". Routes: Pink "Soft Start" V1, Yellow "Long Arms" V3, Blue "Two Left Feet" V5, Green "Ask Somebody" V8. Say that the gym is a sample.
+Headline: "Pick a line." Sentence: "Forty routes, soft floors, and somebody who holds the rope." Button: "Book a free first climb". Routes: Pink "Soft Start" V1, Yellow "Long Arms" V3, Blue "Two Left Feet" V5, Green "Ask Somebody" V8. Say that the gym is a sample. To use your own words, type them in the h1 as plain text and rename the routes in the list: levels, classes, treks or courses work as well. The wall and the holds take the colour tokens, and a list of two or three routes works too.
 
 ## Dependencies
 
@@ -57,5 +35,6 @@ Use the project's own component structure, fonts, spacing and colour tokens wher
 - Shadows move when the light is dragged.
 - Only the chosen route keeps its colour.
 - The line passes through every hold of the route.
-- The words stay on the flat part of the wall.
+- Any headline typed in the h1 stays on the flat part of the wall.
+- Every route can be read by name and grade before anything is pressed.
 - The headline, the sentence and the button are visible at 1280 by 800.

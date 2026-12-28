@@ -1,18 +1,18 @@
 === meta
 { dir: 'cards/27-window-seat', p: 'ws', title: 'Window Seat', brand: 'Coastline Air', style: 'Coasts through plane windows', diff: 'intermediate', genre: 'playful',
-  summary: 'Eight coasts through a row of plane windows. The land shifts behind the glass and every shade can be pulled.',
+  summary: 'Eight coasts through a row of plane windows, each with a flight time, a price and a link.',
   interaction: 'Scroll along the cabin, move the pointer to look around, and pull a shade down by its handle.',
   fonts: ['Michroma', 'Hind:wght@500;600'],
   sig: 'a view that shifts behind the window as you move your head',
   crit: 'P5 H5 E5 S5 R5 V5 · weakest: P, a row of windows is simple, so the depth and the shades have to feel real',
   doc: {
-    what: 'Build a carousel for Coastline Air, a fictional airline that only flies along coasts. Eight photos taken from the air are seen through the windows of a cabin wall.',
-    comp: 'One long wall with a row of tall rounded windows, cut off at the right edge so that it clearly goes on. The headline runs along the wall above them in one wide line. Under each window stand the place and its row number like on a seat plan. Two buttons are at the lower right. On phones one window and part of the next are visible.',
+    what: 'Build a carousel for Coastline Air, a fictional airline that only flies along coasts. Eight photos taken from the air are seen through the windows of a cabin wall, and under each window is a flight to look at.',
+    comp: 'One long wall with a row of tall rounded windows, cut off at the right edge so that it clearly goes on. The headline runs along the wall above them in one wide line, with one plain sentence under it. Under each window stand the name and the price in one line, then the flight time and a link to the flights. Two buttons are at the lower right. On phones one window and part of the next are visible.',
     art: 'The pale green plastic of old cabins, with dark green type. The windows have a thick soft rim with real depth, and the photos behind them are deep turquoise and sand. Michroma, a wide face from the jet age, for the headline, Hind for the rest.',
     inter: 'The photo is larger than its window. It moves against the scroll and against the pointer, as land does behind a real window. Every shade has a handle that can be dragged or pressed. It drops with a small bounce.',
-    acc: 'The row is a normal scrolling list with snap points and works with keyboard, touch and wheel. Handles are buttons that say if the shade is down. Reduced motion removes the shift and the bounce. Without scripting the row still scrolls and the shades are open.',
-    content: 'Headline: "Always ask for the window." Eight views with short names. Credit every photographer. Say that it is a sample airline.',
-    accept: ['The photo always fills the window, however far it shifts.', 'The view moves the opposite way to the scroll.', 'A shade can be left half way down.', 'The next window is always partly visible.', 'Buttons switch off at both ends.'] } }
+    acc: 'The row is a normal scrolling list with snap points and works with keyboard, touch and wheel. Handles are buttons that say if the shade is down. Reduced motion removes the shift and the bounce. Without scripting the row still scrolls, the shades are open and all the links work.',
+    content: 'Headline: "Always ask for the window." It is plain text and wraps by itself when it is longer. Every window is one list item with a photo, a name, a price, a time and a link. Any upright photo works, because the frame is drawn around it: coasts for an airline, rooms with a view for a hotel. Credit every photographer. Say that flights and prices are samples.',
+    accept: ['The photo always fills the window, however far it shifts.', 'The view moves the opposite way to the scroll.', 'A shade can be left half way down.', 'The next window is always partly visible.', 'Buttons switch off at both ends.', 'Every window has its own link.'] } }
 === css
 :root {
   --ws-bg: oklch(84% 0.055 150);
@@ -27,8 +27,9 @@
   --ws-font: Hind, "Segoe UI", Arial, sans-serif;
 }
 
-.ws { --win: min(33svh, 300px); --side: max(32px, calc((100vi - 1680px) / 2)); display: flex; flex-direction: column; justify-content: space-between; min-height: max(100svh, 620px); padding-block: 32px 20px; font-size: 1.125rem; font-weight: 500; overflow: clip; }
-.ws h2 { padding-inline: var(--side); font: 400 min(6vi, 6.5rem)/1.1 var(--ws-jet); letter-spacing: -0.06em; }
+.ws { --win: min(30svh, 300px); --side: max(32px, calc((100vi - 1680px) / 2)); display: flex; flex-direction: column; justify-content: space-between; min-height: max(100svh, 620px); padding-block: 32px 20px; font-size: 1.125rem; font-weight: 500; overflow: clip; }
+.ws h2 { padding-inline: var(--side); font: 400 min(6vi, 6.5rem)/1.1 var(--ws-jet); letter-spacing: -0.06em; overflow-wrap: break-word; }
+.ws-lede { margin-top: 12px; padding-inline: var(--side); font-size: 1.25rem; line-height: 1.35; }
 .ws-track { display: flex; gap: calc(var(--win) * 0.24); margin: 0; padding: 24px var(--side); overflow-x: auto; list-style: none; scroll-snap-type: x mandatory; scroll-padding-inline: var(--side); scrollbar-width: none; cursor: grab; }
 .ws-track[data-held] { scroll-snap-type: none; cursor: grabbing; }
 .ws-track li { flex: none; width: calc(var(--win) + 48px); scroll-snap-align: start; }
@@ -42,8 +43,10 @@
 .ws-pull:hover i { background: var(--ws-deep); }
 .ws-pull:active { cursor: grabbing; }
 .ws-pull:focus-visible { outline-offset: -4px; border-radius: 12px; }
-.ws-seat { display: flex; justify-content: space-between; gap: 12px; margin-top: 16px; padding-inline: 12px; line-height: 1.25; }
-.ws-seat b { font-weight: 600; }
+.ws-seat { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 0 12px; margin-top: 16px; padding-inline: 8px; line-height: 1.3; }
+.ws-seat :is(b, strong) { font-weight: 600; }
+.ws-seat a { padding-block: 12px; margin-block: -12px; color: inherit; font-weight: 600; text-underline-offset: 4px; }
+.ws-seat a:hover { text-decoration-thickness: 2px; }
 .ws-base { display: flex; justify-content: space-between; align-items: end; gap: 16px 48px; padding-inline: var(--side); }
 .ws-by { max-width: 62rem; font-size: 0.9375rem; line-height: 1.45; }
 .ws-by a { color: inherit; white-space: nowrap; }
@@ -56,7 +59,7 @@
 .ws:not([data-js]) :is(.ws-shade, .ws-turn) { display: none; }
 
 @media (max-width: 767px), (max-width: 1023px) and (orientation: portrait) {
-  .ws { --win: min(58vi, 33svh); --side: 20px; padding-block: 24px 20px; }
+  .ws { --win: min(62vi, 32svh); --side: 20px; padding-block: 24px 20px; }
   .ws h2 { font-size: min(8.4vi, 4rem); }
   .ws-track { padding-block: 20px; }
   .ws-base { flex-direction: column-reverse; align-items: stretch; }
@@ -64,18 +67,18 @@
 }
 === html
 <section class="ws" aria-labelledby="ws-title">
-  <h2 id="ws-title">Always ask for the window.</h2>
+  <div><h2 id="ws-title">Always ask for the window.</h2><p class="ws-lede">Eight coasts we fly along, slowly and low enough to look.</p></div>
   <ul class="ws-track" tabindex="0" aria-label="Eight views from the plane">
-    <li><div class="ws-rim"><div class="ws-glass">{{img:c27-coast:0:800: draggable="false"}}<div class="ws-shade"><button class="ws-pull" type="button" data-shade aria-label="Shade, Shallow water"><i></i></button></div></div></div><p class="ws-seat"><b>Shallow water</b><span>Row 4</span></p></li>
-    <li><div class="ws-rim"><div class="ws-glass">{{img:c27-coast:1:800: draggable="false"}}<div class="ws-shade"><button class="ws-pull" type="button" data-shade aria-label="Shade, The green corner"><i></i></button></div></div></div><p class="ws-seat"><b>The green corner</b><span>Row 7</span></p></li>
-    <li><div class="ws-rim"><div class="ws-glass">{{img:c27-coast:2:800: loading="lazy" draggable="false"}}<div class="ws-shade"><button class="ws-pull" type="button" data-shade aria-label="Shade, Desert, then sea"><i></i></button></div></div></div><p class="ws-seat"><b>Desert, then sea</b><span>Row 10</span></p></li>
-    <li><div class="ws-rim"><div class="ws-glass">{{img:c27-coast:3:800: loading="lazy" draggable="false"}}<div class="ws-shade"><button class="ws-pull" type="button" data-shade aria-label="Shade, The long bridge"><i></i></button></div></div></div><p class="ws-seat"><b>The long bridge</b><span>Row 13</span></p></li>
-    <li><div class="ws-rim"><div class="ws-glass">{{img:c27-coast:4:800: loading="lazy" draggable="false"}}<div class="ws-shade"><button class="ws-pull" type="button" data-shade aria-label="Shade, Slow road, last light"><i></i></button></div></div></div><p class="ws-seat"><b>Slow road, last light</b><span>Row 16</span></p></li>
-    <li><div class="ws-rim"><div class="ws-glass">{{img:c27-coast:5:800: loading="lazy" draggable="false"}}<div class="ws-shade"><button class="ws-pull" type="button" data-shade aria-label="Shade, Where trees stop"><i></i></button></div></div></div><p class="ws-seat"><b>Where trees stop</b><span>Row 19</span></p></li>
-    <li><div class="ws-rim"><div class="ws-glass">{{img:c27-coast:6:800: loading="lazy" draggable="false"}}<div class="ws-shade"><button class="ws-pull" type="button" data-shade aria-label="Shade, Rocks and surf"><i></i></button></div></div></div><p class="ws-seat"><b>Rocks and surf</b><span>Row 22</span></p></li>
-    <li><div class="ws-rim"><div class="ws-glass">{{img:c27-coast:7:800: loading="lazy" draggable="false"}}<div class="ws-shade"><button class="ws-pull" type="button" data-shade aria-label="Shade, Dry hills"><i></i></button></div></div></div><p class="ws-seat"><b>Dry hills</b><span>Row 25</span></p></li>
+    <li><div class="ws-rim"><div class="ws-glass">{{img:c27-coast:0:800: draggable="false"}}<div class="ws-shade"><button class="ws-pull" type="button" data-shade aria-label="Shade, Shallow water"><i></i></button></div></div></div><div class="ws-seat"><b>Shallow water</b><strong>from $89</strong><span>2 hours</span><a href="#shallow-water" aria-label="See flights, Shallow water">See flights</a></div></li>
+    <li><div class="ws-rim"><div class="ws-glass">{{img:c27-coast:1:800: draggable="false"}}<div class="ws-shade"><button class="ws-pull" type="button" data-shade aria-label="Shade, The green corner"><i></i></button></div></div></div><div class="ws-seat"><b>The green corner</b><strong>from $120</strong><span>3 hours</span><a href="#the-green-corner" aria-label="See flights, The green corner">See flights</a></div></li>
+    <li><div class="ws-rim"><div class="ws-glass">{{img:c27-coast:2:800: loading="lazy" draggable="false"}}<div class="ws-shade"><button class="ws-pull" type="button" data-shade aria-label="Shade, Desert, then sea"><i></i></button></div></div></div><div class="ws-seat"><b>Desert, then sea</b><strong>from $240</strong><span>5 hours</span><a href="#desert-then-sea" aria-label="See flights, Desert, then sea">See flights</a></div></li>
+    <li><div class="ws-rim"><div class="ws-glass">{{img:c27-coast:3:800: loading="lazy" draggable="false"}}<div class="ws-shade"><button class="ws-pull" type="button" data-shade aria-label="Shade, The long bridge"><i></i></button></div></div></div><div class="ws-seat"><b>The long bridge</b><strong>from $65</strong><span>90 minutes</span><a href="#the-long-bridge" aria-label="See flights, The long bridge">See flights</a></div></li>
+    <li><div class="ws-rim"><div class="ws-glass">{{img:c27-coast:4:800: loading="lazy" draggable="false"}}<div class="ws-shade"><button class="ws-pull" type="button" data-shade aria-label="Shade, Slow road, last light"><i></i></button></div></div></div><div class="ws-seat"><b>Slow road, last light</b><strong>from $180</strong><span>4 hours</span><a href="#slow-road-last-light" aria-label="See flights, Slow road, last light">See flights</a></div></li>
+    <li><div class="ws-rim"><div class="ws-glass">{{img:c27-coast:5:800: loading="lazy" draggable="false"}}<div class="ws-shade"><button class="ws-pull" type="button" data-shade aria-label="Shade, Where trees stop"><i></i></button></div></div></div><div class="ws-seat"><b>Where trees stop</b><strong>from $135</strong><span>3 hours</span><a href="#where-trees-stop" aria-label="See flights, Where trees stop">See flights</a></div></li>
+    <li><div class="ws-rim"><div class="ws-glass">{{img:c27-coast:6:800: loading="lazy" draggable="false"}}<div class="ws-shade"><button class="ws-pull" type="button" data-shade aria-label="Shade, Rocks and surf"><i></i></button></div></div></div><div class="ws-seat"><b>Rocks and surf</b><strong>from $95</strong><span>2 hours</span><a href="#rocks-and-surf" aria-label="See flights, Rocks and surf">See flights</a></div></li>
+    <li><div class="ws-rim"><div class="ws-glass">{{img:c27-coast:7:800: loading="lazy" draggable="false"}}<div class="ws-shade"><button class="ws-pull" type="button" data-shade aria-label="Shade, Dry hills"><i></i></button></div></div></div><div class="ws-seat"><b>Dry hills</b><strong>from $160</strong><span>4 hours</span><a href="#dry-hills" aria-label="See flights, Dry hills">See flights</a></div></li>
   </ul>
-  <div class="ws-base"><p class="ws-by">Sample airline. {{credit:c27-coast}}</p><div class="ws-turn"><button type="button" data-back aria-label="Back along the cabin">{{arrow:left}}</button><button type="button" data-next aria-label="Further along the cabin">{{arrow:right}}</button></div></div>
+  <div class="ws-base"><p class="ws-by">Sample flights and prices. {{credit:c27-coast}}</p><div class="ws-turn"><button type="button" data-back aria-label="Back along the cabin">{{arrow:left}}</button><button type="button" data-next aria-label="Further along the cabin">{{arrow:right}}</button></div></div>
 </section>
 === js
 const track = $('.ws-track'), seats = $$('.ws-track li'), views = $$('.ws-glass img'), still = matchMedia('(prefers-reduced-motion: reduce)');
@@ -96,7 +99,7 @@ const shades = $$('.ws-shade').map((el, i) => {
   pull.addEventListener('click', () => { if (far > 5) { far = 0; return; } s.goal = s.goal > 0.5 ? 0 : 1; say(); wake(); }); say(); return s;
 });
 function frame(now) {
-  raf = 0; const dt = Math.min(0.034, (now - last) / 1000); last = now; let busy = false;
+  raf = 0; const dt = Math.max(0.001, Math.min(0.034, (now - last) / 1000)); last = now; let busy = false;
   lean = lean.map((v, i) => { const n = v + (head[i] - v) * (1 - Math.exp(-dt * 5)); if (Math.abs(head[i] - n) > 0.002) busy = true; return n; });
   for (const s of shades) { if (still.matches) { s.y = s.goal; s.v = 0; } else if (s.held) { s.y += (s.goal - s.y) * (1 - Math.exp(-dt * 26)); s.v = 0; } else { s.v += ((s.goal - s.y) * 130 - s.v * 11) * dt; s.y += s.v * dt; if (s.y > 1) { s.y = 1; s.v *= -0.35; } if (s.y < 0) { s.y = 0; s.v *= -0.35; } } if (Math.abs(s.goal - s.y) > 0.001 || Math.abs(s.v) > 0.01) busy = true; else { s.y = s.goal; s.v = 0; } s.el.style.transform = `translateY(calc(${s.y.toFixed(4)} * (100% - 52px)))`; }
   look(); if (busy) raf = requestAnimationFrame(frame);
@@ -108,7 +111,7 @@ root.addEventListener('pointerleave', () => { head = [0, 0]; wake(); });
 const go = (d) => track.scrollBy({ left: d * (seats[1].offsetLeft - seats[0].offsetLeft), behavior: still.matches ? 'auto' : 'smooth' });
 back.addEventListener('click', () => go(-1)); next.addEventListener('click', () => go(1));
 // Mouse users can drag the row too. Touch uses the normal scroll.
-let held = null; track.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' || e.button) return; held = { x: e.clientX, from: track.scrollLeft }; track.setPointerCapture(e.pointerId); });
+let held = null; track.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' || e.button || e.target.closest('a')) return; held = { x: e.clientX, from: track.scrollLeft }; track.setPointerCapture(e.pointerId); });
 track.addEventListener('pointermove', (e) => { if (!held) return; if (Math.abs(e.clientX - held.x) > 4) track.dataset.held = ''; track.scrollLeft = held.from - (e.clientX - held.x); });
 for (const t of ['pointerup', 'pointercancel']) track.addEventListener(t, () => { if (!held) return; held = null; const gap = seats[1].offsetLeft - seats[0].offsetLeft; track.scrollTo({ left: Math.round(track.scrollLeft / gap) * gap, behavior: still.matches ? 'auto' : 'smooth' }); setTimeout(() => { delete track.dataset.held; }, 420); });
 track.addEventListener('dragstart', (e) => e.preventDefault()); new ResizeObserver(look).observe(track); look();

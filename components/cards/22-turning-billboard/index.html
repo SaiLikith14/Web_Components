@@ -16,6 +16,7 @@
 :root {
   --tb-bg: oklch(89% 0.13 98);
   --tb-ink: oklch(24% 0.035 165);
+  --tb-green: oklch(36% 0.06 165);
   --tb-frame: oklch(24% 0.035 165);
   --tb-rivet: oklch(62% 0.03 165);
   --tb-focus: var(--tb-ink);
@@ -35,61 +36,75 @@ body { background: var(--tb-bg); color: var(--tb-ink); font-family: var(--tb-fon
 .tb :focus-visible { outline: 3px solid var(--tb-focus); outline-offset: 3px; }
 
 .tb { display: flex; flex-direction: column; height: 100svh; min-height: 620px; font-size: 1.25rem; font-weight: 500; overflow: clip; }
+.tb-top { padding: 16px 28px 0; background: var(--tb-frame); color: var(--tb-bg); }
+.tb-top h2 { width: 100%; max-width: 1616px; margin-inline: auto; font-size: clamp(1.75rem, 2.6vi, 2.5rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.015em; }
 .tb-board { position: relative; flex: 1; min-height: 0; padding: 28px; background: radial-gradient(circle at 50% 13px, var(--tb-rivet) 3px, transparent 3.5px) 0 0 / 48px 100% repeat-x, radial-gradient(circle at 50% calc(100% - 13px), var(--tb-rivet) 3px, transparent 3.5px) 0 0 / 48px 100% repeat-x, var(--tb-frame); touch-action: pan-y; cursor: grab; }
 .tb-board:active { cursor: grabbing; }
-.tb-still { position: absolute; inset: 28px; }
+.tb-still { position: absolute; inset: 28px; list-style: none; }
 .tb-still img { display: block; width: 100%; height: 100%; object-fit: cover; user-select: none; }
 .tb[data-js] .tb-still img { position: absolute; width: 1px; height: 1px; opacity: 0; }
-.tb:not([data-js]) .tb-still { display: flex; gap: 12px; overflow-x: auto; }
-.tb:not([data-js]) .tb-still img { flex: none; width: 90%; }
+.tb[data-js] .tb-still li > :not(img) { display: none; }
+.tb:not([data-js]) .tb-still { display: flex; gap: 20px; overflow-x: auto; color: var(--tb-bg); }
+.tb:not([data-js]) .tb-still li { flex: none; display: flex; flex-direction: column; align-items: flex-start; width: 80%; }
+.tb:not([data-js]) .tb-still img { flex: 1; min-height: 0; margin-bottom: 8px; }
+.tb-still a { color: inherit; }
 .tb-slats { position: absolute; inset: 28px; overflow: clip; perspective: 1600px; pointer-events: none; }
 .tb-slat { position: absolute; top: 0; height: 100%; transform-style: preserve-3d; }
 .tb-slat i { position: absolute; inset: 0 -1px; backface-visibility: hidden; background-repeat: no-repeat; }
 .tb-slat i::after { content: ""; position: absolute; inset: 0; background: var(--tb-frame); opacity: var(--dark, 0); }
-.tb-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 12px 40px; width: 100%; max-width: 1680px; margin-inline: auto; padding: 20px 32px 12px; }
-.tb-row h3 { font: 400 min(5.2vi, 5.25rem)/0.95 var(--tb-sign); letter-spacing: -0.04em; }
+.tb-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; align-items: center; gap: 12px 32px; width: 100%; max-width: 1680px; margin-inline: auto; padding: 20px 32px 12px; }
+.tb-row h3 { font: 400 min(4.8vi, 5.25rem)/0.95 var(--tb-sign); letter-spacing: -0.04em; overflow-wrap: break-word; }
 .tb-row p { line-height: 1.25; }
 .tb-price b { display: block; font-variant-numeric: tabular-nums; font-size: 2.25rem; font-weight: 700; line-height: 1; }
+.tb-book { display: grid; place-items: center; min-height: 72px; padding: 0 28px; background: var(--tb-ink); color: var(--tb-bg); font-size: 1.375rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.tb-book:hover { background: var(--tb-green); }
+.tb-book:active { translate: 0 1px; }
 .tb-turn { display: flex; gap: 8px; }
-.tb-turn button { display: grid; place-items: center; width: 72px; height: 72px; padding: 0; border: 0; background: var(--tb-ink); color: var(--tb-bg); cursor: pointer; }
-.tb-turn button:hover { background: transparent; box-shadow: inset 0 0 0 3px var(--tb-ink); color: var(--tb-ink); }
+.tb-turn button { display: grid; place-items: center; width: 60px; height: 72px; padding: 0; border: 3px solid var(--tb-ink); background: transparent; color: var(--tb-ink); cursor: pointer; }
+.tb-turn button:hover { background: var(--tb-ink); color: var(--tb-bg); }
 .tb-turn button:active { translate: 0 1px; }
-.tb-turn svg { width: 32px; }
-.tb-base { display: flex; justify-content: space-between; gap: 4px 32px; width: 100%; max-width: 1680px; margin-inline: auto; padding: 0 32px 16px; font-size: 1rem; }
-.tb-base h2 { font-size: 1.25rem; font-weight: 700; line-height: 1.2; white-space: nowrap; }
+.tb-turn svg { width: 28px; }
+.tb-base { width: 100%; max-width: 1680px; margin-inline: auto; padding: 0 32px 16px; font-size: 1rem; }
 .tb-base a { color: inherit; white-space: nowrap; }
 .tb:not([data-js]) .tb-row { display: none; }
 
 @media (max-width: 767px), (max-width: 1023px) and (orientation: portrait) {
   .tb { height: auto; min-height: 100svh; }
-  .tb-board { flex: 1 0 54svh; padding: 24px; }
-  .tb-slats, .tb-still { inset: 24px; }
+  .tb-top { padding: 20px 20px 0; }
+  .tb-board { flex: 1 0 auto; min-height: 84vi; max-height: 108vi; padding: 24px; }
+  .tb-slats, .tb-still { inset: 28px 16px; }
+  .tb:not([data-js]) .tb-board { height: 100vi; }
   .tb-row { grid-template-columns: minmax(0, 1fr) auto; padding: 16px 20px 12px; }
   .tb-row h3 { font-size: min(10.4vi, 4.5rem); }
   .tb-name { grid-column: 1 / -1; }
-  .tb-turn button { width: 60px; height: 60px; }
-  .tb-base { flex-direction: column; padding: 0 20px 20px; }
+  .tb-price { display: flex; align-items: baseline; gap: 8px; }
+  .tb-turn button { width: 52px; height: 52px; }
+  .tb-book { grid-column: 1 / -1; min-height: 60px; }
+  .tb-turn { grid-column: 2; grid-row: 2; }
+  .tb-base { padding: 0 20px 20px; }
 }
 </style>
 </head>
 <body>
 <main>
   <section class="tb" aria-labelledby="tb-title">
-    <div class="tb-board"><div class="tb-still">
-      <img src="https://images.unsplash.com/photo-1511407401960-0ee203836665?w=1600&amp;q=80&amp;auto=format&amp;fit=crop" alt="A mint green Beetle in front of a yellow wall with brown doors" style="object-position:50% 75%" data-name="Mint Beetle" data-fact="Best with the windows down and no plan." data-price="$90" crossorigin="anonymous" draggable="false">
-      <img src="https://images.unsplash.com/photo-1521462627888-de71aacd558b?w=1600&amp;q=80&amp;auto=format&amp;fit=crop" alt="The front of a pale turquoise 1950s car with a wide chrome grille" style="object-position:50% 55%" data-name="Miss Teal" data-fact="Wide as a boat and nearly as loud." data-price="$220" crossorigin="anonymous" draggable="false">
-      <img src="https://images.unsplash.com/photo-1747803082249-90d4753a6834?w=1600&amp;q=80&amp;auto=format&amp;fit=crop" alt="A long pink 1950s coupe parked in front of a brick shop" style="object-position:50% 70%" data-name="Pink Coupe" data-fact="Goes well with milkshakes." data-price="$240" crossorigin="anonymous" draggable="false" loading="lazy">
-      <img src="https://images.unsplash.com/photo-1614997926753-a7c6fed5844f?w=1600&amp;q=80&amp;auto=format&amp;fit=crop" alt="A coral pink 1950s car with whitewall tyres in the sun" style="object-position:50% 60%" data-name="Coral Queen" data-fact="Fits six friends and one large dog." data-price="$210" crossorigin="anonymous" draggable="false" loading="lazy">
-      <img src="https://images.unsplash.com/photo-1544896478-d5b709d413c5?w=1600&amp;q=80&amp;auto=format&amp;fit=crop" alt="A red 1960s coupe parked under pine trees" style="object-position:50% 65%" data-name="Red Pony" data-fact="Louder than it looks, and it looks loud." data-price="$260" crossorigin="anonymous" draggable="false" loading="lazy">
-      <img src="https://images.unsplash.com/photo-1697196180794-be968e5c906f?w=1600&amp;q=80&amp;auto=format&amp;fit=crop" alt="A dark teal 1940s car with a huge chrome grille" style="object-position:50% 60%" data-name="Old Admiral" data-fact="Bring two hands for the steering wheel." data-price="$190" crossorigin="anonymous" draggable="false" loading="lazy">
-      <img src="https://images.unsplash.com/photo-1472850156196-0156e307c552?w=1600&amp;q=80&amp;auto=format&amp;fit=crop" alt="The tail fins of a pink Cadillac at the edge of a field" style="object-position:60% 55%" data-name="Fin and Tonic" data-fact="The tail fins need their own parking space." data-price="$280" crossorigin="anonymous" draggable="false" loading="lazy">
-    </div><div class="tb-slats" aria-hidden="true"></div></div>
+    <div class="tb-top"><h2 id="tb-title">Sunday drivers welcome.</h2></div>
+    <div class="tb-board"><ul class="tb-still">
+      <li><img src="https://images.unsplash.com/photo-1511407401960-0ee203836665?w=1600&amp;q=80&amp;auto=format&amp;fit=crop" alt="A mint green Beetle in front of a yellow wall with brown doors" style="object-position:50% 75%" crossorigin="anonymous" draggable="false"><h3>Mint Beetle</h3><p>Best with the windows down and no plan.</p><b>$90</b><a href="#mint-beetle">Book this car</a></li>
+      <li><img src="https://images.unsplash.com/photo-1521462627888-de71aacd558b?w=1600&amp;q=80&amp;auto=format&amp;fit=crop" alt="The front of a pale turquoise 1950s car with a wide chrome grille" style="object-position:50% 55%" crossorigin="anonymous" draggable="false"><h3>Miss Teal</h3><p>Wide as a boat and nearly as loud.</p><b>$220</b><a href="#miss-teal">Book this car</a></li>
+      <li><img src="https://images.unsplash.com/photo-1747803082249-90d4753a6834?w=1600&amp;q=80&amp;auto=format&amp;fit=crop" alt="A long pink 1950s coupe parked in front of a brick shop" style="object-position:50% 70%" crossorigin="anonymous" draggable="false" loading="lazy"><h3>Pink Coupe</h3><p>Goes well with milkshakes.</p><b>$240</b><a href="#pink-coupe">Book this car</a></li>
+      <li><img src="https://images.unsplash.com/photo-1614997926753-a7c6fed5844f?w=1600&amp;q=80&amp;auto=format&amp;fit=crop" alt="A coral pink 1950s car with whitewall tyres in the sun" style="object-position:50% 60%" crossorigin="anonymous" draggable="false" loading="lazy"><h3>Coral Queen</h3><p>Fits six friends and one large dog.</p><b>$210</b><a href="#coral-queen">Book this car</a></li>
+      <li><img src="https://images.unsplash.com/photo-1544896478-d5b709d413c5?w=1600&amp;q=80&amp;auto=format&amp;fit=crop" alt="A red 1960s coupe parked under pine trees" style="object-position:50% 65%" crossorigin="anonymous" draggable="false" loading="lazy"><h3>Red Pony</h3><p>Louder than it looks, and it looks loud.</p><b>$260</b><a href="#red-pony">Book this car</a></li>
+      <li><img src="https://images.unsplash.com/photo-1697196180794-be968e5c906f?w=1600&amp;q=80&amp;auto=format&amp;fit=crop" alt="A dark teal 1940s car with a huge chrome grille" style="object-position:50% 60%" crossorigin="anonymous" draggable="false" loading="lazy"><h3>Old Admiral</h3><p>Bring two hands for the steering wheel.</p><b>$190</b><a href="#old-admiral">Book this car</a></li>
+      <li><img src="https://images.unsplash.com/photo-1472850156196-0156e307c552?w=1600&amp;q=80&amp;auto=format&amp;fit=crop" alt="The tail fins of a pink Cadillac at the edge of a field" style="object-position:60% 55%" crossorigin="anonymous" draggable="false" loading="lazy"><h3>Fin and Tonic</h3><p>The tail fins need their own parking space.</p><b>$280</b><a href="#fin-and-tonic">Book this car</a></li>
+    </ul><div class="tb-slats" aria-hidden="true"></div></div>
     <div class="tb-row">
-      <div class="tb-name" role="status"><h3 data-name>Mint Beetle</h3><p data-fact></p></div>
+      <div class="tb-name" role="status"><h3 data-name></h3><p data-fact></p></div>
       <p class="tb-price"><b data-price></b>for one day</p>
+      <a class="tb-book" href="#" data-primary></a>
       <div class="tb-turn"><button type="button" aria-label="Previous car"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button><button type="button" aria-label="Next car"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></div>
     </div>
-    <div class="tb-base"><h2 id="tb-title">Sunday drivers welcome.</h2><p>Sample cars and prices. Photos on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a> by <a href="https://unsplash.com/@danielcgold?utm_source=component_library&amp;utm_medium=referral">Dan Gold</a>, <a href="https://unsplash.com/@courtneymcook?utm_source=component_library&amp;utm_medium=referral">Courtney Cook</a>, <a href="https://unsplash.com/@mybbor?utm_source=component_library&amp;utm_medium=referral">Robby McCullough</a>, <a href="https://unsplash.com/@giobartlett?utm_source=component_library&amp;utm_medium=referral">Gio Bartlett</a>, <a href="https://unsplash.com/@jakobowens1?utm_source=component_library&amp;utm_medium=referral">Jakob Owens</a>, <a href="https://unsplash.com/@oguzhantasimaz?utm_source=component_library&amp;utm_medium=referral">Oguzhan Tasimaz</a> and <a href="https://unsplash.com/@clemono?utm_source=component_library&amp;utm_medium=referral">Clem Onojeghuo</a>.</p></div>
+    <p class="tb-base">Sample cars and prices. Photos on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a> by <a href="https://unsplash.com/@danielcgold?utm_source=component_library&amp;utm_medium=referral">Dan Gold</a>, <a href="https://unsplash.com/@courtneymcook?utm_source=component_library&amp;utm_medium=referral">Courtney Cook</a>, <a href="https://unsplash.com/@mybbor?utm_source=component_library&amp;utm_medium=referral">Robby McCullough</a>, <a href="https://unsplash.com/@giobartlett?utm_source=component_library&amp;utm_medium=referral">Gio Bartlett</a>, <a href="https://unsplash.com/@jakobowens1?utm_source=component_library&amp;utm_medium=referral">Jakob Owens</a>, <a href="https://unsplash.com/@oguzhantasimaz?utm_source=component_library&amp;utm_medium=referral">Oguzhan Tasimaz</a> and <a href="https://unsplash.com/@clemono?utm_source=component_library&amp;utm_medium=referral">Clem Onojeghuo</a>.</p>
   </section>
 </main>
 <script>
@@ -98,11 +113,11 @@ body { background: var(--tb-bg); color: var(--tb-ink); font-family: var(--tb-fon
   const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
   root.dataset.js = '';
 
-  const board = $('.tb-board'), slats = $('.tb-slats'), photos = $$('.tb-still img'), still = matchMedia('(prefers-reduced-motion: reduce)');
+  const board = $('.tb-board'), slats = $('.tb-slats'), cars = $$('.tb-still li'), photos = cars.map((c) => c.querySelector('img')), book = $('.tb-book'), still = matchMedia('(prefers-reduced-motion: reduce)');
   const N = photos.length, wrap = (i, n) => ((i % n) + n) % n, WAVE = 1.7; // how far the wave is stretched across the board
   let W = 0, H = 0, list = [], at = 0, goal = 0, speed = 0, shown = -1, drag = null, raf = 0, last = 0;
 
-  function say() { const n = wrap(Math.round(at), N); if (n === shown) return; shown = n; const p = photos[n]; $('h3').textContent = p.dataset.name; $('p[data-fact]').textContent = p.dataset.fact; $('b[data-price]').textContent = p.dataset.price; photos.forEach((x, i) => x.setAttribute('aria-hidden', i !== n)); }
+  function say() { const n = wrap(Math.round(drag ? at : goal), N); if (n === shown) return; shown = n; const c = cars[n], link = c.querySelector('a'); $('[data-name]').textContent = c.querySelector('h3').textContent; $('[data-fact]').textContent = c.querySelector('p').textContent; $('[data-price]').textContent = c.querySelector('b').textContent; book.textContent = link.textContent; book.href = link.getAttribute('href'); cars.forEach((x, i) => x.setAttribute('aria-hidden', i !== n)); }
   // Put photo n on one side of a slat, cut to the piece that belongs there
   function face(el, n, i) {
     const p = photos[n]; if (el.photo === n && el.wide === W) return; el.photo = n; el.wide = W; p.loading = 'eager';
@@ -125,7 +140,7 @@ body { background: var(--tb-bg); color: var(--tb-ink); font-family: var(--tb-fon
     say();
   }
   function frame(now) {
-    raf = 0; const dt = Math.min(0.034, (now - last) / 1000); last = now;
+    raf = 0; const dt = Math.max(0.001, Math.min(0.034, (now - last) / 1000)); last = now;
     if (!drag) { const d = goal - at; speed += (d * 26 - speed * 9.5) * dt; at += speed * dt; if (Math.abs(d) < 0.001 && Math.abs(speed) < 0.01) { at = goal; speed = 0; } }
     draw(); if (drag || at !== goal) raf = requestAnimationFrame(frame);
   }

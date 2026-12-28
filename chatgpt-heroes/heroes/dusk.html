@@ -8,17 +8,50 @@
   src: url('../assets/dm.woff2');
   font-weight: 100 1000;
 }
+:root {
+  /* Typefaces */
+  --font-text: DM, Arial, sans-serif;
+  --font-display: Georgia, 'Times New Roman', serif;
+  /* Page colours. A number is the lightness, a number after "a" is how solid it is. */
+  --ink: #241a10;
+  --page: #d3b79b;
+  --cream-97: #fff5e2;
+  --focus: #008dbd;
+  --coal-22: #20190f;
+  --cream-98-a66: #fff8e3a8;
+  --coal-23: #251c13;
+  --white: #fff;
+  --cream-95: #faebd6;
+  --coal-22-2: #241807;
+  --cream-95-2: #ffebbb;
+  --gold-88: #ffd06b;
+  --coal-34: #493422;
+  --coal-32: #422d1b;
+  --gold-64: #ad8556;
+  --brown-41: #664122;
+  --coal-25: #301e12;
+  --coal-17-a27: #190d0744;
+  --coal-25-2: #291e14;
+  --cream-98-a83: #fff7e0d4;
+  --cream-91: #eee0bb;
+  --cream-97-2: #fff7cf;
+  --coal-22-3: #221a11;
+  --red-98: #fff8ed;
+  --coal-17-a40: #140f0a66;
+  --coal-18-a66: #1a0f08a8;
+  --coal-15-a65: #100904a6;
+  --cream-97-3: #fff3df;
+  --coal-22-4: #25180c;
+}
 * {
   box-sizing: border-box;
 }
 body {
   margin: 0;
-  color: #241a10;
+  color: var(--ink);
   font:
-    500 15px DM,
-    Arial,
-    sans-serif;
-  background: #d3b79b;
+    500 15px var(--font-text);
+  background: var(--page);
 }
 main {
   position: relative;
@@ -48,7 +81,7 @@ main {
   transition: opacity 1.05s ease;
 }
 .night {
-  color: #fff5e2;
+  color: var(--cream-97);
 }
 .night #evening {
   opacity: 1;
@@ -64,11 +97,11 @@ footer {
   top: 5%;
 }
 .logo {
-  font: 600 clamp(30px, 3vw, 54px)/1 DM;
+  font: 600 clamp(30px, 3vw, 54px)/1 var(--font-text);
   letter-spacing: -0.08em;
 }
 .logo sup {
-  font: 400 0.35em DM;
+  font: 400 0.35em var(--font-text);
   vertical-align: top;
   padding-left: 4px;
 }
@@ -80,11 +113,13 @@ button {
   border: 0;
   padding: 0;
 }
+a:focus-visible,
 button:focus-visible {
-  outline: 3px solid #008dbd;
+  outline: 3px solid var(--focus);
   outline-offset: 5px;
 }
 #info,
+#shop,
 #switch {
   padding: 11px 18px;
   display: flex;
@@ -92,12 +127,12 @@ button:focus-visible {
   gap: 12px;
   backdrop-filter: blur(16px);
   border-radius: 40px;
-  color: #20190f;
-  background: #fff8e3a8;
+  color: var(--coal-22);
+  background: var(--cream-98-a66);
   font-size: 14px;
 }
 #info b {
-  font: 400 20px/1 DM;
+  font: 400 20px/1 var(--font-text);
 }
 section {
   position: absolute;
@@ -107,22 +142,42 @@ section {
 }
 h1 {
   font:
-    400 min(7.65vw, 14vh)/0.95 Georgia,
-    'Times New Roman',
-    serif;
+    400 min(7.65vw, 14vh)/0.95 var(--font-display);
   letter-spacing: -0.065em;
   margin: 0;
+  max-width: 47vw;
+  text-wrap: balance;
 }
+.price {
+  margin: 1.4em 0 0;
+  font-size: clamp(15px, 1.25vw, 20px);
+}
+.acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 1.3em;
+}
+#shop,
 #switch {
-  margin-top: 5vh;
-  background: #251c13;
-  color: white;
   padding: 16px 24px;
   font-size: clamp(14px, 1.2vw, 20px);
+  white-space: nowrap;
+  transition: transform 0.16s ease-out;
 }
-.night #switch {
-  background: #faebd6;
-  color: #241807;
+#shop:active,
+#switch:active {
+  transform: scale(0.97);
+}
+#shop {
+  background: var(--coal-23);
+  color: var(--white);
+  font-weight: 600;
+  text-decoration: none;
+}
+.night #shop {
+  background: var(--cream-95);
+  color: var(--coal-22-2);
 }
 #switch svg {
   height: 19px;
@@ -133,8 +188,21 @@ footer {
   bottom: 5%;
   font-size: 14px;
   gap: 10px;
-  color: white;
-  text-shadow: 0 1px 6px #231208;
+  color: var(--ink);
+}
+.night footer {
+  color: var(--white);
+}
+@media (min-aspect-ratio: 11/10) {
+  /* The patch keeps these two words readable on any floor */
+  footer > * {
+    padding: 6px 13px;
+    border-radius: 30px;
+    background: var(--cream-98-a83);
+  }
+  .night footer > * {
+    background: var(--coal-18-a66);
+  }
 }
 footer span {
   display: flex;
@@ -146,8 +214,8 @@ footer span:before {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #ffebbb;
-  box-shadow: 0 0 12px #ffd06b;
+  background: var(--cream-95-2);
+  box-shadow: 0 0 12px var(--gold-88);
 }
 #cord {
   position: absolute;
@@ -171,7 +239,7 @@ footer span:before {
   content: '';
   width: 2px;
   height: 100%;
-  background: #493422;
+  background: var(--coal-34);
 }
 #cord:after {
   content: '';
@@ -180,8 +248,8 @@ footer span:before {
   width: 12px;
   height: 24px;
   border-radius: 8px;
-  background: linear-gradient(90deg, #422d1b, #ad8556 34%, #664122 70%, #301e12);
-  box-shadow: 0 3px 5px #190d0744;
+  background: linear-gradient(90deg, var(--coal-32), var(--gold-64) 34%, var(--brown-41) 70%, var(--coal-25));
+  box-shadow: 0 3px 5px var(--coal-17-a27);
 }
 #cord:active {
   cursor: grabbing;
@@ -198,29 +266,29 @@ footer span:before {
   font-weight: 600;
   padding: 5px 10px;
   border-radius: 18px;
-  color: #291e14;
-  background: #fff7e0d4;
+  color: var(--coal-25-2);
+  background: var(--cream-98-a83);
 }
 .night #cord:before {
-  background: #eee0bb;
+  background: var(--cream-91);
 }
 .night #cord:after {
-  box-shadow: 0 0 0 1px #fff7cf;
+  box-shadow: 0 0 0 1px var(--cream-97-2);
 }
 dialog {
   max-width: min(420px, 90vw);
   border: 0;
   border-radius: 20px;
-  color: #221a11;
-  background: #fff8ed;
+  color: var(--coal-22-3);
+  background: var(--red-98);
   padding: 32px;
 }
 dialog::backdrop {
-  background: #140f0a66;
+  background: var(--coal-17-a40);
   backdrop-filter: blur(6px);
 }
 dialog h2 {
-  font: 400 40px Georgia;
+  font: 400 40px var(--font-display);
   margin: 20px 0;
   letter-spacing: -0.05em;
 }
@@ -241,7 +309,7 @@ dialog button {
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(transparent 48%, #1a0f08a8 78%, #100904a6);
+    background: linear-gradient(transparent 48%, var(--coal-18-a66) 78%, var(--coal-15-a65));
     pointer-events: none;
     z-index: -1;
   }
@@ -250,55 +318,98 @@ dialog button {
     transform: none;
     bottom: 11%;
     left: 6%;
-    color: #fff;
+    color: var(--white);
+  }
+  #shop,
+  #switch {
+    padding: 13px 18px;
+  }
+  #shop {
+    background: var(--cream-97-3);
+    color: var(--coal-22-4);
   }
   #switch {
-    margin-top: 3vh;
-    background: #fff3df;
-    color: #25180c;
-    padding: 13px 18px;
+    color: var(--white);
+    background: var(--coal-17-a40);
+  }
+  .price {
+    margin-top: 0.9em;
   }
   h1 {
     font-size: min(13vw, 9.5vh);
+    max-width: 88vw;
   }
   footer {
-    font-size: 12px;
+    font-size: 13px;
+    color: var(--white);
     bottom: 3%;
   }
   #info {
-    font-size: 12px;
+    font-size: 13px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
     transition: none !important;
   }
 }
 </style></head>
 <body>
 <main>
+<!-- Your pair of photos: one by day, one in the evening with the lamp on. Use a tripod, do not move the camera or the
+     furniture, and give both files the same size. data-x and data-y on the cord say where it hangs in the photo, in percent -->
 <div class="picture"><img src="../assets/day.webp" alt="Pleated paper pendant in a Copenhagen apartment"><img id="evening" src="../assets/night.webp" alt=""></div>
-<header><div class="logo">Luma<sup>®</sup></div><button id="info">Pendant 01 <b>+</b></button></header>
+<header><div class="logo">Luma<sup>®</sup></div><button id="info">Details <b>+</b></button></header>
 <section><h1>A softer<br>kind of light.</h1>
-<button id="switch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2v9M6 5a9 9 0 1 0 12 0"/></svg><span>Turn on the light</span></button></section>
-<button id="cord" aria-label="Pull cord to toggle lamp"><span id="hint">↓ Pull</span></button>
+<p class="price">Pendant 01, €390 (sample price)</p>
+<div class="acts">
+<!-- Main link: put the address of the lamp in your shop in href -->
+<a id="shop" data-primary href="#shop">Shop the lamp</a>
+<button id="switch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2v9M6 5a9 9 0 1 0 12 0"/></svg><span>Turn on the light</span></button>
+</div></section>
+<button id="cord" data-x="69.7" data-y="43.4" aria-label="Pull cord to toggle lamp"><span id="hint">Pull</span></button>
 <footer><span id="status" aria-live="polite">Daylight</span> <div>Copenhagen, DK</div></footer>
 </main>
-<dialog><form method="dialog"><button>Close</button></form><small>Luma / Lighting</small><h2>Pendant 01</h2><p>Fine paper pleats wrap a wire frame. In daylight they catch the shadows of the room. After dark, each fold softens the light inside.</p><p>Ø 62 cm &nbsp; · &nbsp; Paper and steel &nbsp; · &nbsp; Warm white</p></dialog>
+<dialog><form method="dialog"><button>Close</button></form><h2>Pendant 01</h2><p>Fine paper pleats wrap a wire frame. In daylight they catch the shadows of the room. After dark, each fold softens the light inside.</p><p>62 cm wide, paper and steel, warm white light.</p></dialog>
 <script>
 const $ = (s) => document.querySelector(s),
   main = $('main'),
-  cord = $('#cord')
+  cord = $('#cord'),
+  photo = $('.picture img')
+photo.onload = () => place()
 $('#info').onclick = () => $('dialog').showModal()
 function place() {
   const w = main.clientWidth,
     h = main.clientHeight,
-    iw = Math.max(w, (h * 1672) / 941),
-    ih = (iw * 941) / 1672
-  cord.style.left = iw * 0.697 + (w - iw) * (w / h <= 1.1 ? 0.74 : 0.57) + 'px'
-  cord.style.top = ih * 0.434 + (h - ih) * 0.4 + 'px'
+    ratio = photo.naturalWidth / photo.naturalHeight || 1672 / 941,
+    iw = Math.max(w, h * ratio),
+    ih = iw / ratio
+  cord.style.left = (iw * cord.dataset.x) / 100 + (w - iw) * (w / h <= 1.1 ? 0.74 : 0.57) + 'px'
+  cord.style.top = (ih * cord.dataset.y) / 100 + (h - ih) * 0.4 + 'px'
   cord.style.height = Math.min(h * 0.126, 135) + 'px'
 }
+// Type any words over the headline: they wrap, and get smaller only when they need more room.
+// lines is how many lines of the full size it may take up
+function fitHeadline(h, lines, width = () => h.parentElement.clientWidth) {
+  const words = document.createRange()
+  const fit = () => {
+    h.style.fontSize = ''
+    const style = getComputedStyle(h),
+      tall = parseFloat(style.lineHeight) * lines + 2
+    for (let size = parseFloat(style.fontSize); size > 26; h.style.fontSize = (size *= 0.96) + 'px') {
+      words.selectNodeContents(h)
+      if (words.getBoundingClientRect().width <= width() + 2 && h.offsetHeight <= tall) break
+    }
+  }
+  document.fonts.ready.then(fit)
+  addEventListener('resize', fit)
+  fit()
+  return fit
+}
+fitHeadline($('h1'), 2.2, () => innerWidth * (innerWidth / innerHeight > 1.1 ? 0.47 : 0.88))
 new ResizeObserver(place).observe(main)
 place()
 function toggle() {

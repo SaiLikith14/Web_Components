@@ -36,7 +36,7 @@ body { background: var(--bu-bg); color: var(--bu-ink); font-family: var(--bu-fon
 .bu [hidden] { display: none; }
 .bu :focus-visible { outline: 3px solid var(--bu-focus); outline-offset: 3px; }
 
-.bu { display: grid; grid-template-rows: auto 1fr auto; gap: 24px; padding: 32px max(32px, calc((100% - 1560px) / 2)) 20px; }
+.bu { display: grid; grid-template: auto 1fr auto / minmax(0, 1fr); gap: 24px; padding: 32px max(32px, calc((100% - 1560px) / 2)) 20px; }
 .bu-top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 40px; }
 .bu-title { max-width: 16ch; font: 400 clamp(1.75rem, 1.2rem + 1.7vw, 2.75rem)/1.12 var(--bu-loud); letter-spacing: -0.01em; overflow-wrap: break-word; }
 .bu-times { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
@@ -46,16 +46,22 @@ body { background: var(--bu-bg); color: var(--bu-ink); font-family: var(--bu-fon
 .bu-times input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .bu-times label:has(:checked) { background: var(--bu-ink); color: var(--bu-paper); }
 .bu-times label:has(:focus-visible) { outline: 3px solid var(--bu-focus); outline-offset: 3px; }
+.bu-times:disabled label { cursor: default; }
+.bu-times:disabled label:not(:has(:checked)) { visibility: hidden; }
 
-.bu-base { position: relative; display: grid; min-height: 340px; padding-bottom: var(--bu-deep); }
+.bu-base { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); min-height: 340px; padding-bottom: var(--bu-deep); }
 .bu-base::before { content: ""; position: absolute; inset: var(--bu-deep) 0 0; border-radius: 40px; background: var(--bu-edge); }
 .bu-go { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; width: 100%; padding: clamp(20px, 2.6vw, 40px); border: 0; border-radius: 40px; background: var(--bu-red); color: var(--bu-ink); font: 600 clamp(1.125rem, 1rem + 0.5vw, 1.5rem)/1.3 var(--bu-font); text-align: left; cursor: pointer; transition: transform 260ms cubic-bezier(0.2, 0.9, 0.3, 1), background-color 160ms; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 .bu-go:hover { transform: translateY(6px); }
 .bu-go:active, .bu-go[data-down] { transform: translateY(var(--bu-deep)); transition-duration: 160ms; }
-.bu-go[data-down] { background: var(--bu-down); color: var(--bu-bg); }
+.bu-go[data-down] { background: var(--bu-down); color: var(--bu-bg); cursor: default; }
 .bu-go:focus-visible { outline-offset: 6px; }
 .bu-word { display: block; padding-bottom: 0.14em; font: 400 clamp(3rem, 12.6vw, 13rem)/0.92 var(--bu-loud); letter-spacing: -0.035em; }
-.bu-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 32px; min-height: 26px; }
+.bu-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0 24px; min-height: 44px; }
+.bu-foot p:last-child { margin-left: auto; }
+.bu-undo { min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: 600 1.0625rem/1 var(--bu-font); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; white-space: nowrap; cursor: pointer; }
+.bu-undo:hover { text-decoration-thickness: 4px; }
+.bu-undo:active { transform: translateY(1px); }
 
 @media (max-width: 699px) {
   .bu { --bu-deep: 20px; gap: 20px; padding: 24px 16px 20px; }
@@ -64,6 +70,7 @@ body { background: var(--bu-bg); color: var(--bu-ink); font-family: var(--bu-fon
   .bu-times label { flex: 1; min-width: 0; padding: 0 8px; }
   .bu-base::before, .bu-go { border-radius: 28px; }
   .bu-word { font-size: clamp(2.75rem, 16.4vw, 6rem); }
+  .bu-foot p:last-child { width: 100%; margin: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .bu-go { transition: none; }
@@ -75,11 +82,12 @@ body { background: var(--bu-bg); color: var(--bu-ink); font-family: var(--bu-fon
   <section class="bu" aria-labelledby="bu-title">
     <div class="bu-top">
       <h2 class="bu-title" id="bu-title">Your band has a room tonight.</h2>
-      <fieldset class="bu-times">
+      <!-- For each choice: what the button books, and what it says afterwards. -->
+      <fieldset class="bu-times" data-times>
         <legend>Start at</legend>
-        <label><input type="radio" name="bu-time" value="7pm" data-price="24" data-say="seven" checked>7pm</label>
-        <label><input type="radio" name="bu-time" value="8.30pm" data-price="24" data-say="half eight">8.30pm</label>
-        <label><input type="radio" name="bu-time" value="10pm" data-price="16" data-say="ten">10pm</label>
+        <label><input type="radio" name="bu-time" data-line="Book Studio 3 for 7pm, two hours, $24" data-done="See you at seven" checked>7pm</label>
+        <label><input type="radio" name="bu-time" data-line="Book Studio 3 for 8.30pm, two hours, $24" data-done="See you at half eight">8.30pm</label>
+        <label><input type="radio" name="bu-time" data-line="Book Studio 3 for 10pm, two hours, $16" data-done="See you at ten">10pm</label>
       </fieldset>
     </div>
     <div class="bu-base">
@@ -90,6 +98,7 @@ body { background: var(--bu-bg); color: var(--bu-ink); font-family: var(--bu-fon
     </div>
     <div class="bu-foot">
       <p role="status" data-status>Studio 3 has drums, two amps and a door that shuts.</p>
+      <button class="bu-undo" type="button" data-undo hidden>Cancel this booking</button>
       <p>Sample room and prices</p>
     </div>
   </section>
@@ -100,26 +109,67 @@ body { background: var(--bu-bg); color: var(--bu-ink); font-family: var(--bu-fon
   const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
   root.dataset.js = '';
 
-  const go = $('[data-primary]'), times = $$('input'), about = $('[data-status]').textContent;
+  // Any headline works. Type plain text in the heading: it is split into even lines and only shrinks when it has to.
+  // To choose the lines yourself, wrap each one in a <span>. room() returns the space the words may use, in pixels.
+  const typed = new WeakMap();
+  function fitHeadline(h, { lines = 3, room }) {
+    if (!typed.has(h)) typed.set(h, { words: h.textContent.trim().split(/\s+/), own: [...h.querySelectorAll(':scope > span')].map((s) => s.textContent.trim().replace(/\s+/g, ' ')).filter(Boolean) });
+    h.style.fontSize = '';
+    const { words, own } = typed.get(h), css = getComputedStyle(h), cap = parseFloat(css.fontSize), high = (parseFloat(css.lineHeight) || cap * 1.1) / cap, { width, height } = room();
+    const pen = fitHeadline.pen ??= document.createElement('canvas').getContext('2d');
+    pen.font = `${css.fontStyle} ${css.fontWeight} ${cap}px ${css.fontFamily}`; pen.letterSpacing = css.letterSpacing === 'normal' ? '0px' : css.letterSpacing;
+    const long = (t) => pen.measureText(css.textTransform === 'uppercase' ? t.toUpperCase() : t).width, size = (set) => Math.min(cap, (cap * width) / Math.max(...set.map(long)), height / (set.length * high));
+    // The most even way to break the words into n lines
+    const split = (from, n) => {
+      if (n === 1) return [words.slice(from).join(' ')];
+      let best = null, least = Infinity;
+      for (let i = from + 1; i <= words.length - n + 1; i++) { const set = [words.slice(from, i).join(' '), ...split(i, n - 1)], w = Math.max(...set.map(long)); if (w < least) { least = w; best = set; } }
+      return best;
+    };
+    const ways = Array.from({ length: Math.min(lines, words.length) }, (_, i) => split(0, i + 1)), top = Math.max(...ways.map(size));
+    const set = own.length > 1 && size(own) >= top * 0.8 ? own : ways.find((w) => size(w) >= top * 0.94), px = Math.floor(size(set) * 10) / 10;
+    h.removeAttribute('aria-label');
+    h.replaceChildren(...set.flatMap((t, i) => { const s = document.createElement('span'); s.style.display = 'block'; s.style.whiteSpace = 'nowrap'; s.textContent = t; return i ? [' ', s] : [s]; }));
+    h.style.fontSize = `${px}px`;
+    return { lines: set, px };
+  }
+  const go = $('[data-primary]'), times = $('[data-times]'), line = $('.bu-go [data-line]'), undo = $('[data-undo]'), status = $('[data-status]');
+  const about = status.textContent, ask = $('[data-word]').textContent;
   let down = false;
 
+  function fit() {
+    const css = getComputedStyle(go), pad = parseFloat(css.paddingLeft) * 2;
+    fitHeadline($('[data-word]'), { lines: 4, room: () => ({ width: go.clientWidth - pad, height: Math.max(170, go.parentNode.clientHeight - line.offsetHeight - pad - 72) }) });
+  }
   function write() {
-    const t = times.find((x) => x.checked);
+    const t = $('[data-times] :checked');
     go.toggleAttribute('data-down', down);
-    $('[data-line]').textContent = down ? `Studio 3, ${t.value}. Press again to cancel` : `Book Studio 3 for ${t.value}, two hours, $${t.dataset.price}`;
-    $('[data-word]').textContent = down ? `See you at ${t.dataset.say}` : 'Make some noise';
+    if (down) go.setAttribute('aria-disabled', 'true'); else go.removeAttribute('aria-disabled');
+    times.disabled = down;
+    undo.hidden = !down;
+    line.textContent = down ? t.dataset.line.replace(/^Book /, 'Booked: ') : t.dataset.line;
+    const word = $('[data-word]').cloneNode();
+    word.textContent = down ? t.dataset.done : ask;
+    $('[data-word]').replaceWith(word);
+    fit();
   }
   go.addEventListener('click', () => {
-    down = !down;
+    if (down) return;
+    down = true;
     write();
-    $('[data-status]').textContent = down ? 'Booked. This is a demo, so no room was really taken.' : 'Cancelled. The room is free again.';
+    // Send the booking from here.
+    status.textContent = 'Booked. This is a demo, so no room was really taken.';
   });
-  times.forEach((t) => t.addEventListener('change', () => {
-    // A new time means a new booking, so the button comes back up.
+  undo.addEventListener('click', () => {
     down = false;
     write();
-    $('[data-status]').textContent = about;
-  }));
+    status.textContent = 'Cancelled. The room is free again.';
+    go.focus({ focusVisible: false, preventScroll: true });
+  });
+  times.addEventListener('change', () => { write(); status.textContent = about; });
+  let wide = 0;
+  new ResizeObserver(() => { if (root.clientWidth !== wide) { wide = root.clientWidth; fit(); } }).observe(root);
+  document.fonts.load('100px "Dela Gothic One"').then(fit);
   write();
 })();
 </script>

@@ -4,31 +4,11 @@ Build a call to action for Fernway, a fictional garden designer who calls people
 
 ## Composition
 
-Two parts on desktop: a tall garden photo fills the right 40 percent to the edges, and the words fill the rest. The headline is large and takes two or three lines. Under it are three days to choose from. The ruler runs the full width of the text part and is cut off at both sides, with a fixed needle in the middle. A phone number field and the button share the last row. On phones the photo becomes a band at the top.
+Two parts on desktop: a tall garden photo fills the right 40 percent to the edges, and the words fill the rest. The headline is large and takes two or three lines. Under it are three days to choose from. One line says to drag the ruler, right above it. The ruler runs the full width of the text part and is cut off at both sides, with a fixed needle in the middle. A phone number field and the button share the last row. On phones the photo becomes a band at the top.
 
 ## Art direction
 
 Pale lichen green, very dark green ink, and one light leaf green for the chosen day. The photo brings the rest of the colour. Besley throughout, 500 for the headline. The ruler is thin lines only: tall for an hour, middle for a half, short for a quarter. No boxes around it.
-
-## Exact values
-
-Match these values. They were measured from the finished component.
-
-**Colours**
-
-- `#e5efda` bg (page background, fills)
-- `#0d2814` ink (text, lines, fills)
-- `#3c5841` soft (fills, hover, text)
-- `#b2db7c` leaf (hover)
-- `#f8fcf3` paper (fills, text)
-- `#9b1f1b` err (fills, lines, text)
-- `#0d2814` focus (focus ring)
-
-**Type and sizes**
-
-- Largest words ("Call me tomorrow at 10.30.") at 1440px wide: Besley, 91.2px, weight 500, line height 0.98, letter spacing -0.04em. At 390px wide: 48.8px.
-- Body text: Besley, 20px, weight 400, line height 1.45, letter spacing 0, in `#0d2814`.
-- Main button "Ask Fern to call at 10.30": 60px tall, corners 12px, side padding 24px, 18px at weight 600, `#f8fcf3` on `#0d2814`. Full width on phones.
 
 ## Interaction
 
@@ -40,7 +20,7 @@ The range has a label and an `aria-valuetext` such as "10.30 in the morning". Th
 
 ## Content
 
-Headline: "Call me tomorrow at 10.30." Line: "Fern calls you, so there is nothing to wait on hold for." Button: "Ask Fern to call at 10.30". Hint under the ruler: "Drag the day". One photo of a real garden, credited.
+Headline: "Call me tomorrow at 10.30." Line: "Fern calls you, so there is nothing to wait on hold for." Button: "Ask Fern to call at 10.30". Hint above the ruler: "Drag the ruler until the needle is on your time." One photo of a real garden, credited. To use your own words, type over the heading. The words inside `data-day` and `data-time` follow the ruler; a plain heading without them stays as you typed it, and the button still repeats the time. Swap the `<img>` for any picture of your work: the photo stands beside the words, so any crop is fine. The working hours are two attributes on the ruler, `data-from` and `data-to`.
 
 ## Dependencies
 

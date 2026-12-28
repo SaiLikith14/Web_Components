@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Expanded+One&amp;family=Special+Gothic:wght@500;700&amp;display=swap" rel="stylesheet">
 <style>
 /* Hallmark · hero · custom · component scope · signature: photos that really pass behind the headline and come round in front of it */
-/* Hallmark · pre-emit critique: P5 H5 E5 S5 R4 V5 · weakest: H, the front photos must stay clear of the letters, so the ring is tilted */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R4 V5 · weakest: H, the photos must stay clear of the letters, so the ring is tilted and the words keep to its open middle */
 :root {
   --cr-room: oklch(42% 0.165 26);
   --cr-paper: oklch(96% 0.018 60);
@@ -36,12 +36,14 @@ body { background: var(--cr-bg); color: var(--cr-ink); font-family: var(--cr-fon
 .cr-brand { font: 400 1.25rem/1.4 var(--cr-wide); letter-spacing: -0.03em; }
 .cr-top a { padding-block: 8px; color: inherit; text-underline-offset: 5px; }
 .cr-top a:hover { text-decoration-thickness: 3px; }
-.cr-stage { --r: min(43cqi, 74svh); --w: min(12.8cqi, 22svh); --tilt: 16deg; --lift: 27svh; --near: 26svh; flex: 1; position: relative; display: grid; place-items: center; perspective: 1900px; perspective-origin: 50% 20%; touch-action: pan-y; cursor: grab; }
+.cr-stage { --r: min(38cqi, 66svh); --w: min(11.2cqi, 19svh); --tilt: 25deg; --lift: 27svh; --near: 26svh; flex: 1; position: relative; display: grid; place-items: center; perspective: 1900px; perspective-origin: 50% 20%; touch-action: pan-y; cursor: grab; }
 .cr-stage:active { cursor: grabbing; }
-.cr-space { display: grid; place-items: center; transform-style: preserve-3d; translate: 0 -8.5svh; }
+.cr-space { display: grid; place-items: center; transform-style: preserve-3d; translate: 0 -9.5svh; }
 .cr-space > * { grid-area: 1 / 1; }
-.cr-word { font: 400 min(13.6cqi, 27svh)/0.92 var(--cr-wide); letter-spacing: -0.055em; text-align: center; white-space: nowrap; pointer-events: none; }
+.cr-word { translate: 0 1.6svh; font: 400 min(13.6cqi, 27svh)/0.92 var(--cr-wide); letter-spacing: -0.055em; text-align: center; pointer-events: none; }
+.cr-word[data-one] { translate: 0 6svh; }
 .cr-ring { position: relative; width: 0; height: 0; transform-style: preserve-3d; transform: rotateX(calc(var(--tilt) * -1)) rotateY(var(--turn, 0deg)); }
+.cr-ring::before { content: ""; position: absolute; width: var(--r); visibility: hidden; }
 .cr-photo { position: absolute; left: calc(var(--w) / -2); top: calc(var(--w) * -0.66); width: var(--w); height: calc(var(--w) * 1.32); padding: 0; border: 0; background: none; cursor: pointer; overflow: hidden; transform: rotateY(calc(var(--i) * 30deg)) translateZ(calc(var(--r) + var(--up, 0) * var(--near))) translateY(calc(var(--up, 0) * var(--lift) * -1)) rotateX(calc(var(--up, 0) * var(--tilt))) scale(calc(1 + var(--up, 0) * 0.5)); }
 .cr-photo img { display: block; width: 100%; height: 100%; object-fit: cover; scale: 1.08; filter: brightness(var(--lit, 1)); user-select: none; }
 .cr-photo:focus-visible { outline: 4px solid var(--cr-paper); outline-offset: 4px; }
@@ -63,10 +65,9 @@ body { background: var(--cr-bg); color: var(--cr-ink); font-family: var(--cr-fon
 
 @media (max-width: 767px), (max-width: 1023px) and (orientation: portrait) {
   .cr { height: auto; min-height: 100svh; padding: 12px 20px 16px; }
-  .cr-stage { --r: min(62cqi, 34svh); --w: min(26cqi, 14svh); --tilt: 31deg; --lift: 13svh; --near: 8svh; flex: none; height: 62svh; perspective: max(1100px, 290cqi); }
+  .cr-stage { --r: min(64cqi, 35svh); --w: min(22cqi, 12svh); --tilt: 40deg; --lift: 13svh; --near: 8svh; flex: none; height: 62svh; perspective: max(1100px, 290cqi); }
   .cr-space { translate: 0 -5svh; }
   .cr-word { font-size: min(18cqi, 13svh); }
-  .cr-word span { display: block; }
   .cr-foot { align-items: stretch; flex-direction: column; gap: 16px; }
   .cr-now { grid-row: 1; order: -1; display: flex; justify-content: space-between; align-items: center; text-align: left; }
   .cr-go { width: 100%; }
@@ -80,7 +81,7 @@ body { background: var(--cr-bg); color: var(--cr-ink); font-family: var(--cr-fon
     <div class="cr-top"><p class="cr-brand">Second Look</p><a href="#">For photographers</a></div>
     <div class="cr-stage">
       <div class="cr-space">
-        <h1 class="cr-word" id="cr-word"><span>Look</span> <span>twice.</span></h1>
+        <h1 class="cr-word" id="cr-word">Look twice.</h1>
         <div class="cr-ring" role="group" aria-label="Twelve photos">
           <button class="cr-photo" type="button" style="--i:0" data-name="Pink on pink"><img src="https://images.unsplash.com/photo-1769708638741-172a56153eef?w=600&amp;q=80&amp;auto=format&amp;fit=crop" alt="A person in a pink coat walks past a pink wall" style="object-position:50% 60%" draggable="false"></button>
           <button class="cr-photo" type="button" style="--i:1" data-name="Towel number nine" tabindex="-1"><img src="https://images.unsplash.com/photo-1752496134022-0305613d36a8?w=600&amp;q=80&amp;auto=format&amp;fit=crop" alt="Striped umbrellas and bright towels on a crowded beach" style="object-position:50% 60%" draggable="false"></button>
@@ -112,8 +113,44 @@ body { background: var(--cr-bg); color: var(--cr-ink); font-family: var(--cr-fon
   root.dataset.js = '';
 
   const stage = $('.cr-stage'), ring = $('.cr-ring'), photos = $$('.cr-photo'), name = $('.cr-now [data-name]'), count = $('[data-count]');
+  // Any headline works. Type plain text in the heading: it is split into even lines and only shrinks when it has to.
+  // To choose the lines yourself, wrap each one in a <span>. room() returns the space the words may use, in pixels.
+  const typed = new WeakMap();
+  function fitHeadline(h, { lines = 3, room }) {
+    if (!typed.has(h)) typed.set(h, { words: h.textContent.trim().split(/\s+/), own: [...h.querySelectorAll(':scope > span')].map((s) => s.textContent.trim().replace(/\s+/g, ' ')).filter(Boolean) });
+    h.style.fontSize = '';
+    const { words, own } = typed.get(h), css = getComputedStyle(h), cap = parseFloat(css.fontSize), high = (parseFloat(css.lineHeight) || cap * 1.1) / cap, { width, height } = room();
+    const pen = fitHeadline.pen ??= document.createElement('canvas').getContext('2d');
+    pen.font = `${css.fontStyle} ${css.fontWeight} ${cap}px ${css.fontFamily}`; pen.letterSpacing = css.letterSpacing === 'normal' ? '0px' : css.letterSpacing;
+    const long = (t) => pen.measureText(css.textTransform === 'uppercase' ? t.toUpperCase() : t).width, size = (set) => Math.min(cap, (cap * width) / Math.max(...set.map(long)), height / (set.length * high));
+    // The most even way to break the words into n lines
+    const split = (from, n) => {
+      if (n === 1) return [words.slice(from).join(' ')];
+      let best = null, least = Infinity;
+      for (let i = from + 1; i <= words.length - n + 1; i++) { const set = [words.slice(from, i).join(' '), ...split(i, n - 1)], w = Math.max(...set.map(long)); if (w < least) { least = w; best = set; } }
+      return best;
+    };
+    const ways = Array.from({ length: Math.min(lines, words.length) }, (_, i) => split(0, i + 1)), top = Math.max(...ways.map(size));
+    const set = own.length > 1 && size(own) >= top * 0.8 ? own : ways.find((w) => size(w) >= top * 0.94), px = Math.floor(size(set) * 10) / 10;
+    h.removeAttribute('aria-label');
+    h.replaceChildren(...set.flatMap((t, i) => { const s = document.createElement('span'); s.style.display = 'block'; s.style.whiteSpace = 'nowrap'; s.textContent = t; return i ? [' ', s] : [s]; }));
+    h.style.fontSize = `${px}px`;
+    return { lines: set, px };
+  }
+
+  // The headline stays in the open middle of the ring: as one large line, or as several smaller ones
+  const word = $('.cr-word'), narrow = matchMedia('(max-width: 767px), (max-width: 1023px) and (orientation: portrait)');
+  function fit() {
+    const r = parseFloat(getComputedStyle(ring, '::before').width), h = stage.clientHeight; delete word.dataset.one;
+    if (narrow.matches) { fitHeadline(word, { lines: 5, room: () => ({ width: r * 1.2, height: h * 0.34 }) }); return; }
+    const one = fitHeadline(word, { lines: 1, room: () => ({ width: r * 1.6, height: h * 0.3 }) }).px;
+    if (one > r * 0.2) { word.dataset.one = ''; return; }
+    fitHeadline(word, { lines: 3, room: () => ({ width: r * 1.22, height: h * 0.32 }) });
+  }
+  document.fonts.load('400 100px "Special Gothic Expanded One"', word.textContent).catch(() => {}).then(() => document.fonts.ready).then(() => { fit(); new ResizeObserver(fit).observe(stage); });
+
   const still = matchMedia('(prefers-reduced-motion: reduce)'), N = photos.length, STEP = 360 / N, up = photos.map(() => 0);
-  let turn = still.matches ? 0 : -150, speed = 0, goal = 0, open = -1, front = 0, drag = null, moved = false, raf = 0, last = 0;
+  let turn = still.matches ? 0 : -60, speed = 0, goal = 0, open = -1, front = 0, drag = null, moved = false, raf = 0, last = 0;
   $('[data-primary]').addEventListener('click', (e) => { e.currentTarget.textContent = 'Roll is a sample'; });
 
   function draw() {

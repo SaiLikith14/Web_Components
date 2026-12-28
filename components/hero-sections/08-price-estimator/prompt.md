@@ -4,7 +4,7 @@ Build a hero for Fresh Lane, a fictional home cleaning service, where the headli
 
 ## Composition
 
-A photograph fills the screen behind three rows. A slim top row, then the headline on two lines at the left with one sentence under it, then a white bar that touches both sides and the bottom of the screen. The bar has four equal parts split by thin lines: bedrooms, bathrooms, how often, and the main button with the length of the visit above it. On phones the button follows the sentence, and the controls stack in the white bar below.
+A photograph fills the screen behind three rows. A slim top row, then the headline on two lines at the left, ending in the price on a white block, with one sentence under it, then a white bar that touches both sides and the bottom of the screen. The bar has four equal parts split by thin lines: bedrooms, bathrooms, how often, and the main button with the length of the visit above it. On phones the button follows the sentence, and the controls stack in the white bar below.
 
 ## Art direction
 
@@ -27,13 +27,13 @@ Match these values. They were measured from the finished component.
 
 **Type and sizes**
 
-- Largest words ("Your home,") at 1440px wide: Bricolage Grotesque, 108.2px, weight 600, line height 1.02, letter spacing -0.05em. At 390px wide: 54.6px.
+- Largest words ("Your home, clean for") at 1440px wide: Bricolage Grotesque, 108.2px, weight 600, line height 1.02, letter spacing -0.05em. At 390px wide: 54.6px.
 - Body text: Bricolage Grotesque, 21px, weight 500, line height 1.45, letter spacing 0, in `#221c15`.
 - Main button "Book this clean": 56px tall, corners 12px, side padding 20px, 19px at weight 600, `#fefdfb` on `#145538`. Full width on phones.
 
 ## Interaction
 
-The price is worked out from hours: a base, plus time for each room, multiplied by an hourly rate, less a stated amount off for regular visits. When a control moves, the number counts to its new value in a third of a second. The names of the values follow the numbers, such as "1 bedroom" and "2 bedrooms". The button sums up the choice and answers in the page.
+The price is worked out from hours: a base, plus time for each room, multiplied by an hourly rate, less a stated amount off for regular visits. The words "in total" stand beside the price, and "a visit" when the visits are regular. When a control moves, the number counts to its new value in a third of a second. The names of the values follow the numbers, such as "1 bedroom" and "2 bedrooms". The button sums up the choice and answers in the page.
 
 ## Accessibility and fallbacks
 
@@ -41,7 +41,7 @@ Rooms are native ranges with visible labels and spoken values such as "2 bedroom
 
 ## Content
 
-Headline: "Your home, clean for $112." Sentence: "Set the size of your home. The price above is the price you pay." Button: "Book this clean". Rate, hours and amounts off are samples, and the page says so.
+Headline: "Your home, clean for $112." Sentence: "Set the size of your home. The price above is the price you pay." Button: "Book this clean". Rate, hours and amounts off are samples, and the page says so. To use your own words, type over the heading: the price is its own element right after it, so it always follows your words on the same line or the next. The two ranges can count anything (rooms, windows, trees, hours); their names stand on them as `data-one` and `data-many`. Swap the photo for any wide photo that is calm on the left.
 
 ## Dependencies
 

@@ -7,12 +7,12 @@
   crit: 'P5 H5 E5 S5 R5 V5 · weakest: P, a turntable is a known picture, so its light and its sound have to be exact',
   doc: {
     what: 'Build a hero for Slow Motion Records, a fictional record shop. A giant record fills the right side and hangs off the screen. It behaves like the real thing: it turns, catches the light in its grooves, and can be stopped and scratched by hand. The music is made by the page itself.',
-    comp: 'The record is larger than the screen is tall and is cut off at the right and at the bottom. The headline stands on the left in three short lines and just touches it. The sentence, the button and the player controls are under the headline. On phones the record rises from the bottom edge, half hidden.',
+    comp: 'The record is larger than the screen is tall and is cut off at the right and at the bottom. The headline stands on the left in three to five short lines and stops just before the vinyl, at any length. The sentence, the button and the player controls are under the headline. On phones the record rises from the bottom edge, half hidden, below all the text.',
     art: 'Warm apricot page, a black record with a tomato red label, and dark brown type. The only light effects are the long soft highlights that real grooves make. Sansita Black for the headline, Kanit for the rest.',
     inter: 'The record turns at 33 or 45. A press stops it under the hand; dragging turns it either way; letting go lets the motor pull it back to speed. With the sound on, a short original loop plays through the record, so slowing, stopping and scratching can all be heard. "Stop" lifts the power and the record runs out slowly.',
-    acc: 'Sound is off until it is turned on. The record can be stopped with a button, and it stops off screen. All controls are buttons with a clear state. With reduced motion the record stands still until it is started. Without WebGL a plain black disc is shown.',
-    content: 'Headline: "Play side B first." Sentence: "Second hand records, cleaned, tested and played at least once by us." Button: "Dig the crates". Controls: Stop, 33, 45, Sound. Label text: "Slow Motion, side B". Say that it is a sample shop.',
-    accept: ['The highlights stay in place while the grooves and label turn.', 'Dragging backwards plays the music backwards.', 'After letting go the record returns to speed in under a second.', 'No sound before the visitor asks for it.', 'The headline, sentence and button are visible at 1280 by 800.'] } }
+    acc: 'Sound is off until it is turned on. The record can be stopped with a button, and it stops off screen. All controls are buttons with a clear state. With reduced motion the record stands still until it is started. Without WebGL a plain black disc with the same label is shown.',
+    content: 'To use your own words, type plain text over the heading in the HTML: the script splits it into even lines and shrinks it only when it has to, and hand-made lines can be kept by wrapping each one in a span. The words on the record label are read from the .sb-label paragraph in the HTML: first the big name, then small print of one or two sentences. Sample headline: "Play side B first." Sentence: "Second hand records, cleaned, tested and played at least once by us." Button: "Dig the crates". Controls: Stop, 33, 45, Sound. Label text: "Side B", "Slow Motion. Play me first, at 33 or 45." Say that it is a sample shop.',
+    accept: ['A headline of seven words stays on the plain page, off the record and above the button.', 'The highlights stay in place while the grooves and label turn.', 'Dragging backwards plays the music backwards.', 'After letting go the record returns to speed in under a second.', 'No sound before the visitor asks for it.', 'The headline, sentence and button are visible at 1280 by 800.'] } }
 === css
 :root {
   --sb-page: oklch(83% 0.105 62);
@@ -28,17 +28,19 @@
 .sb { position: relative; container-type: inline-size; display: flex; flex-direction: column; height: 100svh; min-height: 680px; padding: 20px max(32px, calc((100vi - 1760px) / 2)) 24px; background: var(--sb-page); color: var(--sb-ink); font-size: 1.0625rem; overflow: clip; }
 .sb-disc { --d: max(118svh, 62cqi); position: absolute; right: max(-16cqi, -34svh); top: 50%; width: var(--d); height: var(--d); translate: 0 -46%; border-radius: 50%; background: radial-gradient(circle, var(--sb-page) 1%, var(--sb-label) 1.1% 17%, var(--sb-vinyl) 17.2%); touch-action: pan-y; cursor: grab; }
 .sb-disc:active { cursor: grabbing; }
-.sb-disc canvas { display: block; width: 100%; height: 100%; border-radius: 50%; }
+.sb-disc canvas { position: relative; display: block; width: 100%; height: 100%; border-radius: 50%; }
+.sb-label { position: absolute; left: 50%; top: 50%; display: grid; justify-items: center; align-content: center; gap: calc(var(--d) * 0.075); width: calc(var(--d) * 0.3); aspect-ratio: 1; translate: -50% -50%; color: var(--sb-cream); font: 900 calc(var(--d) * 0.05)/1.1 var(--sb-fat); text-align: center; }
+.sb-label small { font: 400 calc(var(--d) * 0.015)/1.3 var(--sb-font); }
 .sb > :not(.sb-disc) { position: relative; pointer-events: none; }
 .sb :is(a, button) { pointer-events: auto; }
 .sb-brand { font: 800 1.5rem/1.4 var(--sb-fat); }
 .sb-word { margin-block: auto 20px; font: 900 min(13.2cqi, 22svh)/0.84 var(--sb-fat); letter-spacing: -0.035em; }
-.sb-word span { display: block; }
 .sb-say { max-width: 18em; margin-bottom: 20px; font-size: 1.25rem; line-height: 1.35; }
 .sb button { min-height: 48px; padding: 0 20px; border: 2px solid var(--sb-ink); border-radius: 24px; background: transparent; color: var(--sb-ink); font: 600 1.0625rem/1 var(--sb-font); cursor: pointer; }
-.sb button:hover, .sb button[aria-pressed="true"] { background: var(--sb-ink); color: var(--sb-cream); }
+.sb-player button { font-weight: 400; }
+.sb button:hover, .sb button[aria-pressed="true"] { background: var(--sb-cream); }
 .sb button:active { translate: 0 1px; }
-.sb .sb-go { min-height: 60px; padding: 0 32px; border-radius: 30px; border-color: var(--sb-label); background: var(--sb-ink); border-color: var(--sb-ink); color: var(--sb-cream); font-size: 1.1875rem; }
+.sb .sb-go { min-height: 60px; padding: 0 32px; border-radius: 30px; background: var(--sb-ink); border-color: var(--sb-ink); color: var(--sb-cream); font-size: 1.1875rem; }
 .sb .sb-go:hover { background: transparent; color: var(--sb-ink); }
 .sb-player { display: flex; gap: 8px; margin-top: auto; }
 .sb:not([data-js]) .sb-player { display: none; }
@@ -46,7 +48,8 @@
 
 @media (max-width: 767px), (max-width: 1023px) and (orientation: portrait) {
   .sb { height: auto; min-height: max(100svh, 780px); padding: 12px 20px 20px; }
-  .sb-disc { --d: max(128cqi, 70svh); right: auto; left: 50%; top: auto; bottom: 0; translate: -50% calc(100% - 36svh); }
+  .sb { padding-bottom: calc(34svh + 16px); }
+  .sb-disc { --d: max(128cqi, 70svh); right: auto; left: 50%; top: auto; bottom: 0; translate: -50% calc(100% - 34svh); }
   .sb-word { margin-block: 20px 16px; font-size: min(24cqi, 13svh); }
   .sb-say { font-size: 1.125rem; margin-bottom: 16px; }
   .sb .sb-go { width: 100%; }
@@ -56,9 +59,9 @@
 }
 === html
 <section class="sb" aria-labelledby="sb-word">
-  <div class="sb-disc"><canvas aria-hidden="true"></canvas></div>
+  <div class="sb-disc"><p class="sb-label">Side B<small>Slow Motion. Play me first, at 33 or 45.</small></p><canvas aria-hidden="true"></canvas></div>
   <p class="sb-brand">Slow Motion Records</p>
-  <h1 class="sb-word" id="sb-word" aria-label="Play side B first."><span>Play</span><span>side B</span><span>first.</span></h1>
+  <h1 class="sb-word" id="sb-word"><span>Play</span> <span>side B</span> <span>first.</span></h1>
   <div><p class="sb-say">Second hand records, cleaned, tested and played at least once by us.</p>
   <button class="sb-go" type="button" data-primary>Dig the crates</button></div>
   <div class="sb-player" role="group" aria-label="Record player">
@@ -73,6 +76,15 @@
 const disc = $('.sb-disc'), canvas = $('canvas'), power = $('[data-power]'), sound = $('[data-sound]'), speeds = $$('[data-rpm]'), note = $('.sb-note');
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 $('[data-primary]').addEventListener('click', () => { note.textContent = 'This is a demo, so the crates are empty.'; });
+
+{{kit:headline}}
+
+const narrow = matchMedia('(max-width: 767px), (max-width: 1023px) and (orientation: portrait)');
+// The headline fills the free page beside the record and never runs onto the vinyl
+const fit = () => { const word = $('.sb-word'); fitHeadline(word, { lines: 5, room: () => {
+  const page = root.clientWidth - parseFloat(getComputedStyle(root).paddingLeft) * 2; if (narrow.matches) return { width: page, height: innerHeight * 0.34 };
+  const others = [...root.children].filter((c) => c !== disc && c !== word).reduce((h, c) => h + c.offsetHeight, 0); return { width: disc.offsetLeft - word.offsetLeft - 16, height: root.clientHeight - others - 100 };
+} }); };
 
 const DISC = `#version 300 es
 precision highp float;
@@ -150,7 +162,7 @@ new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) wake(); }
 
 function start() {
   const gl = canvas.getContext('webgl2', { alpha: true, antialias: false, premultipliedAlpha: true });
-  if (!gl) return;
+  if (!gl) return; // the disc and its label are then plain CSS
   const prog = gl.createProgram();
   for (const [type, src] of [[gl.VERTEX_SHADER, '#version 300 es\nout vec2 uv;\nvoid main() { uv = vec2(gl_VertexID % 2, gl_VertexID / 2) * 2.0; gl_Position = vec4(uv * 2.0 - 1.0, 0.0, 1.0); }'], [gl.FRAGMENT_SHADER, DISC]]) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); gl.attachShader(prog, s); }
   gl.linkProgram(prog); if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
@@ -159,7 +171,10 @@ function start() {
   for (const [k, t] of [['uVinyl', '--sb-vinyl'], ['uPage', '--sb-page']]) { dot.fillStyle = cs.getPropertyValue(t); dot.fillRect(0, 0, 1, 1); gl.uniform3fv(u(k), [...dot.getImageData(0, 0, 1, 1).data].slice(0, 3).map((v) => v / 255)); }
   const S = 1024, pen = new OffscreenCanvas(S, S).getContext('2d'), ink = cs.getPropertyValue('--sb-cream'), fat = cs.getPropertyValue('--sb-fat'), font = cs.getPropertyValue('--sb-font');
   pen.fillStyle = cs.getPropertyValue('--sb-label'); pen.fillRect(0, 0, S, S); pen.fillStyle = pen.strokeStyle = ink; pen.lineWidth = 5; pen.beginPath(); pen.arc(S / 2, S / 2, S * 0.462, 0, 7); pen.stroke();
-  pen.textAlign = 'center'; pen.font = `900 190px ${fat}`; pen.fillText('Side B', S / 2, S * 0.36); pen.font = `800 62px ${fat}`; pen.fillText('Slow Motion', S / 2, S * 0.7); pen.font = `400 38px ${font}`; pen.fillText('Play me first. 33 or 45, up to you.', S / 2, S * 0.775);
+  pen.textAlign = 'center';
+  // The words on the label come from the page: the big name above the hole, the small print below it. Both shrink until they fit.
+  const small = $('.sb-label small').textContent.trim(), name = $('.sb-label').firstChild.textContent.trim(), print = (text, px, weight, face, y, wide) => { pen.font = `${weight} ${px}px ${face}`; const fits = Math.min(px, (px * wide) / pen.measureText(text).width); pen.font = `${weight} ${fits}px ${face}`; pen.fillText(text, S / 2, y); };
+  print(name, 190, 900, fat, S * 0.36, S * 0.72); const cut = small.indexOf('. ') + 1; print(cut ? small.slice(0, cut - 1) : small, 62, 800, fat, S * 0.7, S * 0.7); if (cut) print(small.slice(cut).trim(), 38, 400, font, S * 0.775, S * 0.62);
   gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, pen.canvas); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
   paint = () => { gl.uniform1f(u('uTurn'), -angle); gl.drawArrays(gl.TRIANGLES, 0, 3); };
   const size = () => { const w = Math.round(disc.clientWidth * Math.min(devicePixelRatio || 1, 2)); canvas.width = canvas.height = Math.min(2400, w); gl.viewport(0, 0, canvas.width, canvas.height); gl.uniform1f(u('uDot'), 2 / canvas.width); paint(); };
@@ -167,4 +182,4 @@ function start() {
   canvas.addEventListener('webglcontextlost', () => { canvas.style.display = 'none'; });
 }
 label();
-document.fonts.load('900 100px Sansita', 'Side B').catch(() => {}).then(() => document.fonts.ready).then(() => { try { start(); } catch (e) { console.warn(e.message); } if (on) wake(); });
+document.fonts.load('900 100px Sansita', root.textContent).catch(() => {}).then(() => document.fonts.ready).then(() => { fit(); let seenW = 0; new ResizeObserver(() => { const now = innerWidth * 1e4 + innerHeight; if (now !== seenW) { seenW = now; fit(); } }).observe(root); try { start(); } catch (e) { console.warn(e.message); } if (on) wake(); });

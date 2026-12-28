@@ -1,54 +1,57 @@
 === meta
 { dir: 'cta-sections/19-seat-map', p: 'sm', title: 'Seat Map', brand: 'The Orpheum Small', style: 'Pick your seats', diff: 'advanced', genre: 'atmospheric',
-  summary: 'A small cinema you book from its real floor plan, with the best two seats already lit.',
-  interaction: 'Click seats or move with the arrow keys. The headline, price and button follow.',
+  summary: 'Book seats straight from the floor plan. Taken seats are crossed out and the best two are already chosen.',
+  interaction: 'Click seats or move with the arrow keys. The seat list, the price and the button follow.',
   fonts: ['Fjalla One', 'Golos Text:wght@400;500;600'],
-  sig: 'the room itself: 78 seats you can light up',
+  sig: 'the room itself: every seat is a button you can light up',
   crit: 'P5 H5 E5 S4 R5 V5 · weakest: S, seat maps are familiar; making one the whole call to action is not',
   live: 'Tonight at 8.40, one screen, 78 seats · with no seat chosen the button picks the best two, so tonight is always one press away',
   doc: {
-    what: 'Build a call to action for The Orpheum Small, a fictional one-screen cinema. "Book now" is replaced by the room: a floor plan with every seat, two good ones already chosen. The visitor can keep them or pick others, and one button holds them.',
-    comp: 'The room takes the right two thirds: a wide, slightly curved screen at the top and seven rows of seats under it, with an aisle on each side of the middle block and row letters at the left. The words take the left third: the headline at the top, then the film and the time, and at the bottom the chosen seats, the total and the button. On phones the words come first, the room next, and the button last.',
-    art: 'Dark warm brown like a cinema with the lights down, seats in a lighter brown, taken seats as hollow outlines, chosen seats in amber. The screen is a pale curved bar. Fjalla One for the headline and Golos Text for the rest. Seats are simple rounded shapes with a flat front edge. No red velvet picture, no popcorn, no film reel.',
-    inter: 'Pressing a seat takes or frees it, up to six. The headline counts along: "Two seats, side by side." It says so only when it is true. The total is $9 for each seat. "Pick the best two for me" finds the free pair that is closest to the middle of the fifth row. The button repeats everything: "Hold 2 seats, $18". With no seats chosen it finds two instead.',
-    acc: 'The seats are one group with a single tab stop. Arrow keys move from seat to seat and skip the aisles, Home and End go to the ends of a row, and Space or Enter chooses. Each seat has a full name, such as "Row E, seat 6, free", and a pressed state. Taken seats can be reached and say that they are taken. Colour is never the only sign: taken seats are hollow and chosen ones carry a tick. On phones the row letters go and every seat gets a tap area of at least 24 by 32 pixels.',
-    content: 'Headline for the start: "Two seats, side by side." Film: "The Long Way Back", tonight at 8.40. Seats cost $9. Taken seats are a fixed sample and never change to make the room look full. Do not write "only a few left".',
-    accept: ['The total equals $9 times the number of seats.', 'Nobody can choose a taken seat or a seventh seat.', 'Arrow keys reach all 78 seats.', '"Side by side" appears only for neighbours with no aisle between them.', 'The whole room is visible at 1280 by 800 and at 320px wide.'] } }
+    what: 'Build a call to action for The Orpheum Small, a fictional one-screen cinema. "Book now" is replaced by the room: a floor plan with every seat, two good ones already chosen. The visitor can keep them or pick others, and one button holds them. The plan is a few lines of text, so it can be any theatre, comedy club, classroom, boat or coach.',
+    comp: 'The room takes the right two thirds: a wide, slightly curved screen at the top with the word "Screen" under it, seven rows of seats with an aisle on each side of the middle block, row letters at the left, and a key with one sample of each kind of seat. The words take the left third: the headline at the top, then the film and the time, and at the bottom the chosen seats and the button. On phones the words come first, the room next, and the button last.',
+    art: 'Dark warm brown like a cinema with the lights down, seats in a lighter brown, taken seats as outlines with a cross through them, chosen seats in amber with a tick. The screen is a pale curved bar. Fjalla One for the headline and Golos Text for the rest. Seats are simple rounded shapes with a flat front edge. No red velvet picture, no popcorn, no film reel.',
+    inter: 'Pressing a seat takes or frees it, up to the most for one booking. A line above the button counts along: "Two seats, side by side: E6 and E7." It says so only when it is true. The button repeats the number and the price: "Hold 2 seats, $18". "Pick the best two for me" finds the free pair that is closest to the middle, a little behind the centre row. With no seats chosen the main button finds two instead.',
+    acc: 'The seats are one group with a single tab stop. Arrow keys move from seat to seat and skip the aisles, Home and End go to the ends of a row, and Space or Enter chooses. Each seat has a full name, such as "Row E, seat 6, free", and a pressed state. Taken seats can be reached and say that they are taken. Colour is never the only sign: taken seats are crossed out and chosen ones carry a tick. On phones the row letters go and every seat gets a tap area of at least 24 by 32 pixels.',
+    content: 'Headline: "Pick your seats for tonight." Film: "The Long Way Back", tonight at 8.40. To make it your own room, edit the attributes in the HTML: `data-plan` is one line of text for each row, with `o` for a free seat, `x` for a taken one, `-` for no seat and a space for an aisle; `data-price` is the price of a seat and `data-most` the most in one booking. Change the word "Screen" to "Stage" or "Driver". Type over the headline and the film line. The sample plan never changes to make the room look full. Do not write "only a few left".',
+    accept: ['The total equals the price times the number of seats.', 'Nobody can choose a taken seat or more than the most allowed.', 'Arrow keys reach every seat.', '"Side by side" appears only for neighbours with no aisle between them.', 'Changing `data-plan` redraws the room with no other change.', 'The whole room is visible at 1280 by 800 and at 320px wide.'] } }
 === css
 :root {
   --sm-bg: oklch(23% 0.035 45);
   --sm-ink: oklch(94% 0.025 75);
   --sm-soft: oklch(80% 0.035 65);
-  --sm-seat: oklch(47% 0.06 45);
-  --sm-over: oklch(58% 0.075 48);
-  --sm-line: oklch(44% 0.045 45);
+  --sm-seat: oklch(49% 0.065 45);
+  --sm-over: oklch(60% 0.08 48);
+  --sm-line: oklch(50% 0.045 45);
   --sm-amber: oklch(81% 0.155 72);
   --sm-lift: oklch(88% 0.125 78);
   --sm-focus: var(--sm-ink);
   --sm-font: "Golos Text", "Segoe UI", sans-serif;
   --sm-face: "Fjalla One", Impact, sans-serif;
+  --sm-first: 24px;
+  --sm-aisle: 0.55fr;
 }
 
-.sm { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.85fr); gap: 24px clamp(32px, 4vw, 80px); padding: 40px max(40px, calc((100% - 1560px) / 2)) 32px; }
+.sm { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.85fr); grid-template-rows: auto 1fr; gap: 24px clamp(32px, 4vw, 80px); padding: 40px max(40px, calc((100% - 1560px) / 2)) 28px; }
 .sm-top { grid-column: 1; }
-.sm-title { font: 400 clamp(2.75rem, 1rem + 4vw, 5.5rem)/1 var(--sm-face); letter-spacing: -0.02em; overflow-wrap: break-word; }
+.sm-title { font: 400 clamp(2.75rem, 1rem + 4vw, 5.5rem)/1.02 var(--sm-face); letter-spacing: -0.02em; overflow-wrap: break-word; }
 .sm-line { max-width: 26ch; margin-top: 20px; font-size: 1.25rem; line-height: 1.4; }
 
-.sm-room { grid-area: 1 / 2 / 3 / 3; display: flex; flex-direction: column; gap: clamp(20px, 3vw, 44px); justify-content: center; min-width: 0; }
-.sm-screen { height: 56px; margin-inline: 2%; border-top: 20px solid var(--sm-ink); border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
+.sm-room { grid-area: 1 / 2 / 3 / 3; display: flex; flex-direction: column; gap: clamp(16px, 2vw, 28px); justify-content: center; min-width: 0; }
+.sm-screen { height: 68px; margin-inline: 2%; padding-top: 12px; border-top: 20px solid var(--sm-ink); border-radius: 50% 50% 0 0 / 100% 100% 0 0; font-weight: 500; line-height: 1.3; text-align: center; }
 .sm-seats { display: grid; gap: clamp(4px, 0.7vw, 12px); }
-.sm-row { display: grid; grid-template-columns: 24px repeat(3, minmax(0, 1fr)) 0.55fr repeat(6, minmax(0, 1fr)) 0.55fr repeat(3, minmax(0, 1fr)); align-items: center; gap: clamp(4px, 0.6vw, 8px); }
+.sm-row { display: grid; grid-template-columns: var(--cols); align-items: center; gap: clamp(4px, 0.6vw, 8px); }
 .sm-row > b { font-weight: 500; color: var(--sm-soft); }
-.sm-seat { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 1.12; padding: 0; border: 0; border-radius: 34% 34% 14% 14%; background: var(--sm-seat); cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.sm-seat:hover { background: var(--sm-over); }
+.sm-seat, .sm-key i { --cross: linear-gradient(to top right, transparent calc(50% - 1.5px), var(--sm-line) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1.5px)), linear-gradient(to bottom right, transparent calc(50% - 1.5px), var(--sm-line) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1.5px)); position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 1.12; padding: 0; border: 0; border-radius: 34% 34% 14% 14%; background: var(--sm-seat); }
+.sm-seat { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.sm-seat:hover { background-color: var(--sm-over); }
 .sm-seat:active { transform: translateY(1px); }
-.sm-seat[aria-disabled] { background: none; box-shadow: inset 0 0 0 2px var(--sm-line); cursor: not-allowed; }
-.sm-seat[aria-pressed="true"] { background: var(--sm-amber); color: var(--sm-bg); }
-.sm-seat[aria-pressed="true"]::after { content: ""; width: 46%; aspect-ratio: 1; background: currentColor; clip-path: polygon(8% 48%, 0 58%, 36% 92%, 100% 18%, 90% 9%, 35% 72%); }
+.sm-seat[aria-disabled], .sm-key i[data-x] { background: var(--cross); box-shadow: inset 0 0 0 2px var(--sm-line); cursor: not-allowed; }
+.sm-seat[aria-pressed="true"], .sm-key i[data-mine] { background-color: var(--sm-amber); color: var(--sm-bg); }
+.sm-seat[aria-pressed="true"]::after, .sm-key i[data-mine]::after { content: ""; width: 46%; aspect-ratio: 1; background: currentColor; clip-path: polygon(8% 48%, 0 58%, 36% 92%, 100% 18%, 90% 9%, 35% 72%); }
 .sm-seat:focus-visible { z-index: 1; outline-offset: 2px; }
-.sm-seat:nth-of-type(4) { grid-column: 6; }
-.sm-seat:nth-of-type(10) { grid-column: 13; }
-.sm-key { display: flex; flex-wrap: wrap; gap: 4px 28px; padding-left: 32px; color: var(--sm-soft); }
+.sm-key { display: flex; flex-wrap: wrap; gap: 4px 28px; padding-left: 32px; list-style: none; }
+.sm-key li { display: flex; align-items: center; gap: 8px; }
+.sm-key i { width: 28px; cursor: default; }
 
 .sm-low { grid-column: 1; align-self: end; }
 .sm-list { font-size: 1.25rem; font-weight: 500; line-height: 1.35; }
@@ -60,15 +63,13 @@
 .sm-say { min-height: 48px; margin-top: 4px; color: var(--sm-soft); line-height: 1.4; }
 
 @media (max-width: 899px) {
-  .sm { grid-template-columns: minmax(0, 1fr); padding: 28px 16px 24px; }
-  .sm-room { grid-area: auto; }
-  .sm-screen { height: 32px; border-top-width: 12px; }
+  .sm { --sm-first: 0px; --sm-aisle: 6px; grid-template-columns: minmax(0, 1fr); grid-template-rows: none; padding: 28px 16px 24px; }
+  .sm-room { grid-area: auto; margin-inline: -8px; }
+  .sm-screen { height: 48px; padding-top: 8px; border-top-width: 12px; }
   /* The gaps move inside the seats, so the whole square around each seat can be tapped. */
-  .sm-room { margin-inline: -8px; }
-  .sm-seats { gap: 0; }
-  .sm-row { grid-template-columns: 0 repeat(3, minmax(0, 1fr)) 6px repeat(6, minmax(0, 1fr)) 6px repeat(3, minmax(0, 1fr)); gap: 0; }
+  .sm-seats, .sm-row { gap: 0; }
   .sm-row > b { visibility: hidden; }
-  .sm-seat { aspect-ratio: 0.74; border: 2px solid transparent; background-clip: padding-box; }
+  .sm-seat { aspect-ratio: 0.74; border: 2px solid transparent; background-clip: padding-box !important; background-origin: padding-box !important; }
   .sm-key { padding: 0 8px; }
   .sm-line { max-width: none; margin-top: 12px; font-size: 1.125rem; }
 }
@@ -78,95 +79,111 @@
 === html
 <section class="sm" aria-labelledby="sm-title">
   <div class="sm-top">
-    <h2 class="sm-title" id="sm-title" data-title>Two seats, side by side.</h2>
+    <h2 class="sm-title" id="sm-title">Pick your seats for tonight.</h2>
     <p class="sm-line">The Long Way Back. Tonight at 8.40, one screen, 78 seats.</p>
   </div>
   <div class="sm-room">
-    <div class="sm-screen" role="img" aria-label="The screen is at this end of the room"></div>
-    <div class="sm-seats" role="group" aria-label="Seats. Use the arrow keys to move." data-seats></div>
-    <p class="sm-key">Solid seats are free. Hollow seats are taken.</p>
+    <p class="sm-screen">Screen</p>
+    <!-- Your room, one line for each row: o free, x taken, - no seat, a space for an aisle. -->
+    <div class="sm-seats" role="group" aria-label="Seats. Use the arrow keys to move." data-price="9" data-most="6" data-plan="
+      --- oxxooo ---
+      oxx oooxoo ooo
+      ooo xxoooo xxo
+      ooo oxxxoo ooo
+      xoo xxooox ooo
+      ooo ooxxxo oxo
+      oox xoooox ooo">Ask at the door for a seat in the middle.</div>
+    <ul class="sm-key"><li><i></i>Free</li><li><i data-x></i>Taken</li><li><i data-mine></i>Yours</li></ul>
   </div>
   <div class="sm-low">
     <p class="sm-list" data-list></p>
-    <button class="sm-go" type="button" data-primary>Hold 2 seats, $18</button>
+    <button class="sm-go" type="button" data-primary>Hold two seats</button>
     <button class="sm-best" type="button" data-best>Pick the best two for me</button>
     <p class="sm-say" role="status" data-say>Sample film and prices. $9 a seat.</p>
   </div>
 </section>
 === js
-const PRICE = 9, MOST = 6;
-const LETTERS = 'ABCDEFG', ACROSS = 12;
-// Sample seats that are already taken. Row A has only its middle block.
-const TAKEN = 'A5 A6 B2 B3 B7 C4 C5 C10 C11 D5 D6 D7 E1 E4 E5 E9 F6 F7 F8 F11 G3 G4 G9'.split(' ');
-const MISSING = 'A1 A2 A3 A10 A11 A12'.split(' ');
-const WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'];
-const seats = $('[data-seats]'), title = $('[data-title]'), say = $('[data-say]'), go = $('[data-primary]');
+const seats = $('.sm-seats'), say = $('[data-say]'), go = $('[data-primary]'), hello = say.textContent;
+const PRICE = Number(seats.dataset.price), MOST = Number(seats.dataset.most);
+const WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
+const money = (n) => `$${n.toLocaleString('en-US')}`;
+const plan = seats.dataset.plan.split('\n').map((l) => l.trim()).filter(Boolean);
 let mine = [];
 
-const row = (id) => LETTERS.indexOf(id[0]), col = (id) => Number(id.slice(1));
-const block = (c) => (c < 4 ? 0 : c < 10 ? 1 : 2);
-const beside = (a, b) => a[0] === b[0] && Math.abs(col(a) - col(b)) === 1 && block(col(a)) === block(col(b));
-seats.innerHTML = [...LETTERS].map((l) => `<div class="sm-row"><b aria-hidden="true">${l}</b>${Array.from({ length: ACROSS }, (_, i) => {
-  const id = l + (i + 1);
-  if (MISSING.includes(id)) return `<button hidden></button>`;
-  return `<button class="sm-seat" type="button" tabindex="-1" data-id="${id}"${TAKEN.includes(id) ? ' aria-disabled="true"' : ' aria-pressed="false"'}></button>`;
-}).join('')}</div>`).join('');
-const all = $$('.sm-seat'), find = (id) => all.find((s) => s.dataset.id === id);
+// Draw the room. A seat remembers its row, its number and which block between two aisles it is in.
+seats.style.setProperty('--cols', `var(--sm-first) ${[...plan.reduce((a, b) => (b.length > a.length ? b : a))].map((c) => (c === ' ' ? 'var(--sm-aisle)' : 'minmax(0, 1fr)')).join(' ')}`);
+seats.replaceChildren(...plan.map((line, r) => {
+  const row = document.createElement('div'), letter = String.fromCharCode(65 + r);
+  let n = 0, block = 0;
+  row.className = 'sm-row';
+  row.innerHTML = `<b aria-hidden="true">${letter}</b>` + [...line].map((c, i) => {
+    if (c === ' ') { block++; return ''; }
+    n++;
+    return c === '-' ? '' : `<button class="sm-seat" type="button" tabindex="-1" style="grid-column:${i + 2}" data-id="${letter}${n}" data-row="${r}" data-n="${n}" data-block="${block}"${c === 'x' ? ' aria-disabled="true"' : ' aria-pressed="false"'}></button>`;
+  }).join('');
+  return row;
+}));
+const all = $$('.sm-seat'), taken = (s) => s.hasAttribute('aria-disabled'), order = (s) => s.dataset.row * 1000 + Number(s.dataset.n);
+const beside = (a, b) => a.dataset.row === b.dataset.row && a.dataset.block === b.dataset.block && b.dataset.n - a.dataset.n === 1;
+const list = (a) => (a.length > 1 ? `${a.slice(0, -1).join(', ')} and ${a.at(-1)}` : a[0]);
 
 function best() {
+  const middle = (Math.max(...all.map((s) => Number(s.dataset.n))) + 1) / 2, row = (plan.length - 1) * 0.67;
   let top = null;
-  for (const l of LETTERS) for (let c = 1; c < ACROSS; c++) {
-    const pair = [l + c, l + (c + 1)];
-    if (!beside(...pair) || pair.some((id) => TAKEN.includes(id) || MISSING.includes(id))) continue;
-    const far = Math.abs(row(l + c) - 4) * 1.2 + Math.abs(c + 0.5 - 6.5);
-    if (!top || far < top.far) top = { far, pair };
-  }
-  return top.pair;
+  all.forEach((s, i) => {
+    const next = all[i + 1];
+    if (!next || !beside(s, next) || taken(s) || taken(next)) return;
+    const far = Math.abs(s.dataset.row - row) * 1.2 + Math.abs(Number(s.dataset.n) + 0.5 - middle);
+    if (!top || far < top.far) top = { far, pair: [s, next] };
+  });
+  return top ? top.pair : all.filter((s) => !taken(s)).slice(0, 1);
 }
 function write() {
-  mine.sort((a, b) => row(a) - row(b) || col(a) - col(b));
-  const n = mine.length, together = n > 1 && mine.every((id, i) => !i || beside(mine[i - 1], id));
-  title.textContent = n === 0 ? 'Where do you want to sit?' : n === 1 ? 'One seat, all yours.' : `${WORDS[n]} seats, ${together ? 'side by side' : 'apart'}.`;
-  $('[data-list]').textContent = n ? `${mine.join(', ')}. $${n * PRICE} in all.` : 'No seats chosen yet.';
-  go.textContent = n ? `Hold ${n} ${n > 1 ? 'seats' : 'seat'}, $${n * PRICE}` : 'Find me two good seats';
+  mine.sort((a, b) => order(a) - order(b));
+  const n = mine.length, together = n > 1 && mine.every((s, i) => !i || beside(mine[i - 1], s));
+  $('[data-list]').textContent = n ? `${WORDS[n] || n} ${n > 1 ? 'seats' : 'seat'}${n > 1 ? (together ? ', side by side' : ', apart') : ''}: ${list(mine.map((s) => s.dataset.id))}.` : 'No seats chosen yet.';
+  go.textContent = n ? `Hold ${n} ${n > 1 ? 'seats' : 'seat'}, ${money(n * PRICE)}` : 'Find me two good seats';
   all.forEach((s) => {
-    const id = s.dataset.id, held = mine.includes(id);
-    if (!s.hasAttribute('aria-disabled')) s.setAttribute('aria-pressed', held);
-    s.setAttribute('aria-label', `Row ${id[0]}, seat ${id.slice(1)}, ${s.hasAttribute('aria-disabled') ? 'taken' : held ? 'yours' : 'free'}`);
+    const held = mine.includes(s);
+    if (!taken(s)) s.setAttribute('aria-pressed', held);
+    s.setAttribute('aria-label', `Row ${s.dataset.id[0]}, seat ${s.dataset.n}, ${taken(s) ? 'taken' : held ? 'yours' : 'free'}`);
   });
 }
 const stop = (seat) => all.forEach((s) => { s.tabIndex = s === seat ? 0 : -1; });
-function pick(pair, text) { mine = [...pair]; stop(find(pair[0])); write(); say.textContent = text; }
+function pick(set, text) { mine = [...set]; stop(set[0] || all[0]); write(); say.textContent = text; }
 
 seats.addEventListener('click', (e) => {
   const s = e.target.closest('.sm-seat');
   if (!s) return;
   const id = s.dataset.id;
   stop(s);
-  if (TAKEN.includes(id)) { say.textContent = `${id} is taken.`; return; }
-  if (mine.includes(id)) mine = mine.filter((x) => x !== id);
-  else if (mine.length === MOST) { say.textContent = 'Six is the most for one booking.'; return; }
-  else mine.push(id);
-  say.textContent = `${id} is ${mine.includes(id) ? 'yours' : 'free again'}. $${PRICE} a seat.`;
+  if (taken(s)) { say.textContent = `${id} is taken.`; return; }
+  if (mine.includes(s)) mine = mine.filter((x) => x !== s);
+  else if (mine.length === MOST) { say.textContent = `${WORDS[MOST] || MOST} is the most for one booking.`; return; }
+  else mine.push(s);
+  say.textContent = `${id} is ${mine.includes(s) ? 'yours' : 'free again'}. ${money(PRICE)} a seat.`;
   write();
 });
 seats.addEventListener('keydown', (e) => {
   const s = e.target.closest('.sm-seat');
   if (!s) return;
-  const id = s.dataset.id, line = all.filter((x) => x.dataset.id[0] === id[0]), i = line.indexOf(s);
+  const line = all.filter((x) => x.dataset.row === s.dataset.row), i = line.indexOf(s);
   let to;
   if (e.key === 'ArrowLeft') to = line[i - 1];
   else if (e.key === 'ArrowRight') to = line[i + 1];
   else if (e.key === 'Home') to = line[0];
   else if (e.key === 'End') to = line.at(-1);
-  else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') to = find(LETTERS[row(id) + (e.key === 'ArrowUp' ? -1 : 1)] + col(id));
-  else return;
+  else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+    const next = all.filter((x) => Number(x.dataset.row) === Number(s.dataset.row) + (e.key === 'ArrowUp' ? -1 : 1));
+    to = next.sort((a, b) => Math.abs(a.dataset.n - s.dataset.n) - Math.abs(b.dataset.n - s.dataset.n))[0];
+  } else return;
   e.preventDefault();
   if (to) { stop(to); to.focus(); }
 });
 $('[data-best]').addEventListener('click', () => pick(best(), 'The free pair nearest the middle.'));
 go.addEventListener('click', () => {
   if (!mine.length) return pick(best(), 'How about these two?');
-  say.textContent = `${mine.join(', ')} would be held for ten minutes. Demo: nothing was booked.`;
+  // Send the chosen seats to your own booking from here.
+  say.textContent = `${list(mine.map((s) => s.dataset.id))} would be held for ten minutes. Demo: nothing was booked.`;
 });
-pick(best(), 'Sample film and prices. $9 a seat.');
+pick(best(), hello);

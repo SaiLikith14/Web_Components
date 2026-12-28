@@ -4,36 +4,15 @@ Build a hero for Room Nine, a fictional series of evening science talks. The hea
 
 ## Composition
 
-The headline fills the screen in two lines, set wide. A bar magnet lies at the right of the second line, waiting. The sentence, the button and two small controls run along the bottom in one row. On phones the headline breaks into three lines and the magnet lies under it.
+The headline fills the screen in two or three lines, set wide. A bar magnet lies waiting beside the shortest line, or under the words when every line is long. Along the bottom run a small photo of what is on offer, the sentence, two quiet controls and the button. On phones the headline takes three to five lines, the magnet lies under it, and the photo stands beside the sentence.
 
 ## Art direction
 
-One flat, strong yellow, and black. The only other colours are the red and white of the magnet. Each filing is a tiny dark sliver with a pale edge and a small shadow. Encode Sans Expanded Black for the shape of the letters, Encode Sans for the rest.
-
-## Exact values
-
-Match these values. They were measured from the finished component.
-
-**Colours**
-
-- `#f8d219` paper (fills, text)
-- `#191610` iron (text, lines, fills)
-- `#a9a497` shine
-- `#ce0e1a` north (fills)
-- `#f7f5ef` south (fills, text)
-- `#1a1610 at 55%` shade (shadow)
-- `#191913 at 16%` rim (shadow)
-- `#191610` focus (focus ring)
-
-**Type and sizes**
-
-- Largest words ("Room Nine") at 1440px wide: Encode Sans, 20px, weight 700, line height 1.45, letter spacing -0.02em. At 390px wide: 20px.
-- Body text: Encode Sans, 20px, weight 500, line height 1.3, letter spacing -0.01em, in `#191610`.
-- Main button "Get a seat, $15": 56px tall, corners 0px, side padding 28px, 18px at weight 700, `#f8d219` on `#191610`. Full width on phones.
+One flat, strong yellow, and black. The only other colours are the red and white of the magnet. Each filing is a tiny dark sliver with a pale edge and a small shadow, packed tightly. A faint print of fine iron dust lies under the filings in the shape of the words, so they can be read even while the filings move. Encode Sans Expanded Black for the shape of the letters, Encode Sans for the rest.
 
 ## Interaction
 
-The magnet follows the pointer. Filings near it swing to line up with the field and crowd around both ends, showing the curved lines between them. When it moves away, they spring back into the letters. "Turn the magnet" rotates it a quarter turn. "Scatter" throws them all in the air and they fall back into place.
+The magnet follows the pointer. Filings near it swing to line up with the field and crowd around both ends, showing the curved lines between them. When it moves away, they spring back into the letters. "Turn the magnet" rotates it a quarter turn. "Scatter" throws them all in the air and they fall back into place. While the magnet lies still its pull is weak, so it does not disturb the words.
 
 ## Accessibility and fallbacks
 
@@ -41,19 +20,19 @@ The headline is a real h1 and the canvas is hidden from screen readers. The magn
 
 ## Content
 
-Headline: "Feel the pull." Sentence: "Eight evenings of physics you can hold, from magnets to black holes." Button: "Get a seat, $15". Say that the talks are samples.
+To use your own words, type plain text over the heading in the HTML: the script splits it into even lines and shrinks it only when it has to, and hand-made lines can be kept by wrapping each one in a span. The photo is an ordinary img of any shape: swap it for a picture of your product, place or event. Sample headline: "Feel the pull." Sentence: "Eight evenings of physics you can hold, from magnets to black holes." Button: "Get a seat, $15". Say that the talks are samples and credit the photographer.
 
 ## Dependencies
 
-Plain HTML, CSS and JavaScript in one file. Encode Sans Expanded and Encode Sans come from Google Fonts. No libraries or build step.
+Plain HTML, CSS and JavaScript in one file. Encode Sans Expanded and Encode Sans come from Google Fonts, and the photos are linked from `images.unsplash.com` at a sensible size, with every photographer credited on the page. No libraries or build step.
 
 ## Integrating into an existing codebase
 
-Use the project's own component structure, fonts, spacing and colour tokens where they exist. Keep the `fe` class prefix so styles cannot leak. Replace the sample text and data with real content, and connect the main button to the real flow. In React or Vue, keep the sample data in state and let the markup follow it, keep pointer tracking out of state, and remove listeners, timers and observers on unmount.
+Use the project's own component structure, fonts, spacing and colour tokens where they exist. Keep the `fe` class prefix so styles cannot leak. Replace the sample photos, names and links with real ones, through the project's image component if it has one, and check the crop of each new photo. In React or Vue, keep the sample data in state and let the markup follow it, keep pointer tracking out of state, and remove listeners, timers and observers on unmount.
 
 ## Acceptance checks
 
-- The headline can be read when the magnet is away.
+- A headline of any length can be read at once, and the resting magnet does not touch it.
 - Curved field lines can be seen between the two ends of the magnet.
 - Turning the magnet turns the pattern with it.
 - The magnet can be moved with the keyboard.

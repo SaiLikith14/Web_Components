@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Scratch Card call to action for Dough Club</title>
-<meta name="description" content="A pizza offer hidden under a foil you scratch off, honest that everyone gets the same one.">
+<meta name="description" content="A pizza offer already half scratched out of a red foil. Rub off the rest, or order straight away.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
@@ -12,14 +12,14 @@
 <style>
 /* Hallmark · call to action · custom · component scope · signature: a whole pizza under foil, scratched off by hand */
 /* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V4 · weakest: H, foil and headline ask for attention together; the words point at the foil */
-/* Hallmark · waive 26b · Everyone gets the same one, so scratch for fun · the offer is for everyone, so the button works before and after the foil is gone */
+/* Hallmark · waive 26b · Everyone gets the same one, so scratch for fun · the offer shows from the start, so the button to order for Tuesday works before and after the foil is gone */
 :root {
   --sk-bg: oklch(43% 0.105 148);
   --sk-ink: oklch(97% 0.025 95);
   --sk-deep: oklch(24% 0.055 150);
   --sk-lift: oklch(91% 0.06 95);
   --sk-foil: oklch(62% 0.2 32);
-  --sk-print: oklch(55% 0.195 31);
+  --sk-print: oklch(59.5% 0.2 31.5);
   --sk-focus: var(--sk-ink);
   --sk-font: "Golos Text", "Segoe UI", sans-serif;
   --sk-loud: "Paytone One", "Arial Black", sans-serif;
@@ -51,7 +51,7 @@ body { background: var(--sk-bg); color: var(--sk-ink); font-family: var(--sk-fon
 .sk-card { position: relative; min-height: 0; overflow: clip; background: var(--sk-lift); }
 .sk-card > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .sk-offer { position: absolute; left: 0; bottom: 0; max-width: 88%; padding: 24px 32px 28px 28px; background: var(--sk-ink); color: var(--sk-deep); font: 400 clamp(2.5rem, 1rem + 4.2vw, 6rem)/0.95 var(--sk-loud); letter-spacing: -0.035em; overflow-wrap: break-word; }
-.sk-foil { position: absolute; inset: 0; width: calc(100% + 1px); height: 100%; touch-action: none; cursor: grab; transition: opacity 420ms ease-out; }
+.sk-foil { position: absolute; inset: 0; width: calc(100% + 1px); height: 100%; touch-action: pan-y; cursor: grab; transition: opacity 420ms ease-out; }
 .sk-foil:active { cursor: grabbing; }
 .sk[data-open] .sk-foil { opacity: 0; pointer-events: none; }
 .sk-credit { margin-top: 8px; font-size: 0.875rem; }
@@ -63,7 +63,7 @@ body { background: var(--sk-bg); color: var(--sk-ink); font-family: var(--sk-fon
   .sk-title { font-size: clamp(2.75rem, 13vw, 5rem); }
   .sk-line { margin-top: 16px; font-size: 1.1875rem; }
   .sk-card { min-height: min(105vi, 560px); }
-  .sk-offer { padding: 20px 24px 24px 20px; font-size: clamp(2.5rem, 11vw, 4.5rem); }
+  .sk-offer { top: 0; bottom: auto; padding: 20px 24px 24px 20px; font-size: clamp(2.5rem, 11vw, 4.5rem); }
 }
 @media (max-width: 479px) {
   .sk-go { width: 100%; }
@@ -84,16 +84,16 @@ body { background: var(--sk-bg); color: var(--sk-ink); font-family: var(--sk-fon
       <div>
         <div class="sk-act">
           <button class="sk-go" type="button" data-primary>Order for Tuesday</button>
-          <button class="sk-back" type="button" data-back hidden>Put the foil back</button>
+          <button class="sk-back" type="button" data-back data-again="Put the foil back" hidden>Clear the foil</button>
         </div>
-        <p class="sk-say" role="status" data-say>Two for one on Tuesday.</p>
+        <p class="sk-say" role="status" data-say>Any size, eat in or take away.</p>
         <p class="sk-credit">Sample offer. Photo by <a href="https://unsplash.com/@phototastyfood?utm_source=component_library&amp;utm_medium=referral">David Foodphototasty</a> on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a></p>
       </div>
     </div>
     <div class="sk-card" data-card>
       <img src="https://images.unsplash.com/photo-1692737580547-b45bb4a02356?w=1400&amp;q=80&amp;auto=format&amp;fit=crop" alt="A whole pepperoni pizza on a round wooden board, seen from above">
       <p class="sk-offer" data-offer>Two for one on Tuesday</p>
-      <canvas class="sk-foil" aria-hidden="true" data-foil hidden></canvas>
+      <canvas class="sk-foil" aria-hidden="true" data-foil data-print="Scratch here" hidden></canvas>
     </div>
   </section>
 </main>
@@ -103,8 +103,8 @@ body { background: var(--sk-bg); color: var(--sk-ink); font-family: var(--sk-fon
   const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
   root.dataset.js = '';
 
-  const ENOUGH = 0.45; // Share of the foil to rub off before the rest goes
-  const foil = $('[data-foil]'), go = $('[data-primary]'), back = $('[data-back]'), say = $('[data-say]'), offer = $('[data-offer]');
+  const ENOUGH = 0.64; // Share of the foil that must be gone before the rest goes
+  const foil = $('[data-foil]'), go = $('[data-primary]'), back = $('[data-back]'), clears = back.textContent, say = $('[data-say]'), offer = $('[data-offer]');
   const pen = foil.getContext('2d', { willReadFrequently: true });
   let open = false, last = null, w = 0, h = 0;
 
@@ -125,9 +125,18 @@ body { background: var(--sk-bg); color: var(--sk-ink); font-family: var(--sk-fon
     pen.save();
     pen.translate(w / 2, h / 2);
     pen.rotate(-0.14);
-    const step = pen.measureText('Scratch here ').width;
-    for (let y = -h, row = 0; y < h; y += size * 1.3, row++) for (let x = -w * 1.5 - (row % 2) * step * 0.5; x < w * 1.5; x += step) pen.fillText('Scratch here', x, y);
+    const print = foil.dataset.print, step = pen.measureText(`${print} `).width;
+    for (let y = -h, row = 0; y < h; y += size * 1.3, row++) for (let x = -w * 1.5 - (row % 2) * step * 0.5; x < w * 1.5; x += step) pen.fillText(print, x, y);
     pen.restore();
+    start();
+  }
+  // The first strokes are already made: rows over the offer, however large it is, and one sweep across the photo.
+  function start() {
+    const right = offer.offsetWidth, top = offer.offsetTop, tall = offer.offsetHeight, wide = Math.max(52, w * 0.13), rows = Math.ceil(tall / (wide * 0.62));
+    const from = top ? 0 : tall, room = top || h - tall; // The part of the photo the offer leaves free
+    for (let i = 0; i <= rows; i++) { const y = top + wide * 0.2 + i * wide * 0.62; rub({ x: -20, y: y + 8 }, { x: right - wide * 0.1 + (i % 2) * wide * 0.3, y: y - 8 }); }
+    const sweep = [[0.3, 0.42], [0.86, 0.2], [0.5, 0.46], [0.98, 0.28], [0.7, 0.5], [1.04, 0.4]].map(([x, y]) => ({ x: x * w, y: from + Math.min(y * h, room) }));
+    sweep.slice(1).forEach((p, i) => rub(sweep[i], p));
   }
   function rub(a, b) {
     const wide = Math.max(52, w * 0.13);
@@ -151,11 +160,8 @@ body { background: var(--sk-bg); color: var(--sk-ink); font-family: var(--sk-fon
   function show(on) {
     open = on;
     root.toggleAttribute('data-open', on);
-    offer.toggleAttribute('aria-hidden', !on);
-    if (!on) offer.setAttribute('aria-hidden', 'true');
-    go.textContent = on ? 'Order for Tuesday' : 'Just show me';
-    back.hidden = !on;
-    say.textContent = on ? 'Two for one on Tuesday. Any size, eat in or take away.' : 'Rub the red foil with your finger or your mouse.';
+    back.textContent = on ? back.dataset.again : clears;
+    back.hidden = false;
     if (!on) cover();
   }
   const at = (e) => { const b = foil.getBoundingClientRect(); return { x: e.clientX - b.left, y: e.clientY - b.top }; };
@@ -165,8 +171,9 @@ body { background: var(--sk-bg); color: var(--sk-ink); font-family: var(--sk-fon
   foil.addEventListener('pointerup', lift);
   foil.addEventListener('pointercancel', lift);
 
-  go.addEventListener('click', () => { if (!open) show(true); else say.textContent = 'See you on Tuesday. This is a demo, so nothing was ordered.'; });
-  back.addEventListener('click', () => { show(false); go.focus({ focusVisible: false }); });
+  // Open your own order page here.
+  go.addEventListener('click', () => { say.textContent = 'See you on Tuesday. This is a demo, so nothing was ordered.'; });
+  back.addEventListener('click', () => show(!open));
   foil.hidden = false;
   show(false);
   document.fonts.load('40px "Paytone One"').then(() => { if (!open && !last) cover(); });

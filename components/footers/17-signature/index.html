@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mara Ellison footer: Signature</title>
-<meta name="description" content="A personal sign-off footer for an independent product designer: a large invitation, a copyable email, Dublin time and a signature that writes itself.">
+<meta name="description" content="A personal sign-off footer: a large invitation, an email to copy, your local time and your own name as an ink signature that writes itself.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Literata:opsz,wght@7..72,400;7..72,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Literata:opsz,wght@7..72,400;7..72,500&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
 <style>
-/* Hallmark · footer · custom · component scope · signature: a letter-style sign-off whose ink-blue signature writes itself once when the footer comes into view */
+/* Hallmark · footer · custom · component scope · signature: a letter-style sign-off where any typed name becomes an ink-blue signature that writes itself once when the footer comes into view */
 /* Hallmark · pre-emit critique: P4 H5 E4 S5 R5 V4 · weakest: P, the details column read like a form, so time and availability became sentences set as a postscript */
 :root {
   --sg-paper: oklch(0.95 0.022 145);
@@ -19,6 +19,7 @@
   --sg-rule: oklch(0.8 0.025 150);
   --sg-font-display: "Literata", Georgia, serif;
   --sg-font-text: "Figtree", system-ui, sans-serif;
+  --sg-font-sign: "Mrs Saint Delafield", "Segoe Script", "Snell Roundhand", cursive;
 }
 
 html, body { margin: 0; overflow-x: clip; }
@@ -125,22 +126,14 @@ body {
   width: min(100%, 420px);
   color: var(--sg-sign);
 }
-.sg__sig { display: block; width: 100%; height: auto; overflow: visible; }
-.sg__path {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 0;
-}
-/* With script, the pen waits for the footer to scroll into view */
-.sg[data-js] .sg__path { stroke-dashoffset: 1; }
-.sg[data-js].is-drawn .sg__path {
-  stroke-dashoffset: 0;
-  transition: stroke-dashoffset 2600ms cubic-bezier(0.45, 0.05, 0.25, 1);
-}
+/* The typed name in a handwriting face, or a picture of a real signature. The script sizes the name to the width. */
+.sg__sig { margin: 0; font-family: var(--sg-font-sign); font-size: 5rem; line-height: 1; white-space: nowrap; }
+.sg__sig img { display: block; width: 100%; height: auto; }
+.sg__stroke { display: block; width: 88%; height: 20px; margin: -4px 0 0 8%; }
+.sg__stroke path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+/* With script, the pen waits for the footer to scroll into view, then uncovers the ink from left to right */
+.sg[data-js] .sg__ink { clip-path: inset(-60% 110% -30% -10%); }
+.sg[data-js].is-drawn .sg__ink { clip-path: inset(-60% -10% -30% -10%); transition: clip-path 2000ms cubic-bezier(0.45, 0.05, 0.25, 1); }
 .sg__caption {
   margin-top: 8px;
   font-size: 0.9375rem;
@@ -194,7 +187,7 @@ body {
 }
 
 @media (min-width: 768px) {
-  .sg { padding: 96px 40px 32px; }
+  .sg { padding: 72px 40px 24px; }
   .sg__body {
     grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
     align-items: end;
@@ -204,15 +197,15 @@ body {
 }
 
 @media (min-width: 1200px) {
-  .sg { padding: 128px 48px 32px; }
+  .sg { padding: 88px 48px 24px; }
   .sg__body { margin-top: 48px; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .sg__copy { transition: none; }
   .sg__copy:active { transform: none; }
-  .sg[data-js] .sg__path,
-  .sg[data-js].is-drawn .sg__path { stroke-dashoffset: 0; transition: none; }
+  .sg[data-js] .sg__ink,
+  .sg[data-js].is-drawn .sg__ink { clip-path: none; transition: none; }
 }
 </style>
 </head>
@@ -231,20 +224,23 @@ body {
       <div>
         <div class="sg__mailrow">
           <a class="sg__mail" href="mailto:hello@maraellison.example" data-sg-mail>hello@maraellison.example</a>
-          <button class="sg__copy" type="button" data-sg-copy hidden>Copy email</button>
+          <button class="sg__copy" type="button" data-sg-copy data-done="Copied" hidden>Copy email</button>
         </div>
         <p class="sg__status" aria-live="polite" data-sg-status></p>
         <div class="sg__notes">
-          <p>Working from Dublin<span data-sg-clockwrap hidden>, where it’s <time data-sg-clock>now</time></span>.</p>
+          <!-- data-zone is the time zone of the place you name here -->
+          <p>Working from Dublin<span data-sg-clockwrap hidden>, where it’s <time data-sg-clock data-zone="Europe/Dublin">now</time></span>.</p>
           <p>Sample: booking from March.</p>
         </div>
       </div>
 
       <figure class="sg__sigblock">
-        <svg class="sg__sig" viewBox="0 0 360 140" role="img" aria-label="Mara Ellison's signature" data-sg-sign>
-          <path class="sg__path" pathLength="1" d="M18 112C26 80 34 46 42 30C46 22 50 30 50 44C50 70 48 92 52 104C56 80 62 44 72 32C78 26 82 34 82 46C82 70 80 92 86 104C92 112 100 96 106 86C112 76 104 68 96 74C86 82 88 102 100 100C110 98 114 84 116 76C114 90 114 104 124 102C132 100 136 86 140 78C144 72 150 74 150 80C152 74 160 70 166 76C160 86 158 98 168 100C176 102 182 90 188 82C192 74 184 68 176 74C166 82 168 102 180 100C190 98 194 84 196 76C194 92 194 104 206 102C236 96 280 70 330 52C344 47 346 56 334 62C290 86 170 124 40 124"/>
-        </svg>
-        <figcaption class="sg__caption">Mara Ellison, independent product designer</figcaption>
+        <!-- Type your own name. If you have a scan of your signature, put it here as <img src="signature.png" alt="Your Name"> instead of the name. -->
+        <div class="sg__ink">
+          <p class="sg__sig">Mara Ellison</p>
+          <svg class="sg__stroke" viewBox="0 0 360 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 15C90 5 220 3 352 5C362 6 356 9 340 9C260 10 190 12 128 18"/></svg>
+        </div>
+        <figcaption class="sg__caption">Independent product designer</figcaption>
       </figure>
     </div>
 
@@ -269,8 +265,19 @@ body {
   if (!root) return;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  /* Signature: draw once when it scrolls into view */
-  var sign = root.querySelector('[data-sg-sign]');
+  /* Signature: as wide as its box, whatever the name, and drawn once when it scrolls into view */
+  var sign = root.querySelector('.sg__sig');
+  function fitSign() {
+    if (!sign || sign.querySelector('img')) return;
+    var range = document.createRange(), box = sign.parentNode.getBoundingClientRect().width;
+    sign.style.fontSize = '100px';
+    range.selectNodeContents(sign);
+    var wide = range.getBoundingClientRect().width;
+    if (wide) sign.style.fontSize = Math.min(120, 96 * box / wide) + 'px';
+  }
+  fitSign();
+  if (document.fonts) document.fonts.ready.then(fitSign);
+  window.addEventListener('resize', fitSign);
   root.setAttribute('data-js', '');
   function draw() { root.classList.add('is-drawn'); }
   if (!sign || reduce.matches || !('IntersectionObserver' in window)) {
@@ -283,16 +290,16 @@ body {
           observer.disconnect();
         }
       });
-    }, { threshold: 0.6 });
-    observer.observe(sign);
+    }, { threshold: 0.3 });
+    observer.observe(root.querySelector('.sg__sigblock'));
   }
 
-  /* Dublin time, refreshed each minute */
+  /* The time where you are, refreshed each minute */
   var clock = root.querySelector('[data-sg-clock]');
   var clockWrap = root.querySelector('[data-sg-clockwrap]');
   var fmt = null;
   try {
-    fmt = new Intl.DateTimeFormat('en-IE', { timeZone: 'Europe/Dublin', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+    fmt = new Intl.DateTimeFormat('en-GB', { timeZone: clock.getAttribute('data-zone'), hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
   } catch (err) {
     fmt = null;
   }
@@ -312,6 +319,7 @@ body {
   var status = root.querySelector('[data-sg-status]');
   var address = mail ? mail.textContent.trim() : '';
   var resetTimer = null;
+  var label = copy ? copy.textContent : '';
 
   function legacyCopy(text) {
     var area = document.createElement('textarea');
@@ -329,10 +337,10 @@ body {
 
   function announce(ok) {
     status.textContent = ok ? 'Email address copied.' : 'Copy did not work. The address is ' + address + '.';
-    copy.textContent = ok ? 'Copied' : 'Copy email';
+    copy.textContent = ok ? copy.getAttribute('data-done') : label;
     window.clearTimeout(resetTimer);
     resetTimer = window.setTimeout(function () {
-      copy.textContent = 'Copy email';
+      copy.textContent = label;
       status.textContent = '';
     }, 2400);
   }

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vessel Films footer: Curtain Reveal</title>
-<meta name="description" content="A cinematic footer for a documentary studio: the page lifts like a curtain to reveal a dark, letterboxed sign-off that asks you to tell your story.">
+<meta name="description" content="A cinematic footer: the page lifts like a curtain off a dark, letterboxed sign-off with one large line, your email and an address per city.">
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -120,7 +120,8 @@ body {
   gap: 8px 32px;
   font-size: 1.0625rem;
 }
-.cr__cities li { min-height: 24px; }
+.cr__cities li { flex: 1 1 128px; display: grid; justify-items: start; align-content: start; }
+.cr__cities span { text-wrap: balance; font-size: 0.9375rem; line-height: 1.45; color: var(--cr-text-soft); }
 
 .cr__base {
   margin-top: 48px;
@@ -152,7 +153,6 @@ body {
   min-height: 44px;
   color: var(--cr-text);
   text-decoration: none;
-  white-space: nowrap;
 }
 .cr__nav .cr__link { font-size: 0.9375rem; font-weight: 500; }
 .cr__link::after {
@@ -184,7 +184,7 @@ body {
   .cr__frame { padding: 64px 40px 40px; }
   .cr__body {
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    align-items: end;
+    align-items: start;
   }
 }
 
@@ -240,9 +240,9 @@ body {
       <div>
         <p class="cr__kicker" id="cr-studios">Studios</p>
         <ul class="cr__cities" aria-labelledby="cr-studios">
-          <li>London</li>
-          <li>Lagos</li>
-          <li>Montréal</li>
+          <li><a class="cr__link" href="#london">London</a><span>18 Hanbury Yard, E1 6QR</span></li>
+          <li><a class="cr__link" href="#lagos">Lagos</a><span>7 Bourdillon Close, Ikoyi</span></li>
+          <li><a class="cr__link" href="#montreal">Montréal</a><span>5445 avenue de Gaspé</span></li>
         </ul>
       </div>
     </div>
@@ -268,6 +268,7 @@ body {
 (function () {
   var root = document.querySelector('.cr');
   if (!root) return;
+  root.setAttribute('data-js', '');
   var line = root.querySelector('[data-cr-line]');
   var curtain = root.previousElementSibling;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');

@@ -11,7 +11,6 @@
 <style>
 /* Hallmark · testimonials · custom · component scope · signature: a typographic cloud of the words customers keep repeating, each sized by a count the script takes from the quotes, that filters the list and marks the word in coral */
 /* Hallmark · pre-emit critique: P4 H5 E5 S4 R4 V4 · weakest: V, a white page with type only can feel thin; the cloud is set big and tight with coral counts, and a pressed word turns into a coral slab that the marks in the quotes repeat */
-/* Hallmark · waive 26b · word toggles and the Clear filter button are never disabled; Clear is removed with hidden when no word is pressed · every Brightline cloud word appears in at least one quote by construction, so no toggle ever has nothing to show */
 :root {
   --qc-paper: oklch(99.5% 0.003 30);
   --qc-ink: oklch(21% 0.015 30);
@@ -34,7 +33,7 @@ body {
 }
 
 .qc {
-  padding: 80px 24px 112px;
+  padding: 48px 24px 80px;
   background: var(--qc-paper);
   color: var(--qc-ink);
   font-family: var(--qc-font);
@@ -44,6 +43,23 @@ body {
 .qc *, .qc *::before, .qc *::after { box-sizing: border-box; }
 .qc :where(h2, p, ul, ol, figure, blockquote) { margin: 0; }
 .qc :where(ul, ol) { padding: 0; list-style: none; }
+.qc-go {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  min-height: 56px;
+  padding: 0 28px;
+  border-radius: 999px;
+  background: var(--qc-ink);
+  color: var(--qc-paper);
+  font-weight: 600;
+  font-size: 1.0625rem;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 140ms ease;
+}
+.qc-go:hover { background: var(--qc-coral-text); }
+.qc-go:active { transform: scale(0.97); }
 .qc :where(h2) { text-wrap: balance; }
 .qc :focus-visible { outline: 3px solid var(--qc-ink); outline-offset: 3px; }
 
@@ -51,13 +67,13 @@ body {
 
 .qc-head {
   display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-  gap: 16px 64px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 20px 64px;
   align-items: end;
-  container-type: inline-size;
 }
+.qc-words { max-width: 760px; container-type: inline-size; }
 .qc-title {
-  font-size: min(clamp(2rem, 1.3rem + 2vw, 3rem), 9cqi);
+  font-size: min(clamp(2rem, 1.3rem + 2vw, 3rem), 12cqi);
   font-weight: 600;
   line-height: 1.05;
   letter-spacing: -0.025em;
@@ -65,16 +81,15 @@ body {
   min-width: 0;
 }
 .qc-sample { color: var(--qc-muted); font-size: 0.9375rem; }
-.qc-sample strong { color: var(--qc-ink); font-weight: 600; }
 
 /* The cloud */
-.qc-cloud-wrap { margin-top: 48px; padding: 40px 0 32px; border-block: 1px solid var(--qc-rule); container-type: inline-size; }
+.qc-cloud-wrap { margin-top: 32px; padding: 32px 0 28px; border-block: 1px solid var(--qc-rule); container-type: inline-size; }
 .qc-cloud {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: center;
-  gap: 4px 24px;
+  gap: 4px 20px;
 }
 .qc-word {
   display: inline-flex;
@@ -87,15 +102,16 @@ body {
   background: transparent;
   color: var(--qc-ink);
   font-family: var(--qc-font);
+  font-size: min(3.25rem, 8cqi);
+  font-weight: 600;
   line-height: 1.1;
   letter-spacing: -0.03em;
   white-space: nowrap;
 }
-.qc-word[data-qc-tier="3"] { font-size: min(4.75rem, 12cqi); font-weight: 700; }
-.qc-word[data-qc-tier="2"] { font-size: min(2.75rem, 8cqi); font-weight: 600; }
-.qc-word[data-qc-tier="1"] { font-size: min(1.625rem, 6cqi); font-weight: 500; letter-spacing: -0.01em; }
+.qc-word[data-qc-tier="3"] { font-size: min(8.5rem, 17cqi); font-weight: 700; line-height: 0.98; letter-spacing: -0.05em; }
+.qc-word[data-qc-tier="1"] { font-size: min(1.875rem, 6cqi); font-weight: 500; letter-spacing: -0.01em; }
 .qc-n {
-  padding-top: 0.2em;
+  padding-top: 0.4em;
   color: var(--qc-coral-text);
   font-size: 1rem;
   font-weight: 600;
@@ -104,12 +120,12 @@ body {
 }
 button.qc-word { cursor: pointer; }
 button.qc-word:hover { text-decoration: underline; text-decoration-color: var(--qc-coral); text-decoration-thickness: 4px; text-underline-offset: 0.12em; }
-button.qc-word:active { transform: translateY(1px); }
+button.qc-word:active { transform: scale(0.97); }
 .qc.is-filtered button.qc-word { color: var(--qc-muted); }
 .qc.is-filtered button.qc-word .qc-n { color: var(--qc-muted); }
 .qc button.qc-word[aria-pressed="true"] { background: var(--qc-coral); color: var(--qc-ink); }
 .qc button.qc-word[aria-pressed="true"] .qc-n { color: var(--qc-ink); }
-.qc-key { margin-top: 24px; color: var(--qc-muted); font-size: 0.9375rem; text-align: center; }
+.qc-key { margin-top: 20px; color: var(--qc-muted); font-size: 0.9375rem; text-align: center; }
 
 /* Status and list */
 .qc-status {
@@ -118,7 +134,7 @@ button.qc-word:active { transform: translateY(1px); }
   align-items: center;
   justify-content: space-between;
   gap: 8px 24px;
-  margin-top: 32px;
+  margin-top: 24px;
   min-height: 44px;
 }
 .qc-count { font-size: 1.0625rem; }
@@ -135,22 +151,24 @@ button.qc-word:active { transform: translateY(1px); }
   cursor: pointer;
 }
 .qc-clear:hover { background: var(--qc-ink); color: var(--qc-paper); }
-.qc-clear:active { transform: translateY(1px); }
+.qc-clear:active { transform: scale(0.97); }
 .qc .qc-clear[hidden] { display: none; }
 
 .qc-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0 64px;
-  margin-top: 24px;
+  margin-top: 16px;
 }
 .qc-item { padding: 24px 0 32px; border-top: 1px solid var(--qc-rule); }
 .qc .qc-item[hidden] { display: none; }
 .qc-item.is-match { animation: qc-in 260ms cubic-bezier(0.2, 0.7, 0.2, 1); }
 @keyframes qc-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-.qc-quote { font-size: 1.25rem; line-height: 1.45; letter-spacing: -0.01em; }
+.qc-quote { font-size: 1.375rem; line-height: 1.4; letter-spacing: -0.01em; overflow-wrap: break-word; }
 .qc-quote mark { padding: 0 4px; margin: 0 -2px; border-radius: 4px; background: var(--qc-coral); color: var(--qc-ink); }
 .qc-by { margin-top: 16px; font-size: 0.9375rem; line-height: 1.4; }
+/* Optional customer photo: put an <img> first in the figcaption */
+.qc-by img { float: left; width: 48px; height: 48px; margin-right: 12px; border-radius: 50%; object-fit: cover; }
 .qc-name { font-weight: 600; }
 .qc-role { color: var(--qc-muted); }
 
@@ -160,22 +178,23 @@ button.qc-word:active { transform: translateY(1px); }
 }
 
 @media (max-width: 899px) {
-  .qc { padding: 64px 24px 88px; }
+  .qc { padding: 48px 24px 72px; }
   .qc-head { grid-template-columns: minmax(0, 1fr); }
-  .qc-title { font-size: min(clamp(2rem, 1.3rem + 2vw, 3rem), 12cqi); }
+  .qc-go { justify-self: start; }
   .qc-list { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 599px) {
-  .qc { padding: 48px 16px 72px; }
-  .qc-cloud-wrap { margin-top: 32px; padding: 24px 0; }
+  .qc { padding: 40px 16px 56px; }
+  .qc-cloud-wrap { margin-top: 24px; padding: 24px 0; }
   .qc-cloud { gap: 4px 8px; }
   .qc-word { padding: 0 8px; }
-  .qc-quote { font-size: 1.125rem; }
+  .qc-quote { font-size: 1.1875rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .qc-item.is-match { animation: none; }
-  button.qc-word:active, .qc-clear:active { transform: none; }
+  .qc-go { transition: none; }
+  .qc-go:active, button.qc-word:active, .qc-clear:active { transform: none; }
 }
 </style>
 </head>
@@ -184,28 +203,27 @@ button.qc-word:active { transform: translateY(1px); }
   <section class="qc" aria-labelledby="qc-title">
     <div class="qc-wrap">
       <div class="qc-head">
-        <h2 class="qc-title" id="qc-title">The words shop owners keep using about Brightline</h2>
-        <p class="qc-sample">Sample quotes for a fictional brand.</p>
+        <div class="qc-words"><h2 class="qc-title" id="qc-title">The words shop owners keep using about Brightline</h2></div>
+        <a class="qc-go" href="#start">Write your first email</a>
       </div>
 
       <div class="qc-cloud-wrap">
-        <ul class="qc-cloud" aria-label="Words from the sample quotes" data-qc-cloud>
-          <li><span class="qc-word" data-qc-word="calmer" data-qc-tier="2">calmer<span class="qc-n" aria-hidden="true">2</span><span class="qc-sr">, in 2 quotes</span></span></li>
-          <li><span class="qc-word" data-qc-word="Friday" data-qc-tier="3">Friday<span class="qc-n" aria-hidden="true">3</span><span class="qc-sr">, in 3 quotes</span></span></li>
-          <li><span class="qc-word" data-qc-word="template" data-qc-tier="2">template<span class="qc-n" aria-hidden="true">2</span><span class="qc-sr">, in 2 quotes</span></span></li>
-          <li><span class="qc-word" data-qc-word="sleep" data-qc-tier="1">sleep<span class="qc-n" aria-hidden="true">1</span><span class="qc-sr">, in 1 quote</span></span></li>
-          <li><span class="qc-word" data-qc-word="phone" data-qc-tier="2">phone<span class="qc-n" aria-hidden="true">2</span><span class="qc-sr">, in 2 quotes</span></span></li>
-          <li><span class="qc-word" data-qc-word="finally" data-qc-tier="3">finally<span class="qc-n" aria-hidden="true">3</span><span class="qc-sr">, in 3 quotes</span></span></li>
-          <li><span class="qc-word" data-qc-word="spreadsheets" data-qc-tier="1">spreadsheets<span class="qc-n" aria-hidden="true">1</span><span class="qc-sr">, in 1 quote</span></span></li>
-          <li><span class="qc-word" data-qc-word="faster" data-qc-tier="2">faster<span class="qc-n" aria-hidden="true">2</span><span class="qc-sr">, in 2 quotes</span></span></li>
-          <li><span class="qc-word" data-qc-word="restock" data-qc-tier="2">restock<span class="qc-n" aria-hidden="true">2</span><span class="qc-sr">, in 2 quotes</span></span></li>
-          <li><span class="qc-word" data-qc-word="opening hours" data-qc-tier="1">opening hours<span class="qc-n" aria-hidden="true">1</span><span class="qc-sr">, in 1 quote</span></span></li>
+        <!-- Plain words, two or more taken from the quotes below. The script counts them and sets the sizes. -->
+        <ul class="qc-cloud" aria-label="Words from the quotes" data-qc-cloud>
+          <li><span class="qc-word">easy</span></li>
+          <li><span class="qc-word">calmer</span></li>
+          <li><span class="qc-word">sleep</span></li>
+          <li><span class="qc-word">restock</span></li>
+          <li><span class="qc-word">template</span></li>
+          <li><span class="qc-word">faster</span></li>
+          <li><span class="qc-word">phone</span></li>
+          <li><span class="qc-word">opening hours</span></li>
         </ul>
-        <p class="qc-key" data-qc-key>Each word is sized by how many of the 8 sample quotes use it.</p>
+        <p class="qc-key">The bigger the word, the more quotes use it.</p>
       </div>
 
       <div class="qc-status">
-        <p class="qc-count" role="status" aria-live="polite" data-qc-count>Showing all <strong>8</strong> sample quotes</p>
+        <p class="qc-count" role="status" aria-live="polite" data-qc-count>All the quotes</p>
         <button class="qc-clear" type="button" hidden>Clear filter</button>
       </div>
 
@@ -218,7 +236,7 @@ button.qc-word:active { transform: translateY(1px); }
         </li>
         <li class="qc-item">
           <figure>
-            <blockquote class="qc-quote"><p>Finally, a template that looks like our shop and not a bank statement. Customers started replying just to say so.</p></blockquote>
+            <blockquote class="qc-quote"><p>A template that looks like our shop and not a bank statement. It was easy, and customers started replying just to say so.</p></blockquote>
             <figcaption class="qc-by"><span class="qc-name">Rafael Duarte</span>, <span class="qc-role">co-owner, Duarte Bicycle Works</span></figcaption>
           </figure>
         </li>
@@ -230,7 +248,7 @@ button.qc-word:active { transform: translateY(1px); }
         </li>
         <li class="qc-item">
           <figure>
-            <blockquote class="qc-quote"><p>Sold out of seed packets by Friday lunchtime. The restock email went out from my phone while I queued at the post office.</p></blockquote>
+            <blockquote class="qc-quote"><p>Sold out of seed packets by Friday lunchtime. The restock email went out from my phone, faster than the queue at the post office.</p></blockquote>
             <figcaption class="qc-by"><span class="qc-name">Elliot Marsh</span>, <span class="qc-role">founder, Seedling and Spade</span></figcaption>
           </figure>
         </li>
@@ -242,7 +260,7 @@ button.qc-word:active { transform: translateY(1px); }
         </li>
         <li class="qc-item">
           <figure>
-            <blockquote class="qc-quote"><p>We finally stopped exporting spreadsheets. Lists update when someone buys, so the wrong people stop getting the wrong offers.</p></blockquote>
+            <blockquote class="qc-quote"><p>We stopped copying spreadsheets around. The lists update when someone buys, and the whole week is calmer.</p></blockquote>
             <figcaption class="qc-by"><span class="qc-name">Jonas Weber</span>, <span class="qc-role">operations, Weber and Kind Shoes</span></figcaption>
           </figure>
         </li>
@@ -254,11 +272,12 @@ button.qc-word:active { transform: translateY(1px); }
         </li>
         <li class="qc-item">
           <figure>
-            <blockquote class="qc-quote"><p>Friday newsletter, Monday restock alert, one calendar. I can finally see the whole month of emails before writing any.</p></blockquote>
+            <blockquote class="qc-quote"><p>Friday newsletter, Monday restock alert, one calendar. It’s easy to see the whole month before I write a word.</p></blockquote>
             <figcaption class="qc-by"><span class="qc-name">Bea Lindgren</span>, <span class="qc-role">owner, Lindgren Plant Shop</span></figcaption>
           </figure>
         </li>
       </ol>
+      <p class="qc-sample">Sample quotes for a fictional brand.</p>
     </div>
   </section>
 </main>
@@ -272,7 +291,6 @@ button.qc-word:active { transform: translateY(1px); }
   const items = Array.from(root.querySelectorAll('.qc-item'));
   const count = root.querySelector('[data-qc-count]');
   const clear = root.querySelector('.qc-clear');
-  const key = root.querySelector('[data-qc-key]');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   const total = items.length;
 
@@ -285,15 +303,13 @@ button.qc-word:active { transform: translateY(1px); }
   const pattern = (word) => new RegExp('\\b(' + escape(word).replace(/\s+/g, '\\s+') + ')\\b', 'gi');
   const uses = (q, word) => pattern(word).test(q.text);
 
-  // Turn the static words into toggle buttons, with counts taken from the quotes.
-  const words = Array.from(root.querySelectorAll('[data-qc-word]')).map((span) => {
-    const word = span.dataset.qcWord;
+  // Turn the words into toggle buttons, with counts taken from the quotes
+  const words = [...root.querySelectorAll('.qc-word')].map((span) => {
+    const word = span.textContent.trim();
     const n = quotes.filter((q) => uses(q, word)).length;
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'qc-word';
-    button.dataset.qcWord = word;
-    button.dataset.qcTier = String(Math.min(3, Math.max(1, n)));
     button.setAttribute('aria-pressed', 'false');
     const num = document.createElement('span');
     num.className = 'qc-n';
@@ -306,7 +322,10 @@ button.qc-word:active { transform: translateY(1px); }
     span.replaceWith(button);
     return { word, n, button };
   });
-  key.textContent = 'Each word is sized by how many of the ' + total + ' sample quotes use it. Pick one to filter.';
+  // Biggest for the most used, smallest for the least used, whatever the counts are
+  const most = Math.max(...words.map((w) => w.n));
+  const least = Math.min(...words.map((w) => w.n));
+  words.forEach((w) => { w.button.dataset.qcTier = w.n === most ? '3' : w.n === least ? '1' : '2'; });
 
   const paint = (q, word) => {
     q.p.textContent = '';
@@ -345,16 +364,17 @@ button.qc-word:active { transform: translateY(1px); }
     const strong = document.createElement('strong');
     if (word) {
       strong.textContent = String(shown);
-      count.append(strong, ' of ' + total + ' sample quotes use \u201c' + word + '\u201d');
+      count.append(strong, ' of ' + total + ' quotes use \u201c' + word + '\u201d');
     } else {
       strong.textContent = String(total);
-      count.append('Showing all ', strong, ' sample quotes');
+      count.append('All ', strong, ' quotes. Press a word to see who said it.');
     }
   };
 
   words.forEach((w) => {
     w.button.addEventListener('click', () => set(active === w.word ? null : w.word));
   });
+  set(null);
   clear.addEventListener('click', () => {
     const was = words.find((w) => w.word === active);
     set(null);

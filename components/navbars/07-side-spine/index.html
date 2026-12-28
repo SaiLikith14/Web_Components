@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Side Spine navbar for Fold Studio</title>
-<meta name="description" content="A vertical spine fixed to the left edge with the wordmark running up it; the menu button slides a dark panel of large links, studio time and email out from the spine.">
+<meta name="description" content="A vertical spine fixed to the left edge with the wordmark running up it; the main links stand in it, and Menu slides a dark panel of large links, studio time and email out from behind.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400..800&display=swap" rel="stylesheet">
 <noscript><style>.sp .sp-toggle { display: none; }</style></noscript>
 <style>
-/* Hallmark · navbar · custom · component scope · nav: vertical spine on the left edge with a slide-out link panel, top bar below 768px · footer: none · signature: the wordmark runs up a black spine and the panel unfolds from behind it with a folded green corner */
-/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V5 · weakest: E, a hidden menu costs one click; the spine keeps the wordmark and Contact always in view, and the panel opens on click, tap or keyboard with large targets */
+/* Hallmark · navbar · custom · component scope · nav: vertical spine on the left edge with the links in it and a slide-out panel, top bar below 768px · footer: none · signature: the wordmark runs up a black spine, the current page is a tab cut out of it, and the panel unfolds from behind with a folded green corner */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V5 · weakest: E, a narrow spine can run out of height; the wordmark gives way first, then the links go back into the menu, and Contact always stays */
 :root {
   --sp-field: oklch(15% 0.006 150);
   --sp-panel: oklch(19.5% 0.01 150);
@@ -27,13 +27,16 @@
   --sp-page-ink: oklch(42% 0.01 140);
   --sp-page-block: oklch(89.5% 0.008 120);
   --sp-font: "Syne", "Avenir Next", "Segoe UI", sans-serif;
-  --sp-spine: 88px;
+  --sp-spine: 96px;
   --sp-bar: 64px;
 }
 
 html { scroll-padding-top: 80px; }
 html, body { margin: 0; overflow-x: clip; }
+/* The spine is fixed, so the page steps aside for it: below the bar on phones, beside the spine from 768px. */
 body {
+  box-sizing: border-box;
+  padding: var(--sp-bar) 0 0;
   display: flex;
   flex-direction: column;
   min-height: 100dvh;
@@ -103,13 +106,19 @@ body {
 .sp-contact {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
+  justify-content: center;
+  min-height: 48px;
   padding: 0 12px;
-  color: var(--sp-muted);
+  border-radius: 2px;
+  background: var(--sp-green);
   font-size: 0.9375rem;
+  font-weight: 700;
   white-space: nowrap;
 }
-.sp-contact:hover { color: var(--sp-green); }
+.sp .sp-contact { color: var(--sp-on-green); }
+.sp-contact:hover { background: var(--sp-text); }
+.sp-contact:active { transform: translateY(1px); }
+.sp-rail { display: none; }
 .sp-toggle {
   display: inline-flex;
   align-items: center;
@@ -154,7 +163,7 @@ body {
   position: relative;
   background: var(--sp-panel);
   color: var(--sp-text);
-  padding: calc(var(--sp-bar) + 32px) 16px 40px;
+  padding: 32px 16px 40px;
   display: grid;
   align-content: start;
   gap: 40px;
@@ -179,12 +188,10 @@ body {
   background: var(--sp-field);
   clip-path: polygon(0 0, 100% 0, 100% 100%);
 }
-.sp-links { display: grid; gap: 4px; counter-reset: sp; }
+.sp-links { display: grid; gap: 4px; }
 .sp-links a {
   display: grid;
-  grid-template-columns: 40px minmax(0, 1fr);
-  align-items: baseline;
-  gap: 8px;
+  align-items: center;
   min-height: 48px;
   padding: 4px 0;
   font-size: clamp(2.25rem, 1.4rem + 3.6vw, 4.25rem);
@@ -193,14 +200,12 @@ body {
   letter-spacing: -0.02em;
   transition: color 160ms ease-out;
 }
-.sp-links a span:last-child { min-width: 0; overflow-wrap: break-word; transition: transform 240ms cubic-bezier(0.2, 0.7, 0.2, 1); }
-.sp-num { font-size: 0.875rem; font-weight: 500; letter-spacing: 0; color: var(--sp-muted); font-variant-numeric: tabular-nums; }
+.sp-links a span { min-width: 0; overflow-wrap: break-word; transition: transform 240ms cubic-bezier(0.2, 0.7, 0.2, 1); }
 .sp-links a:hover,
 .sp-links a:focus-visible,
 .sp-links a[aria-current="page"] { color: var(--sp-green); }
-.sp-links a:hover span:last-child,
-.sp-links a:focus-visible span:last-child { transform: translateX(8px); }
-.sp-links a[aria-current="page"] .sp-num { color: var(--sp-green); }
+.sp-links a:hover span,
+.sp-links a:focus-visible span { transform: translateX(8px); }
 
 .sp-meta {
   display: grid;
@@ -270,16 +275,16 @@ body {
 /* Desktop and tablet: the spine */
 @media (min-width: 768px) {
   html { scroll-padding-top: 24px; }
+  body { padding: 0 0 0 var(--sp-spine); }
 
   .sp-spine {
     inset: 0 auto 0 0;
     width: var(--sp-spine);
     height: auto;
-    grid-template-columns: none;
-    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template: auto auto minmax(0, 1fr) auto / minmax(0, 1fr);
     justify-items: center;
-    gap: 24px;
-    padding: 16px 0 24px;
+    gap: 16px;
+    padding: 16px 0;
     border-bottom: 0;
     border-right: 1px solid var(--sp-rule);
   }
@@ -296,35 +301,48 @@ body {
   }
   .sp-mark {
     grid-column: 1;
-    grid-row: 2;
+    grid-row: 3;
     align-self: center;
     writing-mode: vertical-rl;
     transform: rotate(180deg);
-    min-height: 0;
+    min-height: 44px;
     min-width: 44px;
     gap: 12px;
-    font-size: 2rem;
+    font-size: clamp(1.25rem, 3.75vh, 2rem);
   }
+  .sp[data-short] .sp-mark span { display: none; }
   .sp-mark svg { width: 24px; height: 24px; transform: rotate(90deg); }
-  .sp-contact {
-    grid-column: 1;
-    grid-row: 3;
-    writing-mode: vertical-rl;
-    transform: rotate(180deg);
-    min-height: 0;
-    min-width: 44px;
-    padding: 12px 0;
+  .sp-contact { grid-column: 1; grid-row: 4; width: 80px; min-height: 56px; padding: 0; }
+  .sp-panel { padding: 48px; }
+
+  /* The same links again, small, standing in the spine. The script copies them, so you write them once. */
+  .sp:not([data-tight]) .sp-rail { display: grid; grid-row: 2; width: 100%; font-size: 0.875rem; }
+  .sp-rail a {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    padding: 8px 4px;
+    font-weight: 600;
+    line-height: 1.15;
+    text-align: center;
+    overflow-wrap: anywhere;
   }
-  .sp-panel { margin-left: var(--sp-spine); padding: 48px; }
+  .sp-rail a:hover { color: var(--sp-green); }
+  .sp-rail a:focus-visible { outline-offset: -3px; }
+  .sp-rail a[aria-current="page"] {
+    margin-left: 8px;
+    padding-right: 12px;
+    background: var(--sp-page);
+    color: var(--sp-on-green);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  }
   .sp[data-js] .sp-panel {
     inset: 0 auto 0 var(--sp-spine);
     width: min(640px, calc(100% - var(--sp-spine)));
-    margin-left: 0;
     padding: 64px 56px 48px;
     gap: 56px;
     transform: translateX(calc(-100% - var(--sp-spine)));
   }
-  .sp-links a { grid-template-columns: 48px minmax(0, 1fr); }
 }
 @media (max-width: 359px) {
   .sp-mark { font-size: 1rem; }
@@ -339,11 +357,12 @@ body {
   .sp[data-js] .sp-panel .sp-meta,
   .sp[data-js] .sp-backdrop,
   .sp-icon span,
-  .sp-links a span:last-child { transition: none; }
+  .sp-links a span { transition: none; }
   .sp[data-js][data-open] .sp-panel li,
   .sp[data-js][data-open] .sp-panel .sp-meta { transition-delay: 0ms; }
-  .sp-links a:hover span:last-child,
-  .sp-links a:focus-visible span:last-child,
+  .sp-links a:hover span,
+  .sp-links a:focus-visible span,
+  .sp-contact:active,
   .sp-toggle:active { transform: none; }
 }
 
@@ -356,8 +375,8 @@ body {
 .demo-page :where(img) { display: block; width: 100%; object-fit: cover; }
 .demo-page :where(a) { color: inherit; text-underline-offset: 4px; }
 .demo-page :where(a, button, [tabindex="0"]):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-.demo-page { max-width: 1360px; margin-inline: auto; padding: 112px 16px 64px; }
-@media (min-width: 768px) { .demo-page { padding: 72px 48px 96px; width: auto; margin-left: var(--sp-spine); } }
+.demo-page { max-width: 1360px; margin-inline: auto; padding: 48px 16px 64px; }
+@media (min-width: 768px) { .demo-page { padding: 72px 48px 96px; margin-left: 0; } }
 .demo-page h1 { max-width: 12ch; color: var(--sp-on-green); font-size: clamp(2.75rem, 1rem + 6.4vw, 7rem); font-weight: 700; line-height: 0.95; letter-spacing: -0.045em; }
 .demo-work { display: grid; gap: 40px 24px; margin-top: 56px; }
 .demo-work img { aspect-ratio: 4 / 3; border-radius: 4px; }
@@ -392,15 +411,15 @@ body {
 
   <div class="sp-panel" id="sp-panel">
     <nav aria-label="Main">
-      <ol class="sp-links">
-        <li style="--sp-i: 0"><a href="#work" aria-current="page"><span class="sp-num">01</span><span>Work</span></a></li>
-        <li style="--sp-i: 1"><a href="#reel"><span class="sp-num">02</span><span>Showreel</span></a></li>
-        <li style="--sp-i: 2"><a href="#studio"><span class="sp-num">03</span><span>Studio</span></a></li>
-        <li style="--sp-i: 3"><a href="#process"><span class="sp-num">04</span><span>Process</span></a></li>
-        <li style="--sp-i: 4"><a href="#journal"><span class="sp-num">05</span><span>Journal</span></a></li>
-      </ol>
+      <ul class="sp-links">
+        <li><a href="#work" aria-current="page"><span>Work</span></a></li>
+        <li><a href="#reel"><span>Showreel</span></a></li>
+        <li><a href="#studio"><span>Studio</span></a></li>
+        <li><a href="#process"><span>Process</span></a></li>
+        <li><a href="#journal"><span>Journal</span></a></li>
+      </ul>
     </nav>
-    <div class="sp-meta" style="--sp-i: 5">
+    <div class="sp-meta">
       <div>
         <h2>Studio time, Copenhagen</h2>
         <p><time class="sp-clock" data-sp-clock>Central European Time</time></p>
@@ -446,6 +465,30 @@ body {
 
   root.setAttribute('data-js', '');
   panel.inert = true;
+
+  // The links are written once, in the panel. A copy stands in the spine on wide screens.
+  const spine = root.querySelector('.sp-spine');
+  const mark = root.querySelector('.sp-mark');
+  const list = root.querySelector('.sp-links');
+  [...list.children].forEach((item, i) => item.style.setProperty('--sp-i', i));
+  const rail = document.createElement('nav');
+  rail.className = 'sp-rail';
+  rail.setAttribute('aria-label', 'Main');
+  list.querySelectorAll('a').forEach((link) => rail.append(link.cloneNode(true)));
+  toggle.after(rail);
+
+  // Too many links for the height? First the wordmark shrinks to its sign, then the links go back into the menu.
+  const over = () => spine.scrollHeight > spine.clientHeight + 1 || mark.offsetHeight > mark.parentNode.clientHeight || mark.getBoundingClientRect().top < rail.getBoundingClientRect().bottom + 8;
+  const fit = () => {
+    root.removeAttribute('data-short');
+    root.removeAttribute('data-tight');
+    if (window.innerWidth < 768) return;
+    if (over()) root.setAttribute('data-short', '');
+    if (over()) root.setAttribute('data-tight', '');
+  };
+  window.addEventListener('resize', fit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  fit();
 
   const isOpen = () => root.hasAttribute('data-open');
   const open = () => {

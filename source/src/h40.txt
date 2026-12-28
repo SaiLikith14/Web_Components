@@ -8,11 +8,11 @@
   crit: 'P5 H4 E5 S5 R4 V5 · weakest: H, the balloons shout louder than the headline, so the headline sits on the brightest part',
   doc: {
     what: 'Build a hero for Big Breath, a fictional shop that sells foil letter balloons. The visitor types a word and every letter is blown up as a mirror-like foil balloon with wrinkles along its seam, held by a ribbon.',
-    comp: 'The word floats across the upper two thirds of the screen, as wide as it can be. All ribbons run together to one knot at the bottom, in the middle. The headline stands at the bottom left over two lines, and the form at the bottom right: the word, the foil and the button. On phones long words break into two rows, and the text follows below.',
+    comp: 'The word floats across the upper two thirds of the screen, as wide as it can be. All ribbons run together quickly to one knot at the bottom, in the middle, between the words and the form. The headline stands at the bottom left over two lines, and the form at the bottom right: the word, the foil and the button. On phones long words break into two rows, and the text follows below.',
     art: 'A photo studio with a paper sweep: hot pink at the top falls through coral into warm yellow light on the floor. The foil mirrors softboxes, so each letter has hard white streaks and dark edges. Foils: cobalt, cherry, gold and silver. Titan One for the balloons and the headline, Belanosima for the rest. Ink is a dark plum.',
-    inter: 'Typing changes the balloons at once: a new letter swells up from flat with a small overshoot, a removed one shrinks. The pointer pushes balloons aside, a press punches one back, and all swing home on a soft spring. The price follows the number of letters. The word is filtered to letters, numbers and a few signs.',
+    inter: 'Typing changes the balloons at once: a new letter swells up from flat with a small overshoot, a removed one shrinks. The pointer pushes balloons aside, a press punches one back, and all swing home on a soft spring. The price follows the number of letters. The word is filtered to letters, accents included, numbers and a few signs.',
     acc: 'The headline is a real h1. The word is a labelled text field, the foils are radio buttons, and the price is announced. The balloons are decoration for screen readers, because the field holds the same word. With reduced motion they hang still. Without WebGL or scripting the word is set in the same face, large and flat, on the same studio light.',
-    content: 'Headline: "Blow it out of proportion." Sentence: "Foil letters for news too big for a card." Button: "Order WOW!, $16", counted from the word at four dollars a letter. Say that the shop is a sample.',
+    content: 'Headline: "Blow it out of proportion." Sentence: "Foil letters for news too big for a card." Button: "Order WOW!, $16", counted from the word at four dollars a letter. Say that the shop is a sample. To make it yours, type plain text in the h1, put another word in the value of the field and another price in data-price on the form; the balloons, the button and the sum follow.',
     accept: ['Any letter or number becomes a closed, round balloon without holes in its skin.', 'The word always fits the screen, from one letter to eight.', 'The price is always the number of letters times four.', 'Balloons come to rest a few seconds after the last touch.', 'The headline, the sentence and the button are visible at 1280 by 800.'] } }
 === css
 :root {
@@ -38,8 +38,8 @@
 .bbr-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; }
 .bbr-flat { position: absolute; left: 0; right: 0; top: 30%; text-align: center; color: var(--bbr-cobalt); font: 400 min(19cqi, 34svh)/1 var(--bbr-big); }
 .bbr[data-live] .bbr-flat { opacity: 0; }
-.bbr-words { position: absolute; left: 40px; bottom: 40px; z-index: 2; width: min(48cqi, 680px); pointer-events: none; }
-.bbr-words h1 { font: 400 min(5.6cqi, 5.5rem)/0.98 var(--bbr-big); letter-spacing: -0.01em; }
+.bbr-words { position: absolute; left: 40px; bottom: 40px; z-index: 2; width: min(44cqi, 640px); pointer-events: none; }
+.bbr-words h1 { overflow-wrap: break-word; font: 400 min(5.2cqi, 5.25rem)/1 var(--bbr-big); letter-spacing: -0.01em; }
 .bbr-words p { margin-top: 12px; font-size: 1.375rem; line-height: 1.3; }
 .bbr-form { position: absolute; right: 40px; bottom: 40px; z-index: 2; width: 372px; display: grid; gap: 12px; }
 .bbr-form label { font-size: 1.0625rem; font-weight: 600; }
@@ -75,7 +75,7 @@
     <h1 id="bbr-title">Blow it out of proportion.</h1>
     <p>Foil letters for news too big for a card.</p>
   </div>
-  <form class="bbr-form" novalidate>
+  <form class="bbr-form" data-price="4" novalidate>
     <label>Your word<input class="bbr-word" type="text" value="WOW!" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="bbr-note"></label>
     <fieldset class="bbr-foils">
       <legend>Foil</legend>
@@ -90,12 +90,14 @@
 </section>
 === js
 const stage = $('.bbr-stage'), canvas = $('canvas'), field = $('.bbr-word'), go = $('.bbr-go'), note = $('.bbr-note'), flat = $('.bbr-flat'), still = matchMedia('(prefers-reduced-motion: reduce)');
-const slim = matchMedia('(max-width: 767px), (max-width: 1023px) and (orientation: portrait)'), PRICE = 4;
-let word = 'WOW!', change = () => {}, paint = () => {};
-field.addEventListener('input', () => {
-  const at = field.selectionStart, clean = field.value.toUpperCase().replace(/[^A-Z0-9!?&]/g, ''), off = field.value.length - clean.length; if (clean !== field.value) { field.value = clean; field.setSelectionRange(at - off, at - off); }
-  word = clean; flat.textContent = word; go.textContent = word ? `Order ${word}, $${word.length * PRICE}` : 'Order a word'; note.textContent = off > 0 ? 'Letters, numbers and ! ? & only.' : 'Four dollars a letter, air included. A sample shop.'; change();
-});
+const slim = matchMedia('(max-width: 767px), (max-width: 1023px) and (orientation: portrait)'), PRICE = Number($('form').dataset.price), HINT = note.textContent;
+let word = '', change = () => {}, paint = () => {};
+const clean = () => [...field.value.toUpperCase()].filter((c) => /[\p{L}\p{N}!?&]/u.test(c)).slice(0, field.maxLength).join('');
+function read() {
+  const at = field.selectionStart, now = clean(), off = field.value.length - now.length; if (now !== field.value) { field.value = now; field.setSelectionRange(at - off, at - off); }
+  word = now; flat.textContent = word; go.textContent = word ? `Order ${word}, $${word.length * PRICE}` : 'Order a word'; note.textContent = off > 0 ? 'Letters, numbers and ! ? & only.' : HINT; change();
+}
+field.addEventListener('input', read); read();
 $('form').addEventListener('submit', (e) => { e.preventDefault(); note.textContent = word ? `${word} is in your bag, ${word.length * PRICE} dollars. Nothing is really sold here.` : 'Type a word first. One letter will do.'; if (!word) field.focus(); });
 
 function start(T) {
@@ -160,7 +162,7 @@ function start(T) {
       const s = Math.max(0.02, b.s) * b.size; b.m.position.set(b.x, b.y, b.z); b.m.rotation.set(b.ax, b.turn + b.ay, b.lean + b.az); b.m.scale.set(s * (0.72 + 0.28 * b.s), s * (0.72 + 0.28 * b.s), s * b.s);
       b.under.position.set(b.x * 1.03 + 0.06 * b.size, b.y - 0.17 * b.size, -0.9 * b.size); b.under.scale.set((b.wide + 0.7) * s, 1.65 * s, 1);
       const p = b.string.geometry.attributes.position, a = b.lean + b.az, x0 = b.x + Math.sin(a) * 0.46 * s, y0 = b.y - Math.cos(a) * 0.46 * s, w = 0.011 * b.size; // a ribbon that hangs from the letter and twists on its way to the knot
-      for (let i = 0; i <= SEG; i++) { const t = i / SEG, e = 1 - (1 - t) ** 2.8, x = x0 + (knot[0] - x0) * e + Math.sin(t * 9 + b.hx * 3) * 0.022 * b.size * Math.sin(t * 3.14), y = y0 + (knot[1] - y0) * t, r = t * 11 + b.hx * 2; p.setXYZ(i * 2, x - w * Math.cos(r), y, b.z * (1 - t) - 0.1 * b.size - w * Math.sin(r)); p.setXYZ(i * 2 + 1, x + w * Math.cos(r), y, b.z * (1 - t) - 0.1 * b.size + w * Math.sin(r)); }
+      for (let i = 0; i <= SEG; i++) { const t = i / SEG, e = 1 - (1 - t) ** 5.2, x = x0 + (knot[0] - x0) * e + Math.sin(t * 9 + b.hx * 3) * 0.022 * b.size * Math.sin(t * 3.14), y = y0 + (knot[1] - y0) * t, r = t * 11 + b.hx * 2; p.setXYZ(i * 2, x - w * Math.cos(r), y, b.z * (1 - t) - 0.1 * b.size - w * Math.sin(r)); p.setXYZ(i * 2 + 1, x + w * Math.cos(r), y, b.z * (1 - t) - 0.1 * b.size + w * Math.sin(r)); }
       p.needsUpdate = true; b.string.geometry.computeVertexNormals();
     }
     renderer.render(scene, camera);
@@ -185,6 +187,6 @@ function start(T) {
   function size() { W = canvas.clientWidth; H = canvas.clientHeight; renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(W, H, false); camera.aspect = W / H; camera.position.set(0, 0, 9); camera.updateProjectionMatrix(); view.h = 2 * 9 * Math.tan((12 * Math.PI) / 180); view.w = view.h * camera.aspect; place(); pose(); wake(); }
   for (const r of $$('input[type=radio]')) r.addEventListener('change', () => { paint(); for (const b of list) b.vs -= 1.6; wake(); pose(); });
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) wake(); }).observe(canvas); canvas.addEventListener('webglcontextlost', () => { delete root.dataset.live; });
-  document.fonts.load(`400 100px ${FACE}`, 'WOW!').catch(() => {}).then(() => { paint(); change(); size(); root.dataset.live = ''; new ResizeObserver(() => { if (canvas.clientWidth !== W || canvas.clientHeight !== H) size(); }).observe(canvas); });
+  document.fonts.load(`400 100px ${FACE}`, word).catch(() => {}).then(() => { paint(); change(); size(); root.dataset.live = ''; new ResizeObserver(() => { if (canvas.clientWidth !== W || canvas.clientHeight !== H) size(); }).observe(canvas); });
 }
 import('{{three}}').then(start).catch((e) => console.info('Shown without 3D:', e.message));

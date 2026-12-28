@@ -1,14 +1,14 @@
 # Two Doors
 
-Build a hero for Bothways, a fictional marketplace where people hire freelancers and freelancers find projects. Two kinds of visitor arrive, so the screen has two halves with one question each. The half a visitor turns to slides open and shows three samples of what is inside.
+Build a hero for Bothways, a fictional marketplace where people hire freelancers and freelancers find projects. Two kinds of visitor arrive, so the screen has two halves with one question each. Each half shows one sample of what is inside, and the half a visitor turns to slides open and shows three.
 
 ## Composition
 
-Two full-height photographs meet in the middle under a shared top row: hands drawing plans at a desk on the left, a small bakery on the right. Each half has a giant question at the top left, with one sentence and one button at the bottom. The right half is a full-width panel that lies on top of the left one, moved over by half the screen. Opening a side moves this panel to 64% or 36%, and the space it frees shows a short list along the outer edge. On phones the halves stack at natural height, and both lists are visible.
+Two full-height photographs meet in the middle under a shared top row: hands drawing plans at a desk on the left, a small bakery on the right. Each half has a giant question at the top left, and at the bottom one line of its list, one sentence and one button. The right half is a full-width panel that lies on top of the left one, moved over by half the screen. Opening a side moves this panel to 64% or 36%, and two more lines of the list appear above the first, on a soft dark shade. On phones the halves stack at natural height, and both lists are visible.
 
 ## Art direction
 
-One photograph for each visitor: someone doing the work, and a place that needs it done. Both are dark and warm, under the same near-black wash, stronger at the top and bottom where the words are. White text and white buttons with dark words on both sides. Set everything in Familjen Grotesk, 600 for the questions with tight spacing. No icons and no dividing line. Credit both photographers on the page.
+One photograph for each visitor: someone doing the work, and a place that needs it done. Both are warm, under the same near-black wash, which is strong only at the top and bottom where the words are, so the photos stay bright in the middle. White text and white buttons with dark words on both sides. Set everything in Familjen Grotesk, 600 for the questions with tight spacing. No icons and no dividing line. Credit both photographers on the page.
 
 ## Exact values
 
@@ -19,7 +19,7 @@ Match these values. They were measured from the finished component.
 - `#140e0b` bg (page background, fills)
 - `#fbf8f3` ink (text, fills)
 - `#1e1713` dark (text)
-- `#faf8f2 at 40%` line (lines)
+- `#fbf8f2 at 55%` line (lines)
 - `#fbf8f3` focus (focus ring)
 
 **Type and sizes**
@@ -38,7 +38,7 @@ Both halves are ordinary content in reading order: question, sentence, button, l
 
 ## Content
 
-One headline in two parts: "Need it done?" and "Need the work?" Sentences: "Meet people who do this every day." and "Pick projects that pay what they say." Buttons: "Find a freelancer" and "Find a project". Three invented people and three invented projects with sample prices.
+One headline in two parts: "Need it done?" and "Need the work?" Sentences: "Meet people who do this every day." and "Pick projects that pay what they say." Buttons: "Find a freelancer" and "Find a project". Three invented people and three invented projects with sample prices. To use your own, type over both questions, the sentences and the lists in the HTML, and swap the two photos; tall photos with hands at work or a room suit it best. Long questions are set smaller, and both halves always share one size. Buyers and sellers, tenants and owners, or parents and schools fit the same two halves.
 
 ## Dependencies
 

@@ -43,8 +43,7 @@ body { background: var(--so-bg); color: var(--so-ink); font-family: var(--so-fon
 .so-top p { font-size: 1.5rem; }
 .so-top a { padding: 8px 16px; background: var(--so-paper); color: inherit; text-underline-offset: 5px; pointer-events: auto; }
 .so-top a:hover { text-decoration-thickness: 3px; }
-.so-word { position: relative; margin-top: auto; color: var(--so-pink); font: 400 min(13.4cqi, 21svh)/1.42 var(--so-wide); letter-spacing: -0.04em; white-space: nowrap; pointer-events: none; }
-.so-word span { display: block; }
+.so-word { position: relative; margin-top: auto; color: var(--so-pink); font: 400 min(13.4cqi, 21svh)/1.42 var(--so-wide); letter-spacing: -0.04em; pointer-events: none; }
 .so[data-live] .so-word { opacity: 0; }
 .so-say { position: relative; max-width: 19em; margin-block: 16px 20px; font-size: 1.5rem; font-weight: 500; line-height: 1.2; pointer-events: none; }
 .so-go { position: relative; align-self: flex-start; min-height: 56px; padding: 0 28px; border: 2px solid var(--so-ink); background: var(--so-ink); color: var(--so-paper); font: 700 1.25rem/1 var(--so-font); cursor: pointer; }
@@ -82,7 +81,7 @@ body { background: var(--so-bg); color: var(--so-ink); font-family: var(--so-fon
     <div class="so-photo"><img src="https://images.unsplash.com/photo-1470081766425-a75c92adff0b?w=1600&amp;q=80&amp;auto=format&amp;fit=crop" alt="A blue and yellow macaw against a bright sky" style="object-position:50% 22%" crossorigin="anonymous" fetchpriority="high"></div>
     <canvas aria-hidden="true"></canvas>
     <div class="so-top"><p>Third Pull</p><a href="#">Visit the press</a></div>
-    <h1 class="so-word" id="so-word" aria-label="Slightly off."><span>Slightly</span><span>off.</span></h1>
+    <h1 class="so-word" id="so-word">Slightly off.</h1>
     <p class="so-say">Posters pulled by hand in three bright inks, never quite the same twice.</p>
     <button class="so-go" type="button" data-primary>Print my poster</button>
     <div class="so-press" role="group" aria-label="Printing press">
@@ -103,6 +102,39 @@ body { background: var(--so-bg); color: var(--so-ink); font-family: var(--so-fon
   const canvas = $('canvas'), img = $('.so-photo img'), frame = $('.so-photo'), word = $('.so-word'), off = $('[data-off]');
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   $('[data-primary]').addEventListener('click', () => { $('.so-note span').textContent = 'Ink is drying. This is a demo, so nothing is sent.'; });
+
+  // Any headline works. Type plain text in the heading: it is split into even lines and only shrinks when it has to.
+  // To choose the lines yourself, wrap each one in a <span>. room() returns the space the words may use, in pixels.
+  const typed = new WeakMap();
+  function fitHeadline(h, { lines = 3, room }) {
+    if (!typed.has(h)) typed.set(h, { words: h.textContent.trim().split(/\s+/), own: [...h.querySelectorAll(':scope > span')].map((s) => s.textContent.trim().replace(/\s+/g, ' ')).filter(Boolean) });
+    h.style.fontSize = '';
+    const { words, own } = typed.get(h), css = getComputedStyle(h), cap = parseFloat(css.fontSize), high = (parseFloat(css.lineHeight) || cap * 1.1) / cap, { width, height } = room();
+    const pen = fitHeadline.pen ??= document.createElement('canvas').getContext('2d');
+    pen.font = `${css.fontStyle} ${css.fontWeight} ${cap}px ${css.fontFamily}`; pen.letterSpacing = css.letterSpacing === 'normal' ? '0px' : css.letterSpacing;
+    const long = (t) => pen.measureText(css.textTransform === 'uppercase' ? t.toUpperCase() : t).width, size = (set) => Math.min(cap, (cap * width) / Math.max(...set.map(long)), height / (set.length * high));
+    // The most even way to break the words into n lines
+    const split = (from, n) => {
+      if (n === 1) return [words.slice(from).join(' ')];
+      let best = null, least = Infinity;
+      for (let i = from + 1; i <= words.length - n + 1; i++) { const set = [words.slice(from, i).join(' '), ...split(i, n - 1)], w = Math.max(...set.map(long)); if (w < least) { least = w; best = set; } }
+      return best;
+    };
+    const ways = Array.from({ length: Math.min(lines, words.length) }, (_, i) => split(0, i + 1)), top = Math.max(...ways.map(size));
+    const set = own.length > 1 && size(own) >= top * 0.8 ? own : ways.find((w) => size(w) >= top * 0.94), px = Math.floor(size(set) * 10) / 10;
+    h.removeAttribute('aria-label');
+    h.replaceChildren(...set.flatMap((t, i) => { const s = document.createElement('span'); s.style.display = 'block'; s.style.whiteSpace = 'nowrap'; s.textContent = t; return i ? [' ', s] : [s]; }));
+    h.style.fontSize = `${px}px`;
+    return { lines: set, px };
+  }
+
+  const ready = document.fonts.load('400 100px Boldonse', word.textContent).catch(() => {}).then(() => document.fonts.ready);
+  const narrow = matchMedia('(max-width: 767px), (max-width: 1023px) and (orientation: portrait)');
+  // The headline stays on the bare paper beside the photo, in the height that the other parts leave free
+  const fit = () => fitHeadline(word, { lines: 4, room: () => {
+    const top = $('.so-top'), left = top.offsetLeft; if (narrow.matches) return { width: top.clientWidth, height: innerHeight * 0.4 };
+    const others = [...root.children].filter((c) => ![word, canvas, frame].includes(c)).reduce((h, c) => h + c.offsetHeight, 0); return { width: frame.offsetLeft - left - 20, height: root.clientHeight - others - 110 };
+  } });
 
   const PRESS = `#version 300 es
   precision highp float;
@@ -154,6 +186,7 @@ body { background: var(--so-bg); color: var(--so-ink); font-family: var(--so-fon
     gl.bindTexture(gl.TEXTURE_2D, photo); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img); gl.generateMipmap(gl.TEXTURE_2D); setup(gl.LINEAR_MIPMAP_LINEAR);
     let W = 0, H = 0, k = 1, raf = 0, last = 0, lens = 0, lensTo = 0, mouse = [0, 0], shift = Number(off.value), on = [1, 1, 1], onTo = [1, 1, 1];
     function size() {
+      fit();
       W = root.clientWidth; H = root.clientHeight; k = Math.min(devicePixelRatio || 1, 2); canvas.width = W * k; canvas.height = H * k; gl.viewport(0, 0, canvas.width, canvas.height);
       const box = root.getBoundingClientRect(), f = frame.getBoundingClientRect(), cs = getComputedStyle(word), r = document.createRange(), walk = document.createTreeWalker(word, NodeFilter.SHOW_TEXT);
       pen.canvas.width = W * k; pen.canvas.height = H * k; pen.setTransform(k, 0, 0, k, 0, 0); pen.font = `400 ${cs.fontSize} ${cs.fontFamily}`; pen.letterSpacing = cs.letterSpacing;
@@ -175,8 +208,10 @@ body { background: var(--so-bg); color: var(--so-ink); font-family: var(--so-fon
     $$('[data-ink]').forEach((c) => c.addEventListener('change', () => { onTo[c.dataset.ink] = c.checked ? 1 : 0; wake(); }));
     off.addEventListener('input', () => { off.setAttribute('aria-valuetext', `${off.value} of 30`); wake(); });
     canvas.addEventListener('webglcontextlost', () => { delete root.dataset.live; });
-    document.fonts.load('400 100px Boldonse', 'Slightly off.').catch(() => {}).then(() => document.fonts.ready).then(() => { root.dataset.live = ''; size(); new ResizeObserver(() => { if (root.clientWidth !== W || root.clientHeight !== H) size(); }).observe(root); });
+    ready.then(() => { root.dataset.live = ''; size(); new ResizeObserver(() => { if (root.clientWidth !== W || root.clientHeight !== H) size(); }).observe(root); });
+    return true;
   }
+  ready.then(() => { fit(); new ResizeObserver(() => { if (root.dataset.live === undefined) fit(); }).observe(root); }); // also when there is no WebGL
   const begin = () => { try { start(); } catch (e) { console.warn(e.message); } };
   img.complete && img.naturalWidth ? begin() : img.addEventListener('load', begin, { once: true });
 

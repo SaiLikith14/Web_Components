@@ -179,7 +179,9 @@ body {
   .rb[data-js] .rb-wrap { flex-wrap: nowrap; min-height: 76px; }
   .rb[data-js] .rb-nav { flex-basis: auto; align-self: stretch; }
   .rb[data-js] .rb-menu {
-    position: relative;
+    position: absolute;
+    top: 0;
+    left: 0;
     isolation: isolate;
     display: flex;
     flex-direction: column;
@@ -204,7 +206,8 @@ body {
   .rb[data-js] .rb-menu::before { inset: 0; }
   .rb[data-js] .rb-menu:hover { transform: translateY(-112px); }
   .rb[data-js][data-open] .rb-menu { transform: translateY(-96px); }
-  .rb-menu-wrap { position: relative; z-index: 2; height: 100%; clip-path: inset(0 -24px -200px -24px); }
+  /* The ribbon hangs from the top edge out of the flow, so the bar is only as tall as the shop name. */
+  .rb[data-js] .rb-menu-wrap { position: relative; z-index: 2; width: 76px; height: 76px; clip-path: inset(0 -24px -200px -24px); }
 
   .rb[data-js] .rb-list {
     display: none;
@@ -227,15 +230,16 @@ body {
 
 /* Tablet and desktop: ribbons hang from the top edge */
 @media (min-width: 768px) {
-  .rb-wrap { padding: 0 24px; flex-wrap: nowrap; min-height: 112px; }
-  .rb-word { padding-block: 32px 24px; }
+  .rb-wrap { padding: 0 24px; flex-wrap: nowrap; min-height: 116px; }
+  .rb-word { flex: none; padding-block: 32px 24px; }
   .rb-word-name { font-size: 1.75rem; }
-  .rb-nav { flex-basis: auto; }
+  .rb-nav { flex: 0 1 auto; min-width: 0; }
   .rb-list { display: flex; gap: 8px; padding: 0; }
   .rb-list li {
     border-top: 0;
-    width: clamp(84px, 7.4vw, 104px);
-    height: 112px;
+    flex: 0 1 clamp(84px, 8.4vw, 108px);
+    min-width: 0;
+    height: 116px;
     clip-path: inset(0 -24px -200px -24px);
   }
   .rb-ribbon {
@@ -250,12 +254,12 @@ body {
     color: var(--rb-on);
     text-align: center;
     filter: drop-shadow(0 4px 6px var(--rb-shadow));
-    transform: translateY(-96px);
+    transform: translateY(-88px);
     transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
   }
   .rb-ribbon::before { inset: 0; width: auto; height: auto; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 18px), 0 100%); }
   .rb-ribbon[aria-current="page"]::before { height: auto; }
-  .rb-label { font-size: 0.9375rem; }
+  .rb-label { font-size: 0.9375rem; line-height: 1.15; white-space: normal; text-wrap: balance; }
   .rb-ribbon[aria-current="page"] .rb-label { text-decoration: none; }
   .rb-note {
     min-height: 2.5em;
@@ -267,14 +271,14 @@ body {
     transition: opacity 200ms ease-out 80ms;
   }
   .rb-ribbon:hover,
-  .rb-ribbon:focus-visible { transform: translateY(-68px); }
+  .rb-ribbon:focus-visible { transform: translateY(-60px); }
   .rb-ribbon:hover .rb-label { text-decoration: none; }
   .rb-ribbon:hover .rb-note,
   .rb-ribbon:focus-visible .rb-note,
   .rb-ribbon[aria-current="page"] .rb-note { opacity: 1; }
-  .rb-ribbon[aria-current="page"] { transform: translateY(-52px); }
+  .rb-ribbon[aria-current="page"] { transform: translateY(-44px); }
   .rb-ribbon[aria-current="page"]:hover,
-  .rb-ribbon[aria-current="page"]:focus-visible { transform: translateY(-44px); }
+  .rb-ribbon[aria-current="page"]:focus-visible { transform: translateY(-36px); }
   .rb-ribbon:active { filter: drop-shadow(0 2px 3px var(--rb-shadow)); }
   .rb-ribbon:active .rb-label { color: var(--rb-on); }
 }

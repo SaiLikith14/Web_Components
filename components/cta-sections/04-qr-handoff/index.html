@@ -50,17 +50,19 @@ body { background: var(--qr-bg); color: var(--qr-ink); font-family: var(--qr-fon
 .qr-open { display: none; }
 
 .qr-code { display: flex; flex-direction: column; gap: 12px; }
-.qr-box { width: min(48vw, 100svh - 160px, 700px); aspect-ratio: 1; border-radius: 12px; background: var(--qr-paper); }
+.qr-box { width: min(48vw, 100svh - 176px, 700px); aspect-ratio: 1; border-radius: 12px; background: var(--qr-paper); }
 .qr-box svg { display: block; width: 100%; height: 100%; fill: var(--qr-ink); }
 .qr-box svg[data-new] { animation: qr-wipe 420ms cubic-bezier(0.3, 0.8, 0.3, 1); }
-.qr-link { font-weight: 500; overflow-wrap: anywhere; user-select: all; }
+.qr-point { font-size: 1.375rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.03em; }
+.qr-link { margin-top: -4px; overflow-wrap: anywhere; user-select: all; }
 @keyframes qr-wipe { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
 
 @media (max-width: 859px) {
-  .qr { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 32px 20px; }
-  .qr-title { font-size: clamp(2.75rem, 13vw, 5rem); }
-  .qr-line { font-size: 1.1875rem; }
-  .qr-box { width: 100%; max-width: 420px; }
+  .qr { grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr auto; gap: 16px; padding: 32px 20px 24px; }
+  .qr-title { font-size: clamp(3rem, 17vw, 7rem); }
+  .qr-line { font-size: 1.25rem; }
+  .qr-box, .qr-point { display: none; }
+  .qr-link { margin: 0; }
 }
 @media (max-width: 859px), (pointer: coarse) {
   .qr-open { display: inline-grid; }
@@ -81,16 +83,17 @@ body { background: var(--qr-bg); color: var(--qr-ink); font-family: var(--qr-fon
   <section class="qr" aria-labelledby="qr-title">
     <div class="qr-side">
       <div>
-        <h2 class="qr-title" id="qr-title">Point your phone here. Then sing.</h2>
+        <h2 class="qr-title" id="qr-title">Learn your part by ear.</h2>
         <p class="qr-line">Pocket Choir plays the other three parts. It listens and tells you when you drift.</p>
       </div>
       <div>
+        <!-- Each choice holds the full link that its code opens. -->
         <fieldset class="qr-voices" data-voices>
           <legend>Which part do you sing?</legend>
-          <label><input type="radio" name="qr-voice" value="soprano">Soprano</label>
-          <label><input type="radio" name="qr-voice" value="alto" checked>Alto</label>
-          <label><input type="radio" name="qr-voice" value="tenor">Tenor</label>
-          <label><input type="radio" name="qr-voice" value="bass">Bass</label>
+          <label><input type="radio" name="qr-voice" value="https://pocketchoir.example/soprano">Soprano</label>
+          <label><input type="radio" name="qr-voice" value="https://pocketchoir.example/alto" checked>Alto</label>
+          <label><input type="radio" name="qr-voice" value="https://pocketchoir.example/tenor">Tenor</label>
+          <label><input type="radio" name="qr-voice" value="https://pocketchoir.example/bass">Bass</label>
         </fieldset>
         <div class="qr-act">
           <a class="qr-go qr-open" href="#" data-open>Open the app</a>
@@ -101,6 +104,7 @@ body { background: var(--qr-bg); color: var(--qr-ink); font-family: var(--qr-fon
     </div>
     <div class="qr-code">
       <div class="qr-box" data-box></div>
+      <p class="qr-point">Point your phone at the code.</p>
       <p class="qr-link" data-link>https://pocketchoir.example/alto</p>
     </div>
   </section>
@@ -181,13 +185,13 @@ body { background: var(--qr-bg); color: var(--qr-ink); font-family: var(--qr-fon
 
   const link = $('[data-link]'), say = $('[data-say]');
   function draw(fresh) {
-    const voice = $('input:checked').value, url = `https://pocketchoir.example/${voice}`, grid = encode(url), n = grid.length;
+    const url = $('input:checked')?.value ?? link.textContent.trim(), grid = encode(url), n = grid.length;
     const path = grid.flatMap((r, y) => r.map((on, x) => (on ? `M${x} ${y}h1v1h-1z` : ''))).join('');
-    $('[data-box]').innerHTML = `<svg viewBox="-4 -4 ${n + 8} ${n + 8}" role="img" aria-label="QR code that opens Pocket Choir for ${voice}" shape-rendering="crispEdges"${fresh ? ' data-new' : ''}><path d="${path}"/></svg>`;
-    link.textContent = url;
+    $('[data-box]').innerHTML = `<svg viewBox="-4 -4 ${n + 8} ${n + 8}" role="img" aria-label="QR code for ${url}" shape-rendering="crispEdges"${fresh ? ' data-new' : ''}><path d="${path}"/></svg>`;
+    link.textContent = $('[data-open]').href = url;
     say.textContent = '';
   }
-  $('[data-voices]').addEventListener('change', () => draw(true));
+  $('[data-voices]')?.addEventListener('change', () => draw(true));
   $('[data-copy]').addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(link.textContent);
@@ -197,6 +201,7 @@ body { background: var(--qr-bg); color: var(--qr-ink); font-family: var(--qr-fon
       say.textContent = 'The link is selected. Copy it from there.';
     }
   });
+  // Delete this line once your link is real.
   $('[data-open]').addEventListener('click', (e) => { e.preventDefault(); say.textContent = 'This is a demo, so there is no app to open.'; });
   draw();
 })();

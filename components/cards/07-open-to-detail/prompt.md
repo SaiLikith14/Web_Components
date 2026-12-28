@@ -4,32 +4,11 @@ Build a plant shelf for Leafhold, a fictional houseplant shop. Eight portraits o
 
 ## Composition
 
-A headline and one sentence at the top left, then a grid of four columns by two rows. Photos are 4:5 with the name underneath. The open sheet covers the screen: the photo on the left at the same 4:5 shape, and on the right the name, one useful sentence, a list of light, water and pets, and the arrows. On phones the grid has two columns and the sheet stacks, with the photo on top.
+A headline and one sentence at the top left, then a grid of four columns by two rows. Photos are 4:5 with the name and price underneath. The open sheet covers the screen: the photo on the left at the same 4:5 shape, and on the right the name, one useful sentence, a list of light, water and pets, then the price beside one solid order link, and under it a quieter way back and the arrows. On phones the grid has two columns and the sheet stacks, with the photo on top.
 
 ## Art direction
 
 A deep leaf green field and pale green-white text. The photos share one warm beige backdrop, so the set looks like one shoot. The sheet is that pale tone with dark green text. Set everything in Onest, 500 for headings with tight spacing. Photos have 6px corners. No shadows and no icons for care facts.
-
-## Exact values
-
-Match these values. They were measured from the finished component.
-
-**Colours**
-
-- `#173f24` bg (page background, fills, hover)
-- `#edf5e6` ink (text, hover)
-- `#c0d1b7` soft (text)
-- `#eaf2e2` sheet (fills, text, hover)
-- `#092613` dark (text, lines, fills)
-- `#3b5842` mid (text)
-- `#b2c4ae` line (lines)
-- `#bbab9a` wait (fills)
-- `#edf5e6` focus (focus ring, hover)
-
-**Type and sizes**
-
-- Largest words ("Plants that forgive you") at 1440px wide: Onest, 76px, weight 500, line height 1, letter spacing -0.055em. At 390px wide: 40px.
-- Body text: Onest, 19px, weight 400, line height 1.45, letter spacing 0, in `#c0d1b7`.
 
 ## Interaction
 
@@ -41,7 +20,7 @@ Use a native `dialog`, so focus stays inside, Escape closes it and focus returns
 
 ## Content
 
-Headline: "Plants that forgive you." Eight common houseplants with true, general care advice: light, water and whether it is safe for pets. Credit the photographer.
+Headline: "Plants that forgive you." It is plain text and wraps by itself. Eight common houseplants with true, general care advice: light, water and whether it is safe for pets, and each with a sample price and a link to its own page. Everything in the sheet is read from the list item of that plant, so change it there once. Any upright photo works, for dishes, chairs or people too; without a price, leave out that line. Credit the photographer.
 
 ## Dependencies
 
@@ -56,5 +35,5 @@ Use the project's own component structure, fonts, spacing and colour tokens wher
 - The photo starts and ends exactly on its place in the grid.
 - Closing after stepping to another plant returns to that plant.
 - Escape, the close button and a press outside the sheet all close it.
-- Care facts match the plant in the photo.
+- Care facts, price and link match the plant in the photo.
 - The sheet fits a phone without sideways scrolling.

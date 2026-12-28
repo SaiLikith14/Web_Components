@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Open to Detail cards for Leafhold</title>
-<meta name="description" content="A grid of houseplants where the photo you press grows into a full care sheet and flies back.">
+<meta name="description" content="A grid of houseplants where the photo you press grows into a care sheet with a price and order button.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
@@ -49,7 +49,10 @@ body { background: var(--od-bg); color: var(--od-ink); font-family: var(--od-fon
 .od-pic:active img { transform: scale(1.01); }
 .od-pic[data-away] img { visibility: hidden; }
 .od-card h3 { order: 1; margin-top: 12px; font-size: 1.1875rem; font-weight: 500; letter-spacing: -0.02em; }
-.od-care { order: 2; margin-top: 8px; color: var(--od-soft); }
+.od-price { order: 2; color: var(--od-soft); }
+.od-buy { order: 4; margin-top: 8px; color: inherit; text-underline-offset: 4px; }
+.od[data-js] .od-buy { display: none; }
+.od-care { order: 3; margin-top: 8px; color: var(--od-soft); }
 .od[data-js] .od-care { display: none; }
 .od-care dt { font-weight: 600; }
 
@@ -65,13 +68,17 @@ body { background: var(--od-bg); color: var(--od-ink); font-family: var(--od-fon
 .od-facts > div { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 16px; padding-block: 12px; border-bottom: 1px solid var(--od-line); }
 .od-facts dt { color: var(--od-mid); }
 .od-facts dd { font-weight: 500; }
-.od-nav { display: flex; gap: 8px; margin-top: 32px; }
+.od-pay { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 28px; }
+.od-pay b { font-size: 1.75rem; font-weight: 500; letter-spacing: -0.04em; }
+.od-order { display: grid; flex: 1; place-items: center; min-height: 60px; padding: 0 28px; border-radius: 6px; background: var(--od-dark); color: var(--od-sheet); font-size: 1.125rem; font-weight: 500; text-decoration: none; white-space: nowrap; }
+.od-order:hover { background: var(--od-bg); }
+.od-order:active { transform: scale(0.98); }
+.od-nav { display: flex; gap: 8px; margin-top: 12px; }
 .od-arrow, .od-close { display: grid; place-items: center; min-height: 52px; border: 1px solid var(--od-dark); border-radius: 6px; background: transparent; color: inherit; font: 500 1.0625rem/1 var(--od-font); cursor: pointer; }
 .od-arrow { width: 52px; padding: 0; }
 .od-arrow svg { width: 24px; height: 24px; }
-.od-close { padding-inline: 24px; border-color: var(--od-dark); background: var(--od-dark); color: var(--od-sheet); }
-.od-arrow:hover { background: var(--od-dark); color: var(--od-sheet); }
-.od-close:hover { background: var(--od-bg); }
+.od-close { flex: 1; padding-inline: 20px; white-space: nowrap; }
+:is(.od-arrow, .od-close):hover { background: var(--od-dark); color: var(--od-sheet); }
 .od-arrow:active, .od-close:active { transform: scale(0.97); }
 .od-sheet :focus-visible { outline-color: var(--od-dark); }
 .od-credit { margin-top: 40px; color: var(--od-soft); font-size: 0.875rem; }
@@ -83,13 +90,15 @@ body { background: var(--od-bg); color: var(--od-ink); font-family: var(--od-fon
   .od-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 12px; margin-top: 24px; }
   .od-card h3 { font-size: 1.0625rem; }
   .od-body { grid-template-columns: minmax(0, 1fr); gap: 24px; align-content: start; padding: 16px 16px 32px; }
-  .od-photo { width: min(100%, calc(52dvh * 0.8)); margin-inline: auto; }
+  .od-photo { margin-inline: auto; }
   .od-tip { margin-top: 8px; font-size: 1.0625rem; }
-  .od-facts, .od-nav { margin-top: 20px; }
+  .od-facts, .od-pay { margin-top: 20px; }
+  .od-photo { width: min(100%, calc(44dvh * 0.8)); }
+  .od-facts > div { padding-block: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .od-pic img { transition: none; }
-  .od-pic:is(:hover, :active) img, .od-arrow:active, .od-close:active { transform: none; }
+  .od-pic:is(:hover, :active) img, .od-arrow:active, .od-close:active, .od-order:active { transform: none; }
 }
 </style>
 </head>
@@ -99,16 +108,16 @@ body { background: var(--od-bg); color: var(--od-ink); font-family: var(--od-fon
     <h2 class="od-title" id="od-title">Plants that forgive you</h2>
     <p class="od-lede">Eight that live through holidays, dark corners and good intentions.</p>
     <ul class="od-grid" data-grid>
-      <li class="od-card"><h3>Bird of paradise</h3><button class="od-pic" type="button" aria-label="Care for bird of paradise"><img src="https://images.unsplash.com/photo-1698659036245-35d318caeea5?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="Bird of paradise plant in a white pot against a beige wall" style="object-position:50% 45%"></button><dl class="od-care"><div><dt>Good to know</dt><dd>Its big leaves split along the veins on purpose, so do not trim them.</dd></div><div><dt>Light</dt><dd>As much as you have</dd></div><div><dt>Water</dt><dd>When the top of the soil is dry</dd></div><div><dt>Pets</dt><dd>Keep out of reach</dd></div></dl></li>
-      <li class="od-card"><h3>Monstera</h3><button class="od-pic" type="button" aria-label="Care for monstera"><img src="https://images.unsplash.com/photo-1700213040248-254e9267dd3e?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="Monstera in a speckled cream pot against a beige backdrop" style="object-position:50% 45%"></button><dl class="od-care"><div><dt>Good to know</dt><dd>Young leaves are whole. The holes come with age and light.</dd></div><div><dt>Light</dt><dd>Bright, out of direct sun</dd></div><div><dt>Water</dt><dd>About once a week in summer</dd></div><div><dt>Pets</dt><dd>Keep out of reach</dd></div></dl></li>
-      <li class="od-card"><h3>Snake plant</h3><button class="od-pic" type="button" aria-label="Care for snake plant"><img src="https://images.unsplash.com/photo-1696508902069-c4bf13d19701?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="Snake plant in a cream pot held up in two hands" style="object-position:50% 45%"></button><dl class="od-care"><div><dt>Good to know</dt><dd>Too much water is the only thing that really upsets it.</dd></div><div><dt>Light</dt><dd>Anything from dim to bright</dd></div><div><dt>Water</dt><dd>Every few weeks, once fully dry</dd></div><div><dt>Pets</dt><dd>Keep out of reach</dd></div></dl></li>
-      <li class="od-card"><h3>ZZ plant</h3><button class="od-pic" type="button" aria-label="Care for ZZ plant"><img src="https://images.unsplash.com/photo-1714379773066-7ac70b36ed50?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="ZZ plant in a white pot with hands reaching to its leaves" style="object-position:50% 45%"></button><dl class="od-care"><div><dt>Good to know</dt><dd>It keeps its own water in thick roots that look like potatoes.</dd></div><div><dt>Light</dt><dd>Copes well with little</dd></div><div><dt>Water</dt><dd>Every few weeks, once fully dry</dd></div><div><dt>Pets</dt><dd>Keep out of reach</dd></div></dl></li>
-      <li class="od-card"><h3>Philodendron Birkin</h3><button class="od-pic" type="button" aria-label="Care for philodendron Birkin"><img src="https://images.unsplash.com/photo-1721908372480-1701f57c446d?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="Striped-leaf philodendron in a two-tone pot held in one hand" style="object-position:50% 45%" loading="lazy"></button><dl class="od-care"><div><dt>Good to know</dt><dd>No two leaves have the same stripes, and new ones start out paler.</dd></div><div><dt>Light</dt><dd>Bright, out of direct sun</dd></div><div><dt>Water</dt><dd>When the top of the soil is dry</dd></div><div><dt>Pets</dt><dd>Keep out of reach</dd></div></dl></li>
-      <li class="od-card"><h3>Dracaena</h3><button class="od-pic" type="button" aria-label="Care for dracaena"><img src="https://images.unsplash.com/photo-1696508338311-0e7e9bbf0fe7?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="Dracaena with a slim cane in a pot held up by two hands" style="object-position:50% 40%" loading="lazy"></button><dl class="od-care"><div><dt>Good to know</dt><dd>Brown tips often come from tap water. Try rain or filtered water.</dd></div><div><dt>Light</dt><dd>Medium, out of direct sun</dd></div><div><dt>Water</dt><dd>When the top half of the soil is dry</dd></div><div><dt>Pets</dt><dd>Keep out of reach</dd></div></dl></li>
-      <li class="od-card"><h3>Bird’s nest fern</h3><button class="od-pic" type="button" aria-label="Care for bird’s nest fern"><img src="https://images.unsplash.com/photo-1721305471584-9e2a0348c8f8?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="Fern with long wavy glossy fronds in a pot held by two hands" style="object-position:50% 45%" loading="lazy"></button><dl class="od-care"><div><dt>Good to know</dt><dd>Water around the edge. A wet middle can rot.</dd></div><div><dt>Light</dt><dd>Soft light or shade</dd></div><div><dt>Water</dt><dd>Keep the soil slightly damp</dd></div><div><dt>Pets</dt><dd>Safe for cats and dogs</dd></div></dl></li>
-      <li class="od-card"><h3>Cylindrical snake plant</h3><button class="od-pic" type="button" aria-label="Care for cylindrical snake plant"><img src="https://images.unsplash.com/photo-1703673088200-34985b080848?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="Cylindrical snake plant in a cream pot resting on one hand" style="object-position:50% 45%" loading="lazy"></button><dl class="od-care"><div><dt>Good to know</dt><dd>The round leaves store water, a trick from dry parts of Angola.</dd></div><div><dt>Light</dt><dd>Anything from dim to bright</dd></div><div><dt>Water</dt><dd>Every few weeks, once fully dry</dd></div><div><dt>Pets</dt><dd>Keep out of reach</dd></div></dl></li>
+      <li class="od-card"><h3>Bird of paradise</h3><p class="od-price">$64</p><button class="od-pic" type="button" aria-label="Care for bird of paradise"><img src="https://images.unsplash.com/photo-1698659036245-35d318caeea5?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="Bird of paradise plant in a white pot against a beige wall" style="object-position:50% 45%"></button><dl class="od-care"><div><dt>Good to know</dt><dd>Its big leaves split along the veins on purpose, so do not trim them.</dd></div><div><dt>Light</dt><dd>As much as you have</dd></div><div><dt>Water</dt><dd>When the top of the soil is dry</dd></div><div><dt>Pets</dt><dd>Keep out of reach</dd></div></dl><a class="od-buy" href="#bird-of-paradise">Order this plant</a></li>
+      <li class="od-card"><h3>Monstera</h3><p class="od-price">$38</p><button class="od-pic" type="button" aria-label="Care for monstera"><img src="https://images.unsplash.com/photo-1700213040248-254e9267dd3e?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="Monstera in a speckled cream pot against a beige backdrop" style="object-position:50% 45%"></button><dl class="od-care"><div><dt>Good to know</dt><dd>Young leaves are whole. The holes come with age and light.</dd></div><div><dt>Light</dt><dd>Bright, out of direct sun</dd></div><div><dt>Water</dt><dd>About once a week in summer</dd></div><div><dt>Pets</dt><dd>Keep out of reach</dd></div></dl><a class="od-buy" href="#monstera">Order this plant</a></li>
+      <li class="od-card"><h3>Snake plant</h3><p class="od-price">$26</p><button class="od-pic" type="button" aria-label="Care for snake plant"><img src="https://images.unsplash.com/photo-1696508902069-c4bf13d19701?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="Snake plant in a cream pot held up in two hands" style="object-position:50% 45%"></button><dl class="od-care"><div><dt>Good to know</dt><dd>Too much water is the only thing that really upsets it.</dd></div><div><dt>Light</dt><dd>Anything from dim to bright</dd></div><div><dt>Water</dt><dd>Every few weeks, once fully dry</dd></div><div><dt>Pets</dt><dd>Keep out of reach</dd></div></dl><a class="od-buy" href="#snake-plant">Order this plant</a></li>
+      <li class="od-card"><h3>ZZ plant</h3><p class="od-price">$29</p><button class="od-pic" type="button" aria-label="Care for ZZ plant"><img src="https://images.unsplash.com/photo-1714379773066-7ac70b36ed50?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="ZZ plant in a white pot with hands reaching to its leaves" style="object-position:50% 45%"></button><dl class="od-care"><div><dt>Good to know</dt><dd>It keeps its own water in thick roots that look like potatoes.</dd></div><div><dt>Light</dt><dd>Copes well with little</dd></div><div><dt>Water</dt><dd>Every few weeks, once fully dry</dd></div><div><dt>Pets</dt><dd>Keep out of reach</dd></div></dl><a class="od-buy" href="#zz-plant">Order this plant</a></li>
+      <li class="od-card"><h3>Philodendron Birkin</h3><p class="od-price">$24</p><button class="od-pic" type="button" aria-label="Care for philodendron Birkin"><img src="https://images.unsplash.com/photo-1721908372480-1701f57c446d?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="Striped-leaf philodendron in a two-tone pot held in one hand" style="object-position:50% 45%" loading="lazy"></button><dl class="od-care"><div><dt>Good to know</dt><dd>No two leaves have the same stripes, and new ones start out paler.</dd></div><div><dt>Light</dt><dd>Bright, out of direct sun</dd></div><div><dt>Water</dt><dd>When the top of the soil is dry</dd></div><div><dt>Pets</dt><dd>Keep out of reach</dd></div></dl><a class="od-buy" href="#philodendron-birkin">Order this plant</a></li>
+      <li class="od-card"><h3>Dracaena</h3><p class="od-price">$34</p><button class="od-pic" type="button" aria-label="Care for dracaena"><img src="https://images.unsplash.com/photo-1696508338311-0e7e9bbf0fe7?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="Dracaena with a slim cane in a pot held up by two hands" style="object-position:50% 40%" loading="lazy"></button><dl class="od-care"><div><dt>Good to know</dt><dd>Brown tips often come from tap water. Try rain or filtered water.</dd></div><div><dt>Light</dt><dd>Medium, out of direct sun</dd></div><div><dt>Water</dt><dd>When the top half of the soil is dry</dd></div><div><dt>Pets</dt><dd>Keep out of reach</dd></div></dl><a class="od-buy" href="#dracaena">Order this plant</a></li>
+      <li class="od-card"><h3>Bird’s nest fern</h3><p class="od-price">$22</p><button class="od-pic" type="button" aria-label="Care for bird’s nest fern"><img src="https://images.unsplash.com/photo-1721305471584-9e2a0348c8f8?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="Fern with long wavy glossy fronds in a pot held by two hands" style="object-position:50% 45%" loading="lazy"></button><dl class="od-care"><div><dt>Good to know</dt><dd>Water around the edge. A wet middle can rot.</dd></div><div><dt>Light</dt><dd>Soft light or shade</dd></div><div><dt>Water</dt><dd>Keep the soil slightly damp</dd></div><div><dt>Pets</dt><dd>Safe for cats and dogs</dd></div></dl><a class="od-buy" href="#birds-nest-fern">Order this plant</a></li>
+      <li class="od-card"><h3>Cylindrical snake plant</h3><p class="od-price">$31</p><button class="od-pic" type="button" aria-label="Care for cylindrical snake plant"><img src="https://images.unsplash.com/photo-1703673088200-34985b080848?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="Cylindrical snake plant in a cream pot resting on one hand" style="object-position:50% 45%" loading="lazy"></button><dl class="od-care"><div><dt>Good to know</dt><dd>The round leaves store water, a trick from dry parts of Angola.</dd></div><div><dt>Light</dt><dd>Anything from dim to bright</dd></div><div><dt>Water</dt><dd>Every few weeks, once fully dry</dd></div><div><dt>Pets</dt><dd>Keep out of reach</dd></div></dl><a class="od-buy" href="#cylindrical-snake-plant">Order this plant</a></li>
     </ul>
-    <p class="od-credit">Photos on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a> by <a href="https://unsplash.com/@feeypflanzen?utm_source=component_library&amp;utm_medium=referral">feey</a>.</p>
+    <p class="od-credit">Sample prices. Photos on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a> by <a href="https://unsplash.com/@feeypflanzen?utm_source=component_library&amp;utm_medium=referral">feey</a>.</p>
     <dialog class="od-sheet" aria-labelledby="od-name" data-sheet>
       <div class="od-body" data-body>
         <div class="od-field" data-field></div>
@@ -117,6 +126,7 @@ body { background: var(--od-bg); color: var(--od-ink); font-family: var(--od-fon
           <h3 id="od-name" aria-live="polite" data-name></h3>
           <p class="od-tip" data-tip></p>
           <dl class="od-facts" data-facts></dl>
+          <div class="od-pay"><b data-price></b><a class="od-order" href="#" data-order></a></div>
           <div class="od-nav">
             <button class="od-close" type="button" data-close>Back to the shelf</button>
             <button class="od-arrow" type="button" aria-label="Previous plant" data-step="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button>
@@ -145,6 +155,10 @@ body { background: var(--od-bg); color: var(--od-ink); font-family: var(--od-fon
     $('[data-name]').textContent = cards[now].querySelector('h3').textContent;
     $('[data-tip]').textContent = rows[0].querySelector('dd').textContent;
     $('[data-facts]').replaceChildren(...rows.slice(1).map((r) => r.cloneNode(true)));
+    $('[data-price]').textContent = cards[now].querySelector('.od-price').textContent;
+    const buy = cards[now].querySelector('.od-buy');
+    $('[data-order]').textContent = buy.textContent;
+    $('[data-order]').href = buy.getAttribute('href');
     const img = pics[now].querySelector('img').cloneNode();
     img.loading = 'eager';
     photo.replaceChildren(img);

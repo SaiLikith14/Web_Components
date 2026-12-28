@@ -11,7 +11,7 @@
 <style>
 /* Hallmark · hero · custom · component scope · signature: the two dates are the picture and also the switch between the two days */
 /* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: S, a poster with this much type has little rest; there is one colour, one rule and no decoration at all */
-/* Hallmark · waive 26b · Get a ticket · both days always have a programme, so neither date nor the ticket button is ever switched off */
+/* Hallmark · waive 26b · See Friday’s talks · both days always have a programme, so neither date nor the ticket button is ever switched off */
 :root {
   --ep-bg: oklch(74% 0.205 146);
   --ep-ink: oklch(15% 0.02 146);
@@ -41,23 +41,29 @@ body { background: var(--ep-bg); color: var(--ep-ink); font-family: var(--ep-fon
 
 .ep-say { display: flex; align-items: end; justify-content: space-between; gap: 40px; margin-top: 16px; }
 .ep-title { font: 900 clamp(3.25rem, 1rem + 5.6vw, 6.5rem)/0.86 var(--ep-big); letter-spacing: -0.025em; overflow-wrap: break-word; }
-.ep-act { display: flex; align-items: center; gap: 28px; }
-.ep-act p { max-width: 16em; font-size: 1.125rem; line-height: 1.35; }
+.ep-act { display: flex; flex: none; align-items: center; gap: 28px; }
+.ep-act p { width: 16em; font-size: 1.125rem; line-height: 1.35; }
 .ep-go { display: inline-grid; flex: none; place-items: center; min-height: 56px; padding: 0 28px; background: var(--ep-ink); color: var(--ep-white); font-size: 1.125rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
 .ep-go:hover { background: var(--ep-soft); }
 .ep-go:active { transform: translateY(1px); }
 
-.ep-dates { container-type: size; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; min-height: 280px; }
+.ep-dates { container-type: size; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; min-height: 280px; margin-top: 20px; }
 .ep-date { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; min-width: 0; overflow: clip; }
 .ep-date input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .ep-num { font: 900 min(118cqh, 45cqw)/0.8 var(--ep-big); letter-spacing: -0.035em; color: transparent; -webkit-text-stroke: 3px var(--ep-ink); paint-order: stroke; }
 .ep-date input:hover ~ .ep-num { -webkit-text-stroke-width: 6px; }
 .ep-date input:checked ~ .ep-num { color: var(--ep-ink); -webkit-text-stroke-width: 0; }
 .ep-date input:focus-visible ~ .ep-name { outline: 3px solid var(--ep-ink); outline-offset: 4px; }
-.ep-name { justify-self: start; margin: 0 0 4% 12px; font: 800 clamp(1.25rem, 0.8rem + 1.3vw, 2.25rem)/0.95 var(--ep-big); }
+.ep-name { justify-self: start; margin: 0 0 4% 24px; font: 800 clamp(1.25rem, 0.8rem + 1.3vw, 2.25rem)/0.95 var(--ep-big); }
 .ep-name span { display: block; }
+.ep-name .ep-see { margin-top: 12px; font: 700 1.125rem/1.25 var(--ep-font); text-decoration: underline; text-underline-offset: 4px; }
+.ep-date input:hover ~ .ep-name .ep-see { text-decoration-thickness: 3px; }
+.ep-date input:checked ~ .ep-name .ep-see { visibility: hidden; }
 
 .ep-talks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; padding-top: 16px; border-top: 4px solid var(--ep-ink); list-style: none; }
+.ep-talks + .ep-talks { margin-top: 24px; }
+.ep-talks[hidden] { display: none; }
+.ep[data-js] .ep-talks + .ep-talks { margin-top: 0; }
 .ep-talks time { font: 800 1.5rem/1 var(--ep-big); }
 .ep-talks b { display: block; margin-top: 4px; font-size: 1.1875rem; font-weight: 700; line-height: 1.25; letter-spacing: -0.015em; }
 .ep-talks span { color: var(--ep-soft); }
@@ -73,11 +79,13 @@ body { background: var(--ep-bg); color: var(--ep-ink); font-family: var(--ep-fon
   .ep-say { margin-top: 24px; }
   .ep-title { font-size: clamp(4rem, 23vw, 7rem); }
   .ep-act { flex-direction: column; align-items: stretch; gap: 16px; width: 100%; }
-  .ep-dates { gap: 12px; height: 64vw; margin-top: 32px; }
+  .ep-act p { width: auto; }
+  .ep-dates { gap: 12px; height: calc(40vw + 116px); margin-top: 24px; }
+  .ep-name .ep-see { margin-top: 4px; font-size: 1.0625rem; }
   .ep-date { grid-template-columns: minmax(0, 1fr); align-content: end; }
   .ep-name { grid-row: 1; margin: 0 0 12px; }
   .ep-num { font-size: 58cqw; }
-  .ep-num, .ep-date input:hover ~ .ep-num { -webkit-text-stroke-width: 2px; }
+  .ep-num, .ep-date input:not(:checked):hover ~ .ep-num { -webkit-text-stroke-width: 2px; }
   .ep-talks { grid-template-columns: minmax(0, 1fr); gap: 20px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -100,17 +108,24 @@ body { background: var(--ep-bg); color: var(--ep-ink); font-family: var(--ep-fon
       </div>
     </div>
     <div class="ep-dates" role="radiogroup" aria-label="Choose a day">
-      <label class="ep-date"><input type="radio" name="ep-day" value="0" aria-label="Thursday 14 May" checked><span class="ep-num">14</span><span class="ep-name"><span>Thursday</span> <span>May</span></span></label>
-      <label class="ep-date"><input type="radio" name="ep-day" value="1" aria-label="Friday 15 May"><span class="ep-num">15</span><span class="ep-name"><span>Friday</span> <span>May</span></span></label>
+      <label class="ep-date"><input type="radio" name="ep-day" value="0" aria-label="Thursday 14 May" checked><span class="ep-num">14</span><span class="ep-name"><span>Thursday</span> <span>May</span> <span class="ep-see">See Thursday’s talks</span></span></label>
+      <label class="ep-date"><input type="radio" name="ep-day" value="1" aria-label="Friday 15 May"><span class="ep-num">15</span><span class="ep-name"><span>Friday</span> <span>May</span> <span class="ep-see">See Friday’s talks</span></span></label>
     </div>
     <div>
-      <ol class="ep-talks" data-talks>
+      <!-- One list for each date, in the same order -->
+      <ol class="ep-talks" data-day="Thursday" aria-label="Talks on Thursday">
         <li><time>10:00</time><b>The last ten percent</b><span>Ines Carvalho</span></li>
         <li><time>11:30</time><b>Shipping with a cold</b><span>Tobias Rehn</span></li>
         <li><time>14:00</time><b>Letting a project die well</b><span>Amara Nwosu</span></li>
         <li><time>16:00</time><b>Ask me what I never finished</b><span>Everyone</span></li>
       </ol>
-      <p class="ep-note" role="status" data-note>Sample programme for Thursday. One ticket covers both days.</p>
+      <ol class="ep-talks" data-day="Friday" aria-label="Talks on Friday">
+        <li><time>9:30</time><b>Small teams, short lists</b><span>Hana Lindqvist</span></li>
+        <li><time>11:00</time><b>What the deadline knew</b><span>Marcus Bello</span></li>
+        <li><time>13:30</time><b>Finish one thing before lunch</b><span>A workshop</span></li>
+        <li><time>15:30</time><b>Launch day, minute by minute</b><span>Sunniva Dahl</span></li>
+      </ol>
+      <p class="ep-note" role="status" ><span data-note>Sample programme.</span> One ticket covers both days.</p>
     </div>
   </section>
 </main>
@@ -120,24 +135,18 @@ body { background: var(--ep-bg); color: var(--ep-ink); font-family: var(--ep-fon
   const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
   root.dataset.js = '';
 
-  // Edit these to change the programme.
-  const DAYS = [
-    { name: 'Thursday', talks: $$('[data-talks] li').map((li) => ['time', 'b', 'span'].map((t) => li.querySelector(t).textContent)) },
-    { name: 'Friday', talks: [['9:30', 'Small teams, short lists', 'Hana Lindqvist'], ['11:00', 'What the deadline knew', 'Marcus Bello'], ['13:30', 'Finish one thing before lunch', 'A workshop'], ['15:30', 'Launch day, minute by minute', 'Sunniva Dahl']] },
-  ];
-  const list = $('[data-talks]');
+  const lists = $$('[data-day]'), dates = $$('[name="ep-day"]');
   const still = matchMedia('(prefers-reduced-motion: reduce)');
 
-  $$('[name="ep-day"]').forEach((r) => r.addEventListener('change', () => {
-    const day = DAYS[r.value];
-    list.replaceChildren(...day.talks.map((talk) => {
-      const li = document.createElement('li');
-      li.append(...['time', 'b', 'span'].map((tag, i) => Object.assign(document.createElement(tag), { textContent: talk[i] })));
-      return li;
-    }));
-    if (!still.matches) [...list.children].forEach((li, i) => li.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 260, delay: i * 40, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)', fill: 'backwards' }));
-    $('[data-note]').textContent = `Sample programme for ${day.name}. One ticket covers both days.`;
+  function show(day) {
+    lists.forEach((l, i) => { l.hidden = i !== day; });
+    $('[data-note]').textContent = `Sample programme for ${lists[day].dataset.day}.`;
+  }
+  dates.forEach((r, day) => r.addEventListener('change', () => {
+    show(day);
+    if (!still.matches) [...lists[day].children].forEach((li, i) => li.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 260, delay: i * 40, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)', fill: 'backwards' }));
   }));
+  show(Math.max(0, dates.findIndex((r) => r.checked)));
 })();
 </script>
 </body>

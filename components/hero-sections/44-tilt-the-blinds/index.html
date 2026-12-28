@@ -42,10 +42,9 @@ body { background: var(--blk-bg); color: var(--blk-ink); font-family: var(--blk-
 .blk canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; touch-action: pan-x; cursor: ns-resize; }
 .blk[data-live] canvas { opacity: 1; }
 .blk:not([data-live]) .blk-set { visibility: hidden; } /* a control that has nothing to move */
-.blk-wall { position: absolute; left: 40px; top: 24px; bottom: 36px; display: flex; flex-direction: column; align-items: start; pointer-events: none; mix-blend-mode: multiply; }
+.blk-wall { position: absolute; left: 40px; right: 34%; top: 24px; bottom: 36px; display: flex; flex-direction: column; align-items: start; pointer-events: none; mix-blend-mode: multiply; }
 .blk-brand { font-size: 1.125rem; font-weight: 600; }
-.blk-wall h1 { margin: auto 0 0 -0.03em; font: 400 min(14.2cqi, 27svh)/0.82 var(--blk-big); letter-spacing: -0.03em; }
-.blk-wall h1 span { display: block; white-space: nowrap; }
+.blk-wall h1 { margin: auto 0 0.09em -0.03em; font: 400 min(14.2cqi, 27svh)/0.92 var(--blk-big); letter-spacing: -0.03em; }
 .blk-say { margin-top: 28px; padding-bottom: 80px; max-width: 24em; font-size: 1.25rem; line-height: 1.35; }
 .blk-go { position: absolute; left: 40px; bottom: 36px; min-height: 56px; padding: 0 28px; border: 0; border-radius: 4px; background: var(--blk-ink); color: var(--blk-paper); font: 600 1.0625rem/1.2 var(--blk-font); cursor: pointer; }
 .blk-set { position: absolute; right: 40px; bottom: 36px; width: 340px; padding: 16px 20px 12px; border-radius: 4px; background: var(--blk-paper); }
@@ -80,7 +79,7 @@ body { background: var(--blk-bg); color: var(--blk-ink); font-family: var(--blk-
     <canvas aria-hidden="true"></canvas>
     <div class="blk-wall">
       <p class="blk-brand">Half Open</p>
-      <h1 id="blk-title"><span>Let the</span> <span>right light</span> <span>in.</span></h1>
+      <h1 id="blk-title">Let the right light in.</h1>
       <p class="blk-say">Wooden blinds, cut to your window to the millimetre. A sample shop.</p>
     </div>
     <button class="blk-go" type="button" data-primary>Measure my window</button>
@@ -100,6 +99,33 @@ body { background: var(--blk-bg); color: var(--blk-ink); font-family: var(--blk-
   const canvas = $('canvas'), slider = $('#blk-tilt'), out = $('output'), still = matchMedia('(prefers-reduced-motion: reduce)');
   const tell = () => { const v = Number(slider.value); out.textContent = v < 4 ? 'Shut' : v < 30 ? 'A crack open' : v < 55 ? 'Half open' : v < 80 ? 'Two thirds open' : v < 97 ? 'Nearly flat' : 'Flat open'; slider.setAttribute('aria-valuetext', out.textContent); };
   tell();
+
+  // Any headline works. Type plain text in the heading: it is split into even lines and only shrinks when it has to.
+  // To choose the lines yourself, wrap each one in a <span>. room() returns the space the words may use, in pixels.
+  const typed = new WeakMap();
+  function fitHeadline(h, { lines = 3, room }) {
+    if (!typed.has(h)) typed.set(h, { words: h.textContent.trim().split(/\s+/), own: [...h.querySelectorAll(':scope > span')].map((s) => s.textContent.trim().replace(/\s+/g, ' ')).filter(Boolean) });
+    h.style.fontSize = '';
+    const { words, own } = typed.get(h), css = getComputedStyle(h), cap = parseFloat(css.fontSize), high = (parseFloat(css.lineHeight) || cap * 1.1) / cap, { width, height } = room();
+    const pen = fitHeadline.pen ??= document.createElement('canvas').getContext('2d');
+    pen.font = `${css.fontStyle} ${css.fontWeight} ${cap}px ${css.fontFamily}`; pen.letterSpacing = css.letterSpacing === 'normal' ? '0px' : css.letterSpacing;
+    const long = (t) => pen.measureText(css.textTransform === 'uppercase' ? t.toUpperCase() : t).width, size = (set) => Math.min(cap, (cap * width) / Math.max(...set.map(long)), height / (set.length * high));
+    // The most even way to break the words into n lines
+    const split = (from, n) => {
+      if (n === 1) return [words.slice(from).join(' ')];
+      let best = null, least = Infinity;
+      for (let i = from + 1; i <= words.length - n + 1; i++) { const set = [words.slice(from, i).join(' '), ...split(i, n - 1)], w = Math.max(...set.map(long)); if (w < least) { least = w; best = set; } }
+      return best;
+    };
+    const ways = Array.from({ length: Math.min(lines, words.length) }, (_, i) => split(0, i + 1)), top = Math.max(...ways.map(size));
+    const set = own.length > 1 && size(own) >= top * 0.8 ? own : ways.find((w) => size(w) >= top * 0.94), px = Math.floor(size(set) * 10) / 10;
+    h.removeAttribute('aria-label');
+    h.replaceChildren(...set.flatMap((t, i) => { const s = document.createElement('span'); s.style.display = 'block'; s.style.whiteSpace = 'nowrap'; s.textContent = t; return i ? [' ', s] : [s]; }));
+    h.style.fontSize = `${px}px`;
+    return { lines: set, px };
+  }
+  const title = $('h1'), slim = matchMedia('(max-width: 767px), (max-width: 1023px) and (orientation: portrait)'), fitTitle = () => fitHeadline(title, { lines: slim.matches ? 5 : 3, room: () => ({ width: title.parentElement.clientWidth, height: root.clientHeight * (slim.matches ? 0.46 : 0.62) }) });
+  document.fonts.ready.then(() => { fitTitle(); new ResizeObserver(fitTitle).observe(root); });
 
   // One shader over the whole canvas. Numbers and lists become uniforms by their length.
   function sheet(canvas, body, alpha = false, keep = false) {

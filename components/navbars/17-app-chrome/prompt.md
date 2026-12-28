@@ -5,8 +5,8 @@ Build the top bar of Fieldwork, a CRM for small teams. It is working chrome, not
 ## Composition
 
 - Sticky `<header class="ac">`, white, with a 1px rule under it. The bar is capped at 1440px, at least 60px tall, 16px side padding, 8px gaps.
-- 900px and up, left to right: the workspace switcher (a 32px blue initial tile, the workspace name, a chevron); `<nav aria-label="Main">` behind a 1px divider; the search field (`flex: 0 1 280px`, pushed right); the bell; the account avatar (32px circle with initials).
-- Under 900px: a menu button, the workspace tile alone (its name visually hidden), then a search icon, the bell and the avatar on the right. Menu drops a sheet under the bar with the links as 48px rows; the search icon drops a row with the field. Popover panels span the bar with 12px insets.
+- 900px and up, left to right: the workspace switcher (a 32px blue initial tile, the workspace name, a chevron); `<nav aria-label="Main">` behind a 1px divider; the search field (up to 280px, pushed right; it gives way first when the names are long); the bell; the account avatar (32px circle with initials).
+- Under 900px: a menu button, the workspace tile with its name (only the first word under 480px), then a search icon, the bell and the avatar on the right. Menu drops a sheet under the bar with the links as 48px rows; the search icon drops a row with the field. Popover panels span the bar with 12px insets.
 - Popovers: workspaces (three sample workspaces and "Create a workspace"), notifications (360px: title, Mark all read, four sample items, "Sample notifications"), account (name, email, Profile, Preferences, Keyboard shortcuts, Sign out).
 
 ## Art direction
@@ -20,7 +20,7 @@ Build the top bar of Fieldwork, a CRM for small teams. It is working chrome, not
 ## Interaction
 
 - Popovers are `<details>` disclosures, enhanced: opening one closes the others and the narrow sheets; ArrowDown on a summary opens it and focuses the first item; arrows, Home and End move inside; focus leaving closes it. Panels fade and drop 4px over 140ms.
-- Workspace: choosing one moves the check, updates the tile and name, closes the panel and announces "Switched to Harbor Studio".
+- Workspace: choosing one moves the check, updates the tile and name from the text in the list, closes the panel and announces "Switched to Harbor Studio".
 - Notifications: opening an unread item marks it read and lowers the count; Mark all read clears them, hides the badge, disables itself and announces it. The bell's hidden label tracks the count.
 - Account links and notifications only announce what would happen in the demo. Search submits nowhere and says so in a toast.
 - Narrow sheets: 160ms fade and slide; outside taps, Esc, choosing a link, focus leaving or widening past 900px close them.
@@ -35,7 +35,7 @@ Build the top bar of Fieldwork, a CRM for small teams. It is working chrome, not
 
 ## Content
 
-Fieldwork, the workspaces, the person, email, notification text and times are placeholders, labelled "Sample" where they stand in for data.
+Fieldwork, the workspaces, the person, email, notification text and times are placeholders, labelled "Sample" where they stand in for data. To make it yours, type over the links and move `aria-current="page"`; the names of the workspaces are written once, in the list. Not every product needs all three menus: delete the ones you do not use.
 
 ## Dependencies
 

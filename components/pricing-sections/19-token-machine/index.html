@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Token Machine pricing section for Coinop Club</title>
-<meta name="description" content="A CSS arcade token machine: press 1, 6 or 12 months and tokens drop into the tray while the LED shows the monthly price.">
+<meta name="description" content="A red token machine: press 1, 6 or 12 months, tokens drop into the tray and the button says exactly what you pay.">
+<link rel="preconnect" href="https://images.unsplash.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
@@ -13,6 +14,8 @@
 /* Hallmark · pre-emit critique: P4 H4 E5 S5 R4 V5 · weakest: H, the machine could outshout the price; the LED is the brightest thing on the cabinet and the token count is the plan length, so the drawing carries the numbers */
 :root {
   --tk-room: oklch(17% 0.012 20);
+  --tk-shade: oklch(17% 0.012 20 / 0.86);
+  --tk-shade-thin: oklch(17% 0.012 20 / 0.3);
   --tk-room-ink: oklch(95% 0.008 80);
   --tk-room-muted: oklch(78% 0.012 60);
   --tk-red: oklch(49% 0.19 27);
@@ -41,8 +44,14 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+main { flex: 1; display: flex; flex-direction: column; }
 .tk {
-  padding: 56px 16px 72px;
+  position: relative;
+  isolation: isolate;
+  flex: 1;
+  display: grid;
+  align-content: center;
+  padding: 48px 16px 56px;
   font-family: var(--tk-font);
   font-size: 1rem;
   line-height: 1.55;
@@ -52,10 +61,15 @@ body {
 .tk :where(h2, p, ul, fieldset) { margin: 0; }
 .tk h2 { text-wrap: balance; }
 .tk ul { padding: 0; list-style: none; }
+/* The photo of your place, behind everything. The shade keeps the words readable on any picture. */
+.tk-photo { position: absolute; inset: 0; z-index: -1; }
+.tk-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 60% 55%; }
+.tk-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--tk-room) 8%, var(--tk-shade) 46%, var(--tk-shade-thin) 78%); }
 .tk :where(a) { color: inherit; }
 .tk :focus-visible { outline: 3px solid var(--tk-gold); outline-offset: 3px; }
 
 .tk-wrap {
+  width: 100%;
   max-width: 1160px;
   margin-inline: auto;
   display: grid;
@@ -86,6 +100,8 @@ body {
   background: var(--tk-gold);
 }
 .tk-sample { font-size: 0.875rem; color: var(--tk-room-muted); }
+.tk-sample a { text-underline-offset: 3px; }
+.tk-sample a:hover { color: var(--tk-room-ink); }
 
 .tk-sound {
   display: none;
@@ -94,11 +110,11 @@ body {
   gap: 12px;
   min-height: 44px;
   padding: 0 16px;
-  border: 2px solid var(--tk-chrome-deep);
+  border: 1px solid var(--tk-chrome-deep);
   border-radius: 8px;
   background: transparent;
   color: var(--tk-room-ink);
-  font: 400 0.875rem/1 var(--tk-font-pixel);
+  font: 500 0.9375rem/1 var(--tk-font);
   white-space: nowrap;
   cursor: pointer;
 }
@@ -111,14 +127,15 @@ body {
 .tk-cab {
   justify-self: center;
   width: min(100%, 480px);
-  padding: 20px 24px 24px;
+  padding: 20px 24px;
   border-radius: 28px 28px 8px 8px;
   background: linear-gradient(90deg, var(--tk-red-deep), var(--tk-red) 12%, var(--tk-red-lit) 50%, var(--tk-red) 88%, var(--tk-red-deep));
   box-shadow: inset 0 0 0 4px var(--tk-chrome-deep), inset 0 0 0 8px var(--tk-chrome), 0 32px 48px -32px var(--tk-black);
   display: grid;
-  gap: 20px;
+  gap: 16px;
 }
 .tk-marquee {
+  overflow-wrap: anywhere;
   padding: 12px 16px;
   border-radius: 12px 12px 4px 4px;
   background: var(--tk-black);
@@ -133,19 +150,18 @@ body {
   position: relative;
   display: grid;
   gap: 4px;
-  padding: 16px 20px;
+  padding: 16px 20px 12px;
   border-radius: 6px;
   background:
     radial-gradient(circle, var(--tk-led-off) 0 1px, transparent 1.5px) 0 0 / 4px 4px,
     var(--tk-black);
   box-shadow: inset 0 0 0 3px var(--tk-chrome-deep);
   color: var(--tk-gold);
-  font-family: var(--tk-font-pixel);
 }
-.tk-led-plan { font-size: 1rem; line-height: 1.3; }
-.tk-led-big { font-size: clamp(2.5rem, 9vw, 3.5rem); line-height: 1; font-variant-numeric: tabular-nums; }
-.tk-led-unit { font-size: 1rem; line-height: 1.3; }
-.tk-led-foot { min-height: calc(2 * 1.4em + 8px); margin-top: 8px; padding-top: 8px; border-top: 2px dashed var(--tk-led-off); font-size: 0.875rem; line-height: 1.4; }
+.tk-led-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; }
+.tk-led-big { font: 400 clamp(2.5rem, 9vw, 3.5rem)/1 var(--tk-font-pixel); font-variant-numeric: tabular-nums; }
+.tk-led-unit { font-weight: 500; font-size: 1.125rem; line-height: 1.3; }
+.tk-led-foot { margin-top: 8px; padding-top: 8px; border-top: 2px dashed var(--tk-led-off); font-weight: 500; line-height: 1.4; }
 .tk-led.is-blink .tk-led-big { animation: tk-blink 420ms steps(2) 2; }
 @keyframes tk-blink { 50% { opacity: 0.25; } }
 
@@ -155,7 +171,7 @@ body {
   padding: 0;
   margin-bottom: 12px;
   color: var(--tk-room-ink);
-  font: 400 0.875rem/1.2 var(--tk-font-pixel);
+  font: 700 1.125rem/1.2 var(--tk-font);
 }
 .tk-btns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .tk-key {
@@ -186,7 +202,8 @@ body {
   transform: translateY(-4px);
   transition: transform 120ms ease;
 }
-.tk-key-label { font: 400 0.875rem/1.2 var(--tk-font-pixel); color: var(--tk-room-ink); white-space: nowrap; }
+.tk-key-label { font: 700 1rem/1.25 var(--tk-font); color: var(--tk-room-ink); text-align: center; }
+.tk-key-label span { display: block; font-weight: 500; font-variant-numeric: tabular-nums; }
 .tk-key:hover .tk-dome { transform: translateY(-2px); }
 .tk-key:active .tk-dome { transform: translateY(2px); }
 .tk-key:has(input:checked) .tk-dome {
@@ -194,7 +211,7 @@ body {
   box-shadow: 0 2px 0 var(--tk-gold-ink);
   transform: translateY(2px);
 }
-.tk-key:has(input:checked) .tk-key-label { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.tk-key:has(input:checked) .tk-key-name { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .tk-key:has(input:focus-visible) .tk-ring { outline: 3px solid var(--tk-gold); outline-offset: 4px; }
 .tk-key:has(input:disabled) { cursor: default; }
 .tk-key:has(input:disabled):hover .tk-dome { transform: translateY(-4px); }
@@ -206,24 +223,24 @@ body {
   flex: none;
   display: grid;
   place-items: center;
-  width: 56px;
-  height: 72px;
+  width: 48px;
+  height: 56px;
   border-radius: 8px;
   background: linear-gradient(180deg, var(--tk-chrome-lit), var(--tk-chrome-deep));
   box-shadow: inset 0 0 0 2px var(--tk-chrome-deep);
 }
-.tk-slot::after { content: ""; width: 6px; height: 36px; border-radius: 3px; background: var(--tk-black); }
+.tk-slot::after { content: ""; width: 6px; height: 32px; border-radius: 3px; background: var(--tk-black); }
 .tk-insert {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex: 1;
   min-height: 56px;
-  padding: 0 20px;
+  padding: 0 16px;
   border-radius: 8px;
   background: var(--tk-gold);
   color: var(--tk-gold-ink);
-  font: 700 1.125rem/1 var(--tk-font-pixel);
+  font: 700 1.1875rem/1 var(--tk-font);
   text-decoration: none;
   white-space: nowrap;
   box-shadow: 0 4px 0 var(--tk-gold-deep);
@@ -240,7 +257,7 @@ body {
   justify-content: center;
   align-content: end;
   gap: 4px 8px;
-  min-height: 100px;
+  min-height: 92px;
   padding: 12px 16px;
   margin: 0;
   border-radius: 4px 4px 16px 16px;
@@ -255,10 +272,9 @@ body {
   background: radial-gradient(circle at 35% 30%, var(--tk-chrome-lit) 0 8%, var(--tk-gold) 30%, var(--tk-gold-deep));
   box-shadow: inset 0 0 0 3px var(--tk-gold-deep), inset 0 0 0 6px var(--tk-gold), inset 0 0 0 7px var(--tk-gold-deep);
 }
-.tk-token:nth-child(even) { margin-top: 4px; }
 .tk-tray.is-dropping .tk-token { animation: tk-drop 520ms cubic-bezier(0.35, 0, 0.6, 1.35) both; animation-delay: calc(var(--tk-i, 0) * 55ms); }
 @keyframes tk-drop { from { opacity: 0; transform: translateY(-96px); } 30% { opacity: 1; } to { opacity: 1; transform: translateY(0); } }
-.tk-tray-cap { margin-top: -8px; color: var(--tk-room-ink); font-size: 0.875rem; text-align: center; }
+.tk-tray-cap { margin-top: -4px; color: var(--tk-room-ink); font-size: 1rem; text-align: center; }
 
 .tk-sr {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -266,19 +282,25 @@ body {
 }
 
 @media (max-width: 899px) {
-  .tk-wrap { grid-template-columns: minmax(0, 1fr); }
+  .tk-wrap { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .tk-copy { max-width: 560px; }
+  .tk-photo::after { background: linear-gradient(180deg, var(--tk-shade) 56%, var(--tk-shade-thin)); }
 }
 @media (max-width: 479px) {
-  .tk { padding: 40px 16px 56px; }
-  .tk-cab { padding: 16px 16px 20px; }
+  .tk { padding: 40px 16px 48px; }
+  .tk-copy { gap: 16px; }
+  .tk-cab { padding: 16px; }
   .tk-led { padding: 12px 16px; }
   .tk-ring { width: 64px; height: 64px; }
   .tk-dome { width: 46px; height: 46px; }
   .tk-token { width: 28px; height: 28px; }
-  .tk-tray { grid-template-columns: repeat(6, 28px); padding: 12px; min-height: 92px; }
-  .tk-slot { width: 44px; height: 64px; }
-  .tk-insert { font-size: 1rem; padding: 0 12px; }
+  .tk-tray { grid-template-columns: repeat(6, 28px); padding: 12px; min-height: 84px; }
+  .tk-slot-row { gap: 12px; }
+  .tk-slot { width: 40px; }
+  .tk-insert { font-size: 1.0625rem; padding: 0 8px; }
+}
+@media (max-width: 359px) {
+  .tk-slot { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -292,16 +314,18 @@ body {
 <body>
 <main>
   <section class="tk" aria-labelledby="tk-title">
+    <!-- Your place: change the src to a photo of your shop, studio or hall. -->
+    <div class="tk-photo"><img src="https://images.unsplash.com/photo-1511882150382-421056c89033?w=1800&amp;q=80&amp;auto=format&amp;fit=crop" alt=""></div>
     <div class="tk-wrap">
       <div class="tk-copy">
         <h2 class="tk-title" id="tk-title">One token, one month of play</h2>
         <p class="tk-intro">Every game in the Coinop Club library for as long as you like. Press a button on the machine: the longer the run, the less each month costs.</p>
         <ul class="tk-incl">
-          <li>The full library, new cabinets every month</li>
-          <li>Save states that follow you between devices</li>
+          <li>Every game, with new ones each month</li>
+          <li>Your saved games follow you between screens</li>
           <li>Cancel from your account at any time</li>
         </ul>
-        <p class="tk-sample">Sample prices in US dollars</p>
+        <p class="tk-sample">Sample prices in US dollars. Photo by <a href="https://unsplash.com/@carltraw?utm_source=component_library&amp;utm_medium=referral">Carl Raw</a> on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a>.</p>
         <button class="tk-sound" type="button" aria-pressed="false"><span class="tk-sound-lamp" aria-hidden="true"></span><span data-tk-sound-label>Sound off</span></button>
       </div>
 
@@ -309,36 +333,35 @@ body {
         <p class="tk-marquee" aria-hidden="true">Coinop Club</p>
 
         <div class="tk-led" id="tk-led">
-          <p class="tk-led-plan" data-tk="plan">12 months</p>
-          <p class="tk-led-big" data-tk="month">$6.00</p>
-          <p class="tk-led-unit">a month</p>
-          <p class="tk-led-foot" data-tk="foot">$72 today. Saves $24 on 12 single months.</p>
+          <p class="tk-led-price"><span class="tk-led-big" data-tk="each">$6.00</span> <span class="tk-led-unit">a month</span></p>
+          <p class="tk-led-foot"><span data-tk="total">$72</span> today, <span data-tk="less">$24 less than one at a time</span></p>
         </div>
 
         <fieldset class="tk-pick">
-          <legend>Choose your run</legend>
+          <legend>How long would you like?</legend>
+          <!-- value = how many tokens drop. The price is read from the words under each button, so type it once, in any currency. -->
           <div class="tk-btns">
             <label class="tk-key">
               <input type="radio" name="tk-plan" value="1" disabled>
               <span class="tk-ring" aria-hidden="true"><span class="tk-dome"></span></span>
-              <span class="tk-key-label">1 month</span>
+              <span class="tk-key-label"><b class="tk-key-name">1 month</b> <span data-tk-price>$8</span></span>
             </label>
             <label class="tk-key">
               <input type="radio" name="tk-plan" value="6" disabled>
               <span class="tk-ring" aria-hidden="true"><span class="tk-dome"></span></span>
-              <span class="tk-key-label">6 months</span>
+              <span class="tk-key-label"><b class="tk-key-name">6 months</b> <span data-tk-price>$42</span></span>
             </label>
             <label class="tk-key">
               <input type="radio" name="tk-plan" value="12" checked disabled>
               <span class="tk-ring" aria-hidden="true"><span class="tk-dome"></span></span>
-              <span class="tk-key-label">12 months</span>
+              <span class="tk-key-label"><b class="tk-key-name">12 months</b> <span data-tk-price>$72</span></span>
             </label>
           </div>
         </fieldset>
 
         <div class="tk-slot-row">
           <span class="tk-slot" aria-hidden="true"></span>
-          <a class="tk-insert" href="#signup" aria-describedby="tk-led" data-tk="action">Insert coin</a>
+          <a class="tk-insert" href="#signup" aria-describedby="tk-led"><span>Start <span data-tk="plan">12 months</span> for <span data-tk="pay">$72</span></span></a>
         </div>
 
         <ul class="tk-tray" data-tk-tray aria-hidden="true">
@@ -346,7 +369,7 @@ body {
           <li class="tk-token"></li><li class="tk-token"></li><li class="tk-token"></li><li class="tk-token"></li>
           <li class="tk-token"></li><li class="tk-token"></li><li class="tk-token"></li><li class="tk-token"></li>
         </ul>
-        <p class="tk-tray-cap" data-tk="tray">12 tokens, one for each month</p>
+        <p class="tk-tray-cap">One token is one month</p>
       </div>
     </div>
     <p class="tk-sr" aria-live="polite" data-tk-live></p>
@@ -359,21 +382,19 @@ body {
   if (!root) return;
   root.setAttribute('data-js', '');
 
-  // Pricing data and arithmetic. Every derived figure is computed from these sample numbers.
-  const PLANS = { 1: 8, 6: 42, 12: 72 };
-  const money = (n, fixed) => new Intl.NumberFormat('en-US', {
-    style: 'currency', currency: 'USD',
-    minimumFractionDigits: fixed || !Number.isInteger(n) ? 2 : 0,
-    maximumFractionDigits: 2,
-  }).format(n);
+  // Names and prices are read from the words under the buttons, so there is nothing to change down here.
+  const radios = [...root.querySelectorAll('input[name="tk-plan"]')];
+  const plans = radios.map((radio) => {
+    const key = radio.closest('.tk-key');
+    const price = key.querySelector('[data-tk-price]').textContent.trim();
+    return { radio, count: Number(radio.value), name: key.querySelector('.tk-key-name').textContent.trim(), price, amount: Number(price.replace(/[^\d.]/g, '')) };
+  });
+  // The currency sign is whatever stands around the first price: $8, £8 or 8 kr.
+  const [, before, after] = plans[0].price.match(/^([^\d]*)[\d.,]+(.*)$/);
+  const money = (n, fixed) => before + n.toLocaleString('en-US', { minimumFractionDigits: fixed || !Number.isInteger(n) ? 2 : 0, maximumFractionDigits: 2 }) + after;
   const cents = (n) => Math.round(n * 100) / 100;
-  const perMonth = (months) => cents(PLANS[months] / months);
-  const saving = (months) => cents(PLANS[1] * months - PLANS[months]);
-  const plan = (months) => (months === 1 ? '1 month' : months + ' months');
-  const foot = (months) => (months === 1
-    ? money(PLANS[1]) + ' today. Pay month by month.'
-    : money(PLANS[months]) + ' today. Saves ' + money(saving(months)) + ' on ' + months + ' single months.');
-  // End of pricing arithmetic
+  const single = plans[0].amount / plans[0].count;
+  const less = (p) => cents(single * p.count - p.amount);
 
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   const field = (k) => root.querySelector('[data-tk="' + k + '"]');
@@ -439,26 +460,25 @@ body {
     }
   };
 
-  const render = (months, animate) => {
-    field('plan').textContent = plan(months);
-    field('month').textContent = money(perMonth(months), true);
-    field('foot').textContent = foot(months);
-    field('tray').textContent = months === 1 ? '1 token for 1 month' : months + ' tokens, one for each month';
-    fillTray(months, animate);
+  const render = (p, animate) => {
+    field('plan').textContent = p.name;
+    field('pay').textContent = p.price;
+    field('total').textContent = p.price;
+    field('each').textContent = money(cents(p.amount / p.count), true);
+    field('less').textContent = less(p) > 0 ? money(less(p)) + ' less than one at a time' : 'and nothing after that';
+    fillTray(p.count, animate);
     if (animate) {
       led.classList.remove('is-blink');
       if (!reduce.matches) { void led.offsetWidth; led.classList.add('is-blink'); }
-      announce(plan(months) + ' selected. ' + money(perMonth(months), true) + ' a month. ' + foot(months));
+      announce(p.name + '. ' + led.innerText.replace(/\s+/g, ' ').trim());
     }
   };
 
-  const radios = [...root.querySelectorAll('input[name="tk-plan"]')];
-  radios.forEach((r) => {
-    r.disabled = false;
-    r.addEventListener('change', () => { if (r.checked) render(Number(r.value), true); });
+  plans.forEach((p) => {
+    p.radio.disabled = false;
+    p.radio.addEventListener('change', () => { if (p.radio.checked) render(p, true); });
   });
-  const start = radios.find((r) => r.checked);
-  render(start ? Number(start.value) : 12, false);
+  render(plans.find((p) => p.radio.checked) || plans[0], false);
 })();
 </script>
 </body>

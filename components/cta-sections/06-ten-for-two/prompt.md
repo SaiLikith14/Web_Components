@@ -1,6 +1,6 @@
 # Ten for Two
 
-Build a referral section for Larder, a fictional grocery box. The offer is simple: ten dollars for a friend and ten for you. Typing the friend's first name puts it straight into the headline, and the invitation is written for you, ready to copy.
+Build a referral section for Larder, a fictional grocery box. The offer is simple: ten dollars for a friend and ten for you. The field starts empty and the headline says "a friend". Typing the friend's first name puts it straight into the headline, and the invitation is written for you, ready to copy.
 
 ## Composition
 
@@ -9,25 +9,6 @@ The headline takes the top half in two giant lines, one for the friend and one f
 ## Art direction
 
 Peach field and deep green ink, with a tomato red used only for the friend's name. SUSE at 800 for the headline and 600 for the message, which is set large like a quote. No boxes, no coupon shapes, no confetti. The name is underlined with a thick line so that it reads as a blank that was filled in.
-
-## Exact values
-
-Match these values. They were measured from the finished component.
-
-**Colours**
-
-- `#fec89f` bg (page background, fills)
-- `#022f18` ink (text, lines, fills)
-- `#124c2c` lift (hover)
-- `#a71b18` red (text)
-- `#fff3e4` pale (fills, text, hover)
-- `#022f18` focus (focus ring)
-
-**Type and sizes**
-
-- Largest words ("$10 for Sam.") at 1440px wide: SUSE, 240px, weight 800, line height 0.92, letter spacing -0.06em. At 390px wide: 67.5px.
-- Body text: SUSE, 17px, weight 400, line height 1.45, letter spacing 0, in `#022f18`.
-- Main button "Copy Sam’s invitation": 60px tall, corners 10px, side padding 28px, 19px at weight 800, `#fff3e4` on `#022f18`. Full width on phones.
 
 ## Interaction
 
@@ -39,7 +20,7 @@ The field has a visible label and a hint. The headline is not announced on each 
 
 ## Content
 
-Headline: "$10 for Sam. $10 for you." Terms: "You both get $10 off the first box. It lands in your account when theirs is delivered." Three messages in the voice of one person writing to another, each with the code. The code and the amounts are samples.
+Headline: "$10 for a friend. $10 for you." Terms: "You both get $10 off the first box. It lands in your account when theirs is delivered." Three messages in the voice of one person writing to another, each with the code. The code and the amounts are samples. To use your own, type over the headline and keep the `data-name` tag around the words that the name should replace; a plain headline without it also works and is fitted to the page. The three messages are the `data-note` of each tone, with `{name}` where the name goes and `{link}` for the address in `data-link`.
 
 ## Dependencies
 

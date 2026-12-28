@@ -1,57 +1,40 @@
 # Working Tabs
 
-Build a feature section for Runsheet, a fictional planning app for weddings and other long days. Each of the four features is a tab, and behind each tab is a small tool with sample data that visitors can use at once. It should feel like borrowing the app for a minute.
+Build a feature section for Runsheet, a fictional planner of weddings and other long days. Its four services are tabs, set as big words. Three open a large photo with two sentences on it. The fourth opens a timetable that visitors can push back by ten minutes, to feel what good planning is. One button leads on.
 
 ## Composition
 
-Two columns. The left one, four parts of twelve, holds the headline and the four tabs as big words, one under another, with a sentence under the chosen one. The right one, eight parts, is a solid panel to the top, right and bottom edges, holding the tool. On phones the tabs become a row that scrolls sideways, above the tool.
+Two columns. The left one, five parts of thirteen, holds the headline, the four tabs as big words, one under another, and the main button. The right one, eight parts, is a stage that runs to the top, right and bottom edges. A photo tab fills it with one photo and a solid strip of text at the bottom left. The timetable tab fills it with a solid panel. On phones the tabs stand two by two under the headline, then the stage, then the button.
 
 ## Art direction
 
-Soft rose field with deep burgundy type, and a burgundy panel with rose type. Gantari at 800 for the headline and the tab names, 500 for the rest, tabular figures for times and money. Rows are divided by thin lines. Buttons inside the tools are outlined. No icons, cards or shadows.
-
-## Exact values
-
-Match these values. They were measured from the finished component.
-
-**Colours**
-
-- `#f8c9d2` bg (page background, fills, text)
-- `#4e091d` ink (text, hover, fills)
-- `#7f3848` dim (text)
-- `#863d4d` line (lines)
-- `#6a1d30` over (hover)
-- `#4e091d` focus (focus ring)
-
-**Type and sizes**
-
-- Largest words ("Run the day, not after it.") at 1440px wide: Gantari, 66.1px, weight 800, line height 0.95, letter spacing -0.045em. At 390px wide: 50.7px.
-- Body text: Gantari, 17px, weight 500, line height 1.45, letter spacing 0, in `#4e091d`.
+Soft rose field with deep burgundy type, and burgundy panels with rose type. Gantari at 800 for the headline and the tab names, 500 for the rest, tabular figures for times. Rows are divided by thin lines. The main button is solid burgundy; the buttons inside the timetable are only outlined. No icons, cards or shadows.
 
 ## Interaction
 
-Timeline: "Running late" adds ten minutes to everything that has not happened, and "Back on time" undoes it. Guests: choose a meal for each guest and the totals for the kitchen change. Seating: press a guest to move them to the other table, which has six chairs at most. Budget: change any amount and the sum left over changes, with a plain warning if it goes below zero.
+Pressing a tab shows its panel; a photo fades in over 300ms. In the timetable, "Running late" adds ten minutes to every row, up to two hours, and "Back on time" undoes it. The line above the rows says how late the day is.
 
 ## Accessibility and fallbacks
 
-Tabs follow the tabs pattern with arrow keys, Home and End. Each panel is labelled by its tab. Totals are status text. Selects and number fields are native with real labels. With scripting off, all four panels are shown one after another.
+Tabs follow the tabs pattern with arrow keys, Home and End. Each panel is labelled by its tab. The delay is status text. Photos have alt text. Reduced motion shows the photo at once. With scripting off, all four panels are shown one after another and the two timetable buttons are left out.
 
 ## Content
 
-Headline: "Run the day, not after it." Tabs: "Timeline", "Guests", "Seating", "Budget". All names, times and sums are samples and are labelled so. Every total is worked out from the sample data.
+Headline: "Run the day, not after it." Tabs: "The place", "The table", "The music", "The timing". Button: "Plan your day". Names and times are samples and are labelled so. To make it yours, type over the headline, the tabs and the sentences in the HTML and give each img your own src and alt. A photo panel is the simple starting point: copy it for each service. The timetable is optional: delete its tab and its panel, or keep it for classes, tours, deliveries or opening hours. The script reads the times from the rows, so they are typed once, as 1:45 pm or 13:45.
 
 ## Dependencies
 
-Plain HTML, CSS and JavaScript in one file. Gantari comes from Google Fonts. No libraries or build step.
+Plain HTML, CSS and JavaScript in one file. Gantari comes from Google Fonts, and the photos are linked from `images.unsplash.com` at a sensible size, with every photographer credited on the page. No libraries or build step.
 
 ## Integrating into an existing codebase
 
-Use the project's own component structure, fonts, spacing and colour tokens where they exist. Keep the `wt` class prefix so styles cannot leak. Replace the sample text and data with real content. In React or Vue, keep the sample data in state and let the markup follow it, keep pointer tracking out of state, and remove listeners, timers and observers on unmount.
+Use the project's own component structure, fonts, spacing and colour tokens where they exist. Keep the `wt` class prefix so styles cannot leak. Replace the sample photos, names and links with real ones, through the project's image component if it has one, and check the crop of each new photo. In React or Vue, keep the sample data in state and let the markup follow it, keep pointer tracking out of state, and remove listeners, timers and observers on unmount.
 
 ## Acceptance checks
 
-- Two presses of "Running late" move every later time by twenty minutes.
-- Meal totals always add up to the number of guests.
-- A full table refuses another guest and says so.
-- The money left is always the budget minus the amounts.
+- Every tab except the timetable needs only a photo and two sentences.
+- Two presses of "Running late" move every time by twenty minutes.
+- Deleting the timetable, or adding a fifth tab, breaks nothing.
 - Arrow keys move between tabs.
+- The text on a photo has a solid ground, so any photo works.
+- The main button is in view without scrolling at 1280 by 800.

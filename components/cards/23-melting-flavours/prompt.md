@@ -1,43 +1,26 @@
 # Melting Flavours
 
-Build a full-screen carousel for Drip Drop, a fictional ice cream van. Seven photos of ice cream follow each other. The next one is poured over the last: it runs down the screen in thick drips until it covers everything.
+Build a full-screen carousel for Drip Drop, a fictional ice cream van. Seven photos of ice cream follow each other. The next one is poured over the last: thick sauce in its own colours runs down the screen and leaves the new photo behind it. The flavour on show has a price and a link to order it.
 
 ## Composition
 
-The photo fills the whole section. A solid pink card in the lower left corner holds the headline, the flavour, the price and the arrows. The seven flavours stand in one row on a solid strip along the bottom. On phones the photo is the upper part and the card is below it, as wide as the screen.
+The photo fills the whole section. A solid pink card in the lower left corner holds the headline, the flavour, the price, the order link and two quieter arrows. The seven flavours stand in one row on a solid strip along the bottom. On phones the photo is the upper part and the card is below it, as wide as the screen.
 
 ## Art direction
 
-Loud summer photos on yellow, blue and pink. The card is strawberry pink with dark cherry text. The drips take their colours from the photo and have a bright edge like wet ice cream. Chango, a very fat face, for the headline. Varela Round for the rest.
-
-## Exact values
-
-Match these values. They were measured from the finished component.
-
-**Colours**
-
-- `#ffa4ba` bg (page background, fills)
-- `#50051b` ink (text, fills, hover)
-- `#fdf3eb` milk (text, hover)
-- `#50051b` focus (focus ring)
-
-**Type and sizes**
-
-- Largest words ("Eat it before it runs.") at 1440px wide: Chango, 46px, weight 400, line height 1.02, letter spacing -0.03em. At 390px wide: 36.7px.
-- Body text: Varela Round, 14px, weight 400, line height 1.45, letter spacing 0, in `#50051b`.
-- Main button "Sprinkles": 48px tall, corners 24px, side padding 12px, 17px at weight 700, `#fdf3eb` on `#50051b`.
+Loud summer photos on yellow, blue and pink. The card is strawberry pink with dark cherry text. The drips are smooth sauce in the soft colours of the new photo, with a bright edge like wet ice cream. Chango, a very fat face, for the headline. Varela Round for the rest.
 
 ## Interaction
 
-A press on a flavour or an arrow pours the next photo in about one second. Dragging sideways pours it by hand and can be stopped halfway. The new photo is stretched while it runs, so it looks liquid and not cut.
+A press on a flavour or an arrow changes the name, the price and the link at once and pours the next photo in about one second. Dragging sideways pours it by hand and can be stopped halfway. The photo itself is never bent: only the sauce runs, and the photo appears sharp behind it.
 
 ## Accessibility and fallbacks
 
-The flavours are buttons and the current one is marked. The new flavour is announced. The photos have descriptions and only the one on show is read out. Reduced motion and missing WebGL swap the photo at once. Without scripting the photos stand in a row that scrolls.
+The flavours are buttons and the current one is marked. The new flavour is announced. The photos have descriptions and only the one on show is read out. Reduced motion and missing WebGL swap the photo at once. Without scripting the flavours stand in a row that scrolls, each with its name, price and link.
 
 ## Content
 
-Headline: "Eat it before it runs." Seven flavours with prices. Say that the van and the prices are samples and credit every photographer.
+Headline: "Eat it before it runs." It is plain text and wraps by itself. Every flavour is one list item with a photo, a name, a price and a link, and `data-short` is its word on the strip; change those and the script reads the rest from there. Any wide photo works, and the sauce takes its colours by itself, so it suits sauces, paint or drinks as well. Say that the van and the prices are samples and credit every photographer.
 
 ## Dependencies
 
@@ -50,7 +33,8 @@ Use the project's own component structure, fonts, spacing and colour tokens wher
 ## Acceptance checks
 
 - The drips have different lengths and round ends.
-- The new photo is stretched while it runs.
+- The new photo is sharp behind the sauce and never bent.
+- The name, price and link always belong to the flavour that is poured.
 - A drag can be stopped halfway and taken back.
 - Text is never on top of the photo.
 - Nothing is drawn while nothing runs.

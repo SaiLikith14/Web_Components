@@ -4,30 +4,11 @@ Build a hero for Third Pull, a fictional print studio that works with three brig
 
 ## Composition
 
-The parrot fills the right side from top to bottom. The headline is very large, starts on bare paper at the left, and runs over the photo. The sentence and button sit under it on bare paper. The ink controls are a row at the bottom left. On phones the photo is on top and the headline crosses its lower edge.
+The parrot fills the right side from top to bottom. The headline is very large and stands on bare paper at the left, right up to the edge of the photo but never on it, in two to four lines. The sentence and button sit under it on bare paper. The ink controls are a row at the bottom left. On phones the photo is on top and the headline crosses its lower edge.
 
 ## Art direction
 
 Bare off-white paper and three inks: sun yellow, fluorescent pink and medium blue. Every other colour comes from ink over ink. The headline is solid pink with the blue plate slightly out of place. Boldonse for the headline, Afacad for the rest.
-
-## Exact values
-
-Match these values. They were measured from the finished component.
-
-**Colours**
-
-- `#f5f2e9` paper (fills, text, hover)
-- `#ffde09` yellow
-- `#ff2a75` pink (text)
-- `#005fc4` blue
-- `#142152` ink (text, lines, fills)
-- `#142152` focus (focus ring)
-
-**Type and sizes**
-
-- Largest words ("Third Pull") at 1440px wide: Afacad, 24px, weight 700, line height 1.45, letter spacing 0. At 390px wide: 24px.
-- Body text: Afacad, 24px, weight 500, line height 1.2, letter spacing 0, in `#142152`.
-- Main button "Print my poster": 56px tall, corners 0px, side padding 28px, 20px at weight 700, `#f5f2e9` on `#142152`. Full width on phones.
 
 ## Interaction
 
@@ -39,7 +20,7 @@ The photo has a real description and the headline is a real h1. The inks are swi
 
 ## Content
 
-Headline: "Slightly off." Sentence: "Posters pulled by hand in three bright inks, never quite the same twice." Button: "Print my poster". Inks: Yellow, Pink, Blue. Say that it is a sample studio.
+To use your own words, type plain text over the heading in the HTML: the script splits it into even lines and shrinks it only when it has to, and hand-made lines can be kept by wrapping each one in a span. The photo is an ordinary img: any picture with strong colours works; keep crossorigin="anonymous" when it comes from another domain, and set its crop with object-position. Sample headline: "Slightly off." Sentence: "Posters pulled by hand in three bright inks, never quite the same twice." Button: "Print my poster". Inks: Yellow, Pink, Blue. Say that it is a sample studio.
 
 ## Dependencies
 
@@ -54,5 +35,5 @@ Use the project's own component structure, fonts, spacing and colour tokens wher
 - Single dots of each ink can be seen in the loupe.
 - The three dot screens have different angles.
 - Overlapping inks make green, orange and violet.
-- The headline is easy to read over the photo.
+- The headline stays on the paper beside the photo at any length.
 - The headline, sentence and button are visible at 1280 by 800.

@@ -1,97 +1,117 @@
 === meta
 { dir: 'cards/13-drag-gallery', p: 'dg', title: 'Drag Gallery', brand: 'Fourteen Stems', style: 'Table of photos', diff: 'advanced', genre: 'editorial',
-  summary: 'Fourteen flower photos laid out on a table far larger than the screen, to wander in every direction.',
-  interaction: 'Drag or scroll the table in any direction, and press a flower to bring it to the middle.',
-  fonts: ['Young Serif', 'Karla:wght@400;500;600'],
+  summary: 'Fourteen flower prints on a table larger than the screen. A small map shows which ones you have seen.',
+  interaction: 'Drag or scroll the table in any direction, press a flower to see its price, or press the map to jump.',
+  fonts: ['Young Serif', 'Karla:wght@400;500;600;700'],
   sig: 'the headline lies on the table with the flowers, so it moves away when you start to look around',
-  crit: 'P5 H5 E5 S5 R4 V5 · weakest: R, a free table hides some photos at first; every edge shows part of the next one, and a button leads back',
+  crit: 'P5 H5 E5 S5 R4 V5 · weakest: R, a free table hides some photos at first; the small map shows how many there are and which ones are still to be seen',
   live: 'Back to the middle · the table can be moved from any place, so the button always does something useful',
   doc: {
-    what: 'Build a gallery for Fourteen Stems, a fictional flower photographer. Fourteen photos lie on a table that is much larger than the screen. The visitor starts in the middle, at the headline, and drags the table to find the rest.',
-    comp: 'The table is about 2600 by 1520 pixels and fills the whole section. The headline sits in its middle with photos around it on all sides, in three shapes and several sizes, with no overlaps and uneven gaps. A slim bar under the table has a short hint, a button back to the middle and the credit. On phones the same table is drawn at 62% of its size.',
-    art: 'A dusty pink field with dark wine text. Half of the photos have black backgrounds and half have bright ones, and they are mixed so that neither side of the table feels heavy. Set the headline in Young Serif and everything else in Karla. Photos have square corners, no frames and no shadows.',
-    inter: 'The table is a normal scroll area in both directions, so touch, wheels and trackpads work without help. A mouse can also drag it, one to one, and it glides on for a moment after letting go. Pressing a flower brings it to the middle, grows it by a fifth and fades the others. Pressing it again or dragging away brings them back.',
-    acc: 'The scroll area can take focus and moves with the arrow keys. Each photo is a button named after its flower, and focusing one scrolls it into view. Touch scrolling passes on to the page at the edges. Reduced motion jumps without gliding. With scripting off, the table can still be scrolled.',
-    content: 'Headline: "Go on, look around." Fourteen photos of single flowers and small bunches. Name only the flowers you are sure of and describe the rest by colour. Credit the photographer beside each photo.',
-    accept: ['The table opens with the headline in the middle.', 'Dragging never presses a photo by accident.', 'A pressed flower ends up in the middle, except near the edges of the table.', 'The page still scrolls on a phone from the edges of the table.', 'No photos overlap at any size.'] } }
+    what: 'Build a shop gallery for Fourteen Stems, a fictional flower photographer who sells prints. Fourteen photos lie on a table that is much larger than the screen. The visitor starts in the middle, at the headline, drags the table to find the rest and orders a print.',
+    comp: 'The table is 2600 by 1520 units and fills the section. One unit is a thousand and fiftieth of the screen height, so the photos around the headline are seen almost whole. The headline and one sentence sit in the middle with photos on all sides, in three shapes and several sizes, with no overlaps and uneven gaps. A bar under the table holds a small map with a count, the name and price of the chosen print, a quiet button back to the middle and one solid link. On phones a unit is 0.62 pixels and the bar has two rows.',
+    art: 'A dusty pink field with dark wine text. Half of the photos have black backgrounds and half have bright ones, and they are mixed so that neither side of the table feels heavy. Set the headline in Young Serif and everything else in Karla. Photos have square corners, no frames and no shadows. On the map a photo is an outline, and solid once it has been seen.',
+    inter: 'The table is a normal scroll area in both directions, so touch, wheels and trackpads work without help. A mouse can also drag it, one to one, and it glides on for a moment after letting go. Pressing a flower brings it to the middle, grows it by almost half and fades the others; the bar then shows its name and price and the link changes from "See all prints" to "Order this print". Pressing it again, dragging away or Escape brings the rest back. The map marks every photo that has been on screen, shows where you are, and a press on it jumps there.',
+    acc: 'The scroll area can take focus and moves with the arrow keys. Each photo is a button named after its flower, and focusing one scrolls it into view. Each caption is a real link to that print. The map is an extra for the pointer and hidden from screen readers. Touch scrolling passes on to the page at the edges. Reduced motion jumps without gliding. With scripting off, the table can still be scrolled and every print has its link.',
+    content: 'Headline: "Go on, look around." It is plain text: type your own, it is split into even lines and shrinks only when it has to. Fourteen photos, each a `figure` with an image, a name, a price and a link; change those and the bar and the map follow. Place a photo with `--x`, `--y`, `--w` and `--r`. It works as well for paintings, rooms, dishes or tattoos. Say that prints and prices are samples, and credit the photographer beside each photo.',
+    accept: ['The table opens with the headline in the middle.', 'The map and the count agree with what has been on screen.', 'The link in the bar always belongs to the chosen print.', 'Dragging never presses a photo by accident.', 'The page still scrolls on a phone from the edges of the table.', 'No photos overlap at any size.'] } }
 === css
 :root {
   --dg-bg: oklch(82% 0.065 8);
   --dg-ink: oklch(26% 0.085 8);
-  --dg-soft: oklch(38% 0.085 8);
+  --dg-soft: oklch(36% 0.085 8);
   --dg-wait: oklch(60% 0.05 8);
   --dg-focus: var(--dg-ink);
   --dg-serif: "Young Serif", Georgia, serif;
   --dg-font: "Karla", "Segoe UI", system-ui, sans-serif;
 }
 
-.dg { --u: 1px; display: grid; grid-template-rows: minmax(0, 1fr) auto; height: 100svh; min-height: 520px; }
+.dg { --u: max(0.62px, calc(100svh / 1050)); display: grid; grid-template-rows: minmax(0, 1fr) auto; height: 100svh; min-height: 560px; }
 .dg-view { min-width: 0; overflow: auto; scrollbar-width: none; cursor: grab; }
 .dg-view::-webkit-scrollbar { display: none; }
 .dg-view:focus-visible { outline-offset: -3px; }
 .dg-view[data-drag] { cursor: grabbing; user-select: none; }
 .dg-table { position: relative; width: calc(2600 * var(--u)); height: calc(1520 * var(--u)); }
-.dg-title { position: absolute; left: calc(1080 * var(--u)); top: calc(560 * var(--u)); display: grid; place-content: center; width: calc(600 * var(--u)); height: calc(300 * var(--u)); font: 400 calc(104 * var(--u))/0.96 var(--dg-serif); letter-spacing: -0.04em; text-align: center; }
+.dg-middle { position: absolute; left: calc(1060 * var(--u)); top: calc(570 * var(--u)); display: grid; place-content: center; justify-items: center; width: calc(750 * var(--u)); height: calc(320 * var(--u)); text-align: center; }
+.dg-title { font: 400 calc(108 * var(--u))/0.98 var(--dg-serif); letter-spacing: -0.04em; }
+.dg-middle p { max-width: min(28em, calc(100vi - 48px)); margin-top: 16px; font-size: 1.125rem; line-height: 1.35; }
 .dg-item { position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); width: calc(var(--w) * var(--u)); transition: opacity 0.35s ease-out; }
-.dg-photo { display: block; width: 100%; padding: 0; border: 0; background: var(--dg-wait); cursor: inherit; transition: transform 0.4s cubic-bezier(0.2, 0.75, 0.2, 1); }
+.dg-photo { display: block; width: 100%; padding: 0; border: 0; background: var(--dg-wait); cursor: pointer; transition: transform 0.4s cubic-bezier(0.2, 0.75, 0.2, 1); }
+.dg-view[data-drag] .dg-photo { cursor: inherit; }
 .dg-photo img { display: block; width: 100%; aspect-ratio: var(--r, 1); object-fit: cover; pointer-events: none; user-select: none; }
-.dg-item p { display: flex; justify-content: space-between; gap: 12px; margin-top: 8px; font-size: 0.9375rem; line-height: 1.2; white-space: nowrap; }
-.dg-item b { font-weight: 600; }
-.dg-item a { color: var(--dg-soft); text-decoration: none; }
+.dg-item figcaption { margin-top: 8px; font-size: 0.875rem; line-height: 1.25; }
+.dg-item a { overflow: hidden; color: var(--dg-soft); text-decoration: none; text-overflow: ellipsis; white-space: nowrap; }
 .dg-item a:hover { color: var(--dg-ink); text-decoration: underline; text-underline-offset: 3px; }
-.dg-view[data-look] .dg-item:not([data-on]) { opacity: 0.28; }
+.dg-item .dg-name { display: flex; justify-content: space-between; gap: 12px; color: var(--dg-ink); font-size: 1rem; }
+.dg-item b { font-weight: 700; }
+.dg-view[data-look] .dg-item:not([data-on]), .dg-view[data-look] .dg-middle { opacity: 0.28; }
 .dg-item[data-on] { z-index: 1; }
-.dg-item[data-on] .dg-photo { transform: scale(1.2); }
-.dg-item[data-on] p { opacity: 0; }
+.dg-item[data-on] .dg-photo { transform: scale(1.45); }
+.dg-item[data-on] figcaption { visibility: hidden; }
 
-.dg-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; padding: 8px 32px; border-top: 1px solid var(--dg-soft); }
-.dg-bar p { color: var(--dg-soft); }
-.dg-bar p a { color: inherit; text-underline-offset: 3px; }
-.dg-back { min-height: 48px; padding: 0 24px; border: 0; border-radius: 24px; background: var(--dg-ink); color: var(--dg-bg); font: 600 1.0625rem/1 var(--dg-font); white-space: nowrap; cursor: pointer; }
-.dg-back:hover { background: var(--dg-soft); }
-.dg-back:active { transform: scale(0.98); }
-.dg:not([data-js]) .dg-back { display: none; }
+.dg-bar { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 8px 20px; padding: 12px 32px; border-top: 1px solid var(--dg-soft); }
+.dg-map { position: relative; width: 120px; aspect-ratio: 2600 / 1520; background: var(--dg-bg); box-shadow: 0 0 0 1px var(--dg-soft); overflow: hidden; cursor: pointer; }
+.dg-map i { position: absolute; left: calc(var(--x) / 26 * 1%); top: calc(var(--y) / 15.2 * 1%); width: calc(var(--w) / 26 * 1%); aspect-ratio: var(--r, 1); border: 1px solid var(--dg-soft); }
+.dg-map i[data-seen] { background: var(--dg-soft); }
+.dg-map b { position: absolute; inset: 0 auto auto 0; border: 2px solid var(--dg-ink); }
+.dg-now { line-height: 1.35; }
+.dg-now b { display: block; font-size: 1.25rem; font-weight: 700; line-height: 1.25; }
+.dg-now a { color: inherit; text-underline-offset: 3px; }
+.dg-now small { display: block; font-size: 0.875rem; }
+.dg-bar :is(button, .dg-order) { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 24px; border: 0; border-radius: 26px; font: 600 1.0625rem/1 var(--dg-font); text-decoration: none; white-space: nowrap; cursor: pointer; }
+.dg .dg-bar button { padding: 0 8px; background: transparent; color: var(--dg-ink); text-decoration: underline; text-underline-offset: 4px; }
+.dg-bar button:hover { text-decoration-thickness: 2px; }
+.dg-bar .dg-order { background: var(--dg-ink); color: var(--dg-bg); }
+.dg-bar .dg-order:hover { background: var(--dg-soft); }
+.dg-bar :is(button, .dg-order):active { translate: 0 1px; }
+.dg:not([data-js]) :is(.dg-bar button, .dg-map, [data-tally]) { display: none; }
 
 @media (max-width: 767px) {
   .dg { --u: 0.62px; }
-  .dg-item p { flex-direction: column; gap: 0; font-size: 0.875rem; }
-  .dg-item p a { overflow: hidden; text-overflow: ellipsis; }
-  .dg-bar { padding: 8px 16px; }
-  .dg-hint { display: none; }
+  .dg-middle p { font-size: 1rem; }
+  .dg-item .dg-name { font-size: 0.9375rem; }
+  .dg-bar { grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px 12px; padding: 12px 16px; }
+  .dg-map { width: 96px; }
+  .dg-now b { font-size: 1.125rem; }
+  .dg-now { grid-column: 2 / -1; }
+  .dg-bar .dg-order { grid-column: 1 / 3; grid-row: 2; }
+  .dg .dg-bar button { grid-column: 3; grid-row: 2; }
 }
+@media (max-width: 359px) { .dg .dg-bar button { font-size: 0.9375rem; padding: 0; } }
 @media (prefers-reduced-motion: reduce) {
   .dg-item, .dg-photo { transition: none; }
-  .dg-back:active { transform: none; }
 }
 === html
 <section class="dg" aria-labelledby="dg-title">
-  <div class="dg-view" tabindex="0" role="group" aria-label="Table of flower photos, scroll in any direction" data-view>
+  <div class="dg-view" tabindex="0" role="group" aria-label="Table of flower prints, scroll in any direction" data-view>
     <div class="dg-table" data-table>
-      <h2 class="dg-title" id="dg-title">Go on,<br>look around</h2>
-      <figure class="dg-item" style="--x:740;--y:400;--w:300;--r:3/4"><button class="dg-photo" type="button" aria-label="Crimson rose">{{img:13-flowers:0:800}}</button><p><b>Rose</b>{{by:13-flowers:0}}</p></figure>
-      <figure class="dg-item" style="--x:1110;--y:180;--w:320"><button class="dg-photo" type="button" aria-label="Pale pink rose">{{img:13-flowers:4:800}}</button><p><b>Rose</b>{{by:13-flowers:4}}</p></figure>
-      <figure class="dg-item" style="--x:1480;--y:140;--w:300"><button class="dg-photo" type="button" aria-label="Irises in a vase">{{img:13-flowers:10:800}}</button><p><b>Iris</b>{{by:13-flowers:10}}</p></figure>
-      <figure class="dg-item" style="--x:1820;--y:480;--w:300;--r:3/4"><button class="dg-photo" type="button" aria-label="Dahlia">{{img:13-flowers:1:800}}</button><p><b>Dahlia</b>{{by:13-flowers:1}}</p></figure>
-      <figure class="dg-item" style="--x:1160;--y:900;--w:340"><button class="dg-photo" type="button" aria-label="Orange gerbera">{{img:13-flowers:5:800}}</button><p><b>Gerbera</b>{{by:13-flowers:5}}</p></figure>
-      <figure class="dg-item" style="--x:1530;--y:850;--w:260;--r:3/4"><button class="dg-photo" type="button" aria-label="Ivory parrot tulip">{{img:13-flowers:8:800}}</button><p><b>Tulip</b>{{by:13-flowers:8}}</p></figure>
-      <figure class="dg-item" style="--x:760;--y:870;--w:320"><button class="dg-photo" type="button" aria-label="Pink gerberas in a cone">{{img:13-flowers:11:800}}</button><p><b>Gerbera</b>{{by:13-flowers:11}}</p></figure>
-      <figure class="dg-item" style="--x:380;--y:240;--w:320;--r:2/3"><button class="dg-photo" type="button" aria-label="Red and yellow tulips">{{img:13-flowers:12:800}}</button><p><b>Tulip</b>{{by:13-flowers:12}}</p></figure>
-      <figure class="dg-item" style="--x:380;--y:800;--w:340"><button class="dg-photo" type="button" aria-label="Ruffled peach bloom">{{img:13-flowers:6:800}}</button><p><b>Ruffled peach</b>{{by:13-flowers:6}}</p></figure>
-      <figure class="dg-item" style="--x:100;--y:580;--w:240;--r:2/3"><button class="dg-photo" type="button" aria-label="Small white flower">{{img:13-flowers:3:800}}</button><p><b>Small white</b>{{by:13-flowers:3}}</p></figure>
-      <figure class="dg-item" style="--x:1840;--y:90;--w:300"><button class="dg-photo" type="button" aria-label="Cream chrysanthemum">{{img:13-flowers:7:800}}</button><p><b>Chrysanthemum</b>{{by:13-flowers:7}}</p></figure>
-      <figure class="dg-item" style="--x:1840;--y:960;--w:320"><button class="dg-photo" type="button" aria-label="Yellow chrysanthemums">{{img:13-flowers:9:800}}</button><p><b>Yellow, again</b>{{by:13-flowers:9}}</p></figure>
-      <figure class="dg-item" style="--x:2220;--y:480;--w:280;--r:2/3"><button class="dg-photo" type="button" aria-label="Yellow star-shaped bloom">{{img:13-flowers:2:800}}</button><p><b>Yellow star</b>{{by:13-flowers:2}}</p></figure>
-      <figure class="dg-item" style="--x:2240;--y:980;--w:260;--r:2/3"><button class="dg-photo" type="button" aria-label="Pink rose at dusk">{{img:13-flowers:13:800}}</button><p><b>Rose</b>{{by:13-flowers:13}}</p></figure>
+      <div class="dg-middle"><h2 class="dg-title" id="dg-title"><span>Go on,</span> <span>look around</span></h2><p>Fourteen flower prints from $35. Drag the table to find yours.</p></div>
+      <figure class="dg-item" style="--x:740;--y:380;--w:300;--r:3/4"><button class="dg-photo" type="button" aria-label="Crimson rose">{{img:13-flowers:0:800}}</button><figcaption><a class="dg-name" href="#crimson-rose"><b>Crimson rose</b><span>$45</span></a>{{by:13-flowers:0}}</figcaption></figure>
+      <figure class="dg-item" style="--x:1110;--y:170;--w:320"><button class="dg-photo" type="button" aria-label="Pale pink rose">{{img:13-flowers:4:800}}</button><figcaption><a class="dg-name" href="#pale-pink-rose"><b>Pale pink rose</b><span>$35</span></a>{{by:13-flowers:4}}</figcaption></figure>
+      <figure class="dg-item" style="--x:1480;--y:130;--w:300"><button class="dg-photo" type="button" aria-label="Irises in a vase">{{img:13-flowers:10:800}}</button><figcaption><a class="dg-name" href="#irises-in-a-vase"><b>Irises in a vase</b><span>$45</span></a>{{by:13-flowers:10}}</figcaption></figure>
+      <figure class="dg-item" style="--x:1830;--y:480;--w:300;--r:3/4"><button class="dg-photo" type="button" aria-label="Dahlia">{{img:13-flowers:1:800}}</button><figcaption><a class="dg-name" href="#dahlia"><b>Dahlia</b><span>$60</span></a>{{by:13-flowers:1}}</figcaption></figure>
+      <figure class="dg-item" style="--x:1160;--y:940;--w:340"><button class="dg-photo" type="button" aria-label="Orange gerbera">{{img:13-flowers:5:800}}</button><figcaption><a class="dg-name" href="#orange-gerbera"><b>Orange gerbera</b><span>$45</span></a>{{by:13-flowers:5}}</figcaption></figure>
+      <figure class="dg-item" style="--x:1540;--y:900;--w:260;--r:3/4"><button class="dg-photo" type="button" aria-label="Parrot tulip">{{img:13-flowers:8:800}}</button><figcaption><a class="dg-name" href="#parrot-tulip"><b>Parrot tulip</b><span>$60</span></a>{{by:13-flowers:8}}</figcaption></figure>
+      <figure class="dg-item" style="--x:770;--y:890;--w:320"><button class="dg-photo" type="button" aria-label="Pink gerberas">{{img:13-flowers:11:800}}</button><figcaption><a class="dg-name" href="#pink-gerberas"><b>Pink gerberas</b><span>$35</span></a>{{by:13-flowers:11}}</figcaption></figure>
+      <figure class="dg-item" style="--x:380;--y:240;--w:320;--r:2/3"><button class="dg-photo" type="button" aria-label="Red tulips">{{img:13-flowers:12:800}}</button><figcaption><a class="dg-name" href="#red-tulips"><b>Red tulips</b><span>$60</span></a>{{by:13-flowers:12}}</figcaption></figure>
+      <figure class="dg-item" style="--x:380;--y:810;--w:340"><button class="dg-photo" type="button" aria-label="Ruffled peach">{{img:13-flowers:6:800}}</button><figcaption><a class="dg-name" href="#ruffled-peach"><b>Ruffled peach</b><span>$35</span></a>{{by:13-flowers:6}}</figcaption></figure>
+      <figure class="dg-item" style="--x:90;--y:580;--w:240;--r:2/3"><button class="dg-photo" type="button" aria-label="Small white">{{img:13-flowers:3:800}}</button><figcaption><a class="dg-name" href="#small-white"><b>Small white</b><span>$45</span></a>{{by:13-flowers:3}}</figcaption></figure>
+      <figure class="dg-item" style="--x:1840;--y:90;--w:300"><button class="dg-photo" type="button" aria-label="Chrysanthemum">{{img:13-flowers:7:800}}</button><figcaption><a class="dg-name" href="#chrysanthemum"><b>Chrysanthemum</b><span>$45</span></a>{{by:13-flowers:7}}</figcaption></figure>
+      <figure class="dg-item" style="--x:1840;--y:970;--w:320"><button class="dg-photo" type="button" aria-label="Yellow wall">{{img:13-flowers:9:800}}</button><figcaption><a class="dg-name" href="#yellow-wall"><b>Yellow wall</b><span>$35</span></a>{{by:13-flowers:9}}</figcaption></figure>
+      <figure class="dg-item" style="--x:2220;--y:480;--w:280;--r:2/3"><button class="dg-photo" type="button" aria-label="Yellow star">{{img:13-flowers:2:800}}</button><figcaption><a class="dg-name" href="#yellow-star"><b>Yellow star</b><span>$60</span></a>{{by:13-flowers:2}}</figcaption></figure>
+      <figure class="dg-item" style="--x:2240;--y:1000;--w:260;--r:2/3"><button class="dg-photo" type="button" aria-label="Rose at dusk">{{img:13-flowers:13:800}}</button><figcaption><a class="dg-name" href="#rose-at-dusk"><b>Rose at dusk</b><span>$45</span></a>{{by:13-flowers:13}}</figcaption></figure>
     </div>
   </div>
   <div class="dg-bar">
-    <p class="dg-hint">Drag the table, scroll it or use the arrow keys.</p>
-    <button class="dg-back" type="button" data-back>Back to the middle</button>
-    <p>Photos on {{unsplash}}</p>
+    <div class="dg-map" data-map aria-hidden="true"></div>
+    <div class="dg-now"><div role="status"><b data-name>14 flower prints</b><span data-more>Press one to see it larger.</span></div><small><span data-tally></span> Sample prices. Photos on {{unsplash}}.</small></div>
+    <button type="button" data-back>Back to the middle</button>
+    <a class="dg-order" href="#prints" data-primary data-order="Order this print" data-size="30 by 40 cm, cotton paper">See all prints</a>
   </div>
 </section>
 === js
-const view = $('[data-view]'), items = $$('.dg-item');
+{{kit:headline}}
+const view = $('[data-view]'), table = $('[data-table]'), items = $$('.dg-item'), title = $('.dg-title'), map = $('[data-map]'), order = $('[data-primary]');
+const rest = { name: $('[data-name]').textContent, more: $('[data-more]').textContent, label: order.textContent, href: order.getAttribute('href') };
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 let drag = null, glide = 0;
 
@@ -103,6 +123,11 @@ function center(el, behavior) {
 function look(item) {
   items.forEach((el) => { el.toggleAttribute('data-on', el === item); el.querySelector('button').setAttribute('aria-pressed', el === item); });
   view.toggleAttribute('data-look', !!item);
+  const link = item?.querySelector('.dg-name');
+  $('[data-name]').textContent = link ? `${link.querySelector('b').textContent}, ${link.querySelector('span').textContent}` : rest.name;
+  $('[data-more]').textContent = link ? order.dataset.size : rest.more;
+  order.textContent = link ? order.dataset.order : rest.label;
+  order.href = link ? link.getAttribute('href') : rest.href;
 }
 items.forEach((item) => item.querySelector('button').addEventListener('click', () => {
   if (drag?.moved) return;
@@ -110,7 +135,27 @@ items.forEach((item) => item.querySelector('button').addEventListener('click', (
   look(on ? null : item);
   if (!on) center(item.querySelector('button'), smooth());
 }));
-$('[data-back]').addEventListener('click', () => { cancelAnimationFrame(glide); look(null); center($('.dg-title'), smooth()); });
+$('[data-back]').addEventListener('click', () => { cancelAnimationFrame(glide); look(null); center($('.dg-middle'), smooth()); });
+view.addEventListener('keydown', (e) => { if (e.key === 'Escape') look(null); });
+
+// The small map is drawn from the photos themselves. A photo is ticked off once most of it has been on screen.
+const spots = items.map((item) => map.appendChild(Object.assign(document.createElement('i'), { style: item.getAttribute('style') }))), frame = map.appendChild(document.createElement('b'));
+function track() {
+  const v = view.getBoundingClientRect(), k = map.clientWidth / table.offsetWidth;
+  items.forEach((item, i) => {
+    const b = item.firstElementChild.getBoundingClientRect(), w = Math.min(b.right, v.right) - Math.max(b.left, v.left), h = Math.min(b.bottom, v.bottom) - Math.max(b.top, v.top);
+    if (w > 0 && h > 0 && w * h > b.width * b.height * 0.6) spots[i].dataset.seen = '';
+  });
+  const seen = spots.filter((s) => 'seen' in s.dataset).length;
+  $('[data-tally]').textContent = seen < items.length ? `${seen} of ${items.length} seen.` : `All ${items.length} seen.`;
+  frame.style.width = `${Math.min(1, view.clientWidth / table.offsetWidth) * 100}%`; frame.style.height = `${Math.min(1, view.clientHeight / table.offsetHeight) * 100}%`;
+  frame.style.transform = `translate(${view.scrollLeft * k}px, ${view.scrollTop * k}px)`;
+}
+view.addEventListener('scroll', track, { passive: true });
+map.addEventListener('click', (e) => {
+  const b = map.getBoundingClientRect(), k = table.offsetWidth / b.width; cancelAnimationFrame(glide); look(null);
+  view.scrollTo({ left: (e.clientX - b.left) * k - view.clientWidth / 2, top: (e.clientY - b.top) * k - view.clientHeight / 2, behavior: smooth() });
+});
 
 // Touch and trackpads scroll the table by themselves. This adds dragging for a mouse.
 view.addEventListener('pointerdown', (e) => {
@@ -135,7 +180,7 @@ function drop(e) {
   view.removeAttribute('data-drag');
   let { vx, vy } = drag, then = performance.now();
   const slide = (now) => {
-    const dt = Math.min(40, now - then), keep = Math.exp(-dt / 260);
+    const dt = Math.max(0, Math.min(40, now - then)), keep = Math.exp(-dt / 260);
     then = now;
     view.scrollBy(vx * dt, vy * dt);
     vx *= keep;
@@ -149,4 +194,10 @@ addEventListener('pointerup', drop);
 addEventListener('pointercancel', drop);
 view.addEventListener('dragstart', (e) => e.preventDefault());
 view.addEventListener('wheel', () => cancelAnimationFrame(glide), { passive: true });
-center($('.dg-title'), 'auto');
+// The headline fits the free place on the table, whatever it says
+let wide = 0;
+function fit() {
+  if (view.clientWidth === wide) return track(); wide = view.clientWidth;
+  const u = table.offsetWidth / 2600; fitHeadline(title, { lines: 3, room: () => ({ width: Math.min(740 * u, view.clientWidth - 32), height: 215 * u }) }); center($('.dg-middle'), 'auto'); track();
+}
+document.fonts.ready.then(() => { wide = 0; fit(); }); new ResizeObserver(fit).observe(view);

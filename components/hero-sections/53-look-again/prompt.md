@@ -4,29 +4,11 @@ Build a hero for Many Sides, a fictional maker of silk scarves. The screen is a 
 
 ## Composition
 
-Silk fills the whole screen. A plain ribbon runs across it from edge to edge, a little under the middle, and holds everything there is to read: the headline in one line, and below it the sentence, the button, three flowers to choose from and the kept patterns.
+Silk fills the whole screen. A plain ribbon runs across it from edge to edge, a little under the middle, and holds everything there is to read: the headline in one line or two, and below it the sentence, the button and three flowers to choose from. The ribbon grows upwards with the headline. Kept patterns collect in the top right corner.
 
 ## Art direction
 
 All colour comes from the photos: violet and peach from irises, scarlet and yellow from tulips, cream and black from a dahlia. The ribbon takes one deep colour of each flower. The silk has slow folds and a soft sheen. Zen Antique for the headline, Niramit for the rest.
-
-## Exact values
-
-Match these values. They were measured from the finished component.
-
-**Colours**
-
-- `#3a184f` bg (page background, fills, text)
-- `#f9edd9` ink (text, fills, lines)
-- `#6f0d15` tulip
-- `#1a2310` dahlia
-- `#f9edd9` focus (focus ring)
-
-**Type and sizes**
-
-- Largest words ("Look again. And again.") at 1440px wide: Zen Antique, 131.8px, weight 400, line height 1, letter spacing -0.04em. At 390px wide: 72.2px.
-- Body text: Niramit, 17px, weight 500, line height 1.35, letter spacing 0, in `#f9edd9`.
-- Main button "Print it on silk, $95": 54px tall, corners 2px, side padding 28px, 17px at weight 700, `#3a184f` on `#f9edd9`. Full width on phones.
 
 ## Interaction
 
@@ -38,7 +20,7 @@ The headline is a real h1 on the plain ribbon. Flowers are radio buttons with na
 
 ## Content
 
-Headline: "Look again. And again." Sentence: "Scarves printed from one flower and four mirrors." Button: "Print it on silk, $95". Flowers: Iris, Tulip, Dahlia. Small buttons: "Turn it" and "Keep this one". Name the photographers. Say that the price is a sample.
+Headline: "Look again. And again." Sentence: "Scarves printed from one flower and four mirrors." Button: "Print it on silk, $95". Flowers: Iris, Tulip, Dahlia. Small buttons: "Turn it" and "Keep this one". Name the photographers. Say that the price is a sample. To make it yours, type plain text in the h1 and swap the three photos: the large one makes the pattern, the small one is its button. Every photo works; data-look on it says which part is used (left, top, size, as parts of the photo).
 
 ## Dependencies
 
@@ -53,5 +35,5 @@ Use the project's own component structure, fonts, spacing and colour tokens wher
 - The pattern has no visible seam anywhere.
 - The cloth has folds that also bend the pattern.
 - A kept pattern comes back exactly.
-- The words stay on the plain ribbon.
+- Any headline typed in the h1 stays on the plain ribbon, and the ribbon grows with it.
 - The headline, the sentence and the button are visible at 1280 by 800.

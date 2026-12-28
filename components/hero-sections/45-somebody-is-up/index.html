@@ -12,7 +12,7 @@
 <style>
 /* Hallmark · hero · custom · component scope · signature: one green cross in a city of orange fog */
 /* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V4 · weakest: V, a night city is familiar, so the only green thing in it is the shop */
-/* Hallmark · waive 26b · Ring the night desk · the desk is open all night, so the button never waits */
+/* Hallmark · waive 26b · Call the night desk · the desk is open all night, so the button never waits */
 :root {
   --ngt-bg: oklch(17% 0.025 205);
   --ngt-ink: oklch(94% 0.025 85);
@@ -42,15 +42,15 @@ body { background: var(--ngt-bg); color: var(--ngt-ink); font-family: var(--ngt-
 .ngt { position: relative; height: 100svh; min-height: 640px; overflow: clip; container-type: inline-size; background: linear-gradient(var(--ngt-bg) 45%, var(--ngt-lamp) 118%); }
 .ngt canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; touch-action: pan-y; }
 .ngt[data-live] canvas { opacity: 1; }
+.ngt::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(62% 58% at 8% 40%, oklch(from var(--ngt-bg) l c h / 0.88) 30%, oklch(from var(--ngt-bg) l c h / 0.55) 62%, transparent); }
 .ngt:not([data-live]) .ngt-hour { visibility: hidden; } /* a control that has nothing to move */
-.ngt-say { position: absolute; left: 40px; top: 28px; pointer-events: none; }
+.ngt-say { position: absolute; z-index: 2; left: 40px; width: 62%; top: 28px; pointer-events: none; }
 .ngt-say > * { pointer-events: auto; }
 .ngt-brand { font-size: 1.125rem; font-weight: 700; }
-.ngt h1 { margin: 44px 0 0 -0.04em; font: 500 min(10.4cqi, 19svh)/0.9 var(--ngt-big); letter-spacing: -0.035em; }
-.ngt h1 span { display: block; white-space: nowrap; }
-.ngt-line { margin-top: 24px; max-width: 22em; font-size: 1.1875rem; font-weight: 500; line-height: 1.4; }
+.ngt h1 { margin: 36px 0 0 -0.04em; font: 500 min(9.6cqi, 17svh)/0.94 var(--ngt-big); letter-spacing: -0.035em; }
+.ngt-line { margin-top: 20px; max-width: 24em; font-size: 1.25rem; font-weight: 500; line-height: 1.4; }
 .ngt-go { margin-top: 24px; min-height: 54px; padding: 0 28px; border: 0; border-radius: 4px; background: var(--ngt-cross); color: var(--ngt-bg); font: 700 1.0625rem/1.2 var(--ngt-font); cursor: pointer; }
-.ngt-hour { position: absolute; left: 40px; bottom: 32px; width: 380px; padding: 16px 20px 8px; border-radius: 4px; background: var(--ngt-bg); }
+.ngt-hour { position: absolute; z-index: 2; left: 40px; bottom: 32px; width: 380px; padding: 16px 20px 8px; border-radius: 4px; background: var(--ngt-bg); }
 .ngt-hour label { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
 .ngt-hour b { flex: none; font-size: 1.375rem; font-weight: 500; font-variant-numeric: tabular-nums; }
 .ngt-hour span { color: var(--ngt-soft); }
@@ -63,7 +63,8 @@ body { background: var(--ngt-bg); color: var(--ngt-ink); font-family: var(--ngt-
 
 @media (max-width: 767px), (max-width: 1023px) and (orientation: portrait) {
   .ngt { min-height: 720px; }
-  .ngt-say { left: 20px; right: 20px; top: 20px; }
+  .ngt::before { background: linear-gradient(oklch(from var(--ngt-bg) l c h / 0.8) 40%, transparent 62%); }
+  .ngt-say { left: 20px; right: 20px; width: auto; top: 20px; }
   .ngt h1 { margin-top: 24px; font-size: min(17.4cqi, 12svh); }
   .ngt-line { margin-top: 16px; font-size: 1.0625rem; }
   .ngt-go { margin-top: 16px; }
@@ -73,13 +74,13 @@ body { background: var(--ngt-bg); color: var(--ngt-ink); font-family: var(--ngt-
 </head>
 <body>
 <main>
-  <section class="ngt" aria-labelledby="ngt-title">
+  <section class="ngt" aria-labelledby="ngt-title" data-sign="cross">
     <canvas aria-hidden="true"></canvas>
     <div class="ngt-say">
       <p class="ngt-brand">Night Desk</p>
-      <h1 id="ngt-title"><span>Somebody</span> <span>is up.</span></h1>
-      <p class="ngt-line">Plasters, cough syrup and a chair to wait in, until the sun takes over. A sample shop.</p>
-      <button class="ngt-go" type="button" data-primary>Ring the night desk</button>
+      <h1 id="ngt-title">Somebody is up.</h1>
+      <p class="ngt-line">The pharmacy that never closes. Plasters, cough syrup and a chair to wait in, all night long. A sample shop.</p>
+      <button class="ngt-go" type="button" data-primary>Call the night desk</button>
     </div>
     <div class="ngt-hour"><label for="ngt-time"><b>12:30 am</b><span>A few cannot sleep</span></label><input id="ngt-time" type="range" min="0" max="16" value="5"></div>
   </section>
@@ -93,6 +94,35 @@ body { background: var(--ngt-bg); color: var(--ngt-ink); font-family: var(--ngt-
   const canvas = $('canvas'), slider = $('input'), clock = $('.ngt-hour b'), says = $('.ngt-hour span'), still = matchMedia('(prefers-reduced-motion: reduce)'), slim = matchMedia('(max-width: 767px), (max-width: 1023px) and (orientation: portrait)');
   const tell = () => { const v = Number(slider.value), h = (22 + v / 2) % 24, k = Math.floor(h) % 12 || 12; clock.textContent = `${k}:${h % 1 ? '30' : '00'} ${h >= 12 ? 'pm' : 'am'}`; says.textContent = v < 3 ? 'Everybody is up' : v < 8 ? 'A few cannot sleep' : v < 13 ? 'Just us, then' : v < 15 ? 'The bakers are up' : 'Good morning'; slider.setAttribute('aria-valuetext', `${clock.textContent}. ${says.textContent}`); };
   tell();
+
+  // Any headline works. Type plain text in the heading: it is split into even lines and only shrinks when it has to.
+  // To choose the lines yourself, wrap each one in a <span>. room() returns the space the words may use, in pixels.
+  const typed = new WeakMap();
+  function fitHeadline(h, { lines = 3, room }) {
+    if (!typed.has(h)) typed.set(h, { words: h.textContent.trim().split(/\s+/), own: [...h.querySelectorAll(':scope > span')].map((s) => s.textContent.trim().replace(/\s+/g, ' ')).filter(Boolean) });
+    h.style.fontSize = '';
+    const { words, own } = typed.get(h), css = getComputedStyle(h), cap = parseFloat(css.fontSize), high = (parseFloat(css.lineHeight) || cap * 1.1) / cap, { width, height } = room();
+    const pen = fitHeadline.pen ??= document.createElement('canvas').getContext('2d');
+    pen.font = `${css.fontStyle} ${css.fontWeight} ${cap}px ${css.fontFamily}`; pen.letterSpacing = css.letterSpacing === 'normal' ? '0px' : css.letterSpacing;
+    const long = (t) => pen.measureText(css.textTransform === 'uppercase' ? t.toUpperCase() : t).width, size = (set) => Math.min(cap, (cap * width) / Math.max(...set.map(long)), height / (set.length * high));
+    // The most even way to break the words into n lines
+    const split = (from, n) => {
+      if (n === 1) return [words.slice(from).join(' ')];
+      let best = null, least = Infinity;
+      for (let i = from + 1; i <= words.length - n + 1; i++) { const set = [words.slice(from, i).join(' '), ...split(i, n - 1)], w = Math.max(...set.map(long)); if (w < least) { least = w; best = set; } }
+      return best;
+    };
+    const ways = Array.from({ length: Math.min(lines, words.length) }, (_, i) => split(0, i + 1)), top = Math.max(...ways.map(size));
+    const set = own.length > 1 && size(own) >= top * 0.8 ? own : ways.find((w) => size(w) >= top * 0.94), px = Math.floor(size(set) * 10) / 10;
+    h.removeAttribute('aria-label');
+    h.replaceChildren(...set.flatMap((t, i) => { const s = document.createElement('span'); s.style.display = 'block'; s.style.whiteSpace = 'nowrap'; s.textContent = t; return i ? [' ', s] : [s]; }));
+    h.style.fontSize = `${px}px`;
+    return { lines: set, px };
+  }
+  const title = $('h1'), fitTitle = () => fitHeadline(title, { lines: slim.matches ? 4 : 3, room: () => ({ width: title.parentElement.clientWidth, height: root.clientHeight * (slim.matches ? 0.30 : 0.36) }) });
+  document.fonts.ready.then(() => { fitTitle(); new ResizeObserver(fitTitle).observe(root); });
+  // The sign takes its colour from the token
+  const dye = document.createElement('canvas').getContext('2d', { willReadFrequently: true }); dye.fillStyle = getComputedStyle(root).getPropertyValue('--ngt-cross'); dye.fillRect(0, 0, 1, 1); const SIGN = [...dye.getImageData(0, 0, 1, 1).data].slice(0, 3).map((v) => (v / 255) ** 2.2);
 
   // Draws only while something moves and can be seen. A slow device gets fewer pixels, not fewer frames.
   function motor(canvas, { size, step, draw, sharp = 1.6 }) {
@@ -141,9 +171,9 @@ body { background: var(--ngt-bg); color: var(--ngt-ink); font-family: var(--ngt-
     const road = new T.Mesh(new T.PlaneGeometry(900, 1000).rotateX(-Math.PI / 2).translate(0, 0, -380), new T.ShaderMaterial({ uniforms: U, vertexShader: 'varying vec3 vP; void main() { vP = position; gl_Position = projectionMatrix * viewMatrix * vec4(position, 1.0); }', fragmentShader: `varying vec3 vP; ${FOG} void main() { float lamp = 0.5 + 0.5 * cos(vP.z * 0.2618), line = smoothstep(0.35, 0.2, abs(vP.x)) * step(0.5, fract(vP.z / 9.0)); vec3 c = vec3(0.50, 0.20, 0.045) * (0.35 + 0.65 * lamp * lamp) + line * 0.25; gl_FragColor = vec4(show(through(c, vP)), 1.0); }` })); scene.add(road);
     // Soft lights that hang in the fog: lamps, cars, and the one green cross
     const spots = [], add = (x, y, z, s, c, kind = 0) => spots.push([x, y, z, s, ...c, kind]); for (let i = 0; i < 26; i++) for (const s of [-1, 1]) add(s * 9.6, 9, 26 - i * 24, 15, [1.0, 0.46, 0.12]);
-    for (let i = 0; i < 16; i++) { const r = rand() > 0.5, z = -20 - rand() * 460, x = (r ? 1 : -1) * (2.4 + (rand() > 0.6 ? 3 : 0)); for (const s of [-0.8, 0.8]) add(x + s, 1.1, z, 3.2, r ? [1.0, 0.10, 0.05] : [1.0, 0.86, 0.62]); } add(11, 33, -74, 80, [0.004, 0.24, 0.09]); add(10.6, 33, -73, 15, [0.10, 1.15, 0.42], 1);
+    for (let i = 0; i < 16; i++) { const r = rand() > 0.5, z = -20 - rand() * 460, x = (r ? 1 : -1) * (2.4 + (rand() > 0.6 ? 3 : 0)); for (const s of [-0.8, 0.8]) add(x + s, 1.1, z, 3.2, r ? [1.0, 0.10, 0.05] : [1.0, 0.86, 0.62]); } add(11, 33, -74, 80, SIGN.map((v) => v * 0.30)); add(10.6, 33, -73, 15, SIGN.map((v) => v * 1.5 + 0.02), root.dataset.sign === 'round' ? 2 : 1);
     const quad = new T.InstancedBufferGeometry().copy(new T.PlaneGeometry(1, 1)), put = (n, k, from) => quad.setAttribute(n, new T.InstancedBufferAttribute(new Float32Array(spots.flatMap((s) => s.slice(from, from + k))), k)); put('aP', 4, 0); put('aC', 4, 4); quad.instanceCount = spots.length;
-    const glow = new T.Mesh(quad, new T.ShaderMaterial({ uniforms: U, transparent: true, depthWrite: false, blending: T.AdditiveBlending, vertexShader: 'attribute vec4 aP, aC; varying vec4 vC; varying vec2 vQ; varying float vF; uniform float uFogK; void main() { vec4 p = viewMatrix * vec4(aP.xyz, 1.0); p.z += 3.0; p.xy += position.xy * aP.w; vC = aC; vQ = position.xy * 2.0; vF = exp(p.z * 0.0042 * uFogK); gl_Position = projectionMatrix * p; }', fragmentShader: 'varying vec4 vC; varying vec2 vQ; varying float vF; void main() { float r = length(vQ), a = pow(max(1.0 - r, 0.0), 2.6) * 0.62 + smoothstep(0.10, 0.03, r) * 0.9; if (vC.a > 0.5) { vec2 q = abs(vQ); float d = min(max(q.x - 0.50, q.y - 0.17), max(q.x - 0.17, q.y - 0.50)); a = smoothstep(0.03, -0.03, d) + 0.5 * exp(-max(d, 0.0) * 9.0) * smoothstep(1.0, 0.6, r); } gl_FragColor = vec4(vC.rgb * a * (vC.a > 0.5 ? 1.0 : vF), 1.0); }' })); glow.frustumCulled = false; scene.add(glow);
+    const glow = new T.Mesh(quad, new T.ShaderMaterial({ uniforms: U, transparent: true, depthWrite: false, blending: T.AdditiveBlending, vertexShader: 'attribute vec4 aP, aC; varying vec4 vC; varying vec2 vQ; varying float vF; uniform float uFogK; void main() { vec4 p = viewMatrix * vec4(aP.xyz, 1.0); p.z += 3.0; p.xy += position.xy * aP.w; vC = aC; vQ = position.xy * 2.0; vF = exp(p.z * 0.0042 * uFogK); gl_Position = projectionMatrix * p; }', fragmentShader: 'varying vec4 vC; varying vec2 vQ; varying float vF; void main() { float r = length(vQ), a = pow(max(1.0 - r, 0.0), 2.6) * 0.62 + smoothstep(0.10, 0.03, r) * 0.9; if (vC.a > 0.5) { vec2 q = abs(vQ); float d = vC.a > 1.5 ? r - 0.42 : min(max(q.x - 0.50, q.y - 0.17), max(q.x - 0.17, q.y - 0.50)); a = smoothstep(0.03, -0.03, d) + 0.5 * exp(-max(d, 0.0) * 9.0) * smoothstep(1.0, 0.6, r); } gl_FragColor = vec4(vC.rgb * a * (vC.a > 0.5 ? 1.0 : vF), 1.0); }' })); glow.frustumCulled = false; scene.add(glow);
 
     const HOURS = [0.5, 0.42, 0.32, 0.23, 0.165, 0.125, 0.092, 0.064, 0.044, 0.03, 0.022, 0.016, 0.014, 0.03, 0.07, 0.14, 0.24], goal = () => { const v = Number(slider.value); return [HOURS[v], Math.max(0, (v - 12.4) / 3.6) ** 1.6]; }; let lean = [0, 0], want = [0, 0], next = 0, begin = still.matches ? 1 : 0;
     const m = motor(canvas, {

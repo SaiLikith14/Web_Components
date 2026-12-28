@@ -4,7 +4,7 @@ Build a full-screen menu carousel for Nightjar Kitchen, a fictional restaurant. 
 
 ## Composition
 
-The photo covers the full section, at least one screen high. A small section title sits top left. The dish name, very large, and one sentence sit bottom left. Bottom right holds three waiting cards of 156 by 216px, with a count and two round arrow buttons under them. The photo credits run along the bottom. Below 900px everything stacks: the photo fills the top 60% and fades into black, with the name, the three cards in one row and the arrows beneath it.
+The photo covers the full section, at least one screen high. The headline sits top left. The dish name, very large, one sentence with the price and one solid button to book a table sit bottom left. Bottom right holds three waiting cards of 156 by 216px, with a count and two round arrow buttons under them. The photo credits run along the bottom. Below 900px everything stacks: the photo fills the top 60% and fades into black, with the name, the booking button, the three cards in one row and the arrows beneath it.
 
 ## Art direction
 
@@ -35,11 +35,11 @@ When a waiting card is chosen, place the new photo as a full-size layer, cut it 
 
 ## Accessibility and fallbacks
 
-Waiting cards are buttons labelled "Show" and the dish name. The dish name and sentence are a polite live region. Focus stays in the row of cards after a choice. With reduced motion the dish changes at once. Without scripting, the section is a readable grid of all six dishes. A photo that fails to load is tried twice more over black.
+Waiting cards are buttons labelled "Show" and the dish name. The dish name and sentence are a polite live region. Focus stays in the row of cards after a choice. With reduced motion the dish changes at once. Without scripting, the section is a readable grid of all six dishes with the booking button. A photo that fails to load is tried twice more over black.
 
 ## Content
 
-Section title: "Tonight at Nightjar Kitchen". Six dishes, each with a two or three word name and one plain sentence. Say that it is a sample menu, and credit every photographer with links to their Unsplash profile and to Unsplash.
+Headline: "Tonight at Nightjar Kitchen". It is plain text and wraps by itself. Six dishes, each with a two or three word name, one plain sentence and a sample price. The list in the page is the only place to change them: photo, name, sentence and price, with `data-at` for the part of the photo to keep in view. One link books a table for them all. Rooms, trips or cakes work as well. Say that it is a sample menu, and credit every photographer with links to their Unsplash profile and to Unsplash.
 
 ## Dependencies
 
@@ -55,4 +55,5 @@ Use the project's own component structure, fonts, spacing and colour tokens wher
 - Only one background layer is left after each change.
 - Fast repeated clicks never break the order.
 - Text reads clearly over all six photos.
+- The booking button is always in the same place, whatever dish is shown.
 - The whole section fits one screen at 1280 by 800 and 390 by 844.

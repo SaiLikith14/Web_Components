@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Countdown call to action for Low Sun</title>
-<meta name="description" content="A festival countdown with one giant number, four units to count in, and a real calendar file.">
+<meta name="description" content="One giant number counts down to your date, with a ticket button and a real calendar file beside it.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=League+Gothic&amp;family=League+Spartan:wght@400;600;700&amp;display=swap" rel="stylesheet">
 <style>
 /* Hallmark · call to action · custom · component scope · signature: one number as large as the page allows, counting in the unit you choose */
 /* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V4 · weakest: S, countdowns are common; a single honest number at this size is not */
-/* Hallmark · waive 26b · Gates open at 2pm on 1 June · the date is always in the future, so the calendar button for the gates always works */
+/* Hallmark · waive 26b · Gates open at 2pm on 1 June · the date is always in the future, so the ticket button and the calendar button for the gates always work */
 :root {
   --cw-bg: oklch(68% 0.2 12);
   --cw-ink: oklch(19% 0.06 350);
@@ -33,7 +33,7 @@ body { background: var(--cw-bg); color: var(--cw-ink); font-family: var(--cw-fon
 .cw [hidden] { display: none; }
 .cw :focus-visible { outline: 3px solid var(--cw-focus); outline-offset: 3px; }
 
-.cw { display: grid; grid-template-rows: auto auto 1fr; gap: 20px; padding: 36px max(32px, calc((100% - 1620px) / 2)) 0; }
+.cw { display: grid; grid-template-rows: auto auto auto 1fr; gap: 20px; padding: 36px max(32px, calc((100% - 1620px) / 2)) 0; }
 .cw-top, .cw-mid { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 40px; }
 .cw-title { font-size: clamp(1.75rem, 1.1rem + 2.1vw, 3.25rem); font-weight: 700; line-height: 1; letter-spacing: -0.045em; overflow-wrap: break-word; font-variant-numeric: tabular-nums; }
 .cw-units { display: flex; gap: 4px 24px; }
@@ -42,16 +42,19 @@ body { background: var(--cw-bg); color: var(--cw-ink); font-family: var(--cw-fon
 .cw-units input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .cw-units label:has(:focus-visible) { outline: 3px solid var(--cw-focus); outline-offset: 6px; }
 .cw-facts { font-size: 1.25rem; line-height: 1.3; }
-.cw-act { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
+.cw-left { margin-bottom: -4px; font-size: 1.25rem; font-weight: 600; line-height: 1.2; text-align: center; font-variant-numeric: tabular-nums; }
+.cw-act { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .cw-go { min-height: 60px; padding: 4px 28px 0; border: 0; border-radius: 30px; background: var(--cw-ink); color: var(--cw-pale); font: 700 1.25rem/1 var(--cw-font); letter-spacing: -0.02em; white-space: nowrap; cursor: pointer; }
 .cw-go:hover { background: var(--cw-lift); }
+.cw-go[data-save] { background: none; color: var(--cw-ink); box-shadow: inset 0 0 0 3px var(--cw-ink); }
+.cw-go[data-save]:hover { background: var(--cw-pale); }
 .cw-go:active { transform: translateY(1px); }
 
 .cw-stage { display: grid; place-items: end center; min-height: 0; overflow: clip; container-type: size; }
 .cw-num { font: 400 calc(var(--size, 40) * 1px)/0.74 var(--cw-tall); letter-spacing: -0.02em; white-space: nowrap; font-variant-numeric: tabular-nums; transform-origin: 50% 100%; }
 /* Commas hang below the digits, so numbers that have them stand a little higher. */
 .cw-num[data-comma] { padding-bottom: 0.15em; }
-.cw-num[data-in] { animation: cw-up 380ms cubic-bezier(0.2, 0.9, 0.3, 1); }
+.cw-num[data-in] { animation: cw-up 380ms cubic-bezier(0.23, 1, 0.32, 1); }
 @keyframes cw-up { from { transform: translateY(60%); } to { transform: none; } }
 
 @media (max-width: 799px) {
@@ -74,7 +77,7 @@ body { background: var(--cw-bg); color: var(--cw-ink); font-family: var(--cw-fon
 <main>
   <section class="cw" aria-labelledby="cw-title">
     <div class="cw-top">
-      <h2 class="cw-title" id="cw-title" data-title>Low Sun starts on 1 June.</h2>
+      <h2 class="cw-title" id="cw-title">Three days by the harbour.</h2>
       <fieldset class="cw-units" aria-label="Count in" data-units>
         <label><input type="radio" name="cw-unit" value="days" checked>Days</label>
         <label><input type="radio" name="cw-unit" value="hours">Hours</label>
@@ -83,12 +86,15 @@ body { background: var(--cw-bg); color: var(--cw-ink); font-family: var(--cw-fon
       </fieldset>
     </div>
     <div class="cw-mid">
-      <p class="cw-facts">1 to 3 June, Harbour Field.<br>Gates open at 2pm on 1 June. Sample festival.</p>
+      <!-- Your date goes in datetime. The page writes it in words and counts to it. -->
+      <p class="cw-facts">Gates open on <time datetime="2027-06-01T14:00" data-hours="57" data-name="Low Sun" data-until="until the gates open" data-yearly>1 June at 2pm</time>.<br><span data-place>Harbour Field</span>. Sample festival.</p>
       <div class="cw-act">
         <p role="status" data-say></p>
-        <button class="cw-go" type="button" data-primary>Put it in my calendar</button>
+        <button class="cw-go" type="button" data-save>Save the date</button>
+        <button class="cw-go" type="button" data-primary>Get tickets</button>
       </div>
     </div>
+    <p class="cw-left" data-left></p>
     <div class="cw-stage" data-stage aria-hidden="true"><p class="cw-num" data-num></p></div>
   </section>
 </main>
@@ -99,11 +105,11 @@ body { background: var(--cw-bg); color: var(--cw-ink); font-family: var(--cw-fon
   root.dataset.js = '';
 
   const SIZE = { days: 864e5, hours: 36e5, minutes: 6e4, seconds: 1e3 };
-  const num = $('[data-num]'), stage = $('[data-stage]');
-  // The next 1 June at 2pm, so the demo never runs out.
-  const now = new Date();
-  let gates = new Date(now.getFullYear(), 5, 1, 14);
-  if (gates <= now) gates = new Date(now.getFullYear() + 1, 5, 1, 14);
+  const num = $('[data-num]'), stage = $('[data-stage]'), when = $('time'), gates = new Date(when.dateTime);
+  // A yearly event moves on to its next date, so the count never runs out.
+  if ('yearly' in when.dataset) while (gates <= Date.now()) gates.setFullYear(gates.getFullYear() + 1);
+  const hour = gates.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }).replace(':00', '').replace(' ', '').toLowerCase();
+  when.textContent = `${gates.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })} at ${hour}`;
 
   let digits = 0;
   function fit() {
@@ -117,10 +123,10 @@ body { background: var(--cw-bg); color: var(--cw-ink); font-family: var(--cw-fon
     num.style.setProperty('--size', Math.min((stage.clientWidth / w) * 99, stage.clientHeight / (real.includes(',') ? 0.9 : 0.75)));
   }
   function tick() {
-    const unit = $('input:checked').value, n = Math.ceil((gates - Date.now()) / SIZE[unit]);
+    const unit = $('input:checked').value, n = Math.max(0, Math.ceil((gates - Date.now()) / SIZE[unit]));
     num.textContent = n.toLocaleString('en-US');
     num.toggleAttribute('data-comma', n > 999);
-    $('[data-title]').textContent = `Low Sun is ${num.textContent} ${n === 1 ? unit.slice(0, -1) : unit} away.`;
+    $('[data-left]').textContent = n ? `${num.textContent} ${n === 1 ? unit.slice(0, -1) : unit} ${when.dataset.until}` : 'It has started.';
     if (num.textContent.length !== digits) { digits = num.textContent.length; fit(); }
   }
   $('[data-units]').addEventListener('change', () => {
@@ -129,17 +135,19 @@ body { background: var(--cw-bg); color: var(--cw-ink); font-family: var(--cw-fon
     void num.offsetWidth; // Restart the slide
     num.dataset.in = '';
   });
-  $('[data-primary]').addEventListener('click', () => {
-    const y = gates.getFullYear();
-    const file = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Low Sun//Demo//EN', 'BEGIN:VEVENT', `UID:low-sun-${y}@lowsun.example`, `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g, '')}`,
-      `DTSTART:${y}0601T140000`, `DTEND:${y}0603T230000`, 'SUMMARY:Low Sun', 'LOCATION:Harbour Field', 'DESCRIPTION:Gates open at 2pm. Sample festival.',
-      'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Low Sun is a week away', 'TRIGGER:-P7D', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  // Open your own ticket page here.
+  $('[data-primary]').addEventListener('click', () => { $('[data-say]').textContent = 'A demo, so no tickets.'; });
+  $('[data-save]').addEventListener('click', () => {
+    const name = when.dataset.name, stamp = (d) => d.toISOString().replace(/[-:]|\.\d+/g, ''), end = new Date(gates.getTime() + when.dataset.hours * 36e5);
+    const file = ['BEGIN:VCALENDAR', 'VERSION:2.0', `PRODID:-//${name}//EN`, 'BEGIN:VEVENT', `UID:${stamp(gates)}-${name.replace(/\W+/g, '-')}`, `DTSTAMP:${stamp(new Date())}`,
+      `DTSTART:${stamp(gates)}`, `DTEND:${stamp(end)}`, `SUMMARY:${name}`, `LOCATION:${$('[data-place]').textContent}`,
+      'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${name} is a week away`, 'TRIGGER:-P7D', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([file], { type: 'text/calendar' }));
-    a.download = 'low-sun.ics';
+    a.download = `${name.toLowerCase().replace(/\W+/g, '-')}.ics`;
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-    $('[data-say]').textContent = 'Saved. Open the file to add it.';
+    $('[data-say]').textContent = 'Saved. Open the file.';
   });
   tick();
   setInterval(tick, 1000);

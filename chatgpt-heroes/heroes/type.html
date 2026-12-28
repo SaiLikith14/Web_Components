@@ -15,14 +15,24 @@
   box-sizing: border-box;
 }
 :root {
+  /* Typefaces */
+  --font-text: DM, Arial, sans-serif;
+  --font-mono: Consolas, monospace;
+  /* Page colours. A number is the lightness, a number after "a" is how solid it is. */
+  --page: #fff;
+  --focus: #1851db;
+  --grey-52: #686868;
+  --grey-32: #333;
+  --red-66-a17: #ff43212b;
+  --pink-79: #bbb;
+  --pink-88: #d6d6d6;
+  --pink-85: #ccc;
   --ink: #0b0b0b;
   --rubine: #f3351e;
   --mark: #de2917;
   --guide: #f8a398;
   font:
-    500 16px/1.2 DM,
-    Arial,
-    sans-serif;
+    500 16px/1.2 var(--font-text);
   color: var(--ink);
 }
 body,
@@ -31,7 +41,7 @@ p {
   margin: 0;
 }
 body {
-  background: #fff;
+  background: var(--page);
   min-height: 100svh;
   display: grid;
   grid-template-rows: auto 1fr auto;
@@ -48,9 +58,10 @@ input {
 button {
   cursor: pointer;
 }
+a:focus-visible,
 button:focus-visible,
 input:focus-visible {
-  outline: 3px solid #1851db;
+  outline: 3px solid var(--focus);
   outline-offset: 5px;
 }
 header,
@@ -84,39 +95,39 @@ header {
   height: 0.95em;
   margin-right: 0.23em;
 }
-sup {
-  font:
-    500 0.35em/1 DM,
-    Arial,
-    sans-serif;
-  align-self: flex-start;
-  margin: 0.2em 0 0 0.16em;
-}
 .meta {
   gap: 1em;
   letter-spacing: -0.04em;
 }
+.meta b {
+  font-weight: 500;
+}
 .meta span {
-  color: #686868;
+  color: var(--grey-52);
 }
 .copy {
   display: flex;
   gap: 10px;
   align-items: center;
   background: var(--ink);
-  color: white;
+  color: var(--page);
   padding: 0.76em 1.25em;
   border-radius: 30px;
   font-weight: 600;
   font-size: 0.88em;
   letter-spacing: -0.015em;
 }
-.copy:hover {
-  background: #333;
+.buy {
+  text-decoration: none;
+  white-space: nowrap;
+  min-height: 44px;
+  transition: transform 0.16s ease-out;
 }
-.copy svg {
-  width: 1.1em;
-  height: 1.1em;
+.buy:active {
+  transform: scale(0.97);
+}
+.copy:hover {
+  background: var(--grey-32);
 }
 main {
   display: grid;
@@ -176,7 +187,7 @@ canvas {
 }
 .rh {
   position: absolute;
-  background: #fff;
+  background: var(--page);
   border: 1.5px solid var(--rubine);
   width: 10px;
   height: 10px;
@@ -195,7 +206,7 @@ canvas {
   z-index: 1;
   border-radius: 50%;
   background: var(--rubine);
-  color: #fff;
+  color: var(--page);
   width: clamp(44px, 4.5vw, 75px);
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
@@ -206,7 +217,7 @@ canvas {
 }
 .handle:hover,
 .handle:active {
-  box-shadow: 0 0 0 7px #ff43212b;
+  box-shadow: 0 0 0 7px var(--red-66-a17);
 }
 .handle svg {
   width: 58%;
@@ -254,8 +265,7 @@ canvas {
   position: absolute;
   color: var(--mark);
   font:
-    500 clamp(11px, 0.95vw, 14px)/1 Consolas,
-    monospace;
+    500 clamp(12px, 0.95vw, 14px)/1 var(--font-mono);
   white-space: nowrap;
 }
 .wt {
@@ -267,6 +277,8 @@ canvas {
   right: 0;
 }
 .tool {
+  min-height: 44px;
+  margin-block: -10px;
   font-size: clamp(14px, 1.35vw, 22px);
   gap: 12px;
   white-space: nowrap;
@@ -299,7 +311,7 @@ canvas {
   font-size: 1.18em;
   letter-spacing: -0.03em;
   font-weight: 650;
-  border-bottom: 1px solid #bbb;
+  border-bottom: 1px solid var(--pink-79);
   line-height: 1.6;
 }
 .bar {
@@ -307,8 +319,8 @@ canvas {
   gap: 2vw;
   padding: 22px 0;
   display: grid;
-  grid-template-columns: 1.15fr 1fr 1fr auto;
-  border-block: 1px solid #d6d6d6;
+  grid-template-columns: 1.15fr 1fr 1fr auto auto;
+  border-block: 1px solid var(--pink-88);
   font-size: clamp(15px, 1.2vw, 20px);
 }
 .axis {
@@ -316,17 +328,21 @@ canvas {
   grid-template-columns: 1fr auto;
   gap: 8px;
 }
+.axis small {
+  font-size: 0.86em;
+  color: var(--grey-52);
+}
 .axis output {
   font-variant-numeric: tabular-nums;
 }
 input[type='range'] {
   appearance: none;
-  background: linear-gradient(to right, var(--ink) var(--progress), #ccc var(--progress)) left center/100%
+  background: linear-gradient(to right, var(--ink) var(--progress), var(--pink-85) var(--progress)) left center/100%
     2px no-repeat;
   cursor: pointer;
   width: 100%;
-  height: 20px;
-  margin: 0;
+  height: 44px;
+  margin: -12px 0;
   grid-column: 1/-1;
 }
 input[type='range']::-webkit-slider-thumb {
@@ -352,19 +368,16 @@ footer {
   grid-template-columns: minmax(0, 1fr) auto;
   padding: clamp(16px, 2.6vh, 35px) 0;
 }
-footer p {
-  white-space: nowrap;
-  overflow: hidden;
-}
-#sample {
-  display: block;
-  width: max-content;
+h1 {
+  max-width: 90%;
   transform-origin: left center;
-  font-size: clamp(18px, 2vw, 32px);
+  font-size: clamp(26px, 2.2vw, 36px);
+  line-height: 1.15;
   letter-spacing: -0.045em;
+  text-wrap: balance;
 }
 footer > span:last-child {
-  color: #686868;
+  color: var(--grey-52);
   font-size: clamp(12px, 1.15vw, 18px);
 }
 .sr {
@@ -393,10 +406,8 @@ textarea {
     padding: 22px 0;
     gap: 8px;
   }
-  .meta {
-    font-size: 13px;
-  }
-  .meta span {
+  .meta,
+  .axis small {
     display: none;
   }
   main {
@@ -407,9 +418,13 @@ textarea {
     grid-template-columns: 1fr 1fr;
     gap: 20px 28px;
   }
+  .edit {
+    grid-column: 1/-1;
+  }
   .tool {
-    grid-row: 1;
-    grid-column: 2;
+    grid-row: 3;
+  }
+  #copy {
     justify-self: end;
   }
   .ruler {
@@ -425,20 +440,12 @@ textarea {
     align-items: flex-start;
     padding-top: 18px;
   }
-  footer p {
-    width: 100%;
-  }
-  #sample {
-    font-size: min(4.3vw, 21px);
-  }
-}
-@media (max-width: 375px) {
-  .meta {
-    display: none;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
     transition: none !important;
   }
 }
@@ -446,9 +453,11 @@ textarea {
 </head>
 <body>
 <header>
- <h1 class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="currentColor"><path d="M0 0H40L34 8H0ZM0 11H32L26 19H0ZM0 22H24L18 30H0ZM0 33H16L10 40H0Z"/></g></svg>Forma<sup>®</sup><span class="sr"> Type under tension</span></h1>
- <span class="meta">DM Sans <span>Variable type</span></span>
- <button id="copy" class="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 16H3V3h12v1"/></svg><span aria-live="polite">Copy CSS</span></button>
+ <div class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="currentColor"><path d="M0 0H40L34 8H0ZM0 11H32L26 19H0ZM0 22H24L18 30H0ZM0 33H16L10 40H0Z"/></g></svg>Forma</div>
+ <!-- The name of your font. The copied CSS uses it too. The sample letters are DM Sans, a free font: put your own file in @font-face -->
+ <span class="meta"><b id="family">Forma Flex</b> <span>Sample font, one file for every weight</span></span>
+ <!-- Main link: put the address of your shop page in href -->
+ <a class="copy buy" data-primary href="#buy">Buy the font</a>
 </header>
 <main>
  <div id="view" title="Edit the sample"><canvas aria-hidden="true"></canvas></div>
@@ -457,23 +466,29 @@ textarea {
   <i class="rh"></i><i class="rh r"></i><i class="rh b"></i><i class="rh r b"></i>
   <div id="thickness" class="handle" title="Pull up for a heavier weight" aria-hidden="true"><svg fill="none" viewBox="0 0 32 24" stroke="currentColor" stroke-width="2.2"><path d="M2 12h28M12 2 2 12l10 10M20 2l10 10-10 10"/></svg></div>
   <div id="length" class="handle" title="Drag to stretch the type" aria-hidden="true"><svg fill="none" viewBox="0 0 32 24" stroke="currentColor" stroke-width="2.2"><path d="M2 12h28M12 2 2 12l10 10M20 2l10 10-10 10"/></svg></div>
-  <span class="unit wt"></span><div class="ruler"></div><span class="unit wd"></span>
+  <span class="unit wt">Weight 835</span><div class="ruler"></div><span class="unit wd">Width 105%</span>
  </div>
 </main>
 <section aria-label="Typeface settings">
  <div class="bar">
   <label class="edit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 21l5-1L21 7l-5-5L3 15zM13 5l5 5"/></svg><span class="sr">Specimen text</span><input id="word" type="text" placeholder="Type here" value="Flex" maxlength="20" spellcheck="false"></label>
-  <label class="axis" for="weight">Weight<output id="wght"></output><input id="weight" type="range" min="100" max="1000" value="835" step="5"></label>
-  <label class="axis" for="width">Width<output id="wdth"></output><input id="width" type="range" min="45" max="110" value="105"></label>
+  <label class="axis" for="weight"><span>Weight <small>thin to heavy</small></span><output id="wght">835</output><input id="weight" type="range" min="100" max="1000" value="835" step="5"></label>
+  <label class="axis" for="width"><span>Width <small>narrow to wide</small></span><output id="wdth">105%</output><input id="width" type="range" min="45" max="110" value="105"></label>
   <button class="tool" id="reset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 3v7h7M3 10a9 9 0 1 1 1 7"/></svg>Reset</button>
+  <button class="tool" id="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M4 16H3V3h12v1"/></svg><span aria-live="polite">Copy CSS</span></button>
  </div>
  <footer>
-  <p><span id="sample">Sphinx of black quartz, judge my vow.</span></p>
+  <!-- Your headline. It is set in the font and follows both sliders -->
+  <h1>One font, from thin to very heavy.</h1>
   <span>Drag the red handles to shape the type.</span>
  </footer>
 </section>
 <dialog><strong>Select and copy the CSS</strong><textarea readonly aria-label="CSS snippet"></textarea><button class="copy">Done</button></dialog>
 <script>
+// The drawing takes its colours from the :root tokens too
+const tokens = getComputedStyle(document.documentElement),
+  tones = {},
+  tone = (name) => (tones[name] ??= tokens.getPropertyValue(name).trim())
 const $ = (s) => document.querySelector(s)
 const canvas = $('canvas'),
   view = $('#view'),
@@ -492,7 +507,7 @@ function render() {
   const text = word.value.trim() || 'Flex'
   const scale = +width.value / 100
   ctx.scale(dpr, dpr)
-  ctx.font = weight.value + ' 400px DM, Arial, sans-serif'
+  ctx.font = weight.value + ' 400px ' + tone('--font-text')
   ctx.letterSpacing = '-26px'
   const m = ctx.measureText(text)
   const tw = m.actualBoundingBoxLeft + m.actualBoundingBoxRight
@@ -505,20 +520,20 @@ function render() {
   const origin = Math.min(x, W - w - 1)
   ctx.translate(origin, y)
   ctx.scale(w / tw, h / th)
-  ctx.fillStyle = '#0b0b0b'
+  ctx.fillStyle = tone('--ink')
   ctx.fillText(text, m.actualBoundingBoxLeft, m.actualBoundingBoxAscent)
   Object.assign(box.style, { left: origin + 'px', top: y + 'px', height: h + 'px', width: w + 'px' })
   $('#wght').textContent = weight.value
   $('#wdth').textContent = width.value + '%'
-  $('.wt').textContent = 'wght ' + weight.value
-  $('.wd').textContent = 'wdth ' + width.value + '%'
+  $('.wt').textContent = 'Weight ' + weight.value
+  $('.wd').textContent = 'Width ' + width.value + '%'
   for (const el of [weight, width])
     el.style.setProperty('--progress', (100 * (el.value - el.min)) / (el.max - el.min) + '%')
-  $('#sample').style.fontWeight = weight.value
-  $('#sample').style.transform = 'scaleX(' + scale + ')'
+  $('h1').style.fontWeight = weight.value
+  $('h1').style.transform = 'scaleX(' + scale + ')'
 }
 new ResizeObserver(render).observe(view)
-document.fonts.load('835 400px DM').then(render, render)
+document.fonts.load('835 400px ' + tone('--font-text')).then(render, render)
 for (const el of [weight, width, word]) el.addEventListener('input', render)
 view.onclick = () => {
   word.focus()
@@ -548,7 +563,9 @@ dialog.querySelector('button').onclick = () => dialog.close()
 let timer
 $('#copy').onclick = async () => {
   const css =
-    '/* Load the variable DM Sans font before using this rule. */\n.specimen {\n  display: inline-block;\n  font-family: "DM Sans", sans-serif;\n  font-weight: ' +
+    '/* Load your font file before using this rule. */\n.specimen {\n  display: inline-block;\n  font-family: "' +
+    $('#family').textContent +
+    '", sans-serif;\n  font-weight: ' +
     weight.value +
     ';\n  letter-spacing: -0.065em;\n  transform-origin: left center;\n  transform: scaleX(' +
     Number(width.value) / 100 +

@@ -4,30 +4,11 @@ Build a hero for Tall Case, a fictional workshop that repairs watches and clocks
 
 ## Composition
 
-The clockwork takes the right two thirds and may leave the frame a little. The headline stands at the left in three lines, the sentence and the button under it. The slider for pulling apart lies at the bottom right with a small button that winds the movement.
+The clockwork takes the right two thirds and may leave the frame a little. The headline stands at the left in two to four lines and keeps to its own part of the page; the sentence and the button stand under it. The slider for pulling apart lies at the bottom right with a small button that winds the movement.
 
 ## Art direction
 
 Pale grey green mist, no horizon. Warm brass, cold steel, blued screws, ruby red as the only strong colour. The light is that of a large window. Brygada 1918 in regular weight for the headline, Asta Sans for the rest.
-
-## Exact values
-
-Match these values. They were measured from the finished component.
-
-**Colours**
-
-- `#d9e4df` bg (page background, fills, text)
-- `#112621` ink (text, fills, lines)
-- `#f1f7f3` mist (fills, text, hover)
-- `#baccc5` deep (fills)
-- `#1c3e81` blue (fills)
-- `#1c3e81` focus (focus ring)
-
-**Type and sizes**
-
-- Largest words ("Every part") at 1440px wide: Brygada 1918, 138.2px, weight 400, line height 0.92, letter spacing -0.045em. At 390px wide: 66.3px.
-- Body text: Asta Sans, 19px, weight 400, line height 1.45, letter spacing 0, in `#112621`.
-- Main button "Send in a watch": 56px tall, corners 2px, side padding 28px, 17px at weight 600, `#f1f7f3` on `#1c3e81`.
 
 ## Interaction
 
@@ -39,7 +20,7 @@ The headline is a real h1 on the plain mist. The slider speaks how far the movem
 
 ## Content
 
-Headline: "Every part has a job." Sentence: "We take your watch apart, clean all of it, and there is nothing left over." Button: "Send in a watch". Small button: "Wind it". Say that the workshop is a sample.
+Headline: "Every part has a job." Sentence: "We take your watch apart, clean all of it, and there is nothing left over." Button: "Send in a watch". Small button: "Wind it". Say that the workshop is a sample. To use your own words, type them in the h1 as plain text: they are split into lines and fitted.
 
 ## Dependencies
 
@@ -51,6 +32,7 @@ Use the project's own component structure, fonts, spacing and colour tokens wher
 
 ## Acceptance checks
 
+- Any headline typed in the h1 stays clear of the clockwork.
 - Teeth of neighbouring wheels interlock and turn in opposite directions.
 - Small wheels turn faster by the right ratio.
 - Pulled apart, every layer keeps its axis.

@@ -4,31 +4,11 @@ Build a hero for Azenha Tileworks, a fictional tile factory. The whole screen is
 
 ## Composition
 
-A strict grid of square tiles from edge to edge. A block of plain cream tiles, exactly on the grid, holds the headline, the sentence and the button. Pattern choices stand in the last row of that block. On phones the block takes the lower part of the screen and the wall the upper.
+A strict grid of square tiles from edge to edge. A block of plain cream tiles, exactly on the grid, holds the headline, the sentence and the button. The headline gets smaller when it needs four lines, so nothing leaves the block. Pattern choices stand in the last row of that block. On phones the block takes the lower part of the screen and the wall the upper.
 
 ## Art direction
 
 Glaze colours of an old kitchen: bottle green, terracotta, ochre and cream, with pale grout. Each tile has a soft bevel and a small shine, and the glaze differs a little from tile to tile. Rakkas for the headline, Tajawal for the rest.
-
-## Exact values
-
-Match these values. They were measured from the finished component.
-
-**Colours**
-
-- `#134e34` green (fills, text, lines)
-- `#c96135` clay (text, lines)
-- `#e4ad44` ochre (hover)
-- `#f3ebd5` cream (fills, text)
-- `#c4bdac` grout (fills)
-- `#0c1a0f` shade
-- `#134e34` focus (focus ring)
-
-**Type and sizes**
-
-- Largest words ("Turn one,") at 1440px wide: Rakkas, 122px, weight 400, line height 0.94, letter spacing -0.01em. At 390px wide: 77px.
-- Body text: Tajawal, 22px, weight 500, line height 1.25, letter spacing 0, in `#134e34`.
-- Main button "Order a box, $60": 56px tall, corners 0px, side padding 28px, 19px at weight 700, `#f3ebd5` on `#134e34`. Full width on phones.
 
 ## Interaction
 
@@ -40,7 +20,7 @@ The headline is a real h1 on a solid block. The patterns are radio buttons and "
 
 ## Content
 
-Headline: "Turn one, change all of it." Sentence: "Tiles pressed, glazed and fired by hand, twenty to a box." Button: "Order a box, $60". Patterns: Vine, Fan, Kite. Say that price and shop are samples.
+To use your own words, type plain text over the heading in the HTML: the script splits it into even lines and shrinks it only when it has to, and hand-made lines can be kept by wrapping each one in a span. For your own pattern, take the <img class="qt-own"> line out of its comment and put in a square picture of one tile, cloth or print: every tile on the wall then shows it, and the pattern choice goes away. Sample headline: "Turn one, change all of it." Sentence: "Tiles pressed, glazed and fired by hand, twenty to a box." Button: "Order a box, $60". Patterns: Vine, Fan, Kite. Say that price and shop are samples.
 
 ## Dependencies
 
@@ -52,6 +32,7 @@ Use the project's own component structure, fonts, spacing and colour tokens wher
 
 ## Acceptance checks
 
+- With a headline of seven words, everything still fits inside the block.
 - Choosing a pattern lays the tiles in order, so the drawings join up.
 - The text block lies exactly on the grid.
 - The wave starts at the pressed tile and is round.

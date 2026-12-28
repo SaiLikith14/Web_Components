@@ -4,15 +4,15 @@
   interaction: 'Drag to spin the ring, flick it for speed, and click a photo to bring it forward.',
   fonts: ['Special Gothic Expanded One', 'Special Gothic:wght@500;700'],
   sig: 'photos that really pass behind the headline and come round in front of it',
-  crit: 'P5 H5 E5 S5 R4 V5 · weakest: H, the front photos must stay clear of the letters, so the ring is tilted',
+  crit: 'P5 H5 E5 S5 R4 V5 · weakest: H, the photos must stay clear of the letters, so the ring is tilted and the words keep to its open middle',
   doc: {
-    what: 'Build a hero for Second Look, a fictional picture agency. The headline sits in the middle of the screen, and twelve photos orbit around it on a tilted ring. The depth is real: photos at the back are hidden by the letters, and photos at the front pass before them.',
-    comp: 'The headline is centred, a little above the middle. The ring around it is wider than the headline, higher at the back and lower at the front. The sentence and button sit bottom left, and the name of the front photo with two arrows bottom right. On phones the ring is narrower and the headline breaks in two.',
+    what: 'Build a hero for Second Look, a fictional picture agency. The headline sits in the middle of the screen, and twelve photos orbit around it on a tilted ring. The depth is real: photos at the back run behind the letters, and photos at the front pass before and below them.',
+    comp: 'The headline is centred in the open middle of the ring: a short one as one large line, a longer one as two or three smaller lines. The ring around it is wider than the headline, higher at the back and lower at the front. The sentence and button sit bottom left, and the name of the front photo with two arrows bottom right. On phones the ring is narrower and tilted more, and the headline takes two to five lines.',
     art: 'Darkroom red, one flat colour from edge to edge, and very pale type. All other colour comes from the photos, so they must be bright and different: pink, sea blue, orange, green. Special Gothic Expanded One for the headline, Special Gothic for the rest.',
     inter: 'Dragging turns the ring, and a flick keeps it turning until it slows down and stops at a photo. A click on any photo brings it round and lifts it up to the viewer. A second click, Escape or an arrow puts it back. The name and number of the front photo change as the ring turns.',
     acc: 'Every photo is a button with a real description. Left and right arrow keys turn the ring by one photo. The page only draws while the ring moves. With reduced motion the ring jumps to the next photo without turning. Without scripting the ring stands still.',
-    content: 'Headline: "Look twice." Sentence: "A picture agency for ordinary days that turn out not to be." Button: "See the whole roll". Twelve photos with short names. Credit every photographer. Say that it is a sample agency.',
-    accept: ['Photos at the back are covered by the letters.', 'Photos at the front cover nothing that must be read.', 'A flick slows down naturally and stops with one photo in front.', 'The chosen photo comes forward in full colour.', 'Nothing runs once the ring stands still.', 'The headline, sentence and button are visible at 1280 by 800.'] } }
+    content: 'To use your own words, type plain text over the heading in the HTML: the script splits it into even lines and shrinks it only when it has to, and hand-made lines can be kept by wrapping each one in a span. Each photo is an ordinary img inside a button; swap it and change the name in data-name. Sample headline: "Look twice." Sentence: "A picture agency for ordinary days that turn out not to be." Button: "See the whole roll". Twelve photos with short names. Credit every photographer. Say that it is a sample agency.',
+    accept: ['A headline of seven words fits inside the ring, clear of the photos that stand in front.', 'Photos at the back never cover the letters.', 'Photos at the front cover nothing that must be read.', 'A flick slows down naturally and stops with one photo in front.', 'The chosen photo comes forward in full colour.', 'Nothing runs once the ring stands still.', 'The headline, sentence and button are visible at 1280 by 800.'] } }
 === css
 :root {
   --cr-room: oklch(42% 0.165 26);
@@ -27,12 +27,14 @@
 .cr-brand { font: 400 1.25rem/1.4 var(--cr-wide); letter-spacing: -0.03em; }
 .cr-top a { padding-block: 8px; color: inherit; text-underline-offset: 5px; }
 .cr-top a:hover { text-decoration-thickness: 3px; }
-.cr-stage { --r: min(43cqi, 74svh); --w: min(12.8cqi, 22svh); --tilt: 16deg; --lift: 27svh; --near: 26svh; flex: 1; position: relative; display: grid; place-items: center; perspective: 1900px; perspective-origin: 50% 20%; touch-action: pan-y; cursor: grab; }
+.cr-stage { --r: min(38cqi, 66svh); --w: min(11.2cqi, 19svh); --tilt: 25deg; --lift: 27svh; --near: 26svh; flex: 1; position: relative; display: grid; place-items: center; perspective: 1900px; perspective-origin: 50% 20%; touch-action: pan-y; cursor: grab; }
 .cr-stage:active { cursor: grabbing; }
-.cr-space { display: grid; place-items: center; transform-style: preserve-3d; translate: 0 -8.5svh; }
+.cr-space { display: grid; place-items: center; transform-style: preserve-3d; translate: 0 -9.5svh; }
 .cr-space > * { grid-area: 1 / 1; }
-.cr-word { font: 400 min(13.6cqi, 27svh)/0.92 var(--cr-wide); letter-spacing: -0.055em; text-align: center; white-space: nowrap; pointer-events: none; }
+.cr-word { translate: 0 1.6svh; font: 400 min(13.6cqi, 27svh)/0.92 var(--cr-wide); letter-spacing: -0.055em; text-align: center; pointer-events: none; }
+.cr-word[data-one] { translate: 0 6svh; }
 .cr-ring { position: relative; width: 0; height: 0; transform-style: preserve-3d; transform: rotateX(calc(var(--tilt) * -1)) rotateY(var(--turn, 0deg)); }
+.cr-ring::before { content: ""; position: absolute; width: var(--r); visibility: hidden; }
 .cr-photo { position: absolute; left: calc(var(--w) / -2); top: calc(var(--w) * -0.66); width: var(--w); height: calc(var(--w) * 1.32); padding: 0; border: 0; background: none; cursor: pointer; overflow: hidden; transform: rotateY(calc(var(--i) * 30deg)) translateZ(calc(var(--r) + var(--up, 0) * var(--near))) translateY(calc(var(--up, 0) * var(--lift) * -1)) rotateX(calc(var(--up, 0) * var(--tilt))) scale(calc(1 + var(--up, 0) * 0.5)); }
 .cr-photo img { display: block; width: 100%; height: 100%; object-fit: cover; scale: 1.08; filter: brightness(var(--lit, 1)); user-select: none; }
 .cr-photo:focus-visible { outline: 4px solid var(--cr-paper); outline-offset: 4px; }
@@ -54,10 +56,9 @@
 
 @media (max-width: 767px), (max-width: 1023px) and (orientation: portrait) {
   .cr { height: auto; min-height: 100svh; padding: 12px 20px 16px; }
-  .cr-stage { --r: min(62cqi, 34svh); --w: min(26cqi, 14svh); --tilt: 31deg; --lift: 13svh; --near: 8svh; flex: none; height: 62svh; perspective: max(1100px, 290cqi); }
+  .cr-stage { --r: min(64cqi, 35svh); --w: min(22cqi, 12svh); --tilt: 40deg; --lift: 13svh; --near: 8svh; flex: none; height: 62svh; perspective: max(1100px, 290cqi); }
   .cr-space { translate: 0 -5svh; }
   .cr-word { font-size: min(18cqi, 13svh); }
-  .cr-word span { display: block; }
   .cr-foot { align-items: stretch; flex-direction: column; gap: 16px; }
   .cr-now { grid-row: 1; order: -1; display: flex; justify-content: space-between; align-items: center; text-align: left; }
   .cr-go { width: 100%; }
@@ -68,7 +69,7 @@
   <div class="cr-top"><p class="cr-brand">Second Look</p><a href="#">For photographers</a></div>
   <div class="cr-stage">
     <div class="cr-space">
-      <h1 class="cr-word" id="cr-word"><span>Look</span> <span>twice.</span></h1>
+      <h1 class="cr-word" id="cr-word">Look twice.</h1>
       <div class="cr-ring" role="group" aria-label="Twelve photos">
         <button class="cr-photo" type="button" style="--i:0" data-name="Pink on pink">{{img:h29-ring:0:600:draggable="false"}}</button>
         <button class="cr-photo" type="button" style="--i:1" data-name="Towel number nine" tabindex="-1">{{img:h29-ring:1:600:draggable="false"}}</button>
@@ -94,8 +95,21 @@
 </section>
 === js
 const stage = $('.cr-stage'), ring = $('.cr-ring'), photos = $$('.cr-photo'), name = $('.cr-now [data-name]'), count = $('[data-count]');
+{{kit:headline}}
+
+// The headline stays in the open middle of the ring: as one large line, or as several smaller ones
+const word = $('.cr-word'), narrow = matchMedia('(max-width: 767px), (max-width: 1023px) and (orientation: portrait)');
+function fit() {
+  const r = parseFloat(getComputedStyle(ring, '::before').width), h = stage.clientHeight; delete word.dataset.one;
+  if (narrow.matches) { fitHeadline(word, { lines: 5, room: () => ({ width: r * 1.2, height: h * 0.34 }) }); return; }
+  const one = fitHeadline(word, { lines: 1, room: () => ({ width: r * 1.6, height: h * 0.3 }) }).px;
+  if (one > r * 0.2) { word.dataset.one = ''; return; }
+  fitHeadline(word, { lines: 3, room: () => ({ width: r * 1.22, height: h * 0.32 }) });
+}
+document.fonts.load('400 100px "Special Gothic Expanded One"', word.textContent).catch(() => {}).then(() => document.fonts.ready).then(() => { fit(); new ResizeObserver(fit).observe(stage); });
+
 const still = matchMedia('(prefers-reduced-motion: reduce)'), N = photos.length, STEP = 360 / N, up = photos.map(() => 0);
-let turn = still.matches ? 0 : -150, speed = 0, goal = 0, open = -1, front = 0, drag = null, moved = false, raf = 0, last = 0;
+let turn = still.matches ? 0 : -60, speed = 0, goal = 0, open = -1, front = 0, drag = null, moved = false, raf = 0, last = 0;
 $('[data-primary]').addEventListener('click', (e) => { e.currentTarget.textContent = 'Roll is a sample'; });
 
 function draw() {

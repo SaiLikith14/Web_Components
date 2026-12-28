@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Subscription Desk pricing for The Sunday Ledger</title>
 <meta name="description" content="A weekend newspaper's offers page: three subscriptions in ruled columns of different widths, a gift switch with fixed terms and a sample delivery check.">
+<link rel="preconnect" href="https://images.unsplash.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700;900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
@@ -42,7 +43,7 @@ main { flex: 1; display: flex; flex-direction: column; }
   line-height: 1.5;
   color: var(--sd-ink);
   background: var(--sd-paper);
-  padding: 48px 16px 64px;
+  padding: 40px 16px 48px;
 }
 .sd *, .sd *::before, .sd *::after { box-sizing: border-box; }
 .sd :where(h2, h3, p, ul) { margin: 0; }
@@ -64,12 +65,14 @@ main { flex: 1; display: flex; flex-direction: column; }
 }
 .sd-nameplate { font-family: var(--sd-font-display); font-weight: 900; font-size: 1.25rem; line-height: 1.2; }
 .sd-issue, .sd-sample { color: var(--sd-ink-soft); }
+.sd-small a { text-underline-offset: 3px; }
+.sd-small a:hover { color: var(--sd-ink); }
 
 /* Headline and standfirst */
 .sd-head {
   display: grid;
-  gap: 16px;
-  padding: 32px 0 24px;
+  gap: 12px;
+  padding: 24px 0 20px;
 }
 .sd-head h2 {
   font-family: var(--sd-font-display);
@@ -88,8 +91,8 @@ main { flex: 1; display: flex; flex-direction: column; }
   display: none;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px 24px;
-  padding: 12px 0;
+  gap: 8px 24px;
+  padding: 8px 0;
   border-top: 1px solid var(--sd-rule);
 }
 .sd[data-js] .sd-desk { display: flex; }
@@ -161,7 +164,7 @@ main { flex: 1; display: flex; flex-direction: column; }
   display: flex;
   flex-direction: column;
   gap: 12px;
-  padding: 24px 0 32px;
+  padding: 24px 0;
   min-width: 0;
 }
 .sd-offer + .sd-offer { border-top: 1px solid var(--sd-hair); }
@@ -170,9 +173,11 @@ main { flex: 1; display: flex; flex-direction: column; }
   font-weight: 700;
   font-size: 1.75rem;
   line-height: 1.1;
+  overflow-wrap: break-word;
 }
 .sd-lead h3 { font-size: clamp(2rem, 1.6rem + 1.2vw, 2.625rem); }
-.sd-why { font-size: 0.9375rem; color: var(--sd-ink-soft); border-left: 2px solid var(--sd-ink); padding-left: 12px; }
+.sd-why { font-weight: 600; }
+.sd-photo { display: block; width: 100%; aspect-ratio: 5 / 2; object-fit: cover; object-position: 50% 40%; background: var(--sd-paper-2); }
 .sd-price {
   display: flex;
   flex-wrap: wrap;
@@ -189,11 +194,10 @@ main { flex: 1; display: flex; flex-direction: column; }
 }
 .sd-lead .sd-amount { font-size: clamp(3.25rem, 2.6rem + 2vw, 4.5rem); }
 .sd-per { font-weight: 600; }
-.sd-sub { color: var(--sd-ink-soft); font-size: 0.9375rem; min-height: 3em; }
+.sd-sub { color: var(--sd-ink-soft); font-size: 1rem; }
 .sd-price.is-new, .sd-sub.is-new { animation: sd-ink 260ms ease-out; }
 @keyframes sd-ink { from { opacity: 0.2; } to { opacity: 1; } }
 
-.sd-body, .sd-body-b { display: grid; gap: 12px; }
 .sd-lede { font-size: 1.0625rem; line-height: 1.55; }
 .sd-lede::first-letter {
   float: left;
@@ -216,7 +220,7 @@ main { flex: 1; display: flex; flex-direction: column; }
   background: var(--sd-rule);
 }
 
-.sd-act { margin-top: auto; padding-top: 12px; }
+.sd-act { padding: 4px 0 8px; }
 .sd-btn {
   display: inline-flex;
   align-items: center;
@@ -233,6 +237,7 @@ main { flex: 1; display: flex; flex-direction: column; }
 .sd-btn-primary:hover { background: var(--sd-rule); border-color: var(--sd-rule); }
 .sd-btn-line { background: transparent; color: var(--sd-ink); }
 .sd-btn-line:hover { background: var(--sd-paper-2); }
+.sd-offer .sd-btn { display: flex; }
 .sd-btn:active { transform: translateY(1px); }
 .sd-btn:disabled, .sd-switch:disabled { opacity: 0.5; cursor: not-allowed; }
 
@@ -273,21 +278,22 @@ main { flex: 1; display: flex; flex-direction: column; }
   .sd-issue { text-align: center; }
   .sd-offers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sd-lead { grid-column: 1 / -1; }
-  .sd-offer { padding: 24px 24px 32px; }
+  .sd-offer { padding: 24px; }
   .sd-lead { padding-left: 0; padding-right: 0; }
   .sd-offer:nth-child(2) { padding-left: 0; }
   .sd-offer:nth-child(3) { border-left: 1px solid var(--sd-hair); padding-right: 0; }
-  .sd-lead .sd-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 32px; }
+  .sd-lead { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 220px); column-gap: 32px; align-content: start; }
+  .sd-lead > * { grid-column: 1; }
+  .sd-lead .sd-photo { grid-column: 2; grid-row: 1 / span 7; height: 100%; min-height: 0; aspect-ratio: auto; contain: size; }
   .sd-foot { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; }
 }
 
 @media (min-width: 1024px) {
-  .sd { padding: 56px 32px 64px; }
-  .sd-head { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); align-items: end; gap: 48px; padding: 32px 0 24px; }
-  .sd-offers { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr) minmax(0, 1.25fr); }
-  .sd-lead { grid-column: auto; padding: 24px 32px 32px 0; }
-  .sd-lead .sd-body { grid-template-columns: minmax(0, 1fr); }
-  .sd-offer:nth-child(2), .sd-offer:nth-child(3) { border-top: 0; border-left: 1px solid var(--sd-rule); padding: 24px 24px 32px; }
+  .sd { padding: 32px 32px 48px; }
+  .sd-head { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); align-items: end; gap: 48px; padding: 24px 0 20px; }
+  .sd-offers { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1.1fr); }
+  .sd-lead { grid-column: auto; padding: 24px 32px 24px 0; column-gap: 24px; }
+  .sd-offer:nth-child(2), .sd-offer:nth-child(3) { border-top: 0; border-left: 1px solid var(--sd-rule); padding: 24px; }
   .sd-offer:nth-child(3) { padding-right: 0; }
   .sd-foot { grid-template-columns: minmax(0, 1.7fr) minmax(0, 2.25fr); }
 }
@@ -322,57 +328,54 @@ main { flex: 1; display: flex; flex-direction: column; }
       <div class="sd-terms" role="radiogroup" aria-labelledby="sd-terms-label">
         <span class="sd-terms-label" id="sd-terms-label">Gift length</span>
         <span class="sd-seg">
+          <!-- value: months. data-free: months you give on top for nothing -->
           <label><input type="radio" name="sd-term" value="3">3 months</label>
           <label><input type="radio" name="sd-term" value="6" checked>6 months</label>
-          <label><input type="radio" name="sd-term" value="12">12 months</label>
+          <label><input type="radio" name="sd-term" value="12" data-free="1">12 months</label>
         </span>
       </div>
       <p class="sd-mode" data-sd-mode>Monthly, renews until you cancel</p>
     </div>
 
+    <!-- Type each monthly price once, in any currency. Weekly prices, gift totals and the saving are worked out from it. -->
     <div class="sd-offers">
-      <article class="sd-offer sd-lead" data-sd-offer="both" aria-labelledby="sd-o-both">
+      <article class="sd-offer sd-lead" data-sd-offer aria-labelledby="sd-o-both">
         <h3 id="sd-o-both">Print and Digital</h3>
-        <div class="sd-body">
-          <div class="sd-body-a">
-            <p class="sd-lede">The full Sunday edition on your doorstep by 8 am, and the app and site all week for whatever you missed.</p>
-          </div>
-          <div class="sd-body-b">
-            <p class="sd-price"><span class="sd-amount" data-sd-amount>$24</span> <span class="sd-per" data-sd-per>a month</span></p>
-            <p class="sd-sub" data-sd-sub>About $5.54 a week, billed monthly.</p>
-            <p class="sd-why" data-sd-why>Recommended if you read both ways: $6 a month less than buying the two apart.</p>
-          </div>
-        </div>
+        <p class="sd-lede">The full Sunday edition on your doorstep by 8 am, and the app all week.</p>
+        <p class="sd-price"><span class="sd-amount" data-sd-amount>$24</span> <span class="sd-per" data-sd-per>a month</span></p>
+        <p class="sd-sub" data-sd-sub>About $5.54 a week</p>
+        <p class="sd-act"><a class="sd-btn sd-btn-primary" href="#subscribe-print-digital" data-sd-action>Subscribe to Print and Digital</a></p>
+        <p class="sd-why" data-sd-why>For people who read both ways: <span data-sd-save>$6 a month</span> less than buying the two apart.</p>
         <ul class="sd-list">
           <li>The printed paper every Sunday</li>
           <li>The app and site, all week</li>
           <li>Share digital with one other reader</li>
         </ul>
-        <p class="sd-act"><a class="sd-btn sd-btn-primary" href="#subscribe-print-digital" data-sd-action>Subscribe to Print and Digital</a></p>
+        <img class="sd-photo" src="https://images.unsplash.com/photo-1573812195421-50a396d17893?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="Tall stack of folded newspapers in cool light">
       </article>
 
-      <article class="sd-offer" data-sd-offer="digital" aria-labelledby="sd-o-digital">
+      <article class="sd-offer" data-sd-offer aria-labelledby="sd-o-digital">
         <h3 id="sd-o-digital">Digital</h3>
         <p class="sd-price"><span class="sd-amount" data-sd-amount>$12</span> <span class="sd-per" data-sd-per>a month</span></p>
-        <p class="sd-sub" data-sd-sub>About $2.77 a week, billed monthly.</p>
+        <p class="sd-sub" data-sd-sub>About $2.77 a week</p>
+        <p class="sd-act"><a class="sd-btn sd-btn-line" href="#subscribe-digital" data-sd-action>Subscribe to Digital</a></p>
         <ul class="sd-list">
           <li>The app and site, all week</li>
           <li>Saturday night early edition</li>
           <li>The crossword, with hints</li>
         </ul>
-        <p class="sd-act"><a class="sd-btn sd-btn-line" href="#subscribe-digital" data-sd-action>Subscribe to Digital</a></p>
       </article>
 
-      <article class="sd-offer" data-sd-offer="print" aria-labelledby="sd-o-print">
-        <h3 id="sd-o-print">Print on Sunday</h3>
+      <article class="sd-offer" data-sd-offer aria-labelledby="sd-o-print">
+        <h3 id="sd-o-print">Print</h3>
         <p class="sd-price"><span class="sd-amount" data-sd-amount>$18</span> <span class="sd-per" data-sd-per>a month</span></p>
-        <p class="sd-sub" data-sd-sub>About $4.15 a week, billed monthly.</p>
+        <p class="sd-sub" data-sd-sub>About $4.15 a week</p>
+        <p class="sd-act"><a class="sd-btn sd-btn-line" href="#subscribe-print" data-sd-action>Subscribe to Print</a></p>
         <ul class="sd-list">
           <li>The printed paper every Sunday</li>
           <li>All five sections and the magazine</li>
           <li>Pause delivery when you travel</li>
         </ul>
-        <p class="sd-act"><a class="sd-btn sd-btn-line" href="#subscribe-print" data-sd-action>Subscribe to Print on Sunday</a></p>
       </article>
     </div>
 
@@ -388,6 +391,7 @@ main { flex: 1; display: flex; flex-direction: column; }
       <div class="sd-small">
         <p>Print delivery depends on your postcode. Monthly subscriptions renew until you cancel, and you can cancel online in two clicks.</p>
         <p>Gifts are paid once and stop at the end of their term. A 12-month gift includes one month free.</p>
+        <p>Photo by <a href="https://unsplash.com/@utsavsrestha?utm_source=component_library&amp;utm_medium=referral">Utsav Srestha</a> on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a>.</p>
       </div>
     </div>
 
@@ -402,40 +406,17 @@ main { flex: 1; display: flex; flex-direction: column; }
   if (!root) return;
   root.setAttribute('data-js', '');
 
-  // Sample data: monthly prices in US dollars, and free months per gift term.
-  const OFFERS = {
-    both: { name: 'Print and Digital', monthly: 24 },
-    digital: { name: 'Digital', monthly: 12 },
-    print: { name: 'Print on Sunday', monthly: 18 },
-  };
-  const ORDER = ['both', 'digital', 'print'];
-  const FREE_MONTHS = { 3: 0, 6: 0, 12: 1 };
-  const WEEKS_PER_YEAR = 52;
-
+  // Names, monthly prices and the currency sign are read from the page, so there is nothing to change down here.
+  const [, before, after] = root.querySelector('[data-sd-amount]').textContent.trim().match(/^([^\d]*)[\d.,]+(.*)$/);
+  const offers = [...root.querySelectorAll('[data-sd-offer]')].map((el) => {
+    const find = (k) => el.querySelector('[data-sd-' + k + ']');
+    return {
+      name: el.querySelector('h3').textContent.trim(), monthly: Number(find('amount').textContent.replace(/[^\d.]/g, '')),
+      amount: find('amount'), per: find('per'), sub: find('sub'), action: find('action'), price: el.querySelector('.sd-price'),
+    };
+  });
   const cents = (n) => Math.round(n * 100) / 100;
-  const fmtCache = {};
-  const money = (n) => {
-    const whole = Math.abs(n - Math.round(n)) < 0.005;
-    const key = whole ? 'w' : 'c';
-    if (!fmtCache[key]) {
-      fmtCache[key] = new Intl.NumberFormat('en-US', {
-        style: 'currency', currency: 'USD',
-        minimumFractionDigits: whole ? 0 : 2, maximumFractionDigits: whole ? 0 : 2,
-      });
-    }
-    return fmtCache[key].format(whole ? Math.round(n) : n);
-  };
-
-  // Price for one offer: monthly with its weekly equivalent, or a gift total for a term.
-  const quote = (id, gift, term) => {
-    const m = OFFERS[id].monthly;
-    if (!gift) return { amount: m, weekly: cents((m * 12) / WEEKS_PER_YEAR), saving: 0 };
-    const free = FREE_MONTHS[term] || 0;
-    return { amount: m * (term - free), weekly: 0, saving: m * free };
-  };
-  // How much less the combined offer costs than Digital plus Print bought apart.
-  const bundleSaving = (gift, term) =>
-    quote('digital', gift, term).amount + quote('print', gift, term).amount - quote('both', gift, term).amount;
+  const money = (n) => before + n.toLocaleString('en-US', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 }) + after;
 
   const giftBtn = root.querySelector('[data-sd-gift]');
   const termInputs = Array.from(root.querySelectorAll('input[name="sd-term"]'));
@@ -462,47 +443,34 @@ main { flex: 1; display: flex; flex-direction: column; }
     el.classList.add('is-new');
   };
 
-  const state = { gift: false, term: 6 };
+  const state = { gift: false, term: termInputs.find((i) => i.checked) || termInputs[0] };
+  const why = root.querySelector('[data-sd-why]');
 
   const render = (speak) => {
     const { gift, term } = state;
+    const length = term.closest('label').textContent.trim();
+    const free = gift ? Number(term.dataset.free || 0) : 0;
+    const paid = gift ? Number(term.value) - free : 1;
     root.toggleAttribute('data-gift', gift);
     giftBtn.setAttribute('aria-checked', String(gift));
-    mode.textContent = gift
-      ? 'Paid once for ' + term + ' months, then it stops'
-      : 'Monthly, renews until you cancel';
+    mode.textContent = gift ? 'Paid once for ' + length + ', then it stops' : 'Monthly, renews until you cancel';
 
-    const spoken = [];
-    ORDER.forEach((id) => {
-      const el = root.querySelector('[data-sd-offer="' + id + '"]');
-      const q = quote(id, gift, term);
-      const name = OFFERS[id].name;
-      el.querySelector('[data-sd-amount]').textContent = money(q.amount);
-      el.querySelector('[data-sd-per]').textContent = gift ? 'for ' + term + ' months' : 'a month';
-      let sub;
-      if (!gift) sub = 'About ' + money(q.weekly) + ' a week, billed monthly.';
-      else if (q.saving > 0) sub = 'One payment, with one month free: you save ' + money(q.saving) + '.';
-      else sub = 'One payment of ' + money(q.amount) + ', and the gift stops after ' + term + ' months.';
-      el.querySelector('[data-sd-sub]').textContent = sub;
-      el.querySelector('[data-sd-action]').textContent = gift
-        ? 'Give ' + term + ' months of ' + name
-        : 'Subscribe to ' + name;
-      if (speak) {
-        pulse(el.querySelector('.sd-price'));
-        pulse(el.querySelector('[data-sd-sub]'));
-      }
-      spoken.push(name + ' ' + money(q.amount));
+    offers.forEach((o) => {
+      o.amount.textContent = money(cents(o.monthly * paid));
+      o.per.textContent = gift ? 'for ' + length : 'a month';
+      if (!gift) o.sub.textContent = 'About ' + money(cents((o.monthly * 12) / 52)) + ' a week';
+      else o.sub.textContent = free ? money(cents(o.monthly * free)) + ' less than month by month' : 'One payment';
+      o.action.textContent = gift ? 'Give ' + length + ' of ' + o.name : 'Subscribe to ' + o.name;
+      if (speak) { pulse(o.price); pulse(o.sub); }
     });
 
-    const why = root.querySelector('[data-sd-why]');
-    const save = bundleSaving(gift, term);
-    why.textContent = gift
-      ? 'Recommended if they read both ways: ' + money(save) + ' less than giving the two apart.'
-      : 'Recommended if you read both ways: ' + money(save) + ' a month less than buying the two apart.';
-
-    if (speak) {
-      announce((gift ? 'Gift prices for ' + term + ' months: ' : 'Monthly prices: ') + spoken.join(', ') + '.');
+    // What the first offer saves against the others bought apart.
+    if (why) {
+      const save = cents((offers.slice(1).reduce((sum, o) => sum + o.monthly, 0) - offers[0].monthly) * paid);
+      why.hidden = save <= 0;
+      why.querySelector('[data-sd-save]').textContent = money(save) + (gift ? '' : ' a month');
     }
+    if (speak) announce((gift ? 'Gift prices for ' + length + ': ' : 'Monthly prices: ') + offers.map((o) => o.name + ' ' + o.amount.textContent).join(', ') + '.');
   };
 
   giftBtn.addEventListener('click', () => {
@@ -512,7 +480,7 @@ main { flex: 1; display: flex; flex-direction: column; }
   termInputs.forEach((input) => {
     input.addEventListener('change', () => {
       if (!input.checked) return;
-      state.term = Number(input.value);
+      state.term = input;
       render(true);
     });
   });

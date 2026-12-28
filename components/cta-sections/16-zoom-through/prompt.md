@@ -1,46 +1,26 @@
 # Zoom Through
 
-Build a call to action for Northbound, a fictional night train. The section starts as a pale page with one giant word, and the word is cut out like a window onto a photograph. Scrolling flies the visitor through a letter until the photograph fills the screen and the offer appears.
+Build a call to action for Northbound, a fictional night train. A giant word is cut out of a pale page like a window onto a photograph. The headline, one sentence and the button sit in a band under it from the first moment. Scrolling flies the visitor through a letter until the photograph fills everything above the band.
 
 ## Composition
 
-The section is 260 percent of the screen tall, with a stage inside that sticks to the screen. At the start the word crosses the full width with one quiet line under it. At the end the photograph covers the stage, with the headline at the top left in the sky, one sentence, and the button. There is nothing else at either end.
+The section is 220 percent of the screen tall, with a stage inside that sticks to the screen. The stage has two parts. The upper part holds the photograph with the pale sheet and the word over it. The lower part is a pale band across the full width: headline and sentence on the left, button on the right. The band is there at the start, during the flight and at the end. On phones the button goes under the sentence, and the word stands on its side when that makes it much larger.
 
 ## Art direction
 
-Pale ice for the opening page and the real colours of the photograph for the rest: green light, blue snow, small orange windows. Bowlby One for the word and the headline, because its thick stems make a good window. Golos Text for the sentence and the button. The button is ice with night ink. A soft night shade lies behind the words only. No train drawing.
-
-## Exact values
-
-Match these values. They were measured from the finished component.
-
-**Colours**
-
-- `#e1f2f3` bg (page background, fills, text)
-- `#001927` ink (text, fills)
-- `#f6fcfc` mist (fills)
-- `#000102` key (text)
-- `#abe2d2` lift (hover)
-- `#00242f` night (fills)
-- `#e1f2f3` focus (focus ring)
-
-**Type and sizes**
-
-- Largest words ("Sleep. Wake up north.") at 1440px wide: Bowlby One, 93.8px, weight 400, line height 0.98, letter spacing -0.03em. At 390px wide: 50.7px.
-- Body text: Golos Text, 23.2px, weight 500, line height 1.35, letter spacing 0, in `#e1f2f3`.
-- Main button "Find a berth": 64px tall, corners 32px, side padding 36px, 20px at weight 600, `#001927` on `#e1f2f3`.
+Pale ice for the sheet and the band, so they read as one page at the start, and the real colours of the photograph inside the word. Bowlby One for the word and the headline, because its thick stems make a good window. Golos Text for the sentence and the button. The button is night blue with ice text. No shade lies on the photograph, because no words lie on it.
 
 ## Interaction
 
-The word is a black text on a pale layer that uses `mix-blend-mode: screen`, so the black shows the photograph through it. Scroll progress scales the word from 1 to about 60 around the middle of a thick stem, measured from the real font, with an eased curve so the speed feels even. In the last fifth the pale layer is gone and the offer rises in. Scrolling back reverses all of it.
+The word is black text on a pale layer that uses `mix-blend-mode: screen`, so the black shows the photograph through it. The script fits any word or two to the space, draws it once on a hidden canvas and finds the thickest solid spot near its middle. Scroll progress scales the word around that spot until the spot is larger than the view, with an eased curve so the speed feels even. Then the sheet is hidden. Scrolling back reverses all of it.
 
 ## Accessibility and fallbacks
 
-The headline and the button are in the page from the start and come first for a screen reader; the giant word is hidden from it. When the button takes keyboard focus, the page scrolls to the end so it can be seen. People who ask for less motion, and pages without scripting, get only the finished scene at one screen tall. The shade keeps the words above 4.5:1 where they cross the green light.
+The headline and the button are always visible and never move, so nobody has to scroll to act. The giant word is decoration and hidden from screen readers. People who ask for less motion, and pages without scripting, get the word as a still window on a section one screen tall. Text lies on the plain band, so its contrast does not depend on the photograph.
 
 ## Content
 
-Word: "NORTH". Headline: "Sleep. Wake up north." Line: "The night train to Tromso leaves every evening at 9.10." Button: "Find a berth". One real photo of northern lights over a fishing village, credited. The train is a sample.
+Word: "NORTH". Headline: "Sleep. Wake up north." Line: "The night train to Tromso leaves every evening at 9.10." Button: "Find a berth". One real photo of northern lights over a fishing village, credited. The train is a sample. To use it for your own business, type one or two short words in `.zt-word`, change the headline, sentence and button in the HTML, and swap the `<img>`. Any large photo works: a dining room, a beach, a workshop.
 
 ## Dependencies
 
@@ -52,8 +32,9 @@ Use the project's own component structure, fonts, spacing and colour tokens wher
 
 ## Acceptance checks
 
-- The zoom passes through a letter and never through a gap.
+- The headline, sentence and button are visible before any scrolling and stay in place to the end.
+- Any word of 3 to 10 letters, or two words, fits the space and the flight passes through a letter.
+- Another photograph works with no other change.
 - Scrolling is never taken over or slowed.
-- The button can be reached by keyboard and is visible when it has focus.
 - With reduced motion the section is one screen tall.
 - Nothing flickers at the moment the pale layer leaves.

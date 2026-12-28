@@ -7,12 +7,12 @@
   crit: 'P5 H5 E5 S5 R5 V5 · weakest: H, on a phone the summit has less room, so the letters carry it',
   doc: {
     what: 'Build a hero for Contour Club, a fictional maker of walking maps. The whole screen is a landscape made of stacked sheets of cut paper, like a map with real height. The headline is cut from the top sheet. The visitor controls the time of day, and the sun throws true shadows from every edge.',
-    comp: 'The landscape fills the screen, with its summit right of centre. The headline is large, on the left, in two lines. Along the bottom lies a flat lake, and the words sit on it: the sentence and button on the left, the clock on the right. On phones the headline takes three lines and the lake holds everything else.',
+    comp: 'The landscape fills the screen, with its summit right of centre. The headline is large, on the left, in two or three lines, and keeps to the left two thirds so the summit stays in sight. Along the bottom lies a flat lake, and the words sit on it: the sentence and button on the left, the clock on the right. On phones the headline takes two to five lines and the lake holds everything else.',
     art: 'Paper only: flat colour, crisp cut edges, faint grain, and shadow. Each time of day has its own set of papers: rose and slate at dawn, moss and cream at noon, rust and plum at dusk, navy at night. Lilita One for the headline, as it looks cut with scissors. Alegreya Sans for the rest.',
     inter: 'Moving the pointer from left to right takes the sun across the sky. Shadows are long at dawn and dusk and short at noon, and they turn as the sun moves. The colours of the paper change with the hour. The clock is a slider that shows the time.',
-    acc: 'The headline is a real h1 and the canvas is hidden from screen readers. The clock is a normal slider with a spoken time. The picture is only drawn when the hour changes. With reduced motion the sun jumps instead of gliding. Without WebGL the headline is cream on one flat green sheet.',
-    content: 'Headline: "Get up there." Sentence: "Folding maps for walkers who like to earn the view." Button: "Find a map". Clock from 05:00 to 21:00. Say that it is a sample shop.',
-    accept: ['Shadows point away from the sun at every hour.', 'Higher sheets throw longer shadows than lower ones.', 'The headline throws a shadow onto the mountain.', 'Nothing is drawn while the sun stands still.', 'The headline, sentence and button are visible at 1280 by 800.'] } }
+    acc: 'The headline is a real h1 and the canvas is hidden from screen readers. The clock is a normal slider with its own label, "Move the sun", and a spoken time. The picture is only drawn when the hour changes. With reduced motion the sun jumps instead of gliding. Without WebGL the headline is cream on one flat green sheet, still split and sized to fit.',
+    content: 'To use your own words, type plain text over the heading in the HTML: the script splits it into even lines and shrinks it only when it has to, and hand-made lines can be kept by wrapping each one in a span. The papers are colour tokens, three for each time of day: change them to turn the mountain into a hill, a dune or a sea bed. Sample headline: "Get up there." Sentence: "Folding maps for walkers who like to earn the view." Button: "Find a map". Clock from 05:00 to 21:00. Say that it is a sample shop.',
+    accept: ['Plain text in the heading is cut from paper like the sample, and the mountain is always drawn.', 'Shadows point away from the sun at every hour.', 'Higher sheets throw longer shadows than lower ones.', 'The headline throws a shadow onto the mountain.', 'Nothing is drawn while the sun stands still.', 'The headline, sentence and button are visible at 1280 by 800.'] } }
 === css
 :root {
   --pm-letter: oklch(97% 0.022 85);
@@ -38,9 +38,7 @@
 .pm { position: relative; container-type: inline-size; display: flex; flex-direction: column; height: 100svh; min-height: 640px; padding: 20px max(32px, calc((100vi - 1760px) / 2)) 28px; background: var(--pm-lake); color: var(--pm-letter); font-size: 1.125rem; overflow: clip; }
 .pm canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; }
 .pm-brand { position: relative; align-self: flex-start; padding: 10px 16px; background: var(--pm-letter); color: var(--pm-ink); font: 400 1.375rem/1.1 var(--pm-cut); }
-.pm-word { position: relative; flex: 1; display: grid; align-content: center; padding-bottom: 12px; font: 400 min(18.5cqi, 34svh)/0.88 var(--pm-cut); letter-spacing: -0.012em; white-space: nowrap; pointer-events: none; }
-.pm-word span { display: block; }
-.pm-word i { font-style: normal; }
+.pm-word { position: relative; flex: 1; display: grid; align-content: center; padding-bottom: 12px; font: 400 min(18.5cqi, 34svh)/0.88 var(--pm-cut); letter-spacing: -0.012em; pointer-events: none; }
 .pm[data-live] .pm-word { opacity: 0; }
 .pm-foot { position: relative; display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; min-height: 108px; }
 .pm-say { max-width: 17em; font-size: 1.5rem; font-weight: 700; line-height: 1.15; }
@@ -49,7 +47,7 @@
 .pm-find:active { translate: 0 1px; }
 .pm-act { display: flex; align-items: center; margin-right: auto; }
 .pm-clock { display: grid; width: 280px; font-weight: 700; }
-.pm-clock span { display: flex; justify-content: space-between; align-items: baseline; }
+.pm-clock div { display: flex; justify-content: space-between; align-items: baseline; }
 .pm-clock output { font: 400 2.25rem/1 var(--pm-cut); font-variant-numeric: tabular-nums; }
 .pm-clock input { width: 100%; height: 44px; margin: 0; appearance: none; background: transparent; cursor: pointer; }
 .pm-clock input::-webkit-slider-runnable-track { height: 4px; background: var(--pm-letter); }
@@ -62,7 +60,6 @@
 @media (max-width: 767px), (max-width: 1023px) and (orientation: portrait) {
   .pm { height: auto; min-height: 100svh; padding: 16px 20px 24px; }
   .pm-word { min-height: 50svh; padding-block: 24px 40px; font-size: min(31cqi, 21svh); }
-  .pm-word i { display: block; }
   .pm-foot { display: grid; gap: 12px; }
   .pm-act { display: grid; gap: 12px; margin: 0; }
   .pm-find { margin: 0; }
@@ -72,16 +69,23 @@
 <section class="pm" aria-labelledby="pm-word">
   <canvas aria-hidden="true"></canvas>
   <p class="pm-brand">Contour Club</p>
-  <h1 class="pm-word" id="pm-word" aria-label="Get up there."><span><i>Get</i> <i>up</i></span><span>there.</span></h1>
+  <h1 class="pm-word" id="pm-word">Get up there.</h1>
   <div class="pm-foot">
     <div class="pm-act"><div><p class="pm-say">Folding maps for walkers who like to earn the view.</p><p class="pm-note" role="status">Sample shop.</p></div><button class="pm-find" type="button" data-primary>Find a map</button></div>
-    <label class="pm-clock"><span>Move the sun <output>07:30</output></span><input type="range" min="300" max="1260" step="10" value="450" aria-valuetext="07:30"></label>
+    <div class="pm-clock"><div><label for="pm-hour">Move the sun</label><output for="pm-hour">07:30</output></div><input id="pm-hour" type="range" min="300" max="1260" step="10" value="450" aria-valuetext="07:30"></div>
   </div>
 </section>
 === js
 const canvas = $('canvas'), word = $('.pm-word'), clock = $('input'), foot = $('.pm-foot');
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 $('[data-primary]').addEventListener('click', () => { $('.pm-note').textContent = 'This is a demo, so the maps are still folded.'; });
+
+{{kit:headline}}
+
+const ready = document.fonts.load('400 100px "Lilita One"', word.textContent).catch(() => {}).then(() => document.fonts.ready);
+const narrow = matchMedia('(max-width: 767px), (max-width: 1023px) and (orientation: portrait)');
+// The words keep to the left two thirds, so the summit stays in sight
+const fit = () => fitHeadline(word, { lines: narrow.matches ? 5 : 3, room: () => ({ width: $('.pm-foot').clientWidth * (narrow.matches ? 1 : 0.68), height: narrow.matches ? innerHeight * 0.46 : word.clientHeight * 0.88 }) });
 
 const HEAD = '#version 300 es\nprecision highp float;\nin vec2 uv; out vec4 o; uniform vec2 uSize;\n';
 // First pass: which sheet of paper is on top at each point? 0 is the lake, SHEETS is the summit, and the letters are above that.
@@ -143,6 +147,7 @@ function start() {
   let W = 0, H = 0, k = 1, time = 450, goal = 450, raf = 0, last = 0;
 
   function size() {
+    fit();
     W = root.clientWidth; H = root.clientHeight; k = Math.max(1.5, Math.min(devicePixelRatio || 1, 2));
     const w = Math.round(W * k), h = Math.round(H * k), box = root.getBoundingClientRect(), cs = getComputedStyle(word);
     canvas.width = pen.canvas.width = w; canvas.height = pen.canvas.height = h;
@@ -153,7 +158,7 @@ function start() {
     smooth(map, gl.NEAREST); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
     gl.bindFramebuffer(gl.FRAMEBUFFER, fbo); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, map, 0);
     gl.viewport(0, 0, w, h); gl.useProgram(land.prog); gl.bindTexture(gl.TEXTURE_2D, text);
-    const slim = getComputedStyle($('.pm-word i')).display === 'block', lake = foot.getBoundingClientRect().top - box.top - 14, unit = slim ? W * 1.15 : H * 0.72;
+    const slim = narrow.matches, lake = foot.getBoundingClientRect().top - box.top - 14, unit = slim ? W * 1.15 : H * 0.72;
     gl.uniform2f(land.at('uSize'), W, H); gl.uniform3f(land.at('uPeak'), slim ? W * 0.7 : W * 0.77, lake * (slim ? 0.42 : 0.44), slim ? 0.6 : 0.95); gl.uniform1f(land.at('uLake'), lake); gl.uniform1f(land.at('uUnit'), unit);
     gl.drawArrays(gl.TRIANGLES, 0, 3); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     draw();
@@ -185,10 +190,14 @@ function start() {
   clock.addEventListener('input', () => to(Number(clock.value)));
   canvas.addEventListener('pointermove', (e) => { const b = canvas.getBoundingClientRect(); if (e.clientY < foot.getBoundingClientRect().top) to(300 + ((e.clientX - b.left) / b.width) * 960); });
   canvas.addEventListener('webglcontextlost', () => { delete root.dataset.live; });
-  document.fonts.load('400 100px "Lilita One"', 'Get up there.').catch(() => {}).then(() => document.fonts.ready).then(() => {
+  ready.then(() => {
     if (!still.matches) time = 310;
     root.dataset.live = ''; size(); to(450);
     new ResizeObserver(() => { if (root.clientWidth !== W || root.clientHeight !== H) size(); }).observe(root);
   });
+  return true;
 }
-try { start(); } catch (e) { console.warn(e.message); }
+let drawn = false;
+try { drawn = start(); } catch (e) { console.warn(e.message); }
+// Without WebGL the headline still has to fit
+if (!drawn) ready.then(() => { fit(); new ResizeObserver(() => fit()).observe(root); });

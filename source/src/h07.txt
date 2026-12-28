@@ -1,6 +1,6 @@
 === meta
 { dir: 'hero-sections/07-ask-box', p: 'clz', title: 'Ask Box', brand: 'Clause', style: 'A glass over the small print', diff: 'advanced', genre: 'editorial',
-  summary: 'A wall of tiny lease text and one heavy glass. Ask a question and the glass finds the answer.',
+  summary: 'A wall of small print and one heavy glass. Ask a question and the glass finds the answer.',
   interaction: 'Slide the glass over the small print, or ask, and it goes to the sentence that answers.',
   live: 'Ask · an empty question gets a message instead of a dead button',
   fonts: ['Young Serif', 'Source Serif 4:opsz,wght@8..60,500;8..60,700'],
@@ -10,10 +10,10 @@
     what: 'Build a hero for Clause, a fictional assistant that reads leases. Most of the screen is a complete lease in very small print. A thick glass lens lies on it and makes the words under it large. A question sends the lens to the sentence that answers it, and a marker line is drawn through that sentence.',
     comp: 'A solid band across the top holds the brand, a very large headline and the question field. Below it the lease runs from edge to edge in narrow columns. The lens is the only object. The answer stands in the band, next to the question, in plain words.',
     art: 'Peach paper, aubergine ink and an aubergine band, with a saffron marker. Young Serif for the headline and the answer, Source Serif for the lease and the controls. The lens bends light at its rim, throws a soft shadow and has one highlight.',
-    inter: 'The lens follows the pointer or the finger over the lease. Asking moves it in one long slide to the right sentence, where the marker is drawn from left to right and the answer appears. Three starter questions ask at once. When the pointer leaves, the lens goes back to the answer.',
-    acc: 'The headline is a real h1 and the question is a labelled field in a form. The answer and the sentence it comes from are announced as text. The canvas is decoration. With reduced motion the lens jumps. Without WebGL or scripting the first answer and its clause are shown as text.',
-    content: 'Headline: "Ask your lease anything." Button: "Ask". Starters: "Can I keep a cat?", "Who fixes the boiler?", "What if I leave early?" The lease has 22 real, readable clauses. Say that it is a sample lease and not legal advice.',
-    accept: ['Every word of the lease can be read under the lens, on a phone too.', 'The marked sentence sits in the middle of the lens after a question.', 'A question the lease does not cover gets an honest answer.', 'The lens sleeps when it does not move.', 'The headline, the field and the button are visible at 1280 by 800.'] } }
+    inter: 'The lens follows the pointer or the finger over the lease. Asking moves it in one long slide to the right sentence, where the marker is drawn from left to right and the answer appears. Three starter questions ask at once. A question is matched with the words of every clause, so a loose match still leads to the closest line and says that it is only the closest. When nothing matches, the page says it could not find it and swaps the three starters for others that do have an answer. When the pointer leaves, the lens goes back to the answer.',
+    acc: 'The headline is a real h1 and the question is a labelled field in a form. The answer and the clause it comes from are announced as text. The canvas is decoration, and the whole lease is real text behind it. With reduced motion the lens jumps. Without WebGL or scripting the lease itself stands in columns, with every answer marked.',
+    content: 'Headline: "Ask your lease anything." Button: "Ask". Starters: "Can I keep a cat?", "Who fixes the boiler?", "What if I leave early?" The lease has 22 real, readable clauses. Say that it is a sample lease and not legal advice. To use your own words, type over the heading and replace the list of clauses in the HTML: rules, a policy, a guide or a contract. In each entry a mark element holds the words the glass goes to, "data-words" lists what people may type, and "data-say" gives the plain answer; leave the last one out and the marked words are quoted. No photo is needed.',
+    accept: ['Every word of the lease can be read under the lens, on a phone too.', 'The marked sentence sits in the middle of the lens after a question.', 'A question that finds nothing gets an honest reply and three questions that work.', 'A word that stands only in the text of a clause still finds that clause.', 'The lens sleeps when it does not move.', 'The headline, the field and the button are visible at 1280 by 800.'] } }
 === css
 :root {
   --clz-paper: oklch(88% 0.065 62);
@@ -46,8 +46,9 @@
 .clz-from { margin-top: 4px; font-size: 1.0625rem; }
 .clz-wall { position: relative; flex: 1; min-height: 0; touch-action: pan-y; cursor: none; }
 .clz-wall canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.clz-quote { max-width: 30em; padding: 40px; font-size: 1.5rem; line-height: 1.35; }
-.clz[data-live] .clz-quote { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+.clz-text { columns: 5 200px; column-gap: 20px; height: 100%; padding: 20px 24px; font-size: 0.875rem; line-height: 1.35; overflow: auto; list-style: none; }
+.clz-text mark { background: var(--clz-mark); color: inherit; }
+.clz[data-live] .clz-text { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
 .clz:not([data-live]) .clz-wall { cursor: auto; }
 
 @media (max-width: 1023px) {
@@ -59,7 +60,6 @@
   .clz form input { padding: 0 16px; font-size: 1.25rem; }
   .clz .clz-go { padding: 0 24px; }
   .clz-wall { flex: 1 0 420px; }
-  .clz-quote { padding: 24px 20px; }
 }
 === html
 <section class="clz" aria-labelledby="clz-title">
@@ -71,48 +71,59 @@
         <form><input type="text" name="q" value="Can I keep a cat?" aria-label="Your question" placeholder="Type a question" maxlength="120" autocomplete="off"><button class="clz-go" type="submit" data-primary>Ask</button></form>
         <div class="clz-starts"><button type="button">Can I keep a cat?</button><button type="button">Who fixes the boiler?</button><button type="button">What if I leave early?</button></div>
       </div>
-      <div role="status"><p class="clz-say">Yes. One cat is fine, once you have told the landlord in writing.</p><p class="clz-from">Clause 9, pets</p></div>
+      <div role="status" data-near="This comes closest. Read the marked line." data-none="I could not find that in this lease." data-try="Try one of the three questions under the field."><p class="clz-say"></p><p class="clz-from"></p></div>
     </div>
   </div>
-  <div class="clz-wall"><canvas aria-hidden="true"></canvas><p class="clz-quote">The tenant may keep one cat or one small dog after giving written notice.</p></div>
+  <div class="clz-wall"><canvas aria-hidden="true"></canvas>
+  <!-- Your document. In each clause, <mark> holds the words the glass goes to. data-words: what people may type. data-say: the plain answer. data-ask: a question to offer. -->
+  <ol class="clz-text">
+    <li data-words="landlord tenant who party flat floor address" data-say="You and the landlord named on page one, for the flat on the second floor."><b>The parties.</b> This agreement is made between <mark>the landlord and the tenant named on the first page</mark>, for the flat on the second floor, together with the use of the stairs, the yard and the bicycle rack.</li>
+    <li data-words="long length months year term contract lease agreement" data-ask="How long does it run?" data-say="Twelve months, and after that from month to month."><b>Term.</b> The tenancy runs for <mark>twelve months</mark> from the first day of the month and then goes on from month to month, until one side ends it in the way described below.</li>
+    <li data-words="rent pay due late payment fee" data-ask="When is the rent due?" data-say="It is due on the first working day of the month. Late costs ten dollars, once."><b>Rent.</b> The rent is due <mark>on the first working day of each month</mark>. If it arrives more than seven days late, the landlord may add a charge of ten dollars, once, and no more than that.</li>
+    <li data-words="deposit deduct back money return" data-ask="Do I get my deposit back?" data-say="You get it back within ten days, less any real damage they can prove."><b>Deposit.</b> The deposit equals one month of rent. It shall be returned <mark>within ten days of the end of the tenancy</mark>, less the cost of damage beyond fair wear, which the landlord must show with receipts.</li>
+    <li data-words="bill water gas electric electricity internet waste trash meter heat" data-say="You pay for power, gas and internet. Water and waste are included."><b>Bills.</b> The tenant pays for electricity, gas and internet. <mark>Water and the collection of waste are included in the rent.</mark> The meters are read together on the first day and on the last.</li>
+    <li data-words="boiler fix fixes repair broken leak heating plumbing plumber radiator toilet" data-say="Your landlord does, within fourteen days. In winter the heating takes two at most."><b>Repairs.</b> The landlord shall repair the heating, the plumbing and the structure <mark>within fourteen days of written notice</mark>, unless the damage was caused by the tenant. A failure of heating in winter is repaired within two days.</li>
+    <li data-words="paint decorate wall hang shelf shelves nail picture colour" data-ask="Can I paint the walls?" data-say="Paint any colour you like. Put the first one back before you leave."><b>Decorating.</b> The tenant may paint and may hang pictures and shelves, provided that <mark>the walls are returned to their first colour</mark> and the holes are filled before the tenancy ends.</li>
+    <li data-words="noise loud party music piano quiet neighbour neighbours drums" data-say="Keep it down after ten. The piano stops at nine."><b>Quiet.</b> Between ten at night and seven in the morning nobody shall make noise that can be heard in another flat. <mark>The piano may be played until nine</mark>, and on Sundays until six.</li>
+    <li data-words="pet cat dog puppy kitten animal fish hamster rabbit bird" data-say="Yes. One cat or one small dog is fine, once you have told the landlord in writing."><b>Pets.</b> <mark>The tenant may keep one cat or one small dog</mark> after giving written notice. Any further animal needs the consent of the landlord. Fish are not counted, whatever their number.</li>
+    <li data-words="guest friend stay sublet airbnb visitor family roommate partner" data-ask="Can my sister stay a week?" data-say="Friends can stay for twenty one nights a year. Renting it out is not allowed."><b>Guests.</b> Friends and family may stay for <mark>up to twenty one nights in any year</mark> without asking. The flat may not be let to others for payment, by the night or by the week.</li>
+    <li data-words="enter visit inspect inspection come privacy landlord" data-say="Only with two days of notice, and you can be there."><b>Visits by the landlord.</b> The landlord may enter the flat to inspect or repair it, but only <mark>after giving two days of notice</mark>, at a reasonable hour, and with the tenant present if the tenant so wishes.</li>
+    <li data-words="leave early end break cancel notice move terminate quit" data-say="After six months you can go. Give two months of notice and pay nothing extra."><b>Ending early.</b> After the first six months the tenant may end this agreement <mark>by giving two months of written notice</mark>, with no further charge. The landlord may not end it early, except for unpaid rent.</li>
+    <li data-words="raise increase higher rise more" data-ask="Can they raise the rent?" data-say="Yes, but once a year and by three per cent at most."><b>Raising the rent.</b> The rent may be raised <mark>once a year and by no more than three per cent</mark>. The landlord must write at least sixty days before, and the tenant may leave instead of paying it.</li>
+    <li data-words="smoke smoking cigarette cigar vape" data-say="Not inside and not on the stairs. The yard is fine."><b>Smoking.</b> Smoking is <mark>not allowed inside the flat or on the stairs</mark>. It is allowed in the yard, as long as the ash and the ends do not stay there.</li>
+    <li data-words="key lock lost locked" data-ask="What if I lose a key?" data-say="You pay for the new key and nothing else."><b>Keys.</b> The tenant receives three sets of keys. A lost key is replaced <mark>at the cost of the key alone</mark>. Changing the lock is allowed when the landlord gets a copy within a week.</li>
+    <li data-words="barbecue bbq grill garden yard plant herb" data-say="Yes, in the yard, until ten."><b>Garden and yard.</b> The yard is shared by all flats. Pots, herbs and one table are welcome. <mark>Barbecues are allowed until ten</mark>, away from the washing and from open windows.</li>
+    <li data-words="bike bicycle rack" data-say="You have two places in the rack. Keep the stairs clear."><b>Bicycles.</b> <mark>Each flat has two places in the rack.</mark> Bicycles left on the stairs block the way out in a fire and may be moved to the yard, with care.</li>
+    <li data-words="insurance insure insured flood fire theft" data-say="Only the building is covered. Insure your own things."><b>Insurance.</b> The building is insured by the landlord. <mark>The things of the tenant are not</mark>, and the tenant is advised to insure them, above all if they include a bathtub that is often forgotten.</li>
+    <li data-words="work business office home job" data-say="Yes, as long as it stays quiet and customers do not queue."><b>Working at home.</b> <mark>The tenant may work from home</mark>, as long as customers do not come in numbers and no machine shakes the floor. A sign at the door needs consent.</li>
+    <li data-words="mould mold damp wet" data-say="If it comes from the building, your landlord treats it, and you pay nothing."><b>Mould and damp.</b> The tenant shall air the rooms, and the landlord shall <mark>treat mould that comes from the building</mark> at no cost to the tenant, within the time given for repairs.</li>
+    <li data-words="park parking car garage" data-say="No place comes with the flat. The street is open to all."><b>Parking.</b> <mark>No parking place belongs to the flat.</mark> The street in front of the house is public, and the landlord has no say over who stands there.</li>
+    <li data-words="clean last handover empty" data-say="Leave it clean and empty by noon."><b>Last day.</b> On the last day the flat is handed back <mark>clean and empty, by noon</mark>. Curtains, plants and good advice may be left for the next tenant, if that person agrees.</li>
+  </ol></div>
 </section>
 === js
-const wall = $('.clz-wall'), canvas = $('canvas'), field = $('input'), say = $('.clz-say'), from = $('.clz-from'), quote = $('.clz-quote'), still = matchMedia('(prefers-reduced-motion: reduce)');
-// The whole lease. Square brackets hold the words that answer a question.
-const LEASE = [
-  ['The parties', 'This agreement is made between the landlord and the tenant named on the first page, for the flat on the second floor, together with the use of the stairs, the yard and the bicycle rack.'],
-  ['Term', 'The tenancy runs for twelve months from the first day of the month and then goes on from month to month, until one side ends it in the way described below.'],
-  ['Rent', 'The rent is due [on the first working day of each month]. If it arrives more than seven days late, the landlord may add a charge of ten dollars, once, and no more than that.'],
-  ['Deposit', 'The deposit equals one month of rent. It shall be returned [within ten days of the end of the tenancy], less the cost of damage beyond fair wear, which the landlord must show with receipts.'],
-  ['Bills', 'The tenant pays for electricity, gas and internet. [Water and the collection of waste are included in the rent.] The meters are read together on the first day and on the last.'],
-  ['Repairs', 'The landlord shall repair the heating, the plumbing and the structure [within fourteen days of written notice], unless the damage was caused by the tenant. A failure of heating in winter is repaired within two days.'],
-  ['Decorating', 'The tenant may paint and may hang pictures and shelves, provided that [the walls are returned to their first colour] and the holes are filled before the tenancy ends.'],
-  ['Quiet', 'Between ten at night and seven in the morning nobody shall make noise that can be heard in another flat. [The piano may be played until nine], and on Sundays until six.'],
-  ['Pets', '[The tenant may keep one cat or one small dog] after giving written notice. Any further animal needs the consent of the landlord. Fish are not counted, whatever their number.'],
-  ['Guests', 'Friends and family may stay for [up to twenty one nights in any year] without asking. The flat may not be let to others for payment, by the night or by the week.'],
-  ['Visits by the landlord', 'The landlord may enter the flat to inspect or repair it, but only [after giving two days of notice], at a reasonable hour, and with the tenant present if the tenant so wishes.'],
-  ['Ending early', 'After the first six months the tenant may end this agreement [by giving two months of written notice], with no further charge. The landlord may not end it early, except for unpaid rent.'],
-  ['Raising the rent', 'The rent may be raised [once a year and by no more than three per cent]. The landlord must write at least sixty days before, and the tenant may leave instead of paying it.'],
-  ['Smoking', 'Smoking is [not allowed inside the flat or on the stairs]. It is allowed in the yard, as long as the ash and the ends do not stay there.'],
-  ['Keys', 'The tenant receives three sets of keys. A lost key is replaced [at the cost of the key alone]. Changing the lock is allowed when the landlord gets a copy within a week.'],
-  ['Garden and yard', 'The yard is shared by all flats. Pots, herbs and one table are welcome. [Barbecues are allowed until ten], away from the washing and from open windows.'],
-  ['Bicycles', '[Each flat has two places in the rack.] Bicycles left on the stairs block the way out in a fire and may be moved to the yard, with care.'],
-  ['Insurance', 'The building is insured by the landlord. [The things of the tenant are not], and the tenant is advised to insure them, above all if they include a bathtub that is often forgotten.'],
-  ['Working at home', '[The tenant may work from home], as long as customers do not come in numbers and no machine shakes the floor. A sign at the door needs consent.'],
-  ['Mould and damp', 'The tenant shall air the rooms, and the landlord shall [treat mould that comes from the building] at no cost to the tenant, within the time given for repairs.'],
-  ['Parking', '[No parking place belongs to the flat.] The street in front of the house is public, and the landlord has no say over who stands there.'],
-  ['Last day', 'On the last day the flat is handed back [clean and empty, by noon]. Curtains, plants and good advice may be left for the next tenant, if that person agrees.'],
-];
-const ASK = [[/\b(cats?|dogs?|pets?|animals?|fish|hamster|puppy|kitten)\b/, 9, 'Yes. One cat is fine, once you have told the landlord in writing.', /\bdogs?|puppy/, 'Yes. One small dog is fine, once you have told the landlord in writing.'], [/mould|mold|damp/, 20, 'If it comes from the building, your landlord treats it, and you pay nothing.'], [/boiler|fix|repair|broken|leak|heating|plumb/, 6, 'Your landlord does, within fourteen days. In winter the heating takes two at most.'], [/deposit|money back|deduct/, 4, 'You get it back within ten days, less any real damage they can prove.'], [/raise|increase|higher|go up/, 13, 'Yes, but once a year and by three per cent at most.'], [/leav|early|break|notice|move out|end the|cancel/, 12, 'After six months you can go. Give two months of notice and pay nothing extra.'], [/guest|friend|stay|sublet|airbnb|visitor|family/, 10, 'Friends can stay for twenty one nights a year. Renting it out is not allowed.'], [/paint|decorat|wall|hang|shel|nail|picture/, 7, 'Paint any colour you like. Put the first one back before you leave.'], [/smok|cigar|vap/, 14, 'Not inside and not on the stairs. The yard is fine.'], [/noise|loud|party|music|piano|quiet/, 8, 'Keep it down after ten. The piano stops at nine.'], [/landlord.*(come|enter|visit|in)|inspect|enter/, 11, 'Only with two days of notice, and you can be there.'], [/keys?|locks?/, 15, 'You pay for the new key and nothing else.'], [/bills?|water|gas|electric|internet|waste|trash/, 5, 'You pay for power, gas and internet. Water and waste are included.'], [/bbq|barbecue|garden|yard|grill/, 16, 'Yes, in the yard, until ten.'], [/bike|bicycle/, 17, 'You have two places in the rack. Keep the stairs clear.'], [/insur/, 18, 'Only the building is covered. Insure your own things.'], [/work|business|office/, 19, 'Yes, as long as it stays quiet and customers do not queue.'], [/park|car\b/, 21, 'No place comes with the flat. The street is open to all.'], [/last day|clean|hand/, 22, 'Leave it clean and empty by noon.'], [/rent|pay|late/, 3, 'It is due on the first working day of the month.']];
+const wall = $('.clz-wall'), canvas = $('canvas'), field = $('input'), say = $('.clz-say'), from = $('.clz-from'), reply = say.parentElement, still = matchMedia('(prefers-reduced-motion: reduce)');
+// The document comes from the list in the page. Square brackets hold the marked words.
+const clauses = $$('.clz-text li'), LEASE = clauses.map((li) => { const name = li.querySelector('b'); return [name.textContent.replace(/\.$/, ''), [...li.childNodes].filter((n) => n !== name).map((n) => (n.nodeName === 'MARK' ? `[${n.textContent}]` : n.textContent)).join('').trim()]; });
+const SMALL = new Set('a an and any are at be can could did do does for from get have how i if in is it may me my of on or our should the their there they this to we what when where which who will with would you your'.split(' ')), cut = (t) => t.toLowerCase().normalize('NFKD').split(/[^a-z0-9]+/).filter((w) => w && !SMALL.has(w)).map((w) => w.replace(/(?<=\w{3})s$/, ''));
+const near = (a, b) => a === b || (Math.min(a.length, b.length) > 3 && (a.startsWith(b) || b.startsWith(a)));
+const index = clauses.map((li, i) => ({ words: cut(li.dataset.words + ' ' + LEASE[i][0]), all: cut(LEASE[i][1]) }));
 
-let goTo = () => {}, current = 9;
+let goTo = () => {}, current = 0, offer = 0;
 function answer(text) {
-  const t = text.trim().toLowerCase(); if (!t) { say.textContent = 'Type a question first.'; from.textContent = ''; field.focus(); return; }
-  const hit = ASK.find(([k]) => k.test(t)); if (!hit) { say.textContent = 'The lease does not say. Ask your landlord, and get it in writing.'; from.textContent = 'No matching clause'; quote.textContent = ''; current = 0; goTo(); return; }
-  current = hit[1]; const [name, body] = LEASE[current - 1]; say.textContent = hit[3] && hit[3].test(t) ? hit[4] : hit[2]; from.textContent = `Clause ${current}, ${name.toLowerCase()}`; quote.textContent = body.replace(/[[\]]/g, ''); goTo();
+  const asked = cut(text); if (!text.trim()) { say.textContent = 'Type a question first.'; from.textContent = ''; field.focus(); return; }
+  const score = index.map(({ words, all }) => asked.reduce((n, w) => n + (words.some((k) => near(k, w)) ? 3 : all.some((k) => near(k, w)) ? 1 : 0), 0)), top = Math.max(...score);
+  if (!top) {
+    // Nothing found: say so, and offer three questions that do have an answer
+    const more = clauses.filter((li) => li.dataset.ask).map((li) => li.dataset.ask); $$('.clz-starts button').forEach((b, i) => { b.textContent = more[(offer + i) % more.length]; }); offer += 3;
+    say.textContent = reply.dataset.none; from.textContent = reply.dataset.try; current = 0; goTo(); return;
+  }
+  current = score.indexOf(top) + 1; const [name, body] = LEASE[current - 1], own = clauses[current - 1].dataset.say, mark = body.match(/\[([^\]]+)\]/);
+  say.textContent = top < 3 ? reply.dataset.near : own || `“${mark ? mark[1] : body}”`; from.textContent = `Clause ${current}, ${name.toLowerCase()}`; goTo();
 }
 $('form').addEventListener('submit', (e) => { e.preventDefault(); answer(field.value); });
 $$('.clz-starts button').forEach((b) => b.addEventListener('click', () => { field.value = b.textContent; answer(field.value); }));
+answer(field.value);
 
 function start() {
   const gl = canvas.getContext('webgl2', { alpha: false, antialias: false }); if (!gl) return;

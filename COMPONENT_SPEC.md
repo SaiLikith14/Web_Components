@@ -86,6 +86,16 @@ Waiver and dismissal lines go right under the critique line:
 
 Also run `node tools/themes-check.mjs <category>` (add `--layout` before a release). Five shared themes in `themes.js` recolour every section by rewriting the `:root` tokens. They work only when every colour is an `oklch()` token there, and every font is a token with `font` in its name.
 
+## A section someone can take
+
+A section is here so that somebody else can put it on their site. Before it goes in the library, all of this is true:
+
+1. **Their words fit.** Plain text typed over the heading is drawn, stays whole and stays readable, on a laptop and a phone. `node tools/words.mjs <category>/<slug> --keep --sheet out.jpg` types new headlines in and measures; look at the picture as well (`--heading h2` for sections that are not heroes). Headlines drawn on a canvas use `{{kit:headline}}`. Words live in the HTML, never only in the script, and no fact is stored twice.
+2. **Their picture fits.** A photo that carries the section is a plain `<img>`, and another photo still looks right.
+3. **It leads somewhere.** One clear main action (book, buy, order, call, read). Controls that only play with an effect look quieter.
+4. **It explains itself.** The message, the price, the quote and the button show before anyone presses or drags.
+5. **More than one trade can use it.** Say which ones in `uses.json`. A piece that fits only one rare brand gets `"experiment": true` and stands in the Experiments row.
+
 Floor gates cannot be waived. Also syntax-check the script: copy the inline script into a temp file in the scratchpad and run `node --check` on it.
 
 ---

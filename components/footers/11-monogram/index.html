@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="A perfumer's footer with a brass monogram that draws itself in, an appointment link and three boutiques with addresses and sample hours.">
+<meta name="description" content="A luxury footer under your own two initials in brass outline, with one booking button and an address, hours and phone for each shop.">
 <title>Monogram footer for Maison Verrier</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@400;500&display=swap">
 <style>
-/* Hallmark · footer · custom · component scope · signature: an interlaced M and V monogram whose brushed brass strokes draw themselves in once on a bottle-green field */
+/* Hallmark · footer · custom · component scope · signature: any two initials, interlaced in brushed brass outline inside a ring, drawing themselves in once on a bottle-green field */
 /* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V5 · weakest: E, three boutiques in a row felt like a list, so one is chosen at a time and its details fade in slowly beneath */
 
 :root {
@@ -50,12 +50,12 @@ body {
 .mn-wrap {
   max-width: 960px;
   margin-inline: auto;
-  padding: 80px clamp(20px, 5vw, 64px) 40px;
+  padding: 40px clamp(20px, 5vw, 64px) 24px;
   text-align: center;
 }
 
 /* Monogram */
-.mn-mono { display: block; width: clamp(120px, 16vw, 168px); height: auto; margin: 0 auto; }
+.mn-mono { display: block; width: clamp(120px, 12vw, 144px); height: auto; margin: 0 auto; }
 .mn-mono .mn-line {
   fill: none;
   stroke: url(#mn-brass);
@@ -64,10 +64,23 @@ body {
   stroke-dashoffset: 0;
   animation: mn-draw 2400ms cubic-bezier(0.65, 0, 0.35, 1) both;
 }
-.mn-mono .mn-ring { stroke-width: 1; animation-duration: 2800ms; }
-.mn-mono .mn-m { stroke-width: 3; animation-delay: 300ms; }
-.mn-mono .mn-v { stroke-width: 3; animation-delay: 900ms; }
-.mn-mono .mn-serif { stroke-width: 1.5; animation-delay: 1700ms; animation-duration: 900ms; }
+.mn-mono .mn-ring { stroke-width: 1.5; animation-duration: 2800ms; }
+/* The initials: outlined, so the two letters read through each other where they cross */
+.mn-mono .mn-letters {
+  font-family: var(--mn-font-display);
+  font-size: 124px;
+  font-weight: 600;
+  text-anchor: middle;
+  stroke-width: 1.75;
+  stroke-linejoin: round;
+  stroke-dasharray: 520;
+  animation-name: mn-letters;
+  animation-delay: 300ms;
+}
+@keyframes mn-letters {
+  from { stroke-dashoffset: 520; }
+  to { stroke-dashoffset: 0; }
+}
 .mn-stop-a { stop-color: var(--mn-brass-dark); }
 .mn-stop-b { stop-color: var(--mn-brass-light); }
 .mn-stop-c { stop-color: var(--mn-brass); }
@@ -76,13 +89,13 @@ body {
   to { stroke-dashoffset: 0; }
 }
 
-.mn-name { margin: 20px 0 0; font-family: var(--mn-font-display); font-size: 28px; font-weight: 600; line-height: 1.2; color: var(--mn-brass); }
+.mn-name { margin: 12px 0 0; font-family: var(--mn-font-display); font-size: 28px; font-weight: 600; line-height: 1.2; color: var(--mn-brass); }
 .mn-line-copy {
-  margin: 24px auto 0;
-  max-width: 22ch;
+  margin: 12px auto 0;
+  max-width: 28ch;
   font-family: var(--mn-font-display);
   font-weight: 400;
-  font-size: clamp(32px, 4.4vw, 52px);
+  font-size: clamp(32px, 4vw, 44px);
   line-height: 1.1;
   text-wrap: balance;
   overflow-wrap: break-word;
@@ -93,7 +106,7 @@ body {
   display: inline-flex;
   align-items: center;
   min-height: 48px;
-  margin-top: 32px;
+  margin-top: 20px;
   padding: 0 32px;
   border: 1px solid var(--mn-brass);
   color: var(--mn-brass);
@@ -121,13 +134,13 @@ body {
 
 .mn-rule {
   height: 1px;
-  margin: 64px 0 40px;
+  margin: 32px 0 24px;
   background: linear-gradient(90deg, transparent, var(--mn-brass-dark) 20%, var(--mn-brass-light) 50%, var(--mn-brass-dark) 80%, transparent);
   border: 0;
 }
 
 /* Boutiques */
-.mn-boutiques h2.mn-head { margin: 0 0 16px; font-size: 16px; font-weight: 500; color: var(--mn-ivory-muted); text-wrap: balance; }
+.mn-boutiques h2.mn-head { margin: 0 0 4px; font-size: 16px; font-weight: 500; color: var(--mn-ivory-muted); text-wrap: balance; }
 .mn-picker { display: flex; justify-content: center; gap: 8px 40px; flex-wrap: wrap; }
 .mn-pick {
   appearance: none;
@@ -141,7 +154,7 @@ body {
   font-size: clamp(26px, 3vw, 34px);
   font-weight: 500;
   line-height: 1.2;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
   cursor: pointer;
 }
 .mn-pick::after {
@@ -166,7 +179,7 @@ body {
 .mn-shops { display: grid; gap: 32px; margin-top: 24px; }
 .mn-shop h3 { margin: 0 0 8px; font-family: var(--mn-font-display); font-size: 28px; font-weight: 500; line-height: 1.2; color: var(--mn-brass); }
 .mn-shop address { font-style: normal; }
-.mn-hours { margin: 12px 0 0; color: var(--mn-ivory-muted); }
+.mn-hours { margin: 4px 0 0; color: var(--mn-ivory-muted); }
 .mn-hours span { display: block; }
 .mn-tel {
   display: inline-flex;
@@ -182,7 +195,7 @@ body {
 .mn-tel:active { color: var(--mn-brass); }
 .mn-tel:focus-visible { outline: 2px solid var(--mn-brass-light); outline-offset: 2px; }
 
-.mn.is-picking .mn-shops { margin-top: 16px; }
+.mn.is-picking .mn-shops { margin-top: 8px; }
 .mn.is-picking .mn-shop h3 {
   position: absolute;
   width: 1px;
@@ -191,14 +204,14 @@ body {
   clip-path: inset(50%);
   white-space: nowrap;
 }
-.mn-shop.is-fading { animation: mn-fade 900ms cubic-bezier(0.4, 0, 0.2, 1) both; }
+.mn-shop.is-fading { animation: mn-fade 500ms cubic-bezier(0.4, 0, 0.2, 1) both; }
 @keyframes mn-fade {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
 /* Base */
-.mn-base { margin-top: 64px; display: grid; gap: 16px; justify-items: center; }
+.mn-base { margin-top: 24px; display: grid; gap: 4px; justify-items: center; }
 .mn-nav ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 28px; margin: 0; padding: 0; list-style: none; }
 .mn-nav a {
   display: inline-flex;
@@ -215,7 +228,7 @@ body {
 .mn-legal { margin: 0; font-size: 14px; color: var(--mn-ivory-muted); }
 
 @media (min-width: 760px) {
-  .mn-shops { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .mn-shops { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
   .mn.is-picking .mn-shops { grid-template-columns: minmax(0, 1fr); }
   .mn-hours span { display: inline; }
   .mn-hours span + span::before { content: "; "; }
@@ -237,7 +250,8 @@ body {
 
 <footer class="mn">
   <div class="mn-wrap">
-    <svg class="mn-mono" viewBox="0 0 200 200" role="img" aria-label="Maison Verrier monogram">
+    <!-- Your initials: change the M and the V. For one letter, delete the second tspan. dx pulls the second letter over the first. -->
+    <svg class="mn-mono" viewBox="0 0 200 200" aria-hidden="true">
       <defs>
         <linearGradient id="mn-brass" x1="0" y1="0" x2="1" y2="1">
           <stop class="mn-stop-a" offset="0"/>
@@ -247,23 +261,18 @@ body {
         </linearGradient>
       </defs>
       <circle class="mn-line mn-ring" cx="100" cy="100" r="94" pathLength="100"/>
-      <path class="mn-line mn-m" pathLength="100" d="M52 146 V58 L100 126 L148 58 V146"/>
-      <path class="mn-line mn-v" pathLength="100" d="M34 56 L100 172 L166 56"/>
-      <path class="mn-line mn-serif" pathLength="100" d="M40 146 H64 M136 146 H160 M24 56 H46 M154 56 H176"/>
+      <text class="mn-line mn-letters" x="100" y="134"><tspan>M</tspan><tspan dx="-46" dy="12">V</tspan></text>
     </svg>
     <p class="mn-name">Maison Verrier</p>
-    <p class="mn-line-copy">Fragrance composed by hand, worn close to the skin.</p>
+    <p class="mn-line-copy">Scent, worn close to the skin.</p>
     <a class="mn-book" href="#appointment">Book an appointment</a>
 
     <hr class="mn-rule">
 
     <section class="mn-boutiques" aria-labelledby="mn-boutiques-head">
       <h2 class="mn-head" id="mn-boutiques-head">Our boutiques</h2>
-      <div class="mn-picker" role="group" aria-label="Choose a boutique" data-mn-picker hidden>
-        <button class="mn-pick" type="button" aria-pressed="true" aria-controls="mn-paris" data-shop="mn-paris">Paris</button>
-        <button class="mn-pick" type="button" aria-pressed="false" aria-controls="mn-geneva" data-shop="mn-geneva" tabindex="-1">Geneva</button>
-        <button class="mn-pick" type="button" aria-pressed="false" aria-controls="mn-kyoto" data-shop="mn-kyoto" tabindex="-1">Kyoto</button>
-      </div>
+      <!-- One block for each shop. The script makes the row of names from the h3 lines. -->
+      <div class="mn-picker" role="group" aria-labelledby="mn-boutiques-head" hidden></div>
       <div class="mn-shops" aria-live="polite">
         <div class="mn-shop" id="mn-paris">
           <h3>Paris</h3>
@@ -279,7 +288,7 @@ body {
         </div>
         <div class="mn-shop" id="mn-kyoto">
           <h3>Kyoto</h3>
-          <address>Sanjō-dōri 3-12, Nakagyō-ku, Kyoto</address>
+          <address>Sanjo-dori 3-12, Nakagyo-ku, Kyoto</address>
           <p class="mn-hours">Sample hours: <span>Wednesday to Monday, 11:00 to 18:00</span><span>Tuesday closed</span></p>
           <a class="mn-tel" href="tel:+81750000000">+81 75 000 0000</a>
         </div>
@@ -293,6 +302,7 @@ body {
           <li><a href="#house">The house</a></li>
           <li><a href="#care">Care and refills</a></li>
           <li><a href="#instagram">Instagram</a></li>
+          <li><a href="mailto:atelier@maisonverrier.example">atelier@maisonverrier.example</a></li>
         </ul>
       </nav>
       <p class="mn-legal">© 2026 Maison Verrier, a fictional demo house.</p>
@@ -304,12 +314,24 @@ body {
 (function () {
   var root = document.querySelector('.mn');
   if (!root) return;
-  var picker = root.querySelector('[data-mn-picker]');
-  var picks = Array.prototype.slice.call(root.querySelectorAll('.mn-pick'));
+  root.setAttribute('data-js', '');
+  var picker = root.querySelector('.mn-picker');
   var shops = Array.prototype.slice.call(root.querySelectorAll('.mn-shop'));
+  if (shops.length < 2) return;
+  var picks = shops.map(function (s, i) {
+    var b = document.createElement('button');
+    b.className = 'mn-pick';
+    b.type = 'button';
+    b.textContent = s.querySelector('h3').textContent;
+    b.setAttribute('aria-pressed', String(i === 0));
+    b.setAttribute('aria-controls', s.id);
+    b.tabIndex = i ? -1 : 0;
+    picker.appendChild(b);
+    return b;
+  });
 
   function choose(btn, focus) {
-    var id = btn.getAttribute('data-shop');
+    var id = btn.getAttribute('aria-controls');
     picks.forEach(function (b) {
       var on = b === btn;
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -346,10 +368,10 @@ body {
     choose(n, true);
   });
 
-  // Enhance: all three boutiques start visible; the picker appears once the script runs.
+  // Every shop is on the page from the start; the picker only appears once the script runs.
   picker.hidden = false;
   root.classList.add('is-picking');
-  shops.forEach(function (s) { s.hidden = s.id !== 'mn-paris'; });
+  shops.forEach(function (s, i) { s.hidden = i > 0; });
 })();
 </script>
 </body>

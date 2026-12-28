@@ -31,15 +31,15 @@ Match these values. They were measured from the finished component.
 
 ## Interaction
 
-The lens follows the pointer or the finger over the lease. Asking moves it in one long slide to the right sentence, where the marker is drawn from left to right and the answer appears. Three starter questions ask at once. When the pointer leaves, the lens goes back to the answer.
+The lens follows the pointer or the finger over the lease. Asking moves it in one long slide to the right sentence, where the marker is drawn from left to right and the answer appears. Three starter questions ask at once. A question is matched with the words of every clause, so a loose match still leads to the closest line and says that it is only the closest. When nothing matches, the page says it could not find it and swaps the three starters for others that do have an answer. When the pointer leaves, the lens goes back to the answer.
 
 ## Accessibility and fallbacks
 
-The headline is a real h1 and the question is a labelled field in a form. The answer and the sentence it comes from are announced as text. The canvas is decoration. With reduced motion the lens jumps. Without WebGL or scripting the first answer and its clause are shown as text.
+The headline is a real h1 and the question is a labelled field in a form. The answer and the clause it comes from are announced as text. The canvas is decoration, and the whole lease is real text behind it. With reduced motion the lens jumps. Without WebGL or scripting the lease itself stands in columns, with every answer marked.
 
 ## Content
 
-Headline: "Ask your lease anything." Button: "Ask". Starters: "Can I keep a cat?", "Who fixes the boiler?", "What if I leave early?" The lease has 22 real, readable clauses. Say that it is a sample lease and not legal advice.
+Headline: "Ask your lease anything." Button: "Ask". Starters: "Can I keep a cat?", "Who fixes the boiler?", "What if I leave early?" The lease has 22 real, readable clauses. Say that it is a sample lease and not legal advice. To use your own words, type over the heading and replace the list of clauses in the HTML: rules, a policy, a guide or a contract. In each entry a mark element holds the words the glass goes to, "data-words" lists what people may type, and "data-say" gives the plain answer; leave the last one out and the marked words are quoted. No photo is needed.
 
 ## Dependencies
 
@@ -53,6 +53,7 @@ Use the project's own component structure, fonts, spacing and colour tokens wher
 
 - Every word of the lease can be read under the lens, on a phone too.
 - The marked sentence sits in the middle of the lens after a question.
-- A question the lease does not cover gets an honest answer.
+- A question that finds nothing gets an honest reply and three questions that work.
+- A word that stands only in the text of a clause still finds that clause.
 - The lens sleeps when it does not move.
 - The headline, the field and the button are visible at 1280 by 800.

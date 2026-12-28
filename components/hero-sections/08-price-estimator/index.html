@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Price Estimator hero for Fresh Lane</title>
-<meta name="description" content="The headline is the price: set the bedrooms, bathrooms and visits, and the number in it changes.">
+<meta name="description" content="The price stands in the headline: set the bedrooms, bathrooms and visits, and the number changes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
@@ -47,8 +47,11 @@ body { background: var(--pe-bg); color: var(--pe-ink); font-family: var(--pe-fon
 .pe-link:hover { text-decoration-thickness: 2px; }
 
 .pe-say { align-self: center; padding: 24px var(--pe-side); }
-.pe-title { font-size: clamp(3rem, 1rem + 6.4vw, 7.25rem); font-weight: 600; line-height: 1.02; letter-spacing: -0.05em; overflow-wrap: break-word; }
-.pe-title span { display: block; }
+/* The heading and the price run on as one line of text */
+.pe-head { max-width: 9.5em; font-size: clamp(3rem, 1rem + 6.4vw, 7.25rem); font-weight: 600; line-height: 1.02; letter-spacing: -0.05em; overflow-wrap: break-word; text-wrap: balance; }
+.pe-title { display: inline; font-size: inherit; font-weight: inherit; }
+.pe-cost { display: inline; white-space: nowrap; }
+.pe-each { margin-left: 0.3em; font-size: 0.4em; letter-spacing: -0.03em; }
 .pe-price { display: inline-block; min-width: 2.35em; padding: 0.02em 0.12em 0.06em; border-radius: 0.14em; background: var(--pe-white); color: var(--pe-green); font-style: normal; font-weight: 600; font-variant-numeric: tabular-nums; text-align: center; }
 .pe-lede { margin-top: 24px; font-size: 1.3125rem; font-weight: 500; }
 
@@ -90,7 +93,9 @@ body { background: var(--pe-bg); color: var(--pe-ink); font-family: var(--pe-fon
 }
 @media (max-width: 599px) {
   .pe { --pe-side: 20px; padding-top: 12px; }
-  .pe-title { font-size: clamp(2.75rem, 14vw, 5.5rem); }
+  .pe-head { font-size: clamp(2.75rem, 14vw, 5.5rem); }
+  .pe-cost { display: block; margin-top: 0.12em; }
+  .pe-each { margin-left: 0.4em; font-size: 1.25rem; }
   .pe-room::after { background: oklch(from var(--pe-bg) l c h / 0.78); }
   .pe-lede { margin-top: 16px; font-size: 1.125rem; }
   .pe-bar { grid-template-columns: minmax(0, 1fr); }
@@ -113,13 +118,13 @@ body { background: var(--pe-bg); color: var(--pe-ink); font-family: var(--pe-fon
       <a class="pe-link" href="#">What we clean</a>
     </div>
     <div class="pe-say">
-      <h1 class="pe-title" id="pe-title"><span>Your home,</span> <span>clean for <b class="pe-price" data-price>$112</b></span></h1>
+      <div class="pe-head"><h1 class="pe-title" id="pe-title">Your home,<br> clean for</h1> <p class="pe-cost"><b class="pe-price" data-price>$112</b><span class="pe-each" data-each data-once="in total" data-again="a visit">in total</span></p></div>
       <p class="pe-lede">Set the size of your home. The price above is the price you pay.</p>
     </div>
     <form data-form>
       <div class="pe-bar">
-        <div class="pe-cell"><label><output data-beds>2 bedrooms</output><input type="range" min="1" max="6" value="2" aria-label="Bedrooms" data-bed></label></div>
-        <div class="pe-cell"><label><output data-baths>1 bathroom</output><input type="range" min="1" max="4" value="1" aria-label="Bathrooms" data-bath></label></div>
+        <div class="pe-cell"><label><output data-beds>2 bedrooms</output><input type="range" min="1" max="6" value="2" aria-label="Bedrooms" data-one="bedroom" data-many="bedrooms" data-bed></label></div>
+        <div class="pe-cell"><label><output data-baths>1 bathroom</output><input type="range" min="1" max="4" value="1" aria-label="Bathrooms" data-one="bathroom" data-many="bathrooms" data-bath></label></div>
         <div class="pe-cell">
           <h2 id="pe-how">How often?</h2>
           <div class="pe-often" role="radiogroup" aria-labelledby="pe-how">
@@ -146,7 +151,7 @@ body { background: var(--pe-bg); color: var(--pe-ink); font-family: var(--pe-fon
   const OFTEN = { once: 0, monthly: 0.1, weekly: 0.2 };
   const bed = $('[data-bed]'), bath = $('[data-bath]'), out = $('[data-price]'), say = $('[data-say]');
   const still = matchMedia('(prefers-reduced-motion: reduce)');
-  const many = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+  const many = (n, input) => `${n} ${n === 1 ? input.dataset.one : input.dataset.many}`, each = $('[data-each]');
   let shown = 112, timer, frame;
 
   const state = () => {
@@ -167,7 +172,8 @@ body { background: var(--pe-bg); color: var(--pe-ink); font-family: var(--pe-fon
   }
   function update() {
     const s = state(), off = OFTEN[s.often] * 100;
-    const beds = many(s.beds, 'bedroom'), baths = many(s.baths, 'bathroom');
+    const beds = many(s.beds, bed), baths = many(s.baths, bath);
+    each.textContent = s.often === 'once' ? each.dataset.once : each.dataset.again;
     $('[data-beds]').textContent = beds;
     $('[data-baths]').textContent = baths;
     bed.setAttribute('aria-valuetext', beds);
@@ -176,7 +182,7 @@ body { background: var(--pe-bg); color: var(--pe-ink); font-family: var(--pe-fon
     count(s.price);
     clearTimeout(timer);
     say.textContent = '';
-    timer = setTimeout(() => { $('[data-hear]').textContent = `$${s.price}${s.often === 'once' ? '' : ' each visit'}`; }, 600);
+    timer = setTimeout(() => { $('[data-hear]').textContent = `$${s.price} ${each.textContent}`; }, 600);
   }
 
   $('[data-form]').addEventListener('input', update);
@@ -184,7 +190,7 @@ body { background: var(--pe-bg); color: var(--pe-ink); font-family: var(--pe-fon
     e.preventDefault();
     clearTimeout(timer);
     const s = state();
-    say.textContent = `${many(s.beds, 'bedroom')}, ${many(s.baths, 'bathroom')}, ${s.often}, $${s.price}. Demo: nothing was booked.`;
+    say.textContent = `${many(s.beds, bed)}, ${many(s.baths, bath)}, ${s.often}, $${s.price} ${each.textContent}. Demo: nothing was booked.`;
   });
   update();
 

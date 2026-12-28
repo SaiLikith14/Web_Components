@@ -1,44 +1,26 @@
 # Live Captions
 
-Build a feature section for Subline, a fictional captioning tool for video makers. The section is one full-screen photograph from a woodwork lesson, with real captions running on it. Three features, languages, size and position, are controls that change those captions. It should feel like a player, but honest that the picture is a still.
+Build a feature section for Long Grain, a fictional woodworking school that teaches in five languages. The section is one full-screen photograph from a lesson with an invitation on it, set like a caption in a film. Choosing a language changes the caption and the button at once. Visitors see the promise kept instead of reading about it.
 
 ## Composition
 
-The photo fills the section. The headline sits at the top left over the dark part of the photo. The caption is centred near the bottom, or near the top when moved. One bar along the bottom edge holds play, languages, size and place. On phones the bar stacks into rows and the languages scroll sideways.
+The photo fills the section. The headline sits at the top left over the dark part of the photo. The caption is at the bottom left, with the main button under it. One bar along the bottom edge holds the five languages on the left and the photo credit on the right. On phones the languages scroll sideways in one row, with the credit under them.
 
 ## Art direction
 
-Warm dark photo, white type, black caption box, and one amber for the active control. Atkinson Hyperlegible Next, made for easy reading, for everything, and Noto Sans JP for Japanese. The bar is solid near-black. No play button drawn over the picture, no fake progress of a video.
-
-## Exact values
-
-Match these values. They were measured from the finished component.
-
-**Colours**
-
-- `#0d0806` bg (page background, fills, text)
-- `#faf8f5` ink (text, hover)
-- `#fcb442` amber (fills, text, shadow)
-- `#534b45` line (lines)
-- `#fcb442` focus (focus ring)
-
-**Type and sizes**
-
-- Largest words ("Said once. Read in five languages.") at 1440px wide: Atkinson Hyperlegible Next, 75.8px, weight 700, line height 0.96, letter spacing -0.045em. At 390px wide: 50.7px.
-- Body text: Atkinson Hyperlegible Next, 25.9px, weight 600, line height 1.3, letter spacing 0, in `#faf8f5`.
-- Main button "Play": 48px tall, corners 4px, side padding 0px, 17px at weight 700, `#0d0806` on `#fcb442`.
+Warm dark photo, white type, black behind each line of the caption like a subtitle, and one amber for the button and the chosen language. Atkinson Hyperlegible Next, made for easy reading, for everything, and Noto Sans JP for Japanese. The bar is solid near-black. No flags, no play button, no fake progress of a video.
 
 ## Interaction
 
-Play runs four caption lines, 2.8 seconds each, and stops at the end; pressing it again pauses or starts over. Four small steps show which line is on and can be pressed to jump. Changing the language swaps the current line at once and sets its language. Size goes from normal to largest in three steps. Place moves the caption to the top or bottom.
+Pressing a language swaps the caption and the button at once, without movement. If one of the languages is the language of the visitor's browser, the section starts in it. The row of languages is built from the captions, so adding or removing one needs a single change.
 
 ## Accessibility and fallbacks
 
-Nothing plays until asked. Languages, size and place are radio groups. The caption has the right lang value, so a screen reader pronounces it. The caption is not a live region while it plays, to avoid talking over the page. The box behind the caption keeps it above 12:1 on any photo. Reduced motion needs no change, since lines swap without movement.
+The languages are a radio group, each written in its own language with the right lang value. Each caption has its lang value too, so a screen reader pronounces it, and the change is announced politely. The box behind the caption keeps it above 12:1 on any photo. With scripting off, all five captions are listed with their buttons.
 
 ## Content
 
-Headline: "Said once. Read in five languages." Four lines of a woodworking lesson in English, Spanish, French, German and Japanese. The lines are samples; have real translations checked by a speaker.
+Headline: "We speak your language." One invitation of two short sentences and a button, in English, Spanish, French, German and Japanese. They are samples; have real translations checked by a speaker. To make it yours, change the img and type over the headline and the captions in the HTML. Each caption block holds its language, its sentence, its button and its link. A clinic, a hotel, a museum, a tour or a language school can use it as it is. With one block only, the row of languages disappears and a photo with a caption and a button is left.
 
 ## Dependencies
 
@@ -50,8 +32,8 @@ Use the project's own component structure, fonts, spacing and colour tokens wher
 
 ## Acceptance checks
 
-- Every line exists in all five languages.
+- The caption, the button and its link change together.
 - The caption never covers the headline or the bar.
-- Playing stops by itself after the last line.
-- The largest size still fits on a 320px screen.
-- Changing the language does not restart the lines.
+- The layout does not jump when the language changes.
+- The longest caption still fits on a 320px screen.
+- Deleting a caption block also removes its language from the row.

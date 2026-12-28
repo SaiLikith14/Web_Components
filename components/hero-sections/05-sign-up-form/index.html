@@ -86,12 +86,16 @@ body { background: var(--su-bg); color: var(--su-ink); font-family: var(--su-fon
 }
 @media (max-width: 899px) {
   .su { --su-side: 20px; padding-top: 12px; }
-  .su-body { grid-template-columns: minmax(0, 1fr); gap: 0; padding-left: 0; }
-  .su-form { padding: 24px 20px 40px; }
-  .su-go { width: 100%; }
-  .su-sheet { margin: 0 0 0 20px; }
-  .su-face { padding: 24px; }
-  .su-work { padding-inline: 24px; }
+  /* Form and portal share one column, so the name and colour stand right above the fields and stay in view */
+  .su-body { display: flex; flex-direction: column; gap: 0; padding: 24px 20px 0; }
+  .su-form, .su-sheet { display: contents; }
+  .su-face { position: sticky; top: 8px; z-index: 1; order: 1; flex: none; justify-content: end; gap: 0; min-height: 0; margin-top: 20px; padding: 16px 20px; border-radius: 16px; }
+  .su-name { order: -1; font-size: clamp(1.75rem, 9.5vw, 3.5rem); line-height: 1; }
+  .su-url { margin-top: 4px; }
+  .su-field { order: 2; margin-top: 16px; }
+  .su-go { order: 3; width: 100%; }
+  .su-say { order: 4; }
+  .su-work { order: 5; margin: 40px -20px 0; padding-inline: 20px; background: var(--su-white); }
 }
 @media (prefers-reduced-motion: reduce) {
   .su-face { transition: none; }

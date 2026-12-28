@@ -8,12 +8,12 @@
   live: 'Start my free trial · the trial button always answers, with a clear message beside whichever field needs work',
   doc: {
     what: 'Build a sign-up hero for Portico, a fictional tool that gives small studios a private page for each client. The whole trial form is in the hero. As visitors type the name of their studio and choose a colour, the portal beside the form becomes theirs, so they have started using the product before they press the button.',
-    comp: 'A slim top row holds the brand and a log in link. Below it, two columns: the headline, one sentence and the form on the left, up to 500px wide, and the portal preview on the right. The preview is one white sheet that runs off the right and bottom edges of the screen, so only its top left corner is round. Its upper part is a block of the chosen colour with the studio name set very large and the address above it. Three rows of shared work follow. On phones the form comes first and the sheet follows at full width.',
+    comp: 'A slim top row holds the brand and a log in link. Below it, two columns: the headline, one sentence and the form on the left, up to 500px wide, and the portal preview on the right. The preview is one white sheet that runs off the right and bottom edges of the screen, so only its top left corner is round. Its upper part is a block of the chosen colour with the studio name set very large and the address above it. Three rows of shared work follow. On phones the coloured block with the name stands as a low strip above the fields and stays in view while they are filled in, and the shared work follows after the button.',
     art: 'A clear sky blue field, near-black red ink and a deep oxblood for the main button. The colour choices are oxblood, forest, cobalt and graphite. Set everything in Schibsted Grotesk, 700 for the headline and the studio name with tight spacing. Fields are white with a 2px ink edge and 10px corners. No shadows and no drawn browser window.',
     inter: 'Typing the studio name updates the large name and the address, which is the name in lower case with hyphens. An empty name shows "Your studio". Choosing a colour repaints the block with a short crossfade. Sending the form checks the name and the email, puts the first mistake beside its field and moves focus there. A good form answers in the page and says that nothing was sent.',
     acc: 'Every field has a visible label. Colours are native radio buttons with spoken names, so arrow keys work. Errors are tied to their fields with `aria-describedby` and `aria-invalid`. The result uses a status region. White text on all four colours reaches 4.5:1. Reduced motion removes the crossfade. With scripting off, the form and a sample portal are both in the page.',
-    content: 'Headline: "One front door for every client." Sentence: "Name your portal and see it take shape before you sign up." Button: "Start my free trial". Three believable rows of shared work, labelled as a sample.',
-    accept: ['The studio name changes as each letter is typed.', 'A 28 letter name never leaves its block.', 'The address contains only lower case letters, numbers and hyphens.', 'The headline, sentence and button are visible at 1280 by 800 without scrolling.', 'A wrong email address gets a clear message and focus.', 'At 1920px the sheet still reaches the right edge of the screen.'] } }
+    content: 'Headline: "One front door for every client." Sentence: "Name your portal and see it take shape before you sign up." Button: "Start my free trial". Three believable rows of shared work, labelled as a sample. To use your own words, type over the heading, the labels, the address and the three rows in the HTML. The first name and colour come from the form itself. The block can show anything a customer names first: a portal, a shop, a team or a pet. No photo is needed, but one fits well behind the name.',
+    accept: ['The studio name changes as each letter is typed.', 'On a phone the name and colour can be seen changing while the fields are filled in.', 'A 28 letter name never leaves its block.', 'The address contains only lower case letters, numbers and hyphens.', 'The headline, sentence and button are visible at 1280 by 800 without scrolling.', 'A wrong email address gets a clear message and focus.', 'At 1920px the sheet still reaches the right edge of the screen.'] } }
 === css
 :root {
   --su-bg: oklch(86% 0.075 232);
@@ -78,12 +78,16 @@
 }
 @media (max-width: 899px) {
   .su { --su-side: 20px; padding-top: 12px; }
-  .su-body { grid-template-columns: minmax(0, 1fr); gap: 0; padding-left: 0; }
-  .su-form { padding: 24px 20px 40px; }
-  .su-go { width: 100%; }
-  .su-sheet { margin: 0 0 0 20px; }
-  .su-face { padding: 24px; }
-  .su-work { padding-inline: 24px; }
+  /* Form and portal share one column, so the name and colour stand right above the fields and stay in view */
+  .su-body { display: flex; flex-direction: column; gap: 0; padding: 24px 20px 0; }
+  .su-form, .su-sheet { display: contents; }
+  .su-face { position: sticky; top: 8px; z-index: 1; order: 1; flex: none; justify-content: end; gap: 0; min-height: 0; margin-top: 20px; padding: 16px 20px; border-radius: 16px; }
+  .su-name { order: -1; font-size: clamp(1.75rem, 9.5vw, 3.5rem); line-height: 1; }
+  .su-url { margin-top: 4px; }
+  .su-field { order: 2; margin-top: 16px; }
+  .su-go { order: 3; width: 100%; }
+  .su-say { order: 4; }
+  .su-work { order: 5; margin: 40px -20px 0; padding-inline: 20px; background: var(--su-white); }
 }
 @media (prefers-reduced-motion: reduce) {
   .su-face { transition: none; }

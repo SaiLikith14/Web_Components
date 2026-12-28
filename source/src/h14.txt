@@ -10,10 +10,10 @@
     what: 'Build a hero for The Kerb, a fictional weekly newsletter about one street. Broad webs of pink newsprint come out of the dark, run over a steel roller, fall straight down in front of the visitor and go away under a second roller. They are printed with seven real front pages, each with a street photograph.',
     comp: 'The press fills the right two thirds and runs out of the screen on that side. The words stand on plain black at the left: brand, a very large headline, one sentence and the sign-up form. Below them stand the title of the issue on the press and its controls. On phones the press takes the upper part of the screen.',
     art: 'Black, salmon newsprint and white steel. The photographs are printed in one black ink on the pink. Grenze Gotisch, a broken letter, for the nameplate and the headline, Gelasio for all else. Light falls from the front, so the paper fades into the dark behind.',
-    inter: 'Drag up or down to pull the paper, with momentum; it always comes to rest with a whole front page in view. Two arrows step to an older or a newer issue. "Run the press" sends many pages past in a blur and stops on another issue. On arrival the press slows down to the newest one.',
-    acc: 'The headline is a real h1 and the form has a labelled field and an error text. The title of the issue on the press is announced after it stops. The arrows and the run control are buttons. With reduced motion pages change at once. Without WebGL or scripting the newest photograph stands in place of the press.',
-    content: 'Headline: "Big news from one small street." Sentence: "One true story from the pavement, every Friday." Button: "Send me Friday". Seven issues, each with a headline, a photograph and two sentences that can be read. Say that the newsletter is a sample.',
-    accept: ['The text on the paper is upright on the falling part and never mirrored.', 'Fast paper blurs along its own direction.', 'The press always stops on a whole page.', 'Nothing is drawn while the paper stands still.', 'The headline, sentence and form are visible at 1280 by 800.'] } }
+    inter: 'Drag up or down to pull the paper, with momentum; it always comes to rest with a whole front page in view. Two arrows step to an older or a newer issue. "Run the press" sends many pages past in a blur and stops on another issue. On arrival the press slows down to the newest one. On phones it stands still on the newest page from the start, so the first thing anyone sees can be read.',
+    acc: 'The headline is a real h1 and the form has a labelled field and an error text. The title of the issue on the press is announced after it stops. The arrows and the run control are buttons. With reduced motion pages change at once. Without WebGL or scripting the newest photograph and its story stand in place of the press.',
+    content: 'Headline: "Big news from one small street." Sentence: "One true story from the pavement, every Friday." Button: "Send me Friday". Seven issues, each with a headline, a photograph and two sentences that can be read. Say that the newsletter is a sample. To use your own, type over the heading and the brand, and change the seven stories in the HTML: a photo, a headline, two sentences and a last line. The first issue number and the strap line are `data-issue` and `data-strap`. Any photo is printed in one ink on the pink, so colour photos of all kinds fit. The pages can also be a menu, a match report or a school paper.',
+    accept: ['The text on the paper is upright on the falling part and never mirrored.', 'Fast paper blurs along its own direction.', 'The press always stops on a whole page, and a phone opens on one.', 'Nothing is drawn while the paper stands still.', 'The headline, sentence and form are visible at 1280 by 800.'] } }
 === css
 :root {
   --kb-black: oklch(13% 0.012 40);
@@ -31,8 +31,7 @@
 .kb-words { container-type: inline-size; position: relative; z-index: 1; display: flex; flex-direction: column; width: min(43%, 640px); height: 100%; padding: 20px 0 28px 40px; pointer-events: none; }
 .kb-words :is(a, button, input) { pointer-events: auto; }
 .kb-brand { font: 700 2.25rem/1 var(--kb-old); }
-.kb-title { margin-top: auto; font: 800 min(23.5cqi, 18.4svh)/0.78 var(--kb-old); letter-spacing: -0.025em; }
-.kb-title span { display: block; white-space: nowrap; }
+.kb-title { margin-top: auto; padding-top: 12px; font: 800 min(23.5cqi, 18.4svh)/0.78 var(--kb-old); letter-spacing: -0.025em; }
 .kb-say { max-width: 18em; margin-top: 24px; font-size: 1.5rem; line-height: 1.25; }
 .kb form { display: grid; grid-template-columns: minmax(0, 1fr) auto; max-width: 460px; margin-top: 20px; }
 .kb form input { min-width: 0; height: 56px; padding: 0 16px; border: 2px solid var(--kb-pink); border-radius: 0; background: var(--kb-black); color: var(--kb-pink); font: 500 1.125rem/1 var(--kb-font); }
@@ -49,8 +48,12 @@
 .kb-press [data-run] { margin-left: 12px; }
 .kb-now { min-height: 1.45em; margin-bottom: 8px; font-weight: 700; }
 .kb-pics { position: absolute; right: 0; top: 0; width: 50%; height: 100%; }
+.kb-pics figure { position: relative; height: 100%; margin: 0; }
 .kb-pics img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); }
-.kb-pics img + img, .kb[data-live] .kb-pics { display: none; }
+.kb-pics figcaption { position: absolute; left: 0; bottom: 64px; max-width: 24em; padding: 16px 20px; background: var(--kb-pink); color: var(--kb-ink); }
+.kb-pics figcaption b { font-size: 1.75rem; line-height: 1.05; letter-spacing: -0.03em; }
+.kb-pics figcaption p { margin-top: 8px; }
+.kb-pics figure + figure, .kb[data-live] .kb-pics { display: none; }
 .kb-credit { position: absolute; right: 16px; bottom: 12px; z-index: 1; max-width: 34em; padding: 4px 8px; background: var(--kb-black); font-size: 0.8125rem; line-height: 1.4; text-align: right; }
 .kb-credit a { color: inherit; text-underline-offset: 3px; }
 .kb:not([data-live]) .kb-press { visibility: hidden; }
@@ -66,15 +69,25 @@
   .kb form { max-width: none; margin-top: 16px; }
   .kb-now { order: -2; margin: 0; position: absolute; left: 0; right: 0; top: calc(54svh - 52px); padding: 4px 20px; background: var(--kb-black); }
   .kb-press { margin-top: 12px; }
+  .kb-pics figcaption { bottom: 56px; font-size: 1rem; }
   .kb-credit { position: static; padding: 12px 20px 20px; text-align: left; }
 }
 === html
 <section class="kb" aria-labelledby="kb-title">
-  <div class="kb-pics">{{img:h14-kerb:0:900:crossorigin="anonymous"}}{{img:h14-kerb:1:900:crossorigin="anonymous"}}{{img:h14-kerb:2:900:crossorigin="anonymous"}}{{img:h14-kerb:3:900:crossorigin="anonymous"}}{{img:h14-kerb:4:900:crossorigin="anonymous"}}{{img:h14-kerb:5:900:crossorigin="anonymous"}}{{img:h14-kerb:6:900:crossorigin="anonymous"}}</div>
+  <!-- Your front pages, newest first: photo, headline, two sentences, a last line. The number and the strap line are on the line below, the name comes from the brand. -->
+  <div class="kb-pics" data-issue="31" data-strap="One street, every Friday">
+    <figure>{{img:h14-kerb:0:900:crossorigin="anonymous"}}<figcaption><b>The cat at number nine sees it all</b><p>She sits on the wall from six in the morning and misses nothing. We asked her about the missing milk. She looked away.</p><p>Nobody has ever seen her come down.</p></figcaption></figure>
+    <figure>{{img:h14-kerb:1:900:crossorigin="anonymous"}}<figcaption><b>Nine seconds to cross</b><p>We timed the green light at the corner. Nine seconds. Mrs Abel needs fourteen, and she is in no mood to run.</p><p>The council says it will look at its watch.</p></figcaption></figure>
+    <figure>{{img:h14-kerb:2:900:crossorigin="anonymous"}}<figcaption><b>The pigeons were here first</b><p>A café has asked them to leave. They have read the letter, walked over it twice and ordered the almond croissant.</p><p>Talks go on beside the fountain.</p></figcaption></figure>
+    <figure>{{img:h14-kerb:3:900:crossorigin="anonymous"}}<figcaption><b>Who keeps moving the bench?</b><p>On Monday it faced the road. On Tuesday, the trees. Somebody strong wants a better view, and we do not blame them.</p><p>It now takes the afternoon sun.</p></figcaption></figure>
+    <figure>{{img:h14-kerb:4:900:crossorigin="anonymous"}}<figcaption><b>A puddle with a better view</b><p>The hole outside the bank has not been mended since spring. It now holds the finest tower in town, upside down.</p><p>Please walk around it. Slowly.</p></figcaption></figure>
+    <figure>{{img:h14-kerb:5:900:crossorigin="anonymous"}}<figcaption><b>The shadow that calls at four</b><p>Every clear day the lamp across the road leans over and looks in at the window. By five it has gone home.</p><p>The shutters are kept open for it.</p></figcaption></figure>
+    <figure>{{img:h14-kerb:6:900:crossorigin="anonymous"}}<figcaption><b>Rush hour has bells on</b><p>More people now ride past the school than drive past it. The street has not been this quiet, or rung so often.</p><p>Look both ways. Then listen.</p></figcaption></figure>
+  </div>
   <canvas aria-hidden="true"></canvas>
   <div class="kb-words">
     <p class="kb-brand">The Kerb</p>
-    <h1 class="kb-title" id="kb-title" aria-label="Big news from one small street."><span>Big news</span><span>from one</span><span>small street.</span></h1>
+    <h1 class="kb-title" id="kb-title">Big news from one small street.</h1>
     <p class="kb-say">One true story from the pavement, every Friday.</p>
     <form novalidate><input type="email" aria-label="Your email" placeholder="Your email" autocomplete="email" aria-describedby="kb-hear"><button class="kb-go" type="submit" data-primary>Send me Friday</button><p class="kb-hear" id="kb-hear" role="status">A sample newsletter.</p></form>
     <div class="kb-press"><button class="kb-step" type="button" aria-label="Older issue" data-step="1">{{arrow:down}}</button><button class="kb-step" type="button" aria-label="Newer issue" data-step="-1">{{arrow:up}}</button><button type="button" data-run>Run the press</button></div>
@@ -84,15 +97,11 @@
 </section>
 === js
 const canvas = $('canvas'), now = $('.kb-now'), hear = $('.kb-hear'), pics = $$('.kb-pics img'), still = matchMedia('(prefers-reduced-motion: reduce)');
-const NEWS = [
-  ['The cat at number nine sees it all', 'She sits on the wall from six in the morning and misses nothing. We asked her about the missing milk. She looked away.', 'Nobody has ever seen her come down.'],
-  ['Nine seconds to cross', 'We timed the green light at the corner. Nine seconds. Mrs Abel needs fourteen, and she is in no mood to run.', 'The council says it will look at its watch.'],
-  ['The pigeons were here first', 'A café has asked them to leave. They have read the letter, walked over it twice and ordered the almond croissant.', 'Talks go on beside the fountain.'],
-  ['Who keeps moving the bench?', 'On Monday it faced the road. On Tuesday, the trees. Somebody strong wants a better view, and we do not blame them.', 'It now takes the afternoon sun.'],
-  ['A puddle with a better view', 'The hole outside the bank has not been mended since spring. It now holds the finest tower in town, upside down.', 'Please walk around it. Slowly.'],
-  ['The shadow that calls at four', 'Every clear day the lamp across the road leans over and looks in at the window. By five it has gone home.', 'The shutters are kept open for it.'],
-  ['Rush hour has bells on', 'More people now ride past the school than drive past it. The street has not been this quiet, or rung so often.', 'Look both ways. Then listen.'],
-];
+// The stories stand in the page: photo, headline, two sentences and a last line
+const NEWS = $$('.kb-pics figcaption').map((c) => [...c.children].map((p) => p.textContent.trim())), { issue, strap } = $('.kb-pics').dataset, NAME = $('.kb-brand').textContent;
+{{kit:headline}}
+const title = $('.kb-title'), slim = () => getComputedStyle(root).display === 'flex', fit = () => fitHeadline(title, { lines: 4, room: () => ({ width: title.clientWidth, height: slim() ? 330 : Math.max(200, root.clientHeight - 400) }) });
+fit(); document.fonts.load('800 100px "Grenze Gotisch"', title.textContent).then(fit); addEventListener('resize', fit);
 $('form').addEventListener('submit', (e) => { e.preventDefault(); const f = $('input'), ok = /^\S+@\S+\.\S+$/.test(f.value); f.setAttribute('aria-invalid', String(!ok)); hear.textContent = ok ? 'See you on Friday. This is a demo, so nothing is sent.' : 'That email needs an @ and a dot.'; if (!ok) f.focus(); });
 
 function start() {
@@ -131,8 +140,8 @@ function start() {
   function wrap(g, text, wide) { const lines = ['']; for (const w of text.split(' ')) { const t = lines.at(-1) ? `${lines.at(-1)} ${w}` : w; if (lines.at(-1) && g.measureText(t).width > wide) lines.push(w); else lines[lines.length - 1] = t; } return lines; }
   function print(i) {
     const g = page, s = TW / 1024, [head, body, end] = NEWS[i], img = pics[i]; g.setTransform(s, 0, 0, s, 0, 0); g.fillStyle = 'white'; g.fillRect(0, 0, 1024, 1024 * P + 2); g.fillStyle = 'black'; g.textBaseline = 'alphabetic';
-    g.font = '800 236px "Grenze Gotisch"'; g.textAlign = 'center'; g.fillText('The Kerb', 512, 190); g.fillRect(44, 226, 936, 6); g.fillRect(44, 274, 936, 2);
-    g.font = '700 28px Gelasio'; g.textAlign = 'left'; g.fillText(`Issue ${31 - i}`, 44, 262); g.textAlign = 'right'; g.fillText('One street, every Friday', 980, 262); g.textAlign = 'left';
+    g.font = '800 236px "Grenze Gotisch"'; g.font = `800 ${Math.min(236, (236 * 936) / g.measureText(NAME).width)}px "Grenze Gotisch"`; g.textAlign = 'center'; g.fillText(NAME, 512, 190); g.fillRect(44, 226, 936, 6); g.fillRect(44, 274, 936, 2);
+    g.font = '700 28px Gelasio'; g.textAlign = 'left'; g.fillText(`Issue ${issue - i}`, 44, 262); g.textAlign = 'right'; g.fillText(strap, 980, 262); g.textAlign = 'left';
     let z = 112, lines; do { z -= 2; g.font = `700 ${z}px Gelasio`; g.letterSpacing = `${-z * 0.035}px`; lines = wrap(g, head, 936); } while (lines.length > 2); lines.forEach((t, n) => g.fillText(t, 40, 288 + z * (0.92 + n * 0.96))); g.letterSpacing = '0px';
     const top = 288 + z * (lines.length * 0.96 + 0.22), low = 1150, h = low - top; g.fillStyle = 'gray'; g.fillRect(44, top, 936, h);
     if (img.complete && img.naturalWidth) { const f = Math.max(936 / img.naturalWidth, h / img.naturalHeight), w = 936 / f, v = h / f; g.drawImage(img, (img.naturalWidth - w) / 2, (img.naturalHeight - v) / 2, w, v, 44, top, 936, h); }
@@ -144,10 +153,10 @@ function start() {
   let W = 0, H = 0, see = null, off = 0, v = 0, goal = 0, at0 = 0, raf = 0, last = 0, drag = null, seen = true, pull = 0.002, told = -1, lanes = [];
   const home = (n) => FACE - P * 0.5 - n * P; // page n stands in the middle of the falling part
   function size() {
-    W = canvas.clientWidth; H = canvas.clientHeight; const k = Math.min(devicePixelRatio || 1, 2), slim = getComputedStyle(root).display === 'flex'; canvas.width = W * k; canvas.height = H * k; gl.viewport(0, 0, canvas.width, canvas.height);
-    const eye = slim ? [-1.15, 0.62, 3.3] : [-1.75, 0.72, 3.15], f = slim ? Math.min(3.0, 2.15 * Math.max(1, W / H)) : 2.75, to = [0, 0.0, 0.1], n = (a) => { const l = Math.hypot(...a); return a.map((x) => x / l); }, x3 = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], d3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
-    const z = n(eye.map((e, i) => e - to[i])), x = n(x3([0, 1, 0], z)), y = x3(z, x), view = [x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -d3(x, eye), -d3(y, eye), -d3(z, eye), 1], a = 0.1, b = 30, r = W / H, sx = slim ? 0.04 : 0.36; // the press stands right of the middle
-    see = mul([f / r, 0, 0, 0, 0, f, 0, 0, -sx, 0, -(b + a) / (b - a), -1, 0, 0, (-2 * a * b) / (b - a), 0], view); pull = (Math.hypot(...eye) - R) * 2 / (f * H); lanes = slim ? [0, 1.1, -1.1] : [0, 1.1, 2.2, 3.3]; draw();
+    W = canvas.clientWidth; H = canvas.clientHeight; const k = Math.min(devicePixelRatio || 1, 2), small = slim(); canvas.width = W * k; canvas.height = H * k; gl.viewport(0, 0, canvas.width, canvas.height);
+    const eye = small ? [-1.15, 0.62, 3.3] : [-1.75, 0.72, 3.15], f = small ? Math.min(3.0, 2.15 * Math.max(1, W / H)) : 2.75, to = [0, 0.0, 0.1], n = (a) => { const l = Math.hypot(...a); return a.map((x) => x / l); }, x3 = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], d3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+    const z = n(eye.map((e, i) => e - to[i])), x = n(x3([0, 1, 0], z)), y = x3(z, x), view = [x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -d3(x, eye), -d3(y, eye), -d3(z, eye), 1], a = 0.1, b = 30, r = W / H, sx = small ? 0.04 : 0.36; // the press stands right of the middle
+    see = mul([f / r, 0, 0, 0, 0, f, 0, 0, -sx, 0, -(b + a) / (b - a), -1, 0, 0, (-2 * a * b) / (b - a), 0], view); pull = (Math.hypot(...eye) - R) * 2 / (f * H); lanes = small ? [0, 1.1, -1.1] : [0, 1.1, 2.2, 3.3]; draw();
   }
   function draw() {
     if (!see) return; gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.useProgram(steel); gl.uniformMatrix4fv(us('uSee'), false, see); gl.uniform2f(us('uSpan'), Math.min(...lanes) - 0.56, Math.max(...lanes) + 0.7); gl.bindVertexArray(roll[0]);
@@ -156,7 +165,7 @@ function start() {
     lanes.forEach((x, i) => { gl.uniform1f(uw('uLane'), x - 0.5); gl.uniform1f(uw('uPhase'), [0, 2.42, 4.77, 1.2][i]); gl.drawElements(gl.TRIANGLES, paper[1], gl.UNSIGNED_SHORT, 0); });
   }
   const which = () => ((Math.round(at0) % 7) + 7) % 7;
-  function tell() { const i = which(); if (told === i) return; told = i; now.textContent = `Issue ${31 - i}: ${NEWS[i][0]}`; }
+  function tell() { const i = which(); if (told === i) return; told = i; now.textContent = `Issue ${issue - i}: ${NEWS[i][0]}`; }
   function frame(t) {
     raf = 0; const dt = Math.min(0.034, (t - last) / 1000); last = t;
     if (!drag) { const want = Math.max(-15, Math.min(15, (goal - off) * 3.4)), step = 26 * dt; v += Math.max(-step, Math.min(step, want - v)); if (Math.abs(goal - off) < 0.12) v = want; off += v * dt; if (Math.abs(goal - off) < 0.0008 && Math.abs(v) < 0.01) { off = goal; v = 0; } }
@@ -170,9 +179,9 @@ function start() {
   canvas.addEventListener('pointermove', (e) => { if (!drag) return; const t = performance.now(), d = (e.clientY - drag.y) * pull, dt = Math.max(6, t - drag.t) / 1000; off += d; v = v * 0.5 + (d / dt) * 0.5; drag = { y: e.clientY, t }; wake(); });
   for (const t of ['pointerup', 'pointercancel']) canvas.addEventListener(t, () => { if (!drag) return; drag = null; go(Math.round((FACE - P * 0.5 - (off + v * 0.32)) / P)); });
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) wake(); }).observe(canvas); canvas.addEventListener('webglcontextlost', () => { delete root.dataset.live; });
-  Promise.all(['800 100px "Grenze Gotisch"', '500 40px Gelasio', '700 40px Gelasio'].map((f) => document.fonts.load(f, 'The Kerb 31'))).catch(() => {}).then(() => document.fonts.ready).then(() => {
+  Promise.all(['800 100px "Grenze Gotisch"', '500 40px Gelasio', '700 40px Gelasio'].map((f) => document.fonts.load(f, NAME + strap + issue + NEWS.flat().join('')))).catch(() => {}).then(() => document.fonts.ready).then(() => {
     pics.forEach((_, i) => print(i)); gl.generateMipmap(gl.TEXTURE_2D_ARRAY); pics.forEach((img, i) => { if (!img.complete || !img.naturalWidth) img.addEventListener('load', () => { print(i); gl.generateMipmap(gl.TEXTURE_2D_ARRAY); draw(); }, { once: true }); });
-    root.dataset.live = ''; size(); new ResizeObserver(() => { if (canvas.clientWidth !== W || canvas.clientHeight !== H) size(); }).observe(canvas); off = still.matches ? home(0) : home(7); v = still.matches ? 0 : 9; go(0);
+    root.dataset.live = ''; size(); new ResizeObserver(() => { if (canvas.clientWidth !== W || canvas.clientHeight !== H) size(); }).observe(canvas); const calm = still.matches || slim(); off = home(calm ? 0 : 7); v = calm ? 0 : 9; go(0); // a phone opens on a page that can be read
   });
 }
 try { start(); } catch (e) { console.warn(e.message); }

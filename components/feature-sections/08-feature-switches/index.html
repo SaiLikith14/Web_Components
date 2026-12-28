@@ -3,21 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Feature Switches features for Sieve</title>
-<meta name="description" content="Four switches, one messy inbox. Turn each feature on and see how much mail is left.">
+<title>Feature Switches features for Handwork Hall</title>
+<meta name="description" content="Four switches beside twelve evening classes. Turn one on, the count drops and the photos that fit grow larger.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
 <link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&amp;display=swap" rel="stylesheet">
 <style>
-/* Hallmark · features · custom · component scope · signature: a headline number that falls from twelve as you turn features on */
-/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V4 · weakest: V, a list of mail is plain; the count is set at 200px and does the shouting */
+/* Hallmark · features · custom · component scope · signature: a giant number that falls from twelve while the photos that are left grow */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: E, filters are familiar; here fewer results means larger photos, so choosing feels like getting closer */
 :root {
   --fs-bg: oklch(80% 0.115 232);
   --fs-ink: oklch(21% 0.045 250);
   --fs-paper: oklch(99% 0.003 240);
-  --fs-line: oklch(87% 0.015 240);
   --fs-rule: oklch(63% 0.1 236);
   --fs-dim: oklch(44% 0.03 245);
+  --fs-over: oklch(33% 0.06 250);
   --fs-focus: var(--fs-ink);
   --fs-font: "Anek Latin", "Segoe UI", system-ui, sans-serif;
 }
@@ -36,40 +37,46 @@ body { background: var(--fs-bg); color: var(--fs-ink); font-family: var(--fs-fon
 .fs button:disabled { cursor: default; translate: none; }
 
 .fs { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); font-size: 1.125rem; }
-.fs-side { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; padding: 32px 48px 36px max(48px, calc((100vi - 1560px) / 2)); }
-.fs-title { font-size: clamp(2rem, 1rem + 2.2vw, 3.25rem); font-weight: 700; line-height: 1; letter-spacing: -0.03em; }
-.fs-count { display: block; margin-left: -0.04em; font-size: clamp(9rem, 1rem + 17vw, 18rem); font-weight: 800; font-stretch: 112%; line-height: 0.82; letter-spacing: -0.07em; font-variant-numeric: tabular-nums; }
-.fs-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 24px; min-height: 80px; padding: 8px 0; border-top: 2px solid var(--fs-rule); cursor: pointer; }
-.fs-row b { display: block; font-size: 1.375rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
-.fs-row span { line-height: 1.3; }
+.fs-side { display: flex; flex-direction: column; gap: 20px; padding: 36px 48px 36px max(48px, calc((100vi - 1560px) / 2)); }
+.fs-title { font-size: clamp(2.25rem, 1rem + 2.7vw, 3.75rem); font-weight: 700; line-height: 0.98; letter-spacing: -0.035em; overflow-wrap: break-word; }
+.fs-fit { display: flex; align-items: baseline; gap: 16px; margin-block: auto; font-size: clamp(1.5rem, 1rem + 1.2vw, 2.125rem); font-weight: 700; line-height: 1; letter-spacing: -0.03em; }
+.fs-fit b { margin-left: -0.04em; font-size: clamp(8rem, 0.5rem + 13.5vw, 15rem); font-weight: 800; font-stretch: 112%; line-height: 0.74; letter-spacing: -0.07em; font-variant-numeric: tabular-nums; }
+.fs-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 24px; min-height: 68px; padding: 8px 0; border-top: 2px solid var(--fs-rule); line-height: 1.25; cursor: pointer; }
+.fs-row b { display: block; font-size: 1.375rem; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; }
 .fs-row input { position: relative; width: 76px; height: 44px; margin: 0; border: 3px solid var(--fs-ink); border-radius: 22px; appearance: none; cursor: pointer; }
 .fs-row input::after { content: ""; position: absolute; left: 4px; top: 4px; width: 30px; height: 30px; border-radius: 50%; background: var(--fs-ink); transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
 .fs-row input:checked { background: var(--fs-ink); }
 .fs-row input:checked::after { background: var(--fs-bg); transform: translateX(32px); }
 .fs-row:hover b { text-decoration: underline; text-underline-offset: 4px; }
+.fs-go { display: flex; align-items: center; justify-content: center; min-height: 60px; padding: 0 32px; background: var(--fs-ink); color: var(--fs-paper); font-size: 1.25rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.fs-go:hover { background: var(--fs-over); }
+.fs-go:active { translate: 0 1px; }
 
-.fs-box { padding: 32px max(48px, calc((100vi - 1560px) / 2)) 24px 48px; background: var(--fs-paper); }
-.fs-box h3 { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-bottom: 12px; font-size: 1.375rem; font-weight: 700; letter-spacing: -0.02em; }
-.fs-box h3 small { color: var(--fs-dim); font-size: 1rem; font-weight: 400; letter-spacing: 0; }
-.fs-mail { position: relative; min-height: calc(12 * 56px); list-style: none; }
-.fs-mail li { display: grid; grid-template-columns: minmax(0, 11em) minmax(0, 1fr); align-items: center; gap: 16px; height: 56px; border-top: 1px solid var(--fs-line); }
-.fs-mail li > * { overflow: hidden; line-height: 1.5; text-overflow: ellipsis; white-space: nowrap; }
-.fs-mail b { font-weight: 700; }
-.fs-mail span { color: var(--fs-dim); }
-.fs-mail li[hidden] { display: none; }
-.fs:not([data-js]) .fs-row input { display: none; }
+.fs-wall { display: flex; flex-direction: column; min-width: 0; padding: 8px 8px 12px; background: var(--fs-paper); }
+.fs-list { display: grid; flex: 1; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); grid-auto-rows: minmax(210px, 1fr); gap: 8px; list-style: none; }
+.fs-list li[hidden] { display: none; }
+.fs-list a { display: flex; flex-direction: column; height: 100%; color: inherit; line-height: 1.25; text-decoration: none; }
+.fs-list img { flex: 1 1 0px; width: 100%; height: 0; min-height: 0; margin-bottom: 8px; object-fit: cover; }
+.fs-list b { font-size: 1.1875rem; font-weight: 700; letter-spacing: -0.02em; }
+.fs-list span { padding-bottom: 8px; color: var(--fs-dim); font-size: 1rem; }
+.fs-list a:hover b { text-decoration: underline; text-underline-offset: 4px; }
+.fs-none { margin: auto; padding: 48px 24px; font-size: 1.75rem; font-weight: 700; line-height: 1.15; text-align: center; }
+.fs-by { font-size: 0.8125rem; color: var(--fs-dim); }
+.fs-by a { color: inherit; }
+.fs:not([data-js]) :is(.fs-rows, .fs-fit) { display: none; }
 
 @media (max-width: 899px) {
   .fs { grid-template-columns: minmax(0, 1fr); }
   .fs-side { display: contents; }
-  .fs-title { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 12px; padding: 12px 20px 8px; background: var(--fs-bg); font-size: 1.75rem; }
-  .fs-count { display: inline; min-width: 1.1em; font-size: 5rem; line-height: 0.95; }
-  .fs-rows { padding: 0 20px 20px; }
+  .fs-title { padding: 32px 20px 16px; font-size: clamp(2.75rem, 12vw, 5rem); }
+  .fs-fit { position: sticky; top: 0; z-index: 1; order: 2; align-items: center; gap: 12px; margin: 0; padding: 12px 20px 8px; background: var(--fs-bg); font-size: 1.5rem; }
+  .fs-fit b { font-size: 4rem; line-height: 0.95; }
+  .fs-rows { order: 1; padding: 0 20px; }
   .fs-row { min-height: 72px; }
-  .fs-box { padding: 24px 20px 16px; }
-  .fs-mail { min-height: 0; }
-  .fs-mail li { grid-template-columns: minmax(0, 1fr); align-content: center; gap: 0; height: 64px; }
-  .fs-mail li > * { line-height: 1.35; }
+  .fs-wall { order: 3; }
+  .fs-go { position: sticky; bottom: 0; z-index: 1; order: 4; }
+  .fs-list { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto; gap: 12px 8px; }
+  .fs-list img { flex: none; height: auto; aspect-ratio: 1; }
 }
 @media (prefers-reduced-motion: reduce) { .fs-row input::after { transition: none; } }
 </style>
@@ -78,30 +85,34 @@ body { background: var(--fs-bg); color: var(--fs-ink); font-family: var(--fs-fon
 <main>
   <section class="fs" aria-labelledby="fs-title">
     <div class="fs-side">
-      <h2 class="fs-title" id="fs-title" role="status" aria-atomic="true"><span class="fs-count" data-count>12</span> left to read</h2>
+      <h2 class="fs-title" id="fs-title">Find the class that fits.</h2>
+      <p class="fs-fit" role="status" aria-atomic="true"><b data-count></b> <span data-one="class fits" data-many="classes fit"></span></p>
+      <!-- A switch keeps the items whose data-tags hold its data-keep. -->
       <div class="fs-rows">
-        <label class="fs-row"><span><b>Fold newsletters</b>One line instead of four.</span><input type="checkbox" role="switch" data-do="news"></label>
-        <label class="fs-row"><span><b>File receipts</b>Kept for tax, out of your way.</span><input type="checkbox" role="switch" data-do="receipt"></label>
-        <label class="fs-row"><span><b>Quiet robots</b>No more “someone viewed your page”.</span><input type="checkbox" role="switch" data-do="robot"></label>
-        <label class="fs-row"><span><b>People first</b>Mail written by a human goes on top.</span><input type="checkbox" role="switch" data-do="people"></label>
+        <label class="fs-row"><span><b>For beginners</b>No tools, no practice needed.</span><input type="checkbox" role="switch" data-keep="new"></label>
+        <label class="fs-row"><span><b>After work</b>Starts at 17:30 or later.</span><input type="checkbox" role="switch" data-keep="evening"></label>
+        <label class="fs-row"><span><b>Under $40</b>Materials are in the price.</span><input type="checkbox" role="switch" data-keep="low"></label>
+        <label class="fs-row"><span><b>Bring a child</b>From eight years old.</span><input type="checkbox" role="switch" data-keep="child"></label>
       </div>
+      <a class="fs-go" href="#" data-primary>Book a class</a>
     </div>
-    <div class="fs-box">
-      <h3>Monday, 8:40 <small>Sample inbox</small></h3>
-      <ul class="fs-mail" data-mail>
-        <li data-kind="news"><b>The Daily Loaf</b><span>Nine breads you can bake tonight</span></li>
-        <li data-kind="robot"><b>Teamboard</b><span>Someone viewed your page</span></li>
-        <li data-kind="person"><b>Hana Weiss</b><span>Can we move Thursday to the morning?</span></li>
-        <li data-kind="receipt"><b>Northline Rail</b><span>Your receipt for two tickets</span></li>
-        <li data-kind="news"><b>Garden Post</b><span>What to plant before the frost</span></li>
-        <li data-kind="news"><b>Chair Weekly</b><span>The return of the stool</span></li>
-        <li data-kind="receipt"><b>Corner Books</b><span>Receipt for your order</span></li>
-        <li data-kind="person"><b>Dad</b><span>Found your old skates in the loft</span></li>
-        <li data-kind="robot"><b>Teamboard</b><span>You have three new badges</span></li>
-        <li data-kind="receipt"><b>Phone bill</b><span>This month’s receipt is ready</span></li>
-        <li data-kind="news"><b>Long Reads</b><span>One story, forty minutes</span></li>
-        <li data-kind="person"><b>Milo Grant</b><span>The contract, with my two changes</span></li>
+    <div class="fs-wall">
+      <ul class="fs-list" data-list>
+        <li data-tags="new evening"><a href="#"><img src="https://images.unsplash.com/photo-1771523350533-a831d1f703a7?w=700&amp;q=80&amp;auto=format&amp;fit=crop" alt="A hand shaping a wide clay bowl on a pottery wheel" style="object-position:50% 30%"><b>Pottery wheel</b><span>Tuesday 18:30, $45</span></a></li>
+        <li data-tags="new low"><a href="#"><img src="https://images.unsplash.com/photo-1779031242480-b3ee36ff9d02?w=700&amp;q=80&amp;auto=format&amp;fit=crop" alt="Hands working a curved piece of wood with a small hand plane on a workbench" style="object-position:50% 48%"><b>Carve a spoon</b><span>Saturday 10:00, $38</span></a></li>
+        <li data-tags="new evening low"><a href="#"><img src="https://images.unsplash.com/photo-1599303000936-1cf21eac4456?w=700&amp;q=80&amp;auto=format&amp;fit=crop" alt="Hands weaving red thread on a wooden loom" style="object-position:60% 35%"><b>Weaving</b><span>Wednesday 18:00, $35</span></a></li>
+        <li data-tags="evening"><a href="#"><img src="https://images.unsplash.com/photo-1531188929123-0cfa61e6c770?w=700&amp;q=80&amp;auto=format&amp;fit=crop" alt="A hand holding a stitching punch over a piece of tan leather" style="object-position:45% 45%"><b>Leather purse</b><span>Thursday 19:00, $55</span></a></li>
+        <li data-tags=""><a href="#"><img src="https://images.unsplash.com/photo-1626252685643-8a305c55e98d?w=700&amp;q=80&amp;auto=format&amp;fit=crop" alt="Tattooed hands soldering a small piece at a jeweller's bench" style="object-position:40% 50%"><b>Make a ring</b><span>Sunday 11:00, $60</span></a></li>
+        <li data-tags="evening low child"><a href="#"><img src="https://images.unsplash.com/photo-1456456496250-d5e7c0a9b44d?w=700&amp;q=80&amp;auto=format&amp;fit=crop" alt="Hands pulling a squeegee across a wooden screen printing frame by a window" style="object-position:50% 55%"><b>Screen printing</b><span>Friday 18:30, $32</span></a></li>
+        <li data-tags="new low child"><a href="#"><img src="https://images.unsplash.com/photo-1712637002637-ea0f3955c379?w=700&amp;q=80&amp;auto=format&amp;fit=crop" alt="Spiral sketchbook page painted with loose pink, blue and yellow watercolour flowers" style="object-position:55% 50%"><b>Watercolour</b><span>Saturday 14:00, $25</span></a></li>
+        <li data-tags="new evening low child"><a href="#"><img src="https://images.unsplash.com/photo-1642354571956-d77dfd9596bb?w=700&amp;q=80&amp;auto=format&amp;fit=crop" alt="Hands gathering fresh tagliatelle beside a pasta machine on a floury table" style="object-position:50% 45%"><b>Fresh pasta</b><span>Monday 18:00, $38</span></a></li>
+        <li data-tags="new low child"><a href="#"><img src="https://images.unsplash.com/photo-1652283321082-72bb2b601abd?w=700&amp;q=80&amp;auto=format&amp;fit=crop" alt="Two hands shaping a ball of dough on a floured surface" style="object-position:45% 45%"><b>First loaf</b><span>Saturday 9:00, $30</span></a></li>
+        <li data-tags="new evening low child"><a href="#"><img src="https://images.unsplash.com/photo-1740506871748-e8dddf59524b?w=700&amp;q=80&amp;auto=format&amp;fit=crop" alt="Crimped dumplings on a wooden board while hands fold more behind" style="object-position:50% 60%"><b>Dumplings</b><span>Thursday 18:30, $36</span></a></li>
+        <li data-tags="new evening"><a href="#"><img src="https://images.unsplash.com/photo-1642751652611-bb9a7cad58a3?w=700&amp;q=80&amp;auto=format&amp;fit=crop" alt="Florist in black arranging roses and hydrangeas against a dark background" style="object-position:55% 50%"><b>Flowers</b><span>Friday 17:30, $48</span></a></li>
+        <li data-tags="new evening low"><a href="#"><img src="https://images.unsplash.com/photo-1552422535-c45813c61732?w=700&amp;q=80&amp;auto=format&amp;fit=crop" alt="Hands playing an old wooden piano, seen over the shoulder" style="object-position:60% 50%"><b>Old piano songs</b><span>Wednesday 17:30, $39</span></a></li>
       </ul>
+      <p class="fs-none" data-none hidden>Nothing fits all of that. Turn one switch off.</p>
+      <p class="fs-by">Sample classes and prices. Photos on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a> by <a href="https://unsplash.com/@tuan0_12?utm_source=component_library&amp;utm_medium=referral">Tuan Nguyen</a>, <a href="https://unsplash.com/@meanduck?utm_source=component_library&amp;utm_medium=referral">Minh Đức</a>, <a href="https://unsplash.com/@ralphlby?utm_source=component_library&amp;utm_medium=referral">Ralph Labay</a>, <a href="https://unsplash.com/@lacompagnierobinson?utm_source=component_library&amp;utm_medium=referral">La Compagnie Robinson</a>, <a href="https://unsplash.com/@somamaks?utm_source=component_library&amp;utm_medium=referral">Sofia Maksymovych</a>, <a href="https://unsplash.com/@emarts?utm_source=component_library&amp;utm_medium=referral">emarts emarts</a>, <a href="https://unsplash.com/@alexgallegos?utm_source=component_library&amp;utm_medium=referral">Alex Gallegos</a>, <a href="https://unsplash.com/@vincentdoerig?utm_source=component_library&amp;utm_medium=referral">Vincent Dörig</a>, <a href="https://unsplash.com/@skylerewing?utm_source=component_library&amp;utm_medium=referral">Skyler Ewing</a>, <a href="https://unsplash.com/@jakubzerdzicki?utm_source=component_library&amp;utm_medium=referral">Jakub Żerdzicki</a>, <a href="https://unsplash.com/@oksdesign?utm_source=component_library&amp;utm_medium=referral">Oxana Melis</a> and <a href="https://unsplash.com/@whitfieldjordan?utm_source=component_library&amp;utm_medium=referral">Jordan Whitfield</a>.</p>
     </div>
   </section>
 </main>
@@ -111,38 +122,37 @@ body { background: var(--fs-bg); color: var(--fs-ink); font-family: var(--fs-fon
   const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
   root.dataset.js = '';
 
-  const mail = $('[data-mail]'), all = [...mail.children], calm = matchMedia('(prefers-reduced-motion: reduce)');
-  const line = (who, what) => {
-    const li = document.createElement('li'), b = document.createElement('b'), s = document.createElement('span');
-    b.textContent = who;
-    s.textContent = what;
-    li.append(b, s);
-    return li;
-  };
-  const folded = line('4 newsletters', all.filter((x) => x.dataset.kind === 'news').map((x) => x.firstChild.textContent).join(', '));
-  const filed = line('3 receipts filed', 'In your receipts folder, not counted');
+  const list = $('[data-list]'), items = [...list.children], count = $('[data-count]'), calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const EASE = 'cubic-bezier(0.16, 1, 0.3, 1)';
 
-  function sort() {
-    const on = Object.fromEntries($$('[data-do]').map((i) => [i.dataset.do, i.checked]));
-    const was = new Map([...mail.children].map((x) => [x, x.offsetTop]));
-    const first = all.findIndex((x) => x.dataset.kind === 'news');
-    let rows = all.flatMap((x, i) => {
-      const k = x.dataset.kind;
-      if (k === 'news' && on.news) return i === first ? [folded] : [];
-      return (k === 'receipt' && on.receipt) || (k === 'robot' && on.robot) ? [] : [x];
-    });
-    if (on.people) rows = [...rows.filter((x) => x.dataset.kind === 'person'), ...rows.filter((x) => x.dataset.kind !== 'person')];
-    const left = rows.length;
-    mail.replaceChildren(...rows, ...(on.receipt ? [filed] : []));
-    $('[data-count]').textContent = left;
-    if (calm.matches) return;
-    for (const x of mail.children) {
-      const move = was.has(x) ? was.get(x) - x.offsetTop : null;
-      if (move === null) x.animate({ opacity: [0, 1] }, { duration: 300, easing: 'ease-out' });
-      else if (move) x.animate({ transform: [`translateY(${move}px)`, 'none'] }, { duration: 400, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
+  function sort(move) {
+    const keep = $$('[data-keep]:checked').map((i) => i.dataset.keep), was = new Map(items.map((x) => [x, x.getBoundingClientRect()]));
+    const fits = items.filter((x) => { const tags = x.dataset.tags.split(' '), ok = keep.every((k) => tags.includes(k)); x.hidden = !ok; return ok; });
+    const n = fits.length, words = count.parentElement.lastElementChild;
+    list.style.setProperty('--cols', n > 9 ? 4 : n > 4 ? 3 : n > 1 ? 2 : 1); // fewer items, larger photos
+    count.textContent = n;
+    words.textContent = n === 1 ? words.dataset.one : words.dataset.many;
+    $('[data-none]').hidden = n > 0;
+    list.hidden = !n;
+    if (!move || calm.matches) return;
+    for (const x of fits) {
+      const a = was.get(x), b = x.getBoundingClientRect();
+      if (!a.width) x.animate({ opacity: [0, 1] }, { duration: 300, easing: 'ease-out' });
+      else x.animate({ transformOrigin: ['0 0', '0 0'], transform: [`translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${a.width / b.width}, ${a.height / b.height})`, 'none'] }, { duration: 450, easing: EASE });
     }
   }
-  $('.fs-rows').addEventListener('change', sort);
+  $('.fs-rows').addEventListener('change', () => sort(true));
+  sort(false);
+
+  // Photos that drop on a shaky connection get two more tries.
+  const again = (img) => {
+    const n = Number(img.dataset.tries || 0);
+    if (n > 1) return;
+    img.dataset.tries = n + 1;
+    setTimeout(() => { img.src = img.src; }, 600 * (n + 1));
+  };
+  root.addEventListener('error', (e) => { if (e.target.tagName === 'IMG') again(e.target); }, true);
+  root.querySelectorAll('img').forEach((img) => { if (img.complete && !img.naturalWidth && img.src) again(img); });
 })();
 </script>
 </body>

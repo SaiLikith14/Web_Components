@@ -4,28 +4,11 @@ Build a cocktail menu as a carousel for The Long Pour, a fictional bar. Ten phot
 
 ## Composition
 
-The headline stands in the middle at the top. The wheel is much wider than the screen, so that five pieces are visible, the middle one upright. Its hub is a pale disc at the bottom with the name of the drink, what is in it, the price and two arrows. On phones one piece fills the width.
+The headline stands in the middle at the top. The wheel is much wider than the screen, so that five pieces are visible, the middle one upright. Its hub is a pale disc at the bottom with the name of the drink, what is in it, the price, and one solid booking link between two outlined arrows. On phones one piece fills the width.
 
 ## Art direction
 
 Dark petrol blue, so that orange, green and pink drinks glow. The hub is the colour of lemon peel. Limelight, a face from old bar signs, for the headline and the names, Heebo for the rest.
-
-## Exact values
-
-Match these values. They were measured from the finished component.
-
-**Colours**
-
-- `#003845` bg (page background, fills)
-- `#f6edb7` ink (text)
-- `#f5df74` hub (fills, text)
-- `#00252f` dark (text, fills, hover)
-- `#f6edb7` focus (focus ring)
-
-**Type and sizes**
-
-- Largest words ("Spin it. We never spill.") at 1440px wide: Limelight, 77.8px, weight 400, line height 1, letter spacing -0.02em. At 390px wide: 46.8px.
-- Body text: Heebo, 14px, weight 500, line height 1.4, letter spacing 0, in `#00252f`.
 
 ## Interaction
 
@@ -33,11 +16,11 @@ Dragging turns the wheel with weight and it always stops at a drink. Inside each
 
 ## Accessibility and fallbacks
 
-The arrows are buttons and the name of the drink is announced. Only the drink at the top is read out. Reduced motion turns at once and without swinging. Without scripting the drinks are a row that scrolls.
+The arrows are buttons and the name of the drink is announced. Only the drink at the top is read out. Reduced motion turns at once and without swinging. Without scripting the drinks are a row that scrolls, with the names and prices under the photos.
 
 ## Content
 
-Headline: "Spin it. We never spill." Ten drinks, each with what is in it and a price. Say that the bar and the prices are samples and credit every photographer.
+Headline: "Spin it. We never spill." It is plain text: type your own, and it shrinks a little or takes a second line when it is longer. Ten drinks, each one a list item with a photo, a name and one line with what is in it and the price; change those and the script reads the rest from there. One booking link serves them all. Dishes, cakes or bottles work as well, as long as they stand in the middle of the photo. Say that the bar and the prices are samples and credit every photographer.
 
 ## Dependencies
 
@@ -53,4 +36,5 @@ Use the project's own component structure, fonts, spacing and colour tokens wher
 - A glass is level when the wheel stands still.
 - The photo always fills its piece, at any angle.
 - The wheel has no first and no last drink.
+- Name, price and booking link are all visible before anything is spun.
 - Nothing moves when nobody touches it.

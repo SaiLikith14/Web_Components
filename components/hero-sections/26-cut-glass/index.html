@@ -37,7 +37,6 @@ body { background: var(--cg-bg); color: var(--cg-ink); font-family: var(--cg-fon
 .cg-side { container-type: inline-size; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; min-width: 0; padding: 20px 40px 28px max(32px, calc((100vi - 1760px) / 2)); }
 .cg-brand { padding-block: 8px; font: 700 1.625rem/1.2 var(--cg-serif); }
 .cg-word { margin-bottom: 24px; font: 500 min(29cqi, 23svh)/0.84 var(--cg-serif); letter-spacing: -0.045em; }
-.cg-word span { display: block; white-space: nowrap; }
 .cg-say { max-width: 22em; margin-bottom: 24px; font-size: 1.375rem; font-weight: 500; line-height: 1.25; }
 .cg button { min-height: 56px; padding: 0 28px; border: 2px solid var(--cg-white); background: var(--cg-white); color: var(--cg-panel); font: 700 1.1875rem/1 var(--cg-font); cursor: pointer; }
 .cg button:hover { background: transparent; color: var(--cg-white); }
@@ -66,7 +65,6 @@ body { background: var(--cg-bg); color: var(--cg-ink); font-family: var(--cg-fon
   .cg-view { grid-row: 1; }
   .cg-side { padding: 12px 20px 20px; gap: 16px; }
   .cg-word { font-size: min(21cqi, 13svh); margin-block: 0 12px; }
-  .cg-word br { display: none; }
   .cg-say { margin-bottom: 16px; font-size: 1.25rem; }
   .cg button { width: 100%; }
   .cg-kinds { gap: 0 16px; }
@@ -79,7 +77,7 @@ body { background: var(--cg-bg); color: var(--cg-ink); font-family: var(--cg-fon
     <div class="cg-side">
       <p class="cg-brand">Half Light</p>
       <div>
-        <h1 class="cg-word" id="cg-word"><span>See a</span><span>little less.</span></h1>
+        <h1 class="cg-word" id="cg-word"><span>See a</span> <span>little less.</span></h1>
         <p class="cg-say">Patterned glass for doors and windows that lets in light and keeps out looks.</p>
         <button type="button" data-primary>Order a sample</button>
       </div>
@@ -113,6 +111,39 @@ body { background: var(--cg-bg); color: var(--cg-ink); font-family: var(--cg-fon
   const view = $('.cg-view'), canvas = $('canvas'), img = $('.cg-view img'), note = $('.cg-note');
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   $('[data-primary]').addEventListener('click', () => { note.textContent = 'This is a demo, so no glass is on its way.'; });
+
+  // Any headline works. Type plain text in the heading: it is split into even lines and only shrinks when it has to.
+  // To choose the lines yourself, wrap each one in a <span>. room() returns the space the words may use, in pixels.
+  const typed = new WeakMap();
+  function fitHeadline(h, { lines = 3, room }) {
+    if (!typed.has(h)) typed.set(h, { words: h.textContent.trim().split(/\s+/), own: [...h.querySelectorAll(':scope > span')].map((s) => s.textContent.trim().replace(/\s+/g, ' ')).filter(Boolean) });
+    h.style.fontSize = '';
+    const { words, own } = typed.get(h), css = getComputedStyle(h), cap = parseFloat(css.fontSize), high = (parseFloat(css.lineHeight) || cap * 1.1) / cap, { width, height } = room();
+    const pen = fitHeadline.pen ??= document.createElement('canvas').getContext('2d');
+    pen.font = `${css.fontStyle} ${css.fontWeight} ${cap}px ${css.fontFamily}`; pen.letterSpacing = css.letterSpacing === 'normal' ? '0px' : css.letterSpacing;
+    const long = (t) => pen.measureText(css.textTransform === 'uppercase' ? t.toUpperCase() : t).width, size = (set) => Math.min(cap, (cap * width) / Math.max(...set.map(long)), height / (set.length * high));
+    // The most even way to break the words into n lines
+    const split = (from, n) => {
+      if (n === 1) return [words.slice(from).join(' ')];
+      let best = null, least = Infinity;
+      for (let i = from + 1; i <= words.length - n + 1; i++) { const set = [words.slice(from, i).join(' '), ...split(i, n - 1)], w = Math.max(...set.map(long)); if (w < least) { least = w; best = set; } }
+      return best;
+    };
+    const ways = Array.from({ length: Math.min(lines, words.length) }, (_, i) => split(0, i + 1)), top = Math.max(...ways.map(size));
+    const set = own.length > 1 && size(own) >= top * 0.8 ? own : ways.find((w) => size(w) >= top * 0.94), px = Math.floor(size(set) * 10) / 10;
+    h.removeAttribute('aria-label');
+    h.replaceChildren(...set.flatMap((t, i) => { const s = document.createElement('span'); s.style.display = 'block'; s.style.whiteSpace = 'nowrap'; s.textContent = t; return i ? [' ', s] : [s]; }));
+    h.style.fontSize = `${px}px`;
+    return { lines: set, px };
+  }
+
+  // The headline may only use the height that the button and the glass choices leave free
+  const side = $('.cg-side'), word = $('.cg-word'), narrow = matchMedia('(max-width: 767px), (max-width: 1023px) and (orientation: portrait)');
+  const fit = () => fitHeadline(word, { lines: narrow.matches ? 5 : 4, room: () => {
+    const mid = word.parentElement, css = getComputedStyle(side), rest = side.firstElementChild.offsetHeight + side.lastElementChild.offsetHeight + mid.offsetHeight - word.offsetHeight;
+    return { width: mid.clientWidth, height: narrow.matches ? innerHeight * 0.34 : root.clientHeight - parseFloat(css.paddingTop) - parseFloat(css.paddingBottom) - parseFloat(css.rowGap) * 2 - rest - 8 };
+  } });
+  document.fonts.load('500 100px Gupter', word.textContent).catch(() => {}).then(() => document.fonts.ready).then(() => { fit(); let wide = 0, high = 0; new ResizeObserver(() => { if (innerWidth === wide && innerHeight === high) return; wide = innerWidth; high = innerHeight; fit(); }).observe(root); });
 
   const GLASS = `#version 300 es
   precision highp float;

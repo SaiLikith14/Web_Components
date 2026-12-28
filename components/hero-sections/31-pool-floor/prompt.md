@@ -1,36 +1,14 @@
 # Pool Floor
 
-Build a hero for Lido Forty, a fictional outdoor swimming pool. The visitor looks straight down into sunny water, and the headline is laid in mosaic tiles on the pool floor. The water is a real ripple simulation that bends everything beneath it.
+Build a hero for Lido Forty, a fictional outdoor swimming pool. The visitor looks straight down into sunny water, and the headline is laid in mosaic tiles on the pool floor. The water is a real ripple simulation that bends everything beneath it. Another business can lay its own picture on the floor in place of the tiles.
 
 ## Composition
 
-The pool fills the upper three quarters from edge to edge, and the headline fills the pool in two lines. Below it runs the flat pool deck, which carries the sentence, the controls and the button in one row. On phones the headline has three lines.
+The pool fills the upper three quarters from edge to edge, and the headline fills the pool in two or three lines. Below it runs the flat pool deck, which carries the sentence, the controls and the button in one row. On phones the headline has two to five lines.
 
 ## Art direction
 
 Bright turquoise water, deep navy letters, a pale stone deck, and one coral button like a swim cap. Small square tiles with light grout, each a slightly different shade. Moving nets of sunlight lie over the floor. Alfa Slab One for the letters, Mukta for the rest.
-
-## Exact values
-
-Match these values. They were measured from the finished component.
-
-**Colours**
-
-- `#4ed3e1` water (fills)
-- `#abecef` tile
-- `#003174` letter (text)
-- `#f9fbe0` sun
-- `#efebe1` deck (fills)
-- `#08264a` ink (text)
-- `#f05940` cap (lines, fills)
-- `#cec7b8` edge (lines)
-- `#08264a` focus (focus ring)
-
-**Type and sizes**
-
-- Largest words ("Forty metres of outdoor pool, heated all winter ") at 1440px wide: Mukta, 22px, weight 500, line height 1.25, letter spacing 0. At 390px wide: 20px.
-- Body text: Mukta, 22px, weight 500, line height 1.25, letter spacing 0, in `#08264a`.
-- Main button "Book a swim, $8": 60px tall, corners 30px, side padding 32px, 19px at weight 700, `#08264a` on `#f05940`. Full width on phones.
 
 ## Interaction
 
@@ -42,7 +20,7 @@ The headline is a real h1 and the canvas is hidden from screen readers. Nothing 
 
 ## Content
 
-Headline: "Come on in." Sentence: "Forty metres of outdoor pool, heated all winter and open from six." Button: "Book a swim, $8". Say that times and price are samples.
+To use your own words, type plain text over the heading in the HTML: the script splits it into even lines and shrinks it only when it has to, and hand-made lines can be kept by wrapping each one in a span. For another floor, take the <img class="pf-floor"> line out of its comment and put in your picture: pebbles, fabric, food, a garden. The tiles disappear, the picture is made a little paler so the dark letters stay readable, and the water moves over it. Sample headline: "Come on in." Sentence: "Forty metres of outdoor pool, heated all winter and open from six." Button: "Book a swim, $8". Say that times and price are samples.
 
 ## Dependencies
 
@@ -54,6 +32,7 @@ Use the project's own component structure, fonts, spacing and colour tokens wher
 
 ## Acceptance checks
 
+- A headline of seven words lies whole inside the pool.
 - Ripples bend the letters and the tiles together.
 - Rings reflect from the edges of the pool.
 - The letters are easy to read again within three seconds.

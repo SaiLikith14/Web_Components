@@ -1,34 +1,14 @@
 # Window Seat
 
-Build a carousel for Coastline Air, a fictional airline that only flies along coasts. Eight photos taken from the air are seen through the windows of a cabin wall.
+Build a carousel for Coastline Air, a fictional airline that only flies along coasts. Eight photos taken from the air are seen through the windows of a cabin wall, and under each window is a flight to look at.
 
 ## Composition
 
-One long wall with a row of tall rounded windows, cut off at the right edge so that it clearly goes on. The headline runs along the wall above them in one wide line. Under each window stand the place and its row number like on a seat plan. Two buttons are at the lower right. On phones one window and part of the next are visible.
+One long wall with a row of tall rounded windows, cut off at the right edge so that it clearly goes on. The headline runs along the wall above them in one wide line, with one plain sentence under it. Under each window stand the name and the price in one line, then the flight time and a link to the flights. Two buttons are at the lower right. On phones one window and part of the next are visible.
 
 ## Art direction
 
 The pale green plastic of old cabins, with dark green type. The windows have a thick soft rim with real depth, and the photos behind them are deep turquoise and sand. Michroma, a wide face from the jet age, for the headline, Hind for the rest.
-
-## Exact values
-
-Match these values. They were measured from the finished component.
-
-**Colours**
-
-- `#b2d5b8` bg (page background, fills)
-- `#062e1d` ink (text, fills, hover)
-- `#d2e8d5` rim (fills)
-- `#83aa8c` deep (shadow, lines, hover)
-- `#e1f0e1` shade (shadow, fills, text)
-- `#c2d8c4` fold (fills)
-- `#001d0f at 55%` dark (shadow)
-- `#062e1d` focus (focus ring)
-
-**Type and sizes**
-
-- Largest words ("Always ask for the window.") at 1440px wide: Michroma, 86.4px, weight 400, line height 1.1, letter spacing -0.06em. At 390px wide: 32.8px.
-- Body text: Hind, 18px, weight 500, line height 1.25, letter spacing 0, in `#062e1d`.
 
 ## Interaction
 
@@ -36,11 +16,11 @@ The photo is larger than its window. It moves against the scroll and against the
 
 ## Accessibility and fallbacks
 
-The row is a normal scrolling list with snap points and works with keyboard, touch and wheel. Handles are buttons that say if the shade is down. Reduced motion removes the shift and the bounce. Without scripting the row still scrolls and the shades are open.
+The row is a normal scrolling list with snap points and works with keyboard, touch and wheel. Handles are buttons that say if the shade is down. Reduced motion removes the shift and the bounce. Without scripting the row still scrolls, the shades are open and all the links work.
 
 ## Content
 
-Headline: "Always ask for the window." Eight views with short names. Credit every photographer. Say that it is a sample airline.
+Headline: "Always ask for the window." It is plain text and wraps by itself when it is longer. Every window is one list item with a photo, a name, a price, a time and a link. Any upright photo works, because the frame is drawn around it: coasts for an airline, rooms with a view for a hotel. Credit every photographer. Say that flights and prices are samples.
 
 ## Dependencies
 
@@ -57,3 +37,4 @@ Use the project's own component structure, fonts, spacing and colour tokens wher
 - A shade can be left half way down.
 - The next window is always partly visible.
 - Buttons switch off at both ends.
+- Every window has its own link.

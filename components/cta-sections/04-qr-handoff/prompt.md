@@ -4,29 +4,11 @@ Build a call to action for Pocket Choir, a fictional app that teaches people to 
 
 ## Composition
 
-Two halves on desktop. On the left are the headline, one sentence, four voices to choose from and the copy button. On the right, a square code fills the height of the section with a clear border around it, and the link it holds is written underneath. On touch screens the code moves to the end and a direct button to the app comes first.
+Two halves on desktop. On the left are the headline, one sentence, four voices to choose from and the copy button. On the right, a square code fills the height of the section with a clear border around it. Under it stand one line that says to point a phone at it, and the link it holds. On phones there is no code, because nobody can scan their own screen: the section is the headline, the voices and a direct button to the app.
 
 ## Art direction
 
 Light periwinkle field, deep ink, and a pale square behind the code. The chosen voice is filled with ink. Parkinsans at 700 for the headline and 500 for the controls. The modules of the code are plain squares in one path; never round them, tint them or put a logo in the middle, because it has to scan.
-
-## Exact values
-
-Match these values. They were measured from the finished component.
-
-**Colours**
-
-- `#bbc3f8` bg (page background, fills)
-- `#15153a` ink (text, lines, fills)
-- `#2f2f6a` lift (hover)
-- `#f9faff` paper (hover, text, fills)
-- `#15153a` focus (focus ring)
-
-**Type and sizes**
-
-- Largest words ("Point your phone here. Then sing.") at 1440px wide: Parkinsans, 93.8px, weight 700, line height 0.96, letter spacing -0.055em. At 390px wide: 50.7px.
-- Body text: Parkinsans, 22px, weight 400, line height 1.35, letter spacing 0, in `#15153a`.
-- Main button "Copy the link instead": 60px tall, corners 8px, side padding 28px, 18px at weight 700, `#f9faff` on `#15153a`. Full width on phones.
 
 ## Interaction
 
@@ -38,7 +20,7 @@ The voices are radio buttons. The code is an image with a label that says where 
 
 ## Content
 
-Headline: "Point your phone here. Then sing." Line: "Pocket Choir listens and tells you when you drift." Link: `https://pocketchoir.example/alto`. Phone button: "Open the app". The app is invented, so the link leads nowhere real.
+Headline: "Learn your part by ear." Line: "Pocket Choir plays the other three parts. It listens and tells you when you drift." Under the code: "Point your phone at the code." Link: `https://pocketchoir.example/alto`. Phone button: "Open the app". The app is invented, so the link leads nowhere real. To use your own, type over the words and put a full link in the `value` of each choice, up to 106 characters; the code, the button and the text under it all follow. With one link only, delete the choices and write the link in `data-link`. It fits a menu, a ticket, a museum guide or a loyalty card.
 
 ## Dependencies
 
@@ -52,6 +34,7 @@ Use the project's own component structure, fonts, spacing and colour tokens wher
 
 - The code decodes to exactly the link written under it, for all four voices.
 - There are at least four modules of clear space around the code.
-- Touch screens show the direct button before the code.
+- Phones show the direct button and no code.
+- With the choices deleted, the code holds the link written in the page.
 - Copying gives the link for the chosen voice.
 - The code stays dark on light in every theme.

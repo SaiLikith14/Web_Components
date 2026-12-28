@@ -1,15 +1,15 @@
 # Polyglot navbar
 
-Build the header of Kettle & Co, a tea merchant selling in four languages. A tea-leaf green band holds a shipping note and a language switcher; below it run the links and a bag button. The wordmark is a tin label: a paper tag with a double brass rule that hangs across both bands and a little below the header. Choosing a language re-labels every link, the note, the tagline and the buttons live from an inline dictionary, and sets `lang` on the header. Calm, well made, quietly international.
+Build the header of Kettle & Co, a tea merchant selling in four languages. A tea-leaf green band holds a shipping note and a language menu; below it run the links and a bag button. The wordmark is a tin label: a paper tag with a double brass rule that hangs across both bands and a little below the header. The language menu is a list of links to the same page in each language, so it works with any site, and every language is named in itself. Calm, well made, quietly international.
 
 ## Composition
 
 - Container 1240px max; gutters 16px, 24px from 640px, 40px from 960px.
 - Container grid `auto minmax(0, 1fr)` with areas `"tag band" "tag main"`. The tag spans both rows with a negative bottom margin (16px, 20px on desktop) so it hangs over the header's 1px bottom rule.
-- Band (44px minimum, 13px text): shipping note left, switcher right. The green reaches both screen edges through a `::before` with `inset: 0 -100vmax` and `z-index: -1`, which neither uses `100vw` nor clips the popup.
+- Band (44px minimum, 13px text): shipping note left, language menu right. The green reaches both screen edges through a `::before` with `inset: 0 -100vmax` and `z-index: -1`, which neither uses `100vw` nor clips the popup.
 - Main row from 960px: Teas, Teaware, Gifts, Our gardens, Journal on the left, bag on the right, 72px tall. Under 960px: bag (icon and count) and Menu; links and languages move into a sheet.
 - Tag: leaf mark, wordmark, tagline, centred.
-- Sheet: fixed right, `min(360px, 100%)`: head with title and Close, links at 22px with hairlines, then a Language group of four buttons in a 2 by 2 grid.
+- Sheet: fixed right, `min(360px, 100%)`: head with title and Close, links at 22px with hairlines, then the language links in a 2 by 2 grid.
 
 ## Art direction
 
@@ -20,21 +20,21 @@ Build the header of Kettle & Co, a tea merchant selling in four languages. A tea
 
 ## Interaction
 
-- Switcher (960px up): a button with `aria-haspopup="listbox"`, `aria-expanded` and `aria-controls`, labelled "Language" plus the current name. It opens a `role="listbox"` that takes focus and tracks the highlight with `aria-activedescendant`. Up, Down, Home, End and first-letter typeahead move; Enter or Space chooses; Esc closes and returns focus; Tab closes; outside clicks close. Options are written in their own language with their own `lang`; the chosen one has a tick. The popup fades and drops 4px over 180ms.
-- Choosing: every `[data-i18n]` element takes its string, the header's `lang` changes, the choice is saved in `localStorage`, and a polite live region announces it in the new language.
-- Sheet (under 960px): slides in from the right over 320ms with a scrim, locks scroll, traps focus and focuses Close. Esc, Close or the scrim return focus to Menu. Its language buttons use `aria-pressed`.
+- Language menu (960px up): a button with `aria-expanded` and `aria-controls`, labelled "Language" plus the current name. It opens the list of links. Arrow keys open it and move through it; Esc closes and returns focus; tabbing out or an outside click closes it. The page you are on has a tick.
+- Choosing a language is following a link: the browser opens that page. The sample page has no translated sisters, so a small script inside the sample block swaps the words instead, to show how each language sits in the bar. It goes when you delete the sample.
+- Sheet (under 960px): slides in from the right over 320ms with a scrim, locks scroll, traps focus and focuses Close. Esc, Close or the scrim return focus to Menu. The script copies the language links into it, so they are written once.
 
 ## Accessibility and fallbacks
 
-- Skip link to `#main`, translated too. Links in `<nav aria-label="Main">`; Teas carries `aria-current="page"`.
+- Skip link to `#main`. Links in `<nav aria-label="Main">`; Teas carries `aria-current="page"`, and the language of this page carries `aria-current="true"`. Each language link has `hreflang` and `lang`.
 - Focus: 2px ink outline, light on the band, instant. Targets 44px or taller.
 - Reduced motion: no slides or fades.
-- No JavaScript: the band shows the four languages as plain `?lang=xx` links with `hreflang` for the server, and nav links stay visible, wrapping on small screens.
+- No JavaScript: the band shows the languages as plain links, and nav links stay visible, wrapping on small screens.
 - Light text on leaf and ink on paper both pass 4.5:1.
 
 ## Content
 
-Brand, tagline, shipping note and every translation are placeholders; have native speakers check them. The bag count starts at 0.
+Brand, tagline, shipping note and the sample translations are placeholders; have native speakers check yours. The bag count starts at 0. To make it yours, type over the names, put the address of each translated page in its `href`, and mark the current one. Two languages or eight work the same way. On each translated page set `<html lang>` and write the header in that language.
 
 ## Dependencies
 
@@ -42,18 +42,17 @@ Google Fonts: Noto Sans (400, 500, 700) and Noto Sans JP (400, 500, 700). Japane
 
 ## Integrating into an existing codebase
 
-- React or Next.js: replace the dictionary with your i18n library and let the switcher call its locale setter; move `lang` to `<html>` once the whole page is translated. The `?lang=` links become locale routes.
-- Vue: the same with vue-i18n.
-- Plain HTML: paste and edit `DICT`.
+- React or Next.js: build the language links from your locale routes and the current path. Keep `<html lang>` right for each page.
+- Vue: the same with your router's locale routes.
+- Plain HTML: paste as is and edit the four links in `.pg-lang-list`.
 - Map `--pg-*` onto your tokens, keep selectors under `.pg` (the link reset is `.pg :where(a)`), and test the longest language at 960px.
 
 ## Acceptance checks
 
-- [ ] Español, Deutsch and 日本語 re-label links, note, tagline, bag, Menu and Close at once.
-- [ ] Japanese renders in Noto Sans JP with `lang="ja"` on the header.
-- [ ] The listbox works with arrows, Home, End, Enter, Esc and Tab, returning focus.
-- [ ] The choice survives a reload.
-- [ ] Under 960px the sheet traps focus, locks scroll and offers the four languages.
-- [ ] German fits the row at 960px.
+- [ ] Each language link leads to its own address once the sample is deleted. In the sample, Español, Deutsch and 日本語 change the header and the text at once.
+- [ ] Japanese renders in Noto Sans JP.
+- [ ] The language menu works with arrows, Enter, Esc and Tab, returning focus.
+- [ ] Under 960px the sheet traps focus, locks scroll and offers the same languages.
+- [ ] German fits the row at 960px, and so do two longer names and one more link at 1024px.
 - [ ] With scripting off, language and nav links are visible.
 - [ ] No horizontal scroll from 320px to 1920px.

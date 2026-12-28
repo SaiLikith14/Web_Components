@@ -4,39 +4,23 @@ Build a feature section for the Oblong, a fictional leather backpack. One strong
 
 ## Composition
 
-A hard split. The left half is black and holds the headline at the top, the explanation in the middle and the four parts as a list at the bottom. The right half is the photo, edge to edge. On phones the photo comes after the headline in a square frame, followed by the list and the explanation.
+A hard split. The left half is black and holds the headline at the top, the explanation in the middle, the four parts as a list, and a last row with the price and one buy button. The right half is the photo, edge to edge. On phones the photo comes after the headline in a square frame, followed by the list, the explanation, and the price with a full-width button.
 
 ## Art direction
 
-Black and the lime yellow of the photo background, nothing else. Geologica at 800 for the headline, 300 for the large explanation, 500 for the list. The points are 44px lime discs with a black plus. The chosen point turns into a ring. No shadows, borders or cards.
-
-## Exact values
-
-Match these values. They were measured from the finished component.
-
-**Colours**
-
-- `#0d0e09` bg (page background, fills, lines)
-- `#e8ef58` ink (text, fills, hover)
-- `#4e4f3c` line (lines)
-- `#e8ef58` focus (focus ring)
-
-**Type and sizes**
-
-- Largest words ("Four things, done properly.") at 1440px wide: Geologica, 71.5px, weight 800, line height 0.96, letter spacing -0.055em. At 390px wide: 50.7px.
-- Body text: Geologica, 30px, weight 300, line height 1.32, letter spacing 0, in `#e8ef58`.
+Black and the lime yellow of the photo background, nothing else. Geologica at 800 for the headline, 300 for the large explanation, 500 for the list. The points are 44px lime discs with a black plus. The chosen point turns into a ring. The buy button is solid lime with black text. No shadows, borders or cards.
 
 ## Interaction
 
-Choosing a part scales the photo to 1.5 and slides it so that part comes near the centre, in 700ms with a strong ease-out. The points stay the same size. The explanation changes. Pressing the chosen part again, or "Whole bag", moves back out. Escape also moves back out.
+Choosing a part scales the photo to 1.5 and slides it so that part comes near the centre, in 700ms with a strong ease-out. The points stay the same size. The explanation changes. Pressing the chosen part again, or "Zoom out", moves back out. Escape also moves back out.
 
 ## Accessibility and fallbacks
 
-Points and list lines are buttons with the same names, and both show the pressed state. The points are kept out of the tab order, since the list does the same job. The explanation is a polite live region. Reduced motion jumps straight to the new view. With scripting off, all four explanations are listed.
+Points and list lines are buttons with the same names, and both show the pressed state. The points are kept out of the tab order, since the list does the same job. The explanation is a polite live region. Reduced motion jumps straight to the new view. With scripting off, all four explanations are listed under their names and the points are left out.
 
 ## Content
 
-Headline: "Four things, done properly." Parts: "Handle", "Clasp", "Straps", "Base", each with one sentence about what it is made of and why. The bag and the brand are fictional. Point positions are written as percentages of the photo.
+Headline: "Four things, done properly." Parts: "Handle", "Clasp", "Straps", "Base", each with one sentence about what it is made of and why. Price and button: "$240", "Buy the Oblong". The bag, the brand and the price are samples. To make it yours, change the img and type over the words in the HTML. Each part is one list item that holds its name, its sentence and where its point sits, as --x and --y in percent of the photo. The script draws the points from that list, so parts can be added or taken away. Works for a shoe, a chair, a bike or a room.
 
 ## Dependencies
 
@@ -52,4 +36,6 @@ Use the project's own component structure, fonts, spacing and colour tokens wher
 - The photo never shows an empty edge while zoomed.
 - The list and the points always agree.
 - Escape returns to the whole bag.
-- A new photo only needs four new positions.
+- A new photo only needs new positions in the list.
+- Name, sentence and position of a part are written in one place.
+- Price and button are in view without scrolling at 1280 by 800.

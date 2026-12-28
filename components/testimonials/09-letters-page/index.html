@@ -34,7 +34,7 @@ body {
 }
 
 .lp {
-  padding: 64px 24px 96px;
+  padding: 40px 24px 72px;
   background: var(--lp-paper);
   color: var(--lp-ink);
   font-family: var(--lp-font-body);
@@ -52,7 +52,7 @@ body {
 /* Masthead */
 .lp-mast {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: end;
   gap: 16px 48px;
   padding-bottom: 16px;
@@ -61,16 +61,33 @@ body {
 }
 .lp-title {
   font-family: var(--lp-font-head);
-  font-size: min(clamp(2.75rem, 1.6rem + 4.6vw, 5.5rem), 11.5cqi);
+  font-size: min(clamp(2.75rem, 1.6rem + 5.4vw, 6.25rem), 11.5cqi);
   font-weight: 700;
   line-height: 0.95;
   letter-spacing: -0.02em;
   overflow-wrap: break-word;
   min-width: 0;
 }
+.lp-go {
+  display: inline-flex;
+  align-items: center;
+  min-height: 56px;
+  margin-bottom: 8px;
+  padding: 0 28px;
+  background: var(--lp-red);
+  color: var(--lp-paper-light);
+  font-weight: 700;
+  font-size: 1.0625rem;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 140ms ease;
+}
+.lp-go:hover { background: var(--lp-ink); }
+.lp-go:active { transform: scale(0.97); }
 .lp-dek {
+  grid-column: 1 / -1;
   font-family: var(--lp-font-head);
-  font-size: 1.1875rem;
+  font-size: 1.375rem;
   font-style: italic;
   line-height: 1.35;
   text-wrap: pretty;
@@ -86,7 +103,7 @@ body {
   border-top: 1px solid var(--lp-ink);
   border-bottom: 1px solid var(--lp-ink);
 }
-.lp-sample { max-width: 60ch; color: var(--lp-muted); font-size: 0.875rem; }
+.lp-sample { max-width: 60ch; margin-top: 16px; color: var(--lp-muted); font-size: 0.875rem; }
 
 /* Sort switch, only with scripting */
 .lp-sort { display: flex; align-items: center; gap: 12px; }
@@ -109,16 +126,24 @@ body {
 .lp-opt input:checked + span { background: var(--lp-ink); color: var(--lp-paper); }
 .lp-opt input:focus-visible + span { outline: 2px solid var(--lp-red); outline-offset: 2px; }
 .lp-opt input:active + span { background: var(--lp-rule); color: var(--lp-ink); }
-.lp-opt input:disabled { cursor: not-allowed; }
-.lp-opt input:disabled + span { background: var(--lp-paper); color: var(--lp-muted); text-decoration: line-through; }
 
 /* Columns of letters */
 .lp-cols {
-  margin-top: 32px;
+  margin-top: 28px;
   columns: 3 264px;
   column-gap: 48px;
   column-rule: 1px solid var(--lp-rule);
 }
+/* Three letters or fewer: one wide column each, set larger, so a short page still looks full */
+.lp-cols:not(:has(> :nth-child(4))) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 288px), 1fr));
+  align-items: start;
+  gap: 24px 48px;
+  font-size: 1.25rem;
+}
+.lp-cols:not(:has(> :nth-child(4))) .lp-head3 { font-size: clamp(2rem, 1.4rem + 1.6vw, 2.75rem); line-height: 1.02; }
+.lp-cols:not(:has(> :nth-child(4))) .lp-letter { margin-bottom: 0; }
 .lp-cols.is-sorted { animation: lp-in 320ms ease; }
 @keyframes lp-in { from { opacity: 0; } to { opacity: 1; } }
 
@@ -141,6 +166,8 @@ body {
 .lp-text p { text-wrap: pretty; hyphens: auto; }
 .lp-text p + p { margin-top: 8px; }
 .lp-sign { display: block; margin-top: 12px; font-size: 0.9375rem; line-height: 1.4; }
+/* Optional customer photo: put an <img> first in the figcaption. It prints grey, like the paper */
+.lp-sign img { float: left; width: 56px; height: 64px; margin: 0 12px 0 0; object-fit: cover; filter: grayscale(1) contrast(1.1); }
 .lp-name { font-weight: 700; }
 .lp-town { font-family: var(--lp-font-head); font-style: italic; }
 
@@ -204,10 +231,13 @@ body {
 }
 
 @media (max-width: 759px) {
-  .lp-mast { grid-template-columns: minmax(0, 1fr); }
+  .lp-mast { grid-template-columns: minmax(0, 1fr); justify-items: start; }
+  .lp-title { width: 100%; }
+  .lp-dek { order: -1; }
+  .lp-title { order: -2; }
 }
 @media (max-width: 559px) {
-  .lp { padding: 48px 16px 64px; }
+  .lp { padding: 40px 16px 48px; }
   .lp-bar { align-items: start; }
   .lp-sort { flex-wrap: wrap; gap: 8px; }
   .lp-letter.is-star { padding: 16px 16px 20px; }
@@ -215,6 +245,8 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .lp-cols.is-sorted, .lp-more[open] p { animation: none; }
+  .lp-go { transition: none; }
+  .lp-go:active { transform: none; }
 }
 </style>
 </head>
@@ -225,10 +257,10 @@ body {
       <header>
         <div class="lp-mast">
           <h2 class="lp-title" id="lp-title">Letters to the Pump</h2>
-          <p class="lp-dek">What readers wrote in about the newsletter that comes through the door.</p>
+          <a class="lp-go" href="#subscribe">Get the paper copy</a>
         </div>
         <div class="lp-bar">
-          <p class="lp-sample">Sample letters for a fictional newsletter.</p>
+          <p class="lp-dek">What readers wrote about the newsletter that comes through the door.</p>
           <fieldset class="lp-sort">
             <legend>Order</legend>
             <div class="lp-seg">
@@ -239,32 +271,33 @@ body {
         </div>
       </header>
 
+      <!-- One <figure> per letter. Two or three short ones are enough: they are set larger by themselves. -->
       <div class="lp-cols" data-lp-list>
-        <figure class="lp-letter" data-lp-date="2026-04-02">
+        <figure class="lp-letter">
           <h3 class="lp-head3">Bin day, finally explained</h3>
-          <p class="lp-date">Sample, received 2 April</p>
+          <p class="lp-date">Received <time datetime="2026-04-02">2 April</time></p>
           <blockquote class="lp-text">
             <p>For eleven years I put the green bin out on the wrong Thursday. Your little calendar on page four now lives inside my larder door, and the bin men wave again.</p>
           </blockquote>
           <figcaption class="lp-sign"><span class="lp-name">Rajesh Nair</span>, pharmacist, <span class="lp-town">Lower Hambling</span></figcaption>
         </figure>
 
-        <figure class="lp-letter" data-lp-date="2026-03-28">
+        <figure class="lp-letter">
           <h3 class="lp-head3">Paper, please, always</h3>
-          <p class="lp-date">Sample, received 28 March</p>
+          <p class="lp-date">Received <time datetime="2026-03-28">28 March</time></p>
           <blockquote class="lp-text">
             <p>My grandson keeps telling me it’s all online now. It isn’t online on my kitchen table next to a cup of tea, is it? Keep the paper copy coming.</p>
           </blockquote>
           <figcaption class="lp-sign"><span class="lp-name">Edna Mwangi</span>, retired seamstress, <span class="lp-town">Stoke Fallow</span></figcaption>
         </figure>
 
-        <figure class="lp-letter is-star" data-lp-date="2026-03-21" data-lp-star="true">
+        <figure class="lp-letter is-star">
           <h3 class="lp-head3">The lost tortoise came home</h3>
           <p class="lp-star">
             <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="m8 1 2.1 4.4 4.8.6-3.5 3.3.9 4.7L8 11.7 3.7 14l.9-4.7L1.1 6l4.8-.6Z"/></svg>
             <span>Star letter</span>
           </p>
-          <p class="lp-date">Sample, received 21 March</p>
+          <p class="lp-date">Received <time datetime="2026-03-21">21 March</time></p>
           <blockquote class="lp-text">
             <p>Dear Pump, a day after your notice in the March issue, Gerald the tortoise was carried home by a boy from Mill Lane who had read it aloud to his grandad.</p>
             <details class="lp-more">
@@ -275,9 +308,9 @@ body {
           <figcaption class="lp-sign"><span class="lp-name">Dorothy Pembury</span>, retired head teacher, <span class="lp-town">Ashcombe</span></figcaption>
         </figure>
 
-        <figure class="lp-letter" data-lp-date="2026-03-14">
+        <figure class="lp-letter">
           <h3 class="lp-head3">A timetable worth framing</h3>
-          <p class="lp-date">Sample, received 14 March</p>
+          <p class="lp-date">Received <time datetime="2026-03-14">14 March</time></p>
           <blockquote class="lp-text">
             <p>Printing the 47 bus times beside the surgery hours was a small stroke of genius. I saw the nurse and caught the bus home in a single morning.</p>
             <details class="lp-more">
@@ -288,9 +321,9 @@ body {
           <figcaption class="lp-sign"><span class="lp-name">Winifred Achebe</span>, volunteer driver, <span class="lp-town">Stoke Fallow</span></figcaption>
         </figure>
 
-        <figure class="lp-letter" data-lp-date="2026-03-07">
+        <figure class="lp-letter">
           <h3 class="lp-head3">From the new people at number 9</h3>
-          <p class="lp-date">Sample, received 7 March</p>
+          <p class="lp-date">Received <time datetime="2026-03-07">7 March</time></p>
           <blockquote class="lp-text">
             <p>We moved here in February knowing nobody. Your ‘Who to ask’ box told us who mends bikes, who has spare jam jars, and that the choir meets on Tuesdays.</p>
             <details class="lp-more">
@@ -301,15 +334,16 @@ body {
           <figcaption class="lp-sign"><span class="lp-name">Priya Halloran</span>, garden designer, <span class="lp-town">Ashcombe</span></figcaption>
         </figure>
 
-        <figure class="lp-letter" data-lp-date="2026-02-28">
+        <figure class="lp-letter">
           <h3 class="lp-head3">A correction, kindly meant</h3>
-          <p class="lp-date">Sample, received 28 February</p>
+          <p class="lp-date">Received <time datetime="2026-02-28">28 February</time></p>
           <blockquote class="lp-text">
             <p>Your February issue gave the quiz night as Friday. It was Saturday. Half the parish came anyway, because you ran the correction on the front the very next week.</p>
           </blockquote>
           <figcaption class="lp-sign"><span class="lp-name">Geoffrey Lusk</span>, landlord of the Wheatsheaf, <span class="lp-town">Lower Hambling</span></figcaption>
         </figure>
       </div>
+      <p class="lp-sample">Sample letters for a fictional newsletter.</p>
       <p class="lp-sr" aria-live="polite" data-lp-live></p>
     </div>
   </section>
@@ -328,13 +362,14 @@ body {
 
   root.setAttribute('data-js', '');
 
-  const isStar = (el) => el.dataset.lpStar === 'true';
+  const isStar = (el) => el.classList.contains('is-star');
+  const date = (el) => { const t = el.querySelector('time'); return t ? t.dateTime : ''; };
   const order = (mode) => letters.slice().sort((a, b) => {
     if (mode === 'star') {
       const s = Number(isStar(b)) - Number(isStar(a));
       if (s) return s;
     }
-    return b.dataset.lpDate.localeCompare(a.dataset.lpDate);
+    return date(b).localeCompare(date(a));
   });
 
   const apply = (mode, announce) => {

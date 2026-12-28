@@ -46,9 +46,7 @@ body { background: var(--pm-bg); color: var(--pm-ink); font-family: var(--pm-fon
 .pm { position: relative; container-type: inline-size; display: flex; flex-direction: column; height: 100svh; min-height: 640px; padding: 20px max(32px, calc((100vi - 1760px) / 2)) 28px; background: var(--pm-lake); color: var(--pm-letter); font-size: 1.125rem; overflow: clip; }
 .pm canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; }
 .pm-brand { position: relative; align-self: flex-start; padding: 10px 16px; background: var(--pm-letter); color: var(--pm-ink); font: 400 1.375rem/1.1 var(--pm-cut); }
-.pm-word { position: relative; flex: 1; display: grid; align-content: center; padding-bottom: 12px; font: 400 min(18.5cqi, 34svh)/0.88 var(--pm-cut); letter-spacing: -0.012em; white-space: nowrap; pointer-events: none; }
-.pm-word span { display: block; }
-.pm-word i { font-style: normal; }
+.pm-word { position: relative; flex: 1; display: grid; align-content: center; padding-bottom: 12px; font: 400 min(18.5cqi, 34svh)/0.88 var(--pm-cut); letter-spacing: -0.012em; pointer-events: none; }
 .pm[data-live] .pm-word { opacity: 0; }
 .pm-foot { position: relative; display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; min-height: 108px; }
 .pm-say { max-width: 17em; font-size: 1.5rem; font-weight: 700; line-height: 1.15; }
@@ -57,7 +55,7 @@ body { background: var(--pm-bg); color: var(--pm-ink); font-family: var(--pm-fon
 .pm-find:active { translate: 0 1px; }
 .pm-act { display: flex; align-items: center; margin-right: auto; }
 .pm-clock { display: grid; width: 280px; font-weight: 700; }
-.pm-clock span { display: flex; justify-content: space-between; align-items: baseline; }
+.pm-clock div { display: flex; justify-content: space-between; align-items: baseline; }
 .pm-clock output { font: 400 2.25rem/1 var(--pm-cut); font-variant-numeric: tabular-nums; }
 .pm-clock input { width: 100%; height: 44px; margin: 0; appearance: none; background: transparent; cursor: pointer; }
 .pm-clock input::-webkit-slider-runnable-track { height: 4px; background: var(--pm-letter); }
@@ -70,7 +68,6 @@ body { background: var(--pm-bg); color: var(--pm-ink); font-family: var(--pm-fon
 @media (max-width: 767px), (max-width: 1023px) and (orientation: portrait) {
   .pm { height: auto; min-height: 100svh; padding: 16px 20px 24px; }
   .pm-word { min-height: 50svh; padding-block: 24px 40px; font-size: min(31cqi, 21svh); }
-  .pm-word i { display: block; }
   .pm-foot { display: grid; gap: 12px; }
   .pm-act { display: grid; gap: 12px; margin: 0; }
   .pm-find { margin: 0; }
@@ -83,10 +80,10 @@ body { background: var(--pm-bg); color: var(--pm-ink); font-family: var(--pm-fon
   <section class="pm" aria-labelledby="pm-word">
     <canvas aria-hidden="true"></canvas>
     <p class="pm-brand">Contour Club</p>
-    <h1 class="pm-word" id="pm-word" aria-label="Get up there."><span><i>Get</i> <i>up</i></span><span>there.</span></h1>
+    <h1 class="pm-word" id="pm-word">Get up there.</h1>
     <div class="pm-foot">
       <div class="pm-act"><div><p class="pm-say">Folding maps for walkers who like to earn the view.</p><p class="pm-note" role="status">Sample shop.</p></div><button class="pm-find" type="button" data-primary>Find a map</button></div>
-      <label class="pm-clock"><span>Move the sun <output>07:30</output></span><input type="range" min="300" max="1260" step="10" value="450" aria-valuetext="07:30"></label>
+      <div class="pm-clock"><div><label for="pm-hour">Move the sun</label><output for="pm-hour">07:30</output></div><input id="pm-hour" type="range" min="300" max="1260" step="10" value="450" aria-valuetext="07:30"></div>
     </div>
   </section>
 </main>
@@ -99,6 +96,36 @@ body { background: var(--pm-bg); color: var(--pm-ink); font-family: var(--pm-fon
   const canvas = $('canvas'), word = $('.pm-word'), clock = $('input'), foot = $('.pm-foot');
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   $('[data-primary]').addEventListener('click', () => { $('.pm-note').textContent = 'This is a demo, so the maps are still folded.'; });
+
+  // Any headline works. Type plain text in the heading: it is split into even lines and only shrinks when it has to.
+  // To choose the lines yourself, wrap each one in a <span>. room() returns the space the words may use, in pixels.
+  const typed = new WeakMap();
+  function fitHeadline(h, { lines = 3, room }) {
+    if (!typed.has(h)) typed.set(h, { words: h.textContent.trim().split(/\s+/), own: [...h.querySelectorAll(':scope > span')].map((s) => s.textContent.trim().replace(/\s+/g, ' ')).filter(Boolean) });
+    h.style.fontSize = '';
+    const { words, own } = typed.get(h), css = getComputedStyle(h), cap = parseFloat(css.fontSize), high = (parseFloat(css.lineHeight) || cap * 1.1) / cap, { width, height } = room();
+    const pen = fitHeadline.pen ??= document.createElement('canvas').getContext('2d');
+    pen.font = `${css.fontStyle} ${css.fontWeight} ${cap}px ${css.fontFamily}`; pen.letterSpacing = css.letterSpacing === 'normal' ? '0px' : css.letterSpacing;
+    const long = (t) => pen.measureText(css.textTransform === 'uppercase' ? t.toUpperCase() : t).width, size = (set) => Math.min(cap, (cap * width) / Math.max(...set.map(long)), height / (set.length * high));
+    // The most even way to break the words into n lines
+    const split = (from, n) => {
+      if (n === 1) return [words.slice(from).join(' ')];
+      let best = null, least = Infinity;
+      for (let i = from + 1; i <= words.length - n + 1; i++) { const set = [words.slice(from, i).join(' '), ...split(i, n - 1)], w = Math.max(...set.map(long)); if (w < least) { least = w; best = set; } }
+      return best;
+    };
+    const ways = Array.from({ length: Math.min(lines, words.length) }, (_, i) => split(0, i + 1)), top = Math.max(...ways.map(size));
+    const set = own.length > 1 && size(own) >= top * 0.8 ? own : ways.find((w) => size(w) >= top * 0.94), px = Math.floor(size(set) * 10) / 10;
+    h.removeAttribute('aria-label');
+    h.replaceChildren(...set.flatMap((t, i) => { const s = document.createElement('span'); s.style.display = 'block'; s.style.whiteSpace = 'nowrap'; s.textContent = t; return i ? [' ', s] : [s]; }));
+    h.style.fontSize = `${px}px`;
+    return { lines: set, px };
+  }
+
+  const ready = document.fonts.load('400 100px "Lilita One"', word.textContent).catch(() => {}).then(() => document.fonts.ready);
+  const narrow = matchMedia('(max-width: 767px), (max-width: 1023px) and (orientation: portrait)');
+  // The words keep to the left two thirds, so the summit stays in sight
+  const fit = () => fitHeadline(word, { lines: narrow.matches ? 5 : 3, room: () => ({ width: $('.pm-foot').clientWidth * (narrow.matches ? 1 : 0.68), height: narrow.matches ? innerHeight * 0.46 : word.clientHeight * 0.88 }) });
 
   const HEAD = '#version 300 es\nprecision highp float;\nin vec2 uv; out vec4 o; uniform vec2 uSize;\n';
   // First pass: which sheet of paper is on top at each point? 0 is the lake, SHEETS is the summit, and the letters are above that.
@@ -160,6 +187,7 @@ body { background: var(--pm-bg); color: var(--pm-ink); font-family: var(--pm-fon
     let W = 0, H = 0, k = 1, time = 450, goal = 450, raf = 0, last = 0;
 
     function size() {
+      fit();
       W = root.clientWidth; H = root.clientHeight; k = Math.max(1.5, Math.min(devicePixelRatio || 1, 2));
       const w = Math.round(W * k), h = Math.round(H * k), box = root.getBoundingClientRect(), cs = getComputedStyle(word);
       canvas.width = pen.canvas.width = w; canvas.height = pen.canvas.height = h;
@@ -170,7 +198,7 @@ body { background: var(--pm-bg); color: var(--pm-ink); font-family: var(--pm-fon
       smooth(map, gl.NEAREST); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
       gl.bindFramebuffer(gl.FRAMEBUFFER, fbo); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, map, 0);
       gl.viewport(0, 0, w, h); gl.useProgram(land.prog); gl.bindTexture(gl.TEXTURE_2D, text);
-      const slim = getComputedStyle($('.pm-word i')).display === 'block', lake = foot.getBoundingClientRect().top - box.top - 14, unit = slim ? W * 1.15 : H * 0.72;
+      const slim = narrow.matches, lake = foot.getBoundingClientRect().top - box.top - 14, unit = slim ? W * 1.15 : H * 0.72;
       gl.uniform2f(land.at('uSize'), W, H); gl.uniform3f(land.at('uPeak'), slim ? W * 0.7 : W * 0.77, lake * (slim ? 0.42 : 0.44), slim ? 0.6 : 0.95); gl.uniform1f(land.at('uLake'), lake); gl.uniform1f(land.at('uUnit'), unit);
       gl.drawArrays(gl.TRIANGLES, 0, 3); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
       draw();
@@ -202,13 +230,17 @@ body { background: var(--pm-bg); color: var(--pm-ink); font-family: var(--pm-fon
     clock.addEventListener('input', () => to(Number(clock.value)));
     canvas.addEventListener('pointermove', (e) => { const b = canvas.getBoundingClientRect(); if (e.clientY < foot.getBoundingClientRect().top) to(300 + ((e.clientX - b.left) / b.width) * 960); });
     canvas.addEventListener('webglcontextlost', () => { delete root.dataset.live; });
-    document.fonts.load('400 100px "Lilita One"', 'Get up there.').catch(() => {}).then(() => document.fonts.ready).then(() => {
+    ready.then(() => {
       if (!still.matches) time = 310;
       root.dataset.live = ''; size(); to(450);
       new ResizeObserver(() => { if (root.clientWidth !== W || root.clientHeight !== H) size(); }).observe(root);
     });
+    return true;
   }
-  try { start(); } catch (e) { console.warn(e.message); }
+  let drawn = false;
+  try { drawn = start(); } catch (e) { console.warn(e.message); }
+  // Without WebGL the headline still has to fit
+  if (!drawn) ready.then(() => { fit(); new ResizeObserver(() => fit()).observe(root); });
 })();
 </script>
 </body>

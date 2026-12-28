@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Video Wall testimonials for Reel Kitchen</title>
-<meta name="description" content="A video testimonial wall for a fictional cooking class platform: colour-framed clips with initials and lengths that open a transcript dialog.">
+<meta name="description" content="A video testimonial wall for a fictional cooking class platform: food photographs with a customer’s words, each opening the customer’s video.">
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* Hallmark · testimonials · custom · component scope · signature: a dark kitchen-cinema wall of real food photographs, each a clip with its opening words, opening onto a video slot and the full transcript */
+/* Hallmark · testimonials · custom · component scope · signature: a dark kitchen-cinema wall of real food photographs, each a clip with its opening words, opening the customer’s own video beside the full words */
 /* Hallmark · pre-emit critique: P4 H4 E5 S4 R4 V5 · weakest: S, a grid of tiles can feel like any media grid; uneven spans and one low, warm light across all six photos hold it together */
 :root {
   --vw-night: oklch(18% 0.008 60);
@@ -36,7 +36,7 @@ body {
 }
 
 .vw {
-  padding: 80px 24px 96px;
+  padding: 48px 24px 64px;
   background: var(--vw-night);
   color: var(--vw-text);
   font-family: var(--vw-font);
@@ -53,28 +53,45 @@ body {
 .vw-wrap { max-width: 1240px; margin-inline: auto; }
 .vw-head {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
   align-items: end;
-  gap: 16px 48px;
-  container-type: inline-size;
+  gap: 20px 48px;
 }
+.vw-words { container-type: inline-size; }
+.vw-go {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 56px;
+  padding: 0 28px;
+  border-radius: 999px;
+  background: var(--vw-orange);
+  color: var(--vw-ink);
+  font-weight: 600;
+  font-size: 1.125rem;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 140ms ease;
+}
+.vw-go:hover { background: var(--vw-text); }
+.vw-go:active { transform: scale(0.97); }
 .vw-title {
-  max-width: 15ch;
-  font-size: min(clamp(2.25rem, 1.5rem + 2.6vw, 4rem), 12cqi);
+  max-width: 17ch;
+  font-size: min(clamp(2.5rem, 1.5rem + 3vw, 4.5rem), 12cqi);
   font-weight: 600;
   line-height: 1.02;
   letter-spacing: -0.025em;
   overflow-wrap: break-word;
   min-width: 0;
 }
-.vw-side { display: grid; gap: 12px; }
+.vw-side { display: grid; gap: 16px; }
 .vw-lede { font-size: 1.125rem; }
 .vw-sample a { color: inherit; }
-.vw-sample { color: var(--vw-muted); font-size: 0.875rem; }
+.vw-sample { margin-top: 24px; color: var(--vw-muted); font-size: 0.875rem; }
 
 /* The wall */
 .vw-wall {
-  margin-top: 48px;
+  margin-top: 32px;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   grid-auto-rows: minmax(232px, auto);
@@ -117,10 +134,10 @@ body {
   white-space: nowrap;
 }
 .vw-quote { align-self: end; }
-.vw-quote p { font-size: 1.1875rem; font-weight: 500; line-height: 1.3; text-wrap: pretty; }
+.vw-quote p { font-size: 1.25rem; font-weight: 500; line-height: 1.3; text-wrap: pretty; }
 .vw-quote .vw-more { margin-top: 8px; font-size: 1rem; font-weight: 400; }
 .vw[data-js] .vw-tile .vw-more { display: none; }
-.is-feature .vw-quote p:first-child { max-width: 22ch; font-size: clamp(1.375rem, 1rem + 1.2vw, 2rem); line-height: 1.2; letter-spacing: -0.015em; }
+.is-feature .vw-quote p:first-child { max-width: 22ch; font-size: clamp(1.5rem, 1rem + 1.6vw, 2.375rem); line-height: 1.15; letter-spacing: -0.015em; }
 .vw-cap { display: grid; font-size: 0.9375rem; line-height: 1.35; }
 .vw-name { font-weight: 600; }
 
@@ -151,7 +168,7 @@ body {
 
 /* Dialog */
 .vw-dialog {
-  width: min(1000px, 100% - 32px);
+  width: min(1120px, 100% - 32px);
   max-width: none;
   max-height: calc(100dvh - 32px);
   padding: 0;
@@ -176,6 +193,10 @@ body {
   gap: 24px 32px;
   padding: 24px;
 }
+/* With a real video the slot turns wide; an upright phone video sits in the middle of it */
+.vw-d.has-video { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); }
+.vw-d.has-video .vw-slot { aspect-ratio: 16 / 9; align-self: start; padding: 0; }
+.vw-slot :is(video, iframe) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: contain; background: var(--vw-night); }
 .vw-d-bar { grid-area: bar; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .vw-d-count { color: var(--vw-muted); font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
 .vw-close {
@@ -216,11 +237,9 @@ body {
   font-size: 0.9375rem;
   line-height: 1.4;
 }
-.vw-slot-note strong { display: block; font-size: 1.0625rem; font-weight: 600; }
 
 .vw-copy { grid-area: copy; display: grid; gap: 16px; align-content: start; }
 .vw-d-title { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); font-weight: 600; line-height: 1.15; }
-.vw-d-label { color: var(--vw-muted); font-size: 0.9375rem; }
 .vw-d-figure { display: grid; gap: 16px; padding-top: 16px; border-top: 1px solid var(--vw-line); }
 .vw-d-figure .vw-quote p, .vw-d-figure .vw-quote .vw-more { font-size: clamp(1.1875rem, 1rem + 0.5vw, 1.4375rem); line-height: 1.45; }
 .vw-d-figure .vw-cap { color: var(--vw-muted); }
@@ -243,7 +262,7 @@ body {
 }
 .vw-step svg { width: 18px; height: 18px; }
 .vw-step:hover { background: var(--vw-orange); border-color: var(--vw-orange); color: var(--vw-ink); }
-.vw-step:active { transform: translateY(1px); }
+.vw-step:active { transform: scale(0.97); }
 .vw-step:disabled, .vw-close:disabled { border-color: var(--vw-line); color: var(--vw-muted); cursor: not-allowed; }
 
 .vw-sr {
@@ -254,23 +273,24 @@ body {
 @media (max-width: 959px) {
   .vw-head { grid-template-columns: minmax(0, 1fr); }
   .vw-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .vw-d { grid-template-columns: minmax(0, 1fr); grid-template-areas: "bar" "slot" "copy" "nav"; grid-template-rows: none; }
+  .vw-d, .vw-d.has-video { grid-template-columns: minmax(0, 1fr); grid-template-areas: "bar" "slot" "copy" "nav"; grid-template-rows: none; }
   .vw-slot { aspect-ratio: 16 / 9; }
 }
 @media (max-width: 599px) {
-  .vw { padding: 56px 16px 64px; }
-  .vw-wall { grid-template-columns: minmax(0, 1fr); grid-auto-rows: minmax(208px, auto); margin-top: 32px; }
+  .vw { padding: 40px 16px 48px; }
+  .vw-wall { grid-template-columns: minmax(0, 1fr); grid-auto-rows: minmax(208px, auto); margin-top: 28px; }
   .vw-wall > .is-feature, .vw-wall > .is-wide { grid-column: auto; }
   .vw-wall > .is-feature, .vw-wall > .is-tall { grid-row: auto; }
   .vw-dialog { width: calc(100% - 16px); max-height: calc(100dvh - 16px); }
   .vw-d { padding: 16px; gap: 16px; }
-  .vw-slot { aspect-ratio: auto; min-height: 176px; padding: 16px; }
+  .vw-d:not(.has-video) .vw-slot { aspect-ratio: auto; min-height: 176px; padding: 16px; }
   .vw-d-nav .vw-step { flex: 1; justify-content: center; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .vw-open svg, .vw-open:hover svg, .vw-open:active svg { transition: none; transform: none; }
-  .vw-close:active, .vw-step:active { transform: none; }
+  .vw-go { transition: none; }
+  .vw-go:active, .vw-close:active, .vw-step:active { transform: none; }
   .vw-dialog[open], .vw-dialog[open]::backdrop { animation: none; }
 }
 </style>
@@ -280,21 +300,22 @@ body {
   <section class="vw" aria-labelledby="vw-title">
     <div class="vw-wrap">
       <header class="vw-head">
-        <h2 class="vw-title" id="vw-title">First dinners, filmed in their own kitchens</h2>
+        <div class="vw-words"><h2 class="vw-title" id="vw-title">First dinners, filmed in their own kitchens</h2></div>
         <div class="vw-side">
-          <p class="vw-lede">Open a clip to hear about the class that changed their cooking.</p>
-          <p class="vw-sample">Sample clips for a fictional brand. Photos on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a> by <a href="https://unsplash.com/@vincentdoerig?utm_source=component_library&amp;utm_medium=referral">Vincent Dörig</a>, <a href="https://unsplash.com/@nilankakariyawasam?utm_source=component_library&amp;utm_medium=referral">Nilanka Kariyawasam</a>, <a href="https://unsplash.com/@uniqueton?utm_source=component_library&amp;utm_medium=referral">Anton</a>, <a href="https://unsplash.com/@filipp_roman_photography?utm_source=component_library&amp;utm_medium=referral">Filipp Romanovski</a>, <a href="https://unsplash.com/@sanketshah?utm_source=component_library&amp;utm_medium=referral">Sanket Shah</a> and <a href="https://unsplash.com/@jakubzerdzicki?utm_source=component_library&amp;utm_medium=referral">Jakub Żerdzicki</a>.</p>
+          <p class="vw-lede">Six people on the class that changed their cooking.</p>
+          <a class="vw-go" href="#classes">Try a cooking class</a>
         </div>
       </header>
 
+      <!-- Paste a customer’s video into data-video: a file (videos/dani.mp4) or a YouTube or Vimeo link. Nothing loads until it is pressed. -->
       <ul class="vw-wall">
         <li class="is-feature">
-          <figure class="vw-tile" data-vw-length="1:12">
+          <figure class="vw-tile" data-video="">
             <img src="https://images.unsplash.com/photo-1642354571956-d77dfd9596bb?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Hands gathering fresh tagliatelle beside a pasta machine on a floury table" style="object-position: 50% 45%" draggable="false">
             <div class="vw-top">
               <div class="vw-meta">
-                <span class="vw-len"><span class="vw-sr">Sample clip length </span>1:12</span>
-                <button class="vw-open" type="button" aria-haspopup="dialog" aria-label="Open the clip and transcript from Dani Okafor">
+                <span class="vw-len"><span class="vw-sr">Length </span>1:12</span>
+                <button class="vw-open" type="button" aria-haspopup="dialog" aria-label="Play this clip">
                   <svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 2.5v13L15 9Z"/></svg>
                 </button>
               </div>
@@ -304,12 +325,12 @@ body {
           </figure>
         </li>
         <li>
-          <figure class="vw-tile" data-vw-length="0:48">
+          <figure class="vw-tile" data-video="">
             <img src="https://images.unsplash.com/photo-1655890193532-3f51318b23c0?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="Hands chopping onion, carrot and greens on a wooden board" style="object-position: 60% 55%" draggable="false">
             <div class="vw-top">
               <div class="vw-meta">
-                <span class="vw-len"><span class="vw-sr">Sample clip length </span>0:48</span>
-                <button class="vw-open" type="button" aria-haspopup="dialog" aria-label="Open the clip and transcript from Sam Whitlow">
+                <span class="vw-len"><span class="vw-sr">Length </span>0:48</span>
+                <button class="vw-open" type="button" aria-haspopup="dialog" aria-label="Play this clip">
                   <svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 2.5v13L15 9Z"/></svg>
                 </button>
               </div>
@@ -319,12 +340,12 @@ body {
           </figure>
         </li>
         <li class="is-tall">
-          <figure class="vw-tile" data-vw-length="2:05">
+          <figure class="vw-tile" data-video="">
             <img src="https://images.unsplash.com/photo-1591374781716-ee4dd5616150?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="Round crusty loaf with a scored top in a black pot" draggable="false">
             <div class="vw-top">
               <div class="vw-meta">
-                <span class="vw-len"><span class="vw-sr">Sample clip length </span>2:05</span>
-                <button class="vw-open" type="button" aria-haspopup="dialog" aria-label="Open the clip and transcript from Ruth Abernathy">
+                <span class="vw-len"><span class="vw-sr">Length </span>2:05</span>
+                <button class="vw-open" type="button" aria-haspopup="dialog" aria-label="Play this clip">
                   <svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 2.5v13L15 9Z"/></svg>
                 </button>
               </div>
@@ -334,12 +355,12 @@ body {
           </figure>
         </li>
         <li>
-          <figure class="vw-tile" data-vw-length="0:54">
+          <figure class="vw-tile" data-video="">
             <img src="https://images.unsplash.com/photo-1710235951373-86fa84a05b39?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="Cherry tomatoes cooking in a black pan with a wooden spoon" style="object-position: 50% 45%" draggable="false">
             <div class="vw-top">
               <div class="vw-meta">
-                <span class="vw-len"><span class="vw-sr">Sample clip length </span>0:54</span>
-                <button class="vw-open" type="button" aria-haspopup="dialog" aria-label="Open the clip and transcript from Chloé Marchetti">
+                <span class="vw-len"><span class="vw-sr">Length </span>0:54</span>
+                <button class="vw-open" type="button" aria-haspopup="dialog" aria-label="Play this clip">
                   <svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 2.5v13L15 9Z"/></svg>
                 </button>
               </div>
@@ -349,12 +370,12 @@ body {
           </figure>
         </li>
         <li class="is-wide">
-          <figure class="vw-tile" data-vw-length="1:30">
+          <figure class="vw-tile" data-video="">
             <img src="https://images.unsplash.com/photo-1596797038530-2c107229654b?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="Pan of curry topped with fresh coriander on a dark surface" style="object-position: 50% 45%" draggable="false">
             <div class="vw-top">
               <div class="vw-meta">
-                <span class="vw-len"><span class="vw-sr">Sample clip length </span>1:30</span>
-                <button class="vw-open" type="button" aria-haspopup="dialog" aria-label="Open the clip and transcript from Imran Qadir">
+                <span class="vw-len"><span class="vw-sr">Length </span>1:30</span>
+                <button class="vw-open" type="button" aria-haspopup="dialog" aria-label="Play this clip">
                   <svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 2.5v13L15 9Z"/></svg>
                 </button>
               </div>
@@ -364,12 +385,12 @@ body {
           </figure>
         </li>
         <li class="is-wide">
-          <figure class="vw-tile" data-vw-length="1:18">
+          <figure class="vw-tile" data-video="">
             <img src="https://images.unsplash.com/photo-1740506871748-e8dddf59524b?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="Crimped dumplings on a wooden board while hands fold more behind" style="object-position: 50% 60%" draggable="false">
             <div class="vw-top">
               <div class="vw-meta">
-                <span class="vw-len"><span class="vw-sr">Sample clip length </span>1:18</span>
-                <button class="vw-open" type="button" aria-haspopup="dialog" aria-label="Open the clip and transcript from Tunde Bakare">
+                <span class="vw-len"><span class="vw-sr">Length </span>1:18</span>
+                <button class="vw-open" type="button" aria-haspopup="dialog" aria-label="Play this clip">
                   <svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 2.5v13L15 9Z"/></svg>
                 </button>
               </div>
@@ -379,23 +400,20 @@ body {
           </figure>
         </li>
       </ul>
+      <p class="vw-sample">Sample clips for a fictional brand. Photos on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a> by <a href="https://unsplash.com/@vincentdoerig?utm_source=component_library&amp;utm_medium=referral">Vincent Dörig</a>, <a href="https://unsplash.com/@nilankakariyawasam?utm_source=component_library&amp;utm_medium=referral">Nilanka Kariyawasam</a>, <a href="https://unsplash.com/@uniqueton?utm_source=component_library&amp;utm_medium=referral">Anton</a>, <a href="https://unsplash.com/@filipp_roman_photography?utm_source=component_library&amp;utm_medium=referral">Filipp Romanovski</a>, <a href="https://unsplash.com/@sanketshah?utm_source=component_library&amp;utm_medium=referral">Sanket Shah</a> and <a href="https://unsplash.com/@jakubzerdzicki?utm_source=component_library&amp;utm_medium=referral">Jakub Żerdzicki</a>.</p>
     </div>
 
     <dialog class="vw-dialog" aria-labelledby="vw-d-title">
-      <div class="vw-d">
+      <div class="vw-d" data-vw-body>
         <div class="vw-d-bar">
-          <p class="vw-d-count" data-vw-count>Clip 1 of 6</p>
+          <p class="vw-d-count" data-vw-count></p>
           <button class="vw-close" type="button" aria-label="Close" data-vw-close>
             <svg viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path d="m4 4 10 10M14 4 4 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
           </button>
         </div>
-        <div class="vw-slot" data-vw-slot>
-          <img src="https://images.unsplash.com/photo-1642354571956-d77dfd9596bb?w=900&amp;q=80&amp;auto=format&amp;fit=crop" alt="Hands gathering fresh tagliatelle beside a pasta machine on a floury table" style="object-position: 50% 45%" draggable="false">
-          <p class="vw-slot-note"><strong>Your customer’s video goes here</strong><span data-vw-len>1:12</span> sample clip</p>
-        </div>
+        <div class="vw-slot" data-vw-slot></div>
         <div class="vw-copy">
-          <h3 class="vw-d-title" id="vw-d-title" data-vw-title>Clip from Dani Okafor</h3>
-          <p class="vw-d-label">Full transcript</p>
+          <h3 class="vw-d-title" id="vw-d-title" data-vw-title></h3>
           <div class="vw-d-figure" data-vw-figure></div>
         </div>
         <div class="vw-d-nav">
@@ -424,8 +442,8 @@ body {
 
   const d = {
     count: dialog.querySelector('[data-vw-count]'),
+    body: dialog.querySelector('[data-vw-body]'),
     slot: dialog.querySelector('[data-vw-slot]'),
-    len: dialog.querySelector('[data-vw-len]'),
     title: dialog.querySelector('[data-vw-title]'),
     figure: dialog.querySelector('[data-vw-figure]'),
     live: dialog.querySelector('[data-vw-live]'),
@@ -434,14 +452,43 @@ body {
 
   root.setAttribute('data-js', '');
 
+  // A file becomes a <video>; a YouTube or Vimeo link becomes their player
+  const player = (link, name) => {
+    const tube = link.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([\w-]{6,})/);
+    const vimeo = link.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+    if (!tube && !vimeo) {
+      const video = document.createElement('video');
+      video.controls = true;
+      video.autoplay = true;
+      video.playsInline = true;
+      video.src = link;
+      video.setAttribute('aria-label', 'Video from ' + name);
+      return video;
+    }
+    const frame = document.createElement('iframe');
+    frame.src = tube ? 'https://www.youtube-nocookie.com/embed/' + tube[1] + '?autoplay=1&rel=0' : 'https://player.vimeo.com/video/' + vimeo[1] + '?autoplay=1';
+    frame.title = 'Video from ' + name;
+    frame.allow = 'autoplay; fullscreen; picture-in-picture';
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    frame.allowFullscreen = true;
+    return frame;
+  };
+
   const fill = (index, announce) => {
     current = (index + tiles.length) % tiles.length;
     const tile = tiles[current];
     const name = tile.querySelector('.vw-name').textContent;
     d.count.textContent = 'Clip ' + (current + 1) + ' of ' + tiles.length;
-    d.title.textContent = 'Clip from ' + name;
-    d.len.textContent = tile.dataset.vwLength + ' ';
-    d.slot.querySelector('img').replaceWith(tile.querySelector('img').cloneNode());
+    d.title.textContent = name;
+    const link = (tile.dataset.video || '').trim();
+    d.body.classList.toggle('has-video', !!link);
+    if (link) d.slot.replaceChildren(player(link, name));
+    else {
+      const note = document.createElement('p');
+      note.className = 'vw-slot-note';
+      note.textContent = 'Sample photo. The customer’s video plays here.';
+      d.slot.replaceChildren(tile.querySelector('img').cloneNode(), note);
+    }
     d.figure.replaceChildren(
       tile.querySelector('.vw-quote').cloneNode(true),
       tile.querySelector('.vw-cap').cloneNode(true)
@@ -450,7 +497,9 @@ body {
   };
 
   tiles.forEach((tile, i) => {
-    tile.querySelector('.vw-open').addEventListener('click', () => {
+    const open = tile.querySelector('.vw-open');
+    open.setAttribute('aria-label', 'Play the clip from ' + tile.querySelector('.vw-name').textContent);
+    open.addEventListener('click', () => {
       fill(i, false);
       d.live.textContent = '';
       dialog.showModal();
@@ -467,11 +516,13 @@ body {
     if (e.target === dialog) dialog.close();
   });
   dialog.addEventListener('keydown', (e) => {
+    if (e.target.closest('video')) return;
     if (e.key === 'ArrowRight') { e.preventDefault(); fill(current + 1, true); }
     else if (e.key === 'ArrowLeft') { e.preventDefault(); fill(current - 1, true); }
   });
   // Focus returns to the clip that was open last.
   dialog.addEventListener('close', () => {
+    d.slot.replaceChildren();
     const btn = tiles[current].querySelector('.vw-open');
     if (btn) btn.focus();
   });

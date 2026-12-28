@@ -6,14 +6,14 @@
   sig: 'your friend\'s name lands in the headline while you type it',
   crit: 'P5 H5 E5 S5 R5 V4 · weakest: S, a referral is a familiar offer; the name inside the headline makes it personal',
   waive: ['waive 38iii · $10 for Sam · the name is the one word the visitor writes, so its colour marks the blank they filled in'],
-  live: 'You both get $10 off the first box · an empty name falls back to "a friend", so the invitation for the first box can always be copied',
+  live: 'You both get $10 off the first box · the field starts empty and an empty name reads "a friend", so the invitation for the first box can always be copied',
   doc: {
-    what: 'Build a referral section for Larder, a fictional grocery box. The offer is simple: ten dollars for a friend and ten for you. Typing the friend\'s first name puts it straight into the headline, and the invitation is written for you, ready to copy.',
+    what: 'Build a referral section for Larder, a fictional grocery box. The offer is simple: ten dollars for a friend and ten for you. The field starts empty and the headline says "a friend". Typing the friend\'s first name puts it straight into the headline, and the invitation is written for you, ready to copy.',
     comp: 'The headline takes the top half in two giant lines, one for the friend and one for you, sized by the length of the name so that it always fits. Below, two columns: on the left the name field, three tones and the terms in one sentence; on the right the finished message in large type with the copy button under it. A thick line separates the halves. On phones the message follows the form.',
     art: 'Peach field and deep green ink, with a tomato red used only for the friend\'s name. SUSE at 800 for the headline and 600 for the message, which is set large like a quote. No boxes, no coupon shapes, no confetti. The name is underlined with a thick line so that it reads as a blank that was filled in.',
     inter: 'The headline updates on every keystroke, with the first letter made a capital and the length kept to 12 characters so that the line never breaks badly. Three tones, "Friendly", "Short" and "Nagging", rewrite the message. The button reads "Copy Sam\'s invitation" and copies the full text with the link. On devices with a share sheet, a second button opens it.',
     acc: 'The field has a visible label and a hint. The headline is not announced on each key; the button text and the status line carry the result. The tones are radio buttons. If the clipboard is blocked, the message is selected so it can be copied by hand. There is no movement in the section. With scripting off, the headline reads "$10 for a friend."',
-    content: 'Headline: "$10 for Sam. $10 for you." Terms: "You both get $10 off the first box. It lands in your account when theirs is delivered." Three messages in the voice of one person writing to another, each with the code. The code and the amounts are samples.',
+    content: 'Headline: "$10 for a friend. $10 for you." Terms: "You both get $10 off the first box. It lands in your account when theirs is delivered." Three messages in the voice of one person writing to another, each with the code. The code and the amounts are samples. To use your own, type over the headline and keep the `data-name` tag around the words that the name should replace; a plain headline without it also works and is fitted to the page. The three messages are the `data-note` of each tone, with `{name}` where the name goes and `{link}` for the address in `data-link`.',
     accept: ['An empty field reads "a friend" everywhere.', 'The copied text is exactly the text on screen.', 'A 12-letter name fits on one line at 320px.', 'The tone changes the message and nothing else.', 'The share button appears only where sharing works.'] } }
 === css
 :root {
@@ -28,6 +28,7 @@
 
 .rf { display: grid; grid-template-rows: 1fr auto; padding: 36px max(40px, calc((100% - 1480px) / 2)) 28px; }
 .rf-title { align-self: center; padding-bottom: 24px; font-size: min(17vw, var(--rf-fit, 11vw), 15rem); font-weight: 800; line-height: 0.92; letter-spacing: -0.06em; }
+.rf-title:not(:has([data-name])) { font-size: 12rem; letter-spacing: -0.05em; }
 .rf-title > span { display: block; width: max-content; white-space: nowrap; }
 .rf-name { color: var(--rf-red); text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.08em; text-decoration-skip-ink: none; }
 
@@ -65,11 +66,12 @@
   <div class="rf-low">
     <div class="rf-form">
       <label for="rf-field">Your friend’s first name</label>
-      <input class="rf-field" id="rf-field" type="text" maxlength="12" autocomplete="off" autocapitalize="words" spellcheck="false" value="Sam" data-field>
-      <fieldset class="rf-tones" aria-label="Tone of the invitation" data-tones>
-        <label><input type="radio" name="rf-tone" value="0" checked>Friendly</label>
-        <label><input type="radio" name="rf-tone" value="1">Short</label>
-        <label><input type="radio" name="rf-tone" value="2">Nagging</label>
+      <input class="rf-field" id="rf-field" type="text" maxlength="12" autocomplete="off" autocapitalize="words" spellcheck="false" data-field>
+      <!-- The three messages. {name} is the friend, {link} is the address in data-link. -->
+      <fieldset class="rf-tones" aria-label="Tone of the invitation" data-tones data-link="larder.example/pear-42">
+        <label><input type="radio" name="rf-tone" data-note="Hi {name}, I get a box of groceries from Larder and it has saved my Sundays. Here is $10 off your first one: {link}" checked>Friendly</label>
+        <label><input type="radio" name="rf-tone" data-note="{name}: $10 off good groceries. {link}">Short</label>
+        <label><input type="radio" name="rf-tone" data-note="{name}, you said you would cook more. That was in March. Here is $10 to begin with: {link}">Nagging</label>
       </fieldset>
       <p class="rf-terms">You both get $10 off the first box. Yours arrives when theirs does. Sample offer and code.</p>
     </div>
@@ -84,16 +86,21 @@
   </div>
 </section>
 === js
-const LINK = 'larder.example/pear-42';
-const NOTES = [
-  (n) => `${n ? `Hi ${n}` : 'Hi'}, I get a box of groceries from Larder and it has saved my Sundays. Here is $10 off your first one: ${LINK}`,
-  (n) => `${n ? `${n}: ` : ''}$10 off good groceries. ${LINK}`,
-  (n) => `${n ? `${n}, you` : 'You'} said you would cook more. That was in March. Here is $10 to begin with: ${LINK}`,
-];
+{{kit:headline}}
+// Without a name, the word and the comma after it go, and the sentence starts with a capital.
+const note = (name) => {
+  const t = $('[data-tones] :checked').dataset.note.replace('{link}', $('[data-tones]').dataset.link);
+  if (name) return t.replaceAll('{name}', name);
+  const bare = t.replace(/ ?\{name\}/g, '').replace(/^[,:;]\s*/, '');
+  return bare[0].toUpperCase() + bare.slice(1);
+};
 const title = $('.rf-title'), field = $('[data-field]'), text = $('[data-text]'), say = $('[data-say]');
+
+const nobody = $('[data-name]')?.textContent;
 
 // The headline is measured at 100px and then scaled, so every name fits on one line.
 function fit() {
+  if (!$('[data-name]')) { fitHeadline(title, { lines: 3, room: () => ({ width: title.clientWidth, height: Math.max(220, Math.min(innerHeight, 860) - $('.rf-low').offsetHeight - 100) }) }); return; }
   title.style.fontSize = '100px';
   const wide = Math.max(...[...title.children].map((x) => x.getBoundingClientRect().width));
   title.style.fontSize = '';
@@ -101,9 +108,9 @@ function fit() {
 }
 function write() {
   const raw = field.value.trim(), name = raw && raw[0].toUpperCase() + raw.slice(1);
-  $('[data-name]').textContent = name || 'a friend';
+  if ($('[data-name]')) $('[data-name]').textContent = name || nobody;
+  text.textContent = note(name);
   fit();
-  text.textContent = NOTES[$('[data-tones] :checked').value](name);
   $('[data-copy]').textContent = name ? `Copy ${name}${/s$/i.test(name) ? '’' : '’s'} invitation` : 'Copy the invitation';
   say.textContent = '';
 }

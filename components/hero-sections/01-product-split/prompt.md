@@ -1,6 +1,6 @@
 # Product Split
 
-Build a hero for Duebird, a fictional invoicing app. The page is split in two: words on white, and an invoice standing in a blue sky. The invoice is a sheet of paper in real 3D that folds into a paper plane along true creases, flies over both halves and comes back unfolded, stamped as paid.
+Build a hero for Duebird, a fictional invoicing app. The page is split in two: words on white, and an invoice standing in a blue sky. The invoice is a sheet of paper in real 3D that folds into a paper plane along true creases, flies over both halves and comes back unfolded, stamped as paid. Everything on the sheet is read from the page, so it can just as well be a quote that comes back accepted, a booking that comes back confirmed or an order that comes back packed.
 
 ## Composition
 
@@ -25,7 +25,7 @@ Match these values. They were measured from the finished component.
 
 **Type and sizes**
 
-- Largest words ("Get paid") at 1440px wide: Funnel Display, 156.8px, weight 800, line height 0.92, letter spacing -0.055em. At 390px wide: 85.8px.
+- Largest words ("Get paid") at 1440px wide: Funnel Display, 156.8px, weight 800, line height 0.92, letter spacing -0.055em. At 390px wide: 85.7px.
 - Body text: Funnel Display, 24px, weight 500, line height 1.25, letter spacing -0.015em, in `#0c1f45`.
 - Main button "Send a free invoice": 60px tall, corners 8px, side padding 32px, 20px at weight 700, `#fafcfd` on `#0c1f45`. Full width on phones.
 
@@ -39,7 +39,7 @@ The headline is a real h1. The slider has a name and says which step it is on. T
 
 ## Content
 
-Headline: "Get paid without chasing." Sentence: "Duebird keeps flying back until the invoice is paid." Button: "Send a free invoice". Three sample invoices with fictional clients. Say that the clients and amounts are samples.
+Headline: "Get paid without chasing." Sentence: "Duebird keeps flying back until the invoice is paid." Button: "Send a free invoice". Three sample invoices with fictional clients. Say that the clients and amounts are samples. To use your own words, type plain text over the heading, and change the three sheets in the HTML: a title and a number, two short facts, two lines with a price, a total and a last line. The stamp, the note before the throw, the note after it and the button for the next sheet are the attributes "data-stamp", "data-ask", "data-done" and "data-next" of each sheet. Long words are set smaller, never cut. No photo is needed.
 
 ## Dependencies
 

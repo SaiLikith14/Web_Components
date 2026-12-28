@@ -1,18 +1,18 @@
 === meta
 { dir: 'cards/11-coverflow-albums', p: 'cf', title: 'Coverflow Albums', brand: 'Low Tide Records', style: 'Sleeves in perspective', diff: 'advanced', genre: 'atmospheric',
-  summary: 'Record sleeves you flick through in perspective, with a reflection below and the track list of the front one.',
-  interaction: 'Drag, swipe, use the arrows or press a sleeve to bring it forward and read its tracks.',
+  summary: 'Record sleeves you flick through in perspective, with the track list and a listen button for the front one.',
+  interaction: 'Drag, swipe, use the arrows or press a sleeve to bring it forward, read its tracks and listen.',
   fonts: ['Red Hat Display:wght@400;500;700;900'],
   sig: 'the sleeves turn in step with your finger, and every photo was chosen to pass for a real cover',
   crit: 'P5 H5 E5 S5 R5 V4 · weakest: V, coverflow is an old favourite; strong covers and a working track list bring it back to use',
   doc: {
-    what: 'Build a coverflow for Low Tide Records, a fictional record label. Seven square sleeves stand in a row in perspective. The front one faces you and the others lean away on both sides. Under them is the track list of the front record.',
-    comp: 'A headline at the top left and two arrow buttons at the top right. The sleeves run across the full width of the section, with the front one in the centre at up to 360px. A short reflection falls under each. Below them, the title and artist of the record stand on the left, and its five tracks with their lengths on the right in one column. On phones the sleeve is 60% of the width and the tracks follow the title.',
+    what: 'Build a coverflow for Low Tide Records, a fictional record label. Seven square sleeves stand in a row in perspective. The front one faces you and the others turn away a little on both sides, open enough to see each cover. Under them is the track list of the front record.',
+    comp: 'A headline at the top left and two arrow buttons at the top right. The sleeves run across the full width of the section, with the front one in the centre at up to 360px. A short reflection falls under each. Below them, the title, the artist, the price and one solid link to listen stand on the left, and its five tracks with their lengths on the right in one column. On phones the sleeve is 60% of the width and the tracks follow the title.',
     art: 'A soft lilac field with near-black text, so the dark covers stand out like objects on a shelf. Set everything in Red Hat Display, 900 for the title. Covers have square corners, no border and nothing printed on them. The reflection is a flipped copy that fades out, at a quarter of full strength.',
     inter: 'One number describes the position of the row. Dragging changes it directly, letting go rounds it to a sleeve with a little momentum, and the arrows change it by one. From that number each sleeve gets its place, turn and depth with `transform`. Pressing a side sleeve brings it forward. The track list changes as soon as a new sleeve leads.',
     acc: 'Sleeves are buttons named after their record, and the front one has `aria-current`. The arrow keys work on the row. The title is announced when it changes. The first and last positions switch off an arrow. Reduced motion jumps between positions without easing. With scripting off, the sleeves become a row that scrolls sideways and all track lists are shown.',
-    content: 'Headline: "Seven records for late hours." Seven invented records with invented artists and five tracks each. Add up the total time from the track lengths. Say that they are samples and credit the photographers.',
-    accept: ['The front sleeve is always the one in the track list.', 'Dragging follows the pointer without lag.', 'The total time matches the tracks.', 'Side sleeves can be pressed.', 'The page still scrolls when a touch starts on the sleeves.'] } }
+    content: 'Headline: "Seven records for late hours." It is plain text and wraps by itself. Seven invented records with invented artists, a price, a link and five tracks each, all typed in the HTML in the same order as the covers. Any square crop works as a cover, so it also suits podcasts and books. Add up the total time from the track lengths. Say that they are samples and credit the photographers.',
+    accept: ['The front sleeve is always the one in the track list.', 'Dragging follows the pointer without lag.', 'The total time matches the tracks.', 'Side sleeves can be pressed.', 'Every record has its own link.', 'The page still scrolls when a touch starts on the sleeves.'] } }
 === css
 :root {
   --cf-bg: oklch(83% 0.06 300);
@@ -40,10 +40,10 @@
 .cf-sleeve { display: block; width: 100%; padding: 0; border: 0; background: var(--cf-wait); cursor: pointer; }
 .cf-row img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; pointer-events: none; user-select: none; }
 .cf-mirror { display: none; }
-.cf[data-js] .cf-row { position: relative; display: block; height: calc(var(--cf-size) * 1.28); padding: 0; overflow: visible; perspective: 1200px; touch-action: pan-y; cursor: grab; }
+.cf[data-js] .cf-row { position: relative; display: block; height: calc(var(--cf-size) * 1.2); padding: 0; overflow: visible; perspective: 1200px; touch-action: pan-y; cursor: grab; }
 .cf[data-js] .cf-row[data-drag] { cursor: grabbing; }
 .cf[data-js] .cf-row li { position: absolute; left: calc(50% - var(--cf-size) / 2); top: 0; will-change: transform; }
-.cf[data-js] .cf-mirror { display: block; height: calc(var(--cf-size) * 0.26); margin-top: 4px; overflow: hidden; opacity: 0.28; mask-image: linear-gradient(var(--cf-ink), transparent); }
+.cf[data-js] .cf-mirror { display: block; height: calc(var(--cf-size) * 0.18); margin-top: 4px; overflow: hidden; opacity: 0.28; mask-image: linear-gradient(var(--cf-ink), transparent); }
 .cf[data-js] .cf-mirror img { transform: scaleY(-1); }
 
 .cf-discs { padding-inline: var(--cf-side); }
@@ -51,6 +51,9 @@
 .cf-disc + .cf-disc { margin-top: 32px; }
 .cf-disc h3 { font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.75rem); font-weight: 900; line-height: 1; letter-spacing: -0.045em; overflow-wrap: break-word; }
 .cf-disc p { margin-top: 8px; color: var(--cf-soft); }
+.cf-play { display: inline-flex; align-items: center; min-height: 52px; margin-top: 16px; padding: 0 28px; border-radius: 26px; background: var(--cf-ink); color: var(--cf-bg); font-weight: 700; text-decoration: none; white-space: nowrap; }
+.cf-play:hover { background: var(--cf-wait); }
+.cf-play:active { transform: scale(0.98); }
 .cf-disc ol { display: grid; gap: 4px; list-style: none; }
 .cf-disc li { display: flex; justify-content: space-between; gap: 16px; }
 .cf-disc time { font-variant-numeric: tabular-nums; }
@@ -64,7 +67,7 @@
   .cf-disc { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .cf-arrow:active { transform: none; }
+  .cf-arrow:active, .cf-play:active { transform: none; }
 }
 === html
 <section class="cf" aria-labelledby="cf-title">
@@ -85,15 +88,15 @@
     <li><button class="cf-sleeve" type="button">{{img:11-sleeves:6:800}}</button></li>
   </ul>
   <div class="cf-discs" data-discs>
-    <article class="cf-disc"><div><h3>No One on the Common</h3><p>Pale Orchard<span data-total></span></p></div><ol><li>First Bus <time>3:12</time></li><li>Grey Coat <time>4:05</time></li><li>The Trees Lean In <time>5:31</time></li><li>Breath You Can See <time>2:48</time></li><li>Turn Back Here <time>4:40</time></li></ol></article>
-    <article class="cf-disc"><div><h3>Peach and Salt</h3><p>Marisol Quay<span data-total></span></p></div><ol><li>Low Water <time>3:20</time></li><li>Towel on the Rail <time>2:55</time></li><li>Undertow <time>4:18</time></li><li>All the Same Blue <time>3:46</time></li><li>Shell Phone <time>3:02</time></li></ol></article>
-    <article class="cf-disc"><div><h3>Last Tram, Pink Rain</h3><p>Neon Umbrella<span data-total></span></p></div><ol><li>Platform Two <time>4:11</time></li><li>Wet Rails <time>3:37</time></li><li>Your Side of the Street <time>4:52</time></li><li>Signal Red <time>3:09</time></li><li>Nobody Walks Slowly <time>5:06</time></li></ol></article>
-    <article class="cf-disc"><div><h3>One Tree, Good Shade</h3><p>The Dry Season<span data-total></span></p></div><ol><li>Noon <time>5:14</time></li><li>Water at the Next Town <time>4:27</time></li><li>Orange, Then Violet <time>6:03</time></li><li>Goats <time>1:58</time></li><li>Long Shadow <time>4:44</time></li></ol></article>
-    <article class="cf-disc"><div><h3>Hands on the Wheel</h3><p>Fast Weather<span data-total></span></p></div><ol><li>Ring Road <time>2:59</time></li><li>Tail Lights <time>3:33</time></li><li>Third Exit <time>3:15</time></li><li>Open Window <time>4:21</time></li><li>Home by Two <time>3:50</time></li></ol></article>
-    <article class="cf-disc"><div><h3>Gold Before Supper</h3><p>Ida Fenn<span data-total></span></p></div><ol><li>Haze <time>4:36</time></li><li>Skipping Stones <time>3:08</time></li><li>Warm on One Side <time>3:57</time></li><li>Boats Come Back <time>5:22</time></li><li>Put the Light On <time>4:01</time></li></ol></article>
-    <article class="cf-disc"><div><h3>Yellow Line</h3><p>Exit Music Club<span data-total></span></p></div><ol><li>Sodium <time>3:44</time></li><li>Slow Shutter <time>4:16</time></li><li>Underpass <time>2:39</time></li><li>Blur <time>5:10</time></li><li>Yellow Line <time>4:33</time></li></ol></article>
+    <article class="cf-disc"><div><h3>No One on the Common</h3><p>Pale Orchard<span data-total></span>, $18 on vinyl</p><a class="cf-play" href="#no-one-on-the-common">Listen and buy</a></div><ol><li>First Bus <time>3:12</time></li><li>Grey Coat <time>4:05</time></li><li>The Trees Lean In <time>5:31</time></li><li>Breath You Can See <time>2:48</time></li><li>Turn Back Here <time>4:40</time></li></ol></article>
+    <article class="cf-disc"><div><h3>Peach and Salt</h3><p>Marisol Quay<span data-total></span>, $16 on vinyl</p><a class="cf-play" href="#peach-and-salt">Listen and buy</a></div><ol><li>Low Water <time>3:20</time></li><li>Towel on the Rail <time>2:55</time></li><li>Undertow <time>4:18</time></li><li>All the Same Blue <time>3:46</time></li><li>Shell Phone <time>3:02</time></li></ol></article>
+    <article class="cf-disc"><div><h3>Last Tram, Pink Rain</h3><p>Neon Umbrella<span data-total></span>, $18 on vinyl</p><a class="cf-play" href="#last-tram-pink-rain">Listen and buy</a></div><ol><li>Platform Two <time>4:11</time></li><li>Wet Rails <time>3:37</time></li><li>Your Side of the Street <time>4:52</time></li><li>Signal Red <time>3:09</time></li><li>Nobody Walks Slowly <time>5:06</time></li></ol></article>
+    <article class="cf-disc"><div><h3>One Tree, Good Shade</h3><p>The Dry Season<span data-total></span>, $20 on vinyl</p><a class="cf-play" href="#one-tree-good-shade">Listen and buy</a></div><ol><li>Noon <time>5:14</time></li><li>Water at the Next Town <time>4:27</time></li><li>Orange, Then Violet <time>6:03</time></li><li>Goats <time>1:58</time></li><li>Long Shadow <time>4:44</time></li></ol></article>
+    <article class="cf-disc"><div><h3>Hands on the Wheel</h3><p>Fast Weather<span data-total></span>, $16 on vinyl</p><a class="cf-play" href="#hands-on-the-wheel">Listen and buy</a></div><ol><li>Ring Road <time>2:59</time></li><li>Tail Lights <time>3:33</time></li><li>Third Exit <time>3:15</time></li><li>Open Window <time>4:21</time></li><li>Home by Two <time>3:50</time></li></ol></article>
+    <article class="cf-disc"><div><h3>Gold Before Supper</h3><p>Ida Fenn<span data-total></span>, $18 on vinyl</p><a class="cf-play" href="#gold-before-supper">Listen and buy</a></div><ol><li>Haze <time>4:36</time></li><li>Skipping Stones <time>3:08</time></li><li>Warm on One Side <time>3:57</time></li><li>Boats Come Back <time>5:22</time></li><li>Put the Light On <time>4:01</time></li></ol></article>
+    <article class="cf-disc"><div><h3>Yellow Line</h3><p>Exit Music Club<span data-total></span>, $20 on vinyl</p><a class="cf-play" href="#yellow-line">Listen and buy</a></div><ol><li>Sodium <time>3:44</time></li><li>Slow Shutter <time>4:16</time></li><li>Underpass <time>2:39</time></li><li>Blur <time>5:10</time></li><li>Yellow Line <time>4:33</time></li></ol></article>
   </div>
-  <p class="cf-credit">Sample records and artists. {{credit:11-sleeves}}</p>
+  <p class="cf-credit">Sample records, artists and prices. {{credit:11-sleeves}}</p>
 </section>
 === js
 const row = $('[data-row]'), covers = [...row.children], sleeves = $$('.cf-sleeve'), discs = $$('.cf-disc');
@@ -124,7 +127,7 @@ function draw() {
   const size = covers[0].offsetWidth;
   covers.forEach((li, i) => {
     const d = i - pos, near = clamp(d, -1, 1);
-    li.style.transform = `translateX(${(near * 0.66 + (d - near) * 0.34) * size}px) translateZ(${-Math.abs(near) * 130}px) rotateY(${near * -56}deg)`;
+    li.style.transform = `translateX(${(near * 0.86 + (d - near) * 0.62) * size}px) translateZ(${-Math.abs(near) * 150}px) rotateY(${near * -28}deg)`;
     li.style.zIndex = 50 - Math.round(Math.abs(d) * 5);
   });
   const now = Math.round(clamp(pos, 0, LAST));
@@ -134,7 +137,7 @@ function draw() {
   sleeves.forEach((b, i) => { if (i === now) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
 }
 function glide(now) {
-  pos += (goal - pos) * (1 - Math.exp(-Math.min(64, now - then) / 95)); // The same speed at any frame rate
+  pos += (goal - pos) * (1 - Math.exp(-Math.max(0, Math.min(64, now - then)) / 95)); // The same speed at any frame rate
   then = now;
   const done = Math.abs(goal - pos) < 0.002;
   if (done) pos = goal;

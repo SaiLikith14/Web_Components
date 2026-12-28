@@ -4,34 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bottom Dock navbar for Pace</title>
-<meta name="description" content="A running app's bottom tab bar that becomes a floating, magnifying dock on desktop, with a sliding coral indicator and arrow-key tabs.">
+<meta name="description" content="A running app's bottom tab bar on phones and a plain top bar on laptops, with a coral pill that slides to the page you are on.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* Hallmark · navbar · custom · component scope · nav: bottom tab bar on phones, floating centred dock on desktop · footer: none · signature: icons swell toward the pointer like a desk dock while a coral marker slides to the chosen tab */
-/* Hallmark · pre-emit critique: P4 H4 E5 S4 R5 V4 · weakest: S, tab bars are a solved pattern; the stride mark, the coral pill that turns into a slim marker on desktop, and the dock swell make it Pace's */
+/* Hallmark · navbar · custom · component scope · nav: bottom tab bar on phones, sticky top bar on laptops · footer: none · signature: one coral pill slides to the chosen link while the icons swell toward the pointer */
+/* Hallmark · pre-emit critique: P4 H4 E5 S4 R5 V4 · weakest: S, tab bars are a solved pattern; the stride mark, the coral pill that grows to hold the whole link on laptops, and the swelling icons make it Pace's */
 :root {
   --dk-page: oklch(96.5% 0.008 255);
   --dk-page-ink: oklch(27% 0.04 262);
   --dk-page-muted: oklch(47% 0.025 260);
   --dk-page-block: oklch(91% 0.012 255);
   --dk-navy: oklch(23% 0.05 262);
-  --dk-raise: oklch(30% 0.055 262);
-  --dk-rule: oklch(37% 0.05 262);
   --dk-text: oklch(97% 0.008 255);
   --dk-slate: oklch(79% 0.025 255);
   --dk-coral: oklch(73% 0.16 32);
   --dk-coral-ink: oklch(22% 0.05 262);
   --dk-focus: oklch(86% 0.1 40);
-  --dk-shadow: oklch(23% 0.05 262 / 0.28);
   --dk-font: "Sora", "Segoe UI", system-ui, sans-serif;
 }
 
 html { scroll-padding-bottom: 112px; }
 html, body { margin: 0; overflow-x: clip; }
 body {
+  box-sizing: border-box;
+  padding-bottom: calc(84px + env(safe-area-inset-bottom)); /* room for the dock on phones */
   display: flex;
   flex-direction: column;
   min-height: 100dvh;
@@ -96,7 +95,7 @@ body {
 }
 .dk-brand svg { width: 24px; height: 24px; color: var(--dk-coral); }
 
-.dk-nav { position: relative; flex: 1; min-width: 0; --dk-i: 0; }
+.dk-nav { position: relative; flex: 1; min-width: 0; }
 .dk-tabs { position: relative; z-index: 1; display: flex; }
 .dk-tabs li { flex: 1 1 0; min-width: 0; }
 .dk-tab {
@@ -105,37 +104,42 @@ body {
   align-items: center;
   gap: 4px;
   min-height: 64px;
-  padding: 8px 4px;
+  padding: 8px 2px;
   color: var(--dk-slate);
   font-size: 0.75rem;
   font-weight: 500;
-  white-space: nowrap;
+  line-height: 1.2;
+  text-align: center;
 }
-.dk-tab:hover { color: var(--dk-text); }
+.dk .dk-tab { color: var(--dk-slate); }
+.dk .dk-tab:hover { color: var(--dk-text); }
 .dk-tab:active .dk-ico svg { transform: scale(0.92); }
 .dk-ico {
   display: grid;
   place-items: center;
   width: 56px;
   height: 32px;
-  transform-origin: 50% 100%;
-  transform: translateY(var(--dk-y, 0px)) scale(var(--dk-s, 1));
+  border-radius: 16px;
+  transform: scale(var(--dk-s, 1));
   transition: transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .dk-ico svg { width: 24px; height: 24px; transition: transform 120ms ease; }
-.dk-tab[aria-current="page"],
-.dk-tab[aria-selected="true"] { color: var(--dk-text); font-weight: 600; }
+.dk .dk-tab[aria-current="page"],
+.dk .dk-tab[aria-selected="true"] { color: var(--dk-text); font-weight: 600; }
 .dk-tab[aria-current="page"] .dk-ico,
 .dk-tab[aria-selected="true"] .dk-ico { color: var(--dk-coral-ink); }
 
+.dk:not([data-js]) .dk-tab[aria-current="page"] .dk-ico { background: var(--dk-coral); }
+
+/* The pill. The script puts it behind the current link, whatever its width. */
 .dk-ind {
   position: absolute;
   top: 0;
   bottom: 0;
   left: 0;
-  width: 20%;
+  width: var(--dk-w, 0px);
   pointer-events: none;
-  transform: translateX(calc(var(--dk-i) * 100%));
+  transform: translateX(var(--dk-x, 0px));
   transition: transform 340ms cubic-bezier(0.3, 0.75, 0.2, 1);
 }
 .dk-ind::before {
@@ -154,27 +158,32 @@ body {
   .dk-brand { display: none; }
 }
 
-/* Desktop: a floating dock that swells toward the pointer */
+/* Laptops: a plain bar at the top of the page */
 @media (min-width: 768px) {
-  html { scroll-padding-bottom: 136px; }
+  html { scroll-padding: 88px 0 0; }
+  body { padding-bottom: 0; }
 
-  .dk { bottom: 24px; display: flex; justify-content: center; pointer-events: none; }
+  .dk { position: sticky; top: 0; bottom: auto; }
   .dk-dock {
     align-items: center;
-    gap: 8px;
-    padding: 8px 12px;
-    border-radius: 24px;
-    box-shadow: 0 16px 40px var(--dk-shadow);
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 68px;
+    padding: 8px max(24px, calc((100% - 1200px) / 2));
+    border-radius: 0;
   }
-  .dk-brand { align-self: stretch; padding: 0 20px 0 8px; margin-right: 4px; border-right: 1px solid var(--dk-rule); }
-  .dk-nav { flex: none; }
-  .dk-tabs li { flex: none; width: 80px; }
-  .dk-tab { min-height: 68px; padding: 8px 4px 12px; }
-  .dk-ico { width: 40px; height: 32px; }
-  .dk-ico svg { width: 26px; height: 26px; }
-  .dk-tab[aria-current="page"] .dk-ico,
-  .dk-tab[aria-selected="true"] .dk-ico { color: var(--dk-coral); }
-  .dk-ind::before { top: auto; bottom: 4px; width: 24px; height: 3px; margin-left: -12px; border-radius: 2px; }
+  .dk-brand { min-height: 48px; font-size: 1.375rem; }
+  .dk-brand svg { width: 28px; height: 28px; }
+  .dk-nav { flex: 0 1 auto; }
+  .dk-tabs { gap: 4px; }
+  .dk-tabs li { flex: 0 1 auto; }
+  .dk-tab { flex-direction: row; gap: 8px; height: 100%; min-height: 48px; padding: 4px 16px 4px 12px; font-size: 0.9375rem; text-align: left; }
+  .dk-ico { flex: none; width: 24px; height: 24px; }
+  .dk .dk-tab[aria-current="page"],
+  .dk .dk-tab[aria-selected="true"] { color: var(--dk-coral-ink); }
+  .dk:not([data-js]) .dk-tab[aria-current="page"] { border-radius: 24px; background: var(--dk-coral); }
+  .dk-ind::before { inset: 0; width: auto; height: auto; margin: 0; border-radius: 24px; }
+  .dk-tab:focus-visible { outline-offset: 2px; border-radius: 24px; }
   .dk[data-mag] .dk-ico { transition-duration: 90ms; }
 }
 
@@ -193,8 +202,8 @@ body {
 .demo-page :where(img) { display: block; width: 100%; object-fit: cover; }
 .demo-page :where(a) { color: inherit; text-underline-offset: 4px; }
 .demo-page :where(a, button, [tabindex="0"]):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-.demo-page { max-width: 960px; margin-inline: auto; padding: 24px 16px 128px; }
-@media (min-width: 768px) { .demo-page { padding: 48px 32px 176px; } }
+.demo-page { max-width: 960px; margin-inline: auto; padding: 24px 16px 32px; }
+@media (min-width: 768px) { .demo-page { padding: 48px 32px 96px; } }
 .demo-page section { display: grid; gap: 24px; padding-bottom: 48px; }
 .demo-page section[hidden] { display: none; }
 .demo-page section:focus-visible { outline: 2px solid var(--dk-page-ink); outline-offset: 8px; border-radius: 8px; }
@@ -214,10 +223,10 @@ body {
 <header class="dk">
   <a class="dk-skip" href="#main">Skip to content</a>
   <div class="dk-dock">
-    <p class="dk-brand">
+    <a class="dk-brand" href="#main">
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 17 10 7l4 6 3-4 3 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <span>Pace</span>
-    </p>
+    </a>
     <nav class="dk-nav" aria-label="Main">
       <ul class="dk-tabs">
         <li><a class="dk-tab" href="#dk-today" aria-current="page"><span class="dk-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span>Today</span></a></li>
@@ -267,22 +276,36 @@ body {
   const list = root.querySelector('.dk-tabs');
   const dock = root.querySelector('.dk-dock');
   const tabs = Array.from(root.querySelectorAll('.dk-tab'));
-  const panels = tabs.map((t) => document.getElementById(t.getAttribute('href').slice(1)));
-  if (!tabs.length || panels.some((p) => !p)) return;
+  if (!tabs.length) return;
   root.setAttribute('data-js', '');
 
-  // Upgrade the links to the tabs pattern; without scripting they stay anchor links.
-  list.setAttribute('role', 'tablist');
-  list.setAttribute('aria-label', 'Pace sections');
-  list.querySelectorAll('li').forEach((li) => li.setAttribute('role', 'presentation'));
-  tabs.forEach((t, i) => {
-    t.id = 'dk-tab-' + i;
-    t.setAttribute('role', 'tab');
-    t.setAttribute('aria-controls', panels[i].id);
-    panels[i].setAttribute('role', 'tabpanel');
-    panels[i].setAttribute('aria-labelledby', t.id);
-    panels[i].tabIndex = 0;
-  });
+  // The pill sits behind the current link.
+  let current = Math.max(0, tabs.findIndex((t) => t.getAttribute('aria-current') === 'page'));
+  const place = () => {
+    nav.style.setProperty('--dk-x', tabs[current].parentNode.offsetLeft + 'px');
+    nav.style.setProperty('--dk-w', tabs[current].parentNode.offsetWidth + 'px');
+  };
+  place();
+  new ResizeObserver(place).observe(list);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+
+  // In an app, every link can open a section of the same page (href="#dk-runs"): then they work as tabs.
+  // If your links go to other pages, they stay ordinary links and none of this runs.
+  const panels = tabs.map((t) => { const to = t.getAttribute('href'); return to[0] === '#' && document.getElementById(to.slice(1)); });
+  const app = panels.every(Boolean);
+  if (app) {
+    list.setAttribute('role', 'tablist');
+    list.setAttribute('aria-label', 'Pace sections');
+    list.querySelectorAll('li').forEach((li) => li.setAttribute('role', 'presentation'));
+    tabs.forEach((t, i) => {
+      t.id = 'dk-tab-' + i;
+      t.setAttribute('role', 'tab');
+      t.setAttribute('aria-controls', panels[i].id);
+      panels[i].setAttribute('role', 'tabpanel');
+      panels[i].setAttribute('aria-labelledby', t.id);
+      panels[i].tabIndex = 0;
+    });
+  }
 
   const select = (i, focus) => {
     tabs.forEach((t, n) => {
@@ -292,20 +315,20 @@ body {
       t.removeAttribute('aria-current');
       panels[n].hidden = !on;
     });
-    nav.style.setProperty('--dk-i', String(i));
+    current = i;
+    place();
     if (focus) tabs[i].focus();
   };
 
-  const start = tabs.findIndex((t) => t.getAttribute('aria-current') === 'page');
-  select(start === -1 ? 0 : start, false);
+  if (app) select(current, false);
 
-  tabs.forEach((t, i) => {
+  if (app) tabs.forEach((t, i) => {
     t.addEventListener('click', (e) => {
       e.preventDefault();
       select(i, false);
     });
   });
-  list.addEventListener('keydown', (e) => {
+  if (app) list.addEventListener('keydown', (e) => {
     const i = tabs.indexOf(document.activeElement);
     if (i === -1) return;
     let next = -1;
@@ -319,7 +342,7 @@ body {
     select(next, true);
   });
 
-  // Desktop dock: icons near the pointer grow and lift, scale and translate only.
+  // Laptops: icons near the pointer swell a little.
   const wide = window.matchMedia('(min-width: 768px)');
   const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
   const icons = tabs.map((t) => t.querySelector('.dk-ico'));
@@ -334,8 +357,7 @@ body {
         const d = Math.abs(pointerX - (r.left + r.width / 2));
         f = Math.max(0, 1 - (d / 150) ** 2);
       }
-      icons[i].style.setProperty('--dk-s', (1 + 0.5 * f).toFixed(3));
-      icons[i].style.setProperty('--dk-y', (-10 * f).toFixed(1) + 'px');
+      icons[i].style.setProperty('--dk-s', (1 + 0.3 * f).toFixed(3));
     });
   };
   const queue = () => { if (!frame) frame = window.requestAnimationFrame(apply); };

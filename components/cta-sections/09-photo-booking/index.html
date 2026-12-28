@@ -21,6 +21,8 @@
   --ph-pale: oklch(97% 0.014 78);
   --ph-sky: oklch(76% 0.075 210);
   --ph-line: oklch(74% 0.045 75);
+  --ph-haze: oklch(90% 0.045 205);
+  --ph-err: oklch(45% 0.17 28);
   --ph-focus: var(--ph-ink);
   --ph-font: "Kumbh Sans", "Segoe UI", sans-serif;
   --ph-face: "Forum", Georgia, serif;
@@ -40,32 +42,35 @@ body { background: var(--ph-bg); color: var(--ph-ink); font-family: var(--ph-fon
 .ph { position: relative; display: grid; grid-template-rows: 1fr auto; }
 .ph-view { position: relative; min-height: 0; background: var(--ph-sky); }
 .ph-view img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
-.ph-words { position: relative; padding: clamp(20px, 2vw, 40px) max(40px, calc((100% - 1560px) / 2)); }
+.ph-words { position: relative; padding: clamp(20px, 2vw, 40px) max(40px, calc((100% - 1560px) / 2)) 64px; background: linear-gradient(color-mix(in oklch, var(--ph-haze) 72%, transparent), color-mix(in oklch, var(--ph-haze) 62%, transparent) 55%, transparent); }
 .ph-title { max-width: 100%; font: 400 clamp(3rem, 9.4vw, 8.5rem)/0.92 var(--ph-face); letter-spacing: -0.035em; overflow-wrap: break-word; }
 .ph-credit { position: absolute; right: 0; bottom: 0; padding: 0 16px; background: var(--ph-bg); font-size: 0.875rem; }
 .ph-credit a { display: inline-block; padding-block: 8px; color: inherit; }
 
-.ph-band { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; gap: 24px clamp(24px, 3.4vw, 64px); padding: 24px max(40px, calc((100% - 1560px) / 2)); background: var(--ph-bg); }
+.ph-band { display: grid; grid-template-columns: auto auto minmax(150px, 0.8fr) minmax(0, 1fr) auto; align-items: end; gap: 16px clamp(16px, 2vw, 40px); padding: 24px max(40px, calc((100% - 1560px) / 2)) 20px; background: var(--ph-bg); }
 .ph-band label, .ph-nights > span { display: block; padding-bottom: 8px; font-weight: 600; }
 .ph-date { min-height: 56px; width: 100%; padding: 0 16px; border: 2px solid var(--ph-ink); border-radius: 4px; background: var(--ph-pale); color: inherit; font: 400 1.0625rem/1 var(--ph-font); }
+.ph-date[aria-invalid] { border-color: var(--ph-err); }
 .ph-step { display: flex; width: max-content; border: 2px solid var(--ph-ink); border-radius: 4px; background: var(--ph-pale); }
 .ph-step button { width: 48px; height: 52px; border: 0; background: none; color: inherit; font: 600 1.5rem/1 var(--ph-font); cursor: pointer; }
 .ph-step button:hover { background: var(--ph-line); }
 .ph-step button:active { background: var(--ph-sky); }
 .ph-step span { display: grid; place-items: center; width: 40px; font-size: 1.25rem; font-weight: 600; }
-.ph-sum { padding-left: clamp(24px, 3.4vw, 64px); border-left: 2px solid var(--ph-line); }
+.ph-sum { align-self: center; padding-left: clamp(16px, 2vw, 40px); border-left: 2px solid var(--ph-line); line-height: 1.3; }
 .ph-sum b { display: block; font: 400 3.25rem/1 var(--ph-face); letter-spacing: -0.02em; }
-.ph-go { min-height: 64px; padding: 0 32px; border: 0; border-radius: 4px; background: var(--ph-ink); color: var(--ph-pale); font: 600 1.1875rem/1 var(--ph-font); white-space: nowrap; cursor: pointer; }
+.ph-go { min-height: 56px; padding: 0 32px; border: 0; border-radius: 4px; background: var(--ph-ink); color: var(--ph-pale); font: 600 1.1875rem/1 var(--ph-font); white-space: nowrap; cursor: pointer; }
 .ph-go:hover { background: var(--ph-lift); }
 .ph-go:active { transform: translateY(1px); }
 .ph-say { grid-column: 1 / -1; color: var(--ph-soft); }
+.ph-say[data-bad] { color: var(--ph-err); font-weight: 600; }
 
-@media (max-width: 959px) {
+@media (max-width: 1099px) {
   .ph-view { min-height: 420px; }
   .ph-words { padding: 28px 20px; }
   .ph-band { grid-template-columns: minmax(0, 1fr) auto; gap: 20px 16px; padding: 24px 20px; }
   .ph-sum { grid-column: 1 / -1; padding: 16px 0 0; border: 0; border-top: 2px solid var(--ph-line); }
-  .ph-go { grid-column: 1 / -1; width: 100%; }
+  .ph-mail { grid-column: 1 / -1; }
+  .ph-go { grid-column: 1 / -1; width: 100%; min-height: 60px; }
 }
 @media (max-width: 599px) {
   .ph-title { font-size: clamp(3rem, 14.5vw, 5.5rem); }
@@ -82,7 +87,7 @@ body { background: var(--ph-bg); color: var(--ph-ink); font-family: var(--ph-fon
       </div>
       <p class="ph-credit">Photo by <a href="https://unsplash.com/@betno?utm_source=component_library&amp;utm_medium=referral">Dominik Bednarz</a> on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a></p>
     </div>
-    <form class="ph-band" data-form>
+    <form class="ph-band" novalidate data-form data-night="160" data-weekend="195">
       <div>
         <label for="ph-date">Arriving</label>
         <input class="ph-date" id="ph-date" type="date" required data-date>
@@ -96,8 +101,12 @@ body { background: var(--ph-bg); color: var(--ph-ink); font-family: var(--ph-fon
         </div>
       </div>
       <p class="ph-sum" aria-live="polite" aria-atomic="true"><b data-sum>$480</b> <span data-leave>for the whole stay</span></p>
+      <div class="ph-mail">
+        <label for="ph-mail">Your email</label>
+        <input class="ph-date" id="ph-mail" type="email" autocomplete="email" required aria-describedby="ph-say" data-mail>
+      </div>
       <button class="ph-go" type="submit" data-primary>Ask for 3 nights</button>
-      <p class="ph-say" role="status" data-say>Breakfast is included and the pool opens at seven. Sample prices: $160 a night for two, $195 on Friday and Saturday.</p>
+      <p class="ph-say" id="ph-say" role="status" data-say>Breakfast is included and the pool opens at seven. Sample prices: $160 a night for two, $195 on Friday and Saturday.</p>
     </form>
   </section>
 </main>
@@ -107,8 +116,39 @@ body { background: var(--ph-bg); color: var(--ph-ink); font-family: var(--ph-fon
   const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
   root.dataset.js = '';
 
-  const PRICE = 160, WEEKEND = 195; // US dollars for one night
-  const date = $('[data-date]'), say = $('[data-say]');
+  // Any headline works. Type plain text in the heading: it is split into even lines and only shrinks when it has to.
+  // To choose the lines yourself, wrap each one in a <span>. room() returns the space the words may use, in pixels.
+  const typed = new WeakMap();
+  function fitHeadline(h, { lines = 3, room }) {
+    if (!typed.has(h)) typed.set(h, { words: h.textContent.trim().split(/\s+/), own: [...h.querySelectorAll(':scope > span')].map((s) => s.textContent.trim().replace(/\s+/g, ' ')).filter(Boolean) });
+    h.style.fontSize = '';
+    const { words, own } = typed.get(h), css = getComputedStyle(h), cap = parseFloat(css.fontSize), high = (parseFloat(css.lineHeight) || cap * 1.1) / cap, { width, height } = room();
+    const pen = fitHeadline.pen ??= document.createElement('canvas').getContext('2d');
+    pen.font = `${css.fontStyle} ${css.fontWeight} ${cap}px ${css.fontFamily}`; pen.letterSpacing = css.letterSpacing === 'normal' ? '0px' : css.letterSpacing;
+    const long = (t) => pen.measureText(css.textTransform === 'uppercase' ? t.toUpperCase() : t).width, size = (set) => Math.min(cap, (cap * width) / Math.max(...set.map(long)), height / (set.length * high));
+    // The most even way to break the words into n lines
+    const split = (from, n) => {
+      if (n === 1) return [words.slice(from).join(' ')];
+      let best = null, least = Infinity;
+      for (let i = from + 1; i <= words.length - n + 1; i++) { const set = [words.slice(from, i).join(' '), ...split(i, n - 1)], w = Math.max(...set.map(long)); if (w < least) { least = w; best = set; } }
+      return best;
+    };
+    const ways = Array.from({ length: Math.min(lines, words.length) }, (_, i) => split(0, i + 1)), top = Math.max(...ways.map(size));
+    const set = own.length > 1 && size(own) >= top * 0.8 ? own : ways.find((w) => size(w) >= top * 0.94), px = Math.floor(size(set) * 10) / 10;
+    h.removeAttribute('aria-label');
+    h.replaceChildren(...set.flatMap((t, i) => { const s = document.createElement('span'); s.style.display = 'block'; s.style.whiteSpace = 'nowrap'; s.textContent = t; return i ? [' ', s] : [s]; }));
+    h.style.fontSize = `${px}px`;
+    return { lines: set, px };
+  }
+  // Your headline stays in the sky: one line on a wide screen if it can, up to four on a phone.
+  const title = $('.ph-title');
+  const fit = () => { const wide = root.clientWidth > 1099, box = title.parentElement, css = getComputedStyle(box); fitHeadline(title, { lines: wide ? 2 : 4, room: () => ({ width: box.clientWidth - parseFloat(css.paddingLeft) - parseFloat(css.paddingRight), height: wide ? parseFloat(getComputedStyle(title).fontSize) * 1.35 : 260 }) }); };
+  fit();
+  if (document.fonts) document.fonts.ready.then(fit);
+  addEventListener('resize', fit);
+
+  const form = $('[data-form]'), date = $('[data-date]'), mail = $('[data-mail]'), say = $('[data-say]');
+  const PRICE = Number(form.dataset.night), WEEKEND = Number(form.dataset.weekend); // US dollars for one night
   let nights = 3;
   const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   const plus = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
@@ -124,7 +164,7 @@ body { background: var(--ph-bg); color: var(--ph-ink); font-family: var(--ph-fon
     for (let i = 0; i < nights; i++) sum += [5, 6].includes(plus(first(), i).getDay()) ? WEEKEND : PRICE;
     $('[data-nights]').textContent = nights;
     $('[data-sum]').textContent = `$${sum.toLocaleString('en-US')}`;
-    $('[data-leave]').textContent = `in all, leaving on ${long(plus(first(), nights))}`;
+    $('[data-leave]').textContent = `until ${long(plus(first(), nights))}`;
     $('[data-primary]').textContent = `Ask for ${nights} ${nights > 1 ? 'nights' : 'night'}`;
   }
   date.addEventListener('change', write);
@@ -132,9 +172,18 @@ body { background: var(--ph-bg); color: var(--ph-ink); font-family: var(--ph-fon
     nights = Math.max(1, Math.min(14, nights + Number(b.dataset.by)));
     write();
   }));
-  $('[data-form]').addEventListener('submit', (e) => {
+  form.addEventListener('submit', (e) => {
     e.preventDefault();
-    say.textContent = `We would check ${nights} ${nights > 1 ? 'nights' : 'night'} from ${long(first())}. Demo: nothing was sent.`;
+    const bad = !date.value ? date : mail.value.trim() && mail.checkValidity() ? null : mail;
+    [date, mail].forEach((f) => { if (f === bad) f.setAttribute('aria-invalid', 'true'); else f.removeAttribute('aria-invalid'); });
+    say.toggleAttribute('data-bad', !!bad);
+    if (bad) {
+      say.textContent = bad === date ? 'Choose the day you arrive.' : 'Add your email, such as ana@mail.example, so we can answer.';
+      bad.focus();
+      return;
+    }
+    // Send the date, the nights and the email to your own booking from here.
+    say.textContent = `We would write to ${mail.value.trim()} about ${nights} ${nights > 1 ? 'nights' : 'night'} from ${long(first())}. Demo: nothing was sent.`;
   });
   write();
 

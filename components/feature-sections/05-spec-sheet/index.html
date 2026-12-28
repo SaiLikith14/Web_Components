@@ -18,6 +18,7 @@
   --sz-line: oklch(45% 0.085 34);
   --sz-white: oklch(98% 0.005 90);
   --sz-shade: oklch(24% 0.09 255);
+  --sz-over: oklch(93% 0.11 92);
   --sz-focus: var(--sz-ink);
   --sz-font: "Saira", "Segoe UI", system-ui, sans-serif;
   --sz-font-display: "Saira Extra Condensed", "Arial Narrow", sans-serif;
@@ -43,12 +44,16 @@ body { background: var(--sz-bg); color: var(--sz-ink); font-family: var(--sz-fon
 .sz-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, var(--sz-shade), transparent 88%); opacity: 0.86; }
 .sz-photo > :not(img) { position: relative; z-index: 1; }
 .sz-title { max-width: 13ch; font: 800 clamp(3.25rem, 1rem + 5.2vw, 7rem)/0.88 var(--sz-font-display); letter-spacing: -0.02em; overflow-wrap: break-word; }
-.sz-units { display: flex; flex: none; border: 2px solid var(--sz-white); background: var(--sz-shade); }
+.sz-acts { display: flex; flex: none; align-items: center; gap: 12px; }
+.sz-go { display: inline-flex; align-items: center; justify-content: center; order: 1; min-height: 60px; padding: 0 32px; background: var(--sz-ink); color: var(--sz-bg); font-size: 1.1875rem; font-weight: 500; text-decoration: none; white-space: nowrap; }
+.sz-go:hover { background: var(--sz-over); }
+.sz-go:active { translate: 0 1px; }
+.sz-units { display: flex; flex: none; background: var(--sz-shade); }
 .sz-unit { position: relative; }
 .sz-unit input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.sz-unit span { display: grid; place-items: center; min-width: 88px; min-height: 48px; padding: 0 16px; font-weight: 500; }
+.sz-unit span { display: grid; place-items: center; min-width: 72px; min-height: 48px; padding: 0 16px; font-weight: 500; }
 .sz-unit input:hover + span { text-decoration: underline; text-underline-offset: 4px; }
-.sz-unit input:checked + span { background: var(--sz-white); color: var(--sz-bg); text-decoration: none; }
+.sz-unit input:checked + span { box-shadow: inset 0 0 0 2px var(--sz-white); text-decoration: none; }
 .sz-unit input:focus-visible + span { outline: 3px solid var(--sz-white); outline-offset: 4px; }
 
 .sz-band { padding-block: 24px 16px; color: var(--sz-ink); }
@@ -56,7 +61,7 @@ body { background: var(--sz-bg); color: var(--sz-ink); font-family: var(--sz-fon
 .sz-spec { min-width: 0; padding: 0 20px; border-left: 1px solid var(--sz-line); }
 .sz-spec:first-child { padding-left: 0; border-left: 0; }
 .sz-spec dt { font-weight: 500; }
-.sz-num { display: block; overflow: clip; height: 0.98em; font: 800 clamp(5rem, 1rem + 9.2vw, 11.5rem)/0.98 var(--sz-font-display); letter-spacing: -0.025em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sz-num { display: block; overflow: clip; height: 0.98em; font: 800 calc(clamp(5rem, 1rem + 9.2vw, 11.5rem) * var(--fit, 1))/0.98 var(--sz-font-display); letter-spacing: -0.025em; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .sz-num > span { display: block; }
 .sz-num small { margin-left: 0.12em; font-size: 0.34em; font-weight: 700; letter-spacing: 0; }
 .sz-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; margin-top: 16px; font-size: 0.875rem; }
@@ -69,11 +74,12 @@ body { background: var(--sz-bg); color: var(--sz-ink); font-family: var(--sz-fon
   .sz-photo { flex-direction: column; min-height: min(118vw, 640px); padding-block: 28px 20px; }
   .sz-photo > img { object-position: 74% 70% !important; }
   .sz-title { font-size: clamp(3.25rem, 14.5vw, 6rem); }
-  .sz-units { margin-top: auto; }
+  .sz-acts { flex-wrap: wrap; margin-top: auto; }
+  .sz-go { order: 0; min-height: 56px; }
   .sz-specs { grid-template-columns: minmax(0, 1fr); }
   .sz-spec { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; border-left: 0; border-top: 1px solid var(--sz-line); }
   .sz-spec:first-child { border-top: 0; }
-  .sz-num { font-size: clamp(4rem, 18vw, 7rem); }
+  .sz-num { font-size: calc(clamp(4rem, 18vw, 7rem) * var(--fit, 1)); }
 }
 @media (prefers-reduced-motion: no-preference) {
   .sz-num[data-roll] > span { animation: sz-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) calc(var(--i) * 60ms) backwards; }
@@ -87,17 +93,20 @@ body { background: var(--sz-bg); color: var(--sz-ink); font-family: var(--sz-fon
     <div class="sz-photo">
       <img src="https://images.unsplash.com/photo-1727640826445-1672a9c4da75?w=2400&amp;q=80&amp;auto=format&amp;fit=crop" alt="Small yellow tent on red earth at the rim of a canyon, under a deep blue sky" style="object-position:60% 78%" fetchpriority="high">
       <h2 class="sz-title" id="sz-title">Small enough to forget. Big enough to sit up in.</h2>
-      <div class="sz-units" role="radiogroup" aria-label="Units">
-        <label class="sz-unit"><input type="radio" name="sz-unit" value="metric" checked><span>Metric</span></label>
-        <label class="sz-unit"><input type="radio" name="sz-unit" value="us"><span>US</span></label>
+      <div class="sz-acts">
+        <a class="sz-go" href="#" data-primary>See the tent</a>
+        <div class="sz-units" role="radiogroup" aria-label="Units">
+          <label class="sz-unit"><input type="radio" name="sz-unit" value="metric" checked><span>Metric</span></label>
+          <label class="sz-unit"><input type="radio" name="sz-unit" value="us"><span>US</span></label>
+        </div>
       </div>
     </div>
     <div class="sz-band">
       <dl class="sz-specs">
-        <div class="sz-spec"><dt>Weight</dt><dd class="sz-num" data-g="1240" style="--i:0"><span>1.24<small>kg</small></span></dd></div>
-        <div class="sz-spec"><dt>Packed length</dt><dd class="sz-num" data-cm="38" style="--i:1"><span>38<small>cm</small></span></dd></div>
-        <div class="sz-spec"><dt>Height inside</dt><dd class="sz-num" data-cm="102" style="--i:2"><span>102<small>cm</small></span></dd></div>
-        <div class="sz-spec"><dt>Floor length</dt><dd class="sz-num" data-cm="221" style="--i:3"><span>221<small>cm</small></span></dd></div>
+        <div class="sz-spec"><dt>Weight</dt><dd class="sz-num" style="--i:0"><span>1.24<small>kg</small></span></dd></div>
+        <div class="sz-spec"><dt>Packed length</dt><dd class="sz-num" style="--i:1"><span>38<small>cm</small></span></dd></div>
+        <div class="sz-spec"><dt>Height inside</dt><dd class="sz-num" style="--i:2"><span>102<small>cm</small></span></dd></div>
+        <div class="sz-spec"><dt>Floor length</dt><dd class="sz-num" style="--i:3"><span>221<small>cm</small></span></dd></div>
         <div class="sz-spec"><dt>Time to pitch</dt><dd class="sz-num"><span>4<small>min</small></span></dd></div>
       </dl>
       <div class="sz-foot"><p>Ledge One. Sample figures.</p><p>Photo on <a href="https://unsplash.com/?utm_source=component_library&amp;utm_medium=referral">Unsplash</a> by <a href="https://unsplash.com/@koreandirtbag?utm_source=component_library&amp;utm_medium=referral">Chaewool Kim</a>.</p></div>
@@ -111,21 +120,35 @@ body { background: var(--sz-bg); color: var(--sz-ink); font-family: var(--sz-fon
   const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
   root.dataset.js = '';
 
-  const nums = $$('.sz-num');
-  $('.sz-units').addEventListener('change', (e) => {
+  // The figures are read from the page. Units that are not in this list, such as minutes, stay as they are.
+  const US = { kg: [2.20462, 'lb'], g: [0.035274, 'oz'], cm: [0.393701, 'in'], m: [3.28084, 'ft'], km: [0.621371, 'mi'] };
+  const units = $('.sz-units'), specs = $('.sz-specs');
+  const nums = $$('.sz-num').map((el) => { const small = el.querySelector('small'), unit = small?.textContent.trim() ?? ''; return { el, unit, line: el.firstElementChild, value: Number(el.textContent.replace(unit, '').replace(/[,\s]/g, '')) }; });
+  const swap = nums.filter((n) => US[n.unit] && Number.isFinite(n.value));
+  units.hidden = !swap.length;
+
+  // Longer figures make the whole row smaller together, so no column is ever cut.
+  function fit() {
+    specs.style.setProperty('--fit', 1);
+    const row = matchMedia('(min-width: 900px)').matches, room = specs.parentElement.clientWidth - 2 * parseFloat(getComputedStyle(specs.parentElement).paddingLeft);
+    const need = row ? specs.scrollWidth : Math.max(...nums.map((n) => n.el.scrollWidth + n.el.previousElementSibling.offsetWidth + 16));
+    if (need > room + 1) specs.style.setProperty('--fit', Math.max(0.4, (room / need) * 0.94).toFixed(3));
+  }
+  units.addEventListener('change', (e) => {
     const us = e.target.value === 'us';
-    for (const n of nums) {
-      const { g, cm } = n.dataset;
-      if (!g && !cm) continue;
-      const [value, unit] = g ? (us ? [(g / 453.592).toFixed(1), 'lb'] : [(g / 1000).toFixed(2), 'kg']) : us ? [Math.round(cm / 2.54), 'in'] : [cm, 'cm'];
-      const line = document.createElement('span'), small = document.createElement('small');
-      small.textContent = unit;
-      line.append(value, small);
-      n.replaceChildren(line);
-      n.dataset.roll = '';
+    for (const n of swap) {
+      const [by, name] = US[n.unit], value = n.value * by, line = document.createElement('span'), small = document.createElement('small');
+      small.textContent = name;
+      line.append(value < 10 ? value.toFixed(1) : Math.round(value).toLocaleString('en-US'), small);
+      n.el.replaceChildren(us ? line : n.line);
+      n.el.dataset.roll = '';
     }
-    $('[data-told]').textContent = us ? 'Figures are now in pounds and inches.' : 'Figures are now in kilograms and centimetres.';
+    fit();
+    $('[data-told]').textContent = us ? 'Figures are now in US units.' : 'Figures are now in metric units.';
   });
+  fit();
+  document.fonts.ready.then(fit);
+  addEventListener('resize', fit);
 
   // Photos that drop on a shaky connection get two more tries.
   const again = (img) => {

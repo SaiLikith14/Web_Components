@@ -1,6 +1,6 @@
 === meta
 { dir: 'hero-sections/53-look-again', p: 'kal', title: 'Look Again', brand: 'Many Sides', style: 'Silk patterns mirrored out of a flower', diff: 'advanced', genre: 'editorial', touch: 1,
-  summary: 'A flower photo turns between mirrors into endless silk patterns, and the good ones can be kept.',
+  summary: 'Any photo becomes a printed silk between mirrors. Turn it, change the flower, and keep the patterns you like.',
   interaction: 'Drag the silk to turn the mirrors, choose a flower, and keep the patterns you like.',
   live: 'Print it on silk · any pattern can be printed, so the button never waits',
   waive: ['dismissed F4 · Turn it · it is a plain text button without a fill'],
@@ -9,12 +9,12 @@
   crit: 'P5 H5 E5 S5 R5 V5 · weakest: H, a pattern everywhere leaves no rest, so one plain ribbon carries every word',
   doc: {
     what: 'Build a hero for Many Sides, a fictional maker of silk scarves. The screen is a length of printed silk. Its pattern is made on the spot: a small piece of a flower photo is folded between mirrors into a wallpaper of stars. Every move of the mirrors gives a new cloth.',
-    comp: 'Silk fills the whole screen. A plain ribbon runs across it from edge to edge, a little under the middle, and holds everything there is to read: the headline in one line, and below it the sentence, the button, three flowers to choose from and the kept patterns.',
+    comp: 'Silk fills the whole screen. A plain ribbon runs across it from edge to edge, a little under the middle, and holds everything there is to read: the headline in one line or two, and below it the sentence, the button and three flowers to choose from. The ribbon grows upwards with the headline. Kept patterns collect in the top right corner.',
     art: 'All colour comes from the photos: violet and peach from irises, scarlet and yellow from tulips, cream and black from a dahlia. The ribbon takes one deep colour of each flower. The silk has slow folds and a soft sheen. Zen Antique for the headline, Niramit for the rest.',
     inter: 'Dragging turns the mirrors sideways and slides the photo up and down, one to one, and runs on a little after a throw. Changing the flower lets the pattern open anew. The keep button puts a small square of the pattern on the ribbon; pressing the square brings it back.',
     acc: 'The headline is a real h1 on the plain ribbon. Flowers are radio buttons with names. A button turns the mirrors for people who do not drag. With reduced motion patterns change at once. Without WebGL or scripting the photo itself fills the screen.',
-    content: 'Headline: "Look again. And again." Sentence: "Scarves printed from one flower and four mirrors." Button: "Print it on silk, $95". Flowers: Iris, Tulip, Dahlia. Small buttons: "Turn it" and "Keep this one". Name the photographers. Say that the price is a sample.',
-    accept: ['The pattern has no visible seam anywhere.', 'The cloth has folds that also bend the pattern.', 'A kept pattern comes back exactly.', 'The words stay on the plain ribbon.', 'The headline, the sentence and the button are visible at 1280 by 800.'] } }
+    content: 'Headline: "Look again. And again." Sentence: "Scarves printed from one flower and four mirrors." Button: "Print it on silk, $95". Flowers: Iris, Tulip, Dahlia. Small buttons: "Turn it" and "Keep this one". Name the photographers. Say that the price is a sample. To make it yours, type plain text in the h1 and swap the three photos: the large one makes the pattern, the small one is its button. Every photo works; data-look on it says which part is used (left, top, size, as parts of the photo).',
+    accept: ['The pattern has no visible seam anywhere.', 'The cloth has folds that also bend the pattern.', 'A kept pattern comes back exactly.', 'Any headline typed in the h1 stays on the plain ribbon, and the ribbon grows with it.', 'The headline, the sentence and the button are visible at 1280 by 800.'] } }
 === css
 :root {
   --kal-bg: oklch(29% 0.1 310);
@@ -35,7 +35,7 @@
 .kal canvas:active { cursor: grabbing; }
 .kal[data-live] canvas { opacity: 1; }
 .kal-ribbon { position: absolute; left: 0; right: 0; bottom: 84px; padding: 16px 40px 20px; background: var(--kal-bg); }
-.kal-ribbon h1 { font: 400 min(9.15cqi, 20svh)/1 var(--kal-big); letter-spacing: -0.04em; white-space: nowrap; margin-left: -0.03em; }
+.kal-ribbon h1 { font: 400 min(9.15cqi, 17svh)/1.02 var(--kal-big); letter-spacing: -0.04em; margin-left: -0.03em; }
 .kal-row { display: flex; align-items: center; gap: 28px; margin-top: 28px; }
 .kal-row > p { width: 17em; font-size: 1.0625rem; font-weight: 500; line-height: 1.35; }
 .kal-go { flex: none; min-height: 54px; padding: 0 28px; border: 0; border-radius: 2px; background: var(--kal-ink); color: var(--kal-bg); font: 700 1.0625rem/1.2 var(--kal-font); cursor: pointer; }
@@ -59,7 +59,7 @@
   .kal { min-height: 720px; }
   .kal-brand { padding: 12px 20px; }
   .kal-ribbon { bottom: 48px; padding: 16px 20px; }
-  .kal-ribbon h1 { font-size: min(18.5cqi, 11svh); line-height: 0.94; white-space: normal; }
+  .kal-ribbon h1 { font-size: min(17cqi, 10.5svh); line-height: 0.98; }
   .kal-row { flex-wrap: wrap; gap: 16px 12px; margin-top: 12px; }
   .kal-row > p { width: 100%; }
   .kal-go { flex: 1 1 100%; }
@@ -72,7 +72,7 @@
 }
 === html
 <section class="kal" aria-labelledby="kal-title" data-flower="0">
-  <div class="kal-photo">{{img:13-flowers:10:1200:crossorigin="anonymous" fetchpriority="high"}}{{img:13-flowers:12:1200:crossorigin="anonymous"}}{{img:13-flowers:1:1200:crossorigin="anonymous"}}</div>
+  <div class="kal-photo">{{img:13-flowers:10:1200:crossorigin="anonymous" fetchpriority="high" data-look="0.5 0.34 0.36"}}{{img:13-flowers:12:1200:crossorigin="anonymous" data-look="0.5 0.4 0.4"}}{{img:13-flowers:1:1200:crossorigin="anonymous" data-look="0.5 0.48 0.3"}}</div>
   <canvas aria-hidden="true"></canvas>
   <p class="kal-brand">Many Sides</p>
   <div class="kal-kept" aria-live="polite"></div>
@@ -88,7 +88,11 @@
   <p class="kal-by">Photos {{by:13-flowers:10}}, {{by:13-flowers:12}} and {{by:13-flowers:1}} on {{unsplash}}</p>
 </section>
 === js
-const canvas = $('canvas'), photos = $$('.kal-photo img'), kept = $('.kal-kept'), radios = $$('.kal-set input'), still = matchMedia('(prefers-reduced-motion: reduce)');
+const canvas = $('canvas'), title = $('h1'), photos = $$('.kal-photo img'), kept = $('.kal-kept'), radios = $$('.kal-set input'), still = matchMedia('(prefers-reduced-motion: reduce)');
+
+{{kit:headline}}
+const fitTitle = () => { const slim = root.clientWidth < 768 || root.clientWidth < Math.min(1024, root.clientHeight); fitHeadline(title, { lines: slim ? 4 : 2, room: () => ({ width: title.parentElement.clientWidth - (slim ? 40 : 80), height: root.clientHeight * (slim ? 0.3 : 0.27) }) }); };
+document.fonts.ready.then(() => { fitTitle(); new ResizeObserver(fitTitle).observe(root); });
 
 {{kit:sheet}}
 {{kit:motor}}
@@ -106,7 +110,7 @@ const SILK = `
     vec3 n = normalize(vec3(-g * 0.15, 1.0)); float lit = 0.70 + 0.42 * dot(n, normalize(vec3(-0.5, 0.62, 0.60))); vec3 h = normalize(vec3(-0.42, 0.50, 1.0)); float along = dot(n, normalize(vec3(0.8, 0.55, 0.0))), sheen = pow(max(1.0 - along * along * 3.0, 0.0), 3.0) * pow(max(dot(n, h), 0.0), 14.0);
     float weave = 0.975 + 0.025 * sin(gl_FragCoord.x * 1.7 + gl_FragCoord.y * 0.6); c = c * mix(lit, 1.0, uFlat) * weave + (c * 0.45 + 0.055) * sheen * (1.0 - uFlat); o = vec4(clamp(c, 0.0, 1.0), 1.0);
   }`;
-const PLACE = [{ mid: [0.50, 0.66], zoom: 0.36 }, { mid: [0.50, 0.60], zoom: 0.40 }, { mid: [0.50, 0.52], zoom: 0.30 }];
+const PLACE = photos.map((p) => { const [x, y, zoom] = (p.dataset.look || '0.5 0.5 0.35').split(' ').map(Number); return { mid: [x, 1 - y], zoom }; });
 const ready = (p) => (p.complete && p.naturalWidth ? Promise.resolve() : new Promise((ok, no) => { p.onload = ok; p.onerror = () => no(new Error('no photo')); }));
 function start() {
   const s = sheet(canvas, SILK); let flower = 0, look = [0.4, 0, 0, 0.36], goal = null, spin = [0, 0], held = null, W = 0, H = 0, shown = -1;
@@ -124,11 +128,11 @@ function start() {
   $('[data-turn]').addEventListener('click', () => { goal = [look[0] + 0.9, look[1], look[2] + 0.045, look[3]]; m.wake(); });
   $('[data-keep]').addEventListener('click', () => { // a small square of the flat print, drawn once more without folds
     const at = [...(goal || look)], i = flower; s.set({ uLook: at, uTile: 1.6, uFlat: 1 }); s.draw(); const c = document.createElement('canvas'), d = Math.min(canvas.width, canvas.height); c.width = c.height = 144; c.getContext('2d').drawImage(canvas, (canvas.width - d) / 2, (canvas.height - d) / 2, d, d, 0, 0, 144, 144);
-    const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', `Bring back this ${['iris', 'tulip', 'dahlia'][i]} pattern`); b.style.backgroundImage = `url(${c.toDataURL('image/jpeg', 0.85)})`; b.addEventListener('click', () => pick(i, at)); kept.prepend(b); while (kept.children.length > (W < 768 ? 3 : 5)) kept.lastChild.remove(); m.wake();
+    const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', `Bring back this ${radios[i].getAttribute('aria-label')} pattern`); b.style.backgroundImage = `url(${c.toDataURL('image/jpeg', 0.85)})`; b.addEventListener('click', () => pick(i, at)); kept.prepend(b); while (kept.children.length > (W < 768 ? 3 : 5)) kept.lastChild.remove(); m.wake();
   });
   canvas.addEventListener('pointerdown', (e) => { if (e.button) return; canvas.setPointerCapture(e.pointerId); held = [e.clientX, e.clientY, performance.now()]; goal = null; spin = [0, 0]; });
   canvas.addEventListener('pointermove', (e) => { if (!held) return; const t = performance.now(), dt = Math.max(0.008, (t - held[2]) / 1000), a = ((e.clientX - held[0]) / H) * 1.5, b = (-(e.clientY - held[1]) / H) * 0.3; look[0] += a; look[2] += b; spin = [spin[0] * 0.6 + (a / dt) * 0.4, spin[1] * 0.6 + (b / dt) * 0.4]; held = [e.clientX, e.clientY, t]; m.wake(); });
   for (const t of ['pointerup', 'pointercancel']) canvas.addEventListener(t, () => { if (!held) return; if (performance.now() - held[2] > 60 || still.matches) spin = [0, 0]; held = null; m.wake(); });
-  look = [-0.6, 0, 0, 0.14]; goal = [0.55, 0, 0, PLACE[0].zoom]; if (still.matches) { look = goal; goal = null; } m.wake();
+  look = [0, 0, 0, PLACE[0].zoom * 0.72]; goal = [0.55, 0, 0, PLACE[0].zoom]; if (still.matches) { look = goal; goal = null; } m.wake();
 }
 ready(photos[0]).then(start).catch((e) => console.info('Shown as a still picture:', e.message));
