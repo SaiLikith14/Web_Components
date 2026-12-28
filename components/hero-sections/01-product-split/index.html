@@ -4,267 +4,208 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Product Split hero for Duebird</title>
-<meta name="description" content="A split hero for an invoicing product: a sign-up form on one side, a working reminder writer on the other.">
+<meta name="description" content="A real invoice folds itself into a paper plane, flies across the page and comes back paid.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@500;700;800&amp;display=swap" rel="stylesheet">
 <style>
-/* Hallmark · hero · custom · component scope · signature: a reminder email that rewrites itself when you pick a late invoice and a tone */
-/* Hallmark · pre-emit critique: P5 H5 E4 S5 R4 V4 · weakest: V, a split is a familiar shape; the green half is a working tool rather than a picture */
+/* Hallmark · hero · custom · component scope · signature: an invoice that folds into a plane */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: S, a split is a common frame, so the plane crosses it */
 :root {
-  --ps-white: oklch(99.5% 0.002 150);
-  --ps-ink: oklch(22% 0.03 160);
-  --ps-muted: oklch(45% 0.025 160);
-  --ps-line: oklch(88% 0.012 160);
-  --ps-field-line: oklch(58% 0.025 160);
-  --ps-green: oklch(38% 0.085 158);
-  --ps-green-deep: oklch(31% 0.07 158);
-  --ps-green-line: oklch(52% 0.08 158);
-  --ps-on-green: oklch(97% 0.02 150);
-  --ps-on-green-muted: oklch(87% 0.045 150);
-  --ps-lime: oklch(90% 0.19 122);
-  --ps-lime-deep: oklch(84% 0.19 122);
-  --ps-late: oklch(50% 0.17 32);
-  --ps-font: "Hanken Grotesk", "Segoe UI", system-ui, sans-serif;
+  --dbd-white: oklch(99% 0.003 230);
+  --dbd-sky: oklch(79% 0.115 228);
+  --dbd-ink: oklch(25% 0.075 262);
+  --dbd-soft: oklch(44% 0.05 260);
+  --dbd-red: oklch(63% 0.215 30);
+  --dbd-focus: var(--dbd-ink);
+  --dbd-font: "Funnel Display", "Segoe UI", Arial, sans-serif;
 }
 
 html, body { margin: 0; overflow-x: clip; }
-body { background: var(--ps-white); color: var(--ps-ink); font-family: var(--ps-font); -webkit-font-smoothing: antialiased; }
+body { background: var(--dbd-bg); color: var(--dbd-ink); font-family: var(--dbd-font); -webkit-font-smoothing: antialiased; }
 
-.ps {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  min-height: 100svh;
-  color: var(--ps-ink);
-  font-family: var(--ps-font);
-  font-size: 1rem;
-  line-height: 1.5;
-}
-.ps *, .ps *::before, .ps *::after { box-sizing: border-box; }
-.ps :where(h1, h2, p, ul, fieldset) { margin: 0; padding: 0; border: 0; }
-.ps [hidden] { display: none; }
-.ps :focus-visible { outline: 3px solid var(--ps-ink); outline-offset: 3px; }
+.dbd { box-sizing: border-box; min-height: 100svh; background: var(--dbd-bg); color: var(--dbd-ink); font-family: var(--dbd-font); font-size: 1.0625rem; line-height: 1.45; }
+.dbd *, .dbd *::before, .dbd *::after { box-sizing: border-box; }
+.dbd :where(h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote, fieldset, legend, pre) { margin: 0; padding: 0; border: 0; min-width: 0; }
+.dbd :where(h1, h2, h3) { text-wrap: balance; }
+.dbd :where(p, li) { text-wrap: pretty; }
+.dbd [hidden] { display: none; }
+.dbd :focus-visible { outline: 3px solid var(--dbd-focus); outline-offset: 3px; }
 
-/* Words */
-.ps-words {
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  justify-self: end;
-  width: 100%;
-  max-width: 720px;
-  padding: 32px 64px;
-}
-.ps-top { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-.ps-brand { display: inline-flex; align-items: center; gap: 8px; color: inherit; font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; text-decoration: none; }
-.ps-brand svg { width: 28px; height: 28px; }
-.ps-link { padding-block: 12px; color: inherit; font-weight: 500; text-underline-offset: 4px; }
-.ps-link:hover { text-decoration-thickness: 2px; }
+.dbd { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); height: 100svh; min-height: 640px; background: var(--dbd-white); color: var(--dbd-ink); font-size: 1.125rem; font-weight: 500; overflow: clip; }
+.dbd canvas { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; pointer-events: none; }
+.dbd-words { container-type: inline-size; display: flex; flex-direction: column; padding: 24px 40px 32px; }
+.dbd-brand { font-size: 1.375rem; font-weight: 800; letter-spacing: -0.03em; }
+.dbd-title { margin-top: auto; font-size: min(24.5cqi, 19svh); font-weight: 800; line-height: 0.92; letter-spacing: -0.055em; }
+.dbd-title span { display: block; white-space: nowrap; }
+.dbd-say { max-width: 20em; margin-top: 24px; font-size: 1.5rem; line-height: 1.25; letter-spacing: -0.015em; }
+.dbd button { min-height: 48px; padding: 0 20px; border: 2px solid var(--dbd-ink); border-radius: 8px; background: transparent; color: var(--dbd-ink); font: 700 1.125rem/1 var(--dbd-font); cursor: pointer; }
+.dbd button:hover { background: var(--dbd-ink); color: var(--dbd-white); }
+.dbd button:active { translate: 0 1px; }
+.dbd button:disabled { border-color: var(--dbd-soft); background: transparent; color: var(--dbd-soft); cursor: default; }
+.dbd .dbd-go { align-self: flex-start; min-height: 60px; margin-top: 28px; padding: 0 32px; background: var(--dbd-ink); color: var(--dbd-white); font-size: 1.25rem; }
+.dbd .dbd-go:hover { background: var(--dbd-sky); border-color: var(--dbd-sky); color: var(--dbd-ink); }
+.dbd-small { margin-top: auto; color: var(--dbd-soft); font-size: 1rem; }
+.dbd-sky { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-width: 0; padding: 24px 32px 32px; background: var(--dbd-sky); touch-action: pan-y; }
+.dbd-paper { width: min(46svh, 72%); margin: auto; padding: 32px; background: var(--dbd-white); }
+.dbd-paper p + p { margin-top: 12px; }
+.dbd-paper strong { font-size: 2.5rem; font-weight: 800; letter-spacing: -0.04em; }
+.dbd[data-live] .dbd-paper { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+.dbd-tools { position: relative; z-index: 3; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 8px 24px; }
+.dbd-tools label { display: grid; gap: 4px; }
+.dbd-tools input { width: 100%; height: 44px; margin: 0; accent-color: var(--dbd-ink); cursor: ew-resize; }
+.dbd-tools p { grid-column: 1 / -1; min-height: 1.45em; font-weight: 700; }
+.dbd:not([data-live]) .dbd-tools { display: none; }
 
-.ps-pitch { align-self: center; container-type: inline-size; padding-block: 48px; }
-.ps-title {
-  font-size: min(clamp(3rem, 1.2rem + 5vw, 5.75rem), 17.5cqi);
-  font-weight: 700;
-  line-height: 0.96;
-  letter-spacing: -0.045em;
-  overflow-wrap: break-word;
-  min-width: 0;
-  text-wrap: balance;
-}
-.ps-lede { max-width: 32ch; margin-top: 24px; color: var(--ps-muted); font-size: 1.25rem; line-height: 1.4; }
-.ps-form { margin-top: 32px; }
-.ps-form label { display: block; margin-bottom: 8px; font-weight: 600; }
-.ps-form-row { display: flex; gap: 8px; }
-.ps-form input {
-  flex: 1;
-  min-width: 0;
-  height: 56px;
-  padding: 0 16px;
-  border: 1px solid var(--ps-field-line);
-  border-radius: 12px;
-  background: var(--ps-white);
-  color: inherit;
-  font: 400 1.0625rem/1 var(--ps-font);
-}
-.ps-form input::placeholder { color: var(--ps-muted); opacity: 1; }
-.ps-form input[aria-invalid="true"] { border-color: var(--ps-late); box-shadow: inset 0 0 0 1px var(--ps-late); }
-.ps-btn {
-  height: 56px;
-  padding: 0 24px;
-  border: 0;
-  border-radius: 12px;
-  background: var(--ps-ink);
-  color: var(--ps-white);
-  font: 600 1.0625rem/1 var(--ps-font);
-  white-space: nowrap;
-  cursor: pointer;
-}
-.ps-btn:hover { background: var(--ps-green); }
-.ps-btn:active { transform: translateY(1px); }
-.ps-form-note { min-height: 1.5em; margin-top: 8px; color: var(--ps-muted); font-size: 0.9375rem; }
-.ps-form-note[data-state="error"] { color: var(--ps-late); }
-.ps-sample { color: var(--ps-muted); font-size: 0.875rem; }
-
-/* Tool */
-.ps-tool { display: grid; align-items: center; background: var(--ps-green); color: var(--ps-on-green); }
-.ps-tool :focus-visible { outline-color: var(--ps-lime); }
-.ps-tool-in { width: 100%; max-width: 720px; padding: 32px 64px; }
-.ps-owed { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
-.ps-owed h2 { font-size: 1.125rem; font-weight: 600; }
-.ps-owed p { font-size: 2rem; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
-
-.ps-list { margin-top: 16px; border-top: 1px solid var(--ps-green-line); }
-.ps-row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 16px; align-items: center; min-height: 56px; border-bottom: 1px solid var(--ps-green-line); cursor: pointer; }
-.ps-row input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.ps-row b { overflow: hidden; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
-.ps-row span { color: var(--ps-on-green-muted); font-size: 0.9375rem; }
-.ps-row output, .ps-row em { min-width: 72px; font-style: normal; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
-.ps-row::before { content: ""; position: absolute; inset: 0 -16px; border-radius: 12px; background: var(--ps-green-deep); opacity: 0; }
-.ps-row > * { position: relative; }
-.ps-row > input { position: absolute; }
-.ps-row:hover::before, .ps-row:has(input:checked)::before { opacity: 1; }
-.ps-row:has(input:checked) b { color: var(--ps-lime); }
-.ps-row:has(input:focus-visible) { outline: 3px solid var(--ps-lime); outline-offset: 2px; border-radius: 8px; }
-.ps-row input:focus-visible { outline: none; }
-
-.ps-mail { margin-top: 24px; padding: 24px; border-radius: 16px; background: var(--ps-white); color: var(--ps-ink); }
-.ps-tones { display: flex; gap: 4px; margin-bottom: 16px; padding: 4px; border-radius: 12px; background: var(--ps-line); }
-.ps-tones legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.ps-tone { position: relative; flex: 1; display: grid; place-items: center; min-height: 44px; border-radius: 8px; font-weight: 600; cursor: pointer; }
-.ps-tone input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.ps-tone:has(input:checked) { background: var(--ps-white); }
-.ps-tone:has(input:focus-visible) { outline: 3px solid var(--ps-green); outline-offset: 2px; }
-.ps-subject { font-weight: 700; }
-.ps-body { min-height: 6em; margin-top: 8px; color: var(--ps-ink); }
-.ps-send { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 16px; }
-.ps-send p { color: var(--ps-muted); font-size: 0.9375rem; }
-.ps-send button { height: 48px; padding: 0 20px; border: 0; border-radius: 12px; background: var(--ps-lime); color: var(--ps-ink); font: 600 1rem/1 var(--ps-font); white-space: nowrap; cursor: pointer; }
-.ps-send button:hover { background: var(--ps-lime-deep); }
-.ps-send button:active { transform: translateY(1px); }
-.ps-send button:disabled { background: var(--ps-line); color: var(--ps-muted); cursor: default; transform: none; }
-.ps-mail :focus-visible { outline-color: var(--ps-green); }
-.ps:not([data-js]) .ps-send button { display: none; }
-
-@media (max-width: 899px) {
-  .ps { grid-template-columns: minmax(0, 1fr); }
-  .ps-words { justify-self: stretch; max-width: none; padding: 16px 24px 32px; }
-  .ps-pitch { padding-block: 40px 24px; }
-  .ps-tool-in { max-width: none; padding: 40px 24px 48px; }
-}
-@media (max-width: 479px) {
-  .ps-form-row { flex-direction: column; }
-  .ps-form input { flex: none; }
-  .ps-row { grid-template-columns: minmax(0, 1fr) auto; gap: 0 16px; padding-block: 8px; }
-  .ps-row span { grid-row: 2; }
-  .ps-row em { grid-row: 1 / 3; grid-column: 2; }
-  .ps-mail { padding: 16px; }
-  .ps-send { flex-direction: column; align-items: stretch; }
-}
-@media (min-width: 900px) and (max-height: 760px) {
-  .ps-tool-in { padding-block: 24px; }
-  .ps-row { min-height: 48px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .ps-btn:active, .ps-send button:active { transform: none; }
+@media (max-width: 767px), (max-width: 1023px) and (orientation: portrait) {
+  .dbd { grid-template-columns: minmax(0, 1fr); height: auto; }
+  .dbd-words { padding: 20px 20px 28px; }
+  .dbd-title { margin-top: 40px; font-size: min(24.5cqi, 15svh); }
+  .dbd-say { margin-top: 16px; font-size: 1.25rem; }
+  .dbd .dbd-go { align-self: stretch; margin-top: 20px; }
+  .dbd-small { margin-top: 16px; }
+  .dbd-sky { min-height: min(82svh, 700px); padding: 16px 20px 24px; }
 }
 </style>
 </head>
 <body>
 <main>
-  <section class="ps" aria-labelledby="ps-title">
-    <div class="ps-words">
-      <div class="ps-top">
-        <a class="ps-brand" href="#">
-          <svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M3 17c4 0 5-9 12-9 4 0 6 3 6 6 0 5-4 8-9 8-4 0-7-2-9-5Z" fill="currentColor"/><path d="m20 10 6 2-5 3" fill="currentColor"/></svg>
-          Duebird
-        </a>
-        <a class="ps-link" href="#">Log in</a>
-      </div>
-      <div class="ps-pitch">
-        <h1 class="ps-title" id="ps-title">Get paid without chasing.</h1>
-        <p class="ps-lede">Duebird writes the awkward reminder, so you can get back to work.</p>
-        <form class="ps-form" novalidate>
-          <label for="ps-email">Work email</label>
-          <div class="ps-form-row">
-            <input id="ps-email" name="email" type="email" autocomplete="email" placeholder="you@studio.com" aria-describedby="ps-form-note" required>
-            <button class="ps-btn" type="submit" data-primary>Start free</button>
-          </div>
-          <p class="ps-form-note" id="ps-form-note" role="status">No card needed.</p>
-        </form>
-      </div>
-      <p class="ps-sample">Sample invoices for a fictional product.</p>
+  <section class="dbd" aria-labelledby="dbd-title">
+    <canvas aria-hidden="true"></canvas>
+    <div class="dbd-words">
+      <p class="dbd-brand">Duebird</p>
+      <h1 class="dbd-title" id="dbd-title" aria-label="Get paid without chasing."><span>Get paid</span><span>without</span><span>chasing.</span></h1>
+      <p class="dbd-say">Duebird keeps flying back until the invoice is paid.</p>
+      <button class="dbd-go" type="button" data-primary>Send a free invoice</button>
+      <p class="dbd-small" role="status" data-demo>Sample clients and amounts.</p>
     </div>
-
-    <div class="ps-tool">
-      <div class="ps-tool-in">
-        <div class="ps-owed"><h2 id="ps-late">Late invoices</h2><p><span data-total>$4,130</span></p></div>
-        <div class="ps-list" role="radiogroup" aria-labelledby="ps-late">
-          <label class="ps-row"><input type="radio" name="ps-invoice" value="0" checked><b>Marlow Bakery</b><span>12 days late</span><em>$1,240</em></label>
-          <label class="ps-row"><input type="radio" name="ps-invoice" value="1"><b>Tern Architects</b><span>5 days late</span><em>$2,600</em></label>
-          <label class="ps-row"><input type="radio" name="ps-invoice" value="2"><b>Olive Yoga Room</b><span>31 days late</span><em>$290</em></label>
-        </div>
-        <div class="ps-mail">
-          <fieldset class="ps-tones">
-            <legend>Tone of the reminder</legend>
-            <label class="ps-tone"><input type="radio" name="ps-tone" value="kind" checked>Kind</label>
-            <label class="ps-tone"><input type="radio" name="ps-tone" value="clear">Clear</label>
-            <label class="ps-tone"><input type="radio" name="ps-tone" value="firm">Firm</label>
-          </fieldset>
-          <div aria-live="polite">
-            <p class="ps-subject" data-subject>A quick nudge about invoice 208</p>
-            <p class="ps-body" data-body>Hi Priya, hope the week is going well. Invoice 208 for $1,240 slipped past its date 12 days ago. Could you take a look when you get a minute? Thank you!</p>
-          </div>
-          <div class="ps-send"><p data-sent role="status">Goes out at 9:00 tomorrow.</p><button type="button" data-send>Schedule it</button></div>
-        </div>
+    <div class="dbd-sky">
+      <div class="dbd-paper"><p data-to>Invoice 104, to Moss and Daughters</p><p><strong data-sum>$1,840</strong></p><p data-state>Due three weeks ago</p></div>
+      <div class="dbd-tools">
+        <p role="status" data-note>Three weeks late. Fold it.</p>
+        <label><span>Fold</span><input type="range" min="0" max="100" value="0" aria-valuetext="Flat"></label>
+        <button type="button" data-throw>Throw it</button>
       </div>
     </div>
   </section>
 </main>
 <script>
 (() => {
-  const root = document.querySelector('.ps');
-  const $ = (s) => root.querySelector(s);
-  const money = (n) => '$' + n.toLocaleString('en-US');
+  const root = document.querySelector('.dbd');
+  const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
+  root.dataset.js = '';
 
-  // Replace with your own late invoices.
-  const invoices = [
-    { client: 'Marlow Bakery', contact: 'Priya', number: 208, amount: 1240, days: 12 },
-    { client: 'Tern Architects', contact: 'Jonas', number: 214, amount: 2600, days: 5 },
-    { client: 'Olive Yoga Room', contact: 'Mei', number: 191, amount: 290, days: 31 },
-  ];
-  const tones = {
-    kind: (i) => [`A quick nudge about invoice ${i.number}`, `Hi ${i.contact}, hope the week is going well. Invoice ${i.number} for ${money(i.amount)} slipped past its date ${i.days} days ago. Could you take a look when you get a minute? Thank you!`],
-    clear: (i) => [`Invoice ${i.number} is ${i.days} days late`, `Hi ${i.contact}, invoice ${i.number} for ${money(i.amount)} is now ${i.days} days late. Please pay it this week, or reply with the day it will go out.`],
-    firm: (i) => [`Payment needed: invoice ${i.number}`, `${i.contact}, invoice ${i.number} for ${money(i.amount)} is ${i.days} days late. New work for ${i.client} is on hold until it is paid. Please send the payment by Friday.`],
-  };
-  const scheduled = new Set();
+  const canvas = $('canvas'), sky = $('.dbd-sky'), slider = $('input'), throwIt = $('[data-throw]'), note = $('[data-note]'), still = matchMedia('(prefers-reduced-motion: reduce)');
+  const tone = (t) => getComputedStyle(root).getPropertyValue(`--dbd-${t}`).trim();
+  const BILLS = [['104', 'Moss and Daughters', '$1,840', 'three weeks', [['Shop sign, painted', '$1,400'], ['Two coats of varnish', '$440']]], ['105', 'Olive Yoga Room', '$690', 'nine days', [['Mirror wall, cut to size', '$510'], ['Fitting', '$180']]], ['106', 'Tern Architects', '$3,120', 'two months', [['Model of the library', '$2,650'], ['Forty tiny trees', '$470']]]];
+  $('[data-primary]').addEventListener('click', () => { $('[data-demo]').textContent = 'Ready to write. This is a demo, so nothing is sent.'; });
 
-  const pick = (name) => root.querySelector(`input[name="${name}"]:checked`).value;
-  const key = () => pick('ps-invoice') + pick('ps-tone');
-  function write() {
-    const [subject, body] = tones[pick('ps-tone')](invoices[pick('ps-invoice')]);
-    $('[data-subject]').textContent = subject;
-    $('[data-body]').textContent = body;
-    const done = scheduled.has(pick('ps-invoice'));
-    $('[data-send]').disabled = done;
-    $('[data-send]').textContent = done ? 'Scheduled' : 'Schedule it';
-    $('[data-sent]').textContent = done ? 'Demo: nothing will be sent.' : 'Goes out at 9:00 tomorrow.';
+  // The creases all start at the nose, so each piece of paper is a slice of angle, counted from the middle line.
+  const LONG = 1.414, D = Math.PI / 180, WING = 7, CUTS = [0, WING, 22.5, 45 - WING, 45, 45 + WING, 67.5, 90 - WING, 90], CORNER = Math.atan(0.5 / LONG) / D;
+  const edge = (a) => (a <= CORNER ? [LONG * Math.tan(a * D), -LONG] : [0.5, a >= 90 ? 0 : -0.5 / Math.tan(a * D)]);
+  const pieces = CUTS.slice(0, -1).flatMap((a, i) => { const b = CUTS[i + 1], mid = (a + b) / 2, rim = [edge(a), ...(a < CORNER && b > CORNER ? [[0.5, -LONG]] : []), edge(b)], tris = []; for (let n = 0; n < rim.length - 1; n++) tris.push([0, 0], rim[n], rim[n + 1]);
+    const flat = mid > 67.5 ? 90 - mid : mid > 45 ? mid - 45 : mid > 22.5 ? 45 - mid : mid; return [{ tris, once: mid > 45, twice: mid > 22.5 && mid < 67.5, wing: flat > WING, layer: mid > 67.5 ? 1 : mid > 45 ? 2 : mid > 22.5 ? 3 : 0 }]; });
+  const COUNT = pieces.reduce((n, p) => n + p.tris.length, 0) * 2;
+  const part = (f, a, b) => { const t = Math.max(0, Math.min(1, (f - a) / (b - a))); return t * t * (3 - 2 * t); };
+  function spin(p, axis, by) { const x = Math.sin(axis * D), y = -Math.cos(axis * D), c = Math.cos(by), s = Math.sin(by), k = (x * p[0] + y * p[1]) * (1 - c); return [p[0] * c + y * p[2] * s + x * k, p[1] * c - x * p[2] * s + y * k, p[2] * c + (x * p[1] - y * p[0]) * s]; }
+  // Layers lie apart by the thickness of the paper, growing from the nose, so none slides through another
+  function folded(q, piece, f) {
+    const a = part(f, 0, 0.36), b = part(f, 0.32, 0.64), down = part(f, 0.62, 0.92) * 80 * D, out = part(f, 0.68, 1) * 73 * D; let p = [q[0], q[1], 0];
+    if (piece.once) p = spin(p, 45, a * Math.PI); if (piece.twice) p = spin(p, 22.5, b * Math.PI);
+    p[2] += 0.007 * Math.hypot(...q) * piece.layer * (piece.twice ? b : a); if (piece.wing) p = spin(p, WING, -out); return spin(p, 0, down);
   }
 
-  root.addEventListener('change', (e) => { if (e.target.type === 'radio') write(); });
-  $('[data-send]').addEventListener('click', () => { scheduled.add(pick('ps-invoice')); write(); });
+  function start() {
+    const gl = canvas.getContext('webgl2', { alpha: true, antialias: true, premultipliedAlpha: true }); if (!gl) return;
+    const prog = gl.createProgram(), add = (type, code) => { const s = gl.createShader(type); gl.shaderSource(s, '#version 300 es\nprecision highp float;\n' + code); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); gl.attachShader(prog, s); };
+    add(gl.VERTEX_SHADER, `layout(location = 0) in vec3 p; layout(location = 1) in vec2 t; uniform vec2 uBox, uCast; uniform float uShade; out vec3 vP; out vec2 vT;
+      void main() { float s = 1800.0 / (1800.0 - p.z); vec2 c = uBox * 0.5 + (p.xy - uBox * 0.5) * mix(s, 1.0, uShade) + uCast * (1.0 + p.z / 260.0); vP = p; vT = t; gl_Position = vec4(c.x / uBox.x * 2.0 - 1.0, 1.0 - c.y / uBox.y * 2.0, mix(-p.z / 1500.0, 0.98, uShade), 1.0) * mix(1.0 / s, 1.0, uShade); }`);
+    add(gl.FRAGMENT_SHADER, `in vec3 vP; in vec2 vT; uniform sampler2D uBill; uniform vec3 uBack, uInk; uniform float uShade, uFold; out vec4 o;
+      float crease(float a, float at, float r) { return exp(-pow((a - at) * r * 260.0, 2.0)); }
+      void main() {
+        if (uShade > 0.5) { o = vec4(uInk * 0.22, 0.22); return; }
+        vec3 n = normalize(cross(dFdx(vP), dFdy(vP))); if (n.z < 0.0) n = -n;
+        vec2 q = vec2(abs(vT.x - 0.5), vT.y * ${LONG}); float r = length(q), a = atan(q.x, q.y);
+        vec3 c = gl_FrontFacing ? texture(uBill, vT).rgb : mix(uBack, vec3(1.0), 0.10 * step(0.86, fract((vT.x + vT.y * 1.414) * 26.0)));
+        float line = crease(a, 0.3927, r) * step(0.3, uFold) + crease(a, 0.7854, r) * step(0.02, uFold) + crease(a, 0.0, r) * step(0.6, uFold);
+        float lit = 0.74 + 0.36 * max(0.0, dot(n, normalize(vec3(-0.45, -0.55, 0.80))));
+        o = vec4(c * min(1.02, lit) * (1.0 - 0.16 * min(1.0, line)), 1.0);
+      }`);
+    gl.linkProgram(prog); if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog)); gl.useProgram(prog);
+    const u = Object.fromEntries(['uBox', 'uCast', 'uShade', 'uBack', 'uInk', 'uFold'].map((n) => [n, gl.getUniformLocation(prog, n)])), out = new Float32Array(COUNT * 5);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, out.byteLength, gl.DYNAMIC_DRAW);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 20, 0); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 2, gl.FLOAT, false, 20, 12);
+    gl.enable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    const dot = new OffscreenCanvas(1, 1).getContext('2d'), rgb = (t) => { dot.fillStyle = tone(t); dot.fillRect(0, 0, 1, 1); return [...dot.getImageData(0, 0, 1, 1).data].slice(0, 3).map((v) => v / 255); };
+    gl.uniform3fv(u.uBack, rgb('red')); gl.uniform3fv(u.uInk, rgb('ink'));
 
-  $('.ps-form').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const input = $('#ps-email'), note = $('.ps-form-note'), ok = input.checkValidity();
-    input.setAttribute('aria-invalid', String(!ok));
-    note.dataset.state = ok ? 'done' : 'error';
-    note.textContent = ok ? 'Demo: nothing was sent.' : 'Enter an email like you@studio.com.';
-    if (!ok) input.focus();
-  });
-
-  $('[data-total]').textContent = money(invoices.reduce((sum, i) => sum + i.amount, 0));
-  root.dataset.js = '';
-  write();
+    const page = new OffscreenCanvas(1024, 1448).getContext('2d'); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+    let at = 0, paid = false, W = 0, H = 0, S = 300, home = [0, 0], f = 0, raf = 0, last = 0, act = null, lean = [0, 0], want = [0, 0], pose = null, seen = true, touched = false;
+    function bill() {
+      const [no, who, sum, late, rows] = BILLS[at], g = page, ink = tone('ink'); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = tone('white'); g.fillRect(0, 0, 1024, 1448); g.fillStyle = ink; g.textBaseline = 'alphabetic';
+      const say = (t, x, y, size, w = 500, right) => { g.font = `${w} ${size}px "Funnel Display", sans-serif`; g.letterSpacing = `${-size * 0.03}px`; g.textAlign = right ? 'right' : 'left'; g.fillText(t, x, y); };
+      say('Invoice', 72, 190, 150, 800); say(no, 952, 190, 150, 800, true); g.fillRect(72, 244, 880, 8); say('To', 72, 330, 40); say(who, 200, 330, 40, 700); say('Due', 72, 392, 40); say(`${late} ago`, 200, 392, 40, 700);
+      rows.forEach(([a, b], i) => { const y = 600 + i * 92; say(a, 72, y, 46); say(b, 952, y, 46, 700, true); g.fillRect(72, y + 26, 880, 3); });
+      say('To pay', 72, 990, 46, 700); say(sum, 952, 1010, 170, 800, true); g.fillRect(72, 1060, 880, 8); say('Duebird', 72, 1350, 46, 800); say('Thank you.', 952, 1350, 46, 500, true);
+      if (paid) { g.save(); g.translate(500, 760); g.rotate(-0.22); g.fillStyle = g.strokeStyle = tone('red'); g.lineWidth = 22; g.beginPath(); g.roundRect(-380, -165, 760, 330, 30); g.stroke(); g.font = '800 290px "Funnel Display", sans-serif'; g.letterSpacing = '-8px'; g.textAlign = 'center'; g.fillText('PAID', 0, 104); g.restore(); }
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, page.canvas); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      $('[data-to]').textContent = `Invoice ${no}, to ${who}`; $('[data-sum]').textContent = sum; $('[data-state]').textContent = paid ? 'Paid' : `Due ${late} ago`;
+    }
+    function size() {
+      W = root.clientWidth; H = root.clientHeight; const k = Math.min(devicePixelRatio || 1, 2), box = root.getBoundingClientRect(), s = sky.getBoundingClientRect(), free = $('.dbd-tools').getBoundingClientRect().top - s.top;
+      canvas.width = W * k; canvas.height = H * k; gl.viewport(0, 0, canvas.width, canvas.height); gl.uniform2f(u.uBox, W, H);
+      S = Math.min(s.width * 0.60, (free * 0.84) / LONG); home = [s.left - box.left + s.width / 2, s.top - box.top + free * 0.53]; draw();
+    }
+    // Where the plane is, how large, which way it points and how far it leans
+    function draw() {
+      const rest = 1 - part(f, 0.5, 1), p = pose || { x: home[0], y: home[1], turn: 0, roll: 0, size: 1 };
+      const turn = p.turn, roll = p.roll + (-0.30 - lean[0] * 0.35) * rest + (0.42 + lean[0] * 0.5) * (1 - rest) * (pose ? 0.4 : 1), nod = (0.16 + lean[1] * 0.25) * rest + (0.62 + lean[1] * 0.3) * (1 - rest) * (pose ? 0.55 : 1);
+      const ct = Math.cos(turn), st = Math.sin(turn), cr = Math.cos(roll), sr = Math.sin(roll), cn = Math.cos(nod), sn = Math.sin(nod), z = S * p.size; let o = 0;
+      for (const side of [1, -1]) for (const piece of pieces) for (let i = 0; i < piece.tris.length; i++) {
+        const n = side > 0 ? i : i - (i % 3) + [0, 2, 1][i % 3], q = piece.tris[n], v = folded(q, piece, f); v[0] *= side; v[1] += 0.69;
+        const x = v[0] * cr + v[2] * sr, z1 = v[2] * cr - v[0] * sr, y = v[1] * cn - z1 * sn, z2 = z1 * cn + v[1] * sn;
+        out[o++] = p.x + (x * ct + y * st) * z; out[o++] = p.y - (y * ct - x * st) * z; out[o++] = z2 * z; out[o++] = 0.5 + side * q[0]; out[o++] = -q[1] / LONG;
+      }
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.bufferSubData(gl.ARRAY_BUFFER, 0, out); gl.uniform1f(u.uFold, f);
+      gl.depthFunc(gl.LESS); gl.uniform1f(u.uShade, 1); gl.uniform2f(u.uCast, S * 0.10, S * 0.13); gl.drawArrays(gl.TRIANGLES, 0, COUNT); // the shadow
+      gl.depthFunc(gl.LEQUAL); gl.uniform1f(u.uShade, 0); gl.uniform2f(u.uCast, 0, 0); gl.drawArrays(gl.TRIANGLES, 0, COUNT);
+    }
+    const STEPS = [[2, 'Flat'], [36, 'Corners in'], [64, 'Corners in again'], [92, 'Middle down'], [101, 'Wings out']], show = () => { slider.value = Math.round(f * 100); slider.setAttribute('aria-valuetext', STEPS.find(([n]) => f * 100 < n)[1]); };
+    // A smooth line through points; it also tells the direction there
+    function along(pts, t) { const n = pts.length - 1, i = Math.min(n - 1, Math.floor(t * n)), k = t * n - i, g = (j) => pts[Math.max(0, Math.min(n, j))], [a, b, c, d] = [g(i - 1), g(i), g(i + 1), g(i + 2)]; const at2 = (m, v) => 0.5 * (2 * b[m] + (c[m] - a[m]) * v + (2 * a[m] - 5 * b[m] + 4 * c[m] - d[m]) * v * v + (3 * b[m] - a[m] - 3 * c[m] + d[m]) * v * v * v), x = at2(0, k), y = at2(1, k), k2 = k + 0.01; return { x, y, turn: Math.atan2(at2(0, k2) - x, y - at2(1, k2)) }; }
+    function fly(pts, t, from, to) { const p = along(pts, t), q = along(pts, Math.min(1, t + 0.03)); let bend = q.turn - p.turn; bend = Math.atan2(Math.sin(bend), Math.cos(bend)); return { ...p, roll: Math.max(-1, Math.min(1, bend * 1.7)), size: from + (to - from) * t }; }
+    const run = (ms, step) => new Promise((done) => { act = { t: 0, ms, step, done }; wake(); });
+    async function go() {
+      touched = true;
+      if (paid) { at = (at + 1) % BILLS.length; paid = false; bill(); draw(); throwIt.textContent = 'Throw it'; note.textContent = `Invoice ${BILLS[at][0]} is ${BILLS[at][3]} late. Fold it.`; return; }
+      throwIt.disabled = slider.disabled = true;
+      const back = () => { paid = true; bill(); note.textContent = `Paid by ${BILLS[at][1]}.`; throwIt.textContent = 'Write the next one'; throwIt.disabled = slider.disabled = false; };
+      if (still.matches) { f = 0; show(); back(); draw(); return; }
+      note.textContent = 'Off it goes.'; const f0 = f; await run(200 + 1500 * (1 - f0), (t) => { f = f0 + (1 - f0) * t; show(); });
+      const away = [home, [W * 0.66, H * 0.17], [W * 0.36, H * 0.13], [W * 0.14, H * 0.42], [W * 0.30, H * 0.80], [W * 0.66, H * 0.72], [W * 0.92, H * 0.34], [W * 1.12, -H * 0.16]];
+      await run(2500, (t) => { pose = fly(away, Math.pow(t, 1.25), 1, 0.72); }); await run(600, () => {}); back(); throwIt.disabled = slider.disabled = true;
+      const home2 = [[-W * 0.12, H * 0.05], [W * 0.16, H * 0.30], [W * 0.42, H * 0.78], [home[0] - S * 0.1, home[1] + S * 0.9], home];
+      await run(1700, (t) => { pose = fly(home2, 1 - Math.pow(1 - t, 1.6), 0.72, 1); }); const end = pose.turn;
+      await run(1500, (t) => { const e = part(t, 0, 0.5); pose = e < 1 ? { x: home[0], y: home[1], turn: end * (1 - e), roll: 0, size: 1 } : null; f = 1 - t; show(); });
+      pose = null; f = 0; show(); throwIt.disabled = slider.disabled = false; draw();
+    }
+    function frame(now) {
+      raf = 0; const dt = Math.min(40, now - last); last = now; let busy = false;
+      if (act) { const a = act; a.t = Math.min(1, a.t + dt / a.ms); a.step(a.t); if (a.t >= 1) { act = null; a.done(); } busy = true; }
+      for (const i of [0, 1]) { const d = want[i] - lean[i]; if (Math.abs(d) > 0.002) { lean[i] += d * Math.min(1, dt * 0.007); busy = true; } }
+      draw(); if (busy && seen) raf = requestAnimationFrame(frame);
+    }
+    function wake() { if (!raf && seen) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+    slider.addEventListener('input', () => { touched = true; f = slider.value / 100; show(); draw(); }); throwIt.addEventListener('click', go);
+    sky.addEventListener('pointermove', (e) => { if (still.matches || e.pointerType !== 'mouse') return; const b = sky.getBoundingClientRect(); want = [(e.clientX - b.left) / b.width * 2 - 1, (e.clientY - b.top) / b.height * 2 - 1]; wake(); });
+    sky.addEventListener('pointerleave', () => { want = [0, 0]; wake(); });
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) wake(); }).observe(root); canvas.addEventListener('webglcontextlost', () => { delete root.dataset.live; });
+    document.fonts.load('800 100px "Funnel Display"', 'Invoice $1').catch(() => {}).then(() => document.fonts.ready).then(async () => {
+      root.dataset.live = ''; bill(); size(); new ResizeObserver(() => { if (root.clientWidth !== W || root.clientHeight !== H) size(); }).observe(root);
+      if (!still.matches) { await run(500, () => {}); if (!touched) await run(1200, (t) => { if (!touched) { f = 0.3 * Math.sin(t * Math.PI); if (t === 1) f = 0; show(); } }); }
+    });
+  }
+  try { start(); } catch (e) { console.warn(e.message); }
 })();
 </script>
 </body>

@@ -1,184 +1,178 @@
 === meta
-{ dir: 'hero-sections/14-front-page', p: 'fp', title: 'Front Page', brand: 'The Kerb', style: 'Tinted newsprint', diff: 'medium', genre: 'editorial',
-  summary: 'A newsletter hero that is simply today\'s issue, readable in full, with the subscribe form in the margin.',
-  interaction: 'Pick a story from the index to read it in place; subscribe from the margin at any point.',
-  fonts: ['Newsreader:opsz,wght@6..72,400;6..72,600;6..72,700', 'Libre Franklin:wght@400;500;600'],
-  sig: 'the issue itself is the pitch: a visitor can read all of it before giving an address',
-  crit: 'P5 H5 E5 S5 R5 V4 · weakest: V, newspaper layouts are familiar; here the page really is the product and every headline opens',
-  live: 'Read it every Friday · the address can be sent again at any time, and a wrong one gets a message instead',
+{ dir: 'hero-sections/14-front-page', p: 'kb', title: 'Front Page', brand: 'The Kerb', style: 'Newsprint running off the press', diff: 'advanced', genre: 'editorial',
+  summary: 'Pink newsprint runs over the rollers of a press, printed with front pages about small street news.',
+  interaction: 'Pull the paper by hand, step through the issues, or run the press at full speed.',
+  live: 'Send me Friday · a wrong email gets a message instead of a dead button',
+  fonts: ['Grenze Gotisch:wght@700;800', 'Gelasio:wght@500;700'],
+  sig: 'an endless sheet of front pages over steel rollers',
+  crit: 'P5 H5 E5 S5 R5 V5 · weakest: V, a moving page cannot be read, so it always stops on one',
   doc: {
-    what: 'Build a hero for The Kerb, a fictional weekly newsletter about streets and small places. In place of a promise about the letter, the hero is the letter. The current issue is on the page, three stories long, readable from start to end. The subscribe form sits in the margin like a notice.',
-    comp: 'The name runs large across the top with the issue line under it. Below a heavy rule there are three columns split by thin vertical rules: an index of the three stories on the left, the open story in the middle and widest column, and the subscribe notice on the right. The story has a large headline and its text in two columns. On tablets the index becomes a row above the story. On phones the order is: name, headline sentence, subscribe form, index, story.',
-    art: 'Pale salmon newsprint, black ink and one deep blue for links and the button. Headlines and text are in Newsreader, 600 for headlines with tight spacing, and the name in 700. Labels and form are in Libre Franklin. Rules are 1px, with one of 4px under the name. No pictures, no fake paper texture and no cream.',
-    inter: 'The index is a set of three choices. Picking one replaces the story in the middle and moves the mark beside its title. The old text fades out and the new one fades in within 200 milliseconds. The form checks the address, answers in its place and says that nothing was sent.',
-    acc: 'The index follows the tabs pattern with arrow keys, and the story is its panel. The date is the last Friday before today and uses a `time` element. The field has a visible label, and its error is tied to it. Text is at least 17px. Reduced motion swaps stories at once. With scripting off, the first story is open and the other two follow it on the page.',
-    content: 'Name: "The Kerb". Main line: "A Friday letter about the street outside." Button: "Read it every Friday". Three short invented stories of 70 to 110 words each about a bench, a corner shop and a painted crossing. Say that it is a sample issue.',
-    accept: ['All three stories can be read in full without subscribing.', 'The main line, the field and the button are visible at 1280 by 800 without scrolling.', 'Arrow keys move through the index.', 'The story never runs under the fold at 1280 by 800.', 'With scripting off, all stories are on the page.'] } }
+    what: 'Build a hero for The Kerb, a fictional weekly newsletter about one street. Broad webs of pink newsprint come out of the dark, run over a steel roller, fall straight down in front of the visitor and go away under a second roller. They are printed with seven real front pages, each with a street photograph.',
+    comp: 'The press fills the right two thirds and runs out of the screen on that side. The words stand on plain black at the left: brand, a very large headline, one sentence and the sign-up form. Below them stand the title of the issue on the press and its controls. On phones the press takes the upper part of the screen.',
+    art: 'Black, salmon newsprint and white steel. The photographs are printed in one black ink on the pink. Grenze Gotisch, a broken letter, for the nameplate and the headline, Gelasio for all else. Light falls from the front, so the paper fades into the dark behind.',
+    inter: 'Drag up or down to pull the paper, with momentum; it always comes to rest with a whole front page in view. Two arrows step to an older or a newer issue. "Run the press" sends many pages past in a blur and stops on another issue. On arrival the press slows down to the newest one.',
+    acc: 'The headline is a real h1 and the form has a labelled field and an error text. The title of the issue on the press is announced after it stops. The arrows and the run control are buttons. With reduced motion pages change at once. Without WebGL or scripting the newest photograph stands in place of the press.',
+    content: 'Headline: "Big news from one small street." Sentence: "One true story from the pavement, every Friday." Button: "Send me Friday". Seven issues, each with a headline, a photograph and two sentences that can be read. Say that the newsletter is a sample.',
+    accept: ['The text on the paper is upright on the falling part and never mirrored.', 'Fast paper blurs along its own direction.', 'The press always stops on a whole page.', 'Nothing is drawn while the paper stands still.', 'The headline, sentence and form are visible at 1280 by 800.'] } }
 === css
 :root {
-  --fp-bg: oklch(88.5% 0.052 32);
-  --fp-ink: oklch(19% 0.015 30);
-  --fp-soft: oklch(36% 0.03 30);
-  --fp-line: oklch(66% 0.045 32);
-  --fp-blue: oklch(38% 0.15 262);
-  --fp-blue-deep: oklch(30% 0.12 262);
-  --fp-white: oklch(99% 0.006 32);
-  --fp-red: oklch(42% 0.17 28);
-  --fp-focus: var(--fp-blue);
-  --fp-serif: "Newsreader", Georgia, serif;
-  --fp-font: "Libre Franklin", "Segoe UI", system-ui, sans-serif;
+  --kb-black: oklch(13% 0.012 40);
+  --kb-pink: oklch(80% 0.095 38);
+  --kb-ink: oklch(17% 0.02 40);
+  --kb-steel: oklch(86% 0.008 250);
+  --kb-focus: var(--kb-pink);
+  --kb-old: "Grenze Gotisch", "Old English Text MT", Georgia, serif;
+  --kb-font: Gelasio, Georgia, serif;
 }
 
-.fp { display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; padding: 20px max(40px, calc((100% - 1360px) / 2)); font-size: 1rem; }
-.fp-mast { display: flex; align-items: end; justify-content: space-between; gap: 24px; padding-top: 12px; }
-.fp-name { color: inherit; font: 700 clamp(3.5rem, 1rem + 7.4vw, 8rem)/0.8 var(--fp-serif); letter-spacing: -0.06em; text-decoration: none; }
-.fp-line { display: flex; justify-content: space-between; gap: 24px; margin-top: 20px; padding-block: 8px; border-top: 4px solid var(--fp-ink); border-bottom: 1px solid var(--fp-line); font-weight: 500; }
-.fp-link { padding-block: 12px; color: inherit; font-weight: 500; text-underline-offset: 4px; }
-.fp-link:hover { color: var(--fp-blue); }
+.kb { position: relative; height: 100svh; min-height: 660px; background: var(--kb-black); color: var(--kb-pink); font-size: 1.125rem; font-weight: 500; overflow: clip; }
+.kb canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
+.kb canvas:active { cursor: grabbing; }
+.kb-words { container-type: inline-size; position: relative; z-index: 1; display: flex; flex-direction: column; width: min(43%, 640px); height: 100%; padding: 20px 0 28px 40px; pointer-events: none; }
+.kb-words :is(a, button, input) { pointer-events: auto; }
+.kb-brand { font: 700 2.25rem/1 var(--kb-old); }
+.kb-title { margin-top: auto; font: 800 min(23.5cqi, 18.4svh)/0.78 var(--kb-old); letter-spacing: -0.025em; }
+.kb-title span { display: block; white-space: nowrap; }
+.kb-say { max-width: 18em; margin-top: 24px; font-size: 1.5rem; line-height: 1.25; }
+.kb form { display: grid; grid-template-columns: minmax(0, 1fr) auto; max-width: 460px; margin-top: 20px; }
+.kb form input { min-width: 0; height: 56px; padding: 0 16px; border: 2px solid var(--kb-pink); border-radius: 0; background: var(--kb-black); color: var(--kb-pink); font: 500 1.125rem/1 var(--kb-font); }
+.kb form input::placeholder { color: var(--kb-pink); opacity: 0.8; }
+.kb .kb-go { height: 56px; padding: 0 24px; border: 0; background: var(--kb-pink); color: var(--kb-ink); font: 700 1.125rem/1 var(--kb-font); cursor: pointer; }
+.kb .kb-go:hover { background: var(--kb-steel); }
+.kb .kb-go:active { translate: 0 1px; }
+.kb-hear { grid-column: 1 / -1; min-height: 1.45em; margin-top: 4px; font-size: 1rem; }
+.kb-press { display: flex; align-items: center; gap: 8px; margin-top: auto; }
+.kb-press button { min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: 700 1.0625rem/1.2 var(--kb-font); text-decoration: underline; text-underline-offset: 5px; cursor: pointer; }
+.kb-press button:hover { color: var(--kb-steel); }
+.kb-press .kb-step { display: grid; place-items: center; width: 48px; height: 48px; border: 2px solid currentColor; border-radius: 50%; }
+.kb-press .kb-step svg { width: 22px; height: 22px; }
+.kb-press [data-run] { margin-left: 12px; }
+.kb-now { min-height: 1.45em; margin-bottom: 8px; font-weight: 700; }
+.kb-pics { position: absolute; right: 0; top: 0; width: 50%; height: 100%; }
+.kb-pics img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); }
+.kb-pics img + img, .kb[data-live] .kb-pics { display: none; }
+.kb-credit { position: absolute; right: 16px; bottom: 12px; z-index: 1; max-width: 34em; padding: 4px 8px; background: var(--kb-black); font-size: 0.8125rem; line-height: 1.4; text-align: right; }
+.kb-credit a { color: inherit; text-underline-offset: 3px; }
+.kb:not([data-live]) .kb-press { visibility: hidden; }
 
-.fp-page { display: grid; grid-template-columns: 220px minmax(0, 1fr) 300px; }
-.fp-page > * { min-width: 0; padding-block: 24px; }
-.fp-index { padding-right: 28px; }
-.fp-tab { display: block; width: 100%; min-height: 48px; padding: 12px 0; border: 0; border-bottom: 1px solid var(--fp-line); background: transparent; color: var(--fp-soft); font: 400 1.25rem/1.2 var(--fp-serif); letter-spacing: -0.01em; text-align: left; cursor: pointer; }
-.fp-tab:hover { color: var(--fp-blue); }
-.fp-tab[aria-selected="true"] { color: var(--fp-ink); font-weight: 700; }
-.fp:not([data-js]) .fp-index { visibility: hidden; }
-.fp-stories { padding-inline: 32px; border-inline: 1px solid var(--fp-line); }
-.fp-story { transition: opacity 0.18s ease-out; }
-.fp-story[data-wait] { opacity: 0; }
-.fp-story h2 { font: 600 clamp(2.25rem, 1rem + 3.3vw, 4.25rem)/0.94 var(--fp-serif); letter-spacing: -0.04em; }
-.fp-words { margin-top: 20px; columns: 2; column-gap: 28px; font: 400 clamp(1.1875rem, 0.95rem + 0.5vw, 1.4375rem)/1.38 var(--fp-serif); }
-.fp-words p + p { text-indent: 1.4em; }
-
-.fp-join { display: flex; flex-direction: column; padding-left: 32px; }
-.fp-main { font: 600 2.125rem/1.02 var(--fp-serif); letter-spacing: -0.035em; }
-.fp-lede { margin-top: 12px; color: var(--fp-soft); line-height: 1.4; }
-.fp-join label { margin-top: 24px; font-weight: 600; }
-.fp-join input { width: 100%; height: 52px; margin-top: 8px; padding: 0 12px; border: 1px solid var(--fp-ink); border-radius: 0; background: var(--fp-white); color: var(--fp-ink); font: 400 1.0625rem/1 var(--fp-font); }
-.fp-go { min-height: 52px; margin-top: 8px; padding: 0 16px; border: 0; border-radius: 0; background: var(--fp-blue); color: var(--fp-white); font: 600 1.0625rem/1 var(--fp-font); white-space: nowrap; cursor: pointer; }
-.fp-go:hover { background: var(--fp-blue-deep); }
-.fp-go:active { transform: translateY(1px); }
-.fp-error { margin-top: 8px; color: var(--fp-red); font-weight: 600; }
-.fp-say { margin-top: 12px; font-weight: 600; }
-.fp-foot { padding-top: 12px; border-top: 1px solid var(--fp-line); color: var(--fp-soft); font-size: 0.9375rem; }
-
-@media (max-width: 1099px) {
-  .fp-page { grid-template-columns: minmax(0, 1fr) 280px; }
-  .fp-index { display: flex; gap: 0 24px; grid-column: 1 / -1; padding: 8px 0; }
-  .fp-tab { flex: 1; border: 0; }
-  .fp-stories { padding-left: 0; border-left: 0; }
-  .fp-page > :not(.fp-index) { border-top: 1px solid var(--fp-line); }
-}
-@media (max-width: 767px) {
-  .fp { padding: 16px 20px 24px; }
-  .fp-mast .fp-link { display: none; }
-  .fp-name { font-size: clamp(3.5rem, 21vw, 8rem); }
-  .fp-page { display: flex; flex-direction: column; }
-  .fp-join { order: -1; padding-left: 0; border: 0; }
-  .fp-main { font-size: 2.25rem; }
-  .fp-index { flex-direction: column; border-top: 1px solid var(--fp-line); }
-  .fp-tab { border-bottom: 1px solid var(--fp-line); }
-  .fp-stories { padding-right: 0; border: 0; }
-  .fp-page > .fp-stories, .fp-page > .fp-join { border-top: 0; }
-  .fp-words { columns: 1; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .fp-story { transition: none; }
-  .fp-go:active { transform: none; }
+@media (max-width: 767px), (max-width: 1023px) and (orientation: portrait) {
+  .kb { display: flex; flex-direction: column; height: auto; }
+  .kb canvas { inset: 0 0 auto; height: 54svh; }
+  .kb-pics { left: 0; width: 100%; height: 54svh; }
+  .kb-words { width: auto; height: auto; padding: 16px 20px 8px; }
+  .kb-brand { position: absolute; left: 0; top: 0; padding: 12px 20px 16px; background: var(--kb-black); }
+  .kb-title { margin-top: calc(54svh + 4px); font-size: min(22.5cqi, 15svh); }
+  .kb-say { margin-top: 16px; font-size: 1.25rem; }
+  .kb form { max-width: none; margin-top: 16px; }
+  .kb-now { order: -2; margin: 0; position: absolute; left: 0; right: 0; top: calc(54svh - 52px); padding: 4px 20px; background: var(--kb-black); }
+  .kb-press { margin-top: 12px; }
+  .kb-credit { position: static; padding: 12px 20px 20px; text-align: left; }
 }
 === html
-<section class="fp" aria-labelledby="fp-title">
-  <div class="fp-mast">
-    <a class="fp-name" href="#">The Kerb</a>
-    <a class="fp-link" href="#">Past letters</a>
+<section class="kb" aria-labelledby="kb-title">
+  <div class="kb-pics">{{img:h14-kerb:0:900:crossorigin="anonymous"}}{{img:h14-kerb:1:900:crossorigin="anonymous"}}{{img:h14-kerb:2:900:crossorigin="anonymous"}}{{img:h14-kerb:3:900:crossorigin="anonymous"}}{{img:h14-kerb:4:900:crossorigin="anonymous"}}{{img:h14-kerb:5:900:crossorigin="anonymous"}}{{img:h14-kerb:6:900:crossorigin="anonymous"}}</div>
+  <canvas aria-hidden="true"></canvas>
+  <div class="kb-words">
+    <p class="kb-brand">The Kerb</p>
+    <h1 class="kb-title" id="kb-title" aria-label="Big news from one small street."><span>Big news</span><span>from one</span><span>small street.</span></h1>
+    <p class="kb-say">One true story from the pavement, every Friday.</p>
+    <form novalidate><input type="email" aria-label="Your email" placeholder="Your email" autocomplete="email" aria-describedby="kb-hear"><button class="kb-go" type="submit" data-primary>Send me Friday</button><p class="kb-hear" id="kb-hear" role="status">A sample newsletter.</p></form>
+    <div class="kb-press"><button class="kb-step" type="button" aria-label="Older issue" data-step="1">{{arrow:down}}</button><button class="kb-step" type="button" aria-label="Newer issue" data-step="-1">{{arrow:up}}</button><button type="button" data-run>Run the press</button></div>
+    <p class="kb-now" role="status"></p>
   </div>
-  <div class="fp-line"><time data-date>Friday</time><span>Sample issue</span></div>
-  <div class="fp-page">
-    <div class="fp-index" role="tablist" aria-label="In this issue" aria-orientation="vertical" data-tabs></div>
-    <div class="fp-stories">
-      <article class="fp-story">
-        <h2>The bench that faces the wrong way</h2>
-        <div class="fp-words">
-          <p>On Alder Road there is a bench with its back to the park. People assume it was a mistake. It looks at a bus stop, a dry cleaner and the side of a chapel.</p>
-          <p>Sit there on a weekday and you see why it stayed. The bus stop has no seat. The driver on the 14 knows to look across the road, and lifts one hand if you still have time to finish your coffee.</p>
-          <p>The council offered to turn it around in spring. Eleven people wrote back. All of them said no.</p>
-        </div>
-      </article>
-      <article class="fp-story">
-        <h2>A corner shop with two front doors</h2>
-        <div class="fp-words">
-          <p>Hanif’s shop sits on a corner so sharp that it has a door on each street. For years he locked the one on Mill Lane, because he could not watch both.</p>
-          <p>Then the road was dug up and nobody could reach the other side. He opened the Mill Lane door for a week, and met a whole street that had been walking past him to the supermarket.</p>
-          <p>The road is mended now. Both doors are open. He has moved the till to the middle and put it on wheels.</p>
-        </div>
-      </article>
-      <article class="fp-story">
-        <h2>Who paints the crossing at night</h2>
-        <div class="fp-words">
-          <p>Three times a year somebody repaints the crossing outside the school on Tern Street. The paint is good, the edges are straight, and the city says it is not them.</p>
-          <p>Parents have ideas. A father with a van. The art teacher. A retired road engineer who walks a very small dog at odd hours, and who changed the subject when I asked.</p>
-          <p>I went back at dawn on the first day of term. The stripes were still wet. There was one small paw print in the corner.</p>
-        </div>
-      </article>
-    </div>
-    <form class="fp-join" data-form novalidate>
-      <h1 class="fp-main" id="fp-title">A Friday letter about the street outside.</h1>
-      <p class="fp-lede">Three short stories. This issue is all here, so read it first.</p>
-      <label for="fp-mail">Your email</label>
-      <input id="fp-mail" type="email" autocomplete="email" aria-describedby="fp-error" data-mail>
-      <p class="fp-error" id="fp-error" hidden>Enter an address such as ana@mail.com.</p>
-      <button class="fp-go" type="submit" data-primary>Read it every Friday</button>
-      <p class="fp-say" role="status" data-say></p>
-    </form>
-  </div>
-  <p class="fp-foot">The places and people in this sample issue are invented.</p>
+  <p class="kb-credit">{{credit:h14-kerb}}</p>
 </section>
 === js
-const stories = $$('.fp-story'), list = $('[data-tabs]'), mail = $('[data-mail]'), error = $('#fp-error'), say = $('[data-say]');
-const still = matchMedia('(prefers-reduced-motion: reduce)');
-let open = 0;
+const canvas = $('canvas'), now = $('.kb-now'), hear = $('.kb-hear'), pics = $$('.kb-pics img'), still = matchMedia('(prefers-reduced-motion: reduce)');
+const NEWS = [
+  ['The cat at number nine sees it all', 'She sits on the wall from six in the morning and misses nothing. We asked her about the missing milk. She looked away.', 'Nobody has ever seen her come down.'],
+  ['Nine seconds to cross', 'We timed the green light at the corner. Nine seconds. Mrs Abel needs fourteen, and she is in no mood to run.', 'The council says it will look at its watch.'],
+  ['The pigeons were here first', 'A café has asked them to leave. They have read the letter, walked over it twice and ordered the almond croissant.', 'Talks go on beside the fountain.'],
+  ['Who keeps moving the bench?', 'On Monday it faced the road. On Tuesday, the trees. Somebody strong wants a better view, and we do not blame them.', 'It now takes the afternoon sun.'],
+  ['A puddle with a better view', 'The hole outside the bank has not been mended since spring. It now holds the finest tower in town, upside down.', 'Please walk around it. Slowly.'],
+  ['The shadow that calls at four', 'Every clear day the lamp across the road leans over and looks in at the window. By five it has gone home.', 'The shutters are kept open for it.'],
+  ['Rush hour has bells on', 'More people now ride past the school than drive past it. The street has not been this quiet, or rung so often.', 'Look both ways. Then listen.'],
+];
+$('form').addEventListener('submit', (e) => { e.preventDefault(); const f = $('input'), ok = /^\S+@\S+\.\S+$/.test(f.value); f.setAttribute('aria-invalid', String(!ok)); hear.textContent = ok ? 'See you on Friday. This is a demo, so nothing is sent.' : 'That email needs an @ and a dot.'; if (!ok) f.focus(); });
 
-// The letter is dated on the last Friday.
-const now = new Date();
-now.setDate(now.getDate() - ((now.getDay() + 2) % 7));
-$('[data-date]').dateTime = now.toLocaleDateString('en-CA');
-$('[data-date]').textContent = new Intl.DateTimeFormat('en', { weekday: 'long', day: 'numeric', month: 'long' }).format(now);
+function start() {
+  const gl = canvas.getContext('webgl2', { alpha: false, antialias: true }); if (!gl) return;
+  const P = 1.38, R = 0.30, F = 1.16, BACK = 6, ARC = (Math.PI / 2) * R, FACE = BACK + ARC + F / 2, ALL = BACK * 2 + ARC * 2 + F;
+  const build = (vs, fs) => { const p = gl.createProgram(); for (const [t, c] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) { const s = gl.createShader(t); gl.shaderSource(s, '#version 300 es\nprecision highp float; precision highp sampler2DArray;\n' + c); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); gl.attachShader(p, s); } gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p)); return p; };
+  const SEE = 'uniform mat4 uSee; out vec3 vN, vW;';
+  // The paper: a flat strip, bent over two rollers in the vertex shader
+  const web = build(`layout(location = 0) in vec2 q; uniform float uLane; out vec2 vT; ${SEE}
+    void main() { float s = q.y, a = ${BACK.toFixed(1)}, b = a + ${ARC.toFixed(5)}, c = b + ${F.toFixed(3)}, d = c + ${ARC.toFixed(5)}, h = ${(F / 2).toFixed(3)}, r = ${R.toFixed(2)}; vec2 p, n;
+      if (s < a) { p = vec2(h + r, s - a); n = vec2(1, 0); } else if (s < b) { float t = (s - a) / r; n = vec2(cos(t), sin(t)); p = vec2(h, 0) + n * r; } else if (s < c) { p = vec2(h - (s - b), r); n = vec2(0, 1); } else if (s < d) { float t = (s - c) / r; n = vec2(-sin(t), cos(t)); p = vec2(-h, 0) + n * r; } else { p = vec2(-h - r, d - s); n = vec2(-1, 0); }
+      vW = vec3(q.x + uLane, p); vN = vec3(0, n); vT = vec2(q.x, s); gl_Position = uSee * vec4(vW, 1); }`,
+  `in vec2 vT; in vec3 vN, vW; uniform sampler2DArray uPages; uniform float uOff, uFast, uPhase; uniform vec3 uPink, uInk, uBlack; out vec4 o;
+    float ink(float s) { float t = (s - uOff) / ${P} + uPhase, i = floor(t), v = t - i; vec2 e = vec2(vT.x, vT.y / float(${P})); vec3 c = textureGrad(uPages, vec3(vT.x, v, mod(i, 7.0)), dFdx(e), dFdy(e)).rgb; float g = dot(c, vec3(0.3, 0.59, 0.11)); return 1.0 - smoothstep(0.03, 0.93, g); }
+    float noise(vec2 p) { return fract(sin(dot(floor(p), vec2(12.9898, 78.233))) * 43758.5453); }
+    void main() {
+      float k = 0.0; if (uFast < 0.002) k = ink(vT.y); else for (int i = 0; i < 12; i++) k += ink(vT.y + (float(i) / 11.0 - 0.5) * uFast) / 12.0;
+      vec3 c = mix(uPink * (0.975 + 0.04 * noise(vT * vec2(620.0, 900.0))), uInk, k * 0.96);
+      float d = max(0.0, dot(vN, normalize(vec3(0.0, 0.42, 0.90))));
+      c *= 0.10 + 1.02 * d; c = mix(uBlack, c, smoothstep(-5.6, 0.1, vW.z)); // into the dark
+      c *= 1.0 - 0.5 * smoothstep(0.035, 0.0, min(vT.x, 1.0 - vT.x)) * 0.35; o = vec4(c, 1.0);
+    }`);
+  const steel = build(`layout(location = 0) in vec2 q; uniform float uUp; uniform vec2 uSpan; ${SEE} void main() { float a = q.y * 6.2831853; vec2 n = vec2(cos(a), sin(a)); vN = vec3(0, n); vW = vec3(mix(uSpan.x, uSpan.y, q.x), n * ${(R - 0.006).toFixed(3)} + vec2(uUp, 0)); gl_Position = uSee * vec4(vW, 1); }`,
+  `in vec3 vN, vW; uniform vec3 uSteel, uBlack; out vec4 o; void main() { float a = atan(vN.y, vN.z), l = 0.10 + 0.9 * exp(-pow((a - 0.75) * 3.2, 2.0)) + 0.35 * exp(-pow((a + 0.55) * 5.0, 2.0)) + 0.10 * exp(-pow((a - 0.1) * 9.0, 2.0));  o = vec4(mix(uBlack, uSteel, clamp(l, 0.0, 1.0)), 1.0); }`);
+  const grid = (nx, rows) => { const v = [], id = []; rows.forEach((y) => { for (let i = 0; i <= nx; i++) v.push(i / nx, y); }); for (let j = 0; j < rows.length - 1; j++) for (let i = 0; i < nx; i++) { const a = j * (nx + 1) + i, b = a + nx + 1; id.push(a, b, a + 1, a + 1, b, b + 1); } const vao = gl.createVertexArray(); gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(v), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(id), gl.STATIC_DRAW); return [vao, id.length]; };
+  const row = [0, BACK * 0.5, BACK]; for (let i = 1; i <= 28; i++) row.push(BACK + (ARC * i) / 28); row.push(BACK + ARC + F / 2, BACK + ARC + F); for (let i = 1; i <= 28; i++) row.push(BACK + ARC + F + (ARC * i) / 28); row.push(ALL - BACK / 2, ALL);
+  const paper = grid(1, row), roll = grid(1, Array.from({ length: 49 }, (_, i) => i / 48)); // the strip runs from 0 to 1 across
+  const at = (p) => (n) => gl.getUniformLocation(p, n), uw = at(web), us = at(steel), dot = new OffscreenCanvas(1, 1).getContext('2d'), tone = (t) => getComputedStyle(root).getPropertyValue(`--kb-${t}`).trim(), rgb = (t) => { dot.fillStyle = tone(t); dot.fillRect(0, 0, 1, 1); return [...dot.getImageData(0, 0, 1, 1).data].slice(0, 3).map((v) => v / 255); };
+  gl.useProgram(web); gl.uniform3fv(uw('uPink'), rgb('pink')); gl.uniform3fv(uw('uInk'), rgb('ink')); gl.uniform3fv(uw('uBlack'), rgb('black')); gl.useProgram(steel); gl.uniform3fv(us('uSteel'), rgb('steel')); gl.uniform3fv(us('uBlack'), rgb('black'));
+  gl.clearColor(...rgb('black'), 1); gl.enable(gl.DEPTH_TEST);
 
-const tabs = stories.map((story, i) => {
-  const tab = Object.assign(document.createElement('button'), { type: 'button', className: 'fp-tab', id: `fp-tab-${i}`, textContent: story.querySelector('h2').textContent });
-  tab.setAttribute('role', 'tab');
-  tab.setAttribute('aria-controls', `fp-story-${i}`);
-  story.id = `fp-story-${i}`;
-  story.setAttribute('role', 'tabpanel');
-  story.setAttribute('aria-labelledby', tab.id);
-  tab.addEventListener('click', () => read(i));
-  return tab;
-});
-list.append(...tabs);
+  // Set and print the seven front pages
+  const TW = Math.min(devicePixelRatio || 1, 2) * innerWidth > 1100 ? 1024 : 768, TH = Math.round(TW * P), page = document.createElement('canvas').getContext('2d', { willReadFrequently: true }); page.canvas.width = TW; page.canvas.height = TH;
+  gl.bindTexture(gl.TEXTURE_2D_ARRAY, gl.createTexture()); gl.texStorage3D(gl.TEXTURE_2D_ARRAY, Math.floor(Math.log2(TH)) + 1, gl.RGBA8, TW, TH, 7); gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+  const fine = gl.getExtension('EXT_texture_filter_anisotropic'); if (fine) gl.texParameterf(gl.TEXTURE_2D_ARRAY, fine.TEXTURE_MAX_ANISOTROPY_EXT, 8); gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  function wrap(g, text, wide) { const lines = ['']; for (const w of text.split(' ')) { const t = lines.at(-1) ? `${lines.at(-1)} ${w}` : w; if (lines.at(-1) && g.measureText(t).width > wide) lines.push(w); else lines[lines.length - 1] = t; } return lines; }
+  function print(i) {
+    const g = page, s = TW / 1024, [head, body, end] = NEWS[i], img = pics[i]; g.setTransform(s, 0, 0, s, 0, 0); g.fillStyle = 'white'; g.fillRect(0, 0, 1024, 1024 * P + 2); g.fillStyle = 'black'; g.textBaseline = 'alphabetic';
+    g.font = '800 236px "Grenze Gotisch"'; g.textAlign = 'center'; g.fillText('The Kerb', 512, 190); g.fillRect(44, 226, 936, 6); g.fillRect(44, 274, 936, 2);
+    g.font = '700 28px Gelasio'; g.textAlign = 'left'; g.fillText(`Issue ${31 - i}`, 44, 262); g.textAlign = 'right'; g.fillText('One street, every Friday', 980, 262); g.textAlign = 'left';
+    let z = 112, lines; do { z -= 2; g.font = `700 ${z}px Gelasio`; g.letterSpacing = `${-z * 0.035}px`; lines = wrap(g, head, 936); } while (lines.length > 2); lines.forEach((t, n) => g.fillText(t, 40, 288 + z * (0.92 + n * 0.96))); g.letterSpacing = '0px';
+    const top = 288 + z * (lines.length * 0.96 + 0.22), low = 1150, h = low - top; g.fillStyle = 'gray'; g.fillRect(44, top, 936, h);
+    if (img.complete && img.naturalWidth) { const f = Math.max(936 / img.naturalWidth, h / img.naturalHeight), w = 936 / f, v = h / f; g.drawImage(img, (img.naturalWidth - w) / 2, (img.naturalHeight - v) / 2, w, v, 44, top, 936, h); }
+    g.fillStyle = 'black'; g.font = '500 37px Gelasio'; wrap(g, body, 600).slice(0, 5).forEach((t, n) => g.fillText(t, 44, 1202 + n * 45)); g.fillRect(676, 1172, 2, 210); g.font = '700 43px Gelasio'; wrap(g, end, 270).forEach((t, n) => g.fillText(t, 704, 1210 + n * 48));
+    gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, i, TW, TH, 1, gl.RGBA, gl.UNSIGNED_BYTE, g.canvas);
+  }
 
-function read(i) {
-  open = i;
-  tabs.forEach((t, n) => { t.setAttribute('aria-selected', n === i); t.tabIndex = n === i ? 0 : -1; });
-  stories.forEach((s, n) => { s.hidden = n !== i; });
-  if (still.matches) return;
-  stories[i].dataset.wait = '';
-  requestAnimationFrame(() => requestAnimationFrame(() => { delete stories[i].dataset.wait; }));
+  const mul = (a, b) => { const o = new Float32Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3]; return o; };
+  let W = 0, H = 0, see = null, off = 0, v = 0, goal = 0, at0 = 0, raf = 0, last = 0, drag = null, seen = true, pull = 0.002, told = -1, lanes = [];
+  const home = (n) => FACE - P * 0.5 - n * P; // page n stands in the middle of the falling part
+  function size() {
+    W = canvas.clientWidth; H = canvas.clientHeight; const k = Math.min(devicePixelRatio || 1, 2), slim = getComputedStyle(root).display === 'flex'; canvas.width = W * k; canvas.height = H * k; gl.viewport(0, 0, canvas.width, canvas.height);
+    const eye = slim ? [-1.15, 0.62, 3.3] : [-1.75, 0.72, 3.15], f = slim ? Math.min(3.0, 2.15 * Math.max(1, W / H)) : 2.75, to = [0, 0.0, 0.1], n = (a) => { const l = Math.hypot(...a); return a.map((x) => x / l); }, x3 = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], d3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+    const z = n(eye.map((e, i) => e - to[i])), x = n(x3([0, 1, 0], z)), y = x3(z, x), view = [x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -d3(x, eye), -d3(y, eye), -d3(z, eye), 1], a = 0.1, b = 30, r = W / H, sx = slim ? 0.04 : 0.36; // the press stands right of the middle
+    see = mul([f / r, 0, 0, 0, 0, f, 0, 0, -sx, 0, -(b + a) / (b - a), -1, 0, 0, (-2 * a * b) / (b - a), 0], view); pull = (Math.hypot(...eye) - R) * 2 / (f * H); lanes = slim ? [0, 1.1, -1.1] : [0, 1.1, 2.2, 3.3]; draw();
+  }
+  function draw() {
+    if (!see) return; gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.useProgram(steel); gl.uniformMatrix4fv(us('uSee'), false, see); gl.uniform2f(us('uSpan'), Math.min(...lanes) - 0.56, Math.max(...lanes) + 0.7); gl.bindVertexArray(roll[0]);
+    for (const up of [F / 2, -F / 2]) { gl.uniform1f(us('uUp'), up); gl.drawElements(gl.TRIANGLES, roll[1], gl.UNSIGNED_SHORT, 0); }
+    gl.useProgram(web); gl.uniformMatrix4fv(uw('uSee'), false, see); gl.uniform1f(uw('uOff'), off); gl.uniform1f(uw('uFast'), Math.min(0.5, Math.abs(v) * 0.022)); gl.bindVertexArray(paper[0]);
+    lanes.forEach((x, i) => { gl.uniform1f(uw('uLane'), x - 0.5); gl.uniform1f(uw('uPhase'), [0, 2.42, 4.77, 1.2][i]); gl.drawElements(gl.TRIANGLES, paper[1], gl.UNSIGNED_SHORT, 0); });
+  }
+  const which = () => ((Math.round(at0) % 7) + 7) % 7;
+  function tell() { const i = which(); if (told === i) return; told = i; now.textContent = `Issue ${31 - i}: ${NEWS[i][0]}`; }
+  function frame(t) {
+    raf = 0; const dt = Math.min(0.034, (t - last) / 1000); last = t;
+    if (!drag) { const want = Math.max(-15, Math.min(15, (goal - off) * 3.4)), step = 26 * dt; v += Math.max(-step, Math.min(step, want - v)); if (Math.abs(goal - off) < 0.12) v = want; off += v * dt; if (Math.abs(goal - off) < 0.0008 && Math.abs(v) < 0.01) { off = goal; v = 0; } }
+    else if (t - drag.t > 60) v = 0;
+    draw(); if (seen && (v || drag)) raf = requestAnimationFrame(frame); if (!drag && Math.abs(goal - off) < 0.12) tell();
+  }
+  function wake() { if (!raf && seen) { last = performance.now() - 16; raf = requestAnimationFrame(frame); } }
+  function go(n) { at0 = n; goal = home(n); if (still.matches) { off = goal; v = 0; draw(); tell(); return; } wake(); }
+  $$('[data-step]').forEach((b) => b.addEventListener('click', () => go(Math.round(at0) + Number(b.dataset.step)))); $('[data-run]').addEventListener('click', () => { now.textContent = 'Printing.'; told = -1; go(Math.round(at0) - 14 - 1 - Math.floor(Math.random() * 6)); });
+  canvas.addEventListener('pointerdown', (e) => { if (e.button) return; canvas.setPointerCapture(e.pointerId); drag = { y: e.clientY, t: performance.now() }; v = 0; });
+  canvas.addEventListener('pointermove', (e) => { if (!drag) return; const t = performance.now(), d = (e.clientY - drag.y) * pull, dt = Math.max(6, t - drag.t) / 1000; off += d; v = v * 0.5 + (d / dt) * 0.5; drag = { y: e.clientY, t }; wake(); });
+  for (const t of ['pointerup', 'pointercancel']) canvas.addEventListener(t, () => { if (!drag) return; drag = null; go(Math.round((FACE - P * 0.5 - (off + v * 0.32)) / P)); });
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) wake(); }).observe(canvas); canvas.addEventListener('webglcontextlost', () => { delete root.dataset.live; });
+  Promise.all(['800 100px "Grenze Gotisch"', '500 40px Gelasio', '700 40px Gelasio'].map((f) => document.fonts.load(f, 'The Kerb 31'))).catch(() => {}).then(() => document.fonts.ready).then(() => {
+    pics.forEach((_, i) => print(i)); gl.generateMipmap(gl.TEXTURE_2D_ARRAY); pics.forEach((img, i) => { if (!img.complete || !img.naturalWidth) img.addEventListener('load', () => { print(i); gl.generateMipmap(gl.TEXTURE_2D_ARRAY); draw(); }, { once: true }); });
+    root.dataset.live = ''; size(); new ResizeObserver(() => { if (canvas.clientWidth !== W || canvas.clientHeight !== H) size(); }).observe(canvas); off = still.matches ? home(0) : home(7); v = still.matches ? 0 : 9; go(0);
+  });
 }
-list.addEventListener('keydown', (e) => {
-  const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
-  if (!step) return;
-  e.preventDefault();
-  read((open + step + tabs.length) % tabs.length);
-  tabs[open].focus();
-});
-
-mail.addEventListener('input', () => { error.hidden = true; mail.removeAttribute('aria-invalid'); say.textContent = ''; });
-$('[data-form]').addEventListener('submit', (e) => {
-  e.preventDefault();
-  const good = /^\S+@\S+\.\S{2,}$/.test(mail.value.trim());
-  error.hidden = good;
-  mail.setAttribute('aria-invalid', !good);
-  say.textContent = good ? 'See you on Friday. Demo: nothing was sent.' : '';
-  if (!good) mail.focus();
-});
-read(0);
+try { start(); } catch (e) { console.warn(e.message); }

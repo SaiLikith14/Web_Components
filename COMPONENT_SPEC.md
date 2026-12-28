@@ -669,26 +669,26 @@ node tools/check.mjs components/hero-sections/<NN>-<slug> --hero
 
 # Heroes: the 20 concepts
 
-1. **Product Split** (`ps`), Duebird, invoicing. Hard split: words and email form on white, a working reminder writer on deep green. Pick a late invoice and a tone, and the email rewrites itself.
+1. **Product Split** (`dbd`), Duebird, invoicing. Rebuilt as an advanced hero. White beside sky blue: a real invoice folds along its true creases into a paper plane, flies over the headline and comes back stamped as paid. A slider folds it by hand. WebGL2, Funnel Display.
 2. **Loud Type** (`lt`), Bellow, a brand studio. Three words fill the screen edge to edge in a variable font. The letters widen under the pointer, and a volume range sets the weight.
 3. **Search First** (`se`), Handy Street, local repairs. Choose a job and a day, and a timetable of free slots answers. Picking a slot fills the booking button.
-4. **Three Views** (`tv`), Slatework, planning software. A centred headline over one plan that rearranges between board, timeline and list, with every task flying to its new place.
+4. **Three Views** (`swk`), Slatework, planning software. Rebuilt as an advanced hero. Nine jobs are one solid block on lilac. Straight from the front it is the chart of who, from the side the chart of when, from the top the whole week. Drag to turn it. CSS 3D, Unbounded.
 5. **Sign-up Form** (`su`), Portico, a full trial form as the hero, with a live preview of the workspace being named.
 6. **Code Hero** (`ch`), Pigeon, an API company: language tabs, a request you can edit and the response it gives.
-7. **Ask Box** (`ab`), Clause, an AI assistant: a big composer, starter prompts, and a sample answer that streams in.
+7. **Ask Box** (`clz`), Clause, answers about a lease. Rebuilt as an advanced hero. A wall of 22 readable clauses under a glass ball that rolls to the answer, enlarges it and marks it. WebGL2, Young Serif and Source Serif 4.
 8. **Price Estimator** (`pe`), Fresh Lane, a cleaning service: two ranges and an instant price as the headline itself.
 9. **Bento Hero** (`bh`), Kestrel, a banking app: the headline is one tile of a grid of small working tiles.
 10. **Before and After** (`ba`), Plainly, a writing tool: drag the divide between a messy draft and the clean version.
 11. **Swap Word** (`sw`), Rosterly, a hiring platform: one word of the headline changes with the visitor's choice, and so does the page.
 12. **Two Doors** (`td`), Bothways, a freelance marketplace: two halves, for hiring and for working; the chosen half opens.
 13. **Shop Shelf** (`sh`), Ruled, a stationery shop: one product, colour and size choices, price and bag.
-14. **Front Page** (`fp`), The Kerb, a newsletter: today's issue readable in the hero, with the subscribe field in the margin.
+14. **Front Page** (`kb`), The Kerb, a newsletter. Rebuilt as an advanced hero. A newspaper press in the dark: salmon paper runs over steel rollers with seven front pages. Drag the paper, step through the issues, or run the press. WebGL2, Grenze Gotisch and Gelasio.
 15. **Event Poster** (`ep`), Loose Ends, a small conference: date, city, schedule by day and a ticket button.
 16. **Name Card** (`nc`), Noa Winter, a personal portfolio: a name, a line, and an index of work that previews on hover and focus.
 17. **Phone First** (`pf`), Tend, a habit app: a working phone-sized app beside the download buttons.
 18. **Command Bar** (`cb`), Flint, a developer tool: a command palette you can type into, in strict monochrome.
 19. **Live Chart** (`lc`), Sightline, an analytics tool: scrub the chart and the headline number follows.
-20. **Plain Letter** (`pl`), The Reading Van, a charity: a short letter in large serif, with the donation amounts inside the sentence.
+20. **Plain Letter** (`rvn`), The Reading Van, a charity. Rebuilt as an advanced hero. The headline is printed on three giant books. The slider drops up to ten small ones on top, five dollars each, and pressing a book reads its first line. CSS 3D, Caprasimo and Literata.
 
 # Advanced heroes: rules and concepts 21 to 38
 

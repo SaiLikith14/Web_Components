@@ -4,231 +4,176 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Three Views hero for Slatework</title>
-<meta name="description" content="A planning software hero: seven tasks that rearrange between a board, a timeline and a list.">
+<meta name="description" content="A week of work is one solid block. From the front it shows who, from the side when.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&amp;display=swap" rel="stylesheet">
 <style>
-/* Hallmark · hero · custom · component scope · signature: seven tasks fly between a board, a timeline and a list, so one plan is plainly the same in all three */
-/* Hallmark · waive 26b · radios, checkboxes and links only, none is ever disabled · every view and task is always available */
-/* Hallmark · pre-emit critique: P5 H5 E5 S5 R4 V4 · weakest: R, short timeline bars cannot hold their names; names run past the bar in the same light text, toward whichever side has room */
+/* Hallmark · hero · custom · component scope · signature: one block with three true views */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: E, turned halfway it is a sculpture and not a chart, so it always settles */
+/* Hallmark · waive 26b · Plan your week · always available, nothing to wait for */
 :root {
-  --tv-field: oklch(23% 0.008 260);
-  --tv-raise: oklch(31% 0.01 260);
-  --tv-line: oklch(38% 0.012 260);
-  --tv-white: oklch(98% 0.003 260);
-  --tv-muted: oklch(78% 0.012 260);
-  --tv-todo: oklch(42% 0.015 260);
-  --tv-doing: oklch(50% 0.14 35);
-  --tv-done: oklch(41% 0.075 165);
-  --tv-ink: oklch(20% 0.01 260);
-  --tv-font: "Onest", "Segoe UI", system-ui, sans-serif;
+  --swk-lilac: oklch(80% 0.095 302);
+  --swk-cream: oklch(96% 0.03 95);
+  --swk-tomato: oklch(72% 0.175 38);
+  --swk-plum: oklch(24% 0.09 315);
+  --swk-pale: oklch(85% 0.07 302);
+  --swk-focus: var(--swk-plum);
+  --swk-font: Unbounded, "Arial Black", Arial, sans-serif;
 }
 
 html, body { margin: 0; overflow-x: clip; }
-body { background: var(--tv-field); color: var(--tv-white); font-family: var(--tv-font); -webkit-font-smoothing: antialiased; }
+body { background: var(--swk-bg); color: var(--swk-ink); font-family: var(--swk-font); -webkit-font-smoothing: antialiased; }
 
-.tv {
-  box-sizing: border-box;
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
-  gap: 16px;
-  min-height: 100svh;
-  padding: 20px max(32px, calc((100% - 1160px) / 2)) 24px;
-  background: var(--tv-field);
-  color: var(--tv-white);
-  font-family: var(--tv-font);
-  font-size: 1rem;
-  line-height: 1.4;
-}
-.tv *, .tv *::before, .tv *::after { box-sizing: border-box; }
-.tv :where(h1, p, ul, fieldset, legend) { margin: 0; padding: 0; border: 0; min-width: 0; }
-.tv :focus-visible { outline: 3px solid var(--tv-white); outline-offset: 3px; }
+.swk { box-sizing: border-box; min-height: 100svh; background: var(--swk-bg); color: var(--swk-ink); font-family: var(--swk-font); font-size: 1.0625rem; line-height: 1.45; }
+.swk *, .swk *::before, .swk *::after { box-sizing: border-box; }
+.swk :where(h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote, fieldset, legend, pre) { margin: 0; padding: 0; border: 0; min-width: 0; }
+.swk :where(h1, h2, h3) { text-wrap: balance; }
+.swk :where(p, li) { text-wrap: pretty; }
+.swk [hidden] { display: none; }
+.swk :focus-visible { outline: 3px solid var(--swk-focus); outline-offset: 3px; }
 
-.tv-top { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-.tv-brand { color: inherit; font-size: 1.25rem; font-weight: 700; letter-spacing: -0.03em; text-decoration: none; }
-.tv-link { padding-block: 12px; color: inherit; font-weight: 500; text-underline-offset: 4px; }
-.tv-link:hover { text-decoration-thickness: 2px; }
+.swk { position: relative; display: grid; grid-template: "top" auto "stage" minmax(0, 1fr) "foot" auto / minmax(0, 1fr); height: 100svh; min-height: 660px; padding: 24px 32px 32px; background: var(--swk-lilac); color: var(--swk-plum); font-size: 1rem; font-weight: 500; overflow: clip; }
+.swk-brand { position: absolute; right: 32px; top: 24px; font-size: 1.125rem; font-weight: 700; letter-spacing: -0.03em; }
+.swk-title { display: contents; }
+.swk-title span { font-size: min(8.1vw, 15svh); font-weight: 800; line-height: 0.95; letter-spacing: -0.065em; white-space: nowrap; pointer-events: none; }
+.swk-title span:first-child { grid-area: top; margin-left: -0.04em; }
+.swk-title span:last-child { grid-area: foot; justify-self: end; align-self: end; margin-bottom: -0.1em; }
+.swk-foot { grid-area: foot; align-self: end; justify-self: start; display: grid; gap: 16px; width: min(400px, 32vw); }
+.swk-say { font-size: 1.125rem; line-height: 1.35; letter-spacing: -0.02em; }
+.swk fieldset { display: flex; flex-wrap: wrap; gap: 4px 20px; font-weight: 700; }
+.swk legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.swk label { position: relative; display: flex; align-items: center; min-height: 44px; cursor: pointer; }
+.swk label input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.swk label span { padding-block: 4px; border-bottom: 4px solid transparent; }
+.swk label:hover span { border-color: var(--swk-cream); }
+.swk label input:checked + span { border-color: var(--swk-tomato); }
+.swk label input:focus-visible + span { outline: 3px solid var(--swk-focus); outline-offset: 3px; }
+.swk .swk-go { justify-self: start; min-height: 56px; padding: 0 24px; border: 0; background: var(--swk-plum); color: var(--swk-cream); font: 700 1.0625rem/1 var(--swk-font); letter-spacing: -0.02em; cursor: pointer; }
+.swk .swk-go:hover { background: var(--swk-tomato); color: var(--swk-plum); }
+.swk .swk-go:active { translate: 0 1px; }
 
-.tv-main { align-self: center; }
-.tv-title { font-size: clamp(2.5rem, 1.1rem + 4vw, 4.75rem); font-weight: 600; line-height: 1; letter-spacing: -0.05em; text-align: center; text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
-.tv-lede { margin-top: 12px; color: var(--tv-muted); font-size: 1.1875rem; text-align: center; text-wrap: balance; }
+.swk-stage { grid-area: stage; position: relative; z-index: 1; display: grid; place-items: center; min-height: 0; margin-inline: -32px; touch-action: pan-y; cursor: grab; user-select: none; }
+.swk-stage:active { cursor: grabbing; }
+.swk-turn { --X: 200px; --Y: 104px; --D: 96px; --e: 0; position: relative; width: 0; height: 0; transform-style: preserve-3d; transform: rotateX(-26deg) rotateY(38deg) scale3d(0.8, 0.8, 0.8); }
+.swk-job { --w: calc(var(--X) - 3px); --h: calc(var(--Y) - 3px); --d: calc(var(--n) * var(--D) - 3px); --c: var(--swk-cream); --t: var(--swk-plum); position: absolute; left: 0; top: 0; width: 0; height: 0; padding: 0; border: 0; background: none; color: var(--t); font: 700 1.0625rem/1.15 var(--swk-font); letter-spacing: -0.03em; text-align: left; transform-style: preserve-3d; transform: translate3d(calc(var(--x) * var(--X) * (1 + var(--e))), calc(var(--y) * var(--Y) * (1 + var(--e))), calc(var(--z) * var(--D) * (1 + var(--e)))); cursor: inherit; }
+.swk-job[data-who="1"] { --c: var(--swk-tomato); }
+.swk-job[data-who="2"] { --c: var(--swk-plum); --t: var(--swk-cream); }
+.swk-job[aria-pressed="true"] { --c: var(--swk-pale); --t: var(--swk-plum); }
+.swk-job i { position: absolute; display: flex; flex-direction: column; justify-content: space-between; padding: 12px; background: var(--c); font-style: normal; overflow: hidden; backface-visibility: hidden; }
+.swk-job i::after { content: ""; position: absolute; inset: 0; background: var(--swk-plum); opacity: var(--s); pointer-events: none; }
+.swk-job small { font-size: 0.8125rem; font-weight: 500; letter-spacing: -0.01em; }
+.swk-job[aria-pressed="true"] b { text-decoration: line-through; text-decoration-thickness: 3px; }
+.swk-job b { font-weight: 700; }
+.swk-f, .swk-b { left: calc(var(--w) / -2); top: calc(var(--h) / -2); width: var(--w); height: var(--h); --s: var(--sf, 0.08); transform: translateZ(calc(var(--d) / 2)); }
+.swk-b { --s: 0.3; transform: rotateY(180deg) translateZ(calc(var(--d) / 2)); }
+.swk-l, .swk-r { left: calc(var(--d) / -2); top: calc(var(--h) / -2); width: var(--d); height: var(--h); --s: var(--sl, 0.12); transform: rotateY(-90deg) translateZ(calc(var(--w) / 2)); }
+.swk-r { --s: 0.3; transform: rotateY(90deg) translateZ(calc(var(--w) / 2)); }
+.swk-t, .swk-u { left: calc(var(--w) / -2); top: calc(var(--d) / -2); width: var(--w); height: var(--d); --s: var(--st, 0); transform: rotateX(90deg) translateZ(calc(var(--h) / 2)); }
+.swk-u { --s: 0.35; transform: rotateX(-90deg) translateZ(calc(var(--h) / 2)); }
+.swk-job:focus-visible { outline: none; }
+.swk-job:focus-visible i { outline: 4px solid var(--swk-lilac); outline-offset: -8px; }
+.swk-axis { position: absolute; left: 50%; top: 50%; opacity: 0; transition: opacity 200ms ease; pointer-events: none; }
+.swk-axis[data-on] { opacity: 1; }
+.swk-axis span { position: absolute; font-weight: 700; letter-spacing: -0.03em; white-space: nowrap; }
 
-.tv-bar { display: grid; grid-template-columns: 1fr auto 1fr; gap: 16px; align-items: center; margin-top: 24px; }
-.tv-views { grid-column: 2; display: flex; gap: 4px; padding: 4px; border-radius: 14px; background: var(--tv-raise); }
-.tv-view { position: relative; display: grid; }
-.tv-view input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.tv-view span { display: grid; place-items: center; min-height: 44px; padding: 0 24px; border-radius: 10px; font-weight: 600; }
-.tv-view input:hover + span { background: var(--tv-line); }
-.tv-view input:checked + span { background: var(--tv-white); color: var(--tv-ink); }
-.tv-view input:focus-visible + span { outline: 3px solid var(--tv-white); outline-offset: 3px; }
-.tv-count { grid-column: 1; grid-row: 1; color: var(--tv-muted); font-variant-numeric: tabular-nums; }
-.tv-cta { grid-column: 3; justify-self: end; display: grid; place-items: center; min-height: 52px; padding: 0 28px; border-radius: 14px; background: var(--tv-white); color: var(--tv-ink); font-size: 1.0625rem; font-weight: 600; text-decoration: none; white-space: nowrap; }
-.tv-cta:hover { background: var(--tv-muted); }
-.tv-cta:active { transform: translateY(1px); }
-.tv:not([data-js]) :is(.tv-views, .tv-count) { display: none; }
-
-.tv-stage { position: relative; margin-top: 20px; }
-.tv-tasks { display: grid; gap: 8px; list-style: none; }
-.tv-task { border-radius: 10px; background: var(--tv-todo); }
-.tv-task[data-state="doing"] { background: var(--tv-doing); }
-.tv-task[data-state="done"] { background: var(--tv-done); }
-.tv-task label { display: flex; align-items: center; gap: 12px; height: 100%; min-height: 40px; padding: 0 16px 0 12px; cursor: pointer; }
-.tv-task input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--tv-white); cursor: pointer; }
-.tv-words { display: flex; flex: 1; align-items: baseline; justify-content: space-between; gap: 0 16px; min-width: 0; }
-.tv-words b { font-weight: 600; white-space: nowrap; }
-.tv-words span { white-space: nowrap; }
-.tv-task[data-state="done"] b { text-decoration: line-through; }
-
-.tv[data-js] .tv-tasks { display: block; }
-.tv[data-js] .tv-task { position: absolute; left: 0; top: 0; }
-.tv[data-view="board"] .tv-task[data-tall] .tv-words { flex-direction: column; justify-content: center; }
-.tv[data-view="board"] .tv-task:not([data-tall]) .tv-words span { display: none; }
-.tv[data-view="timeline"] .tv-words span { display: none; }
-.tv[data-view="timeline"] .tv-words { flex: none; }
-.tv[data-view="timeline"] .tv-task[data-late] label { flex-direction: row-reverse; justify-content: flex-start; padding: 0 12px 0 0; }
-.tv-heads span { position: absolute; top: 0; left: 0; height: 24px; color: var(--tv-muted); font-weight: 500; white-space: nowrap; }
-.tv-heads i { position: absolute; top: 32px; bottom: 0; left: 0; width: 1px; background: var(--tv-line); }
-
-.tv-note { margin-top: 12px; color: var(--tv-muted); font-size: 0.875rem; text-align: center; }
-
-@media (max-width: 767px) {
-  .tv { padding: 12px 16px 24px; }
-  .tv-title { font-size: clamp(2.375rem, 11.5vw, 4rem); }
-  .tv-bar { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-  .tv-bar > * { grid-column: 1; grid-row: auto; }
-  .tv-cta { justify-self: stretch; order: -1; }
-  .tv-views { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .tv-view span { padding: 0 8px; }
-  .tv-count { order: 3; }
-  .tv-task label { min-height: 44px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .tv-cta:active { transform: none; }
+@media (max-width: 767px), (max-width: 1023px) and (orientation: portrait) {
+  .swk { grid-template: "top" auto "two" auto "foot" auto "stage" min(64svh, 400px) / minmax(0, 1fr); height: auto; min-height: 100svh; align-content: start; padding: 72px 20px 24px; }
+  .swk-brand { left: 20px; right: auto; top: 20px; }
+  .swk-title span { font-size: 11.4vw; }
+  .swk-title span:last-child { grid-area: two; justify-self: start; margin-bottom: 0; }
+  .swk-foot { width: auto; justify-self: stretch; margin-top: 16px; }
+  .swk .swk-go { justify-self: stretch; order: -1; }
+  .swk-say { order: -2; }
+  .swk-stage { margin-inline: -20px; }
+  .swk-job { font-size: 0.8125rem; }
+  .swk-job i { padding: 8px; }
+  .swk-axis span { font-size: 0.8125rem; }
 }
 </style>
 </head>
 <body>
 <main>
-  <section class="tv" data-view="board" aria-labelledby="tv-title">
-    <div class="tv-top">
-      <a class="tv-brand" href="#">Slatework</a>
-      <a class="tv-link" href="#">Log in</a>
-    </div>
-    <div class="tv-main">
-      <h1 class="tv-title" id="tv-title">One plan. Three ways to see it.</h1>
-      <p class="tv-lede">Tick a task once and every view of the plan keeps up.</p>
-      <div class="tv-bar">
-        <fieldset class="tv-views" aria-label="View">
-          <label class="tv-view"><input type="radio" name="tv-view" value="board" checked><span>Board</span></label>
-          <label class="tv-view"><input type="radio" name="tv-view" value="timeline"><span>Timeline</span></label>
-          <label class="tv-view"><input type="radio" name="tv-view" value="list"><span>List</span></label>
-        </fieldset>
-        <p class="tv-count" role="status" data-count></p>
-        <a class="tv-cta" href="#" data-primary>Start a plan</a>
-      </div>
-      <div class="tv-stage" data-stage>
-        <div class="tv-heads" data-heads aria-hidden="true"></div>
-        <ul class="tv-tasks" data-tasks aria-label="Launch week">
-          <li class="tv-task" data-state="done" data-start="0" data-days="1"><label><input type="checkbox" checked><span class="tv-words"><b>Agree the scope</b><span>Mina, Mon</span></span></label></li>
-          <li class="tv-task" data-state="done" data-start="0" data-days="2"><label><input type="checkbox" checked><span class="tv-words"><b>Sketch the pages</b><span>Theo, Mon to Tue</span></span></label></li>
-          <li class="tv-task" data-state="doing" data-start="1" data-days="3"><label><input type="checkbox"><span class="tv-words"><b>Build the homepage</b><span>Ravi, Tue to Thu</span></span></label></li>
-          <li class="tv-task" data-state="doing" data-start="1" data-days="2"><label><input type="checkbox"><span class="tv-words"><b>Write the copy</b><span>Mina, Tue to Wed</span></span></label></li>
-          <li class="tv-task" data-state="todo" data-start="2" data-days="2"><label><input type="checkbox"><span class="tv-words"><b>Test on phones</b><span>Theo, Wed to Thu</span></span></label></li>
-          <li class="tv-task" data-state="todo" data-start="3" data-days="1"><label><input type="checkbox"><span class="tv-words"><b>Fix what broke</b><span>Ravi, Thu</span></span></label></li>
-          <li class="tv-task" data-state="todo" data-start="4" data-days="1"><label><input type="checkbox"><span class="tv-words"><b>Go live</b><span>Everyone, Fri</span></span></label></li>
-        </ul>
-      </div>
-      <p class="tv-note">Sample plan. Tick a task, then switch views.</p>
+  <section class="swk" aria-labelledby="swk-title">
+    <p class="swk-brand">Slatework</p>
+    <h1 class="swk-title" id="swk-title"><span>One plan,</span> <span>three sides.</span></h1>
+    <div class="swk-stage"><div class="swk-turn"></div><div class="swk-axis"></div></div>
+    <div class="swk-foot">
+      <fieldset><legend>Side</legend>
+        <label><input type="radio" name="swk-side" value="who"><span>Who</span></label>
+        <label><input type="radio" name="swk-side" value="when"><span>When</span></label>
+        <label><input type="radio" name="swk-side" value="week"><span>Whole week</span></label>
+      </fieldset>
+      <p class="swk-say">Who, what and when are the same plan. <span role="status" data-left>Nine sample jobs left.</span></p>
+      <button class="swk-go" type="button" data-primary>Plan your week</button>
     </div>
   </section>
 </main>
 <script>
 (() => {
-  const root = document.querySelector('.tv');
-  const $ = (s) => root.querySelector(s);
-  const stage = $('[data-stage]'), heads = $('[data-heads]');
-  const still = matchMedia('(prefers-reduced-motion: reduce)');
-  const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
-  const STATES = [['todo', 'To do'], ['doing', 'Doing'], ['done', 'Done']];
-  const HEAD = 32, GAP = 8;
+  const root = document.querySelector('.swk');
+  const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
+  root.dataset.js = '';
 
-  const tasks = [...root.querySelectorAll('.tv-task')].map((el) => ({
-    el, state: el.dataset.state, before: el.dataset.state === 'done' ? 'todo' : el.dataset.state,
-    start: Number(el.dataset.start), days: Number(el.dataset.days),
+  const stage = $('.swk-stage'), turn = $('.swk-turn'), axis = $('.swk-axis'), left = $('[data-left]'), radios = $$('.swk input'), still = matchMedia('(prefers-reduced-motion: reduce)');
+  const WHO = ['Ines', 'Omar', 'Kit'], WHAT = ['Website', 'Shop', 'Party'], DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'], COUNT = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine'];
+  // person, project, first day, number of days. Every row, every column and every person fills the week exactly once.
+  const JOBS = [['Write', 0, 0, 0, 2], ['Draw', 1, 0, 2, 1], ['Build', 2, 0, 3, 2], ['Photos', 0, 1, 2, 1], ['Shelves', 1, 1, 3, 2], ['Prices', 2, 1, 0, 2], ['Invite', 0, 2, 3, 2], ['Food', 1, 2, 0, 2], ['Music', 2, 2, 2, 1]];
+  $('[data-primary]').addEventListener('click', () => { left.textContent = 'This is a demo, so Monday stays free.'; });
+  turn.append(...JOBS.map(([name, who, what, day, n]) => {
+    const b = document.createElement('button'), when = n > 1 ? `${DAYS[day]}, ${DAYS[day + n - 1]}` : DAYS[day], face = (c, small) => { const i = document.createElement('i'), t = document.createElement('b'), s = document.createElement('small'); i.className = `swk-${c}`; i.setAttribute('aria-hidden', 'true'); t.textContent = small ? name : ''; s.textContent = small; i.append(t, s); return i; };
+    b.type = 'button'; b.className = 'swk-job'; b.dataset.who = who; b.setAttribute('aria-pressed', 'false'); b.setAttribute('aria-label', `${name} for the ${WHAT[what].toLowerCase()}, ${WHO[who]}, ${when}`);
+    b.style.cssText = `--x:${who - 1};--y:${what - 1};--z:${day + n / 2 - 2.5};--n:${n}`;
+    b.append(face('f', when), face('l', WHO[who]), face('t', WHAT[what]), face('b', ''), face('r', ''), face('u', '')); return b;
   }));
 
-  // Where every task and heading sits, in pixels, for the current view.
-  function plan(view, W, H, row) {
-    const spots = new Map(), marks = [], narrow = W < 640;
-    if (view === 'list') tasks.forEach((t, i) => spots.set(t, { x: 0, y: i * (row + GAP), w: W, h: row }));
-    if (view === 'timeline') {
-      const day = W / DAYS.length;
-      DAYS.forEach((d, i) => marks.push({ text: d, x: i * day + (i ? 8 : 0), y: 0, line: i ? i * day : null }));
-      tasks.forEach((t, i) => spots.set(t, { x: t.start * day + (t.start ? 4 : 0), y: HEAD + i * (row + 4), w: t.days * day - (t.start ? 8 : 4), h: row }));
-    }
-    if (view === 'board') {
-      let y = 0;
-      const groups = STATES.map(([key, name]) => [name, tasks.filter((t) => t.state === key)]);
-      const most = Math.max(...groups.map(([, g]) => g.length));
-      const w = narrow ? W : (W - 48) / 3, h = narrow ? row : Math.min(76, Math.floor((H - HEAD) / most) - GAP);
-      groups.forEach(([name, group], c) => {
-        const x = narrow ? 0 : c * (w + 24), top = narrow ? y : 0;
-        marks.push({ text: `${name}, ${group.length}`, x, y: top });
-        group.forEach((t, i) => spots.set(t, { x, y: top + (narrow ? 24 : HEAD) + i * (h + (narrow ? 4 : GAP)), w, h }));
-        y = top + 24 + group.length * (h + 4) + GAP;
-      });
-    }
-    return { spots, marks };
+  const VIEWS = { who: [0, 0], when: [0, 90], week: [-90, 0] }, REST = [-27, 38], D2R = Math.PI / 180;
+  let rx = REST[0], ry = REST[1], vx = 0, vy = 0, goal = null, view = '', e = 0, ve = 0, raf = 0, last = 0, drag = null, unit = { X: 200, Y: 104, D: 96 }, fit = {};
+  function size() {
+    const w = stage.clientWidth, h = stage.clientHeight, slim = w < 1024 && getComputedStyle(stage).gridArea.startsWith('stage') && matchMedia('(max-width: 767px), (max-width: 1023px) and (orientation: portrait)').matches;
+    const X = Math.min(slim ? w * 0.265 : 230, h * 0.62), Y = Math.min(X * 0.56, (h - 48) / 3.05), D = X * 0.52; unit = { X, Y, D }; for (const k in unit) turn.style.setProperty(`--${k}`, `${unit[k]}px`);
+    fit = { who: 1, when: Math.min(1, (w - 120) / (D * 5)), week: Math.min(1, (h - 110) / (D * 5)), none: Math.min(1.15, (h + 130) / (Y * 2.7 + X * 0.84 + D * 1.8), w / (X * 2.4 + D * 3.1)) }; paint();
   }
-
-  function draw(move) {
-    const W = stage.clientWidth, narrow = W < 640, row = narrow ? 44 : 40;
-    const H = narrow ? 3 * (24 + GAP) + tasks.length * (row + 4) : HEAD + tasks.length * (row + GAP);
-    const view = root.querySelector('[name="tv-view"]:checked').value;
-    const base = stage.getBoundingClientRect();
-    const old = tasks.map((t) => t.el.getBoundingClientRect());
-    root.dataset.view = view;
-    stage.style.height = H + 'px';
-    const { spots, marks } = plan(view, W, H, row);
-
-    heads.replaceChildren(...marks.flatMap((m) => {
-      const s = document.createElement('span');
-      s.textContent = m.text;
-      s.style.transform = `translate(${m.x}px, ${m.y}px)`;
-      if (m.line == null) return [s];
-      const i = document.createElement('i');
-      i.style.transform = `translateX(${m.line}px)`;
-      return [s, i];
-    }));
-    tasks.forEach((t, i) => {
-      const { x, y, w, h } = spots.get(t), from = old[i], el = t.el;
-      el.dataset.state = t.state;
-      el.toggleAttribute('data-tall', h > 60);
-      el.toggleAttribute('data-late', narrow && view === 'timeline' && t.start >= 3);
-      Object.assign(el.style, { width: w + 'px', height: h + 'px', transform: `translate(${x}px, ${y}px)` });
-      if (!move || still.matches) return;
-      const grow = Math.max(0, w - from.width);
-      el.getAnimations().forEach((a) => a.cancel());
-      el.animate([
-        { transform: `translate(${from.left - base.left}px, ${from.top - base.top}px)`, clipPath: `inset(0 ${grow}px 0 0 round 10px)` },
-        { transform: `translate(${x}px, ${y}px)`, clipPath: 'inset(0 0 0 0 round 10px)' },
-      ], { duration: 620, delay: i * 22, easing: 'cubic-bezier(0.3, 1, 0.3, 1)', fill: 'backwards' });
-    });
-    if (move && !still.matches) heads.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400 });
-    $('[data-count]').textContent = `${tasks.filter((t) => t.state === 'done').length} of ${tasks.length} tasks done`;
+  const near = (a, b) => Math.abs(a - b) < 0.4;
+  function paint() {
+    // How straight we look at a side decides the size, so it is exact when it arrives
+    const close = (v) => Math.max(0, 1 - Math.hypot(rx - v[0], ry - v[1]) / 40); let s = fit.none, on = '';
+    for (const k in VIEWS) { const c = close(VIEWS[k]), q = c * c * (3 - 2 * c); s += (fit[k] - s) * q; if (near(rx, VIEWS[k][0]) && near(ry, VIEWS[k][1]) && e < 0.01) on = k; }
+    turn.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg) scale3d(${s}, ${s}, ${s})`; turn.style.setProperty('--e', e.toFixed(4));
+    const cx = Math.cos(rx * D2R), sx = Math.sin(rx * D2R), cy = Math.cos(ry * D2R), sy = Math.sin(ry * D2R), dark = (x, y, z) => Math.max(0, 0.2 * (1 - Math.max(0, x * -0.25 + y * 0.62 + z * 0.86))).toFixed(3);
+    turn.style.setProperty('--sf', dark(sy, cy * sx, cy * cx)); turn.style.setProperty('--sl', dark(-cy, sy * sx, sy * cx)); turn.style.setProperty('--st', dark(0, cx, -sx)); label(on, s);
   }
+  function label(on, s) {
+    if (on === view) return; view = on; axis.toggleAttribute('data-on', Boolean(on)); if (!on) return;
+    const { X, Y, D } = unit, col = on === 'when' ? DAYS.map((t, i) => [t, (i - 2.5) * D]) : WHO.map((t, i) => [t, (i - 1.5) * X]), row = on === 'week' ? DAYS.map((t, i) => [t, (i - 2) * D]) : WHAT.map((t, i) => [t, (i - 1) * Y]), wide = on === 'when' ? D * 2.5 : X * 1.5, high = on === 'week' ? D * 2.5 : Y * 1.5;
+    const roomy = stage.clientWidth / 2 - wide * s > 90;
+    axis.replaceChildren(...col.map(([t, x]) => { const n = document.createElement('span'); n.textContent = t; n.style.cssText = `left:${x * s + 2}px;bottom:${high * s + 6}px`; return n; }), ...(roomy ? row : []).map(([t, y]) => { const n = document.createElement('span'); n.textContent = t; n.style.cssText = `right:${wide * s + 14}px;top:${y * s}px;translate:0 -50%`; return n; }));
+  }
+  function frame(now) {
+    raf = 0; const dt = Math.min(0.034, (now - last) / 1000); last = now; let busy = Boolean(drag);
+    if (goal && !drag) { vx += ((goal[0] - rx) * 60 - vx * 13) * dt; vy += ((goal[1] - ry) * 60 - vy * 13) * dt; }
+    else if (!drag) { const k = Math.exp(-3.2 * dt); vx *= k; vy *= k; if (Math.hypot(vx, vy) < 30) settle(); }
+    if (!drag) { rx = Math.max(-90, Math.min(24, rx + vx * dt)); ry = Math.max(-20, Math.min(104, ry + vy * dt)); }
+    ve += (-e * 90 - ve * 15) * dt; e = Math.max(0, e + ve * dt); if (e < 0.004 && Math.abs(ve) < 0.03) e = ve = 0; else busy = true;
+    if (goal && near(rx, goal[0]) && near(ry, goal[1]) && Math.hypot(vx, vy) < 2) { [rx, ry] = goal; vx = vy = 0; goal = null; } else if (goal || vx || vy) busy = true;
+    paint(); if (busy) raf = requestAnimationFrame(frame);
+  }
+  function wake() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+  function settle() { vx = vy = 0; let best = REST, d = Math.hypot(rx - REST[0], ry - REST[1]) * 0.9, name = ''; for (const k in VIEWS) { const q = Math.hypot(rx - VIEWS[k][0], ry - VIEWS[k][1]); if (q < d) { d = q; best = VIEWS[k]; name = k; } } goal = best; for (const r of radios) r.checked = r.value === name; }
+  function look(k) { goal = VIEWS[k]; if (still.matches) { [rx, ry] = goal; goal = null; paint(); return; } ve = 3.4; wake(); }
+  for (const r of radios) r.addEventListener('change', () => look(r.value));
 
-  root.addEventListener('change', (e) => {
-    const task = tasks.find((t) => t.el.contains(e.target));
-    if (task) task.state = e.target.checked ? 'done' : task.before;
-    draw(true);
+  let moved = 0;
+  stage.addEventListener('pointerdown', (ev) => { if (ev.button) return; drag = { x: ev.clientX, y: ev.clientY, t: ev.timeStamp }; moved = 0; goal = null; vx = vy = 0; });
+  addEventListener('pointermove', (ev) => { if (!drag) return; const dx = ev.clientX - drag.x, dy = ev.clientY - drag.y, dt = Math.max(8, ev.timeStamp - drag.t) / 1000; moved += Math.abs(dx) + Math.abs(dy); if (moved < 5) return; rx = Math.max(-90, Math.min(24, rx - dy * 0.32)); ry = Math.max(-20, Math.min(104, ry + dx * 0.32)); vx = vx * 0.6 - (dy * 0.32 / dt) * 0.4; vy = vy * 0.6 + (dx * 0.32 / dt) * 0.4; drag = { x: ev.clientX, y: ev.clientY, t: ev.timeStamp }; wake(); });
+  const drop = () => { if (!drag) return; drag = null; if (moved < 5) { vx = vy = 0; if (!view) settle(); } else if (still.matches) { settle(); [rx, ry] = goal; goal = null; paint(); return; } wake(); };
+  addEventListener('pointerup', drop); addEventListener('pointercancel', drop);
+  turn.addEventListener('click', (ev) => {
+    const b = ev.target.closest('.swk-job'); if (!b || (moved >= 5 && ev.detail)) return; const done = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(done));
+    const n = $$('.swk-job[aria-pressed="false"]').length; left.textContent = n ? `${COUNT[n]} sample ${n === 1 ? 'job' : 'jobs'} left.` : 'All done. Go home.'; if (done && !still.matches) { ve = 1.1; wake(); }
   });
-
-  root.dataset.js = '';
-  draw(false);
-  let width = stage.clientWidth;
-  new ResizeObserver(() => { if (stage.clientWidth !== width) { width = stage.clientWidth; draw(false); } }).observe(stage);
+  size(); new ResizeObserver(size).observe(stage);
+  if (!still.matches) { e = 1.5; rx = -8; ry = 78; goal = REST; wake(); }
 })();
 </script>
 </body>

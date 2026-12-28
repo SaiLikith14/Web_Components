@@ -1,0 +1,191 @@
+=== meta
+{ dir: 'hero-sections/01-product-split', p: 'dbd', title: 'Product Split', brand: 'Duebird', style: 'An invoice that folds and flies', diff: 'advanced', genre: 'modern-minimal',
+  summary: 'A real invoice folds itself into a paper plane, flies across the page and comes back paid.',
+  interaction: 'Slide to fold the invoice by hand, or throw it and watch it come back with a stamp.',
+  fonts: ['Funnel Display:wght@500;700;800'],
+  sig: 'an invoice that folds into a plane',
+  crit: 'P5 H5 E5 S5 R5 V5 · weakest: S, a split is a common frame, so the plane crosses it',
+  doc: {
+    what: 'Build a hero for Duebird, a fictional invoicing app. The page is split in two: words on white, and an invoice standing in a blue sky. The invoice is a sheet of paper in real 3D that folds into a paper plane along true creases, flies over both halves and comes back unfolded, stamped as paid.',
+    comp: 'Two halves with a hard edge. The left half holds the brand, a very large headline, one sentence and the button. The right half is sky, with the sheet in the middle and the fold control below it. The plane leaves the right half, loops over the words and goes out at the top right. On phones the words come first and the sky follows.',
+    art: 'White, clear sky blue and deep navy ink, with the back of the paper in tomato red, so that every fold shows a second colour. Funnel Display for everything. The sheet is lit from the upper left and drops one clean shadow.',
+    inter: 'A slider folds and unfolds the sheet by hand through four steps: corners in, corners in again, middle down, wings out. "Throw it" finishes the fold and lets it fly. After a moment it returns, opens and shows the stamp, and the button offers the next invoice. The sheet leans a little towards the pointer.',
+    acc: 'The headline is a real h1. The slider has a name and says which step it is on. The result is announced in a status line. The same invoice exists as text for screen readers, and is shown as a plain sheet without WebGL or scripting. With reduced motion nothing flies: the invoice changes to paid at once.',
+    content: 'Headline: "Get paid without chasing." Sentence: "Duebird keeps flying back until the invoice is paid." Button: "Send a free invoice". Three sample invoices with fictional clients. Say that the clients and amounts are samples.',
+    accept: ['At every point of the slider the sheet is one piece of paper: no gaps, no stretching.', 'The back of the paper is red and the front carries the invoice, also when folded.', 'The plane points along its path and leans into its turns.', 'Nothing is drawn while nothing moves.', 'The headline, sentence and button are visible at 1280 by 800, and nothing covers them at rest.'] } }
+=== css
+:root {
+  --dbd-white: oklch(99% 0.003 230);
+  --dbd-sky: oklch(79% 0.115 228);
+  --dbd-ink: oklch(25% 0.075 262);
+  --dbd-soft: oklch(44% 0.05 260);
+  --dbd-red: oklch(63% 0.215 30);
+  --dbd-focus: var(--dbd-ink);
+  --dbd-font: "Funnel Display", "Segoe UI", Arial, sans-serif;
+}
+
+.dbd { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); height: 100svh; min-height: 640px; background: var(--dbd-white); color: var(--dbd-ink); font-size: 1.125rem; font-weight: 500; overflow: clip; }
+.dbd canvas { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; pointer-events: none; }
+.dbd-words { container-type: inline-size; display: flex; flex-direction: column; padding: 24px 40px 32px; }
+.dbd-brand { font-size: 1.375rem; font-weight: 800; letter-spacing: -0.03em; }
+.dbd-title { margin-top: auto; font-size: min(24.5cqi, 19svh); font-weight: 800; line-height: 0.92; letter-spacing: -0.055em; }
+.dbd-title span { display: block; white-space: nowrap; }
+.dbd-say { max-width: 20em; margin-top: 24px; font-size: 1.5rem; line-height: 1.25; letter-spacing: -0.015em; }
+.dbd button { min-height: 48px; padding: 0 20px; border: 2px solid var(--dbd-ink); border-radius: 8px; background: transparent; color: var(--dbd-ink); font: 700 1.125rem/1 var(--dbd-font); cursor: pointer; }
+.dbd button:hover { background: var(--dbd-ink); color: var(--dbd-white); }
+.dbd button:active { translate: 0 1px; }
+.dbd button:disabled { border-color: var(--dbd-soft); background: transparent; color: var(--dbd-soft); cursor: default; }
+.dbd .dbd-go { align-self: flex-start; min-height: 60px; margin-top: 28px; padding: 0 32px; background: var(--dbd-ink); color: var(--dbd-white); font-size: 1.25rem; }
+.dbd .dbd-go:hover { background: var(--dbd-sky); border-color: var(--dbd-sky); color: var(--dbd-ink); }
+.dbd-small { margin-top: auto; color: var(--dbd-soft); font-size: 1rem; }
+.dbd-sky { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-width: 0; padding: 24px 32px 32px; background: var(--dbd-sky); touch-action: pan-y; }
+.dbd-paper { width: min(46svh, 72%); margin: auto; padding: 32px; background: var(--dbd-white); }
+.dbd-paper p + p { margin-top: 12px; }
+.dbd-paper strong { font-size: 2.5rem; font-weight: 800; letter-spacing: -0.04em; }
+.dbd[data-live] .dbd-paper { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+.dbd-tools { position: relative; z-index: 3; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 8px 24px; }
+.dbd-tools label { display: grid; gap: 4px; }
+.dbd-tools input { width: 100%; height: 44px; margin: 0; accent-color: var(--dbd-ink); cursor: ew-resize; }
+.dbd-tools p { grid-column: 1 / -1; min-height: 1.45em; font-weight: 700; }
+.dbd:not([data-live]) .dbd-tools { display: none; }
+
+@media (max-width: 767px), (max-width: 1023px) and (orientation: portrait) {
+  .dbd { grid-template-columns: minmax(0, 1fr); height: auto; }
+  .dbd-words { padding: 20px 20px 28px; }
+  .dbd-title { margin-top: 40px; font-size: min(24.5cqi, 15svh); }
+  .dbd-say { margin-top: 16px; font-size: 1.25rem; }
+  .dbd .dbd-go { align-self: stretch; margin-top: 20px; }
+  .dbd-small { margin-top: 16px; }
+  .dbd-sky { min-height: min(82svh, 700px); padding: 16px 20px 24px; }
+}
+=== html
+<section class="dbd" aria-labelledby="dbd-title">
+  <canvas aria-hidden="true"></canvas>
+  <div class="dbd-words">
+    <p class="dbd-brand">Duebird</p>
+    <h1 class="dbd-title" id="dbd-title" aria-label="Get paid without chasing."><span>Get paid</span><span>without</span><span>chasing.</span></h1>
+    <p class="dbd-say">Duebird keeps flying back until the invoice is paid.</p>
+    <button class="dbd-go" type="button" data-primary>Send a free invoice</button>
+    <p class="dbd-small" role="status" data-demo>Sample clients and amounts.</p>
+  </div>
+  <div class="dbd-sky">
+    <div class="dbd-paper"><p data-to>Invoice 104, to Moss and Daughters</p><p><strong data-sum>$1,840</strong></p><p data-state>Due three weeks ago</p></div>
+    <div class="dbd-tools">
+      <p role="status" data-note>Three weeks late. Fold it.</p>
+      <label><span>Fold</span><input type="range" min="0" max="100" value="0" aria-valuetext="Flat"></label>
+      <button type="button" data-throw>Throw it</button>
+    </div>
+  </div>
+</section>
+=== js
+const canvas = $('canvas'), sky = $('.dbd-sky'), slider = $('input'), throwIt = $('[data-throw]'), note = $('[data-note]'), still = matchMedia('(prefers-reduced-motion: reduce)');
+const tone = (t) => getComputedStyle(root).getPropertyValue(`--dbd-${t}`).trim();
+const BILLS = [['104', 'Moss and Daughters', '$1,840', 'three weeks', [['Shop sign, painted', '$1,400'], ['Two coats of varnish', '$440']]], ['105', 'Olive Yoga Room', '$690', 'nine days', [['Mirror wall, cut to size', '$510'], ['Fitting', '$180']]], ['106', 'Tern Architects', '$3,120', 'two months', [['Model of the library', '$2,650'], ['Forty tiny trees', '$470']]]];
+$('[data-primary]').addEventListener('click', () => { $('[data-demo]').textContent = 'Ready to write. This is a demo, so nothing is sent.'; });
+
+// The creases all start at the nose, so each piece of paper is a slice of angle, counted from the middle line.
+const LONG = 1.414, D = Math.PI / 180, WING = 7, CUTS = [0, WING, 22.5, 45 - WING, 45, 45 + WING, 67.5, 90 - WING, 90], CORNER = Math.atan(0.5 / LONG) / D;
+const edge = (a) => (a <= CORNER ? [LONG * Math.tan(a * D), -LONG] : [0.5, a >= 90 ? 0 : -0.5 / Math.tan(a * D)]);
+const pieces = CUTS.slice(0, -1).flatMap((a, i) => { const b = CUTS[i + 1], mid = (a + b) / 2, rim = [edge(a), ...(a < CORNER && b > CORNER ? [[0.5, -LONG]] : []), edge(b)], tris = []; for (let n = 0; n < rim.length - 1; n++) tris.push([0, 0], rim[n], rim[n + 1]);
+  const flat = mid > 67.5 ? 90 - mid : mid > 45 ? mid - 45 : mid > 22.5 ? 45 - mid : mid; return [{ tris, once: mid > 45, twice: mid > 22.5 && mid < 67.5, wing: flat > WING, layer: mid > 67.5 ? 1 : mid > 45 ? 2 : mid > 22.5 ? 3 : 0 }]; });
+const COUNT = pieces.reduce((n, p) => n + p.tris.length, 0) * 2;
+const part = (f, a, b) => { const t = Math.max(0, Math.min(1, (f - a) / (b - a))); return t * t * (3 - 2 * t); };
+function spin(p, axis, by) { const x = Math.sin(axis * D), y = -Math.cos(axis * D), c = Math.cos(by), s = Math.sin(by), k = (x * p[0] + y * p[1]) * (1 - c); return [p[0] * c + y * p[2] * s + x * k, p[1] * c - x * p[2] * s + y * k, p[2] * c + (x * p[1] - y * p[0]) * s]; }
+// Layers lie apart by the thickness of the paper, growing from the nose, so none slides through another
+function folded(q, piece, f) {
+  const a = part(f, 0, 0.36), b = part(f, 0.32, 0.64), down = part(f, 0.62, 0.92) * 80 * D, out = part(f, 0.68, 1) * 73 * D; let p = [q[0], q[1], 0];
+  if (piece.once) p = spin(p, 45, a * Math.PI); if (piece.twice) p = spin(p, 22.5, b * Math.PI);
+  p[2] += 0.007 * Math.hypot(...q) * piece.layer * (piece.twice ? b : a); if (piece.wing) p = spin(p, WING, -out); return spin(p, 0, down);
+}
+
+function start() {
+  const gl = canvas.getContext('webgl2', { alpha: true, antialias: true, premultipliedAlpha: true }); if (!gl) return;
+  const prog = gl.createProgram(), add = (type, code) => { const s = gl.createShader(type); gl.shaderSource(s, '#version 300 es\nprecision highp float;\n' + code); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); gl.attachShader(prog, s); };
+  add(gl.VERTEX_SHADER, `layout(location = 0) in vec3 p; layout(location = 1) in vec2 t; uniform vec2 uBox, uCast; uniform float uShade; out vec3 vP; out vec2 vT;
+    void main() { float s = 1800.0 / (1800.0 - p.z); vec2 c = uBox * 0.5 + (p.xy - uBox * 0.5) * mix(s, 1.0, uShade) + uCast * (1.0 + p.z / 260.0); vP = p; vT = t; gl_Position = vec4(c.x / uBox.x * 2.0 - 1.0, 1.0 - c.y / uBox.y * 2.0, mix(-p.z / 1500.0, 0.98, uShade), 1.0) * mix(1.0 / s, 1.0, uShade); }`);
+  add(gl.FRAGMENT_SHADER, `in vec3 vP; in vec2 vT; uniform sampler2D uBill; uniform vec3 uBack, uInk; uniform float uShade, uFold; out vec4 o;
+    float crease(float a, float at, float r) { return exp(-pow((a - at) * r * 260.0, 2.0)); }
+    void main() {
+      if (uShade > 0.5) { o = vec4(uInk * 0.22, 0.22); return; }
+      vec3 n = normalize(cross(dFdx(vP), dFdy(vP))); if (n.z < 0.0) n = -n;
+      vec2 q = vec2(abs(vT.x - 0.5), vT.y * ${LONG}); float r = length(q), a = atan(q.x, q.y);
+      vec3 c = gl_FrontFacing ? texture(uBill, vT).rgb : mix(uBack, vec3(1.0), 0.10 * step(0.86, fract((vT.x + vT.y * 1.414) * 26.0)));
+      float line = crease(a, 0.3927, r) * step(0.3, uFold) + crease(a, 0.7854, r) * step(0.02, uFold) + crease(a, 0.0, r) * step(0.6, uFold);
+      float lit = 0.74 + 0.36 * max(0.0, dot(n, normalize(vec3(-0.45, -0.55, 0.80))));
+      o = vec4(c * min(1.02, lit) * (1.0 - 0.16 * min(1.0, line)), 1.0);
+    }`);
+  gl.linkProgram(prog); if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog)); gl.useProgram(prog);
+  const u = Object.fromEntries(['uBox', 'uCast', 'uShade', 'uBack', 'uInk', 'uFold'].map((n) => [n, gl.getUniformLocation(prog, n)])), out = new Float32Array(COUNT * 5);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, out.byteLength, gl.DYNAMIC_DRAW);
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 20, 0); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 2, gl.FLOAT, false, 20, 12);
+  gl.enable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+  const dot = new OffscreenCanvas(1, 1).getContext('2d'), rgb = (t) => { dot.fillStyle = tone(t); dot.fillRect(0, 0, 1, 1); return [...dot.getImageData(0, 0, 1, 1).data].slice(0, 3).map((v) => v / 255); };
+  gl.uniform3fv(u.uBack, rgb('red')); gl.uniform3fv(u.uInk, rgb('ink'));
+
+  const page = new OffscreenCanvas(1024, 1448).getContext('2d'); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+  let at = 0, paid = false, W = 0, H = 0, S = 300, home = [0, 0], f = 0, raf = 0, last = 0, act = null, lean = [0, 0], want = [0, 0], pose = null, seen = true, touched = false;
+  function bill() {
+    const [no, who, sum, late, rows] = BILLS[at], g = page, ink = tone('ink'); g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = tone('white'); g.fillRect(0, 0, 1024, 1448); g.fillStyle = ink; g.textBaseline = 'alphabetic';
+    const say = (t, x, y, size, w = 500, right) => { g.font = `${w} ${size}px "Funnel Display", sans-serif`; g.letterSpacing = `${-size * 0.03}px`; g.textAlign = right ? 'right' : 'left'; g.fillText(t, x, y); };
+    say('Invoice', 72, 190, 150, 800); say(no, 952, 190, 150, 800, true); g.fillRect(72, 244, 880, 8); say('To', 72, 330, 40); say(who, 200, 330, 40, 700); say('Due', 72, 392, 40); say(`${late} ago`, 200, 392, 40, 700);
+    rows.forEach(([a, b], i) => { const y = 600 + i * 92; say(a, 72, y, 46); say(b, 952, y, 46, 700, true); g.fillRect(72, y + 26, 880, 3); });
+    say('To pay', 72, 990, 46, 700); say(sum, 952, 1010, 170, 800, true); g.fillRect(72, 1060, 880, 8); say('Duebird', 72, 1350, 46, 800); say('Thank you.', 952, 1350, 46, 500, true);
+    if (paid) { g.save(); g.translate(500, 760); g.rotate(-0.22); g.fillStyle = g.strokeStyle = tone('red'); g.lineWidth = 22; g.beginPath(); g.roundRect(-380, -165, 760, 330, 30); g.stroke(); g.font = '800 290px "Funnel Display", sans-serif'; g.letterSpacing = '-8px'; g.textAlign = 'center'; g.fillText('PAID', 0, 104); g.restore(); }
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, page.canvas); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    $('[data-to]').textContent = `Invoice ${no}, to ${who}`; $('[data-sum]').textContent = sum; $('[data-state]').textContent = paid ? 'Paid' : `Due ${late} ago`;
+  }
+  function size() {
+    W = root.clientWidth; H = root.clientHeight; const k = Math.min(devicePixelRatio || 1, 2), box = root.getBoundingClientRect(), s = sky.getBoundingClientRect(), free = $('.dbd-tools').getBoundingClientRect().top - s.top;
+    canvas.width = W * k; canvas.height = H * k; gl.viewport(0, 0, canvas.width, canvas.height); gl.uniform2f(u.uBox, W, H);
+    S = Math.min(s.width * 0.60, (free * 0.84) / LONG); home = [s.left - box.left + s.width / 2, s.top - box.top + free * 0.53]; draw();
+  }
+  // Where the plane is, how large, which way it points and how far it leans
+  function draw() {
+    const rest = 1 - part(f, 0.5, 1), p = pose || { x: home[0], y: home[1], turn: 0, roll: 0, size: 1 };
+    const turn = p.turn, roll = p.roll + (-0.30 - lean[0] * 0.35) * rest + (0.42 + lean[0] * 0.5) * (1 - rest) * (pose ? 0.4 : 1), nod = (0.16 + lean[1] * 0.25) * rest + (0.62 + lean[1] * 0.3) * (1 - rest) * (pose ? 0.55 : 1);
+    const ct = Math.cos(turn), st = Math.sin(turn), cr = Math.cos(roll), sr = Math.sin(roll), cn = Math.cos(nod), sn = Math.sin(nod), z = S * p.size; let o = 0;
+    for (const side of [1, -1]) for (const piece of pieces) for (let i = 0; i < piece.tris.length; i++) {
+      const n = side > 0 ? i : i - (i % 3) + [0, 2, 1][i % 3], q = piece.tris[n], v = folded(q, piece, f); v[0] *= side; v[1] += 0.69;
+      const x = v[0] * cr + v[2] * sr, z1 = v[2] * cr - v[0] * sr, y = v[1] * cn - z1 * sn, z2 = z1 * cn + v[1] * sn;
+      out[o++] = p.x + (x * ct + y * st) * z; out[o++] = p.y - (y * ct - x * st) * z; out[o++] = z2 * z; out[o++] = 0.5 + side * q[0]; out[o++] = -q[1] / LONG;
+    }
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.bufferSubData(gl.ARRAY_BUFFER, 0, out); gl.uniform1f(u.uFold, f);
+    gl.depthFunc(gl.LESS); gl.uniform1f(u.uShade, 1); gl.uniform2f(u.uCast, S * 0.10, S * 0.13); gl.drawArrays(gl.TRIANGLES, 0, COUNT); // the shadow
+    gl.depthFunc(gl.LEQUAL); gl.uniform1f(u.uShade, 0); gl.uniform2f(u.uCast, 0, 0); gl.drawArrays(gl.TRIANGLES, 0, COUNT);
+  }
+  const STEPS = [[2, 'Flat'], [36, 'Corners in'], [64, 'Corners in again'], [92, 'Middle down'], [101, 'Wings out']], show = () => { slider.value = Math.round(f * 100); slider.setAttribute('aria-valuetext', STEPS.find(([n]) => f * 100 < n)[1]); };
+  // A smooth line through points; it also tells the direction there
+  function along(pts, t) { const n = pts.length - 1, i = Math.min(n - 1, Math.floor(t * n)), k = t * n - i, g = (j) => pts[Math.max(0, Math.min(n, j))], [a, b, c, d] = [g(i - 1), g(i), g(i + 1), g(i + 2)]; const at2 = (m, v) => 0.5 * (2 * b[m] + (c[m] - a[m]) * v + (2 * a[m] - 5 * b[m] + 4 * c[m] - d[m]) * v * v + (3 * b[m] - a[m] - 3 * c[m] + d[m]) * v * v * v), x = at2(0, k), y = at2(1, k), k2 = k + 0.01; return { x, y, turn: Math.atan2(at2(0, k2) - x, y - at2(1, k2)) }; }
+  function fly(pts, t, from, to) { const p = along(pts, t), q = along(pts, Math.min(1, t + 0.03)); let bend = q.turn - p.turn; bend = Math.atan2(Math.sin(bend), Math.cos(bend)); return { ...p, roll: Math.max(-1, Math.min(1, bend * 1.7)), size: from + (to - from) * t }; }
+  const run = (ms, step) => new Promise((done) => { act = { t: 0, ms, step, done }; wake(); });
+  async function go() {
+    touched = true;
+    if (paid) { at = (at + 1) % BILLS.length; paid = false; bill(); draw(); throwIt.textContent = 'Throw it'; note.textContent = `Invoice ${BILLS[at][0]} is ${BILLS[at][3]} late. Fold it.`; return; }
+    throwIt.disabled = slider.disabled = true;
+    const back = () => { paid = true; bill(); note.textContent = `Paid by ${BILLS[at][1]}.`; throwIt.textContent = 'Write the next one'; throwIt.disabled = slider.disabled = false; };
+    if (still.matches) { f = 0; show(); back(); draw(); return; }
+    note.textContent = 'Off it goes.'; const f0 = f; await run(200 + 1500 * (1 - f0), (t) => { f = f0 + (1 - f0) * t; show(); });
+    const away = [home, [W * 0.66, H * 0.17], [W * 0.36, H * 0.13], [W * 0.14, H * 0.42], [W * 0.30, H * 0.80], [W * 0.66, H * 0.72], [W * 0.92, H * 0.34], [W * 1.12, -H * 0.16]];
+    await run(2500, (t) => { pose = fly(away, Math.pow(t, 1.25), 1, 0.72); }); await run(600, () => {}); back(); throwIt.disabled = slider.disabled = true;
+    const home2 = [[-W * 0.12, H * 0.05], [W * 0.16, H * 0.30], [W * 0.42, H * 0.78], [home[0] - S * 0.1, home[1] + S * 0.9], home];
+    await run(1700, (t) => { pose = fly(home2, 1 - Math.pow(1 - t, 1.6), 0.72, 1); }); const end = pose.turn;
+    await run(1500, (t) => { const e = part(t, 0, 0.5); pose = e < 1 ? { x: home[0], y: home[1], turn: end * (1 - e), roll: 0, size: 1 } : null; f = 1 - t; show(); });
+    pose = null; f = 0; show(); throwIt.disabled = slider.disabled = false; draw();
+  }
+  function frame(now) {
+    raf = 0; const dt = Math.min(40, now - last); last = now; let busy = false;
+    if (act) { const a = act; a.t = Math.min(1, a.t + dt / a.ms); a.step(a.t); if (a.t >= 1) { act = null; a.done(); } busy = true; }
+    for (const i of [0, 1]) { const d = want[i] - lean[i]; if (Math.abs(d) > 0.002) { lean[i] += d * Math.min(1, dt * 0.007); busy = true; } }
+    draw(); if (busy && seen) raf = requestAnimationFrame(frame);
+  }
+  function wake() { if (!raf && seen) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+  slider.addEventListener('input', () => { touched = true; f = slider.value / 100; show(); draw(); }); throwIt.addEventListener('click', go);
+  sky.addEventListener('pointermove', (e) => { if (still.matches || e.pointerType !== 'mouse') return; const b = sky.getBoundingClientRect(); want = [(e.clientX - b.left) / b.width * 2 - 1, (e.clientY - b.top) / b.height * 2 - 1]; wake(); });
+  sky.addEventListener('pointerleave', () => { want = [0, 0]; wake(); });
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) wake(); }).observe(root); canvas.addEventListener('webglcontextlost', () => { delete root.dataset.live; });
+  document.fonts.load('800 100px "Funnel Display"', 'Invoice $1').catch(() => {}).then(() => document.fonts.ready).then(async () => {
+    root.dataset.live = ''; bill(); size(); new ResizeObserver(() => { if (root.clientWidth !== W || root.clientHeight !== H) size(); }).observe(root);
+    if (!still.matches) { await run(500, () => {}); if (!touched) await run(1200, (t) => { if (!touched) { f = 0.3 * Math.sin(t * Math.PI); if (t === 1) f = 0; show(); } }); }
+  });
+}
+try { start(); } catch (e) { console.warn(e.message); }

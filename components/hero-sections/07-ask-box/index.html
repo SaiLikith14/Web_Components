@@ -4,177 +4,204 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ask Box hero for Clause</title>
-<meta name="description" content="An assistant hero with one big question box; answers write themselves and quote the exact clause they came from.">
+<meta name="description" content="A wall of tiny lease text and one heavy glass. Ask a question and the glass finds the answer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&amp;family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&amp;family=Source+Serif+4:opsz,wght@8..60,500;8..60,700&amp;display=swap" rel="stylesheet">
 <style>
-/* Hallmark · hero · custom · component scope · signature: every answer arrives with the exact clause of the lease it came from */
-/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V4 · weakest: V, a centred prompt box is the shape of its category; the answer and its source sit under it as two facing pages */
-/* Hallmark · waive 26b · Type a question first · you can ask the lease anything and always get plain answers, so the button is never switched off */
+/* Hallmark · hero · custom · component scope · signature: a real glass lens over a whole lease */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: R, the wall is full of words on purpose, so the rest of the page has few */
+/* Hallmark · waive 26b · Ask · an empty question gets a message instead of a dead button */
 :root {
-  --ab-bg: oklch(25% 0.075 340);
-  --ab-ink: oklch(95% 0.015 60);
-  --ab-soft: oklch(80% 0.04 350);
-  --ab-line: oklch(42% 0.07 342);
-  --ab-peach: oklch(88% 0.075 55);
-  --ab-dark: oklch(22% 0.06 340);
-  --ab-mid: oklch(40% 0.06 345);
-  --ab-focus: var(--ab-peach);
-  --ab-serif: "Newsreader", Georgia, serif;
-  --ab-font: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  --clz-paper: oklch(88% 0.065 62);
+  --clz-ink: oklch(27% 0.09 345);
+  --clz-band: oklch(27% 0.09 345);
+  --clz-light: oklch(94% 0.035 70);
+  --clz-mark: oklch(82% 0.165 78);
+  --clz-focus: var(--clz-mark);
+  --clz-big: "Young Serif", Georgia, serif;
+  --clz-font: "Source Serif 4", Georgia, serif;
 }
 
 html, body { margin: 0; overflow-x: clip; }
-body { background: var(--ab-bg); color: var(--ab-ink); font-family: var(--ab-font); -webkit-font-smoothing: antialiased; }
+body { background: var(--clz-bg); color: var(--clz-ink); font-family: var(--clz-font); -webkit-font-smoothing: antialiased; }
 
-.ab { box-sizing: border-box; min-height: 100svh; background: var(--ab-bg); color: var(--ab-ink); font-family: var(--ab-font); font-size: 1.0625rem; line-height: 1.45; }
-.ab *, .ab *::before, .ab *::after { box-sizing: border-box; }
-.ab :where(h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote, fieldset, legend, pre) { margin: 0; padding: 0; border: 0; min-width: 0; }
-.ab :where(h1, h2, h3) { text-wrap: balance; }
-.ab :where(p, li) { text-wrap: pretty; }
-.ab [hidden] { display: none; }
-.ab :focus-visible { outline: 3px solid var(--ab-focus); outline-offset: 3px; }
+.clz { box-sizing: border-box; min-height: 100svh; background: var(--clz-bg); color: var(--clz-ink); font-family: var(--clz-font); font-size: 1.0625rem; line-height: 1.45; }
+.clz *, .clz *::before, .clz *::after { box-sizing: border-box; }
+.clz :where(h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote, fieldset, legend, pre) { margin: 0; padding: 0; border: 0; min-width: 0; }
+.clz :where(h1, h2, h3) { text-wrap: balance; }
+.clz :where(p, li) { text-wrap: pretty; }
+.clz [hidden] { display: none; }
+.clz :focus-visible { outline: 3px solid var(--clz-focus); outline-offset: 3px; }
 
-.ab { display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; padding: 24px max(40px, calc((100% - 1160px) / 2)); }
-.ab-top { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-.ab-brand { color: inherit; font: 500 1.625rem/1 var(--ab-serif); letter-spacing: -0.02em; text-decoration: none; }
-.ab-link { padding-block: 12px; color: inherit; font-weight: 500; text-underline-offset: 4px; }
-.ab-link:hover { color: var(--ab-peach); }
+.clz { display: flex; flex-direction: column; height: 100svh; min-height: 660px; background: var(--clz-paper); color: var(--clz-ink); font-size: 1.125rem; font-weight: 500; overflow: clip; }
+.clz-band { container-type: inline-size; padding: 24px 40px 32px; background: var(--clz-band); color: var(--clz-light); }
+.clz-top { display: flex; justify-content: space-between; gap: 24px; }
+.clz-brand { font: 400 1.375rem/1.3 var(--clz-big); }
+.clz-title { margin-top: 12px; font: 400 min(8.35cqi, 17svh)/1 var(--clz-big); letter-spacing: -0.045em; }
+.clz-ask { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 48px; align-items: start; margin-top: 20px; }
+.clz form { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+.clz form input { min-width: 0; height: 60px; padding: 0 20px; border: 0; border-radius: 0; background: var(--clz-light); color: var(--clz-ink); font: 500 1.375rem/1 var(--clz-font); }
+.clz form input::placeholder { color: var(--clz-ink); opacity: 0.75; }
+.clz .clz-go { height: 60px; padding: 0 32px; border: 0; background: var(--clz-mark); color: var(--clz-ink); font: 700 1.25rem/1 var(--clz-font); cursor: pointer; }
+.clz .clz-go:hover { background: var(--clz-paper); }
+.clz .clz-go:active { translate: 0 1px; }
+.clz-starts { display: flex; flex-wrap: wrap; gap: 0 24px; margin-top: 4px; }
+.clz-starts button { min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: 500 1.0625rem/1.2 var(--clz-font); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; cursor: pointer; }
+.clz-starts button:hover { color: var(--clz-mark); }
+.clz-ask > [role] { min-height: 118px; }
+.clz-say { font: 400 1.5rem/1.25 var(--clz-big); letter-spacing: -0.015em; }
+.clz-from { margin-top: 4px; font-size: 1.0625rem; }
+.clz-wall { position: relative; flex: 1; min-height: 0; touch-action: pan-y; cursor: none; }
+.clz-wall canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.clz-quote { max-width: 30em; padding: 40px; font-size: 1.5rem; line-height: 1.35; }
+.clz[data-live] .clz-quote { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+.clz:not([data-live]) .clz-wall { cursor: auto; }
 
-.ab-main { display: grid; justify-items: center; padding-top: clamp(24px, 6svh, 64px); text-align: center; }
-.ab-title { font: 400 clamp(3rem, 1.2rem + 6vw, 6rem)/0.98 var(--ab-serif); letter-spacing: -0.045em; overflow-wrap: break-word; text-wrap: balance; }
-.ab-lede { margin-top: 12px; color: var(--ab-soft); font-size: 1.1875rem; }
-.ab-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; width: 100%; max-width: 760px; margin-top: 28px; padding: 8px; border-radius: 14px; background: var(--ab-peach); color: var(--ab-dark); }
-.ab-form:focus-within { outline: 3px solid var(--ab-ink); outline-offset: 3px; }
-.ab-form input { min-width: 0; height: 56px; padding: 0 16px; border: 0; border-radius: 8px; background: transparent; color: inherit; font: 500 1.25rem/1 var(--ab-font); }
-.ab-form input:focus-visible { outline: none; }
-.ab-form input::placeholder { color: var(--ab-mid); opacity: 1; }
-.ab-ask { min-height: 56px; padding: 0 28px; border: 0; border-radius: 8px; background: var(--ab-dark); color: var(--ab-peach); font: 600 1.125rem/1 var(--ab-font); white-space: nowrap; cursor: pointer; }
-.ab-ask:hover { background: var(--ab-mid); color: var(--ab-ink); }
-.ab-ask:focus-visible { outline-color: var(--ab-dark); outline-offset: -7px; }
-.ab-ask:active { transform: translateY(1px); }
-.ab-starts { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 28px; margin-top: 12px; }
-.ab-start { min-height: 44px; padding: 0; border: 0; background: transparent; color: var(--ab-soft); font: 500 1.0625rem/1.2 var(--ab-font); text-decoration: underline; text-decoration-color: var(--ab-line); text-decoration-thickness: 2px; text-underline-offset: 6px; cursor: pointer; }
-.ab-start:hover { color: var(--ab-ink); text-decoration-color: var(--ab-peach); }
-.ab:not([data-js]) .ab-starts { display: none; }
-
-.ab-pages { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-self: end; margin-top: 32px; border-top: 1px solid var(--ab-line); }
-.ab-page { min-height: 208px; padding-block: 24px; }
-.ab-page + .ab-page { padding-left: 48px; border-left: 1px solid var(--ab-line); }
-.ab-page:first-child { padding-right: 48px; }
-.ab-page h2 { color: var(--ab-soft); font: 500 1rem/1.4 var(--ab-font); }
-.ab-answer { margin-top: 12px; font: 400 clamp(1.5rem, 1.1rem + 1vw, 2rem)/1.22 var(--ab-serif); letter-spacing: -0.015em; }
-.ab-answer span { transition: opacity 0.3s ease-out; }
-.ab-answer span[data-wait] { opacity: 0; }
-.ab-clause { margin-top: 12px; color: var(--ab-soft); font: 400 1.1875rem/1.45 var(--ab-serif); }
-.ab-clause mark { background: transparent; color: var(--ab-ink); text-decoration: underline; text-decoration-color: var(--ab-peach); text-decoration-thickness: 2px; text-underline-offset: 4px; }
-.ab-foot { padding-top: 12px; border-top: 1px solid var(--ab-line); color: var(--ab-soft); font-size: 0.9375rem; }
-.ab-hear { position: absolute; top: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-
-@media (max-width: 767px) {
-  .ab { padding: 12px 20px 24px; }
-  .ab-main { justify-items: stretch; padding-top: 32px; text-align: left; }
-  .ab-title { font-size: clamp(2.875rem, 14.5vw, 5rem); }
-  .ab-form { grid-template-columns: minmax(0, 1fr); margin-top: 24px; }
-  .ab-form input { padding-inline: 12px; font-size: 1.125rem; }
-  .ab-starts { flex-direction: column; align-items: flex-start; }
-  .ab-pages { grid-template-columns: minmax(0, 1fr); margin-top: 24px; }
-  .ab-page { min-height: 0; }
-  .ab-page:first-child { min-height: 200px; padding-right: 0; }
-  .ab-page + .ab-page { padding-left: 0; border: 0; border-top: 1px solid var(--ab-line); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .ab-answer span { transition: none; }
-  .ab-ask:active { transform: none; }
+@media (max-width: 1023px) {
+  .clz { height: auto; min-height: 100svh; }
+  .clz-band { padding: 20px 20px 24px; }
+  .clz-title { font-size: min(14.6cqi, 12svh); text-wrap: balance; }
+  .clz-ask { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .clz-say { font-size: 1.375rem; }
+  .clz form input { padding: 0 16px; font-size: 1.25rem; }
+  .clz .clz-go { padding: 0 24px; }
+  .clz-wall { flex: 1 0 420px; }
+  .clz-quote { padding: 24px 20px; }
 }
 </style>
 </head>
 <body>
 <main>
-  <section class="ab" aria-labelledby="ab-title">
-    <div class="ab-top">
-      <a class="ab-brand" href="#">Clause</a>
-      <a class="ab-link" href="#">Add your lease</a>
-    </div>
-    <div class="ab-main">
-      <h1 class="ab-title" id="ab-title">Ask your lease anything.</h1>
-      <p class="ab-lede">Plain answers, with the clause they came from.</p>
-      <form class="ab-form" data-form>
-        <input type="text" aria-label="Your question" placeholder="Type a question" maxlength="120" value="Can I keep a cat?" data-q>
-        <button class="ab-ask" type="submit" data-primary>Ask</button>
-      </form>
-      <div class="ab-starts">
-        <button class="ab-start" type="button">Can I keep a cat?</button>
-        <button class="ab-start" type="button">Who fixes the boiler?</button>
-        <button class="ab-start" type="button">What if I leave early?</button>
+  <section class="clz" aria-labelledby="clz-title">
+    <div class="clz-band">
+      <div class="clz-top"><p class="clz-brand">Clause</p><p>Sample lease, not legal advice</p></div>
+      <h1 class="clz-title" id="clz-title">Ask your lease anything.</h1>
+      <div class="clz-ask">
+        <div>
+          <form><input type="text" name="q" value="Can I keep a cat?" aria-label="Your question" placeholder="Type a question" maxlength="120" autocomplete="off"><button class="clz-go" type="submit" data-primary>Ask</button></form>
+          <div class="clz-starts"><button type="button">Can I keep a cat?</button><button type="button">Who fixes the boiler?</button><button type="button">What if I leave early?</button></div>
+        </div>
+        <div role="status"><p class="clz-say">Yes. One cat is fine, once you have told the landlord in writing.</p><p class="clz-from">Clause 9, pets</p></div>
       </div>
     </div>
-    <div class="ab-pages">
-      <div class="ab-page">
-        <h2>Answer</h2>
-        <p class="ab-answer" data-answer>Yes, one cat is fine, as long as you tell the landlord in writing first. A second pet needs their agreement.</p>
-      </div>
-      <div class="ab-page">
-        <h2 data-number>Clause 9, pets</h2>
-        <p class="ab-clause" data-clause>The tenant may keep <mark>one cat or small dog</mark> after giving written notice. Any further animal requires the consent of the landlord.</p>
-      </div>
-    </div>
-    <p class="ab-foot">Reading a sample lease. Not legal advice.</p>
-    <p class="ab-hear" role="status" data-hear></p>
+    <div class="clz-wall"><canvas aria-hidden="true"></canvas><p class="clz-quote">The tenant may keep one cat or one small dog after giving written notice.</p></div>
   </section>
 </main>
 <script>
 (() => {
-  const root = document.querySelector('.ab');
+  const root = document.querySelector('.clz');
   const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
   root.dataset.js = '';
 
-  // Each entry is one clause of the sample lease. Square brackets mark the words that answer the question.
+  const wall = $('.clz-wall'), canvas = $('canvas'), field = $('input'), say = $('.clz-say'), from = $('.clz-from'), quote = $('.clz-quote'), still = matchMedia('(prefers-reduced-motion: reduce)');
+  // The whole lease. Square brackets hold the words that answer a question.
   const LEASE = [
-    { about: /\b(cat|cats|dog|dogs|pet|pets|animal)/, title: 'Clause 9, pets', text: 'The tenant may keep [one cat or small dog] after giving written notice. Any further animal requires the consent of the landlord.', say: 'Yes, one cat is fine, as long as you tell the landlord in writing first. A second pet needs their agreement.' },
-    { about: /\b(boiler|fix|fixes|repair|repairs|broken|leak|heating|mould|damp)/, title: 'Clause 6, repairs', text: 'The landlord shall repair the heating, plumbing and structure [within 14 days of written notice], unless the damage was caused by the tenant.', say: 'Your landlord does. Write to them, and they have 14 days to repair it, unless you caused the damage.' },
-    { about: /\b(leave|leaving|early|break|notice|move out|end)/, title: 'Clause 12, ending early', text: 'After the first six months the tenant may end this agreement by giving [two months of written notice], with no further charge.', say: 'After the first six months you can go. Give two months of notice in writing, and there is nothing extra to pay.' },
-    { about: /\b(deposit|money back|deduct|deductions)/, title: 'Clause 4, deposit', text: 'The deposit shall be returned [within ten days] of the end of the tenancy, less the cost of damage beyond fair wear.', say: 'You get it back within ten days of moving out. They can only take off the cost of real damage, not normal wear.' },
-    { about: /\b(guest|guests|friend|friends|stay|sublet|airbnb|visitor)/, title: 'Clause 10, guests', text: 'Guests may stay for [up to 21 nights in any year]. The property may not be let to others for payment.', say: 'Friends can stay for up to 21 nights a year. You cannot rent the place out to anyone for money.' },
-    { about: /\b(paint|painting|decorate|walls?|hang|shelf|shelves|nail|nails)/, title: 'Clause 7, decorating', text: 'The tenant may decorate, provided the walls are [returned to their original colour] before the tenancy ends.', say: 'Paint any colour you like. You only have to put the walls back to the original colour before you leave.' },
+    ['The parties', 'This agreement is made between the landlord and the tenant named on the first page, for the flat on the second floor, together with the use of the stairs, the yard and the bicycle rack.'],
+    ['Term', 'The tenancy runs for twelve months from the first day of the month and then goes on from month to month, until one side ends it in the way described below.'],
+    ['Rent', 'The rent is due [on the first working day of each month]. If it arrives more than seven days late, the landlord may add a charge of ten dollars, once, and no more than that.'],
+    ['Deposit', 'The deposit equals one month of rent. It shall be returned [within ten days of the end of the tenancy], less the cost of damage beyond fair wear, which the landlord must show with receipts.'],
+    ['Bills', 'The tenant pays for electricity, gas and internet. [Water and the collection of waste are included in the rent.] The meters are read together on the first day and on the last.'],
+    ['Repairs', 'The landlord shall repair the heating, the plumbing and the structure [within fourteen days of written notice], unless the damage was caused by the tenant. A failure of heating in winter is repaired within two days.'],
+    ['Decorating', 'The tenant may paint and may hang pictures and shelves, provided that [the walls are returned to their first colour] and the holes are filled before the tenancy ends.'],
+    ['Quiet', 'Between ten at night and seven in the morning nobody shall make noise that can be heard in another flat. [The piano may be played until nine], and on Sundays until six.'],
+    ['Pets', '[The tenant may keep one cat or one small dog] after giving written notice. Any further animal needs the consent of the landlord. Fish are not counted, whatever their number.'],
+    ['Guests', 'Friends and family may stay for [up to twenty one nights in any year] without asking. The flat may not be let to others for payment, by the night or by the week.'],
+    ['Visits by the landlord', 'The landlord may enter the flat to inspect or repair it, but only [after giving two days of notice], at a reasonable hour, and with the tenant present if the tenant so wishes.'],
+    ['Ending early', 'After the first six months the tenant may end this agreement [by giving two months of written notice], with no further charge. The landlord may not end it early, except for unpaid rent.'],
+    ['Raising the rent', 'The rent may be raised [once a year and by no more than three per cent]. The landlord must write at least sixty days before, and the tenant may leave instead of paying it.'],
+    ['Smoking', 'Smoking is [not allowed inside the flat or on the stairs]. It is allowed in the yard, as long as the ash and the ends do not stay there.'],
+    ['Keys', 'The tenant receives three sets of keys. A lost key is replaced [at the cost of the key alone]. Changing the lock is allowed when the landlord gets a copy within a week.'],
+    ['Garden and yard', 'The yard is shared by all flats. Pots, herbs and one table are welcome. [Barbecues are allowed until ten], away from the washing and from open windows.'],
+    ['Bicycles', '[Each flat has two places in the rack.] Bicycles left on the stairs block the way out in a fire and may be moved to the yard, with care.'],
+    ['Insurance', 'The building is insured by the landlord. [The things of the tenant are not], and the tenant is advised to insure them, above all if they include a bathtub that is often forgotten.'],
+    ['Working at home', '[The tenant may work from home], as long as customers do not come in numbers and no machine shakes the floor. A sign at the door needs consent.'],
+    ['Mould and damp', 'The tenant shall air the rooms, and the landlord shall [treat mould that comes from the building] at no cost to the tenant, within the time given for repairs.'],
+    ['Parking', '[No parking place belongs to the flat.] The street in front of the house is public, and the landlord has no say over who stands there.'],
+    ['Last day', 'On the last day the flat is handed back [clean and empty, by noon]. Curtains, plants and good advice may be left for the next tenant, if that person agrees.'],
   ];
-  const NONE = { title: 'No matching clause', text: 'This sample lease covers the deposit, repairs, decorating, pets, guests and ending early.', say: 'The lease does not say. Ask your landlord, and get the reply in writing.' };
-  const q = $('[data-q]'), answer = $('[data-answer]'), clause = $('[data-clause]'), hear = $('[data-hear]');
-  const still = matchMedia('(prefers-reduced-motion: reduce)');
-  let timer;
+  const ASK = [[/\b(cats?|dogs?|pets?|animals?|fish|hamster|puppy|kitten)\b/, 9, 'Yes. One cat is fine, once you have told the landlord in writing.', /\bdogs?|puppy/, 'Yes. One small dog is fine, once you have told the landlord in writing.'], [/mould|mold|damp/, 20, 'If it comes from the building, your landlord treats it, and you pay nothing.'], [/boiler|fix|repair|broken|leak|heating|plumb/, 6, 'Your landlord does, within fourteen days. In winter the heating takes two at most.'], [/deposit|money back|deduct/, 4, 'You get it back within ten days, less any real damage they can prove.'], [/raise|increase|higher|go up/, 13, 'Yes, but once a year and by three per cent at most.'], [/leav|early|break|notice|move out|end the|cancel/, 12, 'After six months you can go. Give two months of notice and pay nothing extra.'], [/guest|friend|stay|sublet|airbnb|visitor|family/, 10, 'Friends can stay for twenty one nights a year. Renting it out is not allowed.'], [/paint|decorat|wall|hang|shel|nail|picture/, 7, 'Paint any colour you like. Put the first one back before you leave.'], [/smok|cigar|vap/, 14, 'Not inside and not on the stairs. The yard is fine.'], [/noise|loud|party|music|piano|quiet/, 8, 'Keep it down after ten. The piano stops at nine.'], [/landlord.*(come|enter|visit|in)|inspect|enter/, 11, 'Only with two days of notice, and you can be there.'], [/keys?|locks?/, 15, 'You pay for the new key and nothing else.'], [/bills?|water|gas|electric|internet|waste|trash/, 5, 'You pay for power, gas and internet. Water and waste are included.'], [/bbq|barbecue|garden|yard|grill/, 16, 'Yes, in the yard, until ten.'], [/bike|bicycle/, 17, 'You have two places in the rack. Keep the stairs clear.'], [/insur/, 18, 'Only the building is covered. Insure your own things.'], [/work|business|office/, 19, 'Yes, as long as it stays quiet and customers do not queue.'], [/park|car\b/, 21, 'No place comes with the flat. The street is open to all.'], [/last day|clean|hand/, 22, 'Leave it clean and empty by noon.'], [/rent|pay|late/, 3, 'It is due on the first working day of the month.']];
 
-  function ask() {
-    const text = q.value.trim().toLowerCase();
-    if (!text) { hear.textContent = 'Type a question first.'; q.placeholder = 'Type a question first'; q.focus(); return; }
-    const hit = LEASE.find((c) => c.about.test(text)) || NONE;
-    clearInterval(timer);
-    $('[data-number]').textContent = hit.title;
-    clause.replaceChildren(...hit.text.split(/[[\]]/).map((part, i) => {
-      if (i % 2 === 0) return part;
-      const mark = document.createElement('mark');
-      mark.textContent = part;
-      return mark;
-    }));
-    // Every word is placed at once and then faded in, so the page never jumps.
-    const words = hit.say.split(' ').map((w) => {
-      const s = document.createElement('span');
-      s.textContent = w;
-      if (!still.matches) s.dataset.wait = '';
-      return s;
-    });
-    answer.replaceChildren(...words.flatMap((w) => [w, ' ']));
-    hear.textContent = `${hit.say} ${hit.title}.`;
-    if (still.matches) return;
-    let i = 0;
-    timer = setInterval(() => {
-      delete words[i++].dataset.wait;
-      if (i === words.length) clearInterval(timer);
-    }, 35);
+  let goTo = () => {}, current = 9;
+  function answer(text) {
+    const t = text.trim().toLowerCase(); if (!t) { say.textContent = 'Type a question first.'; from.textContent = ''; field.focus(); return; }
+    const hit = ASK.find(([k]) => k.test(t)); if (!hit) { say.textContent = 'The lease does not say. Ask your landlord, and get it in writing.'; from.textContent = 'No matching clause'; quote.textContent = ''; current = 0; goTo(); return; }
+    current = hit[1]; const [name, body] = LEASE[current - 1]; say.textContent = hit[3] && hit[3].test(t) ? hit[4] : hit[2]; from.textContent = `Clause ${current}, ${name.toLowerCase()}`; quote.textContent = body.replace(/[[\]]/g, ''); goTo();
   }
+  $('form').addEventListener('submit', (e) => { e.preventDefault(); answer(field.value); });
+  $$('.clz-starts button').forEach((b) => b.addEventListener('click', () => { field.value = b.textContent; answer(field.value); }));
 
-  $('[data-form]').addEventListener('submit', (e) => { e.preventDefault(); ask(); });
-  $$('.ab-start').forEach((b) => b.addEventListener('click', () => { q.value = b.textContent; ask(); }));
+  function start() {
+    const gl = canvas.getContext('webgl2', { alpha: false, antialias: false }); if (!gl) return;
+    const prog = gl.createProgram(), add = (type, code) => { const s = gl.createShader(type); gl.shaderSource(s, '#version 300 es\nprecision highp float;\n' + code); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); gl.attachShader(prog, s); };
+    add(gl.VERTEX_SHADER, 'out vec2 vP; uniform vec2 uBox; void main() { vec2 q = vec2(gl_VertexID & 1, gl_VertexID >> 1) * 2.0; vP = vec2(q.x, 1.0 - q.y) * uBox; gl_Position = vec4(q * 2.0 - 1.0, 0.0, 1.0); }');
+    add(gl.FRAGMENT_SHADER, `in vec2 vP; uniform vec2 uBox; uniform vec2 uLook; uniform vec3 uLens, uPaper, uInk, uMark; uniform float uZoom, uDrawn; uniform sampler2D uText; out vec4 o;
+      vec3 sheet(vec2 p) { vec3 t = texture(uText, p / uBox).rgb; vec2 e = step(vec2(0.0), p) * step(p, uBox); float ink = (1.0 - t.r) * e.x * e.y, m = t.r - t.b, on = smoothstep(0.05, 0.45, m) * step(((t.r - t.g) / max(m, 0.02) - 0.1) / 0.8, uDrawn) * e.x * e.y; return mix(mix(uPaper, uMark, on), uInk, ink); }
+      void main() {
+        vec2 d = vP - uLens.xy; float R = uLens.z, r = length(d) / R;
+        float shade = smoothstep(1.32, 0.86, length(d - vec2(0.10, 0.17) * R) / R); // shadow on the paper
+        vec3 c = sheet(vP) * (1.0 - 0.42 * shade);
+        float in1 = smoothstep(1.0, 1.0 - 1.6 / R, r);
+        if (in1 > 0.0) {
+          float edge = pow(min(r, 1.0), 7.0), k = mix(1.0 / uZoom, 1.55, edge); // thick glass: calm in the middle, wild at the rim
+          vec2 a = uLook + d * k; float split = 0.020 * edge + 0.0012;
+          vec3 g = vec3(sheet(a - d * split).r, sheet(a).g, sheet(a + d * split).b);
+          vec2 n = d / R; g *= 1.0 + 0.05 * (1.0 - r); g *= 1.0 - 0.38 * smoothstep(0.90, 1.0, r) * (0.55 + 0.45 * dot(normalize(n + 1e-5), normalize(vec2(0.5, 0.86))));
+          float rim = smoothstep(0.945, 0.965, r) * smoothstep(0.995, 0.975, r), up = max(0.0, dot(normalize(n + 1e-5), normalize(vec2(-0.55, -0.83))));
+          g = mix(g, vec3(1.0), rim * pow(up, 5.0) * 0.95 + rim * pow(max(0.0, -dot(normalize(n + 1e-5), normalize(vec2(-0.55, -0.83)))), 9.0) * 0.6);
+          vec2 h = (n - vec2(-0.50, -0.66)) * mat2(0.80, 0.60, -0.60, 0.80); g = mix(g, vec3(1.0), 0.55 * smoothstep(1.0, 0.0, length(h / vec2(0.24, 0.045)))); // one window in the glass
+          c = mix(c, g, in1);
+        }
+        o = vec4(c, 1.0);
+      }`);
+    gl.linkProgram(prog); if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog)); gl.useProgram(prog);
+    const u = Object.fromEntries(['uBox', 'uLook', 'uLens', 'uPaper', 'uInk', 'uMark', 'uZoom', 'uDrawn'].map((n) => [n, gl.getUniformLocation(prog, n)])), dot = new OffscreenCanvas(1, 1).getContext('2d');
+    for (const [n, t] of [['uPaper', 'paper'], ['uInk', 'ink'], ['uMark', 'mark']]) { dot.fillStyle = getComputedStyle(root).getPropertyValue(`--clz-${t}`).trim(); dot.fillRect(0, 0, 1, 1); gl.uniform3fv(u[n], [...dot.getImageData(0, 0, 1, 1).data].slice(0, 3).map((v) => v / 255)); }
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); const page = document.createElement('canvas').getContext('2d'), FACE = '"Source Serif 4", Georgia, serif';
+    let W = 0, H = 0, R = 170, zoom = 2.6, words = [], x = 0, y = 0, vx = 0, vy = 0, tx = 0, ty = 0, lx = 0, ly = 0, gx = 0, gy = 0, drawn = 0, raf = 0, last = 0, held = false, seen = true, px = 12;
+
+    // Set the lease in columns, at the largest size at which all of it fits
+    function set() {
+      const gap = Math.max(12, W * 0.016), edge = W < 1024 ? 12 : 24, cols = Math.max(2, Math.round(W / 235)), wide = (W - edge * 2 - gap * (cols - 1)) / cols, widths = new Map(); page.setTransform(1, 0, 0, 1, 0, 0);
+      const all = LEASE.flatMap(([name, body], i) => { let on = false; return [[`${i + 1}. ${name}.`, true], [body, false]].flatMap(([t, bold]) => t.split(' ').map((w, n) => { const open = w.includes('['), shut = w.includes(']'); if (open) on = true; const r = { text: w.replace(/[[\]]/g, ''), bold, mark: on ? i + 1 : 0, first: bold && !n }; if (shut) on = false; return r; })); });
+      const run = (size) => {
+        const lead = size * 1.27, rows = Math.floor((H - edge) / lead), lines = []; let line = [], w = 0; 
+        for (const a of all) { const key = a.text + a.bold; if (!widths.has(key)) { page.font = `${a.bold ? 700 : 500} 14px ${FACE}`; widths.set(key, page.measureText(a.text).width / 14); } a.w = widths.get(key) * size; if (line.length && (a.first || w + a.w + size * 0.2 > wide)) { lines.push([line, a.first]); line = []; w = 0; } line.push(a); w += a.w + size * 0.22; }
+        lines.push([line, true]); return { lead, rows, lines, ok: lines.length <= rows * cols, size };
+      };
+      let lo = 4, hi = 30, best = run(4); for (let i = 0; i < 12; i++) { const mid = (lo + hi) / 2, t = run(mid); if (t.ok) { lo = mid; best = t; } else hi = mid; } best = run(best.size); px = best.size;
+      const top = (H - best.rows * best.lead) / 2; words = [];
+      best.lines.forEach(([line, end], n) => { const c = Math.floor(n / best.rows), sum = line.reduce((s, a) => s + a.w, 0), space = end ? best.size * 0.24 : (wide - sum) / Math.max(1, line.length - 1); let at = edge + c * (wide + gap); for (const a of line) { words.push({ text: a.text, bold: a.bold, mark: a.mark, x: at, y: top + (n % best.rows) * best.lead, w: a.w, h: best.lead, space }); at += a.w + space; } });
+    }
+    function print() {
+      const s = Math.min(4096 / W, 4096 / H, Math.min(devicePixelRatio || 1, 2) * zoom), g = page; if (g.canvas.width !== Math.round(W * s)) { g.canvas.width = Math.round(W * s); g.canvas.height = Math.round(H * s); }
+      g.setTransform(s, 0, 0, s, 0, 0); g.fillStyle = 'white'; g.fillRect(0, 0, W, H); const hit = words.filter((a) => a.mark && a.mark === current);
+      hit.forEach((a, i) => { const next = hit[i + 1], join = next && next.y === a.y ? a.space : 0, b = (n) => Math.round(255 * (0.9 - 0.8 * (n / hit.length))); const f = g.createLinearGradient(a.x, 0, a.x + a.w + join, 0); f.addColorStop(0, `rgb(255 ${b(i)} 0)`); f.addColorStop(1, `rgb(255 ${b(i + 1)} 0)`); g.fillStyle = f; g.fillRect(a.x - 1, a.y + a.h * 0.06, a.w + join + 2, a.h * 0.92); });
+      g.fillStyle = 'black'; g.textBaseline = 'alphabetic'; for (const a of words) { g.font = `${a.bold ? 700 : 500} ${px}px ${FACE}`; g.fillText(a.text, a.x, a.y + a.h * 0.76); }
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, g.canvas); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    }
+    // The middle of the marked words; if they run over two columns, the column with more of them
+    function spot() { const hit = words.filter((a) => a.mark && a.mark === current); if (!hit.length) return [W * 0.5, H * 0.5]; const near = hit.filter((a) => Math.abs(a.x - hit[hit.length >> 1].x) < W / 3 && Math.abs(a.y - hit[hit.length >> 1].y) < px * 8), l = Math.min(...near.map((a) => a.x)), r = Math.max(...near.map((a) => a.x + a.w)), t = Math.min(...near.map((a) => a.y)), b = Math.max(...near.map((a) => a.y + a.h)); return [(l + r) / 2, (t + b) / 2]; }
+    // The glass stays inside the wall; near an edge it looks a little to the side instead
+    function aim() { const [sx, at] = spot(), low = R * 0.94, rim = Math.min(H / 2, (R / zoom) * 0.7), sy = Math.max(rim, Math.min(H - rim, at)); tx = Math.max(low, Math.min(W - low, sx)); ty = Math.max(low, Math.min(H - low, sy)); gx = sx - tx; gy = sy - ty; }
+    function draw() { gl.uniform3f(u.uLens, x, y, R); gl.uniform2f(u.uLook, x + lx, y + ly); gl.uniform1f(u.uDrawn, drawn); gl.drawArrays(gl.TRIANGLES, 0, 3); }
+    function size() {
+      W = wall.clientWidth; H = wall.clientHeight; const k = Math.min(devicePixelRatio || 1, 2); canvas.width = W * k; canvas.height = H * k; gl.viewport(0, 0, canvas.width, canvas.height); gl.uniform2f(u.uBox, W, H);
+      set(); R = Math.min(H * 0.47, W * 0.40, 230); const column = W / Math.max(2, Math.round(W / 235)); zoom = Math.max(1.7, Math.min(4, (R * 1.62) / column * 1.0, 40 / px)); zoom = Math.max(zoom, 19 / px); gl.uniform1f(u.uZoom, zoom); print(); aim(); x = tx; y = ty; lx = gx; ly = gy; draw();
+    }
+    function frame(now) {
+      raf = 0; const dt = Math.min(0.033, (now - last) / 1000); last = now; const k = held ? 320 : 46, c = held ? 34 : 12.5;
+      vx += ((tx - x) * k - vx * c) * dt; vy += ((ty - y) * k - vy * c) * dt; x += vx * dt; y += vy * dt; lx += (gx - lx) * Math.min(1, dt * 6); ly += (gy - ly) * Math.min(1, dt * 6); const far = Math.hypot(tx - x, ty - y) + Math.hypot(gx - lx, gy - ly) + Math.hypot(vx, vy) * 0.05;
+      if (current && drawn < 1 && (held || far < R * 0.5)) drawn = Math.min(1, drawn + dt * 1.15); draw(); if (seen && (far > 0.3 || (current && drawn < 1))) raf = requestAnimationFrame(frame);
+    }
+    function wake() { if (still.matches) { x = tx; y = ty; lx = gx; ly = gy; drawn = 1; draw(); return; } if (!raf && seen) { last = performance.now(); raf = requestAnimationFrame(frame); } }
+    goTo = () => { held = false; drawn = 0; print(); aim(); wake(); };
+    const move = (e) => { const b = wall.getBoundingClientRect(); held = true; gx = gy = 0; tx = e.clientX - b.left; ty = e.clientY - b.top - (e.pointerType === 'mouse' ? 0 : R * 0.5); wake(); }, leave = () => { held = false; aim(); wake(); };
+    wall.addEventListener('pointermove', move); wall.addEventListener('pointerdown', move); for (const t of ['pointerleave', 'pointercancel']) wall.addEventListener(t, leave);
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) wake(); }).observe(wall); canvas.addEventListener('webglcontextlost', () => { delete root.dataset.live; });
+    Promise.all(['500', '700'].map((w) => document.fonts.load(`${w} 20px "Source Serif 4"`, 'Lease 1.'))).catch(() => {}).then(() => document.fonts.ready).then(() => { root.dataset.live = ''; size(); if (!still.matches) { x = W * 0.12; y = H * 0.7; } wake(); new ResizeObserver(() => { if (wall.clientWidth !== W || wall.clientHeight !== H) { size(); wake(); } }).observe(wall); });
+  }
+  try { start(); } catch (e) { console.warn(e.message); }
 })();
 </script>
 </body>
