@@ -1,0 +1,143 @@
+=== meta
+{ dir: 'hero-sections/50-bend-some-light', p: 'neo', title: 'Bend Some Light', brand: 'Left On', style: 'Neon that lights the wall it hangs on', diff: 'advanced', genre: 'atmospheric', touch: 1,
+  summary: 'Draw on a dark brick wall and your line becomes a neon tube that really lights the bricks around it.',
+  interaction: 'Draw a tube with the pointer in one of four colours, or let the shop draw one.',
+  live: 'Have it made · it can always be made, so the button never waits',
+  fonts: ['Tilt Neon', 'Red Hat Display:wght@500;700'],
+  sig: 'every tube lights every brick',
+  crit: 'P5 H5 E5 S5 R4 V4 · weakest: V, neon signs are common, so the wall is the picture and the tube only its lamp',
+  doc: {
+    what: 'Build a hero for Left On, a fictional neon workshop. The page is a wall of dark, damp bricks at night. The headline hangs on it as a neon sign. Whatever the visitor draws turns into another tube, and both light the wall: each brick catches light on the side that faces a tube, and wet ones glisten.',
+    comp: 'The sign hangs high in the middle, in one line. The lower half of the wall is free to draw on. A strip at the bottom holds the sentence, the button, the four colours and two small tools.',
+    art: 'Black wall until something is lit. The sign is warm coral. Other gases: ice blue, lime and amber. Tubes have a white hot core, coloured glass and small dark holders. Tilt Neon for the sign, Red Hat Display for the rest.',
+    inter: 'On load the sign flickers twice and stays on. A line follows the pointer one to one as a hot tube and its light spreads at once. A click without a line lights a small dot. The tools draw a ready shape or clear the wall. The brand switch turns the sign off and on.',
+    acc: 'The headline is a real h1. Colours are radio buttons with names. The button that draws a shape does what the pointer does. With reduced motion there is no flicker and shapes appear at once. Without WebGL or scripting the headline glows softly on a dark wall gradient.',
+    content: 'Headline: "Bend some light." Sentence: "Real glass, real gas, bent by hand over a flame." Button: "Have it made, from $180". Tools: "Draw one for me" and "Wipe the wall". Say that the price is a sample.',
+    accept: ['Bricks are lit from the side of the nearest tube.', 'Two colours mix on the wall between two tubes.', 'The line follows the pointer without lag.', 'The headline can be read while the sign is off.', 'The headline, the sentence and the button are visible at 1280 by 800.'] } }
+=== css
+:root {
+  --neo-bg: oklch(13% 0.014 30);
+  --neo-ink: oklch(96% 0.015 60);
+  --neo-wall: oklch(24% 0.05 28);
+  --neo-coral: oklch(74% 0.19 28);
+  --neo-ice: oklch(82% 0.12 215);
+  --neo-lime: oklch(88% 0.2 128);
+  --neo-amber: oklch(83% 0.16 72);
+  --neo-focus: var(--neo-amber);
+  --neo-sign: "Tilt Neon", "Avenir Next", system-ui, sans-serif;
+  --neo-font: "Red Hat Display", system-ui, sans-serif;
+}
+
+.neo { position: relative; height: 100svh; min-height: 640px; overflow: clip; container-type: inline-size; background: radial-gradient(60% 50% at 50% 34%, var(--neo-wall), var(--neo-bg)); }
+.neo canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.neo-tubes { touch-action: none; cursor: crosshair; }
+.neo:not([data-live]) canvas { display: none; }
+.neo-brand { position: absolute; left: 40px; top: 24px; z-index: 1; min-height: 44px; padding: 0; border: 0; background: none; color: var(--neo-ink); font: 700 1.125rem/1.2 var(--neo-font); cursor: pointer; }
+.neo h1 { position: absolute; left: 0; right: 0; top: 31%; translate: 0 -50%; text-align: center; color: var(--neo-coral); font: 400 min(13.4cqi, 30svh)/0.95 var(--neo-sign); letter-spacing: -0.02em; pointer-events: none; }
+.neo h1 span { white-space: nowrap; }
+.neo[data-live] h1 { opacity: 0; }
+.neo-row { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; display: flex; align-items: center; gap: 28px; padding: 16px 40px; background: var(--neo-bg); }
+.neo-row p { flex: 1; max-width: 23em; font-size: 1.0625rem; font-weight: 500; line-height: 1.35; }
+.neo-go { flex: none; min-height: 52px; padding: 0 28px; border: 0; border-radius: 26px; background: var(--neo-ink); color: var(--neo-bg); font: 700 1rem/1.2 var(--neo-font); cursor: pointer; }
+.neo-gas { display: none; margin-left: auto; }
+.neo[data-live] .neo-gas { display: flex; }
+.neo-gas label { position: relative; width: 44px; height: 44px; cursor: pointer; }
+.neo-gas input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.neo-gas span { position: absolute; left: 6px; right: 6px; top: 19px; height: 6px; border-radius: 3px; background: var(--c); transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1); }
+.neo-gas input:checked + span { transform: scaleY(2.6); }
+.neo-gas input:focus-visible + span { outline: 3px solid var(--neo-focus); outline-offset: 5px; }
+.neo-tools { display: none; gap: 4px; }
+.neo[data-live] .neo-tools { display: flex; }
+.neo-tools button { min-height: 44px; padding: 0 12px; border: 0; background: none; color: var(--neo-ink); font: 500 0.9375rem/1.2 var(--neo-font); text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; cursor: pointer; }
+@media (hover: hover) and (pointer: fine) { .neo-go:hover { background: var(--neo-coral); } .neo-tools button:hover { color: var(--neo-coral); } }
+@media (prefers-reduced-motion: reduce) { .neo-gas span { transition: none; } }
+
+@media (max-width: 767px), (max-width: 1023px) and (orientation: portrait) {
+  .neo-brand { left: 20px; top: 14px; }
+  .neo h1 { top: 25%; font-size: min(19cqi, 16svh); }
+  .neo h1 span { display: block; }
+  .neo-row { flex-wrap: wrap; gap: 12px 16px; padding: 16px 20px; }
+  .neo-row p { flex: 1 1 100%; }
+  .neo-go { flex: 1 1 100%; }
+  .neo-gas { margin: 0 0 0 -8px; }
+  .neo-tools { margin-left: auto; }
+  .neo-tools button { padding: 0 8px; }
+}
+=== html
+<section class="neo" aria-labelledby="neo-title">
+  <h1 id="neo-title"><span>Bend some</span> <span>light.</span></h1>
+  <canvas class="neo-wall" aria-hidden="true"></canvas>
+  <canvas class="neo-tubes" aria-hidden="true"></canvas>
+  <button class="neo-brand" type="button" aria-pressed="true" aria-label="Left On, switch the sign">Left On</button>
+  <div class="neo-row">
+    <p>Real glass, real gas, bent by hand over a flame. A sample price.</p>
+    <button class="neo-go" type="button" data-primary>Have it made, from $180</button>
+    <fieldset class="neo-gas" aria-label="Colour of the tube"><label><input type="radio" name="neo-gas" value="1" aria-label="Ice blue" checked><span style="--c: var(--neo-ice)"></span></label><label><input type="radio" name="neo-gas" value="2" aria-label="Lime"><span style="--c: var(--neo-lime)"></span></label><label><input type="radio" name="neo-gas" value="3" aria-label="Amber"><span style="--c: var(--neo-amber)"></span></label><label><input type="radio" name="neo-gas" value="0" aria-label="Coral"><span style="--c: var(--neo-coral)"></span></label></fieldset>
+    <div class="neo-tools"><button type="button" data-draw>Draw one for me</button><button type="button" data-wipe>Wipe the wall</button></div>
+  </div>
+</section>
+=== js
+const wall = $('.neo-wall'), canvas = $('.neo-tubes'), title = $('h1'), sign = $('.neo-brand'), still = matchMedia('(prefers-reduced-motion: reduce)');
+const GAS = [[1, 0.17, 0.10], [0.10, 0.62, 1], [0.42, 1, 0.08], [1, 0.46, 0.05]], GLASS = ['255 108 92', '96 206 255', '186 255 74', '255 178 60'];
+
+{{kit:motor}}
+function start() {
+  const gl = wall.getContext('webgl2', { alpha: false, antialias: false }); if (!gl || !gl.getExtension('EXT_color_buffer_float')) throw new Error('no light buffer');
+  const make = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, '#version 300 es\nprecision highp float;\n' + src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
+  const prog = (vs, fs) => { const p = gl.createProgram(); gl.attachShader(p, make(gl.VERTEX_SHADER, vs)); gl.attachShader(p, make(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(p); const at = {}; return { p, u: (n) => (at[n] ??= gl.getUniformLocation(p, n)) }; }, FULL = 'out vec2 v; void main() { v = vec2(gl_VertexID & 1, gl_VertexID >> 1) * 2.0; gl_Position = vec4(v * 2.0 - 1.0, 0.0, 1.0); }';
+  // A piece of tube adds its light to the wall. The tube stands a little off the bricks, which softens it close by
+  const lamp = prog(FULL, 'in vec2 v; out vec4 o; uniform vec4 uSeg; uniform vec3 uGas; uniform float uAsp; void main() { vec2 p = vec2(v.x * uAsp, v.y), a = uSeg.xy, b = uSeg.zw, d = b - a; float l = length(d), t = clamp(dot(p - a, d) / max(dot(d, d), 1e-7), 0.0, 1.0); vec2 q = p - a - d * t; float r = dot(q, q); o = vec4(uGas * max(l, 0.004) * (0.0062 / (r + 0.0011) + 0.010 / (r + 0.030)), 1.0); }');
+  const brick = prog(FULL, `in vec2 v; out vec4 o; uniform sampler2D uSign, uHand; uniform float uOn, uAsp; uniform vec2 uPx;
+    float rnd(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+    float wave(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(rnd(i), rnd(i + vec2(1, 0)), f.x), mix(rnd(i + vec2(0, 1)), rnd(i + vec2(1, 1)), f.x), f.y); }
+    float many(vec2 p) { float s = 0.0, a = 0.5; for (int i = 0; i < 4; i++) { s += a * wave(p); p = mat2(1.6, 1.2, -1.2, 1.6) * p; a *= 0.5; } return s; }
+    vec3 light(vec2 q) { return texture(uSign, q).rgb * uOn + texture(uHand, q).rgb; }
+    vec2 cellOf(vec2 p) { vec2 q = p / vec2(0.150, 0.0500); q.x += 0.5 * mod(floor(q.y), 2.0); return q; }
+    float relief(vec2 p) { p += 0.0035 * (vec2(many(p * 26.0), many(p * 26.0 + 5.0)) - 0.5); vec2 q = cellOf(p), i = floor(q), f = (fract(q) - 0.5) * vec2(0.150, 0.0500); vec2 half_ = vec2(0.0715, 0.0215) - 0.0018 * rnd(i + 3.0); vec2 d = abs(f) - half_ + 0.004; float s = length(max(d, 0.0)) + min(max(d.x, d.y), 0.0) - 0.004; float up = smoothstep(0.0022, -0.0034, s); return up * (0.0062 + 0.0030 * rnd(i) + 0.0026 * many(p * 60.0 + i) + (rnd(i + 7.0) - 0.5) * f.x * 0.05) + 0.0012 * many(p * 130.0); }
+    void main() {
+      vec2 p = vec2(v.x * uAsp, v.y); float e = 0.0011, h = relief(p); vec2 g = vec2(relief(p + vec2(e, 0.0)) - relief(p - vec2(e, 0.0)), relief(p + vec2(0.0, e)) - relief(p - vec2(0.0, e))) / (2.0 * e);
+      vec2 i = floor(cellOf(p)); float r = rnd(i), body = smoothstep(0.003, 0.006, h); vec3 clay = mix(vec3(0.33, 0.29, 0.27), mix(vec3(0.42, 0.18, 0.125), vec3(0.25, 0.105, 0.085), r), body) * (0.72 + 0.55 * many(p * 34.0 + i * 3.0)); clay = mix(clay, vec3(0.10, 0.08, 0.08), step(0.90, rnd(i + 11.0)) * body * 0.8);
+      vec3 l = light(v); float s = 0.018; vec3 k = vec3(0.33); vec2 to = vec2(dot(light(v + vec2(s / uAsp, 0.0)) - light(v - vec2(s / uAsp, 0.0)), k), dot(light(v + vec2(0.0, s)) - light(v - vec2(0.0, s)), k)); float slope = length(to), tall = slope / (dot(l, k) + 0.02); to = slope > 1e-5 ? to / slope : vec2(0.0); // light comes from where the wall gets brighter
+      vec3 n = normalize(vec3(-g * 1.15, 1.0)), d = normalize(vec3(to * min(tall * 3.2, 2.4), 0.55)); float lit = mix(max(dot(n, d) * 0.72 + 0.28, 0.0), 1.0, 0.12) / max(d.z, 0.42);
+      float damp = smoothstep(0.46, 0.70, many(p * vec2(3.2, 2.0) + 4.0)) * 0.85 + 0.15; vec3 shine = l * pow(max(dot(n, normalize(d + vec3(0.0, 0.0, 1.0))), 0.0), 46.0) * damp * 0.55;
+      vec3 c = clay * mix(1.0, 0.55, damp) * l * lit + shine + clay * vec3(0.016, 0.020, 0.030); vec2 z = v - vec2(0.5, 0.6); c *= 1.0 - 0.9 * dot(z, z); c = 1.0 - exp(-c * 1.15); o = vec4(pow(c, vec3(1.0 / 2.2)) + (rnd(gl_FragCoord.xy) - 0.5) / 170.0, 1.0);
+    }`);
+  gl.bindVertexArray(gl.createVertexArray()); const LW = 384; let LH = 240, W = 0, H = 0, sharp = 1, signLight, handLight, on = 0, want = 1, blink = 0, strokes = [], jobs = [], clock = 0;
+  const buffer = () => { const t = gl.createTexture(), f = gl.createFramebuffer(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, LW, LH, 0, gl.RGBA, gl.HALF_FLOAT, null); for (const [k, x] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, x); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT); return { t, f }; };
+  function shine(into, list) { gl.useProgram(lamp.p); gl.bindFramebuffer(gl.FRAMEBUFFER, into.f); gl.viewport(0, 0, LW, LH); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.uniform1f(lamp.u('uAsp'), W / H); for (const [a, b, gas, power] of list) { gl.uniform4f(lamp.u('uSeg'), a[0] / H, 1 - a[1] / H, b[0] / H, 1 - b[1] / H); gl.uniform3f(lamp.u('uGas'), ...GAS[gas].map((v) => v * power)); gl.drawArrays(gl.TRIANGLES, 0, 3); } gl.disable(gl.BLEND); }
+  const c2 = canvas.getContext('2d'), POWER = 3.1;
+  // The sign: its letters are measured as points of light, so it lights the wall like any drawn tube
+  function hang() {
+    signLight = buffer(); const k = 0.2, t = document.createElement('canvas'); t.width = W * k; t.height = H * k; const g = t.getContext('2d', { willReadFrequently: true }); g.scale(k, k); letters(g, () => { g.fillStyle = 'white'; }); const px = g.getImageData(0, 0, t.width, t.height).data, spots = []; for (let y = 0; y < t.height; y += 3) for (let x = 0; x < t.width; x += 3) { let s = 0; for (let j = 0; j < 3; j++) for (let i = 0; i < 3; i++) s += px[(Math.min(t.height - 1, y + j) * t.width + Math.min(t.width - 1, x + i)) * 4 + 3] || 0; if (s > 260) spots.push([[(x + 1) / k, (y + 1) / k], s / 2295]); }
+    shine(signLight, spots.map(([p, s]) => [p, [p[0] + 0.02 * H * s, p[1]], 0, 1.75]));
+  }
+  // The white hot middle of the letters: their shape, cut by copies of itself moved a little to every side
+  const core = document.createElement('canvas'); function melt() { const a = document.createElement('canvas'), g = a.getContext('2d'), c = core.getContext('2d'); a.width = core.width = canvas.width; a.height = core.height = canvas.height; g.scale(sharp, sharp); letters(g, () => { g.fillStyle = 'rgb(255 240 230)'; }); const r = parseFloat(getComputedStyle(title).fontSize) * 0.021 * sharp; c.drawImage(a, 0, 0); c.globalCompositeOperation = 'destination-in'; for (let i = 0; i < 16; i++) c.drawImage(a, Math.cos(i * 0.3927) * r, Math.sin(i * 0.3927) * r); }
+  function letters(g, style) { const box = root.getBoundingClientRect(), st = getComputedStyle(title); g.font = `400 ${st.fontSize} ${st.fontFamily}`; g.letterSpacing = st.letterSpacing; style(); for (const s of title.querySelectorAll('span')) { const r = s.getBoundingClientRect(), t = s.textContent, m = g.measureText(t); g.fillText(t, r.left - box.left + (r.width - m.width) / 2, r.top - box.top + r.height / 2 + (m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2); } }
+  const trace = (g, pts) => { g.beginPath(); g.moveTo(...pts[0]); if (pts.length === 1) g.lineTo(pts[0][0] + 0.1, pts[0][1]); for (let i = 1; i < pts.length - 1; i++) g.quadraticCurveTo(...pts[i], (pts[i][0] + pts[i + 1][0]) / 2, (pts[i][1] + pts[i + 1][1]) / 2); if (pts.length > 1) g.lineTo(...pts.at(-1)); };
+  function tubes() {
+    const g = c2; g.setTransform(sharp, 0, 0, sharp, 0, 0); g.clearRect(0, 0, W, H); const w = Math.max(5, Math.min(W, H) * 0.0105);
+    const lit = on > 0.5; letters(g, () => { g.shadowColor = 'rgb(0 0 0 / 0.9)'; g.shadowBlur = 5 * sharp; g.shadowOffsetY = 7 * sharp; g.fillStyle = lit ? 'rgb(255 96 78)' : 'rgb(150 112 104)'; }); g.shadowColor = 'transparent'; g.shadowOffsetY = 0;
+    if (lit) { letters(g, () => { g.shadowColor = `rgb(${GLASS[0]} / 0.95)`; g.shadowBlur = w * 3.4 * sharp; g.fillStyle = 'rgb(255 132 112)'; }); g.shadowColor = 'transparent'; g.drawImage(core, 0, 0, W, H); }
+    g.lineCap = g.lineJoin = 'round'; for (const s of strokes) { if (!s.p.length) continue; trace(g, s.p); g.strokeStyle = 'rgb(0 0 0 / 0.55)'; g.lineWidth = w * 1.25; g.save(); g.translate(0, w * 1.1); g.stroke(); g.restore(); g.shadowColor = `rgb(${GLASS[s.gas]} / 0.95)`; g.shadowBlur = w * 3 * sharp; g.strokeStyle = `rgb(${GLASS[s.gas]})`; g.lineWidth = w; g.stroke(); g.shadowColor = 'transparent'; g.strokeStyle = 'rgb(255 253 247)'; g.lineWidth = w * 0.42; g.stroke(); }
+  }
+  const m = motor(canvas, {
+    sharp: 1.75,
+    size(w, h, k) { const sx = W ? w / W : 1, sy = H ? h / H : 1; for (const s of strokes) for (const p of s.p) { p[0] *= sx; p[1] *= sy; } W = w; H = h; sharp = k; canvas.width = Math.round(W * k); canvas.height = Math.round(H * k); const q = Math.min(k, 1.5); wall.width = Math.round(W * q); wall.height = Math.round(H * q); LH = Math.round((LW * H) / W); LH = Math.min(LH, 860); hang(); melt(); handLight = buffer(); relight(); },
+    step(dt) { clock += dt; if (still.matches) { on = want; blink = 0; } if (blink > 0) { blink = Math.max(0, blink - dt); const t = 1.15 - blink; on = want ? (t > 0.80 || (t > 0.12 && t < 0.18) || (t > 0.42 && t < 0.56) ? 1 : 0.04) : 0; } else on = want; const go = jobs.length; if (go) { const j = jobs[0], n = still.matches ? j.path.length : Math.min(j.path.length, Math.ceil(((clock - j.t0) / j.time) * j.path.length)); while (j.done < n) { add(j.s, j.path[j.done]); j.done++; } if (j.done >= j.path.length) { jobs.shift(); if (jobs[0]) jobs[0].t0 = clock; } } return blink > 0 || jobs.length > 0; },
+    draw() { gl.useProgram(brick.p); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, wall.width, wall.height); [[signLight, 'uSign'], [handLight, 'uHand']].forEach(([b, n], i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, b.t); gl.uniform1i(brick.u(n), i); }); gl.uniform1f(brick.u('uOn'), on); gl.uniform1f(brick.u('uAsp'), W / H); gl.drawArrays(gl.TRIANGLES, 0, 3); tubes(); },
+  });
+  function relight() { const l = []; for (const s of strokes) for (let i = 1; i < s.p.length; i++) l.push([s.p[i - 1], s.p[i], s.gas, POWER]); shine(handLight, l); }
+  function add(s, p) { const q = s.p.at(-1); if (q && Math.hypot(p[0] - q[0], p[1] - q[1]) < 4) return; s.p.push(p); shine(handLight, [[q || p, p, s.gas, POWER]]); }
+  const gas = () => Number($('.neo-gas input:checked').value); let hold = null; const at = (e) => { const b = canvas.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+  canvas.addEventListener('pointerdown', (e) => { if (e.button) return; canvas.setPointerCapture(e.pointerId); hold = { gas: gas(), p: [] }; strokes.push(hold); if (strokes.length > 24) { strokes.shift(); wipeLight(); relight(); } add(hold, at(e)); m.wake(); });
+  canvas.addEventListener('pointermove', (e) => { if (!hold) return; for (const q of e.getCoalescedEvents?.().length ? e.getCoalescedEvents() : [e]) add(hold, at(q)); m.wake(); }); for (const t of ['pointerup', 'pointercancel']) canvas.addEventListener(t, () => { hold = null; });
+  const wipeLight = () => { gl.bindFramebuffer(gl.FRAMEBUFFER, handLight.f); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT); };
+  const draw = (f, n, time, g = gas()) => { const s = { gas: g, p: [] }; strokes.push(s); jobs.push({ s, path: Array.from({ length: n + 1 }, (_, i) => f(i / n)), t0: clock, time, done: 0 }); m.wake(); }, U = () => Math.min(W * 0.4, H * 0.24), mid = () => (W < 768 ? 0.53 : 0.655) * H;
+  const line = (pts) => (t) => { const k = t * (pts.length - 1), i = Math.min(pts.length - 2, Math.floor(k)), f = k - i; return [W / 2 + (pts[i][0] + (pts[i + 1][0] - pts[i][0]) * f) * U(), mid() + (pts[i][1] + (pts[i + 1][1] - pts[i][1]) * f) * U()]; };
+  const SHAPES = [(t) => [W / 2 + Math.sin(t * 6.283) ** 3 * U() * 0.8, mid() - (13 * Math.cos(t * 6.283) - 5 * Math.cos(t * 12.566) - 2 * Math.cos(t * 18.85) - Math.cos(t * 25.13)) * U() * 0.047], line([[0.25, -0.8], [-0.42, 0.12], [0.02, 0.12], [-0.25, 0.8], [0.45, -0.18], [0.02, -0.18], [0.25, -0.8]]), (t) => [W / 2 + (t - 0.5) * U() * 3.4, mid() + Math.sin(t * 22) * U() * 0.42], line([...Array(11)].map((_, i) => { const a = -Math.PI / 2 + (i * Math.PI) / 5, r = i % 2 ? 0.36 : 0.85; return [Math.cos(a) * r, Math.sin(a) * r]; }))]; let shape = 0;
+  $('[data-draw]').addEventListener('click', () => { const f = SHAPES[shape++ % SHAPES.length], dx = (((shape * 0.37) % 1) - 0.5) * Math.max(0, W - U() * 2.4); draw((t) => { const [x, y] = f(t); return [x + (f === SHAPES[2] ? 0 : dx), y]; }, 110, 0.9); });
+  $('[data-wipe]').addEventListener('click', () => { strokes = []; jobs = []; wipeLight(); m.wake(); }); sign.addEventListener('click', () => { want = want ? 0 : 1; blink = want ? 1.15 : 0; sign.setAttribute('aria-pressed', String(Boolean(want))); m.wake(); });
+  blink = still.matches ? 0 : 1.15; const wide = () => (W < 768 ? 0.38 : 0.33) * W; setTimeout(() => draw((t) => [W / 2 - wide() + t * 2 * wide(), mid() + Math.sin(t * 9.5) * H * 0.055 * Math.sin(t * 3.14) - Math.max(0, t - 0.86) * 0], 120, 1.1, 1), still.matches ? 0 : 900);
+}
+document.fonts.load('400 100px "Tilt Neon"', 'Bend some light.').then(start).catch((e) => { delete root.dataset.live; console.info('Shown as a still picture:', e.message); });

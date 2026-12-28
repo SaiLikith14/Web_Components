@@ -10,7 +10,7 @@ const LIVE = 'https://sailikith14.github.io/Web_Components/';
 const FACES = {
   'illustrated-heroes': ['forest', 'A dark forest, mini golf, a watch, a hotel lift, made with ChatGPT'],
   'navbars': ['18-shrink-on-scroll', 'Mega menus, docks, command palettes, a pixel menu'],
-  'hero-sections': ['21-poke-the-jelly', 'A jelly to poke, a record to scratch, sand to rake, working tools'],
+  'hero-sections': ['58-same-seat-four-seasons', 'A tree through its year, a city at night, neon to bend, a sea for every hour'],
   'cards': ['26-never-spill', 'A page that curls, a wheel of drinks, photos that drip and roll'],
   'feature-sections': ['04-photo-hotspots', 'Magnifiers, mixers and sliders you can try'],
   'pricing-sections': ['05-swing-tags', 'Sliders, receipts, seat steppers, a token machine'],

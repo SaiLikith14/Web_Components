@@ -1,0 +1,116 @@
+=== meta
+{ dir: 'hero-sections/54-pick-a-line', p: 'chk', title: 'Pick a Line', brand: 'Loose Chalk', style: 'A folded climbing wall in raking light', diff: 'advanced', genre: 'playful', touch: 1, three: '0.184.0',
+  summary: 'A folded climbing wall in low coloured light; press a hold and its whole route is drawn up the wall.',
+  interaction: 'Press a hold or a colour to see its route, and drag over the wall to move the light.',
+  live: 'Try it free on Tuesday · anyone can try it, so the button never waits',
+  fonts: ['Rammetto One', 'K2D:wght@500;700'],
+  sig: 'the route draws itself from hold to hold',
+  crit: 'P5 H5 E5 S5 R5 V5 · weakest: H, many bright holds call at once, so choosing one route turns the others grey',
+  doc: {
+    what: 'Build a hero for Loose Chalk, a fictional climbing gym. The page is its wall: large folded panels, painted in pale lilac, with rows of small bolt holes and four routes of plastic holds. The light comes low from the side, so every fold and every hold throws a long soft shadow.',
+    comp: 'The left third of the wall is flat and empty and carries the headline in three short lines, the sentence and the button. The routes climb over the folded part at the right. At the bottom right four colour keys name the routes and their grades.',
+    art: 'Pale lilac wall, black ink, holds in hot pink, yellow, blue and green like cheap toys. The key light is warm, the fill light is cool. Rammetto One for the headline, as thick as a hold, and K2D for the rest.',
+    inter: 'Pressing a hold or a colour key lights the route hold by hold from the ground up, draws a black line through it and turns the other holds grey. Dragging sideways over the wall moves the lamp and all shadows swing with it.',
+    acc: 'The headline is a real h1. Routes are radio buttons with name, colour and grade. The name of the route is announced. With reduced motion a route is shown at once. Without WebGL or scripting the page shows the words on a lilac wall of flat folds.',
+    content: 'Headline: "Pick a line." Sentence: "Forty routes, soft floors, and somebody who holds the rope." Button: "Try it free on Tuesday". Routes: Pink "Soft Start" V1, Yellow "Long Arms" V3, Blue "Two Left Feet" V5, Green "Ask Somebody" V8. Say that the gym is a sample.',
+    accept: ['Shadows move when the light is dragged.', 'Only the chosen route keeps its colour.', 'The line passes through every hold of the route.', 'The words stay on the flat part of the wall.', 'The headline, the sentence and the button are visible at 1280 by 800.'] } }
+=== css
+:root {
+  --chk-bg: oklch(84% 0.045 300);
+  --chk-ink: oklch(19% 0.03 300);
+  --chk-fold: oklch(78% 0.055 300);
+  --chk-paper: oklch(98% 0.008 300);
+  --chk-pink: oklch(64% 0.25 5);
+  --chk-yellow: oklch(86% 0.18 95);
+  --chk-blue: oklch(55% 0.2 262);
+  --chk-green: oklch(66% 0.18 150);
+  --chk-focus: var(--chk-ink);
+  --chk-big: "Rammetto One", "Arial Black", system-ui, sans-serif;
+  --chk-font: K2D, "Avenir Next", system-ui, sans-serif;
+}
+
+.chk { position: relative; height: 100svh; min-height: 640px; overflow: clip; container-type: inline-size; background: linear-gradient(118deg, var(--chk-bg) 48%, var(--chk-fold) 48.1% 66%, var(--chk-bg) 66.1% 82%, var(--chk-fold) 82.1%); }
+.chk canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; touch-action: pan-y; }
+.chk[data-live] canvas { opacity: 1; }
+.chk:not([data-live]) .chk-routes { visibility: hidden; } /* a control that has nothing to move */
+.chk-say { position: absolute; left: 40px; top: 28px; bottom: 40px; display: flex; flex-direction: column; align-items: start; pointer-events: none; }
+.chk-say > button { pointer-events: auto; }
+.chk-brand { font-size: 1.125rem; font-weight: 700; }
+.chk h1 { margin: auto 0; font: 400 min(11cqi, 21svh)/0.98 var(--chk-big); letter-spacing: -0.035em; }
+.chk h1 span { display: block; }
+.chk-line { max-width: 20em; font-size: 1.1875rem; font-weight: 500; line-height: 1.35; }
+.chk-go { margin-top: 24px; min-height: 58px; padding: 0 28px; border: 0; border-radius: 10px; background: var(--chk-ink); color: var(--chk-paper); font: 700 1.125rem/1.2 var(--chk-font); cursor: pointer; }
+.chk-routes { position: absolute; right: 24px; bottom: 24px; display: flex; align-items: center; gap: 4px; padding: 8px 20px 8px 8px; border-radius: 14px; background: var(--chk-paper); }
+.chk-routes label { position: relative; width: 48px; height: 48px; cursor: pointer; }
+.chk-routes input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.chk-routes span { position: absolute; inset: 9px; border-radius: 46% 54% 60% 40% / 52% 42% 58% 48%; background: var(--c); transition: transform 180ms cubic-bezier(0.23, 1, 0.32, 1); }
+.chk-routes input:checked + span { transform: scale(1.36) rotate(20deg); }
+.chk-routes input:focus-visible + span { outline: 3px solid var(--chk-focus); outline-offset: 3px; }
+.chk-routes output { min-width: 11.5em; margin-left: 12px; font-size: 1.0625rem; font-weight: 700; }
+@media (hover: hover) and (pointer: fine) { .chk-go:hover { background: var(--chk-paper); color: var(--chk-ink); } }
+@media (prefers-reduced-motion: reduce) { .chk-routes span { transition: none; } }
+
+@media (max-width: 767px), (max-width: 1023px) and (orientation: portrait) {
+  .chk { min-height: 740px; }
+  .chk-say { left: 20px; right: 20px; top: 20px; bottom: auto; }
+  .chk h1 { margin: 20px 0 16px; font-size: min(14.6cqi, 11svh); }
+  .chk h1 span { display: inline; }
+  .chk-line { font-size: 1.0625rem; }
+  .chk-go { margin-top: 16px; }
+  .chk-routes { left: 12px; right: 12px; bottom: 12px; padding-right: 8px; }
+  .chk-routes label { width: 44px; }
+  .chk-routes output { min-width: 0; margin-left: 8px; font-size: 1rem; }
+}
+=== html
+<section class="chk" aria-labelledby="chk-title">
+  <canvas aria-hidden="true"></canvas>
+  <div class="chk-say">
+    <p class="chk-brand">Loose Chalk</p>
+    <h1 id="chk-title"><span>Pick</span> <span>a</span> <span>line.</span></h1>
+    <p class="chk-line">Forty routes, soft floors, and somebody who holds the rope. A sample gym.</p>
+    <button class="chk-go" type="button" data-primary>Try it free on Tuesday</button>
+  </div>
+  <fieldset class="chk-routes" aria-label="Routes"><label><input type="radio" name="chk-route" value="0" aria-label="Pink, Soft Start, V1" checked><span style="--c: var(--chk-pink)"></span></label><label><input type="radio" name="chk-route" value="1" aria-label="Yellow, Long Arms, V3"><span style="--c: var(--chk-yellow)"></span></label><label><input type="radio" name="chk-route" value="2" aria-label="Blue, Two Left Feet, V5"><span style="--c: var(--chk-blue)"></span></label><label><input type="radio" name="chk-route" value="3" aria-label="Green, Ask Somebody, V8"><span style="--c: var(--chk-green)"></span></label><output>Soft Start, V1</output></fieldset>
+</section>
+=== js
+const canvas = $('canvas'), radios = $$('.chk-routes input'), out = $('output'), still = matchMedia('(prefers-reduced-motion: reduce)'), slim = matchMedia('(max-width: 767px), (max-width: 1023px) and (orientation: portrait)');
+const NAMES = ['Soft Start, V1', 'Long Arms, V3', 'Two Left Feet, V5', 'Ask Somebody, V8'];
+for (const r of radios) r.addEventListener('change', () => { out.textContent = NAMES[r.value]; });
+
+{{kit:motor}}
+function start(T) {
+  const renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); renderer.shadowMap.enabled = true; renderer.toneMapping = T.NeutralToneMapping; renderer.toneMappingExposure = 1.04;
+  const scene = new T.Scene(), camera = new T.PerspectiveCamera(34, 1, 1, 60), COLORS = ['#f4185f', '#ffc60a', '#2458f0', '#12a558'].map((c) => new T.Color(c)), GREY = new T.Color('#a79fb4');
+  scene.add(new T.HemisphereLight('#dfe2ff', '#c8a8b8', 1.55)); const key = new T.DirectionalLight('#fff0d8', 3.5), fill = new T.DirectionalLight('#8a7bff', 1.1); fill.position.set(9, -3, 5); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 5; key.shadow.bias = -0.0008; key.shadow.normalBias = 0.03; Object.assign(key.shadow.camera, { left: -13, right: 13, top: 9, bottom: -9, near: 1, far: 50 }); scene.add(key, fill);
+  let seed = 23; const rand = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+  // The wall: a loose grid of points, flat behind the words and folded everywhere else
+  const NX = 11, NY = 7; function fold() { const pts = [], s = slim.matches; for (let j = 0; j <= NY; j++) for (let i = 0; i <= NX; i++) { const x = -11 + (22 * i) / NX, y = -7.4 + (14.8 * j) / NY, inner = i && j && i < NX && j < NY, a = s ? Math.min(1, Math.max(0, (1.9 - y) / 2)) : Math.min(1, Math.max(0, (x + 2.2) / 3)); pts.push(new T.Vector3(x + (inner && !s && i === 4 ? 0.2 - y * 0.2 : 0) + (inner ? (rand() - 0.5) * 1.1 * a : 0), y + (inner ? (rand() - 0.5) * 1.1 * a : 0), ((i + j) % 2 ? 0.85 : -0.75) * a * (0.55 + 0.75 * rand()))); }
+    const tri = []; for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) { const o = j * (NX + 1) + i, a = pts[o], b = pts[o + 1], c = pts[o + NX + 1], d = pts[o + NX + 2]; for (const v of (i + j) % 2 ? [a, b, d, a, d, c] : [a, b, c, b, d, c]) tri.push(v.x, v.y, v.z); } return tri; }
+  const skin = document.createElement('canvas'); skin.width = skin.height = 512; { const g = skin.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, 512, 512); for (let i = 0; i < 5200; i++) { g.fillStyle = `rgb(${rand() > 0.5 ? '70 50 100' : '255 255 255'} / ${rand() * 0.055})`; const r = 1 + rand() * 5; g.fillRect(rand() * 512, rand() * 512, r, r * (0.4 + rand())); } }
+  const wallGeo = new T.BufferGeometry(); const grain = new T.CanvasTexture(skin); grain.wrapS = grain.wrapT = T.RepeatWrapping; grain.colorSpace = T.SRGBColorSpace;
+  const wall = new T.Mesh(wallGeo, new T.MeshStandardMaterial({ color: '#cbbde2', roughness: 0.92, map: grain })); wall.receiveShadow = wall.castShadow = true; scene.add(wall);
+  const ray = new T.Raycaster(), down = new T.Vector3(0, 0, -1), onWall = (x, y) => { ray.set(new T.Vector3(x, y, 9), down); return ray.intersectObject(wall)[0]; };
+  const hole = new T.InstancedMesh(new T.CircleGeometry(0.045, 12), new T.MeshBasicMaterial({ color: '#4a3d63' }), 700); hole.frustumCulled = false; scene.add(hole);
+  function drill() { const o = new T.Object3D(), s = slim.matches; let n = 0; for (let y = -6.6; y < 6.7; y += 0.62) for (let x = -10.4; x < 10.5; x += 0.62) { const h = onWall(x, y); if (!h || (s ? y > 1.0 || Math.abs(x) > 3 : x < -1.6)) continue; o.position.copy(h.point).addScaledVector(h.face.normal, 0.006); o.lookAt(o.position.clone().add(h.face.normal)); o.updateMatrix(); if (n < 700) hole.setMatrixAt(n++, o.matrix); } hole.count = n; hole.instanceMatrix.needsUpdate = true; }
+  // Five shapes of holds, pressed out of a ball
+  const shapes = [[1.25, 0.72, 0.62, 0.5], [1.0, 1.0, 0.72, 0.16], [1.5, 0.48, 0.5, 0.3], [0.62, 1.2, 0.66, 0.4], [0.95, 0.8, 0.85, 0.62]].map(([a, b, c, lip], k) => { const g = new T.IcosahedronGeometry(1, 9), p = g.attributes.position, v = new T.Vector3(); for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); const n = 0.10 * Math.sin(v.x * 3 + k * 2) * Math.cos(v.y * 2.6 + k) + 0.07 * Math.sin(v.y * 4 + v.x * 3 + k); let r = 1 + n; if (v.y > 0.1 && v.z > 0) r -= lip * 0.55 * Math.max(0, v.y - 0.1) * (0.4 + v.z); v.multiplyScalar(r); p.setXYZ(i, v.x * a, v.y * b, Math.max(-0.12, v.z * c)); } g.computeVertexNormals(); return g; });
+  // Icosahedron faces do not share points, so equal places get one smooth normal
+  for (const g of shapes) { const p = g.attributes.position, n = g.attributes.normal, sum = new Map(), id = (i) => `${p.getX(i).toFixed(3)},${p.getY(i).toFixed(3)},${p.getZ(i).toFixed(3)}`; for (let i = 0; i < p.count; i++) { const k = id(i), s = sum.get(k) || new T.Vector3(); s.x += n.getX(i); s.y += n.getY(i); s.z += n.getZ(i); sum.set(k, s); } for (let i = 0; i < p.count; i++) { const s = sum.get(id(i)).clone().normalize(); n.setXYZ(i, s.x, s.y, s.z); } }
+  const bolt = new T.CylinderGeometry(0.075, 0.075, 0.05, 6).rotateX(Math.PI / 2), boltM = new T.MeshStandardMaterial({ color: '#2a2433', roughness: 0.4, metalness: 0.6 });
+  const PATH = [[0.13, 0.05, 0.10, 0.16, 0.09, 0.20, 0.27, 0.22, 0.30], [0.34, 0.45, 0.36, 0.50, 0.57, 0.46, 0.55, 0.66, 0.60], [0.70, 0.62, 0.74, 0.80, 0.70, 0.62, 0.74, 0.70, 0.80], [0.93, 0.86, 0.97, 0.90, 0.84, 0.95, 0.99, 0.88, 0.96]]; let holds = [], group = null, line = null, chosen = 0, grow = 0, lamp = -0.62, lampTo = -0.62, vis = COLORS.map((_, i) => (i ? 0 : 1)), t0 = 0;
+  const put = (geo, x, y, s, spin, color, route, k) => { const h = onWall(x, y); if (!h) return; const o = new T.Mesh(geo, new T.MeshStandardMaterial({ color: GREY.clone().lerp(color, vis[route] ** 0.7), roughness: 0.62 })); o.position.copy(h.point); o.lookAt(h.point.clone().add(h.face.normal)); o.rotateZ(spin); o.scale.setScalar(s); o.castShadow = o.receiveShadow = true; o.userData = { route, k, s, n: h.face.normal.clone() }; const b = new T.Mesh(bolt, boltM); b.position.z = 0.62 * (geo === shapes[2] ? 0.85 : 1); b.scale.setScalar(0.34 / s); o.add(b); group.add(o); if (route >= 0) holds.push(o); };
+  function build() { seed = 23; const tri = fold(); wallGeo.setAttribute('position', new T.Float32BufferAttribute(tri, 3)); wallGeo.setAttribute('uv', new T.Float32BufferAttribute(tri.flatMap((v, i) => (i % 3 === 2 ? [] : [v / 4])), 2)); wallGeo.computeVertexNormals(); wallGeo.computeBoundingSphere(); wallGeo.computeBoundingBox(); drill(); seed = 77; if (group) scene.remove(group); group = new T.Group(); scene.add(group); holds = []; const s = slim.matches, x0 = s ? -2.15 : -0.9, x1 = s ? 2.15 : Math.min(8.7, (4.6 * canvas.clientWidth) / canvas.clientHeight), y0 = s ? -3.7 : -4.3, y1 = s ? 0.75 : 4.5, z = s ? 0.62 : 1; PATH.forEach((p, r) => p.forEach((x, k) => put(shapes[Math.floor(rand() * 5)], x0 + (x1 - x0) * x, y0 + ((y1 - y0) * (k + 0.35 * rand())) / 8.3, z * (0.30 + 0.17 * rand()), (rand() - 0.5) * 1.6, COLORS[r], r, k))); draw(chosen, true); }
+  function draw(r, now) { chosen = r; if (line) { scene.remove(line); line.geometry.dispose(); } const p = holds.filter((h) => h.userData.route === r).map((h) => h.position.clone().addScaledVector(h.userData.n, 0.42 * h.userData.s + 0.24)); for (let i = p.length - 1; i > 0; i--) { const a = p[i - 1], b = p[i], more = [0.33, 0.67].map((t) => { const q = a.clone().lerp(b, t), h = onWall(q.x, q.y); if (h) q.z = Math.max(q.z, h.point.z + 0.3); return q; }); p.splice(i, 0, ...more); } // the line stays in front of every fold
+    const g = new T.TubeGeometry(new T.CatmullRomCurve3(p, false, 'centripetal'), 220, slim.matches ? 0.026 : 0.042, 8); line = new T.Mesh(g, new T.MeshBasicMaterial({ color: '#17121f' })); line.castShadow = true; scene.add(line); grow = now && still.matches ? 1 : 0; }
+  build();
+  const m = motor(canvas, {
+    sharp: 2, size(W, H, k) { renderer.setPixelRatio(k); renderer.setSize(W, H, false); camera.aspect = W / H; camera.fov = 34; camera.position.set(0, 0, 16.4); camera.updateProjectionMatrix(); },
+    step(dt) { let busy = false; const q = still.matches ? 1 : 1 - Math.exp(-dt * 5); t0 += dt; if (grow < 1) { grow = still.matches ? 1 : Math.min(1, grow + dt / 1.5); busy = true; } lamp += (lampTo - lamp) * q; if (Math.abs(lampTo - lamp) > 0.002) busy = true; else lamp = lampTo; for (let r = 0; r < 4; r++) { const g = r === chosen ? 1 : 0; vis[r] += (g - vis[r]) * q; if (Math.abs(g - vis[r]) < 0.004) vis[r] = g; else busy = true; }
+      for (const h of holds) { const { route, k, s } = h.userData; h.material.color.lerpColors(GREY, COLORS[route], vis[route] ** 0.7); const on = route === chosen ? Math.max(0, Math.min(1, grow * 1.25 * 9 - k)) : 0, pop = on > 0 && on < 1 ? Math.sin(on * Math.PI) * 0.34 : 0; h.scale.setScalar(s * (1 + pop + vis[route] * 0.12)); } return busy; },
+    draw() { const e = 1 - (1 - grow) ** 2, n = line.geometry.index.count; line.geometry.setDrawRange(0, Math.floor((n * e) / 48) * 48); key.position.set(Math.sin(lamp * 1.45) * 14, 7.5 - Math.abs(lamp) * 2, 5.2 + (1 - Math.abs(lamp)) * 5); fill.position.x = lamp > 0 ? -9 : 9; renderer.render(scene, camera); },
+  });
+  const choose = (r) => { radios[r].checked = true; out.textContent = NAMES[r]; draw(r, true); m.wake(); }; for (const r of radios) r.addEventListener('change', () => choose(Number(r.value))); const at = new T.Vector2(), hit = (e) => { const b = canvas.getBoundingClientRect(); at.set(((e.clientX - b.left) / b.width) * 2 - 1, 1 - ((e.clientY - b.top) / b.height) * 2); ray.setFromCamera(at, camera); return ray.intersectObjects(holds, false)[0]?.object; }; let from = null;
+  canvas.addEventListener('pointerdown', (e) => { if (e.button) return; from = [e.clientX, lampTo, false]; canvas.setPointerCapture(e.pointerId); }); canvas.addEventListener('pointermove', (e) => { if (!from) { canvas.style.cursor = hit(e) ? 'pointer' : 'grab'; return; } const d = e.clientX - from[0]; if (Math.abs(d) > 6) from[2] = true; if (from[2]) { lampTo = Math.max(-1, Math.min(1, from[1] + (d / canvas.clientWidth) * 2.4)); m.wake(); } });
+  canvas.addEventListener('pointerup', (e) => { if (from && !from[2]) { const h = hit(e); if (h) choose(h.userData.route); } from = null; }); canvas.addEventListener('pointercancel', () => { from = null; }); slim.addEventListener('change', () => { build(); m.fit(); m.wake(); });
+}
+import('{{three}}').then((T) => { try { start(T); } catch (e) { delete root.dataset.live; throw e; } }).catch((e) => console.info('Shown without 3D:', e.message));

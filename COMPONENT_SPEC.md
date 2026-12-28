@@ -724,6 +724,34 @@ What the best ones share, from a look at Awwwards, Supahero and 21st.dev: one ob
 37. **Poured Silver** (`ps`), Argent and Daughters. Letters made of liquid metal that run together near the pointer.
 38. **Endless Table** (`et`), Second Helpings. A table of food photos without an edge, dragged in every direction.
 
+# Advanced heroes 39 to 58: the ground comes first
+
+The first 38 lean on flat fields of one colour. These twenty are planned by their ground: no two share a palette or a kind of background, and none stands on a flat colour. The rules for advanced heroes stay. three.js may be used, loaded from jsDelivr with `import()` at a pinned version (`three: '<version>'` in the source, `{{three}}` in its script), and the page must be finished without it. Text that must be read still sits where its ground is calm enough for 4.5:1.
+
+| No. | Name | Brand | The idea | Ground | Built with |
+|---|---|---|---|---|---|
+| 39 | **Let It Grow** (`mdw`) | Long Grass, meadow seed | "Put the mower away." A slider lets the lawn grow for twelve weeks; the grass parts for the pointer | Evening sky from aqua to peach behind backlit grass | three.js, 50,000 bending blades |
+| 40 | **Big Letters** (`bbr`) | Big Breath, foil balloons | Type a word and it is blown up as foil balloons to push around | Studio sweep from hot pink to yellow light | three.js, letters inflated from any glyph |
+| 41 | **Wild Side** (`sfm`) | Plain Bar, soap | A real soap film to blow on and pop | Colours of a thin film, black at the top | Fluid and light interference shader |
+| 42 | **Slow Dawn** (`dwn`) | First Light, wake-up lamps | Drag the sun over the edge of the world | A sky computed from air and light | Atmosphere shader |
+| 43 | **Above the Weather** (`uaw`) | Upper Air, a small airline | Fly through a sea of clouds | Lit clouds with real depth | Volume rendering |
+| 44 | **Tilt the Blinds** (`blk`) | Half Open, window blinds | Turning the slats moves the sunlight over the headline | A plaster wall with soft moving light | Penumbra shader |
+| 45 | **Somebody Is Up** (`ngt`) | Night Desk, late pharmacy | Windows light up where help is awake | A foggy city at night, teal to sodium | three.js, thousands of windows |
+| 46 | **The Long Way** (`lwy`) | Slow Line, night trains | The land passes the window as fast as you like | Hills from noon to midnight | Ray marched land shader |
+| 47 | **Green Sky** (`aur`) | Six Months Dark, northern trips | Pull the curtains of light | Aurora mirrored in a lake | Ray marched ribbons |
+| 48 | **Touch the Velvet** (`vlv`) | Plush Row, cinema seats | Stroke the velvet and write in it | Velvet that shows every stroke | Brushed fibre shader |
+| 49 | **Keep Summer** (`icy`) | Cold Berry, frozen fruit | Melt a block of ice to reach the fruit | A photo bent and frosted by ice | Refraction and melting |
+| 50 | **Bend Some Light** (`neo`) | Left On, neon signs | Draw a tube and it lights the wall | Wet dark brick lit by your own neon | Distance field lighting |
+| 51 | **Knit Your Name** (`knt`) | Cast On, jumpers | Type a name and it is knitted, row by row | A whole screen of wool | Stitch shader |
+| 52 | **Good Things Pour Slowly** (`hny`) | Third Hive, honey | Tip the jar | Thick amber with the light behind it | Thickness field and light through amber |
+| 53 | **Look Again** (`kal`) | Many Sides, silk scarves | Turn a kaleidoscope and keep the pattern | Folded flower photos | Mirror shader on photos |
+| 54 | **Pick a Line** (`chk`) | Loose Chalk, a climbing gym | Press holds and see how hard the route is | A folded wall in raking coloured light | three.js |
+| 55 | **Every Part Has a Job** (`tck`) | Tall Case, watch repairs | Pull a watch movement apart and back | Pale studio mist with soft shadows | three.js, meshing gears |
+| 56 | **Share It. Or Don’t.** (`cho`) | Snap and Daughters, chocolate | Break off a piece | Cocoa dust falling through pink light | three.js, breaking pieces |
+| 57 | **Eight Feet at Seven** (`srf`) | Dawn Patrol, surf forecast | Choose the hour and the sea changes | An ocean against a low sun | Ray marched water shader |
+| 58 | **Same Seat, Four Seasons** (`bnc`) | One Bench, park friends | One turn takes the park through the year | Leaves, snow, blossom and heat | three.js, thousands of leaves |
+
+
 
 ---
 

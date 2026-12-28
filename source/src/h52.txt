@@ -1,0 +1,122 @@
+=== meta
+{ dir: 'hero-sections/52-good-things-pour-slowly', p: 'hny', title: 'Good Things Pour Slowly', brand: 'Third Hive', style: 'Honey running over the page', diff: 'advanced', genre: 'playful', touch: 1,
+  summary: 'Thick honey runs down over the headline, bends the letters behind it and glows where the light comes through.',
+  interaction: 'Tip the jar with the slider, or pull single drops down with the pointer.',
+  live: 'Send me a jar · a jar can always be sent, so the button never waits',
+  fonts: ['Calistoga', 'Krub:wght@500;700'],
+  sig: 'the headline seen through real thickness',
+  crit: 'P5 H5 E5 S5 R5 V4 · weakest: V, dripping honey is known from jars, so here it runs over the words themselves',
+  doc: {
+    what: 'Build a hero for Third Hive, a fictional beekeeper with three hives. The page is a bright sheet of cream coloured glass with a strong light behind it. Honey runs down over it from the top edge in slow drops of different size. It is clear: the headline can be seen through it, bent and magnified as by a lens.',
+    comp: 'The headline fills the page from side to side over two lines, a little above the middle. Honey hangs over its upper part. Under the words, where the honey does not reach, stand the sentence and the button at the left and the slider at the right.',
+    art: 'Cream ground, dark brown ink, and honey from pale gold where it is thin to deep amber where it is thick. The round end of each drop gathers the light and glows. Hard small highlights show that it is wet. Calistoga for the headline, Krub for the rest.',
+    inter: 'On load the first honey pours for a few seconds and stops. The slider sets how far the jar is tipped; the drops follow slowly, the big ones first. Pulling on a drop stretches it, and it goes back slowly after letting go.',
+    acc: 'The headline is a real h1 and is drawn once more behind the honey; its contrast holds under the thickest drop. The slider says how much has been poured. With reduced motion the honey is simply there. Without WebGL or scripting the page shows a gold gradient at the top.',
+    content: 'Headline: "Good things pour slowly." Sentence: "Three hives, one hillside, four hundred jars a year." Button: "Send me a jar, $14". Say that numbers and price are samples.',
+    accept: ['Letters behind the honey are bent, not only tinted.', 'Drops join where they touch.', 'Big drops run faster than small ones.', 'The honey stops and the drawing sleeps.', 'The headline, the sentence and the button are visible at 1280 by 800.'] } }
+=== css
+:root {
+  --hny-bg: oklch(95% 0.045 92);
+  --hny-ink: oklch(27% 0.065 52);
+  --hny-gold: oklch(80% 0.165 78);
+  --hny-amber: oklch(62% 0.155 55);
+  --hny-focus: var(--hny-ink);
+  --hny-big: Calistoga, "Cooper Black", Georgia, serif;
+  --hny-font: Krub, "Avenir Next", system-ui, sans-serif;
+}
+
+.hny { position: relative; height: 100svh; min-height: 640px; overflow: clip; container-type: inline-size; background: linear-gradient(var(--hny-amber), var(--hny-gold) 9%, var(--hny-bg) 24%); }
+.hny canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; touch-action: pan-y; }
+.hny[data-live] canvas { opacity: 1; }
+.hny:not([data-live]) .hny-tip { visibility: hidden; } /* a control that has nothing to move */
+.hny h1 { position: absolute; left: 40px; right: 40px; top: 41%; translate: 0 -50%; font: 400 min(17.4cqi, 29svh)/0.92 var(--hny-big); letter-spacing: -0.03em; }
+.hny h1 span { display: block; white-space: nowrap; }
+.hny[data-live] h1 { opacity: 0; }
+.hny-row { position: absolute; left: 40px; right: 40px; bottom: 32px; display: flex; align-items: center; gap: 28px; }
+.hny-brand { flex: none; white-space: nowrap; font: 400 1.5rem/1 var(--hny-big); }
+.hny-row > p:not([class]) { max-width: 21em; font-size: 1.125rem; font-weight: 500; line-height: 1.4; }
+.hny-go { flex: none; min-height: 58px; padding: 0 28px; border: 0; border-radius: 29px; background: var(--hny-ink); color: var(--hny-bg); font: 700 1.125rem/1.2 var(--hny-font); cursor: pointer; }
+.hny-tip { margin-left: auto; width: 270px; font-weight: 700; }
+.hny-tip label { display: flex; justify-content: space-between; }
+.hny-tip output { font-weight: 500; }
+.hny-tip input { width: 100%; height: 44px; margin: 0; background: none; appearance: none; cursor: pointer; }
+.hny-tip input::-webkit-slider-runnable-track { height: 12px; border-radius: 6px; background: linear-gradient(90deg, var(--hny-gold), var(--hny-amber)); }
+.hny-tip input::-moz-range-track { height: 12px; border-radius: 6px; background: linear-gradient(90deg, var(--hny-gold), var(--hny-amber)); }
+.hny-tip input::-webkit-slider-thumb { appearance: none; width: 28px; height: 28px; margin-top: -8px; border: 0; border-radius: 50%; background: var(--hny-ink); }
+.hny-tip input::-moz-range-thumb { width: 30px; height: 30px; border: 0; border-radius: 50%; background: var(--hny-ink); }
+@media (hover: hover) and (pointer: fine) { .hny-go:hover { background: var(--hny-gold); color: var(--hny-ink); } }
+
+@media (max-width: 767px), (max-width: 1023px) and (orientation: portrait) {
+  .hny { min-height: 760px; }
+  .hny h1 { left: 20px; right: 20px; top: 39%; font-size: min(25cqi, 14.5svh); }
+  .hny h1 span { white-space: normal; }
+  .hny-row { left: 20px; right: 20px; bottom: 20px; flex-wrap: wrap; gap: 16px 20px; }
+  .hny-row > p:not([class]) { flex: 1 1 100%; order: 1; font-size: 1.0625rem; }
+  .hny-go { order: 2; flex: 1 1 100%; }
+  .hny-tip { order: 3; margin: 0; width: 100%; }
+}
+@media (min-width: 600px) and (max-width: 1023px) and (orientation: portrait) {
+  .hny h1 { left: 40px; right: 40px; top: 43%; font-size: 16.6cqi; }
+  .hny h1 span { white-space: nowrap; }
+  .hny-row { left: 40px; right: 40px; bottom: 32px; }
+}
+=== html
+<section class="hny" aria-labelledby="hny-title">
+  <h1 id="hny-title"><span>Good things</span> <span>pour slowly.</span></h1>
+  <canvas aria-hidden="true"></canvas>
+  <div class="hny-row">
+    <p class="hny-brand">Third Hive</p>
+    <p>Three hives, one hillside, four hundred jars a year. Sample numbers.</p>
+    <button class="hny-go" type="button" data-primary>Send me a jar, $14</button>
+    <div class="hny-tip"><label for="hny-jar">Tip the jar <output for="hny-jar">Half a jar</output></label><input id="hny-jar" type="range" min="0" max="100" value="52"></div>
+  </div>
+</section>
+=== js
+const canvas = $('canvas'), title = $('h1'), slider = $('input'), out = $('output'), still = matchMedia('(prefers-reduced-motion: reduce)');
+const tell = () => { const v = Number(slider.value); out.textContent = v < 6 ? 'Upright' : v < 30 ? 'A spoonful' : v < 62 ? 'Half a jar' : v < 90 ? 'Most of it' : 'All of it'; slider.setAttribute('aria-valuetext', out.textContent); };
+tell();
+
+{{kit:sheet}}
+{{kit:motor}}
+const N = 13, HONEY = `
+  uniform sampler2D uWords; uniform vec4 uDrop[${N}]; uniform float uMass;
+  float rnd(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+  float wave(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(rnd(i), rnd(i + vec2(1, 0)), f.x), mix(rnd(i + vec2(0, 1)), rnd(i + vec2(1, 1)), f.x), f.y); }
+  float join(float a, float b, float k) { float h = max(k - abs(a - b), 0.0) / k; return max(a, b) + h * h * k * 0.25; }
+  // How thick the honey is, squared: a mass along the top edge and round drops that hang from it. y runs down
+  float shape(vec2 p) {
+    float top = uMass + 0.012 * sin(p.x * 5.0 + 1.0) + 0.010 * sin(p.x * 11.0) - p.y, d = 0.0016 * (1.0 - exp(-top * 26.0));
+    for (int i = 0; i < ${N}; i++) { vec4 q = uDrop[i]; float t = clamp(p.y / max(q.y, 0.001), 0.0, 1.0), x = p.x - q.x - q.w * t * t, over = max(p.y - q.y, 0.0), neck = q.z * (mix(1.25, 0.56, smoothstep(0.0, 0.5, t)) + 0.30 * smoothstep(0.55, 1.0, t)), y = (p.y - q.y) * (p.y < q.y ? 0.62 : 0.92), r = q.z * 1.12; d = join(d, join(neck * neck - x * x - over * 0.05, r * r - x * x - y * y, 0.0009), 0.0009); }
+    return d;
+  }
+  float thick(vec2 p) { float d = shape(p); if (d <= 0.0) return 0.0; float x = sqrt(d) / 0.040; return 1.35 * (1.0 - exp(-x * 0.95)); }
+  vec3 page(vec2 q) { float ink = texture(uWords, q).a; vec2 z = q - vec2(0.52, 0.52); vec3 g = mix(vec3(0.995, 0.955, 0.80), vec3(0.93, 0.845, 0.64), smoothstep(0.05, 0.85, dot(z, z) * 2.2)); return mix(g, vec3(0.155, 0.062, 0.022), ink); }
+  void main() {
+    vec2 p = vec2(v.x * uBox.x / uBox.y, 1.0 - v.y); float d = shape(p), h = thick(p), e = 0.0035; vec2 q = v; vec3 c = page(q);
+    float sd = shape(p - vec2(0.010, 0.030)); c = mix(c, c * vec3(0.93, 0.70, 0.36), smoothstep(-0.0042, 0.0012, sd) * 0.8 * step(d, 0.0)); // light that has passed through the honey falls on the page
+    float in_ = clamp(d / max(fwidth(d), 1e-7) + 0.5, 0.0, 1.0);
+    if (in_ > 0.0) {
+      vec2 g = vec2(thick(p + vec2(e, 0.0)) - thick(p - vec2(e, 0.0)), thick(p + vec2(0.0, e)) - thick(p - vec2(0.0, e))) / (2.0 * e); g *= 0.042; vec3 n = normalize(vec3(-g, 0.85)); vec2 off = vec2(-n.x * uBox.y / uBox.x, n.y) * 0.034 * (0.35 + h);
+      vec3 b = vec3(page(q + off * 0.96).r, page(q + off).g, page(q + off * 1.05).b); float deep = h * 1.15 + 0.10; vec3 body = exp(-vec3(0.085, 0.62, 2.7) * deep); vec3 t = b * body;
+      float lens = smoothstep(0.15, 0.95, h) * 0.30, low = max(-n.y, 0.0), up = max(n.y, 0.0); t += vec3(1.0, 0.60, 0.10) * (0.26 * pow(low, 1.5) + 0.07 * lens); t *= 1.0 - 0.42 * pow(up, 1.6); t *= 1.0 - 0.34 * pow(1.0 - n.z, 3.0);
+      vec2 bi = floor(p * 26.0), bf = fract(p * 26.0) - 0.5 - 0.5 * (vec2(rnd(bi), rnd(bi + 3.0)) - 0.5); float br = 0.05 + 0.12 * rnd(bi + 6.0), bd = length(bf), bub = step(0.90, rnd(bi + 9.0)) * smoothstep(0.55, 0.9, h); t = mix(t, t * 0.72 + vec3(0.30, 0.17, 0.03) * smoothstep(br, 0.0, length(bf + vec2(0.02, -0.03))), bub * smoothstep(br, br - 0.03, bd));
+      vec3 l = normalize(vec3(-0.46, -0.66, 0.60)), eye = vec3(0.0, 0.0, 1.0), hh = normalize(l + eye); float s = pow(max(dot(n, hh), 0.0), 130.0), s2 = pow(max(dot(n, normalize(vec3(0.55, -0.35, 0.75) + eye)), 0.0), 60.0); t += vec3(1.0, 0.96, 0.86) * (s * 0.95 + s2 * 0.16); float win = smoothstep(0.30, 0.36, n.x * -1.0) * smoothstep(0.62, 0.52, n.x * -1.0) * smoothstep(0.55, 0.3, abs(n.y + 0.05)); t += vec3(1.0, 0.92, 0.70) * win * 0.16;
+      c = mix(c, t, in_);
+    }
+    o = vec4(clamp(c, 0.0, 1.0), 1.0);
+  }`;
+function start() {
+  const s = sheet(canvas, HONEY), words = document.createElement('canvas'); let W = 0, H = 0, mass = 0, held = -1, pull = 0, asp = 1; const SIZE = [0.62, 1.0, 0.45, 0.8, 0.55, 1.25, 0.5, 0.72, 0.42, 1.1, 0.6, 0.9, 0.48], REACH = [0.42, 0.78, 0.26, 0.55, 0.36, 0.98, 0.30, 0.52, 0.24, 0.80, 0.40, 0.62, 0.30], X = [0.02, 0.105, 0.175, 0.255, 0.33, 0.435, 0.53, 0.60, 0.665, 0.755, 0.835, 0.92, 0.985], tall = () => asp < 0.9, long = new Array(N).fill(0), tug = new Array(N).fill(0), sway = new Array(N).fill(0);
+  const goal = (i) => { const v = Number(slider.value) / 100, t = Math.min(1, Math.max(0, (v - 0.02) * 1.02)); return REACH[i] * t ** (1.35 - 0.35 * SIZE[i]) * (tall() ? 0.54 : 0.90); };
+  function write() { const k = Math.min(devicePixelRatio, 2), w = words.getContext('2d'), box = root.getBoundingClientRect(), st = getComputedStyle(title), size = parseFloat(st.fontSize); words.width = Math.round(W * k); words.height = Math.round(H * k); w.scale(k, k); w.font = `400 ${st.fontSize} ${st.fontFamily}`; w.letterSpacing = st.letterSpacing; w.fillStyle = 'white'; for (const line of title.querySelectorAll('span')) { const r = line.getBoundingClientRect(), all = line.textContent.split(' '), rows = r.height > size * 1.5 ? all : [line.textContent]; rows.forEach((t, i) => { const m = w.measureText(t), h = r.height / rows.length; w.fillText(t, r.left - box.left, r.top - box.top + h * (i + 0.5) + (m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2); }); } s.picture('uWords', 0, words); }
+  const m = motor(canvas, {
+    size(w, h, k) { W = w; H = h; asp = W / H; s.size(W, H, k); write(); },
+    step(dt) { let busy = false; const gm = Number(slider.value) / 100 * 0.062 + 0.006; mass += (gm - mass) * (still.matches ? 1 : 1 - Math.exp(-dt * 1.4)); if (Math.abs(gm - mass) > 0.0003) busy = true; for (let i = 0; i < N; i++) { const g = goal(i), rate = still.matches ? 1 : 1 - Math.exp(-dt * (0.42 + 0.62 * SIZE[i])); const step = (g - long[i]) * rate; long[i] += step; if (Math.abs(g - long[i]) < 0.002) long[i] = g; else busy = true; if (i !== held) { tug[i] *= Math.exp(-dt * 0.9); sway[i] *= Math.exp(-dt * 1.3); if (Math.abs(tug[i]) + Math.abs(sway[i]) < 0.0015) tug[i] = sway[i] = 0; else busy = true; } } return busy; },
+    draw() { const few = tall() ? 1.55 : 1, u = new Float32Array(N * 4); for (let i = 0; i < N; i++) { const l = Math.max(0.001, long[i] + tug[i]), z = 0.040 * SIZE[i] * (0.55 + 0.45 * Math.min(1, l / 0.22)) * (tall() ? 0.72 : 1) / (1 + tug[i] * 0.5), x = (X[i] - 0.5) * few + 0.5; u.set([x * asp, l, Math.max(0.004, z), sway[i]], i * 4); } s.gl.uniform4fv(s.gl.getUniformLocation(s.gl.getParameter(s.gl.CURRENT_PROGRAM), 'uDrop'), u); s.set({ uMass: mass }); s.draw(); },
+  });
+  slider.addEventListener('input', () => { tell(); m.wake(); }); const at = (e) => { const b = canvas.getBoundingClientRect(); return [((e.clientX - b.left) / b.width), (e.clientY - b.top) / b.height]; }, place = (i) => (tall() ? (X[i] - 0.5) * 1.55 + 0.5 : X[i]); let from = null;
+  canvas.addEventListener('pointerdown', (e) => { if (e.button) return; const [x, y] = at(e); held = X.reduce((b, _, i) => (Math.abs(place(i) - x) < Math.abs(place(b) - x) ? i : b), 0); if (Math.abs(place(held) - x) * asp > 0.09 || y > long[held] + tug[held] + 0.12) { held = -1; return; } from = [x, y, tug[held], sway[held]]; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener('pointermove', (e) => { const [x, y] = at(e); if (held >= 0) { const d = y - from[1]; tug[held] = Math.max(-long[held] * 0.7, Math.min(0.62, from[2] + (d > 0.3 ? 0.3 + (d - 0.3) * 0.45 : d))); sway[held] = Math.max(-0.16, Math.min(0.16, from[3] + (x - from[0]) * asp * 0.7)); m.wake(); } else { const i = X.findIndex((_, i) => Math.abs(place(i) - x) * asp < 0.05 && y < long[i] + tug[i] + 0.05); canvas.style.cursor = i >= 0 ? 'grab' : ''; } });
+  for (const t of ['pointerup', 'pointercancel']) canvas.addEventListener(t, () => { held = -1; m.wake(); });
+}
+document.fonts.load('400 100px Calistoga', 'Good things pour slowly.').then(start).catch((e) => { delete root.dataset.live; console.info('Shown as a still picture:', e.message); });

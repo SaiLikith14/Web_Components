@@ -1,0 +1,127 @@
+=== meta
+{ dir: 'hero-sections/51-knit-your-name', p: 'knt', title: 'Knit Your Name', brand: 'Cast On', style: 'A jumper knitted stitch by stitch', diff: 'advanced', genre: 'playful', touch: 1,
+  summary: 'The whole screen is a knitted jumper; type a name and it is knitted into the pattern, row by row.',
+  interaction: 'Type a name to knit it, change the wool, and brush over the stitches to ruffle them.',
+  live: 'Start my jumper · a jumper can always be started, so the button never waits',
+  waive: ['dismissed 40 · .knt · all words in this section stand on the pale label, the red ground carries only stitches'],
+  fonts: ['Londrina Solid:wght@400;900', 'Mali:wght@500;700'],
+  sig: 'every stitch is two bent strands of twisted yarn',
+  crit: 'P5 H4 E5 S5 R5 V5 · weakest: H, letters in a pattern can drown, so the bands stop where the words begin',
+  doc: {
+    what: 'Build a hero for Cast On, a fictional knitter that makes jumpers with a name in them. The screen is the front of the jumper, close enough to see single stitches. Letters, stars and zigzag bands are knitted in, as in old northern patterns. Typing a name takes the lower rows off the needle and knits them again with that name.',
+    comp: 'The fabric fills the whole screen. A band of stars runs along the top, then the words "Knit your" in stitches, then the name in letters twice as large, then a zigzag band. At the bottom a sewn on label of plain cloth holds the name field, the wool, the sentence and the button.',
+    art: 'Two wools at a time: cream on cranberry, mustard on ink blue, or tomato on oat. Light falls from the upper left, so that every strand has a bright side. Londrina Solid on the label, Mali for the small words. Nothing is flat but the label.',
+    inter: 'The rows grow from the bottom to the top with a small wave of loose loops at the edge. Each letter typed starts the knitting again from the row where the name begins. Brushing over the wool pushes the stitches aside a little; they spring back.',
+    acc: 'The headline is a real h1. The field has a label and takes ten letters or digits. Wools are radio buttons with names. With reduced motion the new name is there at once. Without WebGL or scripting the headline stands in cream on a cranberry ground with fine stripes.',
+    content: 'Headline: "Knit your name." Sentence: "Real wool, your name, six weeks of somebody’s evenings." Button: "Start my jumper, $210". Wools: Cranberry, Ink, Oat. Say that the price is a sample.',
+    accept: ['Single strands and their twist can be seen up close.', 'A new name is knitted row by row from below.', 'Long names still fit, because the stitches get smaller.', 'Letters and digits only; anything else is left out.', 'The headline, the sentence and the button are visible at 1280 by 800.'] } }
+=== css
+:root {
+  --knt-bg: oklch(38% 0.145 18);
+  --knt-ink: oklch(27% 0.06 20);
+  --knt-wool: oklch(93% 0.03 85);
+  --knt-label: oklch(96% 0.016 85);
+  --knt-line: oklch(82% 0.04 70);
+  --knt-night: oklch(30% 0.075 262);
+  --knt-mustard: oklch(80% 0.15 80);
+  --knt-oat: oklch(87% 0.03 80);
+  --knt-tomato: oklch(58% 0.2 32);
+  --knt-focus: var(--knt-bg);
+  --knt-big: "Londrina Solid", "Arial Narrow", system-ui, sans-serif;
+  --knt-font: Mali, "Trebuchet MS", system-ui, sans-serif;
+}
+
+.knt { position: relative; height: 100svh; min-height: 640px; overflow: clip; container-type: inline-size; background: repeating-linear-gradient(90deg, transparent 0 8px, oklch(from var(--knt-ink) l c h / 0.25) 8px 10px), var(--knt-bg); }
+.knt canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; touch-action: pan-y; }
+.knt[data-live] canvas { opacity: 1; }
+.knt h1 { position: absolute; left: 0; right: 0; top: 16%; text-align: center; color: var(--knt-wool); font: 900 min(17cqi, 32svh)/0.9 var(--knt-big); text-transform: uppercase; }
+.knt h1 span { display: block; }
+.knt[data-live] h1 { opacity: 0; }
+.knt-label { position: absolute; left: 50%; bottom: 28px; translate: -50% 0; width: min(1120px, calc(100% - 56px)); display: grid; grid-template-columns: auto 220px auto minmax(0, 1fr) auto; align-items: center; gap: 24px; padding: 20px 24px; border-radius: 6px; background: var(--knt-label); outline: 2px dashed var(--knt-line); outline-offset: -8px; }
+.knt-brand { font: 900 1.875rem/1 var(--knt-big); }
+.knt-name { display: grid; gap: 2px; font-size: 0.9375rem; font-weight: 700; }
+.knt-name input { width: 100%; height: 48px; padding: 0 16px; border: 2px solid var(--knt-ink); border-radius: 4px; background: none; color: var(--knt-ink); font: 400 1.625rem/1 var(--knt-big); letter-spacing: 0.02em; }
+.knt-wools { display: none; gap: 0; }
+.knt[data-live] .knt-wools { display: flex; }
+.knt-wools label { position: relative; width: 48px; height: 48px; cursor: pointer; }
+.knt-wools input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.knt-wools span { position: absolute; inset: 7px; border-radius: 50%; background: linear-gradient(135deg, var(--a) 50%, var(--b) 50%); outline: 2px solid transparent; outline-offset: 2px; }
+.knt-wools input:checked + span { outline-color: var(--knt-ink); }
+.knt-wools input:focus-visible + span { outline: 3px solid var(--knt-focus); outline-offset: 3px; }
+.knt-label > p:not([class]) { font-size: 1rem; font-weight: 500; line-height: 1.35; max-width: 20em; }
+.knt-go { min-height: 56px; padding: 0 24px; border: 0; border-radius: 4px; background: var(--knt-bg); color: var(--knt-label); font: 400 1.5rem/1 var(--knt-big); cursor: pointer; }
+@media (hover: hover) and (pointer: fine) { .knt-go:hover { background: var(--knt-ink); } }
+
+@media (max-width: 1100px) { .knt-label { grid-template-columns: auto minmax(0, 1fr) auto; gap: 16px 20px; } .knt-label > p:not([class]) { grid-column: 1 / 3; } }
+@media (max-width: 767px), (max-width: 1023px) and (orientation: portrait) {
+  .knt { min-height: 720px; }
+  .knt h1 { font-size: 27cqi; top: 12%; }
+  .knt-label { width: calc(100% - 24px); bottom: 12px; grid-template-columns: minmax(0, 1fr) auto; padding: 20px; }
+  .knt-brand { grid-column: 1 / -1; }
+  .knt-label > p:not([class]) { grid-column: 1 / -1; }
+  .knt-go { grid-column: 1 / -1; }
+  .knt-wools { align-self: end; }
+}
+=== html
+<section class="knt" aria-labelledby="knt-title">
+  <h1 id="knt-title"><span>Knit your</span> <span>name.</span></h1>
+  <canvas aria-hidden="true"></canvas>
+  <div class="knt-label">
+    <p class="knt-brand">Cast On</p>
+    <label class="knt-name">Your name<input type="text" maxlength="10" placeholder="Name" autocomplete="off" spellcheck="false"></label>
+    <fieldset class="knt-wools" aria-label="Wool"><label><input type="radio" name="knt-wool" value="0" aria-label="Cream on cranberry" checked><span style="--a: var(--knt-bg); --b: var(--knt-wool)"></span></label><label><input type="radio" name="knt-wool" value="1" aria-label="Mustard on ink blue"><span style="--a: var(--knt-night); --b: var(--knt-mustard)"></span></label><label><input type="radio" name="knt-wool" value="2" aria-label="Tomato on oat"><span style="--a: var(--knt-oat); --b: var(--knt-tomato)"></span></label></fieldset>
+    <p>Real wool, your name, six weeks of somebody’s evenings. Sample price.</p>
+    <button class="knt-go" type="button" data-primary>Start my jumper, $210</button>
+  </div>
+</section>
+=== js
+const canvas = $('canvas'), field = $('.knt-name input'), radios = $$('.knt-wools input'), still = matchMedia('(prefers-reduced-motion: reduce)');
+// A small alphabet for knitting: five columns for each letter, seven rows as bits
+const ABC = { A: '7E1111117E', B: '7F49494936', C: '3E41414122', D: '7F4141221C', E: '7F49494941', F: '7F09090901', G: '3E4149497A', H: '7F0808087F', I: '00417F4100', J: '2040413F01', K: '7F08142241', L: '7F40404040', M: '7F020C027F', N: '7F0408107F', O: '3E4141413E', P: '7F09090906', Q: '3E4151215E', R: '7F09192946', S: '4649494931', T: '01017F0101', U: '3F4040403F', V: '1F2040201F', W: '3F4038403F', X: '6314081463', Y: '0708700807', Z: '6151494543', 0: '3E5149453E', 1: '00427F4000', 2: '4261514946', 3: '2141454B31', 4: '1814127F10', 5: '2745454539', 6: '3C4A494930', 7: '0171090503', 8: '3649494936', 9: '064949291E' };
+const STAR = ['0001000', '1001001', '0101010', '0011100', '1111111', '0011100', '0101010', '1001001', '0001000'];
+
+{{kit:sheet}}
+{{kit:motor}}
+const WOOL = `
+  uniform sampler2D uMap, uOld; uniform vec2 uGrid; uniform float uRow, uFrom; uniform vec3 uA, uB, uA0, uB0; uniform vec4 uTouch;
+  float rnd(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+  float wave(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(rnd(i), rnd(i + vec2(1, 0)), f.x), mix(rnd(i + vec2(0, 1)), rnd(i + vec2(1, 1)), f.x), f.y); }
+  // One leg of a stitch: a bent strand that starts narrow at the bottom and leans outwards at the top
+  vec4 leg(vec2 f, float side, float loose) {
+    float t = clamp((f.y + 0.30) / 1.42, 0.0, 1.0), x = side * (0.045 + 0.245 * sin(t * 1.75) + 0.05 * t) * (1.0 + 0.25 * loose), w = 0.262 * (1.0 - 0.18 * abs(2.0 * t - 1.0)); float slope = side * 0.245 * 1.75 * cos(t * 1.75) / 1.42, d = (f.x - x) / sqrt(1.0 + slope * slope) / w; float cap = max(0.0, max(-0.30 - f.y, f.y - 1.12)) / 0.16; float r = d * d + cap * cap; if (r >= 1.0) return vec4(0.0); return vec4(sqrt(1.0 - r), d, t, slope);
+  }
+  void main() {
+    vec2 g = vec2(v.x, v.y) * uGrid, q = g; vec2 d0 = (v - uTouch.xy) * vec2(uBox.x / uBox.y, 1.0); float push = uTouch.z * exp(-dot(d0, d0) * 90.0); g -= normalize(d0 + 1e-4) * push * 1.15 * vec2(uGrid.x / uBox.x * uBox.y / uGrid.y, 1.0) * 0.9; g += 0.10 * (vec2(wave(q * 0.13), wave(q * 0.13 + 9.0)) - 0.5) + 0.035 * vec2(sin(q.y * 0.6), sin(q.x * 0.5));
+    float edge = uRow + 0.35 * sin(g.x * 0.33) + 0.25 * sin(g.x * 0.81 + 1.0); vec3 c = vec3(0.0), best = vec3(0.0); float high = -1.0; vec2 cell; float slope = 0.0, along = 0.0, over = 0.0; bool fresh = true; float drawn = 0.0;
+    for (int k = 0; k >= -1; k--) { vec2 i = floor(g) + vec2(0.0, float(k)); vec2 f = vec2(fract(g.x) - 0.5, g.y - i.y); float row = i.y + 0.5, near = smoothstep(2.6, 0.0, edge - row) * step(uFrom, row); bool isNew = row >= uFrom && row < edge, isOld = uRow >= uGrid.y + 3.0 || row < uFrom;
+      f.y -= near * 0.10; for (int s = -1; s <= 1; s += 2) { vec4 l = leg(f, float(s), near); if (l.x <= 0.0) continue; float z = l.x * 0.8 + (k == 0 ? -0.55 * smoothstep(0.30, -0.25, f.y) : 0.30 * smoothstep(0.75, 1.1, f.y)) - 0.10 * abs(l.y); if (z > high) { high = z; cell = i; slope = l.w; along = l.z; over = l.y; fresh = isNew || isOld; best = vec3(l.x, near, float(s)); } } }
+    float hole = step(high, -0.99); vec2 at = (cell + 0.5) / uGrid; float ink = texture(uMap, at).r; bool above = uRow < uGrid.y + 3.0 && cell.y + 0.5 >= edge && cell.y + 0.5 >= uFrom; vec3 a = uA, b = uB; if (above) { ink = texture(uOld, at).r; a = uA0; b = uB0; } vec3 wool = mix(a, b, step(0.5, ink));
+    vec3 n = normalize(vec3(over * 1.05 - slope * 0.1, -0.30 + 0.55 * (along - 0.5) * 1.3, 0.62 * best.x + 0.20)); float ply = sin((along * 9.5 + over * 1.35 * best.z) * 3.14159), fuzz = rnd(floor(gl_FragCoord.xy * 0.7)) * 0.6 + wave(g * 34.0) * 0.4; n.xy += vec2(0.20, 0.30) * ply * vec2(best.z, 1.0); n.xy += (fuzz - 0.5) * 0.42; n = normalize(n);
+    vec3 l = normalize(vec3(-0.52, 0.62, 0.62)); float lit = max(dot(n, l), 0.0), rim = pow(1.0 - clamp(n.z, 0.0, 1.0), 2.0); float dark = smoothstep(-0.55, 0.45, high); c = wool * (0.20 + 0.98 * lit) * mix(0.28, 1.0, dark) * (0.90 + 0.18 * ply) + wool * rim * 0.12; c *= 0.93 + 0.14 * rnd(cell); c = mix(c, wool * 0.10, hole);
+    float line = smoothstep(1.4, 0.0, abs(g.y - edge - 0.2)) * step(uRow, uGrid.y + 2.0) * step(uFrom, g.y); c = mix(c, c * 0.55, line * 0.6); // the open edge throws a shadow
+    c *= 0.86 + 0.24 * wave(v * vec2(3.0, 2.0) + 3.0); vec2 r = v - 0.5; c *= 1.05 - 0.55 * dot(r, r); o = vec4(pow(clamp(c, 0.0, 1.0), vec3(1.0 / 2.2)), 1.0);
+  }`;
+const PAIRS = [[[0.245, 0.010, 0.026], [0.84, 0.76, 0.60]], [[0.022, 0.042, 0.125], [0.86, 0.50, 0.060]], [[0.70, 0.61, 0.46], [0.62, 0.060, 0.022]]];
+function start() {
+  const s = sheet(canvas, WOOL), map = document.createElement('canvas'), old = document.createElement('canvas'); let W = 0, H = 0, cols = 64, rows = 46, row = 0, from = 0, pair = 0, before = 0, touch = [0.5, 0.5, 0, 0], speed = 0, last = null;
+  const width = (t, k) => t.length * 6 * k - k;
+  function chart(name) { // the pattern, one pixel for each stitch
+    const slim = W < 768 || W < H * 0.8, text = (name || 'NAME').toUpperCase(), lines = slim ? ['KNIT', 'YOUR'] : ['KNIT YOUR'], fit = width(text, 1); cols = Math.max(slim ? 28 : 64, fit + 5); if (cols % 2 === 0) cols++; rows = Math.round((H / W) * cols * 1.18); map.width = cols; map.height = rows; const g = map.getContext('2d'); g.fillStyle = 'black'; g.fillRect(0, 0, cols, rows); g.fillStyle = 'white'; const dot = (x, y, w = 1, h = 1) => g.fillRect(x, y, w, h);
+    const type = (t, y, kx, ky) => { let x = Math.round((cols - width(t, kx)) / 2); for (const ch of t) { const hex = ABC[ch]; if (hex) for (let i = 0; i < 5; i++) { const bits = parseInt(hex.slice(i * 2, i * 2 + 2), 16); for (let j = 0; j < 7; j++) if ((bits >> j) & 1) dot(x + i * kx, y + j * ky, kx, ky); } x += 6 * kx; } };
+    const box = $('.knt-label').getBoundingClientRect(), top = root.getBoundingClientRect().top, free = Math.floor(((box.top - top) / H) * rows), mid = (cols - 1) / 2; const k = width(text, 2) <= cols - 4 ? 2 : 1, ky = k === 2 || !slim ? 2 : 1, need = (slim ? 17 : 9) + 7 * ky + 3; let y = Math.max(1, Math.floor((free - need) / 2)), first = y;
+    const band = y - 1; if (band >= 11) for (let x = -Math.ceil(mid / 10) * 10; x <= mid + 10; x += 10) STAR.forEach((r, j) => [...r].forEach((b, i) => { if (b === '1') dot(mid + x - 3 + i, Math.floor((band - 9) / 2) + j); })); else if (band >= 5) for (let x = 0; x < cols; x++) { const z = Math.abs(((x - mid) % 6 + 6) % 6 - 3); dot(x, Math.floor((band - 4) / 2) + z); }
+    for (const t of lines) { type(t, y, 1, 1); y += slim ? 9 : 10; } if (!slim) y += 1; type(text, y, k, ky); const end = y + 7 * ky + 1, left = free - end; for (let q = end + 1; q < rows; q += 7) for (let x = 0; x < cols; x++) { const z = Math.abs(((x - mid) % 8 + 8) % 8 - 4); if (left >= 4) dot(x, q + z); if (left >= 7 && z === 4) dot(x, q + 1); } return { name: rows - end, first };
+  }
+  const put = () => { const { gl } = s; for (const [n, u, c] of [['uMap', 0, map], ['uOld', 1, old]]) { s.picture(n, u, c); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST); } s.set({ uGrid: [cols, rows] }); };
+  const clean = () => field.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 10);
+  function knit(all) { const size = [cols, rows]; old.width = Math.max(1, map.width); old.height = Math.max(1, map.height); if (map.width) old.getContext('2d').drawImage(map, 0, 0); before = pair; const c = chart(clean()); if (size[0] !== cols || all) { from = 0; old.width = cols; old.height = rows; old.getContext('2d').drawImage(map, 0, 0); if (all === 'wool') { /* same chart, other wool */ } } else from = c.name - 1; row = still.matches ? rows + 4 : from; put(); }
+  const m = motor(canvas, {
+    sharp: 2, size(w, h, k) { W = w; H = h; s.size(W, H, k); const done = row; knit(true); if (done > 0) row = rows + 4; },
+    step(dt) { let busy = false; if (row < rows + 4) { row = Math.min(rows + 4, row + dt * (still.matches ? 999 : rows * 0.62)); busy = true; } if (touch[2] || speed) { speed += (-touch[2] * 190 - speed * 13) * dt; touch[2] += speed * dt; if (Math.abs(touch[2]) + Math.abs(speed) * 0.05 < 0.004) touch[2] = speed = 0; busy = true; } return busy; },
+    draw() { s.set({ uRow: row, uFrom: from, uA: PAIRS[pair][0], uB: PAIRS[pair][1], uA0: PAIRS[before][0], uB0: PAIRS[before][1], uTouch: touch }); s.draw(); },
+  });
+  field.addEventListener('input', () => { const v = field.value.replace(/[^A-Za-z0-9]/g, ''); if (v !== field.value) field.value = v; knit(); m.wake(); });
+  for (const r of radios) r.addEventListener('change', () => { const was = pair; pair = Number(r.value); knit('wool'); before = was; m.wake(); });
+  root.addEventListener('pointermove', (e) => { const b = canvas.getBoundingClientRect(), p = [(e.clientX - b.left) / b.width, 1 - (e.clientY - b.top) / b.height]; if (last && !still.matches) { touch[0] = p[0]; touch[1] = p[1]; speed = Math.min(9, speed + Math.hypot(p[0] - last[0], p[1] - last[1]) * 60); m.wake(); } last = p; }); root.addEventListener('pointerleave', () => { last = null; });
+}
+try { start(); } catch (e) { console.info('Shown as a still picture:', e.message); }

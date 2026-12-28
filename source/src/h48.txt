@@ -1,0 +1,115 @@
+=== meta
+{ dir: 'hero-sections/48-touch-the-velvet', p: 'vlv', title: 'Touch the Velvet', brand: 'Plush Row', style: 'A velvet curtain that keeps every stroke', diff: 'advanced', genre: 'atmospheric', touch: 1,
+  summary: 'The screen is a velvet curtain under two coloured lamps, and every stroke of the hand stays in its pile.',
+  interaction: 'Stroke the velvet in any direction to draw in it, and smooth it again with one button.',
+  live: 'Reserve two seats · two seats can always be reserved, so the button never waits',
+  fonts: ['Gravitas One', 'Mukta Malar:wght@500;700'],
+  sig: 'colour that depends only on which way the pile lies',
+  crit: 'P5 H4 E5 S5 R5 V5 · weakest: H, a stroked curtain can hide its words, so the letters are satin and keep their light',
+  doc: {
+    what: 'Build a hero for Plush Row, a fictional small cinema with velvet seats. The whole screen is its curtain, close enough to touch. It hangs in deep peacock folds. Under the hand the pile turns: strokes to one side glow in copper, strokes to the other in sea green, so every touch leaves a coloured track.',
+    comp: 'The headline fills the middle of the curtain over two lines, centred, woven in satin. The brand hangs at the top centre. At the bottom one row: the sentence at the left, the button in the middle, the smoothing button at the right.',
+    art: 'One cloth, deep peacock, falling in slow vertical folds. All other colour is lamp light on pile: copper on one side, sea green on the other, mixed where strokes cross. The satin letters are pale champagne. Gravitas One for the headline, Mukta Malar for the rest.',
+    inter: 'The stroke follows the pointer one to one, wide and soft like a palm, and stays. On load an unseen hand draws one long wave under the headline. The smoothing button wipes the curtain from left to right with a broad stroke.',
+    acc: 'The headline is a real h1, drawn a second time in the cloth. The smoothing button and a drawing button work from the keyboard. With reduced motion strokes appear, but nothing moves by itself. Without WebGL or scripting the headline stands in champagne on a dark curtain gradient.',
+    content: 'Headline: "Go on, touch it." Sentence: "Thirty two velvet seats, one screen, no trailers." Button: "Reserve two seats". Small buttons: "Draw something" and "Smooth it". Say that the cinema is a sample.',
+    accept: ['A stroke to the left and a stroke to the right leave different colours.', 'Strokes stay until they are smoothed.', 'The headline can be read after any amount of stroking.', 'The cloth is only drawn while it is touched.', 'The headline, the sentence and the button are visible at 1280 by 800.'] } }
+=== css
+:root {
+  --vlv-bg: oklch(19% 0.04 215);
+  --vlv-ink: oklch(93% 0.045 85);
+  --vlv-fold: oklch(33% 0.07 205);
+  --vlv-copper: oklch(72% 0.14 52);
+  --vlv-focus: var(--vlv-copper);
+  --vlv-big: "Gravitas One", "Bodoni 72", Didot, Georgia, serif;
+  --vlv-font: "Mukta Malar", "Gill Sans", system-ui, sans-serif;
+}
+
+.vlv { position: relative; height: 100svh; min-height: 640px; overflow: clip; container-type: inline-size; background: repeating-linear-gradient(90deg, var(--vlv-bg) 0 60px, var(--vlv-fold) 150px, var(--vlv-bg) 230px); }
+.vlv canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; touch-action: pan-y; cursor: grab; }
+.vlv[data-live] canvas { opacity: 1; }
+.vlv canvas:active { cursor: grabbing; }
+.vlv-brand { position: absolute; left: 0; right: 0; top: 28px; text-align: center; font: 400 1.25rem/1.2 var(--vlv-big); pointer-events: none; }
+.vlv h1 { position: absolute; left: 0; right: 0; top: 45%; translate: 0 -50%; text-align: center; font: 400 min(15.6cqi, 27svh)/0.95 var(--vlv-big); letter-spacing: -0.02em; pointer-events: none; }
+.vlv h1 span { display: inline-block; white-space: nowrap; }
+.vlv h1 span:first-child { display: block; }
+.vlv[data-live] h1 { opacity: 0; }
+.vlv-row { position: absolute; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 32px; padding: 20px 40px; background: var(--vlv-bg); }
+.vlv-row p { font-size: 1.0625rem; font-weight: 500; line-height: 1.35; max-width: 24em; }
+.vlv-row button { min-height: 52px; padding: 0 28px; border: 0; border-radius: 26px; background: var(--vlv-ink); color: var(--vlv-bg); font: 700 1.0625rem/1.2 var(--vlv-font); cursor: pointer; }
+.vlv-small { display: none; justify-content: end; gap: 8px; }
+.vlv[data-live] .vlv-small { display: flex; }
+.vlv-small button { min-height: 44px; padding: 0 16px; background: none; color: var(--vlv-ink); font-size: 1rem; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+@media (hover: hover) and (pointer: fine) { .vlv-row > button:hover { background: var(--vlv-copper); } .vlv-small button:hover { color: var(--vlv-copper); } }
+
+@media (max-width: 767px), (max-width: 1023px) and (orientation: portrait) {
+  .vlv h1 { top: 36%; font-size: min(23cqi, 17svh); line-height: 0.98; }
+  .vlv h1 span { display: block; }
+  .vlv-row { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 20px 20px; }
+  .vlv-small { justify-content: start; margin-left: -16px; }
+}
+=== html
+<section class="vlv" aria-labelledby="vlv-title">
+  <h1 id="vlv-title"><span>Go on,</span> <span>touch</span> <span>it.</span></h1>
+  <canvas aria-hidden="true"></canvas>
+  <p class="vlv-brand">Plush Row</p>
+  <div class="vlv-row">
+    <p>Thirty two velvet seats, one screen, no trailers. A sample cinema.</p>
+    <button type="button" data-primary>Reserve two seats</button>
+    <div class="vlv-small"><button type="button" data-draw>Draw something</button><button type="button" data-smooth>Smooth it</button></div>
+  </div>
+</section>
+=== js
+const canvas = $('canvas'), title = $('h1'), still = matchMedia('(prefers-reduced-motion: reduce)');
+
+{{kit:sheet}}
+{{kit:motor}}
+// The pile is a small picture: red and green hold the way it leans, blue how hard it was pressed.
+const CLOTH = `
+  uniform sampler2D uPile, uWords; uniform float uAsp;
+  float rnd(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+  float wave(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(rnd(i), rnd(i + vec2(1, 0)), f.x), mix(rnd(i + vec2(0, 1)), rnd(i + vec2(1, 1)), f.x), f.y); }
+  // Heavy cloth: a few wide folds with a sharp valley between them, and small ones that ride on top
+  float drape(vec2 p) { float x = p.x + 0.050 * sin(p.y * 1.7 + p.x * 2.4) + 0.07 * (wave(vec2(p.x * 1.5, p.y * 0.7)) - 0.5), a = sin(x * 9.4 + 1.3 * sin(x * 3.1 + 0.6)), b = sin(x * 21.0 + 1.8 * sin(x * 5.0) + p.y * 0.5); return 0.78 * (1.0 - 2.0 * pow(0.5 - 0.5 * a, 1.6)) + 0.20 * b + 0.05 * sin(x * 52.0 + 2.0 * sin(x * 8.0) + p.y); }
+  void main() {
+    vec2 p = vec2((v.x - 0.5) * uAsp, v.y - 0.5); float e = 0.004, fold = (drape(p + vec2(e, 0.0)) - drape(p - vec2(e, 0.0))) / (2.0 * e) * 0.030, deep = drape(p);
+    vec4 s = texture(uPile, v); vec2 lean = s.rg * 2.0 - 1.0; float hand = smoothstep(0.15, 0.85, s.b); lean += 0.26 * (1.0 - hand) * vec2(wave(p * 2.6 + 2.0) - 0.5, wave(p * 2.6 + 9.0) - 0.5) + 0.10 * (vec2(wave(p * 38.0), wave(p * 38.0 + 7.0)) - 0.5);
+    float hair = 0.5 * wave(gl_FragCoord.xy * vec2(0.95, 0.42)) + 0.5 * wave(gl_FragCoord.xy * vec2(0.50, 0.21) + 31.0); lean += (hair - 0.5) * 0.17;
+    vec2 q = 2.2 / vec2(textureSize(uWords, 0)); float word = texture(uWords, v).a, wx = texture(uWords, v + vec2(q.x, 0.0)).a - texture(uWords, v - vec2(q.x, 0.0)).a, wy = texture(uWords, v + vec2(0.0, q.y)).a - texture(uWords, v - vec2(0.0, q.y)).a;
+    vec3 n = normalize(vec3(-fold * 1.15 - lean.x * 0.95, -lean.y * 0.80, 0.80)), lampA = normalize(vec3(-0.86, 0.34, 0.34)), lampB = normalize(vec3(0.88, 0.20, 0.34));
+    // Velvet is dark where it faces the eye and glows along its edges; the copper lamp only finds pile that a hand has turned
+    float a = pow(max(dot(n, lampA), 0.0), 3.0), b = pow(max(dot(n, lampB), 0.0), 3.0), rim = pow(1.0 - n.z, 1.8), low = smoothstep(-1.0, 0.7, deep); vec3 left = mix(vec3(0.004, 0.20, 0.25), vec3(1.05, 0.27, 0.06), hand);
+    vec3 c = vec3(0.002, 0.026, 0.036) + left * a * (0.16 + 1.7 * rim) + mix(vec3(0.006, 0.46, 0.47), vec3(0.02, 0.86, 0.74), hand) * b * (0.16 + 1.7 * rim); c *= 0.16 + 0.95 * low * low; c *= 0.80 + 0.40 * hair;
+    // Letters are satin: smooth, brighter, and only a little moved by the hand
+    vec3 m = normalize(vec3(-fold * 0.75 - lean.x * 0.12 - wx * 0.9, -wy * 0.9 - lean.y * 0.10, 1.0)); float shine = 0.60 + 0.34 * dot(m, normalize(vec3(-0.35, 0.55, 0.76))) + 0.40 * pow(max(dot(m, normalize(vec3(-0.30, 0.25, 0.92))), 0.0), 26.0), weave = 0.965 + 0.035 * sin(gl_FragCoord.y * 1.9);
+    vec3 satin = vec3(0.80, 0.68, 0.50) * shine * weave * (0.80 + 0.24 * low); float inside = smoothstep(0.35, 0.65, word); c *= 1.0 - 0.70 * smoothstep(0.0, 0.5, word) * (1.0 - inside); c = mix(c, satin, inside);
+    vec2 r = v - 0.5; c *= 1.0 - 1.1 * dot(r, r); c = 1.0 - exp(-c * 1.9); o = vec4(pow(c, vec3(1.0 / 2.2)), 1.0);
+  }`;
+function start() {
+  const s = sheet(canvas, CLOTH), pile = document.createElement('canvas'), g = pile.getContext('2d'), words = document.createElement('canvas'); let W = 0, H = 0, wet = true, queue = [], clock = 0;
+  const REST = 'rgb(118 66 0)'; // hangs down, as it was woven
+  const code = (x, y, p) => `${Math.round(127 + 127 * x)} ${Math.round(127 + 127 * y)} ${Math.round(255 * p)}`;
+  // One dab of the palm: the pile turns to the direction of the hand, most in the middle
+  function dab(x, y, dx, dy, size, force = 0.5) { const d = Math.hypot(dx, dy); if (!d) return; const k = pile.width / W, r = size * k, c = code((dx / d) * 0.92, (-dy / d) * 0.92, 1), f = g.createRadialGradient(x * k, y * k, 0, x * k, y * k, r); f.addColorStop(0, `rgb(${c} / ${force})`); f.addColorStop(0.35, `rgb(${c} / ${force * 0.7})`); f.addColorStop(0.7, `rgb(${c} / ${force * 0.22})`); f.addColorStop(1, `rgb(${c} / 0)`); g.fillStyle = f; g.fillRect(x * k - r, y * k - r, r * 2, r * 2); wet = true; }
+  function stroke(x0, y0, x1, y1, size, force) { const n = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0) / (size * 0.16))); for (let i = 1; i <= n; i++) dab(x0 + ((x1 - x0) * i) / n, y0 + ((y1 - y0) * i) / n, x1 - x0, y1 - y0, size, force); }
+  function write() { // the headline goes into the cloth exactly where the page has it
+    const k = Math.min(devicePixelRatio, 1.6), w = words.getContext('2d'), box = root.getBoundingClientRect(), st = getComputedStyle(title); words.width = Math.round(W * k); words.height = Math.round(H * k); w.scale(k, k); w.font = `400 ${st.fontSize} ${st.fontFamily}`; w.letterSpacing = st.letterSpacing; w.textBaseline = 'alphabetic'; w.fillStyle = 'white';
+    for (const line of title.querySelectorAll('span')) { const r = line.getBoundingClientRect(), t = line.textContent, m = w.measureText(t); w.fillText(t, r.left - box.left + (r.width - m.width) / 2, r.top - box.top + r.height / 2 + (m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2); }
+    s.picture('uWords', 1, words);
+  }
+  const palm = () => Math.max(34, Math.min(W, H) * 0.085), path = (f, n, seconds, size) => { let last = null; for (let i = 0; i <= n; i++) { const p = f(i / n); if (last) queue.push([clock + (seconds * i) / n, last, p, size]); last = p; } m.wake(); };
+  const wavy = () => path((t) => [W * (0.10 + 0.80 * t), H * (W < 768 ? 0.63 : 0.76) + Math.sin(t * 13) * H * 0.045], 80, 1.7, palm() * 0.8);
+  const m = motor(canvas, {
+    size(w, h, k) { const old = W ? Object.assign(document.createElement('canvas'), { width: pile.width, height: pile.height }) : null; if (old) old.getContext('2d').drawImage(pile, 0, 0); W = w; H = h; s.size(W, H, k); s.set({ uAsp: W / H }); pile.width = 720; pile.height = Math.round((720 * H) / W); g.fillStyle = REST; g.fillRect(0, 0, pile.width, pile.height); if (old) g.drawImage(old, 0, 0, pile.width, pile.height); write(); wet = true; },
+    step(dt) { clock += still.matches ? 99 : dt; queue = queue.filter(([t, a, b, size]) => { if (t > clock) return true; stroke(a[0], a[1], b[0], b[1], size, 0.42); return false; }); return queue.length > 0; },
+    draw() { if (wet) { s.picture('uPile', 0, pile); wet = false; } s.draw(); },
+  });
+  let from = null; const at = (e) => { const b = canvas.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+  canvas.addEventListener('pointermove', (e) => { for (const q of e.getCoalescedEvents?.().length ? e.getCoalescedEvents() : [e]) { const p = at(q); if (from) stroke(from[0], from[1], p[0], p[1], palm() * (e.buttons ? 1.25 : 0.9), e.buttons ? 0.6 : 0.34); from = p; } m.wake(); });
+  for (const t of ['pointerleave', 'pointerup']) canvas.addEventListener(t, (e) => { if (t === 'pointerleave' || e.pointerType !== 'mouse') from = null; });
+  const SHAPES = [(t) => [W / 2 + Math.sin(t * 6.283) ** 3 * H * 0.34, H * 0.43 - (13 * Math.cos(t * 6.283) - 5 * Math.cos(t * 12.566) - 2 * Math.cos(t * 18.85) - Math.cos(t * 25.13)) * H * 0.021], (t) => [W * (0.08 + 0.84 * t), H * 0.45 + Math.sin(t * 25) * H * 0.3], (t) => [W / 2 + Math.cos(t * 19) * t * W * 0.42, H * 0.45 + Math.sin(t * 19) * t * H * 0.38]]; let shape = 0;
+  $('[data-draw]').addEventListener('click', () => path(SHAPES[shape++ % 3], 150, 2.1, palm()));
+  $('[data-smooth]').addEventListener('click', () => { queue = []; const c = (t) => { const x = t * (W + 200) - 100, k = pile.width / W, f = g.createLinearGradient((x - 160) * k, 0, x * k, 0); f.addColorStop(0, REST); f.addColorStop(1, 'rgb(118 66 0 / 0)'); g.fillStyle = f; g.fillRect(0, 0, x * k, pile.height); wet = true; }; if (still.matches) { c(2); m.wake(); return; } const t0 = performance.now(), go = () => { const t = (performance.now() - t0) / 620; c(1 - (1 - Math.min(1, t)) ** 2); m.wake(); if (t < 1) requestAnimationFrame(go); else { g.fillStyle = REST; g.fillRect(0, 0, pile.width, pile.height); wet = true; m.wake(); } }; go(); });
+  wavy();
+}
+document.fonts.load('400 100px "Gravitas One"', 'Go on, touch it.').then(start).catch((e) => console.info('Shown as a still picture:', e.message));

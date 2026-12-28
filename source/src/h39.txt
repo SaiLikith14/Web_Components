@@ -1,0 +1,212 @@
+=== meta
+{ dir: 'hero-sections/39-let-it-grow', p: 'mdw', title: 'Let It Grow', brand: 'Long Grass', style: 'A lawn that turns into a meadow at sunset', diff: 'advanced', genre: 'editorial', three: '0.184.0',
+  summary: 'Stop mowing for twelve weeks and a cut lawn grows into a flowering meadow in front of the headline.',
+  interaction: 'Slide the weeks to grow or cut the grass, and run the pointer through it to part the blades.',
+  live: 'Get a bag of seed · the seed button and the breeze can always be pressed, nothing waits',
+  fonts: ['Kalnia:wght@600', 'Ancizar Sans:wght@500;700'],
+  sig: 'fifty thousand blades that grow with the weeks and part for the hand',
+  crit: 'P5 H5 E5 S5 R4 V5 · weakest: R, grass over type can hide it, so the tall blades stay at the sides',
+  doc: {
+    what: 'Build a hero for Long Grass, a fictional seller of meadow seed. The visitor looks through the grass from the height of a rabbit, against a low evening sun. A slider counts the weeks without mowing: at nought it is a striped lawn, at twelve it is a meadow with daisies, poppies and cornflowers.',
+    comp: 'The horizon lies a little under the middle. The headline stands large in the sky, at the left, over two lines, and the grass grows in front of its lower edge. The sentence and the button stand in the sky at the right of the second line. A small solid label at the bottom left holds the weeks, the slider and what is in flower.',
+    art: 'A real evening: aqua at the top of the sky, then butter, then peach at the horizon, with the sun behind the trees at the right. Blades are dark at the foot and glow yellow green where the light comes through. Poppy red, white and cornflower blue are the only strong colours. Kalnia for the headline, Ancizar Sans for the rest. Ink is a deep forest green.',
+    inter: 'On load the lawn grows to eight weeks. The slider grows or cuts it at any time, blade by blade, and each flower opens in its own week. The pointer parts the grass, which rises again slowly. Moving fast makes wind that rolls over the field and dies down. A button sends a breeze.',
+    acc: 'The slider announces the weeks, and what is in flower is written out and announced. The breeze button does for the keyboard what the pointer does. With reduced motion the field is drawn once for each week, without wind. Without WebGL or scripting the sky, the headline and a plain green field remain. The drawing stops when the air is still.',
+    content: 'Headline: "Put the mower away." Sentence: "Meadow seed that turns a tired lawn into a whole summer." Button: "Get a bag of seed". Flowers in the order they come: daisies, poppies, cornflowers, seed heads. Say that the weeks are a sample.',
+    accept: ['The headline can be read at every week of the slider.', 'Grass in front covers grass behind, and the lower edge of the headline.', 'At nought weeks it looks like a mown lawn with stripes.', 'The field stands still a few seconds after the last touch.', 'The headline, the sentence and the button are visible at 1280 by 800.'] } }
+=== css
+:root {
+  --mdw-bg: oklch(90% 0.07 90);
+  --mdw-high: oklch(78% 0.075 215);
+  --mdw-mid: oklch(91% 0.055 105);
+  --mdw-low: oklch(87% 0.105 68);
+  --mdw-sun: oklch(97% 0.075 95);
+  --mdw-field: oklch(50% 0.1 128);
+  --mdw-foot: oklch(33% 0.07 140);
+  --mdw-ink: oklch(27% 0.06 155);
+  --mdw-label: oklch(97% 0.025 95);
+  --mdw-poppy: oklch(56% 0.21 30);
+  --mdw-focus: var(--mdw-ink);
+  --mdw-big: Kalnia, "Bodoni 72", Didot, Georgia, serif;
+  --mdw-font: "Ancizar Sans", "Gill Sans", system-ui, sans-serif;
+}
+
+.mdw { --S: min(12vw, 24svh); position: relative; height: 100svh; min-height: 680px; overflow: clip; background: radial-gradient(52% 46% at 80% 56%, var(--mdw-sun), transparent), linear-gradient(var(--mdw-high), var(--mdw-mid) 34%, var(--mdw-low) 60%); font-weight: 500; }
+.mdw-field { position: absolute; inset: 60% 0 0; background: linear-gradient(var(--mdw-field), var(--mdw-foot)); }
+.mdw[data-live] .mdw-field { opacity: 0; }
+.mdw canvas { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; display: block; touch-action: pan-y; }
+.mdw-brand { position: absolute; left: 40px; top: 24px; z-index: 2; font: 600 1.375rem/1.2 var(--mdw-big); }
+.mdw-title { position: absolute; left: 36px; top: 76px; font: 600 var(--S)/0.94 var(--mdw-big); letter-spacing: -0.03em; }
+.mdw-title span { display: block; white-space: nowrap; }
+.mdw-title b { font-weight: inherit; }
+.mdw-say { position: absolute; right: 40px; top: calc(76px + var(--S) * 1.04); z-index: 2; width: min(38vw, 460px); display: grid; justify-items: start; gap: 16px; }
+.mdw-say p { font-size: 1.375rem; line-height: 1.3; }
+.mdw button { font: 700 1.0625rem/1.2 var(--mdw-font); cursor: pointer; }
+.mdw-go { min-height: 56px; padding: 0 28px; border: 0; border-radius: 28px; background: var(--mdw-ink); color: var(--mdw-label); }
+.mdw-go:hover { background: var(--mdw-poppy); }
+.mdw-go:active, .mdw-air:active { transform: translateY(1px); }
+.mdw-label { position: absolute; left: 40px; bottom: 32px; z-index: 2; width: 400px; padding: 16px 20px 20px; border-radius: 4px; background: var(--mdw-label); }
+.mdw-label label { display: block; font-size: 1.25rem; font-weight: 700; }
+.mdw-label input { display: block; width: 100%; height: 44px; margin: 0; background: none; appearance: none; cursor: pointer; }
+.mdw-label input::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: var(--mdw-field); }
+.mdw-label input::-moz-range-track { height: 4px; border-radius: 2px; background: var(--mdw-field); }
+.mdw-label input::-webkit-slider-thumb { appearance: none; width: 28px; height: 28px; margin-top: -12px; border: 0; border-radius: 50%; background: var(--mdw-poppy); }
+.mdw-label input::-moz-range-thumb { width: 28px; height: 28px; border: 0; border-radius: 50%; background: var(--mdw-poppy); }
+.mdw-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.mdw-out { min-height: 2.7em; line-height: 1.35; }
+.mdw-air { display: none; flex: none; min-height: 44px; padding: 0 16px; border: 2px solid var(--mdw-ink); border-radius: 22px; background: none; color: var(--mdw-ink); }
+.mdw[data-live] .mdw-air { display: block; }
+.mdw-air:hover { background: var(--mdw-ink); color: var(--mdw-label); }
+
+@media (max-width: 767px), (max-width: 1023px) and (orientation: portrait) {
+  .mdw { --S: min(17.4vw, 13svh); min-height: 800px; }
+  .mdw-field { top: 62%; }
+  .mdw-brand { left: 20px; top: 20px; }
+  .mdw-title { left: 18px; top: 60px; right: 0; }
+  .mdw-title span:first-child { width: min-content; white-space: normal; }
+  .mdw-title span b { white-space: nowrap; }
+  .mdw-say { left: 20px; right: 20px; width: auto; max-width: 480px; top: calc(72px + var(--S) * 2.86); }
+  .mdw-say p { font-size: 1.1875rem; }
+  .mdw-label { left: 20px; right: 20px; bottom: 20px; width: auto; }
+}
+=== html
+<section class="mdw" aria-labelledby="mdw-title">
+  <p class="mdw-brand">Long Grass</p>
+  <div class="mdw-field"></div>
+  <h1 class="mdw-title" id="mdw-title"><span><b>Put the</b> mower</span> <span>away.</span></h1>
+  <canvas aria-hidden="true"></canvas>
+  <div class="mdw-say">
+    <p>Meadow seed that turns a tired lawn into a whole summer.</p>
+    <button class="mdw-go" type="button" data-primary>Get a bag of seed</button>
+  </div>
+  <div class="mdw-label">
+    <label for="mdw-weeks">8 weeks without mowing</label>
+    <input id="mdw-weeks" type="range" min="0" max="12" value="8">
+    <div class="mdw-row"><p class="mdw-out" role="status">Out now: daisies, poppies and cornflowers. A sample summer.</p><button class="mdw-air" type="button">Send a breeze</button></div>
+  </div>
+</section>
+=== js
+const canvas = $('canvas'), slider = $('input'), label = $('label'), out = $('.mdw-out'), still = matchMedia('(prefers-reduced-motion: reduce)');
+const slim = matchMedia('(max-width: 767px), (max-width: 1023px) and (orientation: portrait)');
+const BLOOMS = [[3, 'daisies'], [6, 'poppies'], [7, 'cornflowers'], [11, 'seed heads']];
+function tell() {
+  const w = Number(slider.value), open = BLOOMS.filter(([from]) => w >= from).map((b) => b[1]), last = open.pop();
+  label.textContent = `${w} ${w === 1 ? 'week' : 'weeks'} without mowing`; slider.setAttribute('aria-valuetext', label.textContent);
+  out.textContent = last ? `Out now: ${open.length ? open.join(', ') + ' and ' : ''}${last}. A sample summer.` : w ? 'Only grass so far. Give it time.' : 'Freshly cut. Nothing lives here.';
+}
+slider.addEventListener('input', tell); tell();
+
+function start(T) {
+  const renderer = new T.WebGLRenderer({ canvas, alpha: true, antialias: true }), scene = new T.Scene(), camera = new T.PerspectiveCamera(40, 1, 0.1, 120);
+  renderer.outputColorSpace = T.LinearSRGBColorSpace; // the shaders mix their colours by eye
+  const push = Array.from({ length: 8 }, () => new T.Vector4(0, 0, 1, 0));
+  const U = { uT: { value: 0 }, uWind: { value: 0 }, uGrow: { value: 0 }, uWide: { value: 1 }, uPush: { value: push } };
+  // One rule bends grass, stems and flowers, so a flower always sits on its stem
+  const BEND = `
+    uniform float uT, uWind, uGrow, uWide; uniform vec4 uPush[8]; attribute vec2 aAt; attribute vec4 aR;
+    vec2 place() { return vec2(aAt.x * (aAt.y * uWide + 0.5), -aAt.y); }
+    float dip() { return mix(1.0, 0.36 + 0.64 * smoothstep(0.25, 0.85, abs(aAt.x)), smoothstep(3.4, 1.7, aAt.y)); } // low in front of the middle, so the view stays open
+    float grown() { return smoothstep(0.0, 1.0, clamp(uGrow * 1.7 - aR.w * 0.5 - 0.1, 0.0, 1.0)); }
+    vec3 bend(vec2 p, float h, float t) {
+      float a = aR.y * 6.283; vec2 b = vec2(cos(a), sin(a)) * (0.12 + 0.5 * aR.z) * grown();
+      b += uWind * vec2(1.0, 0.25) * (0.55 + 0.45 * sin(dot(p, vec2(0.7, 0.4)) - uT * 2.6) + 0.22 * sin(p.x * 2.3 + uT * 4.4 + aR.z * 6.0)) * (0.3 + grown());
+      for (int i = 0; i < 8; i++) { vec2 d = p - uPush[i].xy; b += normalize(d + 0.0001) * uPush[i].w * smoothstep(uPush[i].z, 0.0, length(d)) * 1.5; }
+      float k = max(length(b), 0.001), s = k * t; vec2 d = b / k; return vec3(p.x, 0.0, p.y) + h * vec3(d.x * (1.0 - cos(s)), sin(s), d.y * (1.0 - cos(s))) / k;
+    }`;
+  const AIR = `const vec3 SUN = vec3(0.42, 0.13, -0.9); vec3 air(vec3 c, vec3 look, float far) { float glow = pow(max(dot(normalize(look), normalize(SUN)), 0.0), 6.0); return mix(c, mix(vec3(0.86, 0.83, 0.62), vec3(1.0, 0.90, 0.66), glow), 1.0 - exp(-far * 0.042)); }`;
+  const paint = (vertexShader, fragmentShader, extra = {}) => new T.ShaderMaterial({ uniforms: { ...U, ...extra }, vertexShader, fragmentShader, side: T.DoubleSide });
+
+  let seed = 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+  function sow(shape, n, near, deep, power, material) {
+    const g = new T.InstancedBufferGeometry(); g.index = shape.index; for (const k in shape.attributes) g.setAttribute(k, shape.attributes[k]);
+    const at = new Float32Array(n * 2), r = new Float32Array(n * 4);
+    for (let i = 0; i < n; i++) { const d = near + deep * rnd() ** power; at.set([rnd() * 2 - 1, d], i * 2); r.set([rnd(), rnd(), rnd(), rnd()], i * 4); }
+    g.setAttribute('aAt', new T.InstancedBufferAttribute(at, 2)); g.setAttribute('aR', new T.InstancedBufferAttribute(r, 4)); g.instanceCount = n;
+    const m = new T.Mesh(g, material); m.frustumCulled = false; scene.add(m); return g;
+  }
+  const strip = new T.BufferGeometry(), sp = [], si = []; for (let i = 0; i <= 6; i++) { sp.push(-1, i / 6, 0, 1, i / 6, 0); if (i) si.push(i * 2 - 2, i * 2 - 1, i * 2, i * 2 - 1, i * 2 + 1, i * 2); }
+  strip.setAttribute('position', new T.Float32BufferAttribute(sp, 3)); strip.setIndex(si);
+  const blade = (stem) => paint(`${BEND}
+    uniform float uStem; varying float vT, vFar, vGrow, vStripe; varying vec3 vLook; varying vec4 vR;
+    void main() {
+      vec2 p = place(); float g = grown(), t = position.y, h = mix(0.045, uStem > 0.5 ? 0.42 + 0.34 * aR.x : 0.2 + 0.46 * aR.x * aR.x + 0.12 * aR.z, g) * mix(1.0, dip(), g);
+      vec3 q = bend(p, h, t), up = normalize(bend(p, h, t + 0.04) - q), look = q - cameraPosition; vec3 side = normalize(cross(up, look)); float far = length(look), ear = step(0.8, aR.z) * smoothstep(0.62, 0.9, uGrow) * (1.0 - uStem);
+      float w = mix((0.0035 + 0.0045 * aR.w) * (1.0 - pow(t, 2.4)), 0.0022, uStem) + ear * 0.0065 * smoothstep(0.70, 0.78, t) * smoothstep(1.0, 0.92, t); w = max(w, far * 0.0007 * (1.0 - 0.8 * t)); w *= 1.0 + 1.6 * (1.0 - g);
+      vT = t; vFar = far; vGrow = g; vLook = look; vR = aR; vStripe = step(0.5, fract(p.x / 1.5 + 0.25)); gl_Position = projectionMatrix * viewMatrix * vec4(q + side * position.x * w, 1.0);
+    }`, `
+    varying float vT, vFar, vGrow, vStripe; varying vec3 vLook; varying vec4 vR; uniform float uGrow; ${AIR}
+    void main() {
+      vec3 low = mix(vec3(0.07, 0.17, 0.08), vec3(0.12, 0.23, 0.09), vR.w), tip = mix(vec3(0.38, 0.55, 0.17), vec3(0.66, 0.68, 0.26), vR.x * vR.w * 1.3);
+      vec3 c = mix(low, tip, pow(vT, 0.85)); float ear = step(0.8, vR.z) * smoothstep(0.62, 0.9, uGrow) * smoothstep(0.66, 0.74, vT); c = mix(c, vec3(0.83, 0.66, 0.36), ear * 0.85);
+      float back = pow(max(dot(normalize(vLook), normalize(SUN)), 0.0), 5.0); c += vec3(0.62, 0.52, 0.12) * back * vT * (0.35 + 0.65 * vR.y);
+      vec3 cut = mix(vec3(0.27, 0.44, 0.17), vec3(0.42, 0.59, 0.24), vStripe) * (0.75 + 0.35 * vR.y); c = mix(cut, c, smoothstep(0.0, 0.45, vGrow));
+      gl_FragColor = vec4(air(c, vLook, vFar), 1.0);
+    }`, { uStem: { value: stem } });
+  const grass = sow(strip, 56000, 1.35, 30, 2.1, blade(0));
+
+  // A flower head: n petals around a middle, cupped by some amount
+  function head(n, wide, cup, core, rows = 1) {
+    const p = [], k = [], ix = []; for (let r = 0; r < rows; r++) for (let i = 0; i < n; i++) {
+      const a = ((i + r * 0.5) / n) * 6.2832, c = Math.cos(a), s = Math.sin(a), base = p.length / 3, len = 1 - r * 0.28;
+      for (let j = 0; j <= 5; j++) for (const e of [-1, 0, 1]) { const u = j / 5, x = u * len, y = e * wide * Math.sin(Math.PI * Math.min(1, 0.06 + u * 0.86) ** 1.25), z = cup * u * u * (1 + r * 0.8) + (e ? 0.05 : 0) + r * 0.05; p.push(x * c - y * s, x * s + y * c, z); k.push(u, e); }
+      for (let j = 0; j < 5; j++) for (let e = 0; e < 2; e++) { const o = base + j * 3 + e; ix.push(o, o + 3, o + 1, o + 1, o + 3, o + 4); }
+    }
+    const o = p.length / 3; p.push(0, 0, core * 0.7 + 0.06); k.push(-1, 0); for (let i = 0; i <= 12; i++) { const a = (i / 12) * 6.2832; p.push(Math.cos(a) * core, Math.sin(a) * core, 0.05); k.push(-1, 1); if (i) ix.push(o, o + i, o + i + 1); }
+    const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); g.setAttribute('aK', new T.Float32BufferAttribute(k, 2)); g.setIndex(ix); return g;
+  }
+  const flower = (from, size, a, b, c, face) => paint(`${BEND}
+    uniform float uFrom, uSize, uFace; attribute vec2 aK; varying vec2 vK; varying vec3 vLook; varying float vFar, vLit, vV;
+    void main() {
+      vec2 p = place(); vec3 q = bend(p, mix(0.045, 0.42 + 0.34 * aR.x, grown()) * mix(1.0, dip(), grown()), 1.0), look = q - cameraPosition; float a = aR.y * 6.283;
+      vec3 n = normalize(vec3(cos(a) * 0.5, 0.75, sin(a) * 0.4) - normalize(look) * uFace), x = normalize(cross(vec3(0.0, 0.0, 1.0) + n.yzx * 0.1, n)), y = cross(n, x); float open = smoothstep(uFrom - 0.05, uFrom + 0.05, uGrow - aR.w * 0.08);
+      vec3 m = position; m.xy *= mix(0.35, 1.0, open); m.z += (1.0 - open) * length(position.xy) * 0.9; q += (x * m.x + y * m.y + n * m.z) * uSize * (0.75 + 0.5 * aR.z) * open;
+      vK = aK; vLook = look; vFar = length(look); vLit = 0.5 + 0.5 * n.y; vV = aR.z; gl_Position = projectionMatrix * viewMatrix * vec4(q, 1.0);
+    }`, `
+    uniform vec3 uA, uB, uC; varying vec2 vK; varying vec3 vLook; varying float vFar, vLit, vV; ${AIR}
+    void main() { vec3 c = vK.x < 0.0 ? uC * (0.75 + 0.35 * (1.0 - vK.y)) : mix(uA, uB, smoothstep(0.05, 0.75, vK.x)) * (0.9 + 0.1 * abs(vK.y)) * (0.82 + 0.3 * vV); float back = pow(max(dot(normalize(vLook), normalize(SUN)), 0.0), 4.0); gl_FragColor = vec4(air(c * (0.72 + 0.32 * vLit) + uB * back * 0.35, vLook, vFar), 1.0); }`,
+    { uFrom: { value: from }, uSize: { value: size }, uFace: { value: face }, uA: { value: new T.Vector3(...a) }, uB: { value: new T.Vector3(...b) }, uC: { value: new T.Vector3(...c) } });
+  for (const [n, shape, material] of [
+    [420, head(15, 0.13, 0.1, 0.27), flower(3 / 12, 0.034, [0.93, 0.93, 0.86], [1, 1, 0.96], [0.97, 0.74, 0.12], 0.55)],
+    [230, head(5, 0.62, 0.55, 0.16), flower(6 / 12, 0.05, [0.32, 0.03, 0.04], [0.93, 0.17, 0.09], [0.12, 0.13, 0.08], 0.5)],
+    [230, head(9, 0.17, 0.42, 0.16, 2), flower(7 / 12, 0.042, [0.16, 0.2, 0.62], [0.24, 0.38, 0.93], [0.24, 0.1, 0.42], 0.55)],
+  ]) { const g = sow(shape, n, 1.75, 15, 1.7, material), s = new T.InstancedBufferGeometry(); s.index = strip.index; s.setAttribute('position', strip.attributes.position); s.setAttribute('aAt', g.attributes.aAt); s.setAttribute('aR', g.attributes.aR); s.instanceCount = n; const m = new T.Mesh(s, blade(1)); m.frustumCulled = false; scene.add(m); }
+
+  // The ground under the grass, then two lines of trees far away
+  const FAR = `varying vec3 vP, vLook; void main() { vP = position; vLook = position - cameraPosition; gl_Position = projectionMatrix * viewMatrix * vec4(position, 1.0); }`;
+  const floor = new T.PlaneGeometry(160, 60).rotateX(-Math.PI / 2).translate(0, 0, -30); scene.add(new T.Mesh(floor, paint(FAR, `varying vec3 vP, vLook; uniform float uGrow; ${AIR} void main() { vec3 c = mix(mix(vec3(0.25, 0.42, 0.16), vec3(0.39, 0.56, 0.23), step(0.5, fract(vP.x / 1.5 + 0.25))), vec3(0.13, 0.23, 0.09), smoothstep(0.0, 0.5, uGrow)); gl_FragColor = vec4(air(c, vLook, length(vLook)), 1.0); }`)));
+  for (const [z, high, tone, wave] of [[-58, 4.4, [0.8, 0.8, 0.6], 0.09], [-42, 1.7, [0.52, 0.58, 0.36], 0.55]]) {
+    const p = [], ix = []; for (let i = 0; i <= 420; i++) { const x = (i / 420 - 0.5) * 150, y = high * (0.55 + 0.26 * Math.sin(x * wave + z) + 0.16 * Math.sin(x * wave * 2.7 + 1) + 0.1 * Math.abs(Math.sin(x * wave * 7.3)) + 0.07 * Math.abs(Math.sin(x * wave * 17))); p.push(x, -1, z, x, y, z); if (i) ix.push(i * 2 - 2, i * 2, i * 2 - 1, i * 2 - 1, i * 2, i * 2 + 1); }
+    const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); g.setIndex(ix);
+    scene.add(new T.Mesh(g, paint(FAR, `varying vec3 vP, vLook; uniform vec3 uTone; ${AIR} void main() { float glow = pow(max(dot(normalize(vLook), normalize(SUN)), 0.0), 9.0); gl_FragColor = vec4(mix(mix(uTone, vec3(0.93, 0.85, 0.62), smoothstep(1.4, -0.3, vP.y) * 0.6), vec3(1.0, 0.92, 0.68), glow * 0.75), 1.0); }`, { uTone: { value: new T.Vector3(...tone) } })));
+  }
+
+  let W = 0, H = 0, wind = 0, raf = 0, last = 0, seen = true, trail = 0, px = null, sharp = 1.6, late = 0;
+  const goal = () => Number(slider.value) / 12;
+  function size() {
+    W = canvas.clientWidth; H = canvas.clientHeight; const horizon = slim.matches ? 0.62 : 0.575; renderer.setPixelRatio(Math.min(devicePixelRatio, sharp)); renderer.setSize(W, H, false);
+    camera.fov = slim.matches ? 46 : 40; camera.aspect = W / H; camera.position.set(0, 0.46, 0); const half = Math.tan((camera.fov * Math.PI) / 360); camera.rotation.x = Math.atan((horizon - 0.5) * 2 * half); camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+    U.uWide.value = half * camera.aspect * 1.1; grass.instanceCount = slim.matches ? 30000 : 56000; draw();
+  }
+  const draw = () => renderer.render(scene, camera);
+  function frame(t) {
+    raf = 0; const dt = Math.min(0.034, (t - last) / 1000); last = t; let busy = false;
+    late = Math.max(0, late + (dt > 0.022 ? 1 : -0.5)); if (late > 12 && sharp > 0.9 && devicePixelRatio > 0.9) { late = 0; sharp = Math.min(sharp, devicePixelRatio) * 0.8; size(); } // a slow device gets fewer pixels, not fewer frames
+    const to = goal(), now = U.uGrow.value, step = (to - now) * (1 - Math.exp(-dt * 2.4)); U.uGrow.value = Math.abs(to - now) < 0.003 ? to : now + step; if (U.uGrow.value !== to) busy = true;
+    wind = Math.max(0, wind * Math.exp(-dt * 0.55) - dt * 0.008); U.uWind.value += (wind - U.uWind.value) * (1 - Math.exp(-dt * 3)); U.uT.value += dt; if (wind > 0 || U.uWind.value > 0.0006) busy = true; else U.uWind.value = 0;
+    for (const q of push) if (q.w) { q.w *= Math.exp(-dt * 0.85); if (q.w < 0.006) q.w = 0; busy = true; }
+    draw(); if (busy && seen) raf = requestAnimationFrame(frame);
+  }
+  function wake() { if (still.matches) { U.uGrow.value = goal(); draw(); return; } if (!raf && seen) { last = performance.now() - 16; raf = requestAnimationFrame(frame); } }
+  const ray = new T.Raycaster(), low = new T.Plane(new T.Vector3(0, 1, 0), -0.22), hit = new T.Vector3();
+  function part(e) {
+    if (still.matches) return; const b = canvas.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top; if (px) wind = Math.min(0.5, wind + Math.hypot(x - px[0], y - px[1]) * 0.00035); px = [x, y];
+    ray.setFromCamera(new T.Vector2((x / W) * 2 - 1, 1 - (y / H) * 2), camera);
+    if (ray.ray.intersectPlane(low, hit) && hit.z > -12) { const q = push[trail], wide = 0.22 - hit.z * 0.07; if (Math.hypot(hit.x - q.x, hit.z - q.y) > wide * 0.6 || !q.w) { trail = (trail + 1) % 8; push[trail].set(hit.x, hit.z, wide, 1); } else q.w = 1; }
+    wake();
+  }
+  root.addEventListener('pointermove', part); root.addEventListener('pointerleave', () => { px = null; });
+  slider.addEventListener('input', () => { if (!still.matches) wind = Math.max(wind, 0.1); wake(); }); $('.mdw-air').addEventListener('click', () => { wind = 0.55; wake(); });
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) wake(); }).observe(canvas); canvas.addEventListener('webglcontextlost', () => { delete root.dataset.live; });
+  if (still.matches) U.uGrow.value = goal(); else wind = 0.3; size(); root.dataset.live = ''; new ResizeObserver(() => { if (canvas.clientWidth !== W || canvas.clientHeight !== H) size(); }).observe(canvas); wake();
+}
+import('{{three}}').then(start).catch((e) => console.info('Shown without 3D:', e.message));

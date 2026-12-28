@@ -16,7 +16,7 @@ The goal is 12 categories with 20 components each for now. Later the goal is 50 
 | Navbars | 20 done, each on a real sample page with photos |
 | Pricing sections | 20 done, browser-checked |
 | Testimonials | 20 done, shorter quotes, photos instead of drawings in 05, 13, 14, 15 and 16 |
-| Hero sections | 38 done. 21 to 38 are advanced heroes (3D, shaders, cloth, water, sand, sound), each with its own technique, listed in `COMPONENT_SPEC.md`. 01, 04, 07, 14 and 20 were rebuilt to the same level. 03, 08, 11, 12 and 17 were redone as calm, photo-led designs |
+| Hero sections | All 58 done. 21 to 58 are advanced heroes, each with its own technique, listed in `COMPONENT_SPEC.md`. 39 to 58 each have their own kind of ground (sky, water, fabric, light, 3D scenes). 01, 04, 07, 14 and 20 were rebuilt to the same level. 03, 08, 11, 12 and 17 were redone as calm, photo-led designs |
 | Cards and carousels | 28 done, all with real photos. 21 to 28 are advanced carousels (page curl, turning slats, drips, waves) |
 | CTA sections | 20 of 20 done, each with a working piece and its own look |
 | Feature sections | 20 of 20 done, each a small working version of the feature |
@@ -103,9 +103,11 @@ To edit files with a script, use node. PowerShell's `Get-Content` breaks UTF-8 c
 
 ## Next step
 
-1. Twenty new heroes, 39 to 58, with real variety in the grounds: rich gradients, three.js scenes with depth and light, moving light, texture, photos and video-like motion. No two may share a palette or a kind of background, and flat single-colour grounds are the exception. three.js would be the first library in the project, so change the "no libraries" line in the README when the first one lands. The usual rules stay: a fallback without WebGL, reduced motion, phones, a loop that sleeps.
-2. The next category: FAQ, About, Portfolio, Contact, or Login and signup.
+1. FAQ sections. The 20 ideas are ready in the notes for the next chat.
+2. The category after that: About, Portfolio, Contact, or Login and signup.
 3. Before a paid or commercial launch, ask Unsplash whether this use of the photos is fine.
 4. Scan the QR code in CTA 04 with a real phone. Its code was checked with a decoder written for the test, not with a camera.
+
+For more advanced heroes: no two share a palette or a kind of ground. Shared script parts live in `source/kits` and are written into a page by a line such as `{{kit:motor}}` (a loop that sleeps and lowers the pixel count on slow devices), `{{kit:sheet}}` (one shader over the whole canvas) and `{{kit:studio}}` (reflections for metal and gloss in three.js). `touch: 1` in the meta block adds press feedback and the selection colour. For three.js, set `three: '0.184.0'` in the source and call `import('{{three}}')` in its script. Newer versions load a much larger core file from jsDelivr, so check the size before changing it. The usual rules stay: a finished page without WebGL, reduced motion, phones, a loop that sleeps, and fewer pixels when a device is slow (see 39).
 
 `tools/check.mjs` has now run on every category. Expected reports: 18 footers have no `[data-js]` flag (all links still show with scripting off), the moving text in footer 12 counts as clipped, navbar 02 shrinks its search button to an icon on phones, feature 02 has a bar that stays at the bottom of phones and covers words until you scroll, and the photos inside the sentence in feature 19 are lower than 44px (their press area is taller than they look). Hero 29 lists photos that are narrow or behind others while its ring turns; the arrow buttons do the same job. Hero 20 can report a book as clipped or covered: that is the side of a solid book, or a book that is still falling.

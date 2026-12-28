@@ -3,7 +3,7 @@
 <h1 align="center">Web Components</h1>
 
 <p align="center">
-  <!-- total -->211<!-- /total --> website sections in <!-- cats -->9<!-- /cats --> categories. Each one is a single HTML file with a prompt that rebuilds it.<br>
+  <!-- total -->231<!-- /total --> website sections in <!-- cats -->9<!-- /cats --> categories. Each one is a single HTML file with a prompt that rebuilds it.<br>
   No framework, no install, no login.
 </p>
 
@@ -33,7 +33,7 @@
 <!-- wall -->
 <table>
 <tr>
-<td width="50%" valign="top"><a href="https://sailikith14.github.io/Web_Components/#hero-sections"><img src="thumbs/hero-sections/21-poke-the-jelly.webp" alt="Hero sections: Poke the Jelly"></a><br><b><a href="https://sailikith14.github.io/Web_Components/#hero-sections">Hero sections</a></b> (38)<br>A jelly to poke, a record to scratch, sand to rake, working tools</td>
+<td width="50%" valign="top"><a href="https://sailikith14.github.io/Web_Components/#hero-sections"><img src="thumbs/hero-sections/58-same-seat-four-seasons.webp" alt="Hero sections: Same Seat, Four Seasons"></a><br><b><a href="https://sailikith14.github.io/Web_Components/#hero-sections">Hero sections</a></b> (58)<br>A tree through its year, a city at night, neon to bend, a sea for every hour</td>
 <td width="50%" valign="top"><a href="https://sailikith14.github.io/Web_Components/#illustrated-heroes"><img src="chatgpt-heroes/studio/thumbs/forest.webp" alt="Illustrated heroes: After Dark"></a><br><b><a href="https://sailikith14.github.io/Web_Components/#illustrated-heroes">Illustrated heroes</a></b> (25)<br>A dark forest, mini golf, a watch, a hotel lift, made with ChatGPT</td>
 </tr>
 <tr>
@@ -59,7 +59,7 @@
 - **Made to be used, not only looked at.** Sliders work out real totals, forms answer, cards can be dragged. Many also work with the arrow keys.
 - **No two alike.** Every section has its own layout, colours, typeface and fictional brand.
 - **The prompt is part of the product.** It describes the layout, art direction, interaction, accessibility and acceptance checks, with exact colours and type sizes measured from the finished section.
-- **Nothing to untangle.** HTML, CSS and JavaScript sit in one file, with no libraries and a class prefix so styles stay in the section.
+- **Nothing to untangle.** HTML, CSS and JavaScript sit in one file, with a class prefix so styles stay in the section. No libraries, except a few 3D heroes that load three.js from a CDN and say so.
 - **Checked at seven widths**, from 320 to 1920 pixels, for sideways scrolling, cut text and script errors.
 - **Calm when asked.** Every section that animates follows the reduced-motion setting.
 
@@ -119,7 +119,7 @@ Open a category for its full list. Names open the live section.
 
 <!-- list -->
 <details>
-<summary><b>Hero sections</b> (38)</summary>
+<summary><b>Hero sections</b> (58)</summary>
 
 | Section | What it is | Files |
 | --- | --- | --- |
@@ -161,6 +161,26 @@ Open a category for its full list. Names open the live section.
 | [Quarter Turn](https://sailikith14.github.io/Web_Components/#hero-sections/36-quarter-turn) | A wall of glazed tiles where every one can turn. One quarter turn changes the pattern. | [code](components/hero-sections/36-quarter-turn/index.html), [prompt](components/hero-sections/36-quarter-turn/prompt.md) |
 | [Poured Silver](https://sailikith14.github.io/Web_Components/#hero-sections/37-poured-silver) | The headline is poured in liquid silver. Drops cling to the letters, join them, and pull away with your pointer. | [code](components/hero-sections/37-poured-silver/index.html), [prompt](components/hero-sections/37-poured-silver/prompt.md) |
 | [Endless Table](https://sailikith14.github.io/Web_Components/#hero-sections/38-endless-table) | A dinner table that never ends, bent like a bowl. Pull it anywhere and more plates come. | [code](components/hero-sections/38-endless-table/index.html), [prompt](components/hero-sections/38-endless-table/prompt.md) |
+| [Let It Grow](https://sailikith14.github.io/Web_Components/#hero-sections/39-let-it-grow) | Stop mowing for twelve weeks and a cut lawn grows into a flowering meadow in front of the headline. | [code](components/hero-sections/39-let-it-grow/index.html), [prompt](components/hero-sections/39-let-it-grow/prompt.md) |
+| [Big Letters](https://sailikith14.github.io/Web_Components/#hero-sections/40-big-letters) | Type a word and it is blown up as shiny foil balloons that float, bump and swing on their ribbons. | [code](components/hero-sections/40-big-letters/index.html), [prompt](components/hero-sections/40-big-letters/prompt.md) |
+| [Wild Side](https://sailikith14.github.io/Web_Components/#hero-sections/41-wild-side) | The whole screen is one thin film of soap, with real interference colours to blow around and pop. | [code](components/hero-sections/41-wild-side/index.html), [prompt](components/hero-sections/41-wild-side/prompt.md) |
+| [Slow Dawn](https://sailikith14.github.io/Web_Components/#hero-sections/42-slow-dawn) | Drag the sun over the edge of the world, and the whole sky changes the way real air does. | [code](components/hero-sections/42-slow-dawn/index.html), [prompt](components/hero-sections/42-slow-dawn/prompt.md) |
+| [Above the Weather](https://sailikith14.github.io/Web_Components/#hero-sections/43-above-the-weather) | Raise the altitude and the whole screen climbs out of grey rain clouds into sun and open blue. | [code](components/hero-sections/43-above-the-weather/index.html), [prompt](components/hero-sections/43-above-the-weather/prompt.md) |
+| [Tilt the Blinds](https://sailikith14.github.io/Web_Components/#hero-sections/44-tilt-the-blinds) | Turning the slats of a blind moves soft stripes of sunlight over a plaster wall and its headline. | [code](components/hero-sections/44-tilt-the-blinds/index.html), [prompt](components/hero-sections/44-tilt-the-blinds/prompt.md) |
+| [Somebody Is Up](https://sailikith14.github.io/Web_Components/#hero-sections/45-somebody-is-up) | A city sleeps in orange fog; windows light up where the pointer passes, and one green cross never goes out. | [code](components/hero-sections/45-somebody-is-up/index.html), [prompt](components/hero-sections/45-somebody-is-up/prompt.md) |
+| [The Long Way](https://sailikith14.github.io/Web_Components/#hero-sections/46-the-long-way) | Fields, woods and villages roll past a wide train window while the day outside goes from noon to midnight. | [code](components/hero-sections/46-the-long-way/index.html), [prompt](components/hero-sections/46-the-long-way/prompt.md) |
+| [Green Sky](https://sailikith14.github.io/Web_Components/#hero-sections/47-green-sky) | Curtains of northern light hang over a black lake, follow the hand and burn higher as the storm grows. | [code](components/hero-sections/47-green-sky/index.html), [prompt](components/hero-sections/47-green-sky/prompt.md) |
+| [Touch the Velvet](https://sailikith14.github.io/Web_Components/#hero-sections/48-touch-the-velvet) | The screen is a velvet curtain under two coloured lamps, and every stroke of the hand stays in its pile. | [code](components/hero-sections/48-touch-the-velvet/index.html), [prompt](components/hero-sections/48-touch-the-velvet/prompt.md) |
+| [Keep Summer](https://sailikith14.github.io/Web_Components/#hero-sections/49-keep-summer) | A photo of summer berries lies under real looking ice, and a warm hand melts the way to them. | [code](components/hero-sections/49-keep-summer/index.html), [prompt](components/hero-sections/49-keep-summer/prompt.md) |
+| [Bend Some Light](https://sailikith14.github.io/Web_Components/#hero-sections/50-bend-some-light) | Draw on a dark brick wall and your line becomes a neon tube that really lights the bricks around it. | [code](components/hero-sections/50-bend-some-light/index.html), [prompt](components/hero-sections/50-bend-some-light/prompt.md) |
+| [Knit Your Name](https://sailikith14.github.io/Web_Components/#hero-sections/51-knit-your-name) | The whole screen is a knitted jumper; type a name and it is knitted into the pattern, row by row. | [code](components/hero-sections/51-knit-your-name/index.html), [prompt](components/hero-sections/51-knit-your-name/prompt.md) |
+| [Good Things Pour Slowly](https://sailikith14.github.io/Web_Components/#hero-sections/52-good-things-pour-slowly) | Thick honey runs down over the headline, bends the letters behind it and glows where the light comes through. | [code](components/hero-sections/52-good-things-pour-slowly/index.html), [prompt](components/hero-sections/52-good-things-pour-slowly/prompt.md) |
+| [Look Again](https://sailikith14.github.io/Web_Components/#hero-sections/53-look-again) | A flower photo turns between mirrors into endless silk patterns, and the good ones can be kept. | [code](components/hero-sections/53-look-again/index.html), [prompt](components/hero-sections/53-look-again/prompt.md) |
+| [Pick a Line](https://sailikith14.github.io/Web_Components/#hero-sections/54-pick-a-line) | A folded climbing wall in low coloured light; press a hold and its whole route is drawn up the wall. | [code](components/hero-sections/54-pick-a-line/index.html), [prompt](components/hero-sections/54-pick-a-line/prompt.md) |
+| [Every Part Has a Job](https://sailikith14.github.io/Web_Components/#hero-sections/55-every-part-has-a-job) | A brass clockwork whose wheels really mesh; the slider pulls it apart in the air and puts it back together. | [code](components/hero-sections/55-every-part-has-a-job/index.html), [prompt](components/hero-sections/55-every-part-has-a-job/prompt.md) |
+| [Share It. Or Don’t.](https://sailikith14.github.io/Web_Components/#hero-sections/56-share-it-or-dont) | A dark chocolate bar lies in pink light and cocoa dust; every press snaps one piece off and counts. | [code](components/hero-sections/56-share-it-or-dont/index.html), [prompt](components/hero-sections/56-share-it-or-dont/prompt.md) |
+| [Eight Feet at Seven](https://sailikith14.github.io/Web_Components/#hero-sections/57-eight-feet-at-seven) | A surf forecast to look at: pick an hour and the sea in front of you grows to that size. | [code](components/hero-sections/57-eight-feet-at-seven/index.html), [prompt](components/hero-sections/57-eight-feet-at-seven/prompt.md) |
+| [Same Seat, Four Seasons](https://sailikith14.github.io/Web_Components/#hero-sections/58-same-seat-four-seasons) | One bench under one tree: turn it once and the year goes by in blossom, shade, falling leaves and snow. | [code](components/hero-sections/58-same-seat-four-seasons/index.html), [prompt](components/hero-sections/58-same-seat-four-seasons/prompt.md) |
 
 </details>
 

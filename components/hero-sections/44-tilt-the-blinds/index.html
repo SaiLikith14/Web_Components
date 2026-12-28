@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tilt the Blinds hero for Half Open</title>
+<meta name="description" content="Turning the slats of a blind moves soft stripes of sunlight over a plaster wall and its headline.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Viaoda+Libre&amp;family=Anek+Latin:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+/* Hallmark · hero · custom · component scope · signature: shadows that blur more the further the slat hangs from the wall */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: H, stripes over type can chop it, so even the shade stays bright enough to read */
+/* Hallmark · waive 26b · Measure my window · a window can always be measured, so the button never waits */
+:root {
+  --blk-bg: oklch(82% 0.03 80);
+  --blk-lit: oklch(94% 0.06 88);
+  --blk-shade: oklch(70% 0.028 245);
+  --blk-ink: oklch(25% 0.045 215);
+  --blk-paper: oklch(97% 0.018 88);
+  --blk-focus: var(--blk-ink);
+  --blk-big: "Viaoda Libre", "Hoefler Text", Georgia, serif;
+  --blk-font: "Anek Latin", "Gill Sans", system-ui, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body { background: var(--blk-bg); color: var(--blk-ink); font-family: var(--blk-font); -webkit-font-smoothing: antialiased; }
+
+.blk { box-sizing: border-box; min-height: 100svh; background: var(--blk-bg); color: var(--blk-ink); font-family: var(--blk-font); font-size: 1.0625rem; line-height: 1.45; }
+.blk *, .blk *::before, .blk *::after { box-sizing: border-box; }
+.blk :where(h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote, fieldset, legend, pre) { margin: 0; padding: 0; border: 0; min-width: 0; }
+.blk :where(h1, h2, h3) { text-wrap: balance; }
+.blk :where(p, li) { text-wrap: pretty; }
+.blk [hidden] { display: none; }
+.blk :focus-visible { outline: 3px solid var(--blk-focus); outline-offset: 3px; }
+.blk ::selection { background: var(--blk-ink); color: var(--blk-bg); }
+.blk :is(button, a) { transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 160ms ease, color 160ms ease; }
+.blk button:active { transform: scale(0.97); }
+@media (prefers-reduced-motion: reduce) { .blk :is(button, a) { transition: none; } }
+
+.blk { position: relative; height: 100svh; min-height: 660px; overflow: clip; container-type: inline-size; background: linear-gradient(112deg, var(--blk-shade) 22%, var(--blk-lit) 46%, var(--blk-lit) 70%, var(--blk-shade) 92%); }
+.blk canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; touch-action: pan-x; cursor: ns-resize; }
+.blk[data-live] canvas { opacity: 1; }
+.blk:not([data-live]) .blk-set { visibility: hidden; } /* a control that has nothing to move */
+.blk-wall { position: absolute; left: 40px; top: 24px; bottom: 36px; display: flex; flex-direction: column; align-items: start; pointer-events: none; mix-blend-mode: multiply; }
+.blk-brand { font-size: 1.125rem; font-weight: 600; }
+.blk-wall h1 { margin: auto 0 0 -0.03em; font: 400 min(14.2cqi, 27svh)/0.82 var(--blk-big); letter-spacing: -0.03em; }
+.blk-wall h1 span { display: block; white-space: nowrap; }
+.blk-say { margin-top: 28px; padding-bottom: 80px; max-width: 24em; font-size: 1.25rem; line-height: 1.35; }
+.blk-go { position: absolute; left: 40px; bottom: 36px; min-height: 56px; padding: 0 28px; border: 0; border-radius: 4px; background: var(--blk-ink); color: var(--blk-paper); font: 600 1.0625rem/1.2 var(--blk-font); cursor: pointer; }
+.blk-set { position: absolute; right: 40px; bottom: 36px; width: 340px; padding: 16px 20px 12px; border-radius: 4px; background: var(--blk-paper); }
+.blk-set > label { display: flex; justify-content: space-between; font-weight: 600; }
+.blk-set output { font-weight: 400; }
+.blk-set input[type=range] { width: 100%; height: 40px; margin: 0; background: none; appearance: none; cursor: pointer; }
+.blk-set input[type=range]::-webkit-slider-runnable-track { height: 8px; border-radius: 2px; background: repeating-linear-gradient(90deg, var(--blk-ink) 0 2px, transparent 2px 12px); }
+.blk-set input[type=range]::-moz-range-track { height: 8px; border-radius: 2px; background: repeating-linear-gradient(90deg, var(--blk-ink) 0 2px, transparent 2px 12px); }
+.blk-set input[type=range]::-webkit-slider-thumb { appearance: none; width: 14px; height: 32px; margin-top: -12px; border: 0; border-radius: 3px; background: var(--blk-ink); }
+.blk-set input[type=range]::-moz-range-thumb { width: 14px; height: 32px; border: 0; border-radius: 3px; background: var(--blk-ink); }
+.blk-hours { display: flex; gap: 24px; }
+.blk-hours label { position: relative; display: flex; align-items: center; min-height: 44px; cursor: pointer; }
+.blk-hours input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.blk-hours span { border-bottom: 2px solid transparent; }
+.blk-hours input:checked + span { border-color: var(--blk-ink); font-weight: 600; }
+.blk-hours input:focus-visible + span { outline: 3px solid var(--blk-focus); outline-offset: 4px; }
+@media (hover: hover) and (pointer: fine) { .blk-go:hover { background: var(--blk-paper); color: var(--blk-ink); } .blk-hours label:hover span { border-color: var(--blk-shade); } }
+
+@media (max-width: 767px), (max-width: 1023px) and (orientation: portrait) {
+  .blk { min-height: 760px; }
+  .blk-wall { left: 20px; right: 20px; top: 20px; bottom: auto; }
+  .blk-wall h1 { margin-top: 28px; font-size: min(23cqi, 16svh); }
+  .blk-say { margin-top: 20px; padding: 0; font-size: 1.1875rem; }
+  .blk-go { left: 20px; bottom: 184px; }
+  .blk-set { left: 20px; right: 20px; bottom: 20px; width: auto; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="blk" aria-labelledby="blk-title">
+    <canvas aria-hidden="true"></canvas>
+    <div class="blk-wall">
+      <p class="blk-brand">Half Open</p>
+      <h1 id="blk-title"><span>Let the</span> <span>right light</span> <span>in.</span></h1>
+      <p class="blk-say">Wooden blinds, cut to your window to the millimetre. A sample shop.</p>
+    </div>
+    <button class="blk-go" type="button" data-primary>Measure my window</button>
+    <div class="blk-set">
+      <label for="blk-tilt">Slats <output for="blk-tilt">Two thirds open</output></label>
+      <input id="blk-tilt" type="range" min="0" max="100" value="62">
+      <fieldset class="blk-hours" aria-label="Hour of the day"><label><input type="radio" name="blk-hour" value="0"><span>Morning</span></label><label><input type="radio" name="blk-hour" value="0.45" checked><span>Noon</span></label><label><input type="radio" name="blk-hour" value="1"><span>Evening</span></label></fieldset>
+    </div>
+  </section>
+</main>
+<script>
+(() => {
+  const root = document.querySelector('.blk');
+  const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
+  root.dataset.js = '';
+
+  const canvas = $('canvas'), slider = $('#blk-tilt'), out = $('output'), still = matchMedia('(prefers-reduced-motion: reduce)');
+  const tell = () => { const v = Number(slider.value); out.textContent = v < 4 ? 'Shut' : v < 30 ? 'A crack open' : v < 55 ? 'Half open' : v < 80 ? 'Two thirds open' : v < 97 ? 'Nearly flat' : 'Flat open'; slider.setAttribute('aria-valuetext', out.textContent); };
+  tell();
+
+  // One shader over the whole canvas. Numbers and lists become uniforms by their length.
+  function sheet(canvas, body, alpha = false, keep = false) {
+    const gl = canvas.getContext('webgl2', { alpha, antialias: false, premultipliedAlpha: true, preserveDrawingBuffer: keep, powerPreference: 'high-performance' }); if (!gl) throw new Error('no WebGL2');
+    const make = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, '#version 300 es\nprecision highp float;\n' + src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
+    const p = gl.createProgram(); gl.attachShader(p, make(gl.VERTEX_SHADER, 'out vec2 v; void main() { v = vec2(gl_VertexID & 1, gl_VertexID >> 1) * 2.0; gl_Position = vec4(v * 2.0 - 1.0, 0.0, 1.0); }')); gl.attachShader(p, make(gl.FRAGMENT_SHADER, 'in vec2 v; out vec4 o; uniform vec2 uBox;\n' + body)); gl.linkProgram(p); gl.useProgram(p); gl.bindVertexArray(gl.createVertexArray());
+    const at = {}, spot = (n) => (at[n] ??= gl.getUniformLocation(p, n)), kept = {};
+    return {
+      gl, set(o) { gl.useProgram(p); for (const k in o) { const x = o[k]; typeof x === 'number' ? gl.uniform1f(spot(k), x) : x.length > 4 ? gl.uniform4fv(spot(k), x) : gl['uniform' + x.length + 'fv'](spot(k), x); } },
+      size(W, H, k) { canvas.width = Math.round(W * k); canvas.height = Math.round(H * k); gl.viewport(0, 0, canvas.width, canvas.height); this.set({ uBox: [W, H] }); },
+      picture(name, unit, source, { wrap = gl.CLAMP_TO_EDGE, mip = false } = {}) { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, (kept[name] ??= gl.createTexture())); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source); for (const a of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, a, wrap); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, mip ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR); if (mip) gl.generateMipmap(gl.TEXTURE_2D); gl.useProgram(p); gl.uniform1i(spot(name), unit); },
+      draw() { gl.useProgram(p); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, canvas.width, canvas.height); gl.drawArrays(gl.TRIANGLES, 0, 3); },
+    };
+  }
+  // Draws only while something moves and can be seen. A slow device gets fewer pixels, not fewer frames.
+  function motor(canvas, { size, step, draw, sharp = 1.6 }) {
+    let raf = 0, last = 0, seen = true, late = 0, W = 0, H = 0;
+    const fit = () => { W = canvas.clientWidth; H = canvas.clientHeight; if (W && H) { size(W, H, Math.min(devicePixelRatio, sharp)); draw(); } };
+    const frame = (t) => {
+      raf = 0; const ms = t - last; last = t; late = Math.max(0, late + (ms > 22 ? 1 : -0.5)); if (late > 14 && sharp > 0.7) { late = 0; sharp = Math.min(sharp, devicePixelRatio) * 0.8; fit(); }
+      const busy = step(Math.min(0.034, ms / 1000)); draw(); if (busy && seen) raf = requestAnimationFrame(frame);
+    };
+    const wake = () => { if (!W) return; if (still.matches) { step(0); draw(); } else if (!raf && seen) { last = performance.now() - 16; raf = requestAnimationFrame(frame); } };
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) wake(); }).observe(canvas);
+    new ResizeObserver(() => { if (canvas.clientWidth !== W || canvas.clientHeight !== H) { fit(); wake(); } }).observe(canvas);
+    canvas.addEventListener('webglcontextlost', () => { delete root.dataset.live; });
+    fit(); root.dataset.live = ''; wake(); return { wake, fit };
+  }
+  const WALL = `
+    uniform float uOpen, uDay, uTime, uWind, uSlim;
+    float rnd(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+    float wave(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(rnd(i), rnd(i + vec2(1, 0)), f.x), mix(rnd(i + vec2(0, 1)), rnd(i + vec2(1, 1)), f.x), f.y); }
+    float many(vec2 p) { float s = 0.0, a = 0.5; for (int i = 0; i < 5; i++) { s += a * wave(p); p = mat2(1.6, 1.2, -1.2, 1.6) * p; a *= 0.5; } return s; }
+    float plaster(vec2 p) { vec2 q = p + 0.05 * vec2(many(p * 3.0), many(p * 3.0 + 9.0)); return many(q * vec2(5.0, 9.0)) * 0.55 + many(q * vec2(34.0, 15.0) + 3.0) * 0.20; }
+    float box(float x, float a, float b, float s) { return smoothstep(a - s, a + s, x) * smoothstep(b + s, b - s, x); }
+    // A leaf shadow: a pointed oval, blurred by its distance from the wall
+    float leaf(vec2 p, float turn, float len, float blur) { float c = cos(turn), s = sin(turn); p = mat2(c, -s, s, c) * p; float w = len * 0.30 * (1.0 - pow(abs(p.x / len), 1.7)); return smoothstep(blur, -blur, abs(p.y) - max(w, -blur)) * smoothstep(len + blur, len - blur, abs(p.x)); }
+    void main() {
+      float asp = uBox.x / uBox.y; vec2 p = vec2((v.x - 0.5) * asp, v.y - 0.5); float day = uDay;
+      // Where the sunray through this point of the wall crossed the window
+      float lean = mix(0.62, -0.46, day), drop = mix(0.10, 0.34, abs(day - 0.45) * 1.8); vec2 w = vec2(p.x - lean * p.y - mix(mix(0.10, 0.34, day), 0.02, uSlim), p.y + p.x * mix(-0.20, 0.24, day) + drop * 0.25);
+      float far = clamp(0.55 - w.y * 0.7 + abs(w.x) * 0.15, 0.2, 1.3), soft = 0.006 + 0.018 * far, half_ = mix(0.46, 0.40, uSlim);
+      float pane = box(w.x, -half_, half_, soft) * box(w.y, -0.47, 0.60, soft * 1.3); pane *= 1.0 - 0.96 * box(w.x, -0.014, 0.014, soft * 0.8);
+      float step_ = 0.082, q = w.y / step_ + 0.12 * sin(w.x * 1.7), gap = uOpen * 0.47, blur = 0.05 + 0.20 * far, c = abs(fract(q) - 0.5), lines = smoothstep(gap + blur, gap - blur, c) * smoothstep(-0.02, 0.10, gap + 0.012);
+      float cords = 1.0; for (int i = -1; i <= 1; i += 2) cords *= 1.0 - 0.5 * box(w.x, float(i) * half_ * 0.5 - 0.0022, float(i) * half_ * 0.5 + 0.0022, 0.004 + 0.004 * far);
+      float shade = 0.0, t = uTime; vec2 b = w * vec2(1.0, 0.95) - vec2(mix(0.30, -0.28, step(0.7, day)) * (1.0 - uSlim * 0.5), 0.22);
+      for (int i = 0; i < 26; i++) { float n = float(i), a = n * 2.399, r = 0.070 * sqrt(n); vec2 at = vec2(cos(a) * 1.35, sin(a) * 0.95) * r + 0.03 * vec2(rnd(vec2(n, 1.0)), rnd(vec2(n, 2.0))); float g = rnd(vec2(n, 5.0)); at += uWind * vec2(0.030 * sin(t * 2.1 + n * 0.9), 0.018 * sin(t * 2.9 + n * 1.7)) * (0.4 + r * 3.0); shade = 1.0 - (1.0 - shade) * (1.0 - 0.82 * leaf(b - at, 0.9 + g * 2.4 + uWind * 0.35 * sin(t * 2.5 + n), 0.066 + 0.050 * g, 0.008 + 0.022 * g)); }
+      float twig = smoothstep(0.012, 0.0, abs(b.y - 0.35 * b.x + 0.08 * sin(b.x * 6.0 + uWind * 0.2 * sin(t * 2.0))) - 0.002) * box(b.x, -0.3, 0.55, 0.05); shade = max(shade, twig * 0.6);
+      float sun = pane * lines * cords * (1.0 - shade * 0.86);
+      float e = 1.4 / uBox.y, h0 = plaster(p), hx = plaster(p + vec2(e, 0.0)) - h0, hy = plaster(p + vec2(0.0, e)) - h0, rake = dot(vec2(hx, hy) / e, normalize(vec2(lean, 0.8))) * 0.0125;
+      vec3 wall = vec3(0.905, 0.872, 0.812) * (0.955 + 0.09 * many(p * 2.3 + 4.0)); vec3 gold = mix(mix(vec3(1.10, 0.95, 0.66), vec3(1.10, 1.03, 0.86), smoothstep(0.0, 0.45, day)), vec3(1.16, 0.70, 0.38), smoothstep(0.45, 1.0, day)), cool = mix(vec3(0.70, 0.725, 0.765), vec3(0.70, 0.655, 0.70), smoothstep(0.45, 1.0, day));
+      float bounce = 0.10 * exp(-dot(w, w) * 1.6) * (0.35 + uOpen); vec3 c3 = wall * (cool * (0.93 + 0.12 * v.y + rake * 0.5) + gold * bounce); c3 = mix(c3, wall * gold * (1.0 + rake * 0.75), sun);
+      o = vec4(min(c3, 1.0) + (rnd(gl_FragCoord.xy) - 0.5) / 130.0, 1.0);
+    }`;
+  function start() {
+    const s = sheet(canvas, WALL); let open = 0, vo = 0, day = 0.45, vd = 0, time = 3, wind = still.matches ? 0 : 0.9;
+    const want = () => [Number(slider.value) / 100, Number($('input[type=radio]:checked').value)];
+    const m = motor(canvas, {
+      size(W, H, k) { s.size(W, H, k); s.set({ uSlim: matchMedia('(max-width: 767px), (max-width: 1023px) and (orientation: portrait)').matches ? 1 : 0 }); },
+      step(dt) { const [a, b] = want(); if (still.matches) { open = a; day = b; wind = 0; return false; } vo += ((a - open) * 46 - vo * 11) * dt; open += vo * dt; vd += ((b - day) * 9 - vd * 5.4) * dt; day += vd * dt; time += dt; wind = Math.max(0, wind * Math.exp(-dt * 0.45) - dt * 0.02); const rest = Math.abs(a - open) + Math.abs(vo) * 0.1 + Math.abs(b - day) + Math.abs(vd) * 0.2 < 0.0012; if (rest) { open = a; day = b; } return !rest || wind > 0; },
+      draw() { s.set({ uOpen: Math.max(0, open), uDay: day, uTime: time, uWind: wind }); s.draw(); },
+    });
+    slider.addEventListener('input', () => { tell(); m.wake(); }); for (const r of $$('input[type=radio]')) r.addEventListener('change', m.wake); let from = null, px = null;
+    canvas.addEventListener('pointerdown', (e) => { if (e.button) return; from = [e.clientY, Number(slider.value)]; canvas.setPointerCapture(e.pointerId); });
+    root.addEventListener('pointermove', (e) => { if (from) { slider.value = from[1] - ((e.clientY - from[0]) / canvas.clientHeight) * 130; tell(); m.wake(); } else if (px && !still.matches) { wind = Math.min(1, wind + Math.hypot(e.clientX - px[0], e.clientY - px[1]) * 0.0009); m.wake(); } px = [e.clientX, e.clientY]; });
+    for (const t of ['pointerup', 'pointercancel']) canvas.addEventListener(t, () => { from = null; });
+  }
+  try { start(); } catch (e) { console.info('Shown as a still picture:', e.message); }
+})();
+</script>
+</body>
+</html>

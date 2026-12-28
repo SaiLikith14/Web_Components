@@ -1,0 +1,190 @@
+=== meta
+{ dir: 'hero-sections/40-big-letters', p: 'bbr', title: 'Big Letters', brand: 'Big Breath', style: 'Any word blown up in foil', diff: 'advanced', genre: 'playful', three: '0.184.0',
+  summary: 'Type a word and it is blown up as shiny foil balloons that float, bump and swing on their ribbons.',
+  interaction: 'Type up to eight letters, choose a foil, and push the balloons around.',
+  live: 'Order · an empty word gets a message instead of a dead button',
+  fonts: ['Titan One', 'Belanosima:wght@400;600'],
+  sig: 'letters inflated from the shape of any glyph, wrinkles at the seam included',
+  crit: 'P5 H4 E5 S5 R4 V5 · weakest: H, the balloons shout louder than the headline, so the headline sits on the brightest part',
+  doc: {
+    what: 'Build a hero for Big Breath, a fictional shop that sells foil letter balloons. The visitor types a word and every letter is blown up as a mirror-like foil balloon with wrinkles along its seam, held by a ribbon.',
+    comp: 'The word floats across the upper two thirds of the screen, as wide as it can be. All ribbons run together to one knot at the bottom, in the middle. The headline stands at the bottom left over two lines, and the form at the bottom right: the word, the foil and the button. On phones long words break into two rows, and the text follows below.',
+    art: 'A photo studio with a paper sweep: hot pink at the top falls through coral into warm yellow light on the floor. The foil mirrors softboxes, so each letter has hard white streaks and dark edges. Foils: cobalt, cherry, gold and silver. Titan One for the balloons and the headline, Belanosima for the rest. Ink is a dark plum.',
+    inter: 'Typing changes the balloons at once: a new letter swells up from flat with a small overshoot, a removed one shrinks. The pointer pushes balloons aside, a press punches one back, and all swing home on a soft spring. The price follows the number of letters. The word is filtered to letters, numbers and a few signs.',
+    acc: 'The headline is a real h1. The word is a labelled text field, the foils are radio buttons, and the price is announced. The balloons are decoration for screen readers, because the field holds the same word. With reduced motion they hang still. Without WebGL or scripting the word is set in the same face, large and flat, on the same studio light.',
+    content: 'Headline: "Blow it out of proportion." Sentence: "Foil letters for news too big for a card." Button: "Order WOW!, $16", counted from the word at four dollars a letter. Say that the shop is a sample.',
+    accept: ['Any letter or number becomes a closed, round balloon without holes in its skin.', 'The word always fits the screen, from one letter to eight.', 'The price is always the number of letters times four.', 'Balloons come to rest a few seconds after the last touch.', 'The headline, the sentence and the button are visible at 1280 by 800.'] } }
+=== css
+:root {
+  --bbr-bg: oklch(78% 0.16 50);
+  --bbr-top: oklch(60% 0.23 2);
+  --bbr-mid: oklch(71% 0.19 32);
+  --bbr-floor: oklch(88% 0.155 88);
+  --bbr-glow: oklch(95% 0.11 95);
+  --bbr-ink: oklch(24% 0.09 350);
+  --bbr-paper: oklch(98% 0.015 80);
+  --bbr-cobalt: oklch(46% 0.21 262);
+  --bbr-cherry: oklch(53% 0.22 22);
+  --bbr-gold: oklch(78% 0.15 78);
+  --bbr-silver: oklch(86% 0.008 80);
+  --bbr-focus: var(--bbr-ink);
+  --bbr-big: "Titan One", "Arial Black", system-ui, sans-serif;
+  --bbr-font: Belanosima, "Trebuchet MS", system-ui, sans-serif;
+}
+
+.bbr { position: relative; height: 100svh; min-height: 680px; overflow: clip; container-type: inline-size; background: radial-gradient(70% 34% at 50% 92%, var(--bbr-glow), transparent), linear-gradient(var(--bbr-top), var(--bbr-mid) 46%, var(--bbr-floor) 78%); }
+.bbr-brand { position: absolute; left: 40px; top: 24px; z-index: 2; color: var(--bbr-paper); font: 400 1.5rem/1.2 var(--bbr-big); }
+.bbr-stage { position: absolute; inset: 0; }
+.bbr-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; }
+.bbr-flat { position: absolute; left: 0; right: 0; top: 30%; text-align: center; color: var(--bbr-cobalt); font: 400 min(19cqi, 34svh)/1 var(--bbr-big); }
+.bbr[data-live] .bbr-flat { opacity: 0; }
+.bbr-words { position: absolute; left: 40px; bottom: 40px; z-index: 2; width: min(48cqi, 680px); pointer-events: none; }
+.bbr-words h1 { font: 400 min(5.6cqi, 5.5rem)/0.98 var(--bbr-big); letter-spacing: -0.01em; }
+.bbr-words p { margin-top: 12px; font-size: 1.375rem; line-height: 1.3; }
+.bbr-form { position: absolute; right: 40px; bottom: 40px; z-index: 2; width: 372px; display: grid; gap: 12px; }
+.bbr-form label { font-size: 1.0625rem; font-weight: 600; }
+.bbr-word { width: 100%; min-height: 56px; margin-top: 4px; padding: 0 20px; border: 3px solid var(--bbr-ink); border-radius: 28px; background: var(--bbr-paper); color: var(--bbr-ink); font: 400 1.5rem/1.2 var(--bbr-big); letter-spacing: 0.02em; text-transform: uppercase; }
+.bbr-foils { display: flex; align-items: center; gap: 4px; }
+.bbr-foils legend { float: left; margin-right: 12px; font-size: 1.0625rem; font-weight: 600; }
+.bbr-foils label { position: relative; width: 44px; height: 44px; cursor: pointer; }
+.bbr-foils input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.bbr-foils span { position: absolute; inset: 6px; border: 3px solid var(--bbr-ink); border-radius: 50%; background: var(--c); }
+.bbr-foils label:hover span { transform: scale(1.12); }
+.bbr-foils input:checked + span { box-shadow: 0 0 0 3px var(--bbr-paper), 0 0 0 6px var(--bbr-ink); }
+.bbr-foils input:focus-visible + span { outline: 3px solid var(--bbr-ink); outline-offset: 8px; }
+.bbr-go { min-height: 60px; padding: 0 24px; border: 0; border-radius: 30px; background: var(--bbr-ink); color: var(--bbr-paper); font: 600 1.25rem/1.2 var(--bbr-font); cursor: pointer; }
+.bbr-go:hover { background: var(--bbr-cobalt); }
+.bbr-go:active { transform: translateY(2px); }
+.bbr-note { min-height: 1.4em; font-size: 1rem; line-height: 1.4; }
+
+@media (max-width: 767px), (max-width: 1023px) and (orientation: portrait) {
+  .bbr { height: auto; min-height: 100svh; padding: 0 20px 28px; }
+  .bbr-brand { left: 20px; top: 20px; }
+  .bbr-stage { position: relative; inset: auto; height: min(50svh, 560px); min-height: 360px; margin: 0 -20px; }
+  .bbr-flat { top: 38%; font-size: 17cqi; }
+  .bbr-words { position: static; width: auto; }
+  .bbr-words h1 { font-size: min(12.4cqi, 5.5rem); }
+  .bbr-words p { font-size: 1.1875rem; }
+  .bbr-form { position: static; width: auto; margin-top: 20px; }
+}
+=== html
+<section class="bbr" aria-labelledby="bbr-title">
+  <p class="bbr-brand">Big Breath</p>
+  <div class="bbr-stage" aria-hidden="true"><p class="bbr-flat">WOW!</p><canvas></canvas></div>
+  <div class="bbr-words">
+    <h1 id="bbr-title">Blow it out of proportion.</h1>
+    <p>Foil letters for news too big for a card.</p>
+  </div>
+  <form class="bbr-form" novalidate>
+    <label>Your word<input class="bbr-word" type="text" value="WOW!" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="bbr-note"></label>
+    <fieldset class="bbr-foils">
+      <legend>Foil</legend>
+      <label><input type="radio" name="bbr-foil" value="cobalt" aria-label="Cobalt" checked><span style="--c: var(--bbr-cobalt)"></span></label>
+      <label><input type="radio" name="bbr-foil" value="cherry" aria-label="Cherry"><span style="--c: var(--bbr-cherry)"></span></label>
+      <label><input type="radio" name="bbr-foil" value="gold" aria-label="Gold"><span style="--c: var(--bbr-gold)"></span></label>
+      <label><input type="radio" name="bbr-foil" value="silver" aria-label="Silver"><span style="--c: var(--bbr-silver)"></span></label>
+    </fieldset>
+    <button class="bbr-go" type="submit" data-primary>Order WOW!, $16</button>
+    <p class="bbr-note" id="bbr-note" role="status">Four dollars a letter, air included. A sample shop.</p>
+  </form>
+</section>
+=== js
+const stage = $('.bbr-stage'), canvas = $('canvas'), field = $('.bbr-word'), go = $('.bbr-go'), note = $('.bbr-note'), flat = $('.bbr-flat'), still = matchMedia('(prefers-reduced-motion: reduce)');
+const slim = matchMedia('(max-width: 767px), (max-width: 1023px) and (orientation: portrait)'), PRICE = 4;
+let word = 'WOW!', change = () => {}, paint = () => {};
+field.addEventListener('input', () => {
+  const at = field.selectionStart, clean = field.value.toUpperCase().replace(/[^A-Z0-9!?&]/g, ''), off = field.value.length - clean.length; if (clean !== field.value) { field.value = clean; field.setSelectionRange(at - off, at - off); }
+  word = clean; flat.textContent = word; go.textContent = word ? `Order ${word}, $${word.length * PRICE}` : 'Order a word'; note.textContent = off > 0 ? 'Letters, numbers and ! ? & only.' : 'Four dollars a letter, air included. A sample shop.'; change();
+});
+$('form').addEventListener('submit', (e) => { e.preventDefault(); note.textContent = word ? `${word} is in your bag, ${word.length * PRICE} dollars. Nothing is really sold here.` : 'Type a word first. One letter will do.'; if (!word) field.focus(); });
+
+function start(T) {
+  const FACE = '"Titan One"', PX = 104, shapes = new Map();
+  // Blows up one letter. The height of a skin under pressure solves a simple equation on the shape of the glyph,
+  // so round parts swell, thin parts stay thin, and every letter works.
+  function inflate(ch) {
+    if (shapes.has(ch)) return shapes.get(ch);
+    const c = document.createElement('canvas'), g = c.getContext('2d', { willReadFrequently: true }); g.font = `400 ${PX}px ${FACE}`; const m = g.measureText(ch), pad = 5, left = Math.ceil(m.actualBoundingBoxLeft) + pad, up = Math.ceil(m.actualBoundingBoxAscent) + pad;
+    const w = (c.width = left + Math.ceil(m.actualBoundingBoxRight) + pad), h = (c.height = up + Math.ceil(m.actualBoundingBoxDescent) + pad); g.font = `400 ${PX}px ${FACE}`; g.filter = 'blur(1.1px)'; g.fillText(ch, left, up);
+    const px = g.getImageData(0, 0, w, h).data, a = new Float32Array(w * h), u = new Float32Array(w * h); for (let i = 0; i < a.length; i++) a[i] = px[i * 4 + 3] / 255;
+    const inside = (i) => a[i] > 0.5; for (let n = 0; n < 260; n++) for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) { const i = y * w + x; if (inside(i)) u[i] += 1.82 * ((u[i - 1] + u[i + 1] + u[i - w] + u[i + w] + 1) / 4 - u[i]); }
+    // Skin: cells inside the glyph, cut exactly along its outline
+    const pos = [], ix = [], front = new Map(), back = new Map(), rims = new Map(), rim = [];
+    const deep = (i, side) => { const map = side > 0 ? front : back; if (!map.has(i)) { map.set(i, pos.length / 3); pos.push(i % w, -Math.floor(i / w), side * Math.sqrt(2 * u[i]) * 0.86); } return map.get(i); };
+    const cut = (i, j) => { const key = i < j ? i * 1e6 + j : j * 1e6 + i; if (!rims.has(key)) { const t = (0.5 - a[i]) / (a[j] - a[i]), x = (i % w) + ((j % w) - (i % w)) * t, y = Math.floor(i / w) + (Math.floor(j / w) - Math.floor(i / w)) * t; rims.set(key, pos.length / 3); rim.push(pos.length / 3); pos.push(x, -y, 0); } return rims.get(key); };
+    for (let y = 0; y < h - 1; y++) for (let x = 0; x < w - 1; x++) {
+      const q = [y * w + x, (y + 1) * w + x, (y + 1) * w + x + 1, y * w + x + 1]; if (!q.some(inside)) continue;
+      for (const side of [1, -1]) { const p = []; q.forEach((i, k) => { const j = q[(k + 1) % 4]; if (inside(i)) p.push(deep(i, side)); if (inside(i) !== inside(j)) p.push(cut(i, j)); }); for (let k = 1; k < p.length - 1; k++) side > 0 ? ix.push(p[0], p[k], p[k + 1]) : ix.push(p[0], p[k + 1], p[k]); }
+    }
+    // Foil puckers along its seam: folds run straight in from the nearest point of the outline
+    const noise = (x, y) => { const s = (i, j) => { const v = Math.sin(i * 127.1 + j * 311.7) * 43758.5453; return v - Math.floor(v); }, i = Math.floor(x), j = Math.floor(y), f = x - i, k = y - j, e = f * f * (3 - 2 * f), r = k * k * (3 - 2 * k); return (s(i, j) * (1 - e) + s(i + 1, j) * e) * (1 - r) + (s(i, j + 1) * (1 - e) + s(i + 1, j + 1) * e) * r; };
+    const ex = rim.map((i) => pos[i * 3]), ey = rim.map((i) => pos[i * 3 + 1]);
+    for (const map of [front, back]) for (const i of map.values()) { const x = pos[i * 3], y = pos[i * 3 + 1]; let best = 1e9, k = 0; for (let n = 0; n < ex.length; n++) { const d = (ex[n] - x) ** 2 + (ey[n] - y) ** 2; if (d < best) { best = d; k = n; } } const d = Math.sqrt(best); pos[i * 3 + 2] *= 1 + (noise(ex[k] * 0.34 + 9, ey[k] * 0.34) - 0.5) * 0.72 * Math.exp(-d / 4.6) + (noise(x * 0.06, y * 0.06 + 40) - 0.5) * 0.1; }
+    const k = 1 / (PX * 0.72), high = up - pad, cx = w / 2; for (let i = 0; i < pos.length; i += 3) { pos[i] = (pos[i] - cx) * k; pos[i + 1] = (pos[i + 1] + pad + high / 2) * k; pos[i + 2] *= k; }
+    const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); geo.setIndex(ix); geo.computeVertexNormals();
+    const made = { geo, wide: (w - pad * 2) * k }; shapes.set(ch, made); return made;
+  }
+
+  const renderer = new T.WebGLRenderer({ canvas, alpha: true, antialias: true }), scene = new T.Scene(), camera = new T.PerspectiveCamera(24, 1, 0.1, 60); renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+  // The studio that the foil mirrors: the paper sweep, two softboxes, a strip light and a dark corner
+  const studio = new T.Scene(), dome = new T.SphereGeometry(12, 32, 24), tint = []; const stops = [[-1, [1.7, 1.45, 1.05]], [-0.35, [1.25, 0.95, 0.75]], [0.1, [0.7, 0.4, 0.42]], [0.55, [0.4, 0.16, 0.24]], [1, [0.14, 0.04, 0.08]]];
+  for (let i = 0; i < dome.attributes.position.count; i++) { const y = dome.attributes.position.getY(i) / 12; let n = 0; while (n < stops.length - 2 && y > stops[n + 1][0]) n++; const [y0, c0] = stops[n], [y1, c1] = stops[n + 1], t = (y - y0) / (y1 - y0); tint.push(...c0.map((v, q) => v + (c1[q] - v) * t)); }
+  dome.setAttribute('color', new T.Float32BufferAttribute(tint, 3)); studio.add(new T.Mesh(dome, new T.MeshBasicMaterial({ vertexColors: true, side: T.BackSide })));
+  const lamp = (w, h, x, y, z, power, c = [1, 0.97, 0.93]) => { const l = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(...c.map((v) => v * power)), side: T.DoubleSide })); l.position.set(x, y, z); l.lookAt(0, 0, 0); studio.add(l); };
+  lamp(5, 3.2, -4.5, 6, 6, 9); lamp(1.1, 9, 8, 1.5, 4, 8); lamp(7, 0.7, 1, -5.5, 6, 4, [1, 0.8, 0.45]); lamp(3.4, 6, -8.5, -1, 1, 0.02); lamp(2, 2, 3, 8, 2, 6, [1, 0.72, 0.8]);
+  const pm = new T.PMREMGenerator(renderer); scene.environment = pm.fromScene(studio, 0.012).texture;
+  const FOIL = { cobalt: [0.03, 0.17, 1], cherry: [0.88, 0.02, 0.07], gold: [1, 0.6, 0.12], silver: [0.92, 0.92, 0.94] };
+  const skin = new T.MeshPhysicalMaterial({ metalness: 1, roughness: 0.15, envMapIntensity: 1.15 }), band = new T.MeshStandardMaterial({ metalness: 0.7, roughness: 0.35, side: T.DoubleSide });
+  const dust = document.createElement('canvas'); dust.width = dust.height = 128; { const g = dust.getContext('2d'), r = g.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, 'rgb(90 0 30 / 0.55)'); r.addColorStop(0.5, 'rgb(90 0 30 / 0.2)'); r.addColorStop(1, 'rgb(90 0 30 / 0)'); g.fillStyle = r; g.fillRect(0, 0, 128, 128); }
+  const shade = new T.MeshBasicMaterial({ map: new T.CanvasTexture(dust), transparent: true, depthWrite: false }), spot = new T.PlaneGeometry(1, 1);
+  const SEG = 26;
+  let list = [], W = 0, H = 0, raf = 0, last = 0, seen = true, view = { w: 1, h: 1 }, knot = [0, -2];
+  function make(ch) {
+    const s = inflate(ch), m = new T.Mesh(s.geo, skin), g = new T.BufferGeometry(), ix = []; for (let i = 0; i < SEG; i++) ix.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 1, i * 2 + 3, i * 2 + 2);
+    g.setAttribute('position', new T.BufferAttribute(new Float32Array((SEG + 1) * 6), 3)); g.setIndex(ix); const string = new T.Mesh(g, band), under = new T.Mesh(spot, shade); string.frustumCulled = false; scene.add(m, string, under);
+    return { ch, wide: s.wide, m, string, under, x: 0, y: -3, z: 0, vx: 0, vy: 0, vz: 0, ax: 0, ay: 0, az: 0, wx: 0, wy: 0, wz: 0, s: 0, vs: 0, hx: 0, hy: 0, size: 1, fresh: true };
+  }
+  function toss(b) { scene.remove(b.m, b.string, b.under); b.string.geometry.dispose(); }
+  function place() {
+    const rows = slim.matches && list.length > 4 ? [list.slice(0, Math.ceil(list.length / 2)), list.slice(Math.ceil(list.length / 2))] : [list], gap = -0.02;
+    const wide = Math.max(...rows.map((r) => r.reduce((n, b) => n + b.wide + gap, -gap)), 0.1), k = Math.min((view.w * (slim.matches ? 0.92 : 0.875)) / wide, (view.h * (slim.matches ? 0.62 : 0.52)) / (rows.length * 1.12)), mid = view.h * (slim.matches ? (rows.length > 1 ? 0.1 : 0.03) : 0.165); knot = [0, -view.h * 0.5 - 0.1];
+    rows.forEach((r, j) => { let x = -(r.reduce((n, b) => n + b.wide + gap, -gap) * k) / 2; r.forEach((b, i) => { b.hx = x + (b.wide * k) / 2; b.hy = mid + ((rows.length - 1) / 2 - j) * 1.14 * k + Math.sin(i * 2.1 + j) * 0.035 * k; b.lean = Math.sin(i * 1.7 + 0.6 + j) * 0.075; b.turn = Math.sin(i * 2.6 + 1) * 0.16; b.size = k; x += (b.wide + gap) * k; if (b.fresh) { b.fresh = false; b.x = b.hx; b.y = b.hy - view.h * 0.14; b.az = b.lean * 3; } }); });
+  }
+  change = () => {
+    const next = [], old = [...list]; for (const [i, ch] of [...word].entries()) { let k = old[i]?.ch === ch ? i : -1; if (k < 0) k = old.findIndex((b, n) => b && b.ch === ch && word[n] !== ch); const b = k >= 0 ? old[k] : make(ch); if (k >= 0) old[k] = null; next.push(b); }
+    old.forEach((b) => b && toss(b)); list = next; place(); wake();
+  };
+  paint = () => { const c = FOIL[$('input[type=radio]:checked').value]; skin.color.setRGB(...c); band.color.setRGB(...c.map((v) => v * 0.8)); };
+  function pose() {
+    for (const b of list) {
+      const s = Math.max(0.02, b.s) * b.size; b.m.position.set(b.x, b.y, b.z); b.m.rotation.set(b.ax, b.turn + b.ay, b.lean + b.az); b.m.scale.set(s * (0.72 + 0.28 * b.s), s * (0.72 + 0.28 * b.s), s * b.s);
+      b.under.position.set(b.x * 1.03 + 0.06 * b.size, b.y - 0.17 * b.size, -0.9 * b.size); b.under.scale.set((b.wide + 0.7) * s, 1.65 * s, 1);
+      const p = b.string.geometry.attributes.position, a = b.lean + b.az, x0 = b.x + Math.sin(a) * 0.46 * s, y0 = b.y - Math.cos(a) * 0.46 * s, w = 0.011 * b.size; // a ribbon that hangs from the letter and twists on its way to the knot
+      for (let i = 0; i <= SEG; i++) { const t = i / SEG, e = 1 - (1 - t) ** 2.8, x = x0 + (knot[0] - x0) * e + Math.sin(t * 9 + b.hx * 3) * 0.022 * b.size * Math.sin(t * 3.14), y = y0 + (knot[1] - y0) * t, r = t * 11 + b.hx * 2; p.setXYZ(i * 2, x - w * Math.cos(r), y, b.z * (1 - t) - 0.1 * b.size - w * Math.sin(r)); p.setXYZ(i * 2 + 1, x + w * Math.cos(r), y, b.z * (1 - t) - 0.1 * b.size + w * Math.sin(r)); }
+      p.needsUpdate = true; b.string.geometry.computeVertexNormals();
+    }
+    renderer.render(scene, camera);
+  }
+  function frame(t) {
+    raf = 0; const dt = Math.min(0.034, (t - last) / 1000) / 2; last = t; let busy = false;
+    for (let n = 0; n < 2; n++) {
+      for (const b of list) {
+        b.vs += ((1 - b.s) * 90 - b.vs * 9) * dt; b.s += b.vs * dt; b.vx += ((b.hx - b.x) * 14 - b.vx * 1.9) * dt; b.vy += ((b.hy - b.y) * 14 - b.vy * 1.9) * dt; b.vz += (-b.z * 16 - b.vz * 2.1) * dt;
+        b.wx += (-b.ax * 15 - b.wx * 1.8) * dt; b.wy += (-b.ay * 13 - b.wy * 1.6) * dt; b.wz += (-b.az * 17 - b.wz * 1.8 - b.vx * 0.5 * dt) * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.z += b.vz * dt; b.ax += b.wx * dt; b.ay += b.wy * dt; b.az += b.wz * dt;
+      }
+      for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) { const p = list[i], q = list[j], dx = q.x - p.x, dy = q.y - p.y, d = Math.hypot(dx, dy, q.z - p.z) || 1, home = Math.hypot(q.hx - p.hx, q.hy - p.hy), need = Math.min(home, ((p.wide + q.wide) / 2) * p.size) * 0.97; if (d < need) { const f = ((need - d) * 60 * dt) / d; p.vx -= dx * f; p.vy -= dy * f; q.vx += dx * f; q.vy += dy * f; p.wy += f * 0.6; q.wy -= f * 0.6; } }
+    }
+    for (const b of list) if (Math.abs(1 - b.s) + Math.abs(b.vs) + Math.abs(b.x - b.hx) + Math.abs(b.y - b.hy) + Math.abs(b.z) + Math.abs(b.vx) + Math.abs(b.vy) + Math.abs(b.vz) + Math.abs(b.ax) + Math.abs(b.ay) + Math.abs(b.az) + Math.abs(b.wx) + Math.abs(b.wy) + Math.abs(b.wz) > 0.09) busy = true;
+    pose(); if (busy && seen) raf = requestAnimationFrame(frame);
+  }
+  function wake() { if (still.matches) { for (const b of list) Object.assign(b, { s: 1, x: b.hx, y: b.hy }); pose(); return; } if (!raf && seen) { last = performance.now() - 16; raf = requestAnimationFrame(frame); } }
+  let px = null; const spotAt = (e) => { const r = canvas.getBoundingClientRect(); return [((e.clientX - r.left) / W - 0.5) * view.w, (0.5 - (e.clientY - r.top) / H) * view.h]; };
+  canvas.addEventListener('pointermove', (e) => { const [x, y] = spotAt(e); if (px && !still.matches) { const dx = x - px[0], dy = y - px[1]; for (const b of list) { const rx = (x - b.x) / b.size, ry = (y - b.y) / b.size, k = Math.exp(-(rx * rx + ry * ry) * 5); if (k < 0.02) continue; const m = Math.min(1, 0.25 / Math.max(0.001, Math.hypot(dx, dy))) * k; b.vx += dx * m * 7; b.vy += dy * m * 7; b.wy += dx * m * 14 + rx * k * 0.2; b.wx -= dy * m * 14; b.wz -= (rx * dy - ry * dx) * m * -14; } wake(); } px = [x, y]; });
+  canvas.addEventListener('pointerleave', () => { px = null; });
+  canvas.addEventListener('pointerdown', (e) => { if (still.matches) return; const [x, y] = spotAt(e); for (const b of list) { const rx = (x - b.x) / b.size, ry = (y - b.y) / b.size, k = Math.exp(-(rx * rx + ry * ry) * 5); if (k > 0.05) { b.vz -= 5.5 * k * b.size; b.wy -= rx * 9 * k; b.wx += ry * 9 * k; b.vs -= 3.2 * k; } } wake(); });
+  function size() { W = canvas.clientWidth; H = canvas.clientHeight; renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(W, H, false); camera.aspect = W / H; camera.position.set(0, 0, 9); camera.updateProjectionMatrix(); view.h = 2 * 9 * Math.tan((12 * Math.PI) / 180); view.w = view.h * camera.aspect; place(); pose(); wake(); }
+  for (const r of $$('input[type=radio]')) r.addEventListener('change', () => { paint(); for (const b of list) b.vs -= 1.6; wake(); pose(); });
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) wake(); }).observe(canvas); canvas.addEventListener('webglcontextlost', () => { delete root.dataset.live; });
+  document.fonts.load(`400 100px ${FACE}`, 'WOW!').catch(() => {}).then(() => { paint(); change(); size(); root.dataset.live = ''; new ResizeObserver(() => { if (canvas.clientWidth !== W || canvas.clientHeight !== H) size(); }).observe(canvas); });
+}
+import('{{three}}').then(start).catch((e) => console.info('Shown without 3D:', e.message));

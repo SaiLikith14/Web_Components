@@ -1,0 +1,122 @@
+=== meta
+{ dir: 'hero-sections/49-keep-summer', p: 'icy', title: 'Keep Summer', brand: 'Cold Berry', style: 'Berries under a sheet of ice', diff: 'advanced', genre: 'playful', touch: 1,
+  summary: 'A photo of summer berries lies under real looking ice, and a warm hand melts the way to them.',
+  interaction: 'Move over the ice to melt it, and freeze it again with one button.',
+  live: 'Fill my freezer · the freezer can always be filled, so the button never waits',
+  fonts: ['Corben:wght@700', 'Kodchasan:wght@500;700'],
+  sig: 'ice that bends, clouds and cracks the photo below it',
+  crit: 'P5 H5 E5 S5 R5 V5 · weakest: H, bright berries fight dark words, so the ice under the words never melts through',
+  doc: {
+    what: 'Build a hero for Cold Berry, a fictional company that freezes fruit within hours of picking. A close photo of berries fills the screen, but it lies under a sheet of ice. The ice clouds the photo, bends it, has cracks and small bubbles, and melts where the pointer warms it.',
+    comp: 'The left half is thick, milky ice with the headline in two lines, the sentence and the button. Towards the right the ice gets thinner and a first hole shows the berries. The small button for new ice sits in the bottom right corner.',
+    art: 'Pale blue white ice and the deep reds, purples and blues of the berries, nothing else. The ink is a dark berry colour. Corben in bold for the headline, Kodchasan for the rest. The rim of the hole is wet and catches the light.',
+    inter: 'The ice melts one to one under the pointer with an uneven edge, and the water at the rim shines. After a pause it stays as it is. One button melts a hole by itself, the other lets the frost grow back from the edges.',
+    acc: 'The headline is a real h1 on ice that cannot melt away. Both buttons work from the keyboard. With reduced motion the ice changes at once. Without WebGL or scripting the photo stands beside a pale field with the words. The photo has a full description.',
+    content: 'Headline: "Keep summer for later." Sentence: "Picked at six, frozen by nine, and yours in February." Button: "Fill my freezer". Small buttons: "Melt a bit" and "Freeze it again". Name the photographer. Say that the shop is a sample.',
+    accept: ['Ice bends the photo and does not only lighten it.', 'The edge of a hole is uneven and wet.', 'The words can be read after any amount of melting.', 'New frost grows in from the edges.', 'The headline, the sentence and the button are visible at 1280 by 800.'] } }
+=== css
+:root {
+  --icy-bg: oklch(93% 0.022 225);
+  --icy-ink: oklch(27% 0.11 345);
+  --icy-berry: oklch(48% 0.2 10);
+  --icy-snow: oklch(98.5% 0.006 225);
+  --icy-focus: var(--icy-ink);
+  --icy-big: Corben, "Cooper Black", Georgia, serif;
+  --icy-font: Kodchasan, "Avenir Next", system-ui, sans-serif;
+}
+
+.icy { position: relative; height: 100svh; min-height: 640px; overflow: clip; container-type: inline-size; background: var(--icy-bg); }
+.icy img { position: absolute; right: 0; top: 0; width: 42%; height: 100%; object-fit: cover; }
+.icy canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; touch-action: pan-y; }
+.icy[data-live] canvas { opacity: 1; }
+.icy[data-live] img { visibility: hidden; }
+.icy-say { position: absolute; left: 40px; top: 28px; bottom: 40px; display: flex; flex-direction: column; align-items: start; pointer-events: none; }
+.icy-say > * { pointer-events: auto; }
+.icy-brand { font-size: 1.125rem; font-weight: 700; }
+.icy h1 { margin: auto 0 0 -0.04em; font: 700 min(9cqi, 19svh)/1 var(--icy-big); letter-spacing: -0.045em; pointer-events: none; }
+.icy h1 span { display: block; white-space: nowrap; }
+.icy-line { margin-top: 28px; max-width: 21em; font-size: 1.25rem; font-weight: 500; line-height: 1.4; }
+.icy-go { margin-top: 28px; min-height: 58px; padding: 0 32px; border: 0; border-radius: 20px; background: var(--icy-berry); color: var(--icy-snow); font: 700 1.125rem/1.2 var(--icy-font); cursor: pointer; }
+.icy-more { position: absolute; right: 24px; bottom: 24px; display: flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 20px; background: var(--icy-snow); }
+.icy-more button { display: none; min-height: 44px; padding: 0 16px; border: 0; border-radius: 16px; background: none; color: var(--icy-ink); font: 700 1rem/1.2 var(--icy-font); cursor: pointer; }
+.icy[data-live] .icy-more button { display: block; }
+.icy-more a { color: inherit; }
+.icy-more p { padding: 0 16px; font-size: 0.875rem; line-height: 44px; }
+@media (hover: hover) and (pointer: fine) { .icy-go:hover { background: var(--icy-ink); } .icy-more button:hover { background: var(--icy-bg); } }
+
+@media (max-width: 767px), (max-width: 1023px) and (orientation: portrait) {
+  .icy { min-height: 700px; }
+  .icy img { width: 100%; height: 46%; top: auto; bottom: 0; }
+  .icy-say { left: 20px; right: 20px; top: 20px; bottom: auto; }
+  .icy h1 { margin-top: 28px; font-size: min(17cqi, 12svh); }
+  .icy h1 span { white-space: normal; }
+  .icy-line { margin-top: 16px; font-size: 1.125rem; }
+  .icy-go { margin-top: 20px; }
+  .icy-more { right: 12px; left: 12px; bottom: 12px; flex-wrap: wrap; justify-content: space-between; }
+}
+=== html
+<section class="icy" aria-labelledby="icy-title">
+  {{img:h49-berry:0:1800:crossorigin="anonymous" fetchpriority="high"}}
+  <canvas aria-hidden="true"></canvas>
+  <div class="icy-say">
+    <p class="icy-brand">Cold Berry</p>
+    <h1 id="icy-title"><span>Keep summer</span> <span>for later.</span></h1>
+    <p class="icy-line">Picked at six, frozen by nine, and yours in February. A sample shop.</p>
+    <button class="icy-go" type="button" data-primary>Fill my freezer</button>
+  </div>
+  <div class="icy-more"><button type="button" data-melt>Melt a bit</button><button type="button" data-freeze>Freeze it again</button><p>Photo {{by:h49-berry:0}}, {{unsplash}}</p></div>
+</section>
+=== js
+const canvas = $('canvas'), photo = $('img'), words = $('.icy-say'), still = matchMedia('(prefers-reduced-motion: reduce)');
+
+{{kit:sheet}}
+{{kit:motor}}
+const NOISE = `
+  float rnd(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+  float wave(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(rnd(i), rnd(i + vec2(1, 0)), f.x), mix(rnd(i + vec2(0, 1)), rnd(i + vec2(1, 1)), f.x), f.y); }
+  float many(vec2 p) { float s = 0.0, a = 0.5; for (int i = 0; i < 5; i++) { s += a * wave(p); p = mat2(1.6, 1.2, -1.2, 1.6) * p; a *= 0.5; } return s; }
+  // Frost feathers: thin ridges that branch
+  float feather(vec2 p) { float s = 0.0, a = 0.55; p += 0.6 * vec2(many(p * 0.7), many(p * 0.7 + 7.0)); for (int i = 0; i < 4; i++) { s += a * (1.0 - abs(2.0 * wave(p) - 1.0)); p = mat2(1.5, 1.35, -1.35, 1.5) * p; a *= 0.52; } return s; }
+  float crack(vec2 p, out float side) { p += 0.18 * vec2(many(p * 2.0), many(p * 2.0 + 4.0)); vec2 i = floor(p), f = fract(p); float a = 9.0, b = 9.0; vec2 ca, cb; for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) { vec2 g = vec2(x, y), c = g + vec2(rnd(i + g), rnd(i + g + 31.0)) - f; float d = dot(c, c); if (d < a) { b = a; cb = ca; a = d; ca = c; } else if (d < b) { b = d; cb = c; } } side = rnd(floor(ca * 9.0) + i); return dot(0.5 * (ca + cb), normalize(cb - ca)); }
+  float body(vec2 p) { return many(p * 3.4) * 0.8 + many(p * 9.0 + 3.0) * 0.22; }`;
+// Everything in the ice that never changes is worked out once and kept in two pictures
+const BAKE = NOISE + `
+  uniform float uPart;
+  void main() {
+    vec2 p = vec2(v.x * uBox.x / uBox.y, v.y); if (uPart < 0.5) { float e = 0.004; vec2 g = vec2(body(p + vec2(e, 0.0)) - body(p - vec2(e, 0.0)), body(p + vec2(0.0, e)) - body(p - vec2(0.0, e))) / (2.0 * e); o = vec4(g / 12.0 + 0.5, feather(p * 5.0), 1.0); return; }
+    float side, k = crack(p * 2.1, side), k2 = crack(p * 5.3 + 3.0, side); float lines = smoothstep(0.012, 0.0, k) * 0.9 + smoothstep(0.016, 0.0, k2) * 0.35 * step(0.5, wave(p * 2.0)); lines *= 0.35 + 0.65 * wave(p * 6.0);
+    vec2 b = p * 26.0, bi = floor(b), bf = fract(b) - 0.5 - 0.3 * (vec2(rnd(bi), rnd(bi + 4.0)) - 0.5); float br = 0.05 + 0.16 * rnd(bi + 8.0), bd = length(bf), bub = step(0.70, rnd(bi + 12.0)) * (smoothstep(br, br - 0.05, bd) * 0.18 + smoothstep(0.05, 0.0, abs(bd - br)) * 0.40); o = vec4(lines, bub, many(p * 11.0), 1.0);
+  }`;
+const ICE = `
+  uniform sampler2D uPhoto, uIce, uA, uB; uniform vec2 uFit; uniform vec4 uKeep;
+  float soft; // uneven border of the ice that stays under the words
+  float sheet(vec2 q) { float t = texture(uIce, q).r; vec2 d = abs(q - uKeep.xy) - uKeep.zw; d.x *= uBox.x / uBox.y; return mix(t, 1.0, (1.0 - smoothstep(0.0, 0.11, length(max(d + 0.04, 0.0)) + soft)) * 0.94); }
+  void main() {
+    vec4 A = texture(uA, v), B = texture(uB, v); soft = 0.20 * (texture(uB, v * 0.33).b - 0.42); vec2 p = vec2(v.x * uBox.x / uBox.y, v.y), px = vec2(1.8) / uBox, g = (A.xy - 0.5) * 12.0; float f = A.z, lines = B.x, bub = B.y, t = sheet(v), rough = (B.z - 0.5) * 0.34, ice = smoothstep(0.26, 0.36, t + rough * 0.5), thick = ice * smoothstep(0.34, 1.0, t);
+    float tx = sheet(v + vec2(px.x * 3.0, 0.0)) - sheet(v - vec2(px.x * 3.0, 0.0)), ty = sheet(v + vec2(0.0, px.y * 3.0)) - sheet(v - vec2(0.0, px.y * 3.0));
+    vec2 uv = (v - 0.5) * uFit + 0.5, bend = g * 0.0055 * ice + vec2(tx, ty) * 0.05 * ice; vec3 c = textureLod(uPhoto, uv, 0.0).rgb; c *= 1.0 + 0.10 * (1.0 - ice);
+    vec3 below = textureLod(uPhoto, uv + bend, 0.8 + 4.6 * thick).rgb; below = mix(below, textureLod(uPhoto, uv + bend * 1.7, 5.0).rgb, 0.10 + 0.25 * thick);
+    float milk = clamp(0.06 + 0.86 * thick + 0.34 * (f - 0.55), 0.0, 1.0); vec3 snow = vec3(0.86, 0.925, 0.965) + 0.10 * (f - 0.5); vec3 frozen = mix(below * vec3(0.86, 0.95, 1.05) + 0.06, snow, milk); frozen += (lines * 0.22 + bub * 0.35) * (1.0 - 0.6 * milk) + lines * 0.045;
+    vec3 n = normalize(vec3(-g * 0.13 - vec2(tx, ty) * 5.0, 1.0)); float shine = pow(max(dot(n, normalize(vec3(-0.42, 0.60, 0.70))), 0.0), 38.0); frozen += shine * 0.34; frozen *= 0.94 + 0.10 * dot(n, vec3(-0.4, 0.7, 0.5));
+    float rim = smoothstep(0.0, 0.5, ice) * smoothstep(1.0, 0.45, ice), wet = smoothstep(0.17, 0.27, t + rough * 0.5) * (1.0 - ice); c = mix(c, textureLod(uPhoto, uv + vec2(tx, ty) * 0.10, 0.6).rgb * 0.66, wet); // a dark wet line in front of the rim
+    c = mix(c, frozen, ice); c += rim * vec3(0.45, 0.50, 0.52) * (0.35 + 0.65 * max(dot(normalize(vec2(tx, ty) + 1e-5), normalize(vec2(0.5, -0.8))), 0.0)); c += wet * pow(texture(uB, v * 3.0).b * 1.22, 8.0) * 0.7;
+    o = vec4(clamp(c, 0.0, 1.0), 1.0);
+  }`;
+function start() {
+  const s = sheet(canvas, ICE), map = document.createElement('canvas'), g = map.getContext('2d'); const base = (a = 1) => { const f = slim() ? g.createLinearGradient(0, map.height * 0.42, 0, map.height * 0.78) : g.createLinearGradient(map.width * 0.42, 0, map.width * 0.86, map.height * 0.2); f.addColorStop(0, `rgb(255 255 255 / ${a})`); f.addColorStop(1, `rgb(132 132 132 / ${a})`); return f; }; let W = 0, H = 0, wet = true, path = [], clock = 0, frost = 0, from = null, first = true; s.picture('uPhoto', 0, photo, { mip: true });
+  function bake(w, h, k) { const c = document.createElement('canvas'), b = sheet(c, BAKE); b.size(w, h, k); for (const [i, n] of ['uA', 'uB'].entries()) { b.set({ uPart: i }); b.draw(); s.picture(n, 2 + i, c, { wrap: s.gl.MIRRORED_REPEAT }); } b.gl.getExtension('WEBGL_lose_context')?.loseContext(); }
+  const slim = () => W < 768 || W < H, warm = (x, y, r, a) => { const k = map.width / W, f = g.createRadialGradient(x * k, y * k, 0, x * k, y * k, r * k); f.addColorStop(0, `rgb(0 0 0 / ${a})`); f.addColorStop(0.55, `rgb(0 0 0 / ${a * 0.55})`); f.addColorStop(1, 'rgb(0 0 0 / 0)'); g.fillStyle = f; g.fillRect((x - r) * k, (y - r) * k, 2 * r * k, 2 * r * k); wet = true; };
+  const rub = (x0, y0, x1, y1, r, a) => { const n = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0) / (r * 0.22))); for (let i = 1; i <= n; i++) warm(x0 + ((x1 - x0) * i) / n, y0 + ((y1 - y0) * i) / n, r, a); }, hand = () => Math.max(46, Math.min(W, H) * 0.105);
+  const hole = (cx, cy, wide, high, time, a = 0.3) => { for (let i = 0; i < 130; i++) { const t = i / 130, r = Math.sqrt(t), q = t * 34; path.push([clock + t * time, cx + Math.cos(q) * r * wide, cy + Math.sin(q) * r * high, hand() * 1.5, a]); } m.wake(); };
+  const m = motor(canvas, {
+    size(w, h, k) { const old = W ? Object.assign(document.createElement('canvas'), { width: map.width, height: map.height }) : null; if (old) old.getContext('2d').drawImage(map, 0, 0); W = w; H = h; s.size(W, H, k); bake(W, H, k); map.width = 480; map.height = Math.round((480 * H) / W); g.fillStyle = base(); g.fillRect(0, 0, map.width, map.height); if (old) g.drawImage(old, 0, 0, map.width, map.height); wet = true; const a = W / H, b = photo.naturalWidth / photo.naturalHeight, box = root.getBoundingClientRect(), q = words.getBoundingClientRect(), t = $('h1').getBoundingClientRect(), z = $('.icy-go').getBoundingClientRect(); s.set({ uFit: a > b ? [1, b / a] : [a / b, 1], uKeep: [(q.left - box.left + t.width * 0.5) / W, 1 - ((t.top + z.bottom) / 2 - box.top) / H, (t.width * 0.5 + 6) / W, ((z.bottom - t.top) / 2 + 6) / H] }); },
+    step(dt) { clock += still.matches ? 99 : dt; path = path.filter(([t, x, y, r, a]) => { if (t > clock) return true; warm(x, y, r, a); return false; }); if (frost > 0) { frost = still.matches ? 0 : Math.max(0, frost - dt / 1.9); const t = 1 - frost, q = Math.min(map.width, map.height); g.lineWidth = q * 0.09; for (let i = 0; i < 9; i++) { g.strokeStyle = base(0.10 + 0.02 * i); const d = t * 0.62 * Math.max(map.width, map.height) * (1 - i / 9); g.strokeRect(d, d, Math.max(0, map.width - 2 * d), Math.max(0, map.height - 2 * d)); } if (!frost) { g.fillStyle = base(); g.fillRect(0, 0, map.width, map.height); } else { g.fillStyle = base(0.05 * t); g.fillRect(0, 0, map.width, map.height); } wet = true; } return path.length > 0 || frost > 0; },
+    draw() { if (wet) { s.picture('uIce', 1, map); wet = false; } s.draw(); if (first) { first = false; } },
+  });
+  const at = (e) => { const b = canvas.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+  root.addEventListener('pointermove', (e) => { const p = at(e); if (from && !frost) rub(from[0], from[1], p[0], p[1], hand(), e.buttons ? 0.2 : 0.12); from = p; m.wake(); }); root.addEventListener('pointerleave', () => { from = null; }); root.addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse') from = null; });
+  const open = (time) => slim() ? hole(W * 0.60, H * 0.70, W * 0.34, H * 0.11, time) : hole(W * 0.845, H * 0.35, W * 0.135, H * 0.27, time); let n = 0;
+  $('[data-melt]').addEventListener('click', () => { n++; const q = (n * 0.618) % 1; if (slim()) hole(W * (0.2 + 0.6 * q), H * (0.62 + 0.2 * ((n * 0.37) % 1)), W * 0.2, H * 0.07, 1.1); else hole(W * (0.60 + 0.33 * q), H * (0.18 + 0.6 * ((n * 0.37) % 1)), W * 0.09, H * 0.13, 1.1); });
+  $('[data-freeze]').addEventListener('click', () => { path = []; frost = 1; m.wake(); }); clock = 0.6; open(1.7);
+}
+(photo.complete && photo.naturalWidth ? Promise.resolve() : new Promise((ok, no) => { photo.onload = ok; photo.onerror = () => no(new Error('no photo')); })).then(() => document.fonts.ready).then(start).catch((e) => console.info('Shown as a still picture:', e.message));

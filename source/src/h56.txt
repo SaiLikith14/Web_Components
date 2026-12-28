@@ -1,0 +1,103 @@
+=== meta
+{ dir: 'hero-sections/56-share-it-or-dont', p: 'cho', title: 'Share It. Or Don’t.', brand: 'Snap and Daughters', style: 'A chocolate bar that snaps', diff: 'advanced', genre: 'playful', touch: 1, three: '0.184.0',
+  summary: 'A dark chocolate bar lies in pink light and cocoa dust; every press snaps one piece off and counts.',
+  interaction: 'Press any piece to break it off, or use the button, until nothing is left to share.',
+  live: 'Hide one in my drawer · a bar can always be ordered, so the button never waits',
+  waive: ['dismissed F1 · Or don · the typeface draws its curly apostrophe like an opening quote, so the headline keeps the straight one', 'dismissed F4 · Snap · it belongs to the counter in the other corner and is small'],
+  fonts: ['Sour Gummy:wght@800', 'Red Rose:wght@500;700'],
+  sig: 'pieces that snap off, tumble and leave crumbs',
+  crit: 'P5 H5 E5 S5 R5 V5 · weakest: R, a bar that is eaten up leaves nothing, so a new bar is one press away',
+  doc: {
+    what: 'Build a hero for Snap and Daughters, a fictional maker of dark chocolate. A whole bar lies on a pink table, seen from above at an angle, with cocoa powder around it. Every piece is a real solid with rounded edges, a stamped S and a broken side. Pressing a piece snaps it off.',
+    comp: 'The bar lies at the right and runs out of the picture at the corner. The headline stands at the left in two lines of fat letters, the sentence and the button under it. At the bottom right a small counter says how many pieces are left and what that means.',
+    art: 'Hot pink light on a pink table, nearly black chocolate with soft window reflections, and cocoa dust. The ink is the brown of the chocolate, the button is cream. Sour Gummy for the headline, Red Rose for the rest.',
+    inter: 'A press makes the piece jump, turn over and land beside the bar with a small bounce, while crumbs fly and the bar gives a tiny kick. The button breaks off the next piece at the corner. When all are gone, a new bar slides in on request.',
+    acc: 'The headline is a real h1 on the plain table. The counter is announced. The button does what a press on the bar does. With reduced motion pieces change place at once. Without WebGL or scripting the words stand on the pink gradient.',
+    content: 'Headline: "Share it. Or don’t." Sentence: "Seventy percent cocoa, twenty four pieces, no judgement." Button: "Hide one in my drawer, $9". Counter lines from "24 left. Generous." to "None left. We saw that." Say that the price is a sample.',
+    accept: ['Any piece can be broken off, not only the next one.', 'Crumbs fall and stay on the table.', 'Shadows of pieces and bar fall on the pink table.', 'The counter always fits the bar.', 'The headline, the sentence and the button are visible at 1280 by 800.'] } }
+=== css
+:root {
+  --cho-bg: oklch(77% 0.15 5);
+  --cho-ink: oklch(24% 0.05 35);
+  --cho-light: oklch(87% 0.095 15);
+  --cho-deep: oklch(65% 0.19 3);
+  --cho-cream: oklch(97% 0.025 80);
+  --cho-focus: var(--cho-ink);
+  --cho-big: "Sour Gummy", "Cooper Black", system-ui, sans-serif;
+  --cho-font: "Red Rose", "Avenir Next", system-ui, sans-serif;
+}
+
+.cho { position: relative; height: 100svh; min-height: 640px; overflow: clip; container-type: inline-size; background: radial-gradient(80% 95% at 30% 18%, var(--cho-light), var(--cho-bg) 58%, var(--cho-deep)); }
+.cho canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; touch-action: pan-y; }
+.cho[data-live] canvas { opacity: 1; }
+.cho-say { position: absolute; left: 40px; top: 28px; bottom: 40px; display: flex; flex-direction: column; align-items: start; pointer-events: none; }
+.cho-say > button { pointer-events: auto; }
+.cho-brand { font-size: 1.125rem; font-weight: 700; }
+.cho h1 { margin: auto 0 0 -0.02em; font: 800 min(12cqi, 23svh)/0.86 var(--cho-big); letter-spacing: -0.035em; }
+.cho h1 span { display: block; white-space: nowrap; }
+.cho-line { margin-top: 28px; max-width: 18em; font-size: 1.25rem; font-weight: 500; line-height: 1.35; }
+.cho-go { margin-top: 24px; min-height: 60px; padding: 0 32px; border: 0; border-radius: 16px; background: var(--cho-cream); color: var(--cho-ink); font: 700 1.125rem/1.2 var(--cho-font); cursor: pointer; }
+.cho-left { display: none; position: absolute; right: 24px; bottom: 24px; align-items: center; gap: 8px; padding: 8px 8px 8px 20px; border-radius: 16px; background: var(--cho-ink); color: var(--cho-cream); }
+.cho[data-live] .cho-left { display: flex; }
+.cho-left p { min-width: 13em; font-weight: 500; }
+.cho-left button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 11px; background: var(--cho-bg); color: var(--cho-ink); font: 700 1rem/1.2 var(--cho-font); cursor: pointer; }
+@media (hover: hover) and (pointer: fine) { .cho-go:hover { background: var(--cho-ink); color: var(--cho-cream); } .cho-left button:hover { background: var(--cho-cream); } }
+
+@media (max-width: 767px), (max-width: 1023px) and (orientation: portrait) {
+  .cho { min-height: 700px; }
+  .cho-say { left: 20px; right: 20px; top: 20px; bottom: auto; }
+  .cho h1 { margin-top: 20px; font-size: min(23cqi, 14svh); }
+  .cho-line { margin-top: 16px; font-size: 1.125rem; }
+  .cho-go { margin-top: 16px; }
+  .cho-left { left: 12px; right: 12px; bottom: 12px; }
+  .cho-left p { flex: 1; min-width: 0; }
+}
+=== html
+<section class="cho" aria-labelledby="cho-title">
+  <canvas aria-hidden="true"></canvas>
+  <div class="cho-say">
+    <p class="cho-brand">Snap and Daughters</p>
+    <h1 id="cho-title"><span>Share it.</span> <span>Or don't.</span></h1>
+    <p class="cho-line">Seventy percent cocoa, twenty four pieces, no judgement. Sample price.</p>
+    <button class="cho-go" type="button" data-primary>Hide one in my drawer, $9</button>
+  </div>
+  <div class="cho-left"><p role="status">24 left. Generous.</p><button type="button" data-snap>Snap</button></div>
+</section>
+=== js
+const canvas = $('canvas'), says = $('.cho-left p'), snap = $('[data-snap]'), still = matchMedia('(prefers-reduced-motion: reduce)'), slim = matchMedia('(max-width: 767px), (max-width: 1023px) and (orientation: portrait)');
+const line = (n) => `${n || 'None'} left. ${n > 22 ? 'Generous.' : n > 17 ? 'Just tasting.' : n > 11 ? 'Still enough for two.' : n > 6 ? 'Who is counting?' : n > 1 ? 'It is too late to share.' : n ? 'Be honest.' : 'We saw that.'}`;
+
+{{kit:motor}}
+{{kit:studio}}
+function start(T) {
+  const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }); renderer.shadowMap.enabled = true; renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15;
+  const scene = new T.Scene(), camera = new T.PerspectiveCamera(28, 1, 1, 80); scene.environment = studio(T, renderer, '#e2738c', [[[-5, 7, -4], [7, 4], '#fff4ec', 16], [[6, 5, 3], [2, 8], '#ff9db4', 7], [[0, 3, 8], [9, 1.4], '#ffd9d9', 5]]); scene.environmentIntensity = 0.42;
+  const sun = new T.DirectionalLight('#fff0e4', 3.1); sun.position.set(-6, 9.5, -4.5); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 5; sun.shadow.normalBias = 0.02; Object.assign(sun.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9, near: 1, far: 30 }); scene.add(sun);
+  const table = new T.Mesh(new T.PlaneGeometry(60, 60).rotateX(-Math.PI / 2), new T.ShadowMaterial({ color: '#5a0620', opacity: 0.42 })); table.receiveShadow = true; scene.add(table);
+  let seed = 9; const rand = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+  // One piece: a flat foot, a rounded pillow on top with a stamped letter, all in one solid
+  const CW = 1.22, CH = 1.0, box = (w, h, r) => { const s = new T.Shape(), x = w / 2, y = h / 2; s.moveTo(-x + r, -y); s.lineTo(x - r, -y); s.quadraticCurveTo(x, -y, x, -y + r); s.lineTo(x, y - r); s.quadraticCurveTo(x, y, x - r, y); s.lineTo(-x + r, y); s.quadraticCurveTo(-x, y, -x, y - r); s.lineTo(-x, -y + r); s.quadraticCurveTo(-x, -y, -x + r, -y); return s; };
+  const stamp = document.createElement('canvas'); stamp.width = stamp.height = 256; { const g = stamp.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, 256, 256); g.filter = 'blur(2px)'; g.fillStyle = '#000'; g.strokeStyle = '#000'; g.lineWidth = 7; g.beginPath(); g.ellipse(128, 128, 84, 62, 0, 0, 7); g.stroke(); g.font = '800 104px "Sour Gummy", sans-serif'; g.textAlign = 'center'; g.fillText('S', 128, 164); }
+  const press = new T.CanvasTexture(stamp); press.offset.set(0.5, 0.5); press.repeat.set(1, 1);
+  const dark = new T.MeshPhysicalMaterial({ color: '#2c1208', roughness: 0.42, clearcoat: 0.28, clearcoatRoughness: 0.32 }), top = dark.clone(); top.bumpMap = press; top.bumpScale = 5; const dull = new T.MeshStandardMaterial({ color: '#2a1209', roughness: 0.82 }), torn = new T.MeshStandardMaterial({ color: '#4a2413', roughness: 0.95 });
+  const foot = new T.ExtrudeGeometry(box(CW - 0.012, CH - 0.012, 0.012), { depth: 0.17, bevelEnabled: false }).rotateX(-Math.PI / 2), pillow = new T.ExtrudeGeometry(box(CW - 0.42, CH - 0.42, 0.05), { depth: 0.06, bevelEnabled: true, bevelThickness: 0.17, bevelSize: 0.17, bevelSegments: 7, curveSegments: 8 }).rotateX(-Math.PI / 2).translate(0, 0.20, 0);
+  const bar = new T.Group(), pieces = []; scene.add(bar); const COLS = 4, ROWS = 6; for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) { const g = new T.Group(), a = new T.Mesh(foot, [dull, torn]), b = new T.Mesh(pillow, [top, dark]); a.castShadow = b.castShadow = a.receiveShadow = b.receiveShadow = true; g.add(a, b); g.userData = { home: new T.Vector3((c - 1.5) * CW, 0, (r - 2.5) * CH), r, c, state: 0, t: 0 }; g.position.copy(g.userData.home); bar.add(g); pieces.push(g); }
+  // Cocoa: a few thousand grains in clouds, and crumbs that fly
+  const dust = new T.BufferGeometry(); { const p = [], s = []; for (let i = 0; i < 5200; i++) { const k = i % 7, a = rand() * 6.283, d = (rand() + rand() * rand()) * [2.6, 1.5, 3.4, 1.2, 2.0, 4.2, 1.7][k]; p.push([3.0, -2.6, -3.2, 3.4, 0, 0, 3.0][k] + Math.cos(a) * d, 0.012, [3.6, -2.8, 3.0, -3.0, 4.6, 0, 0.6][k] + Math.sin(a) * d); s.push(0.5 + 2.6 * rand() ** 5); } dust.setAttribute('position', new T.Float32BufferAttribute(p, 3)); dust.setAttribute('aS', new T.Float32BufferAttribute(s, 1)); }
+  const grains = new T.Points(dust, new T.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { uK: { value: 1 } }, vertexShader: 'attribute float aS; uniform float uK; varying float vS; void main() { vS = aS; vec4 p = modelViewMatrix * vec4(position, 1.0); gl_Position = projectionMatrix * p; gl_PointSize = aS * uK * 26.0 / -p.z; }', fragmentShader: 'varying float vS; void main() { float r = length(gl_PointCoord - 0.5); gl_FragColor = vec4(0.115, 0.036, 0.018, smoothstep(0.5, 0.3, r) * min(0.72, 0.30 + vS * 0.16)); }' })); bar.add(grains);
+  const CR = 150, crumbs = new T.InstancedMesh(new T.DodecahedronGeometry(0.045, 0), torn, CR), bits = [], O = new T.Object3D(); crumbs.castShadow = true; crumbs.frustumCulled = false; bar.add(crumbs); for (let i = 0; i < CR; i++) { bits.push({ p: new T.Vector3(0, -5, 0), v: new T.Vector3(), s: 0, on: false }); O.position.y = -5; O.updateMatrix(); crumbs.setMatrixAt(i, O.matrix); } let nb = 0;
+  let left = 24, kick = 0, vk = 0, slide = still.matches ? 0 : 1; const spot = (n) => { const s = slim.matches, a = n * 2.399 + 1.2, d = 0.3 + 0.26 * Math.sqrt(n); return s ? new T.Vector3(((n * 0.618) % 1 - 0.5) * 4.6, 0.02, 4.1 + ((n * 0.37) % 1) * 1.5) : new T.Vector3(-3.1 + Math.cos(a) * d * 1.05, 0.02 + (n > 15 ? 0.84 : n > 7 ? 0.42 : 0), 2.75 + Math.sin(a) * d); };
+  function off(g) { const u = g.userData; if (u.state) return; u.state = 1; u.t = still.matches ? 1 : 0; u.from = g.position.clone(); u.to = spot(24 - left); u.yaw = (rand() - 0.5) * 3; u.tip = left % 5 === 2 ? Math.PI : 0; left--; says.textContent = line(left); snap.textContent = left ? 'Snap' : 'New bar'; vk += 2.2; for (let i = 0; i < 14; i++) { const b = bits[nb]; nb = (nb + 1) % CR; b.on = true; b.s = 0.4 + 1.3 * rand() ** 2; b.p.copy(u.home).add(new T.Vector3((rand() - 0.5) * CW, 0.2, (rand() - 0.5) * CH)); b.v.set((rand() - 0.5) * 3.4 - 0.8, 1.2 + rand() * 2.6, (rand() - 0.5) * 3.4 + 0.5); if (still.matches) { b.p.y = 0.03; b.on = false; } } if (still.matches) lay(); m.wake(); }
+  const lay = () => bits.forEach((b, i) => { O.position.copy(b.p); O.scale.setScalar(Math.max(0.01, b.s)); O.rotation.set(i, i * 2 + b.p.x * 3, b.p.z * 3); O.updateMatrix(); crumbs.setMatrixAt(i, O.matrix); });
+  const next = () => pieces.filter((g) => !g.userData.state).sort((a, b) => b.userData.r - a.userData.r || a.userData.c - b.userData.c)[0];
+  const m = motor(canvas, {
+    sharp: 2, size(W, H, k) { renderer.setPixelRatio(k); renderer.setSize(W, H, false); grains.material.uniforms.uK.value = k * (H / 800); camera.aspect = W / H; const s = slim.matches; camera.position.set(0, s ? 19 : 14.5, s ? 9.5 : 8.6); camera.lookAt(0, 0, 0); camera.setViewOffset(W, H, s ? 0 : -W * 0.235, s ? -H * 0.20 : 0, W, H); camera.updateProjectionMatrix(); bar.rotation.y = s ? 0.32 : 0.46; bar.scale.setScalar(s ? 0.92 : 1.12); },
+    step(dt) { let busy = false; if (slide > 0) { slide = Math.max(0, slide - dt / 0.9); busy = true; } vk += (-kick * 420 - vk * 22) * dt; kick += vk * dt; if (Math.abs(kick) + Math.abs(vk) * 0.02 > 0.001) busy = true; else kick = vk = 0; for (const g of pieces) if (g.userData.state === 1) { g.userData.t = Math.min(1, g.userData.t + dt / 0.95); if (g.userData.t >= 1) g.userData.state = 2; busy = true; } let fly = false; for (const b of bits) if (b.on) { b.v.y -= 13 * dt; b.p.addScaledVector(b.v, dt); if (b.p.y < 0.03) { b.p.y = 0.03; b.v.multiplyScalar(0.35); b.v.y = Math.abs(b.v.y); if (b.v.length() < 0.35) b.on = false; } fly = true; } if (fly) { lay(); crumbs.instanceMatrix.needsUpdate = true; busy = true; } return busy; },
+    draw() { const e = slide ** 3; bar.position.set(e * 9, 0, -e * 6); for (const g of pieces) { const u = g.userData; if (!u.state) { g.position.set(u.home.x, kick * 0.35 * (1 + 0.4 * Math.sin(u.c + u.r)), u.home.z); g.rotation.set(0, 0, 0); continue; } const t = u.t, k = 1 - (1 - t) ** 2.2, air = Math.sin(Math.PI * Math.min(1, t / 0.72)), hop = t > 0.72 ? Math.sin(((t - 0.72) / 0.28) * Math.PI) * 0.16 : 0; g.position.lerpVectors(u.from, u.to, k); g.position.y = u.to.y * k + (t < 0.72 ? air * 2.3 : hop) + (u.tip ? 0.43 * k : 0); g.rotation.set((u.tip ? Math.PI : Math.PI * 2) * Math.min(1, t / 0.74) * -1, u.yaw * k, hop * 0.5); } renderer.render(scene, camera); },
+  });
+  const ray = new T.Raycaster(), at = new T.Vector2(), hit = (e) => { const b = canvas.getBoundingClientRect(); at.set(((e.clientX - b.left) / b.width) * 2 - 1, 1 - ((e.clientY - b.top) / b.height) * 2); ray.setFromCamera(at, camera); const h = ray.intersectObjects(pieces, true)[0]; return h && !h.object.parent.userData.state ? h.object.parent : null; }; let from = null;
+  canvas.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') canvas.style.cursor = hit(e) ? 'pointer' : ''; }); canvas.addEventListener('pointerdown', (e) => { from = [e.clientX, e.clientY]; }); canvas.addEventListener('pointerup', (e) => { if (from && Math.hypot(e.clientX - from[0], e.clientY - from[1]) < 10) { const g = hit(e); if (g) off(g); } from = null; });
+  snap.addEventListener('click', () => { const g = next(); if (g) { off(g); return; } for (const p of pieces) p.userData.state = 0; for (const b of bits) { b.p.y = -5; b.on = false; } lay(); crumbs.instanceMatrix.needsUpdate = true; left = 24; says.textContent = line(24); snap.textContent = 'Snap'; slide = still.matches ? 0 : 1; m.wake(); });
+  if (still.matches) { off(next()); } else setTimeout(() => { for (const i of [0, 1, 2]) setTimeout(() => { if (left === 24 - i) off(next()); }, i * 330); }, 1000); slim.addEventListener('change', () => m.fit());
+}
+import('{{three}}').then((T) => document.fonts.load('800 100px "Sour Gummy"', 'S').then(() => { try { start(T); } catch (e) { delete root.dataset.live; throw e; } })).catch((e) => console.info('Shown without 3D:', e.message));

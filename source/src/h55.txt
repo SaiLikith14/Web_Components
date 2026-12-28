@@ -1,0 +1,118 @@
+=== meta
+{ dir: 'hero-sections/55-every-part-has-a-job', p: 'tck', title: 'Every Part Has a Job', brand: 'Tall Case', style: 'A clockwork pulled apart in the air', diff: 'advanced', genre: 'editorial', touch: 1, three: '0.184.0',
+  summary: 'A brass clockwork whose wheels really mesh; the slider pulls it apart in the air and puts it back together.',
+  interaction: 'Pull the movement apart with the slider, drag to turn it, and wind it to let it run.',
+  live: 'Send in a watch · a watch can always be sent in, so the button never waits',
+  fonts: ['Brygada 1918:wght@400;500', 'Asta Sans:wght@400;600'],
+  sig: 'wheels with counted teeth that mesh at every distance',
+  crit: 'P5 H5 E5 S5 R5 V5 · weakest: E, a clockwork is much to build, so every wheel comes from one small function',
+  doc: {
+    what: 'Build a hero for Tall Case, a fictional workshop that repairs watches and clocks. A clockwork hangs in the air of a pale studio: plates, barrel, a train of brass wheels with steel pinions, an escape wheel, a balance with its hairspring, blued screws and red jewels. It can be pulled apart along its axis like a drawing of its parts.',
+    comp: 'The clockwork takes the right two thirds and may leave the frame a little. The headline stands at the left in three lines, the sentence and the button under it. The slider for pulling apart lies at the bottom right with a small button that winds the movement.',
+    art: 'Pale grey green mist, no horizon. Warm brass, cold steel, blued screws, ruby red as the only strong colour. The light is that of a large window. Brygada 1918 in regular weight for the headline, Asta Sans for the rest.',
+    inter: 'On load the parts fly together and the train starts to run, then it slows down and stops. The slider pulls the layers apart one to one. Dragging turns the whole movement with some weight. Winding lets it run again for a few seconds.',
+    acc: 'The headline is a real h1 on the plain mist. The slider speaks how far the movement is open. The wind button works from the keyboard. With reduced motion nothing runs by itself and parts change place at once. Without WebGL or scripting the words stand on a pale gradient.',
+    content: 'Headline: "Every part has a job." Sentence: "We take your watch apart, clean all of it, and there is nothing left over." Button: "Send in a watch". Small button: "Wind it". Say that the workshop is a sample.',
+    accept: ['Teeth of neighbouring wheels interlock and turn in opposite directions.', 'Small wheels turn faster by the right ratio.', 'Pulled apart, every layer keeps its axis.', 'The movement comes to rest and the drawing stops.', 'The headline, the sentence and the button are visible at 1280 by 800.'] } }
+=== css
+:root {
+  --tck-bg: oklch(91% 0.014 165);
+  --tck-ink: oklch(25% 0.03 175);
+  --tck-mist: oklch(97% 0.008 160);
+  --tck-deep: oklch(83% 0.022 170);
+  --tck-blue: oklch(38% 0.12 262);
+  --tck-focus: var(--tck-blue);
+  --tck-big: "Brygada 1918", "Hoefler Text", Georgia, serif;
+  --tck-font: "Asta Sans", "Gill Sans", system-ui, sans-serif;
+}
+
+.tck { position: relative; height: 100svh; min-height: 640px; overflow: clip; container-type: inline-size; background: radial-gradient(75% 90% at 68% 42%, var(--tck-mist), var(--tck-bg) 55%, var(--tck-deep)); }
+.tck canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; touch-action: pan-y; cursor: grab; }
+.tck canvas:active { cursor: grabbing; }
+.tck[data-live] canvas { opacity: 1; }
+.tck-say { position: absolute; left: 40px; top: 28px; bottom: 40px; display: flex; flex-direction: column; align-items: start; pointer-events: none; }
+.tck-say > button { pointer-events: auto; }
+.tck-brand { font-size: 1.125rem; font-weight: 600; }
+.tck h1 { margin: auto 0 0 -0.04em; font: 400 min(9.6cqi, 19svh)/0.92 var(--tck-big); letter-spacing: -0.045em; }
+.tck h1 span { display: block; white-space: nowrap; }
+.tck-line { margin-top: 28px; max-width: 22em; font-size: 1.1875rem; line-height: 1.45; }
+.tck-go { margin-top: 28px; min-height: 56px; padding: 0 28px; border: 0; border-radius: 2px; background: var(--tck-blue); color: var(--tck-mist); font: 600 1.0625rem/1.2 var(--tck-font); cursor: pointer; }
+.tck-pull { display: none; position: absolute; right: 24px; bottom: 24px; width: 432px; padding: 12px 16px 8px 20px; border-radius: 2px; background: var(--tck-mist); grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 0 20px; }
+.tck[data-live] .tck-pull { display: grid; }
+.tck-pull label { display: flex; justify-content: space-between; font-weight: 600; }
+.tck-pull output { font-weight: 400; }
+.tck-pull input { grid-row: 2; width: 100%; height: 44px; margin: 0; background: none; appearance: none; cursor: ew-resize; }
+.tck-pull input::-webkit-slider-runnable-track { height: 1px; background: var(--tck-ink); }
+.tck-pull input::-moz-range-track { height: 1px; background: var(--tck-ink); }
+.tck-pull input::-webkit-slider-thumb { appearance: none; width: 8px; height: 32px; margin-top: calc((0px - 32px) / 2); border: 0; border-radius: 1px; background: var(--tck-ink); }
+.tck-pull input::-moz-range-thumb { width: 8px; height: 32px; border: 0; border-radius: 1px; background: var(--tck-ink); }
+.tck-pull button { grid-row: 2; min-height: 44px; padding: 0 20px; border: 1px solid var(--tck-ink); border-radius: 2px; background: none; color: var(--tck-ink); font: 600 1rem/1.2 var(--tck-font); cursor: pointer; }
+@media (hover: hover) and (pointer: fine) { .tck-go:hover, .tck-pull button:hover { background: var(--tck-ink); color: var(--tck-mist); } }
+
+@media (max-width: 767px), (max-width: 1023px) and (orientation: portrait) {
+  .tck { min-height: 740px; }
+  .tck-say { left: 20px; right: 20px; top: 20px; bottom: auto; }
+  .tck h1 { margin-top: 20px; font-size: min(17cqi, 11svh); }
+  .tck-line { margin-top: 16px; font-size: 1.0625rem; }
+  .tck-go { margin-top: 16px; }
+  .tck-pull { left: 12px; right: 12px; bottom: 12px; width: auto; padding: 12px 12px 8px; }
+}
+=== html
+<section class="tck" aria-labelledby="tck-title">
+  <canvas aria-hidden="true"></canvas>
+  <div class="tck-say">
+    <p class="tck-brand">Tall Case</p>
+    <h1 id="tck-title"><span>Every part</span> <span>has a job.</span></h1>
+    <p class="tck-line">We take your watch apart, clean all of it, and there is nothing left over. A sample workshop.</p>
+    <button class="tck-go" type="button" data-primary>Send in a watch</button>
+  </div>
+  <div class="tck-pull"><label for="tck-open">Pull it apart <output for="tck-open">A little</output></label><input id="tck-open" type="range" min="0" max="100" value="46"><button type="button" data-wind>Wind it</button></div>
+</section>
+=== js
+const canvas = $('canvas'), slider = $('input'), out = $('output'), still = matchMedia('(prefers-reduced-motion: reduce)'), slim = matchMedia('(max-width: 767px), (max-width: 1023px) and (orientation: portrait)');
+const tell = () => { const v = Number(slider.value); out.textContent = v < 5 ? 'All together' : v < 35 ? 'A little' : v < 75 ? 'Halfway' : 'All in the air'; slider.setAttribute('aria-valuetext', out.textContent); };
+tell();
+
+{{kit:motor}}
+{{kit:studio}}
+function start(T) {
+  const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }); renderer.toneMapping = T.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05; renderer.shadowMap.enabled = true;
+  const scene = new T.Scene(), camera = new T.PerspectiveCamera(26, 1, 1, 90); scene.environment = studio(T, renderer, '#75807b', [[[-11, -2, 1], [11, 12], '#fff1da', 1.15], [[-10, 3, 3.5], [1.6, 9], '#ffffff', 10], [[-10, -4, -1.5], [1.2, 9], '#ffffff', 5], [[-8, 7, 7], [5, 5], '#ffffff', 8], [[-1, 9, 8], [8, 2.4], '#fffaf0', 10], [[9, 1, 5], [1.6, 11], '#ffe9c8', 9], [[2, -9, 6], [12, 3], '#8fa5a0', 1.6], [[-3, -1, 12], [1.2, 7], '#ffffff', 5]]); scene.environmentIntensity = 1.05;
+  const sun = new T.DirectionalLight('#fff4e2', 2.1); sun.position.set(-7, 9, 12); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 4; sun.shadow.normalBias = 0.02; Object.assign(sun.shadow.camera, { left: -7, right: 7, top: 7, bottom: -7, near: 2, far: 34 }); scene.add(sun);
+  // Finish of the flat faces: wheels are brushed in rays from the middle, plates in broad stripes, as watchmakers do
+  const FINISH = { rays: 'vec2 r = vAt.xy / max(length(vAt.xy), 0.001); float w = atan(vAt.y, vAt.x); vec2 tilt = r * 0.20 * sin(w * 2.0 + 0.6) + vec2(-r.y, r.x) * (0.10 * sin(w * 3.0) + 0.045 * sin(w * 210.0));', stripes: 'float q = (vAt.x * 0.94 + vAt.y * 0.34) * 1.7; vec2 tilt = vec2(0.94, 0.34) * (fract(q) - 0.5) * 0.15 + vec2(0.0, 0.03) * sin(vAt.y * 160.0 + sin(vAt.x * 30.0));' };
+  const metal = (color, roughness, finish) => { const m = new T.MeshStandardMaterial({ color, roughness, metalness: 1 }); if (finish) { m.onBeforeCompile = (s) => { s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vAt, vFace, vX, vY;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvAt = position; vFace = normal; vX = normalize(normalMatrix * vec3(1.0, 0.0, 0.0)); vY = normalize(normalMatrix * vec3(0.0, 1.0, 0.0));'); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vAt, vFace, vX, vY;').replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\nif (abs(vFace.z) > 0.9) { ${FINISH[finish]} normal = normalize(normal + vX * tilt.x + vY * tilt.y); }`); }; m.customProgramCacheKey = () => finish; } return m; };
+  const brass = metal('#cf8a26', 0.25, 'rays'), pale = metal('#e2b05c', 0.36, 'rays'), steel = metal('#98a5b0', 0.2, 'rays'), blued = metal('#1f3fae', 0.25), plate = metal('#a9a397', 0.27, 'stripes'), ruby = new T.MeshPhysicalMaterial({ color: '#d5123c', roughness: 0.08, clearcoat: 1, emissive: '#3a0008' });
+  // One function for every wheel: teeth, rim, spokes. Module 0.062, so equal teeth always fit each other
+  const MOD = 0.062, radius = (n) => (n * MOD) / 2;
+  function wheel(n, deep, { spokes = 0, hole = 0.09, rim = 0.2, sharp = 0 } = {}) {
+    const r = radius(n), top = r + MOD * 0.95, low = r - MOD * 1.15, s = new T.Shape(), a = (Math.PI * 2) / n, P = (q, w) => [Math.cos(q) * w, Math.sin(q) * w]; for (let i = 0; i < n; i++) { const c = i * a; for (const [q, w] of sharp ? [[-0.46, low - 0.05], [0.10, top + 0.05], [0.16, top + 0.05], [0.22, low - 0.05]] : [[-0.31, low], [-0.20, r], [-0.10, top], [0.10, top], [0.20, r], [0.31, low]]) { const [x, y] = P(c + q * a, w); if (!i && s.curves.length === 0 && s.currentPoint.lengthSq() === 0) s.moveTo(x, y); else s.lineTo(x, y); } } s.closePath();
+    const h = new T.Path(); h.absarc(0, 0, hole, 0, 7, true); s.holes.push(h); if (spokes) { const o = low - rim, i0 = 0.2 + r * 0.07, gap = 0.085; for (let i = 0; i < spokes; i++) { const b = (i / spokes) * Math.PI * 2, e = b + (Math.PI * 2) / spokes, p = new T.Path(), g1 = gap / o, g0 = gap / i0; p.absarc(0, 0, o, b + g1, e - g1, false); p.absarc(0, 0, i0, e - g0, b + g0, true); p.closePath(); s.holes.push(p); } }
+    const g = new T.ExtrudeGeometry(s, { depth: deep, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.010, bevelSegments: 2, curveSegments: 28 }); g.translate(0, 0, -deep / 2); return g;
+  }
+  const body = new T.Group(), parts = []; scene.add(body); const add = (o, z, far, pos = [0, 0]) => { o.position.set(pos[0], pos[1], z); o.traverse((c) => { if (c.isMesh) c.castShadow = c.receiveShadow = true; }); body.add(o); parts.push({ o, z, far }); return o; }, mesh = (g, m) => new T.Mesh(g, m), rod = (r, l, m = steel) => mesh(new T.CylinderGeometry(r, r, l, 24).rotateX(Math.PI / 2), m);
+  // The train, wheel by wheel: [teeth of the wheel, teeth of its pinion, direction from the one before]
+  const at = [[-1.25, -0.95]], TRAIN = [[66, 0, 0], [60, 14, 0.50], [54, 12, 2.55], [48, 12, 0.30], [15, 10, -1.02]], arbors = []; TRAIN.forEach(([n, pin, dir], i) => {
+    if (i) { const q = TRAIN[i - 1][0], d = radius(q) + radius(pin); at.push([at[i - 1][0] + Math.cos(dir) * d, at[i - 1][1] + Math.sin(dir) * d]); } const g = new T.Group(), z = [-0.62, -0.18, 0.22, -0.02, 0.34][i];
+    if (!i) { g.add(mesh(wheel(n, 0.13, { hole: 0.16 }), brass)); const drum = mesh(new T.CylinderGeometry(1.66, 1.66, 0.42, 72).rotateX(Math.PI / 2), pale); drum.position.z = -0.26; g.add(drum); for (let r = 0.5; r < 1.6; r += 0.27) { const c = mesh(new T.TorusGeometry(r, 0.012, 6, 90), brass); c.position.z = 0.075; g.add(c); } }
+    else if (i === 4) { const e = new T.Group(), w = mesh(wheel(15, 0.07, { sharp: 1, hole: 0.07 }), steel); w.scale.set(1.5, 1.5, 1); e.add(w); e.position.z = 0.22; g.add(e); } else g.add(mesh(wheel(n, 0.085, { spokes: 5, rim: 0.17 }), brass));
+    if (pin) { const p = mesh(wheel(pin, 0.30, { hole: 0.03 }), steel); p.position.z = [0, -0.40, -0.36, 0.26, -0.33][i]; g.add(p); } g.add(rod(0.05, 1.5)); arbors.push({ g, n, pin, dir, i }); add(g, z, [-0.55, 0.25, 0.95, 0.6, 1.5][i], at[i]);
+  });
+  const mid = [0.35, 0.05], disc = (r, deep, holes, m) => { const s = new T.Shape(); s.absarc(mid[0], mid[1], r, 0, Math.PI * 2); for (const [x, y, q] of holes) { const h = new T.Path(); h.absarc(x, y, q, 0, Math.PI * 2, true); s.holes.push(h); } const g = new T.ExtrudeGeometry(s, { depth: deep, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.03, bevelSegments: 3, curveSegments: 90 }); return mesh(g, m); }, jewel = (x, y, z, r = 0.15) => { const g = new T.Group(), a = mesh(new T.TorusGeometry(r, r * 0.42, 14, 32), ruby), b = mesh(new T.TorusGeometry(r * 1.6, 0.03, 8, 36), brass); g.add(a, b); g.position.set(x, y, z); return g; }, screw = (x, y, z) => { const g = new T.Group(), h = mesh(new T.CylinderGeometry(0.14, 0.14, 0.09, 28).rotateX(Math.PI / 2), blued), s = mesh(new T.BoxGeometry(0.26, 0.035, 0.03), metal('#0a1233', 0.6)); s.position.z = 0.045; s.rotation.z = x * 3 + y; g.add(h, s); g.position.set(x, y, z); return g; };
+  { const back = new T.Group(); back.add(disc(3.25, 0.16, [[2.35, 1.5, 0.34], [-1.6, 1.85, 0.42], [2.5, -1.3, 0.3]], plate)); for (const [x, y] of at) back.add(jewel(x, y, 0.2)); for (let i = 0; i < 6; i++) { const a = i * 1.047 + 0.4; back.add(screw(mid[0] + Math.cos(a) * 2.95, mid[1] + Math.sin(a) * 2.95, 0.23)); } add(back, -1.35, -1.5); }
+  // Bridges in front: long rounded bars that hold the ends of the axles
+  const bar = (a, b, w) => { const s = new T.Shape(), d = Math.atan2(b[1] - a[1], b[0] - a[0]); s.absarc(b[0], b[1], w, d - Math.PI / 2, d + Math.PI / 2); s.absarc(a[0], a[1], w, d + Math.PI / 2, d + Math.PI * 1.5); return mesh(new T.ExtrudeGeometry(s, { depth: 0.14, bevelEnabled: true, bevelThickness: 0.035, bevelSize: 0.035, bevelSegments: 4, curveSegments: 30 }), plate); }, foot = (x, y) => [screw(x, y, 0.22)];
+  { const g = new T.Group(), far = [at[0][0] - 1.35, at[0][1] - 0.75]; g.add(bar(far, at[1], 0.36), jewel(...at[0], 0.18, 0.2), jewel(...at[1], 0.18), ...foot(...far)); add(g, 0.62, 2.35); } { const g = new T.Group(), far = [at[2][0] - 1.0, at[2][1] + 0.72]; g.add(bar(far, at[3], 0.30), jewel(...at[2], 0.18), jewel(...at[3], 0.18), ...foot(...far)); add(g, 0.74, 2.9); }
+  const swing = new T.Group(); { const c = [at[4][0] + 0.25, at[4][1] - 0.95], w = new T.Group(); w.add(mesh(new T.TorusGeometry(1.02, 0.075, 16, 90), brass)); for (let i = 0; i < 2; i++) { const s = mesh(new T.BoxGeometry(2.0, 0.09, 0.07), brass); s.rotation.z = i * 1.571; w.add(s); } for (let i = 0; i < 12; i++) { const a = (i / 12) * 6.283 + 0.2, s = mesh(new T.CylinderGeometry(0.05, 0.05, 0.13, 14), blued); s.position.set(Math.cos(a) * 1.13, Math.sin(a) * 1.13, 0); s.rotation.z = a + 1.571; w.add(s); } w.add(rod(0.06, 0.9)); const p = []; for (let i = 0; i <= 420; i++) { const t = i / 420, a = t * 6.283 * 6.5; p.push(new T.Vector3(Math.cos(a) * (0.1 + 0.46 * t), Math.sin(a) * (0.1 + 0.46 * t), 0.17)); } const spring = mesh(new T.TubeGeometry(new T.CatmullRomCurve3(p), 900, 0.010, 6), blued); swing.add(w, spring); swing.userData = { w, spring }; add(swing, 1.12, 3.75, c); const cock = new T.Group(), far = [c[0] + 1.32, c[1] - 0.55]; cock.add(bar(far, c, 0.26), jewel(c[0], c[1], 0.2, 0.15), ...foot(...far)); add(cock, 1.42, 4.9); }
+
+  const goal = () => Number(slider.value) / 100; let open = still.matches ? goal() : 1.25, vo = 0, run = 0, power = still.matches ? 0 : 1, beat = 0, turn = [0, 0], spin = [0, 0], held = null;
+  const m = motor(canvas, {
+    sharp: 2, size(W, H, k) { renderer.setPixelRatio(k); renderer.setSize(W, H, false); camera.aspect = W / H; camera.updateProjectionMatrix(); const s = slim.matches; camera.position.set(0, 0, s ? 30 : 21.5); camera.setViewOffset(W, H, s ? 0 : -W * 0.17, s ? -H * 0.165 : -H * 0.01, W, H); },
+    step(dt) { const g = goal(); if (still.matches) { open = g; return false; } vo += ((g - open) * 38 - vo * 11) * dt; open += vo * dt; let busy = Math.abs(g - open) + Math.abs(vo) * 0.2 > 0.0008; if (!busy) open = g; if (power > 0) { power = Math.max(0, power - dt / 7); run += dt * 0.42 * Math.min(1, power * 2.2); beat += dt * 9 * Math.min(1, power * 2.2); busy = true; } if (!held) { turn[0] += spin[0] * dt; turn[1] += spin[1] * dt; spin = spin.map((x) => x * Math.exp(-dt * 2.2)); turn[1] = Math.max(-0.7, Math.min(0.7, turn[1])); if (Math.hypot(...spin) < 0.01) spin = [0, 0]; else busy = true; } return busy; },
+    draw() { for (const { o, z, far } of parts) o.position.z = z + far * open * 1.25; let last = run; arbors.forEach(({ g, n, pin, dir, i }) => { if (i) last = dir + Math.PI + ((dir - last) * TRAIN[i - 1][0] - Math.PI) / pin; g.rotation.z = last; }); const { w, spring } = swing.userData, b = Math.sin(beat) * 1.5 * Math.min(1, power * 3); w.rotation.z = 0.5 + b; spring.scale.setScalar(1 + b * 0.05); body.rotation.set(0.30 + turn[1], (slim.matches ? -0.62 : -0.74) + turn[0], 0.03); body.position.set(0.5 + open * 1.5, open * 0.1, -open * 1.2); body.scale.setScalar(slim.matches ? 0.9 - open * 0.14 : 1.05 - open * 0.17); renderer.render(scene, camera); },
+  });
+  slider.addEventListener('input', () => { tell(); m.wake(); }); $('[data-wind]').addEventListener('click', () => { if (still.matches) run += 0.3; else power = 1; m.wake(); });
+  canvas.addEventListener('pointerdown', (e) => { if (e.button) return; canvas.setPointerCapture(e.pointerId); held = [e.clientX, e.clientY, performance.now()]; spin = [0, 0]; }); canvas.addEventListener('pointermove', (e) => { if (!held) return; const t = performance.now(), d = Math.max(0.008, (t - held[2]) / 1000), a = (e.clientX - held[0]) * 0.006, b = (e.clientY - held[1]) * 0.004; turn[0] += a; turn[1] = Math.max(-0.7, Math.min(0.7, turn[1] + b)); spin = [spin[0] * 0.6 + (a / d) * 0.4, spin[1] * 0.6 + (b / d) * 0.4]; held = [e.clientX, e.clientY, t]; m.wake(); });
+  for (const t of ['pointerup', 'pointercancel']) canvas.addEventListener(t, () => { if (!held) return; if (performance.now() - held[2] > 60 || still.matches) spin = [0, 0]; held = null; m.wake(); }); slim.addEventListener('change', () => m.fit());
+}
+import('{{three}}').then((T) => { try { start(T); } catch (e) { delete root.dataset.live; throw e; } }).catch((e) => console.info('Shown without 3D:', e.message));

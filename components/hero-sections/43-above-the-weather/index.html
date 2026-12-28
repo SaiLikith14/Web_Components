@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Above the Weather hero for Upper Air</title>
+<meta name="description" content="Raise the altitude and the whole screen climbs out of grey rain clouds into sun and open blue.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=K2D:wght@200;400;600&amp;display=swap" rel="stylesheet">
+<style>
+/* Hallmark · hero · custom · component scope · signature: clouds with volume that the visitor climbs out of */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V4 · weakest: V, planes and clouds are expected, so the climb itself is the picture */
+/* Hallmark · waive 26b · Find a seat · a seat can always be looked for, so the button never waits */
+:root {
+  --uaw-bg: oklch(98% 0.008 240);
+  --uaw-ink: oklch(33% 0.13 258);
+  --uaw-high: oklch(43% 0.15 256);
+  --uaw-haze: oklch(82% 0.06 235);
+  --uaw-line: oklch(86% 0.03 245);
+  --uaw-sun: oklch(86% 0.16 88);
+  --uaw-focus: var(--uaw-ink);
+  --uaw-font: K2D, "Avenir Next", system-ui, sans-serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body { background: var(--uaw-bg); color: var(--uaw-ink); font-family: var(--uaw-font); -webkit-font-smoothing: antialiased; }
+
+.uaw { box-sizing: border-box; min-height: 100svh; background: var(--uaw-bg); color: var(--uaw-ink); font-family: var(--uaw-font); font-size: 1.0625rem; line-height: 1.45; }
+.uaw *, .uaw *::before, .uaw *::after { box-sizing: border-box; }
+.uaw :where(h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote, fieldset, legend, pre) { margin: 0; padding: 0; border: 0; min-width: 0; }
+.uaw :where(h1, h2, h3) { text-wrap: balance; }
+.uaw :where(p, li) { text-wrap: pretty; }
+.uaw [hidden] { display: none; }
+.uaw :focus-visible { outline: 3px solid var(--uaw-focus); outline-offset: 3px; }
+.uaw ::selection { background: var(--uaw-ink); color: var(--uaw-bg); }
+.uaw :is(button, a) { transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 160ms ease, color 160ms ease; }
+.uaw button:active { transform: scale(0.97); }
+@media (prefers-reduced-motion: reduce) { .uaw :is(button, a) { transition: none; } }
+
+.uaw { position: relative; height: 100svh; min-height: 640px; overflow: clip; container-type: inline-size; background: linear-gradient(var(--uaw-high), var(--uaw-haze) 52%, var(--uaw-bg) 60%); }
+.uaw canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; touch-action: pan-y; }
+.uaw[data-live] canvas { opacity: 1; }
+.uaw:not([data-live]) .uaw-high { visibility: hidden; } /* a control that has nothing to move */
+.uaw-top { position: absolute; left: 40px; right: 40px; top: 24px; color: var(--uaw-bg); pointer-events: none; }
+.uaw-top p { font-size: 1.125rem; font-weight: 600; }
+.uaw-top h1 { margin: 20px 0 0 -0.05em; font: 200 min(11.7cqi, 25svh)/0.95 var(--uaw-font); letter-spacing: -0.055em; white-space: nowrap; }
+.uaw-pass { position: absolute; left: 24px; right: 24px; bottom: 24px; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.3fr) auto; align-items: center; border-radius: 10px; background: var(--uaw-bg); }
+.uaw-pass > * { padding: 20px 28px; min-height: 104px; display: grid; align-content: center; }
+.uaw-pass > * + * { border-left: 2px dashed var(--uaw-line); }
+.uaw-pass p { font-size: 1.125rem; line-height: 1.35; }
+.uaw-high label { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.uaw-high b { flex: none; font-size: 1.5rem; font-weight: 400; font-variant-numeric: tabular-nums; }
+.uaw-high input { width: 100%; height: 36px; margin: 0; background: none; appearance: none; cursor: pointer; }
+.uaw-high input::-webkit-slider-runnable-track { height: 3px; border-radius: 2px; background: var(--uaw-ink); }
+.uaw-high input::-moz-range-track { height: 3px; border-radius: 2px; background: var(--uaw-ink); }
+.uaw-high input::-webkit-slider-thumb { appearance: none; width: 24px; height: 24px; margin-top: calc((2px - 24px) / 2); border: 3px solid var(--uaw-ink); border-radius: 50%; background: var(--uaw-sun); }
+.uaw-high input::-moz-range-thumb { width: 18px; height: 18px; border: 3px solid var(--uaw-ink); border-radius: 50%; background: var(--uaw-sun); }
+.uaw-go { min-height: 56px; padding: 0 32px; border: 0; border-radius: 6px; background: var(--uaw-ink); color: var(--uaw-bg); font: 600 1.0625rem/1.2 var(--uaw-font); cursor: pointer; }
+@media (hover: hover) and (pointer: fine) { .uaw-go:hover { background: var(--uaw-sun); color: var(--uaw-ink); } }
+
+@media (max-width: 767px), (max-width: 1023px) and (orientation: portrait) {
+  .uaw { min-height: 740px; }
+  .uaw-top { left: 20px; right: 20px; top: 20px; }
+  .uaw-top h1 { font-size: min(20.5cqi, 15svh); line-height: 0.88; white-space: normal; }
+  .uaw-pass { left: 12px; right: 12px; bottom: 12px; grid-template-columns: minmax(0, 1fr); }
+  .uaw-pass > * { min-height: 0; padding: 16px 20px; }
+  .uaw-pass > * + * { border-left: 0; border-top: 2px dashed var(--uaw-line); }
+  .uaw-high input { height: 44px; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="uaw" aria-labelledby="uaw-title">
+    <canvas aria-hidden="true"></canvas>
+    <div class="uaw-top"><p>Upper Air</p><h1 id="uaw-title">Above the weather.</h1></div>
+    <div class="uaw-pass">
+      <div><p>Forty seats, two windows each, one very good coffee. A sample airline.</p></div>
+      <div class="uaw-high"><label for="uaw-feet"><span>Sun, and nothing else</span><b>38,000 ft</b></label><input id="uaw-feet" type="range" min="0" max="100" value="100"></div>
+      <div><button class="uaw-go" type="button" data-primary>Find a seat</button></div>
+    </div>
+  </section>
+</main>
+<script>
+(() => {
+  const root = document.querySelector('.uaw');
+  const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
+  root.dataset.js = '';
+
+  const canvas = $('canvas'), slider = $('input'), feet = $('.uaw-high b'), says = $('.uaw-high span'), still = matchMedia('(prefers-reduced-motion: reduce)');
+  const tell = () => { const v = Number(slider.value); feet.textContent = `${((4 + Math.round(v * 0.34)) * 1000).toLocaleString('en-US')} ft`; says.textContent = v < 22 ? 'Rain, as announced' : v < 52 ? 'Grey in every window' : v < 78 ? 'It is getting brighter' : 'Sun, and nothing else'; slider.setAttribute('aria-valuetext', `${feet.textContent}. ${says.textContent}`); };
+  tell();
+
+  // One shader over the whole canvas. Numbers and lists become uniforms by their length.
+  function sheet(canvas, body, alpha = false, keep = false) {
+    const gl = canvas.getContext('webgl2', { alpha, antialias: false, premultipliedAlpha: true, preserveDrawingBuffer: keep, powerPreference: 'high-performance' }); if (!gl) throw new Error('no WebGL2');
+    const make = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, '#version 300 es\nprecision highp float;\n' + src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
+    const p = gl.createProgram(); gl.attachShader(p, make(gl.VERTEX_SHADER, 'out vec2 v; void main() { v = vec2(gl_VertexID & 1, gl_VertexID >> 1) * 2.0; gl_Position = vec4(v * 2.0 - 1.0, 0.0, 1.0); }')); gl.attachShader(p, make(gl.FRAGMENT_SHADER, 'in vec2 v; out vec4 o; uniform vec2 uBox;\n' + body)); gl.linkProgram(p); gl.useProgram(p); gl.bindVertexArray(gl.createVertexArray());
+    const at = {}, spot = (n) => (at[n] ??= gl.getUniformLocation(p, n)), kept = {};
+    return {
+      gl, set(o) { gl.useProgram(p); for (const k in o) { const x = o[k]; typeof x === 'number' ? gl.uniform1f(spot(k), x) : x.length > 4 ? gl.uniform4fv(spot(k), x) : gl['uniform' + x.length + 'fv'](spot(k), x); } },
+      size(W, H, k) { canvas.width = Math.round(W * k); canvas.height = Math.round(H * k); gl.viewport(0, 0, canvas.width, canvas.height); this.set({ uBox: [W, H] }); },
+      picture(name, unit, source, { wrap = gl.CLAMP_TO_EDGE, mip = false } = {}) { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, (kept[name] ??= gl.createTexture())); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source); for (const a of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, a, wrap); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, mip ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR); if (mip) gl.generateMipmap(gl.TEXTURE_2D); gl.useProgram(p); gl.uniform1i(spot(name), unit); },
+      draw() { gl.useProgram(p); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, canvas.width, canvas.height); gl.drawArrays(gl.TRIANGLES, 0, 3); },
+    };
+  }
+  // Draws only while something moves and can be seen. A slow device gets fewer pixels, not fewer frames.
+  function motor(canvas, { size, step, draw, sharp = 1.6 }) {
+    let raf = 0, last = 0, seen = true, late = 0, W = 0, H = 0;
+    const fit = () => { W = canvas.clientWidth; H = canvas.clientHeight; if (W && H) { size(W, H, Math.min(devicePixelRatio, sharp)); draw(); } };
+    const frame = (t) => {
+      raf = 0; const ms = t - last; last = t; late = Math.max(0, late + (ms > 22 ? 1 : -0.5)); if (late > 14 && sharp > 0.7) { late = 0; sharp = Math.min(sharp, devicePixelRatio) * 0.8; fit(); }
+      const busy = step(Math.min(0.034, ms / 1000)); draw(); if (busy && seen) raf = requestAnimationFrame(frame);
+    };
+    const wake = () => { if (!W) return; if (still.matches) { step(0); draw(); } else if (!raf && seen) { last = performance.now() - 16; raf = requestAnimationFrame(frame); } };
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) wake(); }).observe(canvas);
+    new ResizeObserver(() => { if (canvas.clientWidth !== W || canvas.clientHeight !== H) { fit(); wake(); } }).observe(canvas);
+    canvas.addEventListener('webglcontextlost', () => { delete root.dataset.live; });
+    fit(); root.dataset.live = ''; wake(); return { wake, fit };
+  }
+  const AIR = `
+    uniform sampler2D uNoise; uniform float uHigh, uGo, uRoll, uSlim, uFrame;
+    float noise(vec3 x) { vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f); vec2 g = textureLod(uNoise, (i.xy + vec2(37.0, 17.0) * i.z + f.xy + 0.5) / 256.0, 0.0).yx; return mix(g.x, g.y, f.z); }
+    const vec3 SUN = vec3(0.52, 0.56, 0.42);
+    float cloud(vec3 p, int fine) {
+      vec3 q = p + vec3(0.0, 0.0, uGo); float big = noise(q * 0.55 + 4.0), top = 0.55 + 0.85 * big * big + 0.25 * noise(q * vec3(0.23, 0.0, 0.23) + 11.0), body = smoothstep(-0.95, -0.55, p.y) * smoothstep(top, top - 0.75, p.y); if (body <= 0.0) return 0.0;
+      float s = 0.50 * noise(q * 1.25), a = 0.25; q = q * 2.53 + 3.1; for (int i = 0; i < fine; i++) { s += a * noise(q); q = q * 2.11 + 1.7; a *= 0.5; }
+      return clamp((s * 1.12 + body * 0.62 - 0.80) * 2.6, 0.0, 1.0);
+    }
+    void main() {
+      vec2 a = (v - vec2(0.5, mix(0.50, 0.47, uSlim))) * vec2(uBox.x / uBox.y, 1.0); float c0 = cos(uRoll), s0 = sin(uRoll); a = mat2(c0, -s0, s0, c0) * a;
+      float y = mix(-0.35, 1.72, uHigh); vec3 eye = vec3(0.0, y, 0.0), d = normalize(vec3(a.x, a.y - 0.05, 1.05)), sun = normalize(SUN); float mu = max(dot(d, sun), 0.0);
+      vec3 sky = mix(vec3(0.60, 0.77, 0.90), vec3(0.055, 0.19, 0.49), pow(clamp(d.y * 1.75 + 0.06, 0.0, 1.0), 0.62)); sky += vec3(1.0, 0.86, 0.62) * (0.30 * pow(mu, 9.0));
+      float roof = 1.5, t0 = 0.02, t1 = 26.0; if (y > roof) { if (d.y >= -0.001) t1 = 0.0; else t0 = (roof - y) / d.y; } else if (d.y > 0.001) t1 = min(t1, (roof - y) / d.y);
+      float j = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))) + uFrame * 0.61803), left = 1.0, t = t0; vec3 sum = vec3(0.0); float phase = 0.62 + 0.75 * pow(mu, 5.0);
+      if (t1 > t0) { float dt = 0.05; t += dt * j; for (int i = 0; i < 74; i++) {
+        if (t > t1 || left < 0.02) break; vec3 p = eye + d * t; float n = cloud(p, t < 9.0 ? 3 : 2); dt = max(0.045, t * 0.032);
+        if (n > 0.01) {
+          float shade = 0.0; for (int k = 1; k <= 4; k++) shade += cloud(p + sun * (0.09 * float(k * k) * 0.62), 1) * float(k) * 0.42; float lit = exp(-shade * 1.75) * (1.0 - 0.45 * exp(-n * 5.0)), up = smoothstep(-0.9, 1.1, p.y);
+          vec3 c = vec3(1.16, 1.07, 0.95) * lit * phase * 1.02 + mix(vec3(0.15, 0.18, 0.24), vec3(0.36, 0.50, 0.72), up) * 0.60; c = mix(c, vec3(0.62, 0.77, 0.90), 1.0 - exp(-t * t * 0.0055));
+          float w = 1.0 - exp(-n * dt * 7.5); sum += c * w * left; left *= 1.0 - w;
+        } else dt *= 1.7;
+        t += dt;
+      } }
+      vec3 c = sky * left + sum; float murk = smoothstep(0.80, 0.30, uHigh); vec3 dull = vec3(dot(c, vec3(0.3, 0.55, 0.15))) * vec3(0.44, 0.48, 0.54); c = mix(c, dull, murk * 0.92); // under the layer the light is dull
+      c *= mix(1.0, 0.80, smoothstep(0.62, 0.95, v.y) * murk); c = c * (1.0 + c * 0.12) / (1.0 + c * 0.16);
+      o = vec4(pow(clamp(c, 0.0, 1.0), vec3(0.88)) + (j - 0.5) / 160.0, 1.0);
+    }`;
+  function start() {
+    const s = sheet(canvas, AIR, false, true), N = 256, px = new Uint8Array(N * N * 4); for (let i = 0; i < N * N; i++) px[i * 4] = Math.random() * 256; for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) px[(y * N + x) * 4 + 1] = px[(((y + 17) % N) * N + ((x + 37) % N)) * 4];
+    { const gl = s.gl, t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, N, N, 0, gl.RGBA, gl.UNSIGNED_BYTE, px); for (const [k, x] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.REPEAT], [gl.TEXTURE_WRAP_T, gl.REPEAT]]) gl.texParameteri(gl.TEXTURE_2D, k, x); gl.uniform1i(gl.getUniformLocation(gl.getParameter(gl.CURRENT_PROGRAM), 'uNoise'), 0); }
+    let high = 0.05, vh = 0, go = 3, pace = 1, roll = 0, bank = 0, n = 0, calm = 0; const goal = () => Number(slider.value) / 100;
+    const m = motor(canvas, {
+      sharp: 0.72, size(W, H, k) { s.size(W, H, k); n = 0; calm = 0; s.set({ uSlim: W < 768 ? 1 : 0 }); },
+      step(dt) { if (still.matches) { high = goal(); calm = 0; return false; } vh += ((goal() - high) * 3.2 - vh * 3.5) * dt; high += vh * dt; roll += (bank - roll) * (1 - Math.exp(-dt * 2)); bank *= Math.exp(-dt * 0.5); pace = Math.max(0, pace - dt / 5); go += dt * 0.9 * pace * pace; const rest = Math.abs(goal() - high) + Math.abs(vh) < 0.0015 && pace <= 0 && Math.abs(roll) < 0.001; if (rest) { high = goal(); roll = 0; calm++; } else calm = 0; return calm < 28; },
+      draw() { const { gl } = s; s.set({ uHigh: high, uGo: go, uRoll: roll, uFrame: n++ % 64 }); if (still.matches || n < 3) { gl.disable(gl.BLEND); for (let i = 0; i < 1; i++) s.draw(); } else { gl.enable(gl.BLEND); gl.blendColor(0, 0, 0, calm ? Math.max(0.07, 1 / (calm + 3)) : 0.3); gl.blendFunc(gl.CONSTANT_ALPHA, gl.ONE_MINUS_CONSTANT_ALPHA); s.draw(); } },
+    });
+    slider.addEventListener('input', () => { tell(); pace = Math.max(pace, 0.6); m.wake(); }); let last = null;
+    canvas.addEventListener('pointermove', (e) => { if (last !== null && !still.matches) { bank = Math.max(-0.16, Math.min(0.16, bank - (e.clientX - last) * 0.0007)); pace = Math.min(1, pace + 0.04); m.wake(); } last = e.clientX; }); canvas.addEventListener('pointerleave', () => { last = null; });
+  }
+  try { start(); } catch (e) { console.info('Shown as a still picture:', e.message); }
+})();
+</script>
+</body>
+</html>

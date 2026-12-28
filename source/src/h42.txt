@@ -1,0 +1,125 @@
+=== meta
+{ dir: 'hero-sections/42-slow-dawn', p: 'dwn', title: 'Slow Dawn', brand: 'First Light', style: 'A sunrise computed from air and light', diff: 'advanced', genre: 'atmospheric', touch: 1,
+  summary: 'Drag the sun over the edge of the world, and the whole sky changes the way real air does.',
+  interaction: 'Drag the sky or move the slider to choose how far the morning has come.',
+  live: 'Order the lamp · the lamp can always be ordered, so nothing here is ever switched off',
+  fonts: ['Fahkwang:wght@300;500'],
+  sig: 'a sky that is calculated, never painted',
+  crit: 'P5 H5 E5 S5 R5 V4 · weakest: V, a sunrise is familiar, so the words stand in the black land and leave the air empty',
+  doc: {
+    what: 'Build a hero for First Light, a fictional lamp that wakes people with a slow sunrise. The picture is a real sky: for every pixel the script adds up the light that the air scatters on its way from the sun. Moving the sun by a hair changes every colour on the screen, as it does outside.',
+    comp: 'The sky takes the upper two thirds and stays empty except for the brand. The land is a black band along the bottom, with two hazy ridges behind it. In the black stands the headline, in one line over the full width, and under it one row: the sentence and the button at the left, the time and its slider at the right.',
+    art: 'No fixed palette. Before sunrise a deep blue with stars and a thin orange seam, then copper, rose and pale gold, then clear morning blue. High streaks of cloud catch the sun before the land does. Fahkwang, thin and wide open, in warm white on black.',
+    inter: 'On load the sun comes up slowly to its first best moment. The slider or a sideways drag on the sky moves the morning by minutes. The sun follows with a soft delay, so it feels heavy. The time and a short line about the light follow along.',
+    acc: 'The headline is a real h1 on solid dark land. The slider has a name and speaks the time and the light. With reduced motion the sky jumps to the chosen minute. Without WebGL or scripting a still dawn gradient takes its place. Nothing is drawn while the sun stands still.',
+    content: 'Headline: "Morning, at your own pace." Sentence: "A lamp that takes forty minutes to get to the point." Button: "Order the lamp, $140". Times from 5:20 to 7:00. Say that times and price are samples.',
+    accept: ['The colours come from scattering, not from a list of gradients.', 'The headline stands on black at every minute.', 'Stars fade out before the sun appears.', 'Dragging the sky and moving the slider do the same thing.', 'The headline, the sentence and the button are visible at 1280 by 800.'] } }
+=== css
+:root {
+  --dwn-bg: oklch(13% 0.012 50);
+  --dwn-ink: oklch(95% 0.022 75);
+  --dwn-soft: oklch(76% 0.03 65);
+  --dwn-night: oklch(30% 0.07 255);
+  --dwn-rose: oklch(62% 0.12 35);
+  --dwn-gold: oklch(84% 0.12 75);
+  --dwn-focus: var(--dwn-gold);
+  --dwn-font: Fahkwang, "Gill Sans", system-ui, sans-serif;
+}
+
+.dwn { position: relative; height: 100svh; min-height: 640px; overflow: clip; container-type: inline-size; background: linear-gradient(var(--dwn-night), var(--dwn-rose) 52%, var(--dwn-gold) 66%, var(--dwn-bg) 66.2%); }
+.dwn canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; cursor: grab; opacity: 0; }
+.dwn[data-live] canvas { opacity: 1; }
+.dwn:not([data-live]) .dwn-time { visibility: hidden; } /* a control that has nothing to move */
+.dwn canvas:active { cursor: grabbing; }
+.dwn-brand { position: absolute; left: 40px; top: 28px; font-size: 1.125rem; font-weight: 500; text-shadow: 0 0 12px oklch(from var(--dwn-bg) l c h / 0.6); pointer-events: none; }
+.dwn-land { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 40px 36px; }
+.dwn-land h1 { font: 300 min(7.55cqi, 17svh)/1 var(--dwn-font); letter-spacing: -0.045em; white-space: nowrap; margin-left: -0.05em; }
+.dwn-row { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 48px; align-items: end; margin-top: 28px; }
+.dwn-row > div:first-child { display: flex; align-items: center; gap: 28px; }
+.dwn-row p { max-width: 24em; font-size: 1.0625rem; line-height: 1.4; }
+.dwn-go { flex: none; min-height: 52px; padding: 0 28px; border: 0; border-radius: 26px; background: var(--dwn-ink); color: var(--dwn-bg); font: 500 1rem/1.2 var(--dwn-font); cursor: pointer; }
+.dwn-time { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 16px; align-items: baseline; }
+.dwn-time b { font-size: 1.75rem; font-weight: 300; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; line-height: 1; }
+.dwn-time span { color: var(--dwn-soft); font-size: 0.9375rem; }
+.dwn-time input { grid-column: 1 / -1; width: 100%; height: 44px; margin: 0; background: none; appearance: none; cursor: pointer; }
+.dwn-time input::-webkit-slider-runnable-track { height: 2px; background: var(--dwn-soft); }
+.dwn-time input::-moz-range-track { height: 2px; background: var(--dwn-soft); }
+.dwn-time input::-webkit-slider-thumb { appearance: none; width: 26px; height: 26px; margin-top: -12px; border: 0; border-radius: 50%; background: var(--dwn-gold); }
+.dwn-time input::-moz-range-thumb { width: 22px; height: 22px; border: 0; border-radius: 50%; background: var(--dwn-gold); }
+@media (hover: hover) and (pointer: fine) { .dwn-go:hover { background: var(--dwn-gold); } }
+
+@media (max-width: 767px), (max-width: 1023px) and (orientation: portrait) {
+  .dwn { background: linear-gradient(var(--dwn-night), var(--dwn-rose) 38%, var(--dwn-gold) 48%, var(--dwn-bg) 48.2%); }
+  .dwn-brand { left: 20px; top: 20px; }
+  .dwn-land { padding: 0 20px 24px; }
+  .dwn-land h1 { font-size: min(15.4cqi, 11svh); line-height: 0.98; white-space: normal; }
+  .dwn-row { grid-template-columns: minmax(0, 1fr); gap: 20px; margin-top: 16px; }
+  .dwn-row > div:first-child { flex-direction: column; align-items: start; gap: 16px; }
+}
+=== html
+<section class="dwn" aria-labelledby="dwn-title">
+  <canvas aria-hidden="true"></canvas>
+  <p class="dwn-brand">First Light</p>
+  <div class="dwn-land">
+    <h1 id="dwn-title">Morning, at your own pace.</h1>
+    <div class="dwn-row">
+      <div><button class="dwn-go" type="button" data-primary>Order the lamp, $140</button><p>A lamp that takes forty minutes to get to the point. Sample price and times.</p></div>
+      <div class="dwn-time"><b>5:56</b> <span role="status">The clouds know already</span><input type="range" min="0" max="100" value="36" aria-label="How far the morning has come"></div>
+    </div>
+  </div>
+</section>
+=== js
+const canvas = $('canvas'), slider = $('input'), clock = $('.dwn-time b'), says = $('.dwn-time span'), still = matchMedia('(prefers-reduced-motion: reduce)');
+const LIGHT = [[0, 'Still night'], [14, 'A seam of orange'], [28, 'The clouds know already'], [34, 'The sun looks over the edge'], [52, 'Everything is gold'], [70, 'Soft morning'], [88, 'Day. Coffee is allowed']];
+function tell() { const v = Number(slider.value), m = 320 + v; clock.textContent = `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`; const line = LIGHT.filter(([from]) => v >= from).pop()[1]; if (says.textContent !== line) says.textContent = line; slider.setAttribute('aria-valuetext', `${clock.textContent}, ${line}`); }
+tell();
+
+{{kit:sheet}}
+{{kit:motor}}
+const SKY = `
+  uniform float uSun, uEdge, uSlim; const float R = 6371e3, TOP = 6451e3, PI = 3.14159265;
+  const vec3 AIR = vec3(5.8e-6, 13.5e-6, 33.1e-6), OZONE = vec3(0.65e-6, 1.881e-6, 0.085e-6);
+  float rnd(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+  float wave(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(rnd(i), rnd(i + vec2(1, 0)), f.x), mix(rnd(i + vec2(0, 1)), rnd(i + vec2(1, 1)), f.x), f.y); }
+  float many(vec2 p) { float s = 0.0, a = 0.5; for (int i = 0; i < 6; i++) { s += a * wave(p); p = mat2(1.6, 1.2, -1.2, 1.6) * p; a *= 0.5; } return s; }
+  float shell(vec3 p, vec3 d, float r) { float b = dot(p, d), c = dot(p, p) - r * r, h = b * b - c; return h < 0.0 ? -1.0 : -b + sqrt(h); }
+  bool land(vec3 p, vec3 d) { float b = dot(p, d), h = b * b - dot(p, p) + R * R; return h > 0.0 && b < 0.0; }
+  vec3 dense(float h) { return vec3(exp(-h / 8000.0), exp(-h / 1200.0), max(0.0, 1.0 - abs(h - 25000.0) / 15000.0)); }
+  vec3 fade(vec3 d) { return exp(-(AIR * d.x + vec3(4.4e-6) * d.y + OZONE * d.z)); }
+  // What is left of the sunlight after its way through the air to this point
+  vec3 reach(vec3 p, vec3 s) { if (land(p + normalize(p) * 40.0, s)) return vec3(0.0); float t = shell(p, s, TOP) / 7.0; vec3 d = vec3(0.0); for (int i = 0; i < 7; i++) d += dense(length(p + s * t * (float(i) + 0.5)) - R) * t; return fade(d); }
+  vec3 sky(vec3 eye, vec3 d, vec3 s) {
+    float t = shell(eye, d, TOP), mu = dot(d, s), g = 0.78, last = 0.0; vec3 sum = vec3(0.0), glow = vec3(0.0), deep = vec3(0.0);
+    for (int i = 1; i <= 22; i++) { float to = t * pow(float(i) / 22.0, 1.7), dt = to - last; vec3 p = eye + d * (last + dt * 0.5); last = to; vec3 n = dense(length(p) - R) * dt; deep += n; vec3 l = reach(p, s) * fade(deep); sum += l * n.x; glow += l * n.y; }
+    float ray = 0.0597 * (1.0 + mu * mu), mie = 0.1194 * (1.0 - g * g) * (1.0 + mu * mu) / ((2.0 + g * g) * pow(1.0 + g * g - 2.0 * g * mu, 1.5));
+    return 22.0 * (sum * AIR * ray + glow * 4.0e-6 * mie);
+  }
+  float ridge(float x, float f, float n) { return wave(vec2(x * f + n, n)) * 0.62 + wave(vec2(x * f * 2.7, n + 4.0)) * 0.26 + wave(vec2(x * f * 7.1, n + 9.0)) * 0.1; }
+  void main() {
+    vec2 a = vec2((v.x - 0.5) * uBox.x / uBox.y, v.y - uEdge); vec3 d = normalize(vec3(a.x, max(a.y, 0.004), 1.05)); float e = uSun; vec3 s = normalize(vec3(mix(0.34, 0.0, uSlim) * cos(e), sin(e), cos(e))), eye = vec3(0.0, R + 400.0, 0.0);
+    vec3 c = sky(eye, d, s); float low = smoothstep(0.02, -0.12, e), open = mix(1.0, 9.0, low) * mix(1.0, 0.62, smoothstep(0.05, 0.4, e));
+    float far = 9500.0 / max(d.y + 0.012, 0.012); vec2 q = d.xz * far / 26000.0; float streak = many(vec2(q.x * 0.5 + q.y * 0.18, q.y * 1.5) + 2.0 * many(q * 0.35 + 7.0)), veil = smoothstep(0.40, 0.86, streak) * smoothstep(0.0, 0.10, d.y);
+    vec3 lit = reach(vec3(0.0, R + 9500.0, 0.0) + d * min(far, 160000.0), s); c = mix(c, lit * (0.30 + 0.9 * pow(max(dot(d, s), 0.0), 6.0)) + c * 0.55, veil * 0.85);
+    float disc = smoothstep(0.99979, 0.99988, dot(d, s)); c += disc * reach(eye, s) * 14.0 * step(0.0, a.y);
+    vec2 cell = floor(a * 170.0); float star = step(0.9962, rnd(cell)) * smoothstep(0.42, 0.0, length(fract(a * 170.0) - 0.5)) * rnd(cell + 3.0); c += star * vec3(0.8, 0.88, 1.0) * 0.12 * smoothstep(-0.035, -0.13, e) * smoothstep(0.02, 0.2, a.y);
+    c += vec3(0.0016, 0.0032, 0.0075) * low * (0.6 + a.y);
+    c = 1.0 - exp(-c * open); c = pow(c, vec3(1.0 / 2.2)); float dusk = smoothstep(0.24, 0.0, abs(e - 0.01)); c *= mix(vec3(1.0), vec3(1.10, 0.885, 0.965), dusk); c = mix(vec3(dot(c, vec3(0.3, 0.59, 0.11))), c, 1.12 + 0.16 * dusk); c = clamp(c, 0.0, 1.0); // the eye reads low sun as rose, not as green
+    // Two hazy ridges, then the dark land that carries the words
+    vec3 mist = c; float r1 = 0.012 + 0.050 * ridge(a.x + 2.0, 2.1, 3.0), r2 = -0.012 + 0.052 * ridge(a.x + 5.0, 3.2, 8.0), r3 = -0.055 + 0.050 * ridge(a.x + 9.0, 4.4, 1.7), w = 1.6 / uBox.y; vec3 dark = vec3(0.052, 0.040, 0.032);
+    c = mix(c, mix(dark * 1.6, mist, 0.60), smoothstep(w, -w, a.y - r1)); c = mix(c, mix(dark * 1.3, mist, 0.27), smoothstep(w, -w, a.y - r2)); c = mix(c, dark, smoothstep(w, -w, a.y - r3));
+    c *= 1.0 - 0.34 * smoothstep(0.80, 0.96, v.y); // the top of the sky stays deep, so the name can be read at noon
+    o = vec4(c + (rnd(gl_FragCoord.xy) - 0.5) / 160.0, 1.0);
+  }`;
+function start() {
+  const s = sheet(canvas, SKY), goal = () => { const v = Number(slider.value) / 100; return (-9 + 31 * v ** 1.18) * Math.PI / 180; }; let sun = -9 * Math.PI / 180, speed = 0;
+  const m = motor(canvas, {
+    sharp: 1.25, size(W, H, k) { s.size(W, H, k); const box = root.getBoundingClientRect(), top = $('.dwn-land').getBoundingClientRect().top - box.top; s.set({ uEdge: 1 - (top - 44) / H, uSlim: W < 768 ? 1 : 0 }); },
+    step(dt) { if (still.matches) { sun = goal(); return false; } speed += ((goal() - sun) * 5.5 - speed * 4.4) * dt; sun += speed * dt; if (Math.abs(goal() - sun) < 2e-5 && Math.abs(speed) < 6e-5) { sun = goal(); speed = 0; return false; } return true; },
+    draw() { s.set({ uSun: sun }); s.draw(); },
+  });
+  slider.addEventListener('input', () => { tell(); m.wake(); }); let from = null;
+  canvas.addEventListener('pointerdown', (e) => { if (e.button) return; from = [e.clientX, Number(slider.value)]; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener('pointermove', (e) => { if (!from) return; slider.value = from[1] + ((e.clientX - from[0]) / canvas.clientWidth) * 110; tell(); m.wake(); });
+  for (const t of ['pointerup', 'pointercancel']) canvas.addEventListener(t, () => { from = null; });
+}
+document.fonts.ready.then(start).catch((e) => console.info('Shown as a still picture:', e.message));

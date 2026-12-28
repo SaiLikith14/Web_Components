@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Long Way hero for Slow Line</title>
+<meta name="description" content="Fields, woods and villages roll past a wide train window while the day outside goes from noon to midnight.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kaisei+Decol:wght@500&amp;family=Trirong:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+/* Hallmark · hero · custom · component scope · signature: a window that is long enough for a whole day */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: H, two strong things, land and wall, so the wall carries only words */
+/* Hallmark · waive 26b · Pick a berth · a berth can always be picked, so the button never waits */
+:root {
+  --lwy-bg: oklch(33% 0.055 158);
+  --lwy-ink: oklch(94% 0.035 95);
+  --lwy-deep: oklch(25% 0.045 160);
+  --lwy-brass: oklch(78% 0.11 82);
+  --lwy-sky: oklch(83% 0.06 225);
+  --lwy-field: oklch(72% 0.12 100);
+  --lwy-focus: var(--lwy-brass);
+  --lwy-big: "Kaisei Decol", "Hoefler Text", Georgia, serif;
+  --lwy-font: Trirong, Georgia, serif;
+}
+
+html, body { margin: 0; overflow-x: clip; }
+body { background: var(--lwy-bg); color: var(--lwy-ink); font-family: var(--lwy-font); -webkit-font-smoothing: antialiased; }
+
+.lwy { box-sizing: border-box; min-height: 100svh; background: var(--lwy-bg); color: var(--lwy-ink); font-family: var(--lwy-font); font-size: 1.0625rem; line-height: 1.45; }
+.lwy *, .lwy *::before, .lwy *::after { box-sizing: border-box; }
+.lwy :where(h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote, fieldset, legend, pre) { margin: 0; padding: 0; border: 0; min-width: 0; }
+.lwy :where(h1, h2, h3) { text-wrap: balance; }
+.lwy :where(p, li) { text-wrap: pretty; }
+.lwy [hidden] { display: none; }
+.lwy :focus-visible { outline: 3px solid var(--lwy-focus); outline-offset: 3px; }
+.lwy ::selection { background: var(--lwy-ink); color: var(--lwy-bg); }
+.lwy :is(button, a) { transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 160ms ease, color 160ms ease; }
+.lwy button:active { transform: scale(0.97); }
+@media (prefers-reduced-motion: reduce) { .lwy :is(button, a) { transition: none; } }
+
+.lwy { height: 100svh; min-height: 660px; overflow: clip; container-type: inline-size; display: grid; grid-template-rows: minmax(0, 1fr) auto; padding: 24px; background: radial-gradient(90% 60% at 50% 62%, oklch(from var(--lwy-bg) calc(l + 0.05) c h), var(--lwy-bg)); }
+.lwy-win { position: relative; border-radius: 44px; border: 10px solid var(--lwy-deep); overflow: clip; background: radial-gradient(90% 60% at 12% 112%, var(--lwy-bg) 70%, transparent 70.4%), radial-gradient(110% 64% at 92% 108%, oklch(from var(--lwy-bg) calc(l + 0.10) c h) 66%, transparent 66.4%), radial-gradient(100% 60% at 34% 96%, var(--lwy-field) 62%, transparent 62.4%), radial-gradient(120% 56% at 80% 88%, oklch(from var(--lwy-field) calc(l + 0.08) calc(c * 0.6) h) 64%, transparent 64.4%), linear-gradient(var(--lwy-sky), oklch(from var(--lwy-sky) calc(l + 0.10) 0.04 85) 60%); }
+.lwy canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; touch-action: pan-y; cursor: grab; }
+.lwy canvas:active { cursor: grabbing; }
+.lwy[data-live] canvas { opacity: 1; }
+.lwy:not([data-live]) input, .lwy:not([data-live]) output { visibility: hidden; } /* a control that has nothing to move */
+.lwy-rail { display: flex; align-items: center; gap: 24px; padding: 8px 20px 0; }
+.lwy-rail p { font-weight: 600; font-size: 1.125rem; white-space: nowrap; }
+.lwy-rail output { min-width: 9.5em; text-align: right; font-variant-numeric: tabular-nums; }
+.lwy-rail input { flex: 1; min-width: 0; height: 44px; margin: 0; background: none; appearance: none; cursor: pointer; }
+.lwy-rail input::-webkit-slider-runnable-track { height: 4px; border-radius: 3px; background: var(--lwy-brass); }
+.lwy-rail input::-moz-range-track { height: 4px; border-radius: 3px; background: var(--lwy-brass); }
+.lwy-rail input::-webkit-slider-thumb { appearance: none; width: 40px; height: 20px; margin-top: -8px; border: 0; border-radius: 10px; background: var(--lwy-ink); }
+.lwy-rail input::-moz-range-thumb { width: 40px; height: 20px; border: 0; border-radius: 10px; background: var(--lwy-ink); }
+.lwy-words { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 40px; align-items: center; padding: 8px 20px 12px; }
+.lwy h1 { font: 500 min(8.4cqi, 16svh)/1 var(--lwy-big); letter-spacing: -0.045em; white-space: nowrap; }
+.lwy-words div { display: grid; justify-items: start; gap: 16px; }
+.lwy-words p { max-width: 20em; font-size: 1.125rem; line-height: 1.4; }
+.lwy-go { min-height: 52px; padding: 0 28px; border: 0; border-radius: 26px; background: var(--lwy-brass); color: var(--lwy-deep); font: 600 1.0625rem/1.2 var(--lwy-font); cursor: pointer; }
+@media (hover: hover) and (pointer: fine) { .lwy-go:hover { background: var(--lwy-ink); } }
+
+@media (max-width: 767px), (max-width: 1023px) and (orientation: portrait) {
+  .lwy { padding: 12px; min-height: 720px; }
+  .lwy-win { border-radius: 32px; border-width: 8px; }
+  .lwy-rail { flex-wrap: wrap; gap: 0 16px; padding: 12px 8px 0; }
+  .lwy-rail p { flex: 1; }
+  .lwy-rail input { order: 3; flex: 1 1 100%; }
+  .lwy-words { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 0 8px 8px; }
+  .lwy h1 { font-size: min(18cqi, 11svh); line-height: 0.95; white-space: normal; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="lwy" aria-labelledby="lwy-title">
+    <div class="lwy-win"><canvas aria-hidden="true"></canvas></div>
+    <div>
+      <div class="lwy-rail"><p>Slow Line</p><input type="range" min="0" max="48" value="29" aria-label="Time of day on the way"><output>19:15, the sun goes</output></div>
+      <div class="lwy-words"><h1 id="lwy-title">Take the long way.</h1><div><p>Fourteen hours, one bed, and nothing to do but look. A sample train.</p><button class="lwy-go" type="button" data-primary>Pick a berth</button></div></div>
+    </div>
+  </section>
+</main>
+<script>
+(() => {
+  const root = document.querySelector('.lwy');
+  const $ = (s) => root.querySelector(s), $$ = (s) => [...root.querySelectorAll(s)];
+  root.dataset.js = '';
+
+  const canvas = $('canvas'), slider = $('input'), out = $('output'), still = matchMedia('(prefers-reduced-motion: reduce)');
+  const tell = () => { const v = Number(slider.value), h = 12 + v / 4; out.textContent = `${Math.floor(h)}:${String((h % 1) * 60).padStart(2, '0')}, ${h < 15 ? 'high noon' : h < 18.5 ? 'late sun' : h < 20.25 ? 'the sun goes' : h < 22 ? 'blue hour' : 'good night'}`; slider.setAttribute('aria-valuetext', out.textContent); };
+  tell();
+
+  // One shader over the whole canvas. Numbers and lists become uniforms by their length.
+  function sheet(canvas, body, alpha = false, keep = false) {
+    const gl = canvas.getContext('webgl2', { alpha, antialias: false, premultipliedAlpha: true, preserveDrawingBuffer: keep, powerPreference: 'high-performance' }); if (!gl) throw new Error('no WebGL2');
+    const make = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, '#version 300 es\nprecision highp float;\n' + src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
+    const p = gl.createProgram(); gl.attachShader(p, make(gl.VERTEX_SHADER, 'out vec2 v; void main() { v = vec2(gl_VertexID & 1, gl_VertexID >> 1) * 2.0; gl_Position = vec4(v * 2.0 - 1.0, 0.0, 1.0); }')); gl.attachShader(p, make(gl.FRAGMENT_SHADER, 'in vec2 v; out vec4 o; uniform vec2 uBox;\n' + body)); gl.linkProgram(p); gl.useProgram(p); gl.bindVertexArray(gl.createVertexArray());
+    const at = {}, spot = (n) => (at[n] ??= gl.getUniformLocation(p, n)), kept = {};
+    return {
+      gl, set(o) { gl.useProgram(p); for (const k in o) { const x = o[k]; typeof x === 'number' ? gl.uniform1f(spot(k), x) : x.length > 4 ? gl.uniform4fv(spot(k), x) : gl['uniform' + x.length + 'fv'](spot(k), x); } },
+      size(W, H, k) { canvas.width = Math.round(W * k); canvas.height = Math.round(H * k); gl.viewport(0, 0, canvas.width, canvas.height); this.set({ uBox: [W, H] }); },
+      picture(name, unit, source, { wrap = gl.CLAMP_TO_EDGE, mip = false } = {}) { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, (kept[name] ??= gl.createTexture())); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source); for (const a of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, a, wrap); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, mip ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR); if (mip) gl.generateMipmap(gl.TEXTURE_2D); gl.useProgram(p); gl.uniform1i(spot(name), unit); },
+      draw() { gl.useProgram(p); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, canvas.width, canvas.height); gl.drawArrays(gl.TRIANGLES, 0, 3); },
+    };
+  }
+  // Draws only while something moves and can be seen. A slow device gets fewer pixels, not fewer frames.
+  function motor(canvas, { size, step, draw, sharp = 1.6 }) {
+    let raf = 0, last = 0, seen = true, late = 0, W = 0, H = 0;
+    const fit = () => { W = canvas.clientWidth; H = canvas.clientHeight; if (W && H) { size(W, H, Math.min(devicePixelRatio, sharp)); draw(); } };
+    const frame = (t) => {
+      raf = 0; const ms = t - last; last = t; late = Math.max(0, late + (ms > 22 ? 1 : -0.5)); if (late > 14 && sharp > 0.7) { late = 0; sharp = Math.min(sharp, devicePixelRatio) * 0.8; fit(); }
+      const busy = step(Math.min(0.034, ms / 1000)); draw(); if (busy && seen) raf = requestAnimationFrame(frame);
+    };
+    const wake = () => { if (!W) return; if (still.matches) { step(0); draw(); } else if (!raf && seen) { last = performance.now() - 16; raf = requestAnimationFrame(frame); } };
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) wake(); }).observe(canvas);
+    new ResizeObserver(() => { if (canvas.clientWidth !== W || canvas.clientHeight !== H) { fit(); wake(); } }).observe(canvas);
+    canvas.addEventListener('webglcontextlost', () => { delete root.dataset.live; });
+    fit(); root.dataset.live = ''; wake(); return { wake, fit };
+  }
+  const LAND = `
+    uniform sampler2D uNoise; uniform float uGo, uHour;
+    float rnd(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+    float wave(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return textureLod(uNoise, (i + f + 0.5) / 256.0, 0.0).x; }
+    float hills(vec2 p) { float far = smoothstep(6.0, 46.0, p.y); return (wave(p * 0.075 + 3.0) * 3.2 + wave(p * 0.19) * 0.95) * (0.30 + 1.9 * far * far + 0.25 * far) + wave(p * 0.55) * 0.10 - 0.75; }
+    float river(vec2 p) { return abs(p.y - 8.6 - 1.7 * sin(p.x * 0.17) - 0.8 * sin(p.x * 0.41 + 1.0)); }
+    float wood(vec2 p) { return smoothstep(0.57, 0.62, wave(p * 0.23 + 40.0) + 0.12 * wave(p * 1.3)) * smoothstep(0.55, 1.1, river(p)); }
+    // Land with trees as small round cones and houses as boxes. m: 0 field, 1 tree, 2 wall, 3 roof
+    float land(vec2 p, out float m, out vec2 id) {
+      m = 0.0; id = vec2(0.0); float h = hills(p); h = mix(-0.62, h, smoothstep(0.34, 1.15, river(p))); vec2 q = p * 3.4, i = floor(q); float w = wood(p), lone = step(0.988, rnd(i + 9.0)) * step(0.9, river(p)), hedge = step(0.55, rnd(i + 2.0)) * step(0.93, max(abs(fract(p.x * 0.19 + 0.02 * p.y) - 0.5), abs(fract(p.y * 0.26) - 0.5)) * 2.0) * step(0.9, river(p));
+      if (max(w, max(lone, hedge)) > 0.3) { vec2 o = 0.5 + 0.34 * (vec2(rnd(i), rnd(i + 5.0)) - 0.5), f = fract(q) - o; float r = length(f), tall = (0.24 + 0.26 * rnd(i + 3.0)) * (w > 0.3 ? 1.25 : 0.85), t = tall * sqrt(max(0.0, 1.0 - r * r * 4.6)); if (t > 0.02) { h += t; m = 1.0; id = i; } }
+      vec2 v = floor(p / 7.0), c = (v + 0.5 + 0.35 * (vec2(rnd(v + 1.0), rnd(v + 6.0)) - 0.5)) * 7.0; if (rnd(v + 20.0) > 0.52 && river(c) > 1.5) { vec2 g = (p - c) * 2.6, k = floor(g), f = fract(g) - 0.5; if (length(k) < 2.6 && rnd(k + v) > 0.42) { vec2 b = rnd(k + 4.0) > 0.5 ? vec2(0.36, 0.22) : vec2(0.22, 0.36); if (abs(f.x) < b.x && abs(f.y) < b.y) { float s = b.x > b.y ? abs(f.y) / b.y : abs(f.x) / b.x; h = hills(c + (k + 0.5) / 2.6) + 0.17 + (1.0 - s) * 0.13; m = s < 0.9 ? 3.0 : 2.0; id = k + v * 9.0; } } }
+      return h;
+    }
+    vec3 heaven(vec3 d, vec3 sun, float e, float night) {
+      float y = max(d.y, 0.0); vec3 day = mix(vec3(0.66, 0.80, 0.88), vec3(0.20, 0.42, 0.70), pow(min(1.0, y * 2.4), 0.7)), eve = mix(vec3(1.0, 0.52, 0.22), vec3(0.32, 0.30, 0.48), pow(min(1.0, y * 2.9), 0.6)), dark = mix(vec3(0.055, 0.088, 0.150), vec3(0.012, 0.022, 0.055), min(1.0, y * 2.5)); vec3 c = mix(mix(eve, day, smoothstep(0.02, 0.34, e)), dark, night);
+      float s = max(dot(d, sun), 0.0); c += vec3(1.0, 0.62, 0.30) * (0.42 * pow(s, 10.0) + 0.6 * pow(s, 90.0)) * (1.0 - night) + smoothstep(0.99975, 0.99988, s) * vec3(2.0, 1.4, 0.8) * (1.0 - night);
+      vec2 q = d.xz / (d.y + 0.16) * 1.5 + vec2(uGo * 0.01, 0.0); float cl = smoothstep(0.52, 0.86, wave(q * 1.4) * 0.55 + wave(q * 3.1) * 0.3 + wave(q * 7.0) * 0.17); c = mix(c, mix(mix(vec3(1.0, 0.55, 0.38), vec3(1.0), smoothstep(0.02, 0.34, e)), vec3(0.075, 0.095, 0.15), night), cl * 0.62 * smoothstep(0.0, 0.10, d.y));
+      vec3 moon = normalize(vec3(-0.34, 0.30, 0.90)); float o = dot(d, moon); c += night * (smoothstep(0.99962, 0.99974, o) * vec3(0.95, 0.90, 0.76) + 0.10 * pow(max(o, 0.0), 60.0)); vec2 g = floor(d.xy / d.z * 210.0); c += night * step(0.9965, rnd(g)) * rnd(g + 1.0) * 0.5 * smoothstep(0.03, 0.2, d.y); return c;
+    }
+    void main() {
+      vec2 a = (v - vec2(0.5, 0.60)) * vec2(uBox.x / uBox.y, 1.0); vec3 d = normalize(vec3(a.x, a.y, 1.12)), eye = vec3(uGo, 2.75, 0.0); float e = mix(1.0, -0.20, smoothstep(0.0, 0.92, uHour)), night = smoothstep(0.03, -0.13, e); vec3 sun = normalize(vec3(0.52, max(e, -0.1) * 0.85, 0.62)), moon = normalize(vec3(-0.34, 0.45, 0.60)), key = night > 0.5 ? moon : normalize(vec3(sun.x, max(sun.y, 0.07), sun.z * mix(0.55, -0.5, smoothstep(0.2, 0.8, e))));
+      float t = 0.6, m = 0.0, last = 0.0; vec2 id; bool hit = false; vec3 p; for (int i = 0; i < 120; i++) { p = eye + d * t; float h = p.y - land(p.xz, m, id); if (h < 0.0015 * t) { hit = true; break; } if (p.y > 9.0 && d.y > 0.0 || t > 90.0) break; last = t; t += clamp(h * 0.42, 0.010 * t, 2.6); }
+      vec3 c = heaven(d, sun, e, night), sky = c;
+      if (hit) {
+        float lo = last, hi = t, mm; vec2 ii; for (int i = 0; i < 5; i++) { float k = 0.5 * (lo + hi); p = eye + d * k; if (p.y < land(p.xz, mm, ii)) hi = k; else lo = k; } t = hi; p = eye + d * t; float h0 = land(p.xz, m, id), s = max(0.008, t * 0.0016), z; vec2 zz; vec3 n = normalize(vec3(land(p.xz - vec2(s, 0.0), z, zz) - land(p.xz + vec2(s, 0.0), z, zz), 2.0 * s, land(p.xz - vec2(0.0, s), z, zz) - land(p.xz + vec2(0.0, s), z, zz))); float grain = wave(p.xz * 9.0) * 0.5 + wave(p.xz * 31.0) * 0.5; grain = mix(grain, 0.5, smoothstep(6.0, 22.0, t));
+        vec2 f = vec2(floor(p.x * 0.19 + 0.02 * p.z + 0.5), floor(p.z * 0.26 + 0.5)); float r = rnd(f + 30.0); vec3 g = r < 0.26 ? vec3(0.62, 0.50, 0.20) : r < 0.42 ? vec3(0.70, 0.60, 0.075) : r < 0.70 ? vec3(0.21, 0.34, 0.085) : r < 0.86 ? vec3(0.33, 0.43, 0.12) : vec3(0.32, 0.20, 0.115); float rows = 0.5 + 0.5 * sin((r > 0.5 ? p.x : p.z) * 42.0); g *= 0.86 + 0.20 * grain + 0.14 * rows * smoothstep(16.0, 4.0, t); g = mix(vec3(0.22, 0.33, 0.10), g, smoothstep(1.1, 1.9, river(p.xz)));
+        if (m > 0.5) g = m < 1.5 ? mix(vec3(0.050, 0.115, 0.040), vec3(0.135, 0.195, 0.055), rnd(id + 8.0)) * (0.8 + 0.5 * grain) : m < 2.5 ? vec3(0.72, 0.66, 0.55) : mix(vec3(0.46, 0.15, 0.085), vec3(0.26, 0.15, 0.13), rnd(id));
+        float sh = 1.0; { float q = 0.10; for (int i = 0; i < 14; i++) { vec3 k = p + key * q + vec3(0.0, 0.03, 0.0); float h = k.y - land(k.xz, z, zz); sh = min(sh, 7.0 * h / q + 0.15); q += 0.06 + q * 0.32; } sh = clamp(sh, 0.0, 1.0); }
+        vec3 warm = mix(vec3(1.35, 0.62, 0.26), vec3(1.42, 1.30, 1.08), smoothstep(0.05, 0.50, e)), lamp = mix(warm, vec3(0.11, 0.16, 0.27), night); vec3 amb = mix(mix(vec3(0.34, 0.29, 0.38), vec3(0.40, 0.48, 0.58), smoothstep(0.05, 0.4, e)), vec3(0.042, 0.062, 0.115), night); vec3 q = g * (amb * (0.65 + 0.35 * n.y) + lamp * max(dot(n, key), 0.0) * sh * 1.05);
+        if (river(p.xz) < 0.52 && m < 0.5) { vec3 w = normalize(vec3((wave(p.xz * vec2(5.0, 14.0)) - 0.5) * 0.06, 1.0, (wave(p.xz * vec2(5.0, 14.0) + 7.0) - 0.5) * 0.06)), rr = reflect(d, w); rr.y = abs(rr.y); q = heaven(rr, sun, e, night) * 0.82 + night * vec3(0.30, 0.29, 0.24) * pow(max(dot(rr, normalize(vec3(-0.34, 0.30, 0.90))), 0.0), 26.0); }
+        if (m > 1.5) { float on = smoothstep(0.10, -0.02, e + 0.12 * rnd(id + 2.0)) * step(0.22, rnd(id + 12.0)); q += (m < 2.5 ? vec3(1.9, 1.02, 0.36) : vec3(0.24, 0.10, 0.02)) * on; }
+        { vec2 v0 = floor(p.xz / 7.0), cc = (v0 + 0.5 + 0.35 * (vec2(rnd(v0 + 1.0), rnd(v0 + 6.0)) - 0.5)) * 7.0; if (rnd(v0 + 20.0) > 0.52 && river(cc) > 1.5) q += night * vec3(0.55, 0.26, 0.07) * g * 1.5 * exp(-dot(p.xz - cc, p.xz - cc) * 0.85); }
+        float haze = 1.0 - exp(-pow(t * 0.023, 1.5)); c = mix(q, mix(heaven(normalize(vec3(d.x, 0.035, d.z)), sun, e, night), vec3(0.030, 0.050, 0.095), night * 0.6), haze);
+      }
+      c = c / (1.0 + c * 0.24) * 1.12; c = pow(clamp(c, 0.0, 1.0), vec3(0.80)); vec2 b = v - 0.5; c *= 1.0 - 0.30 * dot(b, b); float gl = smoothstep(0.0, 0.05, abs(fract((v.x + v.y * 0.28) * 1.1 + 0.12) - 0.5) - 0.40) * 0.028; o = vec4(c + gl * (0.4 + 0.6 * v.y) + (rnd(gl_FragCoord.xy) - 0.5) / 150.0, 1.0);
+    }`;
+  function start() {
+    const s = sheet(canvas, LAND); { const N = 256, px = document.createElement('canvas'); px.width = px.height = N; const g = px.getContext('2d'), im = g.createImageData(N, N); let a = 5; for (let i = 0; i < N * N; i++) { a = (a * 16807) % 2147483647; im.data[i * 4] = im.data[i * 4 + 1] = im.data[i * 4 + 2] = a & 255; im.data[i * 4 + 3] = 255; } g.putImageData(im, 0, 0); s.picture('uNoise', 0, px, { wrap: s.gl.REPEAT }); s.gl.texParameteri(s.gl.TEXTURE_2D, s.gl.TEXTURE_MAG_FILTER, s.gl.LINEAR); }
+    const goal = () => Number(slider.value) / 48; let hour = goal(), go = 61, speed = still.matches ? 0 : 5.2, held = null, before = Number(slider.value);
+    const m = motor(canvas, {
+      sharp: 0.86, size(W, H, k) { s.size(W, H, k); },
+      step(dt) { const g = goal(); if (still.matches) { hour = g; return false; } hour += (g - hour) * (1 - Math.exp(-dt * 2.6)); if (Math.abs(g - hour) < 0.0006) hour = g; if (!held) { go += speed * dt; speed *= Math.exp(-dt * 0.62); if (Math.abs(speed) < 0.09) speed = 0; } return hour !== g || (!held && speed !== 0); },
+      draw() { s.set({ uGo: go, uHour: hour }); s.draw(); },
+    });
+    slider.addEventListener('input', () => { const v = Number(slider.value); if (!still.matches) speed = Math.max(-7, Math.min(7, speed + (v - before) * 0.8)); before = v; tell(); m.wake(); });
+    canvas.addEventListener('pointerdown', (e) => { if (e.button) return; canvas.setPointerCapture(e.pointerId); held = [e.clientX, performance.now()]; speed = 0; });
+    canvas.addEventListener('pointermove', (e) => { if (!held) return; const t = performance.now(), d = (-(e.clientX - held[0]) / canvas.clientHeight) * 9; go += d; speed = speed * 0.6 + (d / Math.max(0.008, (t - held[1]) / 1000)) * 0.4; held = [e.clientX, t]; m.wake(); });
+    for (const t of ['pointerup', 'pointercancel']) canvas.addEventListener(t, () => { if (!held) return; if (performance.now() - held[1] > 60 || still.matches) speed = 0; speed = Math.max(-14, Math.min(14, speed)); held = null; m.wake(); });
+  }
+  try { start(); } catch (e) { console.info('Shown as a still picture:', e.message); }
+})();
+</script>
+</body>
+</html>

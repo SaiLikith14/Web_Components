@@ -1,0 +1,108 @@
+=== meta
+{ dir: 'hero-sections/57-eight-feet-at-seven', p: 'srf', title: 'Eight Feet at Seven', brand: 'Dawn Patrol', style: 'A real swell for every hour', diff: 'advanced', genre: 'editorial', touch: 1,
+  summary: 'A surf forecast to look at: pick an hour and the sea in front of you grows to that size.',
+  interaction: 'Pick an hour to change the height of the sea, and move sideways to look along the coast.',
+  live: 'Wake me at six · an alarm can always be set, so the button never waits',
+  fonts: ['TikTok Sans:wght@500;800'],
+  sig: 'the forecast is the sea itself',
+  crit: 'P5 H5 E5 S5 R5 V5 · weakest: V, seas are common, so this one is seen from the board, a hand above the water',
+  doc: {
+    what: 'Build a hero for Dawn Patrol, a fictional surf forecast. The picture is what a surfer sees from the board: water close to the eye, long lines of swell coming in, a low pale sun behind haze. The height of the swell is the forecast for the chosen hour, so nobody has to read a chart.',
+    comp: 'The sky is the upper two fifths and holds the headline in one wide line. The sea takes the rest. At the bottom a row of six hours with their heights runs from edge to edge on white, with the sentence at its left and the button at its right.',
+    art: 'Pale lemon haze, silver water with bottle green light inside the crests, white foam. Ink is a very dark petrol. TikTok Sans in extra bold, tight, for headline and numbers. No blue sky and no palm tree.',
+    inter: 'Choosing an hour lets the sea rise or fall in about two seconds, and the sun climbs with the hours. Moving the pointer sideways turns the view a little. The water moves for some seconds after every touch and then freezes like a photograph.',
+    acc: 'The headline is a real h1 on the calm sky. The hours are radio buttons that say time and height. With reduced motion the sea changes at once and stands still. Without WebGL or scripting a pale gradient over a dark sea remains.',
+    content: 'Headline: "Eight feet at seven." Sentence: "Tomorrow, hour by hour, checked by people who get wet." Button: "Wake me at six". Hours: 5 am 2 ft, 6 am 5 ft, 7 am 8 ft, 8 am 6 ft, 9 am 4 ft, 10 am 1 ft. Say that the forecast is a sample.',
+    accept: ['The sea at seven is clearly higher than the sea at ten.', 'Light shines green through the thin tops of the waves.', 'The headline never touches a wave.', 'The water comes to rest and the drawing stops.', 'The headline, the sentence and the button are visible at 1280 by 800.'] } }
+=== css
+:root {
+  --srf-bg: oklch(94% 0.045 98);
+  --srf-ink: oklch(25% 0.045 205);
+  --srf-sea: oklch(42% 0.055 190);
+  --srf-foam: oklch(98.5% 0.006 180);
+  --srf-sun: oklch(87% 0.17 98);
+  --srf-focus: var(--srf-ink);
+  --srf-font: "TikTok Sans", "Helvetica Neue", system-ui, sans-serif;
+}
+
+.srf { position: relative; height: 100svh; min-height: 640px; overflow: clip; container-type: inline-size; background: radial-gradient(38% 26% at 70% 36%, var(--srf-foam), transparent), linear-gradient(transparent 44%, oklch(from var(--srf-sea) calc(l + 0.30) 0.05 h) 44.2%, var(--srf-sea) 56%, var(--srf-ink)), var(--srf-bg); }
+.srf canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; touch-action: pan-y; }
+.srf[data-live] canvas { opacity: 1; }
+.srf-top { position: absolute; left: 40px; right: 40px; top: 24px; pointer-events: none; }
+.srf-brand { font-size: 1.125rem; font-weight: 800; }
+.srf h1 { margin: 16px 0 0 -0.05em; font: 800 min(10.4cqi, 22svh)/0.95 var(--srf-font); letter-spacing: -0.065em; white-space: nowrap; }
+.srf-row { position: absolute; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 250px minmax(0, 1fr) auto; align-items: center; gap: 28px; padding: 12px 40px; background: var(--srf-foam); }
+.srf-row > p { font-size: 1.0625rem; font-weight: 500; line-height: 1.35; }
+.srf-hours { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.srf-hours label { position: relative; display: grid; align-content: center; justify-items: center; min-height: 72px; border-radius: 12px; cursor: pointer; }
+.srf-hours input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.srf-hours b { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
+.srf-hours span { font-size: 0.9375rem; font-weight: 500; }
+.srf-hours label:has(input:checked) { background: var(--srf-sun); }
+.srf-hours label:has(input:focus-visible) { outline: 3px solid var(--srf-focus); outline-offset: 2px; }
+.srf-go { min-height: 56px; padding: 0 28px; border: 0; border-radius: 28px; background: var(--srf-ink); color: var(--srf-foam); font: 800 1.0625rem/1.2 var(--srf-font); cursor: pointer; }
+@media (hover: hover) and (pointer: fine) { .srf-go:hover { background: var(--srf-sun); color: var(--srf-ink); } .srf-hours label:hover { background: oklch(from var(--srf-sun) l c h / 0.4); } .srf-hours label:has(input:checked):hover { background: var(--srf-sun); } }
+
+@media (max-width: 767px), (max-width: 1023px) and (orientation: portrait) {
+  .srf { min-height: 700px; }
+  .srf-top { left: 20px; right: 20px; top: 20px; }
+  .srf h1 { font-size: min(19.5cqi, 13svh); line-height: 0.9; white-space: normal; }
+  .srf-row { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 16px 12px 12px; }
+  .srf-row > p { padding: 0 8px; }
+  .srf-hours label { min-height: 60px; }
+  .srf-hours b { font-size: 1.25rem; }
+  .srf-hours span { font-size: 0.875rem; }
+}
+=== html
+<section class="srf" aria-labelledby="srf-title">
+  <canvas aria-hidden="true"></canvas>
+  <div class="srf-top"><p class="srf-brand">Dawn Patrol</p><h1 id="srf-title">Eight feet at seven.</h1></div>
+  <div class="srf-row">
+    <p>Tomorrow, hour by hour, checked by people who get wet. A sample forecast.</p>
+    <fieldset class="srf-hours" aria-label="Hour"><label><input type="radio" name="srf-hour" value="2"><b>2 ft</b><span>5 am</span></label><label><input type="radio" name="srf-hour" value="5"><b>5 ft</b><span>6 am</span></label><label><input type="radio" name="srf-hour" value="8" checked><b>8 ft</b><span>7 am</span></label><label><input type="radio" name="srf-hour" value="6"><b>6 ft</b><span>8 am</span></label><label><input type="radio" name="srf-hour" value="4"><b>4 ft</b><span>9 am</span></label><label><input type="radio" name="srf-hour" value="1"><b>1 ft</b><span>10 am</span></label></fieldset>
+    <button class="srf-go" type="button" data-primary>Wake me at six</button>
+  </div>
+</section>
+=== js
+const canvas = $('canvas'), radios = $$('.srf-hours input'), still = matchMedia('(prefers-reduced-motion: reduce)');
+
+{{kit:sheet}}
+{{kit:motor}}
+const SEA = `
+  uniform float uTime, uBig, uHour, uTurn, uEdge;
+  float rnd(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+  float wave(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(rnd(i), rnd(i + vec2(1, 0)), f.x), mix(rnd(i + vec2(0, 1)), rnd(i + vec2(1, 1)), f.x), f.y); }
+  float many(vec2 p) { float s = 0.0, a = 0.5; for (int i = 0; i < 5; i++) { s += a * wave(p); p = mat2(1.6, 1.2, -1.2, 1.6) * p; a *= 0.5; } return s; }
+  // Lines of swell that come in from the horizon: flat between, steep and leaning towards us at the top
+  float swell(vec2 p, out float crest) { float bend = 0.9 * sin(p.x * 0.085 + 1.0) + 0.5 * sin(p.x * 0.21 + 2.0), q = p.y * 0.36 + bend * 0.55 + uTime * 0.42, x = fract(q / 6.2832) , up = smoothstep(0.12, 0.42, x) * (1.0 - smoothstep(0.44, 1.0, x)), room = smoothstep(1.5, 8.0, p.y) * mix(1.0, 0.22, smoothstep(24.0, 75.0, p.y)); float id = floor(q / 6.2832), side = 0.62 + 0.38 * sin(p.x * 0.11 + id * 2.4); crest = pow(up, 4.0) * side * room; return (pow(up, 1.7) * side - 0.12) * uBig * room; }
+  // Wind waves: many small ones, each pushed aside by the ones before
+  float chop(vec2 p, int n) { float f = 0.85, s = 1.35, a = 1.0, sum = 0.0, all = 0.0, turn = 0.6; for (int i = 0; i < n; i++) { vec2 d = vec2(sin(turn), cos(turn)); float x = dot(d, p) * f + uTime * s + float(i) * 1.7, v = exp(sin(x) - 1.0); p -= d * v * cos(x) * a * 0.26; sum += v * a; all += a; a *= 0.79; f *= 1.235; s *= 1.09; turn += 1232.4; } return sum / all; }
+  float sea(vec2 p, int n, out float crest) { return swell(p, crest) + (chop(p, n) - 0.35) * (0.32 + 0.10 * uBig); }
+  vec3 sun() { return normalize(vec3(0.30, 0.085 + 0.12 * uHour, 1.0)); }
+  vec3 sky(vec3 d) { float y = max(d.y, 0.0), s = max(dot(d, sun()), 0.0); vec3 c = mix(vec3(0.985, 0.90, 0.68), vec3(0.72, 0.815, 0.80), smoothstep(0.0, 0.62, y)); c = mix(c, vec3(1.0, 0.975, 0.86), 0.65 * exp(-y * 13.0)); float bank = many(vec2(d.x * 2.1, d.y * 15.0) + 4.0); c = mix(c, vec3(0.80, 0.845, 0.80), smoothstep(0.50, 0.78, bank) * 0.42 * smoothstep(0.0, 0.07, y) * smoothstep(0.62, 0.2, y)); c += vec3(0.32, 0.25, 0.10) * pow(s, 18.0) + vec3(0.45, 0.40, 0.22) * pow(s, 240.0); c = mix(c, vec3(1.35, 1.28, 1.02), smoothstep(0.99930, 0.99958, s)); return c; }
+  void main() {
+    vec2 a = vec2((v.x - 0.5) * uBox.x / uBox.y, v.y - uEdge); vec3 d = normalize(vec3(a.x, a.y, 0.92)); float c0 = cos(uTurn), s0 = sin(uTurn); d.xz = mat2(c0, -s0, s0, c0) * d.xz; vec3 eye = vec3(0.0, 1.30 + 0.05 * uBig, 0.0); vec3 c = sky(d);
+    float top = 0.90 * uBig + 0.62; if (d.y < 0.22) {
+      float t = eye.y > top ? (d.y < -0.001 ? (eye.y - top) / -d.y : 999.0) : 0.3, last = t, crest = 0.0, near = 9.0; bool hit = false; vec3 p; for (int i = 0; i < 100; i++) { if (t > 150.0) { near = 9.0; break; } p = eye + d * t; float h = p.y - sea(p.xz, 6, crest); if (h < 0.0025 * t) { hit = true; break; } near = h; if (p.y > top && d.y >= 0.0) { near = 9.0; break; } last = t; t += max(h * 0.52, 0.012 * t); }
+      if (!hit && near < 0.03 * t) hit = true; // a ray that skims over the water ends on it
+      if (hit) {
+        for (int i = 0; i < 5; i++) { float k = 0.5 * (last + t); p = eye + d * k; if (p.y < sea(p.xz, 6, crest)) t = k; else last = k; } p = eye + d * t; float e = max(0.012, t * 0.0022), q, h0 = sea(p.xz, 22, crest); vec3 n = normalize(vec3(h0 - sea(p.xz + vec2(e, 0.0), 22, q), e, h0 - sea(p.xz + vec2(0.0, e), 22, q))); n = normalize(mix(n, vec3(0.0, 1.0, 0.0), 0.75 * smoothstep(8.0, 95.0, t)));
+        vec3 s = sun(), r = reflect(d, n); r.y = abs(r.y); float f = 0.025 + 0.975 * pow(1.0 - max(dot(n, -d), 0.0), 5.0); f = min(f, 0.92); vec3 deep = mix(vec3(0.022, 0.112, 0.110), vec3(0.034, 0.140, 0.132), uHour), body = deep * (0.7 + 0.6 * max(dot(n, s), 0.0)); float high = clamp((h0 + 0.2) / (0.72 * uBig + 0.42), 0.0, 1.0), thin = pow(max(dot(normalize(vec3(d.x, 0.0, d.z)), normalize(vec3(s.x, 0.0, s.z))), 0.0), 2.0) * pow(high, 2.2) * (0.35 + 0.65 * max(-n.z, 0.0)); body += vec3(0.050, 0.46, 0.33) * thin * (0.45 + 0.30 * uBig);
+        c = mix(body, sky(r) * vec3(0.90, 0.95, 0.94), f); c += vec3(1.0, 0.93, 0.70) * pow(max(dot(r, s), 0.0), 260.0) * 1.5 * (1.0 - smoothstep(60.0, 140.0, t));
+        vec2 w = p.xz + vec2(0.0, uTime * 0.25); float net = many(w * 3.6 + 1.3 * many(w * 6.0)), lace = 1.0 - abs(2.0 * net - 1.0), foam = smoothstep(0.66, 0.92, crest + 0.7 * (net - 0.5)) * smoothstep(0.6, 1.7, uBig) + smoothstep(0.84, 0.97, lace) * smoothstep(0.10, 0.75, crest) * 0.55 * smoothstep(0.3, 1.2, uBig); foam *= 0.45 + 0.85 * many(w * 19.0); c = mix(c, vec3(0.93, 0.955, 0.93) * (0.78 + 0.34 * max(dot(n, s), 0.0)), clamp(foam, 0.0, 0.95));
+        c = mix(c, sky(normalize(vec3(d.x, 0.012, d.z))), 1.0 - exp(-pow(t * 0.0085, 2.0)));
+      }
+    }
+    c = clamp(c, 0.0, 1.2); c = c / (1.0 + max(c - 0.8, 0.0) * 0.6); o = vec4(pow(c, vec3(0.86)) + (rnd(gl_FragCoord.xy) - 0.5) / 150.0, 1.0);
+  }`;
+function start() {
+  const s = sheet(canvas, SEA); let time = 11.5, life = 1, big = still.matches ? 2.9 : 0.2, hour = 0.4, turn = 0, want = 0; const goal = () => { const i = radios.findIndex((r) => r.checked); return [(Number(radios[i].value) / 8) ** 1.25 * 2.9 + 0.03, i / 5]; };
+  const m = motor(canvas, {
+    sharp: 1.1, size(W, H, k) { s.size(W, H, k); s.set({ uEdge: W < 768 ? 0.60 : 0.565 }); },
+    step(dt) { const [b, h] = goal(); if (still.matches) { big = b; hour = h; return false; } big += (b - big) * (1 - Math.exp(-dt * 1.5)); hour += (h - hour) * (1 - Math.exp(-dt * 1.8)); turn += (want - turn) * (1 - Math.exp(-dt * 2.4)); life = Math.max(0, life - dt / 7); time += dt * 1.25 * Math.min(1, life * 2.4); const rest = Math.abs(b - big) < 0.002 && Math.abs(h - hour) < 0.002 && Math.abs(want - turn) < 0.0008; if (rest) { big = b; hour = h; turn = want; } return !rest || life > 0; },
+    draw() { s.set({ uTime: time, uBig: big, uHour: hour, uTurn: turn }); s.draw(); },
+  });
+  for (const r of radios) r.addEventListener('change', () => { life = 1; m.wake(); });
+  canvas.addEventListener('pointermove', (e) => { if (still.matches) return; const b = canvas.getBoundingClientRect(); want = -((e.clientX - b.left) / b.width - 0.5) * 0.30; life = Math.max(life, 0.7); m.wake(); }); canvas.addEventListener('pointerleave', () => { want = 0; m.wake(); });
+}
+try { start(); } catch (e) { console.info('Shown as a still picture:', e.message); }

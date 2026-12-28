@@ -1,0 +1,123 @@
+=== meta
+{ dir: 'hero-sections/45-somebody-is-up', p: 'ngt', title: 'Somebody Is Up', brand: 'Night Desk', style: 'A foggy city whose windows wake up', diff: 'advanced', genre: 'atmospheric', touch: 1, three: '0.184.0',
+  summary: 'A city sleeps in orange fog; windows light up where the pointer passes, and one green cross never goes out.',
+  interaction: 'Move over the houses to wake windows, and set the hour to see who is still up.',
+  live: 'Ring the night desk · the desk is open all night, so the button never waits',
+  fonts: ['Bodoni Moda SC:wght@500', 'Bai Jamjuree:wght@500;700'],
+  sig: 'one green cross in a city of orange fog',
+  crit: 'P5 H5 E5 S5 R5 V4 · weakest: V, a night city is familiar, so the only green thing in it is the shop',
+  doc: {
+    what: 'Build a hero for Night Desk, a fictional pharmacy that never closes. The view goes from a high window down a long avenue at night. Fog lies in the streets and takes the colour of the lamps; higher up it turns into dark teal. A few windows are lit. Deep in the avenue hangs a green cross, the only green in the picture.',
+    comp: 'The headline stands in the dark sky at the left, over two lines, with the sentence and the button under it. The avenue runs to a point right of the middle, where the cross hangs. The hour and its slider sit in a slim row at the bottom left.',
+    art: 'Teal black above, sodium orange below, both only as fog and light on concrete. Windows are warm white, a few are blue from a television. Bodoni Moda SC in soft bone for the headline, Bai Jamjuree for the rest.',
+    inter: 'Windows wake one after another around the pointer and stay lit. The slider goes from ten in the evening to six in the morning: windows go out until four, then the first ones return and the sky pales. The view leans a little after the pointer.',
+    acc: 'The headline is a real h1 on the darkest part of the sky. The slider speaks the hour and says who is up. With reduced motion the view stands still and windows change at once. Without WebGL or scripting a still dark teal and orange gradient remains.',
+    content: 'Headline: "Somebody is up." Sentence: "Plasters, cough syrup and a chair to wait in, until the sun takes over." Button: "Ring the night desk". Hours from 10 pm to 6 am. Say that the shop is a sample.',
+    accept: ['Fog is orange near the street and teal above the roofs.', 'Windows under the pointer light up and stay lit.', 'At four in the morning hardly any window is lit.', 'The green cross can be seen at every hour.', 'The headline, the sentence and the button are visible at 1280 by 800.'] } }
+=== css
+:root {
+  --ngt-bg: oklch(17% 0.025 205);
+  --ngt-ink: oklch(94% 0.025 85);
+  --ngt-soft: oklch(80% 0.03 90);
+  --ngt-lamp: oklch(66% 0.15 55);
+  --ngt-cross: oklch(84% 0.2 155);
+  --ngt-focus: var(--ngt-cross);
+  --ngt-big: "Bodoni Moda SC", "Bodoni 72", Didot, Georgia, serif;
+  --ngt-font: "Bai Jamjuree", "Avenir Next", system-ui, sans-serif;
+}
+
+.ngt { position: relative; height: 100svh; min-height: 640px; overflow: clip; container-type: inline-size; background: linear-gradient(var(--ngt-bg) 45%, var(--ngt-lamp) 118%); }
+.ngt canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; touch-action: pan-y; }
+.ngt[data-live] canvas { opacity: 1; }
+.ngt:not([data-live]) .ngt-hour { visibility: hidden; } /* a control that has nothing to move */
+.ngt-say { position: absolute; left: 40px; top: 28px; pointer-events: none; }
+.ngt-say > * { pointer-events: auto; }
+.ngt-brand { font-size: 1.125rem; font-weight: 700; }
+.ngt h1 { margin: 44px 0 0 -0.04em; font: 500 min(10.4cqi, 19svh)/0.9 var(--ngt-big); letter-spacing: -0.035em; }
+.ngt h1 span { display: block; white-space: nowrap; }
+.ngt-line { margin-top: 24px; max-width: 22em; font-size: 1.1875rem; font-weight: 500; line-height: 1.4; }
+.ngt-go { margin-top: 24px; min-height: 54px; padding: 0 28px; border: 0; border-radius: 4px; background: var(--ngt-cross); color: var(--ngt-bg); font: 700 1.0625rem/1.2 var(--ngt-font); cursor: pointer; }
+.ngt-hour { position: absolute; left: 40px; bottom: 32px; width: 380px; padding: 16px 20px 8px; border-radius: 4px; background: var(--ngt-bg); }
+.ngt-hour label { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.ngt-hour b { flex: none; font-size: 1.375rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+.ngt-hour span { color: var(--ngt-soft); }
+.ngt-hour input { width: 100%; height: 44px; margin: 0; background: none; appearance: none; cursor: pointer; }
+.ngt-hour input::-webkit-slider-runnable-track { height: 2px; background: var(--ngt-soft); }
+.ngt-hour input::-moz-range-track { height: 2px; background: var(--ngt-soft); }
+.ngt-hour input::-webkit-slider-thumb { appearance: none; width: 16px; height: 24px; margin-top: calc((2px - 24px) / 2); border: 0; border-radius: 2px; background: var(--ngt-lamp); }
+.ngt-hour input::-moz-range-thumb { width: 16px; height: 24px; border: 0; border-radius: 2px; background: var(--ngt-lamp); }
+@media (hover: hover) and (pointer: fine) { .ngt-go:hover { background: var(--ngt-ink); } }
+
+@media (max-width: 767px), (max-width: 1023px) and (orientation: portrait) {
+  .ngt { min-height: 720px; }
+  .ngt-say { left: 20px; right: 20px; top: 20px; }
+  .ngt h1 { margin-top: 24px; font-size: min(17.4cqi, 12svh); }
+  .ngt-line { margin-top: 16px; font-size: 1.0625rem; }
+  .ngt-go { margin-top: 16px; }
+  .ngt-hour { left: 20px; right: 20px; bottom: 20px; width: auto; }
+}
+=== html
+<section class="ngt" aria-labelledby="ngt-title">
+  <canvas aria-hidden="true"></canvas>
+  <div class="ngt-say">
+    <p class="ngt-brand">Night Desk</p>
+    <h1 id="ngt-title"><span>Somebody</span> <span>is up.</span></h1>
+    <p class="ngt-line">Plasters, cough syrup and a chair to wait in, until the sun takes over. A sample shop.</p>
+    <button class="ngt-go" type="button" data-primary>Ring the night desk</button>
+  </div>
+  <div class="ngt-hour"><label for="ngt-time"><b>12:30 am</b><span>A few cannot sleep</span></label><input id="ngt-time" type="range" min="0" max="16" value="5"></div>
+</section>
+=== js
+const canvas = $('canvas'), slider = $('input'), clock = $('.ngt-hour b'), says = $('.ngt-hour span'), still = matchMedia('(prefers-reduced-motion: reduce)'), slim = matchMedia('(max-width: 767px), (max-width: 1023px) and (orientation: portrait)');
+const tell = () => { const v = Number(slider.value), h = (22 + v / 2) % 24, k = Math.floor(h) % 12 || 12; clock.textContent = `${k}:${h % 1 ? '30' : '00'} ${h >= 12 ? 'pm' : 'am'}`; says.textContent = v < 3 ? 'Everybody is up' : v < 8 ? 'A few cannot sleep' : v < 13 ? 'Just us, then' : v < 15 ? 'The bakers are up' : 'Good morning'; slider.setAttribute('aria-valuetext', `${clock.textContent}. ${says.textContent}`); };
+tell();
+
+{{kit:motor}}
+function start(T) {
+  const renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' }); renderer.outputColorSpace = T.LinearSRGBColorSpace;
+  const scene = new T.Scene(), camera = new T.PerspectiveCamera(40, 1, 1, 1200), wake8 = Array.from({ length: 28 }, () => new T.Vector4(0, 0, 0, 0));
+  const U = { uUp: { value: 0.2 }, uDawn: { value: 0 }, uWake: { value: wake8 }, uPow: { value: new Float32Array(28) }, uFogK: { value: 1 } };
+  // Fog: thick and orange in the street, thin and teal above the roofs. Everything in the picture goes through it
+  const FOG = `uniform float uDawn, uFogK;
+    vec3 fogAt(float y, vec3 d) { vec3 low = mix(vec3(0.40, 0.135, 0.022), vec3(0.32, 0.140, 0.100), uDawn), high = mix(vec3(0.010, 0.034, 0.042), vec3(0.037, 0.086, 0.142), uDawn * (0.55 + 0.45 * exp(-max(d.y, 0.0) * 3.0))); return mix(low, high, 1.0 - exp(-max(y, 0.0) * 0.036)); }
+    vec3 through(vec3 c, vec3 p) { vec3 v = p - cameraPosition; float l = length(v), y = p.y, thick = 0.0011 + 0.0024 * exp(-max(y, 0.0) * 0.034); return mix(c, fogAt(y * 0.78 + 8.0, v / l), 1.0 - exp(-l * thick * uFogK)); }
+    vec3 show(vec3 c) { c = 1.0 - exp(-c * 1.5); return pow(c, vec3(1.0 / 2.2)); }
+    float rnd(vec3 p) { p = fract(p * vec3(0.1031, 0.1030, 0.0973)); p += dot(p, p.yxz + 33.33); return fract((p.x + p.y) * p.z); }`;
+  let seed = 11; const rand = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+  const lots = []; for (let j = 0; j < 26; j++) for (let i = -13; i <= 13; i++) {
+    if (!i) continue; const side = Math.sign(i), a = Math.abs(i), w = 19 + rand() * 6, d = 21 + rand() * 5, x = side * (13 + (a - 0.5) * 27 + rand() * 2), z = 30 - j * 31 - (a % 3 === 0 ? 6 : 0); let h = 15 + rand() ** 2.4 * 62 + Math.min(30, a * 2.4) + (j > 9 ? rand() * 34 : 0); if (a === 1) h = 17 + rand() * 30; if (j < 3 && a < 4) h *= 0.62; if (side < 0) h = Math.min(h, 24 + rand() * 12 + j * 0.9); // the left stays low, so the words have sky
+    lots.push([x, h / 2, z, w, h, d]); if (rand() < 0.55) lots.push([x + (rand() - 0.5) * 6, h + 2.4, z + (rand() - 0.5) * 6, 5 + rand() * 5, 4.8, 5 + rand() * 5]); if (h > 58) lots.push([x, h + 7, z, w * 0.55, 14, d * 0.55]);
+  }
+  const box = new T.BoxGeometry(1, 1, 1), id = new Float32Array(lots.length); lots.forEach((_, i) => { id[i] = Math.floor(rand() * 997); }); box.setAttribute('aId', new T.InstancedBufferAttribute(id, 1));
+  const houses = new T.InstancedMesh(box, new T.ShaderMaterial({ uniforms: U, vertexShader: 'attribute float aId; varying vec3 vP, vN; varying float vId, vTop; void main() { vec4 p = instanceMatrix * vec4(position, 1.0); vP = p.xyz; vN = normal; vId = aId; vTop = (instanceMatrix * vec4(0.0, 0.5, 0.0, 1.0)).y; gl_Position = projectionMatrix * viewMatrix * p; }',
+    fragmentShader: `varying vec3 vP, vN; varying float vId, vTop; uniform float uUp, uPow[28]; uniform vec4 uWake[28]; ${FOG}
+      void main() {
+        vec3 n = normalize(vN), wall = mix(vec3(0.030, 0.036, 0.038), vec3(0.060, 0.044, 0.034), fract(vId * 0.137)); float street = exp(-vP.y * 0.062); vec3 c = wall * (0.35 + 0.5 * max(n.z, 0.0)) + wall * vec3(6.5, 2.4, 0.5) * street * street * (0.45 + 0.55 * step(abs(n.y), 0.5)); c += wall * uDawn * vec3(1.0, 1.4, 1.9) * (0.5 + 0.8 * max(n.y, 0.0));
+        if (abs(n.y) < 0.5) {
+          vec2 size = vec2(2.5 + fract(vId * 0.31), 3.3 + 0.7 * fract(vId * 0.77)), q = vec2(abs(n.x) > 0.5 ? vP.z : vP.x, vP.y) / size, i = floor(q), f = fract(q) - 0.5, aa = fwidth(q); vec2 half_ = vec2(0.20 + 0.16 * fract(vId * 0.53), 0.29); vec2 e = smoothstep(half_ + aa * 0.7, half_ - aa * 0.7, abs(f)); float pane = mix(e.x * e.y, half_.x * half_.y * 4.0, smoothstep(0.35, 0.9, max(aa.x, aa.y))); pane *= step(vP.y, vTop - 1.6) * step(4.0, vP.y);
+          vec3 key = vec3(i, vId + n.x * 3.0 + n.z * 7.0); float r = rnd(key), r2 = rnd(key + 17.0), on = smoothstep(r - 0.012, r + 0.012, uUp * (0.45 + 1.1 * fract(vId * 0.913)) - 0.012); vec3 mid = vP; mid.y = (i.y + 0.5) * size.y;
+          for (int k = 0; k < 28; k++) if (uPow[k] > 0.0) on = max(on, step(length((mid - uWake[k].xyz) * vec3(1.0, 1.25, 1.0)), uWake[k].w * (0.25 + 0.9 * r2)) * smoothstep(r * 0.75, r * 0.75 + 0.22, uPow[k]) * step(r2, 0.72));
+          float curtain = 0.55 + 0.45 * smoothstep(-0.3, 0.3, f.y + (r2 - 0.5) * 0.6); vec3 glow = r2 > 0.93 ? vec3(0.35, 0.62, 1.15) : mix(vec3(1.55, 0.82, 0.32), vec3(1.55, 1.18, 0.74), rnd(key + 5.0)); c = mix(c, vec3(0.008, 0.013, 0.016) + wall * 0.25, pane * 0.8); c += glow * pane * on * curtain * (0.55 + 0.9 * r);
+        } else if (n.y > 0.5) c = c * 0.7 + vec3(0.004, 0.012, 0.016);
+        gl_FragColor = vec4(show(through(c, vP)), 1.0);
+      }` }), lots.length);
+  { const m = new T.Matrix4(); lots.forEach(([x, y, z, w, h, d], i) => houses.setMatrixAt(i, m.makeScale(w, h, d).setPosition(x, y, z))); } scene.add(houses);
+  const back = new T.Mesh(new T.SphereGeometry(900, 24, 16), new T.ShaderMaterial({ uniforms: U, side: T.BackSide, depthWrite: false, vertexShader: 'varying vec3 vP; void main() { vP = position + cameraPosition; gl_Position = projectionMatrix * viewMatrix * vec4(vP, 1.0); }', fragmentShader: `varying vec3 vP; ${FOG} void main() { vec3 d = normalize(vP - cameraPosition); vec3 c = fogAt(46.0 + d.y * 620.0, d); gl_FragColor = vec4(show(c) + (rnd(vec3(gl_FragCoord.xy, 1.0)) - 0.5) / 130.0, 1.0); }` })); scene.add(back);
+  const road = new T.Mesh(new T.PlaneGeometry(900, 1000).rotateX(-Math.PI / 2).translate(0, 0, -380), new T.ShaderMaterial({ uniforms: U, vertexShader: 'varying vec3 vP; void main() { vP = position; gl_Position = projectionMatrix * viewMatrix * vec4(position, 1.0); }', fragmentShader: `varying vec3 vP; ${FOG} void main() { float lamp = 0.5 + 0.5 * cos(vP.z * 0.2618), line = smoothstep(0.35, 0.2, abs(vP.x)) * step(0.5, fract(vP.z / 9.0)); vec3 c = vec3(0.50, 0.20, 0.045) * (0.35 + 0.65 * lamp * lamp) + line * 0.25; gl_FragColor = vec4(show(through(c, vP)), 1.0); }` })); scene.add(road);
+  // Soft lights that hang in the fog: lamps, cars, and the one green cross
+  const spots = [], add = (x, y, z, s, c, kind = 0) => spots.push([x, y, z, s, ...c, kind]); for (let i = 0; i < 26; i++) for (const s of [-1, 1]) add(s * 9.6, 9, 26 - i * 24, 15, [1.0, 0.46, 0.12]);
+  for (let i = 0; i < 16; i++) { const r = rand() > 0.5, z = -20 - rand() * 460, x = (r ? 1 : -1) * (2.4 + (rand() > 0.6 ? 3 : 0)); for (const s of [-0.8, 0.8]) add(x + s, 1.1, z, 3.2, r ? [1.0, 0.10, 0.05] : [1.0, 0.86, 0.62]); } add(11, 33, -74, 80, [0.004, 0.24, 0.09]); add(10.6, 33, -73, 15, [0.10, 1.15, 0.42], 1);
+  const quad = new T.InstancedBufferGeometry().copy(new T.PlaneGeometry(1, 1)), put = (n, k, from) => quad.setAttribute(n, new T.InstancedBufferAttribute(new Float32Array(spots.flatMap((s) => s.slice(from, from + k))), k)); put('aP', 4, 0); put('aC', 4, 4); quad.instanceCount = spots.length;
+  const glow = new T.Mesh(quad, new T.ShaderMaterial({ uniforms: U, transparent: true, depthWrite: false, blending: T.AdditiveBlending, vertexShader: 'attribute vec4 aP, aC; varying vec4 vC; varying vec2 vQ; varying float vF; uniform float uFogK; void main() { vec4 p = viewMatrix * vec4(aP.xyz, 1.0); p.z += 3.0; p.xy += position.xy * aP.w; vC = aC; vQ = position.xy * 2.0; vF = exp(p.z * 0.0042 * uFogK); gl_Position = projectionMatrix * p; }', fragmentShader: 'varying vec4 vC; varying vec2 vQ; varying float vF; void main() { float r = length(vQ), a = pow(max(1.0 - r, 0.0), 2.6) * 0.62 + smoothstep(0.10, 0.03, r) * 0.9; if (vC.a > 0.5) { vec2 q = abs(vQ); float d = min(max(q.x - 0.50, q.y - 0.17), max(q.x - 0.17, q.y - 0.50)); a = smoothstep(0.03, -0.03, d) + 0.5 * exp(-max(d, 0.0) * 9.0) * smoothstep(1.0, 0.6, r); } gl_FragColor = vec4(vC.rgb * a * (vC.a > 0.5 ? 1.0 : vF), 1.0); }' })); glow.frustumCulled = false; scene.add(glow);
+
+  const HOURS = [0.5, 0.42, 0.32, 0.23, 0.165, 0.125, 0.092, 0.064, 0.044, 0.03, 0.022, 0.016, 0.014, 0.03, 0.07, 0.14, 0.24], goal = () => { const v = Number(slider.value); return [HOURS[v], Math.max(0, (v - 12.4) / 3.6) ** 1.6]; }; let lean = [0, 0], want = [0, 0], next = 0, begin = still.matches ? 1 : 0;
+  const m = motor(canvas, {
+    size(W, H, k) { renderer.setPixelRatio(k); renderer.setSize(W, H, false); camera.aspect = W / H; camera.fov = slim.matches ? 52 : 38; camera.updateProjectionMatrix(); },
+    step(dt) { const [up, dawn] = goal(), k = still.matches ? 1 : 1 - Math.exp(-dt * 2.6); let busy = false; for (const [u, g] of [[U.uUp, up], [U.uDawn, dawn]]) { u.value += (g - u.value) * k; if (Math.abs(g - u.value) < 0.0006) u.value = g; else busy = true; } for (let i = 0; i < 28; i++) if (wake8[i].w && U.uPow.value[i] < 1) { U.uPow.value[i] = still.matches ? 1 : Math.min(1, U.uPow.value[i] + dt * 0.75); busy = true; } if (begin < 1) { begin = Math.min(1, begin + dt / 3.4); busy = true; } if (!still.matches) for (let i = 0; i < 2; i++) { lean[i] += (want[i] - lean[i]) * (1 - Math.exp(-dt * 2.2)); if (Math.abs(want[i] - lean[i]) > 0.002) busy = true; } return busy; },
+    draw() { const e = 1 - (1 - begin) ** 3, s = slim.matches; camera.position.set((s ? -2 : -7) + lean[0] * 5, 50 + (1 - e) * 26 - lean[1] * 4, 62); camera.lookAt((s ? 6 : -21) + lean[0] * 9, s ? 47 : 51, -60); renderer.render(scene, camera); },
+  });
+  const ray = new T.Raycaster(), at = new T.Vector2(); let lastHit = new T.Vector3(0, -99, 0);
+  root.addEventListener('pointermove', (e) => { const b = canvas.getBoundingClientRect(); at.set(((e.clientX - b.left) / b.width) * 2 - 1, 1 - ((e.clientY - b.top) / b.height) * 2); want = e.pointerType === 'mouse' ? [at.x, at.y] : want; ray.setFromCamera(at, camera); const h = ray.intersectObject(houses)[0]; if (h && h.point.distanceTo(lastHit) > 5 + h.distance * 0.02) { lastHit = h.point; wake8[next].set(h.point.x, h.point.y, h.point.z, 7 + h.distance * 0.035); U.uPow.value[next] = 0.01; next = (next + 1) % 28; } m.wake(); });
+  root.addEventListener('pointerleave', () => { want = [0, 0]; m.wake(); }); slider.addEventListener('input', () => { tell(); m.wake(); }); slim.addEventListener('change', () => m.fit());
+}
+import('{{three}}').then(start).catch((e) => console.info('Shown without 3D:', e.message));
