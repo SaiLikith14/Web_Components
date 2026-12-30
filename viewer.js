@@ -5,7 +5,7 @@
   // Desktop pages are drawn at least this wide, then scaled to fit
   const DEVICES = { desktop: { w: 1440, h: 900, label: 'Desktop' }, tablet: { w: 768, h: 1024, label: 'Tablet' }, mobile: { w: 390, h: 844, label: 'Mobile' } };
   // Short names for the menu
-  const SHORT = { 'hero-sections': 'Heroes', 'illustrated-heroes': 'Illustrated', 'cards': 'Carousels', 'feature-sections': 'Features', 'pricing-sections': 'Pricing', 'cta-sections': 'Calls to action' };
+  const SHORT = { 'react': 'React', 'hero-sections': 'Heroes', 'illustrated-heroes': 'Illustrated', 'cards': 'Carousels', 'feature-sections': 'Features', 'pricing-sections': 'Pricing', 'cta-sections': 'Calls to action' };
 
   const $ = (s) => document.querySelector(s);
   const els = {
@@ -13,7 +13,7 @@
     nowTitle: $('#now-title'), nowSummary: $('#now-summary'), nowOpen: $('#now-open'), nowCopy: $('#now-copy'), nowNext: $('#now-next'), nowScreen: $('#now-screen'),
     title: $('#title'), summary: $('#summary'), good: $('#good'), facts: $('#facts'), theme: $('#theme'), themeWrap: $('#theme-wrap'),
     stage: $('#stage'), wrap: $('#frame-wrap'), frame: $('#frame'), size: $('#size'), devices: $('.devices'),
-    code: $('#code'), prompt: $('#prompt'), openTab: $('#open-tab'), copyCode: $('#copy-code'), copyPrompt: $('#copy-prompt'),
+    code: $('#code'), prompt: $('#prompt'), openTab: $('#open-tab'), copyCode: $('#copy-code'), copyPrompt: $('#copy-prompt'), copyCss: $('#copy-css'),
     prev: $('#prev'), next: $('#next'), fullscreen: $('#fullscreen'), reload: $('#reload'), toast: $('#toast'),
     tabs: [...document.querySelectorAll('[role="tab"]')],
   };
@@ -36,7 +36,7 @@
   // The best known kinds of business first, as words under a picture
   const suits = (item) => { const t = (item.goodFor || '').split(', ').slice(0, 3).join(', '); return t && t[0].toUpperCase() + t.slice(1); };
   const picks = (library.featured || []).map((id) => byId.get(id)).filter(Boolean);
-  const calm = matchMedia('(prefers-reduced-motion: reduce)'), mouse = matchMedia('(hover: hover) and (min-width: 768px)');
+  const calm = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? { matches: false } : matchMedia('(prefers-reduced-motion: reduce)'), mouse = matchMedia('(hover: hover) and (min-width: 768px)');
   const narrow = () => innerWidth < 768;
   let current = null, view = '', homeKey = null, homeScroll = 0;
 
@@ -220,6 +220,9 @@
     els.good.textContent = [item.goodFor ? `Good for ${item.goodFor.includes(' and ') ? item.goodFor : item.goodFor.replace(/, ([^,]+)$/, ' and $1')}.` : '', item.experiment ? 'An experiment: it needs the right brand.' : ''].join(' ').trim();
     els.facts.textContent = [`${item.category}. ${item.style || ''}`.trim().replace(/\.?$/, '.'), uses.length ? `Uses ${uses.join(', ')}${fonts ? ' from Google Fonts' : ''}.`.replace(/, Unsplash photos from Google Fonts/, ' from Google Fonts, and Unsplash photos') : '', item.note || ''].filter(Boolean).join(' ');
     els.themeWrap.hidden = item.themes === false;
+    // A React section is two files, each with its own button
+    const react = item.cat === 'react';
+    els.copyCode.textContent = react ? 'Copy code (.tsx)' : 'Copy code'; els.copyCss.hidden = !react;
     for (const a of els.menu.children) { if (a.dataset.cat === item.cat) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }
     els.code.textContent = els.prompt.textContent = 'Loading';
     els.code.parentElement.scrollTop = els.prompt.parentElement.scrollTop = 0;
@@ -343,7 +346,9 @@
     t.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') setTab(els.tabs[(els.tabs.indexOf(t) + 1) % els.tabs.length].dataset.tab, true); });
   }
   const copyCurrent = (what) => { const item = current; if (item) source(item).then((s) => copy(themed(item, s)[what], what), failed); };
-  els.copyCode.addEventListener('click', () => copyCurrent('code'));
+  const copyFile = (end) => { const item = current; if (item) source(item).then((s) => { const f = s.files.find((x) => x.name.endsWith(end)); copy(f.text, f.name); }, failed); };
+  els.copyCode.addEventListener('click', () => (current && current.cat === 'react' ? copyFile('.tsx') : copyCurrent('code')));
+  els.copyCss.addEventListener('click', () => copyFile('.css'));
   els.copyPrompt.addEventListener('click', () => copyCurrent('prompt'));
   els.reload.addEventListener('click', () => current && show());
   els.prev.addEventListener('click', () => step(-1));
