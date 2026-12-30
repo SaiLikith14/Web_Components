@@ -3,9 +3,30 @@ import places from './places.mjs'
 import creative from './creative.mjs'
 import lifestyle from './lifestyle.mjs'
 
-const additions = [...tools, ...places, ...creative, ...lifestyle]
+const additions = [
+  [
+    'filament',
+    'Filament',
+    'Experimental,Minimal',
+    'Generative art',
+    'Drag to rotate the light sculpture and save your print.',
+    'Build a black gallery with the headline “Sculpt light.” and an oversized luminous knot woven from cyan, purple and pink strands. Use a restrained white wordmark, compact bottom controls and spacious typography.',
+    'Project a bundle of phase-shifted torus curves onto canvas with additive blending. Rotate on drag or arrow keys, adjust winding with a slider and cycle three palettes. Export a 1600px square PNG. Only redraw when values change.',
+  ],
+  [
+    'peel',
+    'Peel Club',
+    'Illustrated,Experimental',
+    'Sticker design',
+    'Type a word, stick it on the board and drag it into place.',
+    'Pair a warm cream panel and chunky “Stick it loud.” headline with a dotted cobalt sticker board. Layer five playful white-bordered cutouts including a smiling pink flower, a lightning bolt and oversized tilted words.',
+    'Render stickers on separate canvas layers, hit test visible pixels and raise the selected sticker. Support drag, Enter and arrow keys. Add custom words up to twelve characters, keeping the latest twelve stickers. Reset the board and export a transparent 1800px PNG without shadows.',
+  ],
+  ...tools, ...places, ...creative, ...lifestyle]
 const latest = new Map(additions.map((row) => [row[0], row]))
 const order = [
+  'filament',
+  'peel',
   'darkroom',
   'overlap',
   'scent',
@@ -124,6 +145,10 @@ const items = [
 ]
 // How to put in your own words and pictures, one entry for each hero
 const own = {
+  filament:
+    'The three colour sets are a list in the script, each with a name, a hue and a span. The main button is “Save artwork” and saves a picture for the visitor.',
+  peel:
+    'The first five stickers are a list in the script with their word, place, angle and colour. The main button is “Stick it”. Connect “Save PNG” to your own order page if you print stickers.',
   darkroom:
     'Your photo is one file, darkroom.webp. Each look is a button with a name and a CSS filter in data-filter. The main link is “Book a shoot”.',
   overlap:

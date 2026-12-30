@@ -56,7 +56,7 @@ try {
     await checkTab(id, kind)
   }
   await shot('gallery', true)
-  assert.equal(items.length, 25)
+  assert.equal(items.length, 27)
   const original = items.filter((i) => !i.isNew)
   const latest = items.filter((i) => i.isNew)
   const editorial = items.filter((i) => i.tags.includes('Editorial'))

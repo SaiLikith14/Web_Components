@@ -14,8 +14,8 @@ const [part, of] = (process.env.PART || '1/1').split('/').map(Number), size = Ma
 for (const i of items.slice((part - 1) * size, part * size)) {
   await p.evaluate((h) => { location.hash = h; }, i.id); await p.waitForFunction((t) => document.querySelector('#title').textContent === t && document.querySelector('#code').textContent.length > 500, i.title);
   const folder = 'react/components/' + i.path.split('c=')[1], names = readdirSync(folder), tsx = names.find((n) => n.endsWith('.tsx') && n !== 'demo.tsx'), css = names.find((n) => n.endsWith('.css') && n !== 'demo.css'), same = (a, f) => a.replace(/\r/g, '') === readFileSync(`${folder}/${f}`, 'utf8').replace(/\r/g, '');
-  await p.click('#copy-code'); await p.waitForTimeout(120); const one = same(await clip(), tsx); await p.click('#copy-css'); await p.waitForTimeout(120); const two = same(await clip(), css); await p.click('#copy-prompt'); await p.waitForTimeout(120); const three = same(await clip(), 'prompt.md');
-  const f = p.frames().find((x) => x.url().includes(i.path.split('c=')[1])); let live = false; try { await f.waitForSelector('#root section, #root nav, #root header, #root > :not(style)', { timeout: 9000 }); live = true; } catch { /* reported below */ }
+  await p.click('#copy-code'); await p.waitForTimeout(120); const one = same(await clip(), tsx); let two = await p.locator('#copy-css').isHidden(); if (css) { await p.click('#copy-css'); await p.waitForTimeout(120); two = same(await clip(), css); } await p.click('#copy-prompt'); await p.waitForTimeout(120); const three = same(await clip(), 'prompt.md');
+  const f = p.frames().find((x) => x.url().includes(i.path.split('c=')[1])); let live = false; try { await f.waitForSelector('#root section, #root nav, #root header, #root canvas, #root > :not(style)', { timeout: 9000 }); live = true; } catch { /* reported below */ }
   ok(one && two && three && live, `${i.title}: .tsx ${one}, .css ${two}, prompt ${three}, live ${live}`);
 }
 await p.evaluate(() => { location.hash = 'react/window-seat'; }); await p.waitForTimeout(6000); await p.screenshot({ path: `${out}/gallery-one.png` });

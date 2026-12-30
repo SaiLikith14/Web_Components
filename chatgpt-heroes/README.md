@@ -1,10 +1,10 @@
 # Foldkit
 
-Open **index.html** in a modern browser to view the library. It contains all 25 interactive demos, artwork, type, prompts and preview images. You can move that one file anywhere. Nothing needs to run in the background.
+Open **index.html** in a modern browser to view the library. It contains all 27 interactive demos, artwork, type, prompts and preview images. You can move that one file anywhere. Nothing needs to run in the background.
 
 ## Using a hero
 
-- Select **New** for the 15 latest heroes, search or filter the gallery and open any thumbnail or title. Your gallery filters are kept while you browse.
+- Select **New** for the 17 latest heroes, search or filter the gallery and open any thumbnail or title. Your gallery filters are kept while you browse.
 - **Preview** runs the interactive demo. Switch between device sizes, restart, open fullscreen or step through your results. Exploring the other tabs preserves the state of the demo.
 - **Prompt** shows the design direction, interaction and requirements. Choose **Copy prompt** to give these instructions to a coding agent. Include the downloaded HTML if you need the same artwork.
 - **Code** shows the readable HTML, CSS and JavaScript with relative asset paths. **Copy code** and **Download HTML** give you the complete document, including embedded assets and the font license.
@@ -34,6 +34,8 @@ The local demos provide working front-end interactions. Replace illustrative dat
 
 | Hero | Source | Try this |
 | --- | --- | --- |
+| Filament | [filament.html](heroes/filament.html) | Rotate a knot of light, change its palette and save a PNG. |
+| Peel Club | [peel.html](heroes/peel.html) | Add and move word stickers, then export a transparent PNG. The board keeps the latest 12 stickers. |
 | Darkroom | [darkroom.html](heroes/darkroom.html) | Compare four photographic looks, try a local image and save a JPEG. |
 | Overlap | [overlap.html](heroes/overlap.html) | Compare city times, type another city from the list and export a meeting as an iCalendar file. This uses office hours, without calendar access. |
 | Scent Lab | [scent.html](heroes/scent.html) | Adjust three fragrance notes, open the page of the match and save the blend. |
@@ -72,9 +74,9 @@ The gallery uses plain HTML, CSS and JavaScript. Each file in **heroes/** can be
 
 ### Optional browser checks
 
-The capture and test scripts use Playwright Core and an installed Chrome or Edge browser. The parent Sirius project already has Playwright Core. In a separate checkout, install it as a development dependency and set CHROME_BIN if the browser is in a custom location.
+The capture and test scripts use Playwright Core and an installed Chrome or Edge browser. Install Playwright Core as a development dependency and set CHROME_BIN if the browser is in a custom location.
 
-- `node studio/capture.mjs dusk` refreshes one thumbnail and writes desktop and mobile screenshots to **test/screens/**. Omit the name to refresh all 25. Rebuild afterward.
+- `node studio/capture.mjs dusk` refreshes one thumbnail and writes desktop and mobile screenshots to **test/screens/**. Omit the name to refresh all 27. Rebuild afterward.
 - `node test/gallery.mjs` exercises the gallery, copy and download actions, device previews, fullscreen and interactive controls.
 - `node test/exports.mjs` verifies each hero's prompt and source, loads every standalone HTML download and checks the assets, mobile width and script errors.
 - Run the individual interaction suites with `node test/lifestyle.mjs`, `node test/places.mjs`, `node test/creative.mjs` and `node test/tools.mjs`. Run them one at a time.

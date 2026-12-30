@@ -3,8 +3,8 @@
 <h1 align="center">Foldkit</h1>
 
 <p align="center">
-  <!-- total -->315<!-- /total --> website sections in <!-- cats -->10<!-- /cats --> categories, each with a prompt that rebuilds it.<br>
-  <!-- react -->84<!-- /react --> are React and TypeScript. The other <!-- html -->231<!-- /html --> are single HTML files.
+  <!-- total -->362<!-- /total --> website sections in <!-- cats -->10<!-- /cats --> categories, each with a prompt that rebuilds it.<br>
+  <!-- react -->129<!-- /react --> are React and TypeScript. The other <!-- html -->233<!-- /html --> are single HTML files.
 </p>
 
 <p align="center">
@@ -34,7 +34,7 @@
 
 | | React and TypeScript | HTML |
 | --- | --- | --- |
-| Sections | <!-- react -->84<!-- /react --> | <!-- html -->231<!-- /html --> |
+| Sections | <!-- react -->129<!-- /react --> | <!-- html -->233<!-- /html --> |
 | What you copy | One `.tsx` file and one `.css` file | One `index.html` with its styles and script inside |
 | Needs | React. One section also needs three.js and says so. | Nothing. A few 3D heroes load three.js from a CDN and say so. |
 | Style | Mostly large scenes that move as you scroll, with real photos | Heroes, pricing, navbars, footers and other everyday sections |
@@ -45,11 +45,11 @@
 <!-- wall -->
 <table>
 <tr>
-<td width="50%" valign="top"><a href="https://sailikith14.github.io/Web_Components/#react"><img src="react/components/hero-sections/window-seat/preview.webp" alt="React sections: Window Seat"></a><br><b><a href="https://sailikith14.github.io/Web_Components/#react">React sections</a></b> (84)<br>Scroll-driven sections in React and TypeScript, two files each</td>
+<td width="50%" valign="top"><a href="https://sailikith14.github.io/Web_Components/#react"><img src="react/components/hero-sections/window-seat/preview.webp" alt="React sections: Window Seat"></a><br><b><a href="https://sailikith14.github.io/Web_Components/#react">React sections</a></b> (129)<br>Scroll-driven sections in React and TypeScript, two files each</td>
 <td width="50%" valign="top"><a href="https://sailikith14.github.io/Web_Components/#hero-sections"><img src="thumbs/hero-sections/58-same-seat-four-seasons.webp" alt="Hero sections: Same Seat, Four Seasons"></a><br><b><a href="https://sailikith14.github.io/Web_Components/#hero-sections">Hero sections</a></b> (58)<br>A tree through its year, a city at night, neon to bend, a sea for every hour</td>
 </tr>
 <tr>
-<td width="50%" valign="top"><a href="https://sailikith14.github.io/Web_Components/#illustrated-heroes"><img src="chatgpt-heroes/studio/thumbs/forest.webp" alt="Illustrated heroes: After Dark"></a><br><b><a href="https://sailikith14.github.io/Web_Components/#illustrated-heroes">Illustrated heroes</a></b> (25)<br>A dark forest, mini golf, a watch, a hotel lift, made with ChatGPT</td>
+<td width="50%" valign="top"><a href="https://sailikith14.github.io/Web_Components/#illustrated-heroes"><img src="chatgpt-heroes/studio/thumbs/forest.webp" alt="Illustrated heroes: After Dark"></a><br><b><a href="https://sailikith14.github.io/Web_Components/#illustrated-heroes">Illustrated heroes</a></b> (27)<br>A dark forest, mini golf, a watch, a hotel lift, made with ChatGPT</td>
 <td width="50%" valign="top"><a href="https://sailikith14.github.io/Web_Components/#cards"><img src="thumbs/cards/26-never-spill.webp" alt="Cards and carousels: Never Spill"></a><br><b><a href="https://sailikith14.github.io/Web_Components/#cards">Cards and carousels</a></b> (28)<br>A page that curls, a wheel of drinks, photos that drip and roll</td>
 </tr>
 <tr>
@@ -125,7 +125,7 @@ Then open http://127.0.0.1:5173.
 
 ## Illustrated heroes
 
-A second set of 25 heroes, led by artwork: tune a radio, pull a lamp cord, putt a golf ball. They have [their own library](https://sailikith14.github.io/Web_Components/chatgpt-heroes/) and [README](chatgpt-heroes/README.md).
+A second set of 27 heroes, led by artwork: tune a radio, pull a lamp cord, putt a golf ball. They have [their own library](https://sailikith14.github.io/Web_Components/chatgpt-heroes/) and [README](chatgpt-heroes/README.md).
 
 <table>
 <tr>
@@ -146,7 +146,7 @@ Open a category for its full list. Names open the live section.
 
 <!-- list -->
 <details>
-<summary><b>React sections</b> (84)</summary>
+<summary><b>React sections</b> (129)</summary>
 
 | Section | What it is | Files |
 | --- | --- | --- |
@@ -234,6 +234,51 @@ Open a category for its full list. Names open the live section.
 | [Plasma Globe](https://sailikith14.github.io/Web_Components/#react/plasma-globe) | Lightning in a glass globe on a dark table. It follows the pointer, gathers under a finger, and reaches for the button when you point at it. | [code](react/components/cta-sections/plasma-globe), [prompt](react/components/cta-sections/plasma-globe/prompt.md) |
 | [Night Road](https://sailikith14.github.io/Web_Components/#react/night-road) | Four steps along a real road at night. Scroll, and a van drives through the vineyards, the road lights up behind it, and at the last stop it is morning. | [code](react/components/feature-sections/night-road), [prompt](react/components/feature-sections/night-road/prompt.md) |
 | [Cover Stories](https://sailikith14.github.io/Web_Components/#react/cover-stories) | A stack of magazines on a coloured table. As you scroll, the top one peels off, bends like real paper and lands on a second pile, and the table takes a new colour. | [code](react/components/galleries/cover-stories), [prompt](react/components/galleries/cover-stories/prompt.md) |
+| [Visit Card](https://sailikith14.github.io/Web_Components/#react/visit-card) | A card over a full-screen photo that asks for a visit. The visitor chooses what to see and gets a ready e-mail. | [code](react/components/cta-sections/visit-card), [prompt](react/components/cta-sections/visit-card/prompt.md) |
+| [Ritual Gallery](https://sailikith14.github.io/Web_Components/#react/ritual-gallery) | A heading that stays in place on the left while three numbered photos with short texts pass by on the right. | [code](react/components/feature-sections/ritual-gallery), [prompt](react/components/feature-sections/ritual-gallery/prompt.md) |
+| [Afterglow](https://sailikith14.github.io/Web_Components/#react/afterglow) | An opening screen with a mountain view that you scrub through the day. The sun crosses the sky, the ridges change colour, and at night the stars and the moon come out. | [code](react/components/hero-sections/afterglow), [prompt](react/components/hero-sections/afterglow/prompt.md) |
+| [Beat Deck](https://sailikith14.github.io/Web_Components/#react/beat-deck) | An opening screen with a drum machine you can play. Tap the pads to write a loop, change the tempo, start with a ready groove, and hear it. | [code](react/components/hero-sections/beat-deck), [prompt](react/components/hero-sections/beat-deck/prompt.md) |
+| [Cabin Hero](https://sailikith14.github.io/Web_Components/#react/cabin-hero) | A quiet opening screen with one dark photo of a glowing cabin by a lake, a large serif line and one button. | [code](react/components/hero-sections/cabin-hero), [prompt](react/components/hero-sections/cabin-hero/prompt.md) |
+| [Chrome](https://sailikith14.github.io/Web_Components/#react/chrome) | An opening screen with a knot of polished metal that turns in the dark. Rainbow light runs over it, and it follows the pointer. | [code](react/components/hero-sections/chrome), [prompt](react/components/hero-sections/chrome/prompt.md) |
+| [Portrait](https://sailikith14.github.io/Web_Components/#react/portrait) | An opening screen like a fashion magazine cover. One portrait fills it with the name across the top, and when you scroll the name lifts off while the face comes closer. | [code](react/components/hero-sections/portrait), [prompt](react/components/hero-sections/portrait/prompt.md) |
+| [Silk](https://sailikith14.github.io/Web_Components/#react/silk) | An opening screen covered in moving silk. Heavy folds slide across the page with a soft shine, behind one large name in italics. | [code](react/components/hero-sections/silk), [prompt](react/components/hero-sections/silk/prompt.md) |
+| [Type Press](https://sailikith14.github.io/Web_Components/#react/type-press) | An opening screen with one word printed six times. Move over the print and the letters swell where you are, as if a press rolled over them. Visitors can type their own word. | [code](react/components/hero-sections/type-press), [prompt](react/components/hero-sections/type-press/prompt.md) |
+| [Contact Sheet](https://sailikith14.github.io/Web_Components/#react/contact-sheet) | The photo is cut into fifteen frames that flip over one after another, starting at the pointer, into a second photo. | [code](react/components/image-effects/contact-sheet), [prompt](react/components/image-effects/contact-sheet/prompt.md) |
+| [Echo Cut](https://sailikith14.github.io/Web_Components/#react/echo-cut) | Four warm copies trail behind the dark shapes in the photo, away from your pointer. | [code](react/components/image-effects/echo-cut), [prompt](react/components/image-effects/echo-cut/prompt.md) |
+| [Fluted Glass](https://sailikith14.github.io/Web_Components/#react/fluted-glass) | Pull a pane of ribbed glass across it, and each rib bends its own strip of the picture. | [code](react/components/image-effects/fluted-glass), [prompt](react/components/image-effects/fluted-glass/prompt.md) |
+| [Frost Mosaic](https://sailikith14.github.io/Web_Components/#react/frost-mosaic) | Small square tiles break loose around the pointer and settle again when you move on. | [code](react/components/image-effects/frost-mosaic), [prompt](react/components/image-effects/frost-mosaic/prompt.md) |
+| [Ink Press](https://sailikith14.github.io/Web_Components/#react/ink-press) | Move the print head across, and the photo turns into round dots of ink on warm paper behind it. | [code](react/components/image-effects/ink-press), [prompt](react/components/image-effects/ink-press/prompt.md) |
+| [Light Leak](https://sailikith14.github.io/Web_Components/#react/light-leak) | A burning line of warm light moves over the picture with grain, like film that caught the sun. | [code](react/components/image-effects/light-leak), [prompt](react/components/image-effects/light-leak/prompt.md) |
+| [Loupe](https://sailikith14.github.io/Web_Components/#react/loupe) | A round magnifier with a bright glass rim moves over the photo while the rest gets darker. | [code](react/components/image-effects/loupe), [prompt](react/components/image-effects/loupe/prompt.md) |
+| [Paper Turn](https://sailikith14.github.io/Web_Components/#react/paper-turn) | Turn the photo over like a page. The paper rolls up under your pointer and shows a second photo below. | [code](react/components/image-effects/paper-turn), [prompt](react/components/image-effects/paper-turn/prompt.md) |
+| [Silk Wind](https://sailikith14.github.io/Web_Components/#react/silk-wind) | The photo ripples like a printed cloth in the wind, with light on its folds. | [code](react/components/image-effects/silk-wind), [prompt](react/components/image-effects/silk-wind/prompt.md) |
+| [Silver Bloom](https://sailikith14.github.io/Web_Components/#react/silver-bloom) | The photo is silver grey until you touch it. Colour blooms around the pointer with a wet, uneven edge. | [code](react/components/image-effects/silver-bloom), [prompt](react/components/image-effects/silver-bloom/prompt.md) |
+| [Solar Gate](https://sailikith14.github.io/Web_Components/#react/solar-gate) | A round opening with a glowing rim follows the pointer and shows a second photo inside it. | [code](react/components/image-effects/solar-gate), [prompt](react/components/image-effects/solar-gate/prompt.md) |
+| [Split Second](https://sailikith14.github.io/Web_Components/#react/split-second) | Thin lines of the photo stretch sideways with your pointer, with red and blue edges like a long exposure. | [code](react/components/image-effects/split-second), [prompt](react/components/image-effects/split-second/prompt.md) |
+| [Tidal Lens](https://sailikith14.github.io/Web_Components/#react/tidal-lens) | Rings of water run out from the pointer and split the light a little at their edges. | [code](react/components/image-effects/tidal-lens), [prompt](react/components/image-effects/tidal-lens/prompt.md) |
+| [Wind Tunnel](https://sailikith14.github.io/Web_Components/#react/wind-tunnel) | The picture twists around the pointer like smoke and untwists when you leave. | [code](react/components/image-effects/wind-tunnel), [prompt](react/components/image-effects/wind-tunnel/prompt.md) |
+| [Studio Pass](https://sailikith14.github.io/Web_Components/#react/studio-pass) | One membership with a switch between monthly and yearly, next to a giant star that turns as you scroll. | [code](react/components/pricing-sections/studio-pass), [prompt](react/components/pricing-sections/studio-pass/prompt.md) |
+| [Cabin Tour](https://sailikith14.github.io/Web_Components/#react/cabin-tour) | A wide photo with numbered points. Press a point and the text below says what you are looking at. | [code](react/components/product-sections/cabin-tour), [prompt](react/components/product-sections/cabin-tour/prompt.md) |
+| [Course Library](https://sailikith14.github.io/Web_Components/#react/course-library) | A catalogue that visitors can search and filter. Every card opens a short description, and saved courses stay saved on the device. | [code](react/components/product-sections/course-library), [prompt](react/components/product-sections/course-library/prompt.md) |
+| [Frame Edit](https://sailikith14.github.io/Web_Components/#react/frame-edit) | Two products side by side. Hover or tap one and the product photo melts into a photo of someone wearing it. | [code](react/components/product-sections/frame-edit), [prompt](react/components/product-sections/frame-edit/prompt.md) |
+| [Liquid Glass](https://sailikith14.github.io/Web_Components/#react/liquid-glass) | A music player made of thick glass over a moving ribbon of light. The glass really bends and blurs the colours behind it, and the player plays. | [code](react/components/product-sections/liquid-glass), [prompt](react/components/product-sections/liquid-glass/prompt.md) |
+| [Casa](https://sailikith14.github.io/Web_Components/#react/casa) | A house that opens on scroll. The camera moves towards the outside wall, a window grows in the middle, and you end up in the living room with a view of the sea and room for a text. | [code](react/components/scroll-stories/casa), [prompt](react/components/scroll-stories/casa/prompt.md) |
+| [Lens Map](https://sailikith14.github.io/Web_Components/#react/lens-map) | One sentence in the middle of a drawing made of 45 thin ellipses, which turns and opens towards you as you scroll past. | [code](react/components/scroll-stories/lens-map), [prompt](react/components/scroll-stories/lens-map/prompt.md) |
+| [Milan Reel](https://sailikith14.github.io/Web_Components/#react/milan-reel) | A row of large photos that moves sideways as you scroll down, each with its time and place, like stills from one day. | [code](react/components/scroll-stories/milan-reel), [prompt](react/components/scroll-stories/milan-reel/prompt.md) |
+| [Steam Story](https://sailikith14.github.io/Web_Components/#react/steam-story) | One photo stays on the screen while you scroll and comes slowly closer. The first line fades away and a second one takes its place. | [code](react/components/scroll-stories/steam-story), [prompt](react/components/scroll-stories/steam-story/prompt.md) |
+| [Velocity](https://sailikith14.github.io/Web_Components/#react/velocity) | A sports campaign that runs on scroll. The name shoots off to the left, the camera moves in on the face, and five strips slide up into a photo of the runner in full stride. | [code](react/components/scroll-stories/velocity), [prompt](react/components/scroll-stories/velocity/prompt.md) |
+| [Portrait Notes](https://sailikith14.github.io/Web_Components/#react/portrait-notes) | Two short quotes, each next to a tall portrait of the person who said it, on alternating sides. | [code](react/components/testimonials/portrait-notes), [prompt](react/components/testimonials/portrait-notes/prompt.md) |
+| [Ferrofluid Text](https://sailikith14.github.io/Web_Components/#react/ferrofluid-text) | The word behaves like black magnetic liquid. A drop follows the pointer and melts into the letters. | [code](react/components/text-effects/ferrofluid-text), [prompt](react/components/text-effects/ferrofluid-text/prompt.md) |
+| [Font Pressure](https://sailikith14.github.io/Web_Components/#react/font-pressure) | Letters get heavy where you press with the pointer and stay thin everywhere else. | [code](react/components/text-effects/font-pressure), [prompt](react/components/text-effects/font-pressure/prompt.md) |
+| [Gravity Text](https://sailikith14.github.io/Web_Components/#react/gravity-text) | The letters fall down and bounce off each other. Tap to drop them again, move to knock them apart. | [code](react/components/text-effects/gravity-text), [prompt](react/components/text-effects/gravity-text/prompt.md) |
+| [Liquid Type](https://sailikith14.github.io/Web_Components/#react/liquid-type) | The word swims like a reflection on water, and it bends most where your pointer is. | [code](react/components/text-effects/liquid-type), [prompt](react/components/text-effects/liquid-type/prompt.md) |
+| [Magnetic Letters](https://sailikith14.github.io/Web_Components/#react/magnetic-letters) | Each letter leans out of the line towards the pointer and snaps back behind it. | [code](react/components/text-effects/magnetic-letters), [prompt](react/components/text-effects/magnetic-letters/prompt.md) |
+| [Particle Text](https://sailikith14.github.io/Web_Components/#react/particle-text) | The letters are made of thousands of dots that fly apart around the pointer and find their way back. | [code](react/components/text-effects/particle-text), [prompt](react/components/text-effects/particle-text/prompt.md) |
+| [Pixel Dissolve](https://sailikith14.github.io/Web_Components/#react/pixel-dissolve) | Small tiles blow off the word from the side as you sweep across it, and come back when you return. | [code](react/components/text-effects/pixel-dissolve), [prompt](react/components/text-effects/pixel-dissolve/prompt.md) |
+| [RGB Displacement](https://sailikith14.github.io/Web_Components/#react/rgb-displacement) | A band of bad reception runs through the word and tears it into red and cyan. | [code](react/components/text-effects/rgb-displacement), [prompt](react/components/text-effects/rgb-displacement/prompt.md) |
+| [Spotlight Text](https://sailikith14.github.io/Web_Components/#react/spotlight-text) | The word waits in the dark until a soft lamp at the pointer lights it up. | [code](react/components/text-effects/spotlight-text), [prompt](react/components/text-effects/spotlight-text/prompt.md) |
+| [Text Morph](https://sailikith14.github.io/Web_Components/#react/text-morph) | One word breaks into dots and forms another. Move across it to control how far it has come. | [code](react/components/text-effects/text-morph), [prompt](react/components/text-effects/text-morph/prompt.md) |
+| [Type Cylinder](https://sailikith14.github.io/Web_Components/#react/type-cylinder) | The word runs around a slowly turning drum in three rows. Move left or right to spin it. | [code](react/components/text-effects/type-cylinder), [prompt](react/components/text-effects/type-cylinder/prompt.md) |
 
 </details>
 
@@ -304,10 +349,12 @@ Open a category for its full list. Names open the live section.
 </details>
 
 <details>
-<summary><b>Illustrated heroes</b> (25)</summary>
+<summary><b>Illustrated heroes</b> (27)</summary>
 
 | Section | What it is | Files |
 | --- | --- | --- |
+| [Filament](https://sailikith14.github.io/Web_Components/#illustrated-heroes/filament) | Drag to rotate the light sculpture and save your print. | [code](chatgpt-heroes/heroes/filament.html), [prompt](https://sailikith14.github.io/Web_Components/#illustrated-heroes/filament) |
+| [Peel Club](https://sailikith14.github.io/Web_Components/#illustrated-heroes/peel) | Type a word, stick it on the board and drag it into place. | [code](chatgpt-heroes/heroes/peel.html), [prompt](https://sailikith14.github.io/Web_Components/#illustrated-heroes/peel) |
 | [Darkroom](https://sailikith14.github.io/Web_Components/#illustrated-heroes/darkroom) | Slide between the original and a film treatment. | [code](chatgpt-heroes/heroes/darkroom.html), [prompt](https://sailikith14.github.io/Web_Components/#illustrated-heroes/darkroom) |
 | [Overlap](https://sailikith14.github.io/Web_Components/#illustrated-heroes/overlap) | Scrub across the skylines to find a shared meeting time. | [code](chatgpt-heroes/heroes/overlap.html), [prompt](https://sailikith14.github.io/Web_Components/#illustrated-heroes/overlap) |
 | [Scent Lab](https://sailikith14.github.io/Web_Components/#illustrated-heroes/scent) | Mix three notes to find a fragrance. | [code](chatgpt-heroes/heroes/scent.html), [prompt](https://sailikith14.github.io/Web_Components/#illustrated-heroes/scent) |
@@ -547,7 +594,7 @@ Open a category for its full list. Names open the live section.
 components/       the HTML sections, one folder each: index.html, prompt.md, meta.json
 react/            the React sections, their preview and their checks
 react-live/       the built React previews that the library shows
-chatgpt-heroes/   the 25 illustrated heroes, made with ChatGPT
+chatgpt-heroes/   the 27 illustrated heroes, made with ChatGPT
 thumbs/           preview pictures
 tools/            checks, preview pictures and this README's list
 source/           short sources that some sections are generated from

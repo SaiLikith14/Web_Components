@@ -220,9 +220,9 @@
     els.good.textContent = [item.goodFor ? `Good for ${item.goodFor.includes(' and ') ? item.goodFor : item.goodFor.replace(/, ([^,]+)$/, ' and $1')}.` : '', item.experiment ? 'An experiment: it needs the right brand.' : ''].join(' ').trim();
     els.facts.textContent = [`${item.category}. ${item.style || ''}`.trim().replace(/\.?$/, '.'), uses.length ? `Uses ${uses.join(', ')}${fonts ? ' from Google Fonts' : ''}.`.replace(/, Unsplash photos from Google Fonts/, ' from Google Fonts, and Unsplash photos') : '', item.note || ''].filter(Boolean).join(' ');
     els.themeWrap.hidden = item.themes === false;
-    // A React section is two files, each with its own button
+    // A React section is one or two files, each with its own button
     const react = item.cat === 'react';
-    els.copyCode.textContent = react ? 'Copy code (.tsx)' : 'Copy code'; els.copyCss.hidden = !react;
+    els.copyCode.textContent = react ? 'Copy code (.tsx)' : 'Copy code'; els.copyCss.hidden = !react || !!item.single;
     for (const a of els.menu.children) { if (a.dataset.cat === item.cat) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }
     els.code.textContent = els.prompt.textContent = 'Loading';
     els.code.parentElement.scrollTop = els.prompt.parentElement.scrollTop = 0;

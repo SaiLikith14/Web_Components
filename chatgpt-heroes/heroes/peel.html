@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peel Club — Sticker maker</title>
+<style>
+@font-face{font-family:DM;src:url(../assets/dm.woff2)}
+:root{--page:#fff7df;--ink:#191713;--board:#355af5;--dots:#1939a5;--hover:#ff5638;--font:DM,sans-serif}
+*{box-sizing:border-box}
+:focus-visible{outline:3px solid #ff5638;outline-offset:3px}
+body{margin:0;color:var(--ink);background:var(--page);font:16px var(--font)}
+main{display:grid;grid-template-columns:45% 55%;min-height:100svh}
+section{display:flex;flex-direction:column;align-items:start;justify-content:space-between;padding:4vw 5vw}
+strong{font-size:26px;letter-spacing:-1.5px;font-weight:950}
+h1{font-size:8.8vw;letter-spacing:-.09em;line-height:.87;margin:0 0 28px;font-weight:950}
+p{font-size:18px;max-width:29ch}
+button,input{font:700 16px DM;color:inherit;border:0;background:none;padding:14px;min-width:0}
+button{cursor:pointer;border-radius:40px}
+form{display:flex;border:2px solid;border-radius:40px;background:white;padding:4px;width:min(100%,390px)}
+input{flex:1}
+form button,#save{background:var(--ink);color:white;padding-inline:22px}
+button:hover{background:var(--hover);color:var(--ink)}
+div{width:100%}
+aside{background:radial-gradient(var(--dots) 1px,transparent 1.4px) 0 0/19px 19px,var(--board);display:grid;place-content:center;justify-items:center;color:white;padding:18px 0;gap:12px}
+canvas{width:min(54vw,86svh);touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+@media(max-width:760px){
+main{grid-template-columns:1fr;grid-template-rows:auto 1fr}section{gap:18px;padding:22px 6vw}
+h1{font-size:13vw;margin:0}h1 br{display:none}
+p{font-size:15px;max-width:none}
+canvas{width:min(96vw,48svh)}
+button,input{font-size:14px;padding:11px;min-height:44px}
+}
+</style>
+<main>
+<section>
+<strong>✿ Peel Club</strong>
+<div><h1>Stick <br>it loud.</h1>
+<p>Type a word to cut a sticker. Drag it into the mix and take the whole pack home.</p>
+<form><input aria-label="Sticker text" placeholder="Your word" maxlength="12" required pattern=".*\S.*"><button data-primary>Stick it ↗</button></form></div>
+<nav><button id="save">Save PNG ↓</button> <button id="reset">Reset</button></nav>
+</section>
+<aside>
+<canvas width="1800" height="1800" tabindex="0" aria-label="Sticker board. Press Enter to select the next sticker and arrow keys to move it."></canvas>
+<small aria-live="polite">Drag any sticker to move it</small>
+</aside>
+</main>
+<script>
+const board=document.querySelector('canvas'), field=document.querySelector('input')
+const note=document.querySelector('small')
+const ink='#191713', pink='#ff9fd7', yellow='#ffdf26', green='#b4f945'
+let stickers,held
+// Paint each cutout on its own transparent layer for pixel hit testing.
+function make(text,x,y,angle,color,shape='word'){
+  const layer=document.createElement('canvas')
+  layer.width=1200
+  layer.height=900
+  const c=layer.getContext('2d')
+  c.scale(2,2)
+  c.translate(300,225)
+  c.lineJoin='round'
+  c.lineCap='round'
+  c.fillStyle=color
+  if(shape==='flower'){
+    for(let i=0;i<10;i++){
+      c.rotate(Math.PI/5)
+      c.beginPath()
+      c.ellipse(0,101,53,85,0,0,7)
+      c.fill()
+    }
+    c.fillStyle=yellow
+    c.beginPath()
+    c.arc(0,0,96,0,7)
+    c.fill()
+    c.lineWidth=8
+    c.strokeStyle=ink
+    c.stroke()
+    c.fillStyle=ink
+    for(const a of [-28,28]){
+      c.beginPath()
+      c.ellipse(a,-20,10,26,0,0,7)
+      c.fill()
+    }
+    c.beginPath()
+    c.arc(0,0,57,.32,Math.PI-.32)
+    c.stroke()
+  }else if(shape==='star'){
+    c.beginPath()
+    for(let i=0;i<32;i++){
+      const r=i%2?125:182
+      c.lineTo(r*Math.cos(i*Math.PI/16),r*Math.sin(i*Math.PI/16))
+    }
+    c.closePath()
+    c.fill()
+    c.fillStyle=ink
+    c.fill(new Path2D('M 18 -110 L -67 14 L -9 14 L -20 110 L 68 -18 L 12 -18 Z'))
+  }else{
+    c.font='italic 950 164px DM'
+    c.textAlign='center'
+    c.translate(-12,51)
+    c.strokeStyle=ink
+    c.lineWidth=21
+    c.strokeText(text,0,12,516)
+    c.strokeText(text,0,0,516)
+    c.fillText(text,0,0,516)
+  }
+  const cut=layer.cloneNode()
+  const g=cut.getContext('2d')
+  for(let i=0;i<32;i++)g.drawImage(layer,24*Math.sin(i*Math.PI/16),24*Math.cos(i*Math.PI/16))
+  g.globalCompositeOperation='source-in'
+  g.fillStyle='white'
+  g.fillRect(0,0,1200,900)
+  g.globalCompositeOperation='source-over'
+  g.drawImage(layer,0,0)
+  return {text,x,y,angle,cut}
+}
+function paint(output=board){
+  const c=output.getContext('2d')
+  c.clearRect(0,0,1800,1800)
+  for(const s of stickers){
+    c.save()
+    c.translate(s.x*2,s.y*2)
+    c.rotate(s.angle)
+    if(output===board){
+      c.shadowColor='#08155f99'
+      c.shadowBlur=24
+      c.shadowOffsetY=22
+    }
+    c.drawImage(s.cut,-600,-450)
+    c.restore()
+  }
+}
+function reset(){
+  stickers=[make('Smile',245,238,-.31,pink,'flower'),make('YES!',594,217,.21,green),make('Whoa',438,443,-.19,'#ff562e'),make('Bolt',665,658,.22,yellow,'star'),make('cool',290,681,.14,'#9feaff')]
+  note.textContent='Drag any sticker to move it'
+  paint()
+}
+document.querySelector('#reset').onclick=reset
+document.querySelector('form').onsubmit=e=>{
+  e.preventDefault()
+  if(stickers.length>=12)stickers.shift()
+  stickers.push(make(field.value.trim(),450,390+Math.random()*120,Math.random()*.6-.3,[pink,yellow,green][stickers.length%3]))
+  note.textContent=field.value+' added · Drag to arrange'
+  field.value=''
+  paint()
+}
+function point(e){
+  const b=board.getBoundingClientRect()
+  return [(e.clientX-b.left)*900/b.width,(e.clientY-b.top)*900/b.height]
+}
+board.onpointerdown=e=>{
+  const [x,y]=point(e)
+  for(let i=stickers.length-1;i>=0;i--){
+    const s=stickers[i], a=Math.cos(s.angle), b=Math.sin(s.angle)
+    const dx=x-s.x,dy=y-s.y
+    if(!s.cut.getContext('2d').getImageData(600+2*(dx*a+dy*b),450+2*(dy*a-dx*b),1,1).data[3])continue
+    stickers.push(...stickers.splice(i,1))
+    held={dx,dy}
+    board.setPointerCapture(e.pointerId)
+    paint()
+    break
+  }
+}
+function move(x,y){
+  const s=stickers.at(-1)
+  s.x=Math.max(100,Math.min(800,x))
+  s.y=Math.max(100,Math.min(800,y))
+  paint()
+}
+board.onpointermove=e=>{
+  if(!held)return
+  const [x,y]=point(e)
+  move(x-held.dx,y-held.dy)
+}
+board.onlostpointercapture=()=>held=null
+board.onkeydown=e=>{
+  if(e.key==='Enter'){
+    stickers.push(stickers.shift())
+    note.textContent=stickers.at(-1).text+' selected · Use arrows to move'
+    paint()
+  }else if(e.key.startsWith('Arrow')){
+    e.preventDefault()
+    const s=stickers.at(-1)
+    move(s.x+15*((e.key==='ArrowRight')-(e.key==='ArrowLeft')),s.y+15*((e.key==='ArrowDown')-(e.key==='ArrowUp')))
+  }
+}
+document.querySelector('#save').onclick=()=>{
+  const out=board.cloneNode()
+  paint(out)
+  const link=document.createElement('a')
+  link.download='peel-club.png'
+  link.href=out.toDataURL()
+  link.click()
+}
+document.fonts.load('950 164px DM').then(reset,reset)
+</script>
+</html>

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Filament — Light sculptures</title>
+<style>
+@font-face{font-family:DM;src:url(../assets/dm.woff2)}
+:root{--page:#06070c;--text:#fafaff;--quiet:#c3c3d1;--button:#fff;--font:DM,sans-serif}
+*{box-sizing:border-box}
+:focus-visible{outline:3px solid #aca3ff;outline-offset:4px}
+body{margin:0;background:var(--page);color:var(--text);font:16px var(--font)}
+main{min-height:100svh;display:grid;grid-template-columns:38% 62%;align-items:center;padding:4vw 5vw;position:relative;overflow:hidden}
+header,footer{display:flex;justify-content:space-between;align-items:center;position:absolute;inset:5% 5vw auto;z-index:2}
+strong{font-size:24px;letter-spacing:-1px}
+small,footer{font:13px monospace;color:#b6b7c3}
+section{z-index:1;pointer-events:none}
+h1{font-size:8.4vw;line-height:.9;letter-spacing:-.085em;font-weight:500;margin:0}
+p{color:var(--quiet);line-height:1.5;max-width:26ch;margin:30px 0}
+button{pointer-events:auto;border:0;border-radius:40px;background:var(--button);color:var(--page);padding:15px 25px;font:600 16px DM;cursor:pointer}
+button:hover{background:#d5d0ff}
+canvas{width:min(63vw,85svh);justify-self:center;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+footer{inset:auto 5vw 5%;gap:22px;justify-content:flex-start}
+label{min-height:44px;display:flex;align-items:center;gap:12px}
+input{accent-color:#aca3ff;width:14vw}
+#palette{margin-left:auto;background:transparent;border:1px solid #50515d;color:white;font-size:14px;padding:10px 16px;min-height:44px}
+#palette:before{content:"";display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:9px;background:var(--ink,linear-gradient(45deg,cyan,blue,hotpink))}
+@media(max-width:700px){
+main{display:flex;flex-direction:column;justify-content:space-between;padding:24px 6vw;gap:18px}
+header,footer{position:static;width:100%}
+section{text-align:center}h1{font-size:14vw}h1 br{display:none}
+p{margin:12px auto;font-size:14px}
+canvas{width:min(96vw,48svh)}
+footer{gap:10px}input{width:24vw}small{font-size:11px}
+}
+</style>
+<main>
+<header><strong>◍ Filament</strong><small>Light studies / 01</small></header>
+<section><h1>Sculpt <br>light.</h1><p>Drag the strands to turn them. Twist the loop into your own print.</p><button id="save" data-primary>Save artwork　↓</button></section>
+<canvas width="1600" height="1600" tabindex="0" aria-label="Light sculpture. Drag or use arrow keys to rotate."></canvas>
+<footer><label>Twist <input type="range" min="2" max="7" value="3"></label><button id="palette" aria-label="Change color palette">Aurora ↻</button></footer>
+</main>
+<script>
+const canvas=document.querySelector('canvas'), ctx=canvas.getContext('2d')
+const twist=document.querySelector('input'), palette=document.querySelector('#palette')
+const colors=[['Aurora',175,155],['Ember',345,70],['Lagoon',115,100]]
+let yaw=.35,pitch=.53,index=0,drag
+function draw(){
+  const {sin,cos,PI}=Math
+  const [,hue,span]=colors[index]
+  ctx.globalCompositeOperation='source-over'
+  ctx.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--page')
+  ctx.fillRect(0,0,1600,1600)
+  ctx.globalCompositeOperation='lighter'
+  // A bundle of phase-shifted curves projected from a torus.
+  for(let i=0;i<100;i++){
+    const f=i/99, phase=f*1.65
+    ctx.beginPath()
+    for(let j=0;j<=640;j++){
+      const t=j*PI/320, a=twist.value*t+phase
+      const r=438+218*cos(a), x=r*cos(2*t+yaw), y=r*sin(2*t+yaw), z=218*sin(a)
+      const scale=1.07+(y*sin(pitch)+z*cos(pitch))/4400
+      ctx.lineTo(800+x*scale,800+(y*cos(pitch)-z*sin(pitch))*scale)
+    }
+    ctx.strokeStyle='hsla('+(hue+span*f)+',100%,58%,.065)'
+    ctx.lineWidth=13
+    ctx.stroke()
+    ctx.strokeStyle='hsla('+(hue+span*f)+',100%,67%,.82)'
+    ctx.lineWidth=i%9===0?3:1.25
+    ctx.stroke()
+  }
+}
+let pending=false
+function update(){
+  if(!pending)requestAnimationFrame(()=>{pending=false;draw()})
+  pending=true
+}
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=e}
+canvas.onlostpointercapture=()=>drag=null
+canvas.onpointermove=e=>{
+  if(!drag)return
+  yaw+=(e.clientX-drag.clientX)*.01
+  pitch+=(e.clientY-drag.clientY)*.01
+  drag=e
+  update()
+}
+canvas.onkeydown=e=>{
+  if(!e.key.startsWith('Arrow'))return
+  e.preventDefault()
+  yaw+=.15*((e.key==='ArrowRight')-(e.key==='ArrowLeft'))
+  pitch+=.15*((e.key==='ArrowDown')-(e.key==='ArrowUp'))
+  update()
+}
+twist.oninput=update
+palette.onclick=()=>{
+  index=(index+1)%colors.length
+  const [name,h,s]=colors[index]
+  palette.textContent=name+' ↻'
+  palette.style.setProperty('--ink','linear-gradient(45deg,hsl('+h+' 100% 60%),hsl('+(h+s)+' 100% 60%))')
+  update()
+}
+document.querySelector('#save').onclick=()=>{
+  const link=document.createElement('a')
+  link.download='filament.png'
+  link.href=canvas.toDataURL()
+  link.click()
+}
+draw()
+</script>
+</html>
