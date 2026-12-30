@@ -1,4 +1,4 @@
-// Viewer for the sections library.
+// Viewer for the Foldkit library.
 // library.js (names and summaries) loads first; library/<category>.js (code and prompts) loads when it is needed.
 // Addresses: "#" front page, "#navbars" one category, "#navbars/01-masthead" one section, "#for/food" all that suit one trade, "#experiments".
 (() => {
@@ -201,7 +201,7 @@
       els.title.focus({ preventScroll: true });
       return;
     }
-    document.title = 'Sections library';
+    document.title = 'Foldkit';
     if (current) blank();
     current = null;
     const cat = library.categories.some((c) => c.id === hash) || hash === 'experiments' || trades.some((t) => 'for/' + t.id === hash) ? hash : '', same = cat === els.home.dataset.cat;
@@ -213,7 +213,7 @@
 
   function select(item) {
     current = item;
-    document.title = `${item.title} | Sections library`;
+    document.title = `${item.title} | Foldkit`;
     els.title.textContent = item.title;
     els.summary.textContent = item.summary || '';
     const uses = (item.dependencies || []).map((d) => d.replace(/^Google Fonts: /, '')), fonts = (item.dependencies || []).some((d) => d.startsWith('Google Fonts'));

@@ -8,6 +8,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const LIVE = 'https://sailikith14.github.io/Web_Components/';
 // The section whose picture stands for its category, and one line about the category.
 const FACES = {
+  'react': ['window-seat', 'Scroll-driven sections in React and TypeScript, two files each'],
   'illustrated-heroes': ['forest', 'A dark forest, mini golf, a watch, a hotel lift, made with ChatGPT'],
   'navbars': ['18-shrink-on-scroll', 'Mega menus, docks, command palettes, a pixel menu'],
   'hero-sections': ['58-same-seat-four-seasons', 'A tree through its year, a city at night, neon to bend, a sea for every hour'],
@@ -24,6 +25,14 @@ await import(pathToFileURL(join(root, 'library.js')).href);
 const { categories } = window.LIBRARY;
 const total = categories.reduce((n, c) => n + c.items.length, 0);
 
+const react = categories.find((c) => c.id === 'react')?.items.length ?? 0;
+// Links to the files of one section. The path of a React preview ends in ?c=<category>/<name>, which is also its folder.
+const files = (i) => {
+  if (i.path.startsWith('components/')) return `[code](${i.path}), [prompt](components/${i.id}/prompt.md)`;
+  const folder = i.path.startsWith('react-live/') && 'react/components/' + i.path.split('?c=')[1];
+  return folder ? `[code](${folder}), [prompt](${folder}/prompt.md)` : `[code](${i.path}), [prompt](${LIVE}#${i.id})`;
+};
+
 const cell = (c) => {
   const [slug, line] = FACES[c.id] ?? [c.items[0].id.split('/')[1], ''];
   const pic = c.items.find((i) => i.id === c.id + '/' + slug).thumb;
@@ -38,11 +47,11 @@ const list = categories.map((c) => `<details>
 
 | Section | What it is | Files |
 | --- | --- | --- |
-${c.items.map((i) => `| [${i.title}](${LIVE}#${i.id}) | ${i.summary.replaceAll('|', '\\|')} | [code](${i.path})${i.path.startsWith('components/') ? `, [prompt](components/${i.id}/prompt.md)` : `, [prompt](${LIVE}#${i.id})`} |`).join('\n')}
+${c.items.map((i) => `| [${i.title}](${LIVE}#${i.id}) | ${i.summary.replaceAll('|', '\\|')} | ${files(i)} |`).join('\n')}
 
 </details>`).join('\n\n');
 
-const parts = { total: `${total}`, cats: `${categories.length}`, wall: `\n<table>\n${rows.join('\n')}\n</table>\n`, list: `\n${list}\n` };
+const parts = { total: `${total}`, cats: `${categories.length}`, react: `${react}`, html: `${total - react}`, wall: `\n<table>\n${rows.join('\n')}\n</table>\n`, list: `\n${list}\n` };
 let text = readFileSync(join(root, 'README.md'), 'utf8');
 for (const [name, value] of Object.entries(parts)) {
   const find = new RegExp(`(<!-- ${name} -->)[\\s\\S]*?(<!-- /${name} -->)`, 'g');
